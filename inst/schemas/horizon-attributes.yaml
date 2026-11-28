@@ -1891,3 +1891,15 @@ attributes:
     section: "FAO-Unesco legend (1988 and 1974)"
     unit: "-"
     description: "The secondary carbonates of the layer are recorded only in a form that is not soft: hard concretions or nodules (hard), or crystals (crystals); the ISIS reader sets it from the calcareous inclusions recorded hard or as crystals. Read only by the FAO soft powdery lime (both editions, 1988 p. 40; 74 p. 31): with no soft nodules, coatings or other form recorded, the soft powdery lime is absent there, not undecided (Hugo, 2026-11-25). No other system reads it. Not recorded: secondary carbonate of 5 % or more with no form leaves the soft powdery lime undecided (R13)."
+  - name: ca_mg_cmol
+    section: "SiBCS (BDsolos loader)"
+    unit: "cmol(+)/kg"
+    description: "Exchangeable calcium and magnesium determined together (Ca + Mg), where the survey does not give them apart; the BDsolos loader reads it from the column Complexo Sortivo - Ca + Mg and leaves ca_cmol and mg_cmol as the survey gave them. Read by the SiBCS sum of bases (valor S, p. 30), with K and Na, where Ca or Mg is not recorded (audit L4, reading R17 a)."
+  - name: sum_bases_cmol
+    section: "SiBCS (BDsolos loader)"
+    unit: "cmol(+)/kg"
+    description: "Sum of exchangeable bases (valor S, Ca + Mg + K + Na) as the laboratory reports it; the BDsolos loader reads it from the column Complexo Sortivo - Valor S. Read by the SiBCS sum of bases where the four cations, or Ca + Mg with K and Na, are not all recorded; last of all S is V x T / 100 (audit L4, reading R17 a)."
+  - name: cobbles_stones_wt_pct
+    section: "SiBCS (BDsolos loader)"
+    unit: "%"
+    description: "Coarse fragments of 2 to 20 cm (calhaus), % by weight of the whole sample; the BDsolos loader reads it from Fracoes da Amostra Total - Calhaus (g/kg). Read only when present; meant for the SiBCS constituicao esqueletica, which asks the material over 2 cm (p. 48; audit L9, F5)."

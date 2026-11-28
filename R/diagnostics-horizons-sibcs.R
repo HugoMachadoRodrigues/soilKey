@@ -50,7 +50,10 @@
 #' the horizon. \code{surface_cm} in the evidence is the top of the soil in
 #' the depths of the description: zero, or the top of the uppermost layer
 #' recorded upward (minus 120 for "O 120-0"). The depths of the profile are
-#' not changed, and a layer that is no O or H is not read this way.
+#' not changed, and a layer that is no O or H is not read this way. Since
+#' v0.9.449 the top of the soil is also that of a layer above the zero of the
+#' description, as the BDsolos loader places a litter layer written "3-0"
+#' (from -3 to 0 cm; audit L7, reading R35 a).
 #'
 #' Not tested: the volume of plant tissue is no column of the profile, so the
 #' 40 cm asked where it makes 75\% or more of the horizon (item b) are not
@@ -140,7 +143,7 @@ horizonte_histico <- function(pedon, min_oc_g_kg = 80) {
                      on_rock = hz$on_rock[best],
                      contiguous_layers = layers,
                      horizons = hz,
-                     surface_cm = min(0, top[dp$upward]),
+                     surface_cm = min(c(0, top[!is.na(top)])),
                      recorded_upward = dp$upward),
     missing = if (is.na(passed)) "oc_pct" else character(0),
     reference = ref

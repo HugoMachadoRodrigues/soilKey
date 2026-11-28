@@ -1,4 +1,4 @@
-# soilKey -- recognised horizon attribute names (v0.9.441)
+# soilKey -- recognised horizon attribute names (v0.9.449)
 
 This is the authoritative list of the analytical and morphological attribute
 names that soilKey reads from a horizon table (CSV upload in soilKey Pro, or a
@@ -557,6 +557,14 @@ and do not warn.
 | `cracks_permanent` | logical | logical | The cracks of the layer are permanent: they persist for centuries, even under cultivation (polyhedrons of former Hydraquents that consolidated after drainage). With cracks_width_cm 0.2 or more and polygonal_cracks_spacing_cm below 50 throughout 50 cm or more: cracked class of the Fluvaquents and Humaquepts (KST 13th ed., p. 370). A field observation: not recorded, absent. | - |
 | `ferrihumic_material` | logical | logical | The layer (mineral or organic) is ferrihumic soil material (bog iron: authigenic iron oxide with organic matter, as soft masses or cemented concretions, in a wet layer), as the surveyor identifies it against the criteria of KST 13th ed., p. 371. Within the control section of Histosols: ferrihumic mineralogy class of the USDA family of Histosols other than Folists, Sphagnofibrists and Sphagnic subgroups. Not recorded, absent (reading F40). | - |
 
+## SiBCS (BDsolos loader)
+
+| Attribute | Unit | Type | Description | Accepted aliases |
+|-----------|------|------|-------------|------------------|
+| `ca_mg_cmol` | cmol(+)/kg | numeric | Exchangeable calcium and magnesium determined together (Ca + Mg), where the survey does not give them apart; the BDsolos loader reads it from the column Complexo Sortivo - Ca + Mg and leaves ca_cmol and mg_cmol as the survey gave them. Read by the SiBCS sum of bases (valor S, p. 30), with K and Na, where Ca or Mg is not recorded (audit L4, reading R17 a). | - |
+| `sum_bases_cmol` | cmol(+)/kg | numeric | Sum of exchangeable bases (valor S, Ca + Mg + K + Na) as the laboratory reports it; the BDsolos loader reads it from the column Complexo Sortivo - Valor S. Read by the SiBCS sum of bases where the four cations, or Ca + Mg with K and Na, are not all recorded; last of all S is V x T / 100 (audit L4, reading R17 a). | - |
+| `cobbles_stones_wt_pct` | % | numeric | Coarse fragments of 2 to 20 cm (calhaus), % by weight of the whole sample; the BDsolos loader reads it from Fracoes da Amostra Total - Calhaus (g/kg). Read only when present; meant for the SiBCS constituicao esqueletica, which asks the material over 2 cm (p. 48; audit L9, F5). | - |
+
 # Site properties
 
 The named elements of `PedonRecord$site` that soilKey recognises. Give them in
@@ -806,5 +814,5 @@ the last section are stored by the loaders and reports and read by no key.
 
 ---
 
-_Generated from `inst/schemas/horizon-attributes.yaml`, `inst/schemas/site-attributes.yaml`, `horizon_column_spec()` and `.horizon_name_aliases()` in soilKey v0.9.441._
+_Generated from `inst/schemas/horizon-attributes.yaml`, `inst/schemas/site-attributes.yaml`, `horizon_column_spec()` and `.horizon_name_aliases()` in soilKey v0.9.449._
 

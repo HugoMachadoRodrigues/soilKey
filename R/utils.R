@@ -448,7 +448,11 @@ horizon_column_spec <- function() {
     # ---- v0.9.434: USDA family mineralogy of organic soils (KST p. 371) ----
     ferrihumic_material           = "logical",   # the layer is ferrihumic soil material (bog iron); KST p. 371, ferrihumic (reading F40)
     # ---- v0.9.440: FAO soft powdery lime, carbonate recorded only in a form that is not soft ----
-    carbonate_form_not_soft       = "character"  # the secondary carbonates are recorded only as hard concretions or nodules or as crystals ("hard", "crystals"); read only by the FAO soft powdery lime (absent)
+    carbonate_form_not_soft       = "character", # the secondary carbonates are recorded only as hard concretions or nodules or as crystals ("hard", "crystals"); read only by the FAO soft powdery lime (absent)
+    # ---- v0.9.449: SiBCS, the BDsolos loader (audit L4, L9) ----
+    ca_mg_cmol                    = "numeric",   # exchangeable Ca + Mg determined together, cmolc/kg (where Ca and Mg are not given apart); the SiBCS sum of bases (valor S)
+    sum_bases_cmol                = "numeric",   # sum of exchangeable bases (valor S) as the laboratory reports it, cmolc/kg; the SiBCS sum of bases where the cations are not all given
+    cobbles_stones_wt_pct         = "numeric"    # coarse fragments of 2 to 20 cm (calhaus), % by weight of the whole sample; read only when present
   )
 }
 
