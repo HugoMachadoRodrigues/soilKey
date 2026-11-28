@@ -68,7 +68,7 @@ str(horizontes[, .(designation, top_cm, bottom_cm, ph_h2o, clay_pct, bs_pct)])
 #>  $ ph_h2o     : num  5.5 5.3 5 5 5.1
 #>  $ clay_pct   : num  18 28 45 42 38
 #>  $ bs_pct     : num  35 25 20 18 20
-#>  - attr(*, ".internal.selfref")=<pointer: 0x56d93693b1b0>
+#>  - attr(*, ".internal.selfref")=<pointer: 0x60531f78a1b0>
 ```
 
 Construindo o `PedonRecord` (R6 com `site` + `horizons`):
@@ -161,14 +161,13 @@ print(res$sibcs)
 #> - E: Indeterminate -- missing 2 attribute(s): al_ox_pct, fe_ox_pct
 #> - F: Indeterminate -- missing 3 attribute(s): plinthite_pct, pan_type,
 #> cementation_class
-#> - PVdPl: Indeterminate -- missing 1 attribute(s): plinthite_pct
 #> 
 #> ── Missing data that would refine result
 #> al_ox_pct, fe_ox_pct, plinthite_pct, pan_type, cementation_class,
 #> clay_films_strength
 #> 
 #> ── Warnings
-#> ! The name was reached past 3 undecided test(s) (ordens:E, ordens:F, subgrupos:PVdPl): it holds only if they fail, so it is inferred by elimination and the evidence grade is at most C. See $ambiguities and $missing_data.
+#> ! The name was reached past 2 undecided test(s) (ordens:E, ordens:F): it holds only if they fail, so it is inferred by elimination and the evidence grade is at most C. See $ambiguities and $missing_data.
 #> 
 #> ── Key trace
 #> (30 classes tested before assignment)
@@ -198,10 +197,9 @@ print(res$sibcs)
 #> 24. PVdEs Argissolos Vermelhos Distróficos espessarênicos -- failed
 #> 25. PVdAr Argissolos Vermelhos Distróficos arênicos -- failed
 #> 26. PVdAbPl Argissolos Vermelhos Distróficos abrúpticos plintossólicos --
-#> failed (1 attrs missing)
+#> failed
 #> 27. PVdAb Argissolos Vermelhos Distróficos abrúpticos -- failed
-#> 28. PVdPl Argissolos Vermelhos Distróficos plintossólicos -- undecided (1 attrs
-#> missing)
+#> 28. PVdPl Argissolos Vermelhos Distróficos plintossólicos -- failed
 #> 29. PVdPs Argissolos Vermelhos Distróficos planossólicos -- failed
 #> 30. PVdNi Argissolos Vermelhos Distróficos nitossólicos -- failed (1 attrs
 #> missing)

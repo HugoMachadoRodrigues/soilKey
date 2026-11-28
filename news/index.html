@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.444</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.445</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,6 +52,43 @@
       <small>Source: <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.445" id="soilkey-09445">soilKey 0.9.445<a class="anchor" aria-label="anchor" href="#soilkey-09445"></a></h2>
+<p>The second change of the SiBCS 2018 audit (decision G2, Hugo, 2026-11-27): the rule for data that are not recorded now holds in the SiBCS diagnostics. A field observation that is not recorded is absent. A measurement, a colour, a structure or a boundary that is not recorded is undecided. On the 4,674 complete BDsolos profiles with a readable label, order agreement goes from 2,980 to 2,957 and subordem agreement from 1,104 to 1,097. Grade A rises from 150 to 391, since the many field observations that were undecided (plinthite, redox features, cementation) are now absent.</p>
+<ul><li>
+<strong>Field observations not recorded are absent</strong> (audit B21, A6).
+<ul><li>The caráter plíntico, redóxico, dúrico and plácico, and the horizonte plíntico, were undecided wherever plinthite, redox features or cementation were not recorded: the caráter plíntico on every complete profile. The horizonte plíntico is absent in a profile with no plinthite recorded, whatever iron data the WRB 2022 criteria ask for.</li>
+<li>The A antrópico needs the artefacts the text makes obligatory (p. 53). Up to 0.9.444, an A with no artefacts recorded deferred to the WRB hortic test.</li>
+</ul></li>
+<li>
+<strong>A CaCO3 not determined is no carbonate</strong> (Hugo, 2026-11-27).
+<ul><li>The surveys determine the CaCO3 equivalent only where the soil effervesces, and only 95 of the complete profiles have it in any layer.</li>
+<li>The caráter carbonático and hipocarbonático, and the horizonte cálcico of a profile with no CaCO3 determined, are absent, not undecided.</li>
+</ul></li>
+<li>
+<strong>Measurements, colours, structures and boundaries not recorded are undecided</strong> (audit A4, A8, A9, A13, A19, B13, E14, reading R7 (a)).
+<ul><li>The mudança textural abrupta needs the jump within 7.5 cm. Where the distinctness of the transition is not recorded, it is undecided; until now the jump alone passed. This also affects item (g) of the B textural and the B plânico.</li>
+<li>B textural: a ratio that cannot be computed for want of clay is undecided, and so is item (i) where a cerosidade is recorded with no clay, structure type or grade. A cerosidade that is not recorded stays absent. The three items are combined three-valued.</li>
+<li>B plânico: a first B whose colour is not recorded, or whose transition is undecided, leaves the horizon undecided. A structure that is not recorded still passes (decision of 12 October, reading R9).</li>
+<li>Hístico: undecided where O or H layers without carbon could make the thickness.</li>
+<li>A chernozêmico: a carbon, V, moist colour, dry value or structure grade that is not recorded leaves a sub-horizon undecided. Up to 0.9.444 the colours and the grade passed, and a sub-horizon lacking carbon or V was skipped. The A proeminente and A húmico follow the same rule for their colour, carbon and V.</li>
+<li>B nítico: a structure type, a structure grade or a cerosidade grade that is not recorded is undecided. Until now the type failed and the grades passed.</li>
+<li>The Organossolos Fíbricos, Hêmicos and Sápricos are undecided where an H or O layer has neither the fibre content nor the von Post index.</li>
+</ul></li>
+<li>
+<strong>The four exclusions of the Neossolos step are three-valued</strong>: glei, plíntico, vértico, and A chernozêmico with carbonático or cálcico.</li>
+<li>
+<strong>Where the names change.</strong> 37 complete profiles change order:
+<ul><li>18 Chernossolos, now Cambissolos or Luvissolos, because their dry value is not recorded (R7 (a)). 15 of them carried a Chernossolos label.</li>
+<li>12 Planossolos, now Argissolos or Gleissolos, because the distinctness of their transition is not recorded. 8 of them carried a Planossolos label.</li>
+<li>3 Nitossolos, 3 Neossolos and 1 Argissolo.</li>
+</ul></li>
+<li>
+<strong>Canonical profiles.</strong>
+<ul><li>The canonical Nitossolo now records the grade of its cerosidade (moderate and strong), which item (c) of the B nítico asks for.</li>
+<li>The Anthrosol no longer lists the Chernossolos among its candidate orders, since its CaCO3 is not determined.</li>
+</ul></li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.444" id="soilkey-09444">soilKey 0.9.444<a class="anchor" aria-label="anchor" href="#soilkey-09444"></a></h2>
 <p>The first change of the SiBCS 2018 audit (decision G1, Hugo, 2026-11-27): undecided tests are now read at every level of the SiBCS key, as they are in the USDA key and the FAO legends. On the 4,674 complete BDsolos profiles with a readable label, order agreement goes from 2,998 to 2,980 and subordem agreement from 1,105 to 1,104. Grade A falls from 4,595 to 150: almost every name was reached past an undecided test.</p>
