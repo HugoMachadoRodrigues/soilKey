@@ -1,3 +1,62 @@
+# soilKey 0.9.448
+
+The fourth change of the SiBCS 5th edition (2018) audit: the BDsolos loader
+(audit L1 to L9) and the contrast of the mottles in the caráter redóxico
+(B23), decided by Hugo Rodrigues on 27 November 2026 (reading R35 a for the
+litter layers, R17 a for the sum of bases).
+
+* **CaCO3 and calhaus in %** (L1, L9). "Equivalente de Carbonato de Cálcio"
+  is in g/kg though its header names no unit; it was stored as it came, so
+  15 g/kg passed the 150 g/kg of the caráter carbonático. "Calhaus (g/Kg)",
+  the fragments of 2 to 20 cm, goes to the new `cobbles_stones_wt_pct`.
+* **Electrical conductivity** (L2): "Condutividade Elétrica" goes to
+  `ec_dS_m` (1,171 horizons), which the caráter salino and sálico read.
+* **Consistence** (L3): the dry consistence goes to `rupture_resistance`
+  and both are put in the classes of the schema ("Muito dura" very hard,
+  "Friável" friable), a range by its weaker class. The dry one went to a
+  column the schema does not have and the moist one stayed in Portuguese,
+  so the caráter coeso never held.
+* **Ca + Mg and valor S** (L4, R17 a): read into the new `ca_mg_cmol` and
+  `sum_bases_cmol`. The sum of bases of the caráter êutrico, luvissólico and
+  alítico (`.sibcs_sum_bases()`) is Ca + Mg + K + Na, or Ca + Mg determined
+  together + K + Na, or the valor S reported, or V x T / 100. The caráter
+  luvissólico summed the cations recorded and took the others as zero.
+* **Second and third structure** (L5): in a B horizon whose first structure
+  is not blocky, prismatic, columnar, wedge-shaped or parallelepipedic, a
+  later occurrence that is gives the structure (form, grade and size).
+* **Mottles** (L6, B23): a range ("Pouca a comum") is read by its lower end;
+  the contrast goes to `mottle_contrast` (faint, distinct, prominent, one
+  per mottle). The caráter redóxico asks mottles at least common and
+  distinct, or abundant of any contrast (pp. 36-37); where the mottles are
+  common and their contrast is not recorded it is undecided.
+* **Litter layers measured upward** (L7, R35 a): an O written "3-0" lies from
+  -3 to 0 cm (206 horizons in 186 profiles); the horizonte hístico counts
+  the top of the soil from it.
+* **Phosphorus** (L8): decimal commas kept and "<1" read as the limit
+  (horizons with P 15,925 to 23,665). The field still bears the name
+  `p_mehlich3_mg_kg` for a Mehlich-1 determination; that goes with the A
+  antrópico (A6) in the change of the horizons.
+
+Measured on the 4,674 complete BDsolos profiles against 0.9.447:
+
+| | 0.9.447 | 0.9.448 |
+|---|---|---|
+| Order agreement | 2,957 | 2,956 |
+| Subordem agreement (labels of SiBCS 5) | 1,311 | 1,317 |
+| Grade A | 391 | 443 |
+
+* 159 names change (170 records). Coesos +84 (Distrocoesos 45,
+  Eutrocoesos 13, with latossólicos, arênicos, abrúpticos below them);
+  Sálicos and salinos +40; Carbonáticos -25.
+* Five orders change. The two Chernossolos Rêndzicos whose CaCO3 is 48 to 78
+  g/kg become Neossolos Regolíticos (their labels do not follow their data,
+  audit section 6); a Latossolo becomes a Nitossolo, as labelled, by its
+  blocky second structure; two Plintossolos by label move between
+  Argissolos, Planossolos and Gleissolos.
+* Seven undecided orders list Luvissolos and Argissolos among the
+  candidates, where the B now has a blocky structure with no grade recorded.
+* The 44 canonical profiles do not change.
+
 # soilKey 0.9.447
 
 The third change of the SiBCS 5th edition (2018) audit: the colour subordens,

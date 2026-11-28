@@ -290,10 +290,7 @@ carater_alitico <- function(pedon, min_al = 4, min_al_sat = 50, max_v = 50) {
   for (i in candidates) {
     al <- h$al_cmol[i]
     v  <- h$bs_pct[i]
-    s  <- (h$ca_cmol[i] %||% NA_real_) +
-            (h$mg_cmol[i] %||% NA_real_) +
-            (h$k_cmol[i]  %||% NA_real_) +
-            (h$na_cmol[i] %||% NA_real_)
+    s  <- .sibcs_sum_bases(h, i)$value
     if (is.na(al) || is.na(v)) {
       missing <- c(missing, c("al_cmol", "bs_pct")[c(is.na(al), is.na(v))])
       next
@@ -392,6 +389,30 @@ carater_hipocarbonatico <- function(pedon, max_depth_cm = NULL) {
 }
 
 
+# ---- The sum of bases (valor S) ------------------------------------------
+
+#' The sum of exchangeable bases (valor S, SiBCS Cap 1, p. 30) of layer `i`,
+#' in cmolc/kg (v0.9.448, audit L4, reading R17 a): Ca + Mg + K + Na where
+#' the four are recorded; Ca + Mg determined together (`ca_mg_cmol`) + K + Na
+#' where Ca and Mg are not given apart; the sum the laboratory reports
+#' (`sum_bases_cmol`); and, last, V x T / 100. NA when none can be read.
+#' Returns the value and the route that gave it.
+#' @noRd
+.sibcs_sum_bases <- function(h, i) {
+  g <- function(col) { v <- h[[col]]; if (is.null(v)) NA_real_ else v[i] }
+  ca <- g("ca_cmol"); mg <- g("mg_cmol"); k <- g("k_cmol"); na <- g("na_cmol")
+  if (!anyNA(c(ca, mg, k, na)))
+    return(list(value = ca + mg + k + na, source = "cations"))
+  camg <- g("ca_mg_cmol")
+  if (!anyNA(c(camg, k, na)))
+    return(list(value = camg + k + na, source = "ca_mg"))
+  s <- g("sum_bases_cmol")
+  if (!is.na(s)) return(list(value = s, source = "valor_s"))
+  v <- g("bs_pct"); t <- g("cec_cmol")
+  if (!anyNA(c(v, t))) return(list(value = v * t / 100, source = "v_times_t"))
+  list(value = NA_real_, source = NA_character_)
+}
+
 # ---- Carater eutrico (subordem-diagnostic; pH alto + S alto) --------------
 
 #' Carater eutrico (SiBCS Cap 1, p 35)
@@ -407,16 +428,15 @@ carater_eutrico <- function(pedon, min_pH = 5.7, min_s = 2.0) {
   passing <- integer(0); missing <- character(0); details <- list()
   for (i in seq_len(nrow(h))) {
     pH <- h$ph_h2o[i]
-    s  <- (h$ca_cmol[i] %||% NA_real_) +
-            (h$mg_cmol[i] %||% NA_real_) +
-            (h$k_cmol[i]  %||% NA_real_) +
-            (h$na_cmol[i] %||% NA_real_)
+    sb <- .sibcs_sum_bases(h, i)
+    s  <- sb$value
     if (is.na(pH) || is.na(s)) {
       missing <- c(missing, c("ph_h2o", "ca_cmol")[c(is.na(pH), is.na(s))])
       next
     }
     layer_pass <- pH >= min_pH && s >= min_s
     details[[as.character(i)]] <- list(idx = i, ph_h2o = pH, s_cmol = s,
+                                        s_source = sb$source,
                                         passed = layer_pass)
     if (layer_pass) passing <- c(passing, i)
   }
@@ -476,33 +496,51 @@ carater_plintico <- function(pedon, min_plinthite_pct = 5,
 }
 
 #' Carater redoxico (SiBCS Cap 1, p 36-37): feicoes redoximorficas
-#' em quantidade pelo menos comum, dentro da secao de controle.
+#' dentro da secao de controle, mosqueados no minimo comuns e distintos,
+#' difusos somente quando abundantes.
 #' \code{epirredoxico} se dentro de 50 cm; \code{endorredoxico} se
 #' 50-150 cm.
+#'
+#' Since v0.9.448 (audit B23) the contrast of the mottles is read: a layer
+#' holds with mottles of \code{min_redox_pct} or more that are distinct or
+#' prominent, or with abundant mottles (more than 20 \%) of any contrast. The
+#' mottles are a field observation, absent where not recorded (v0.9.445);
+#' their contrast, where the mottles are recorded and not abundant, is a
+#' property of what was observed and stays undecided when not recorded, as
+#' a colour does.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @param min_redox_pct Numeric threshold or option (see Details).
 #' @param max_top_cm Numeric threshold or option (see Details).
+#' @param abundant_pct The volume above which the mottles are abundant.
 #' @noRd
-carater_redoxico <- function(pedon, min_redox_pct = 5, max_top_cm = 150) {
+carater_redoxico <- function(pedon, min_redox_pct = 5, max_top_cm = 150,
+                             abundant_pct = 20) {
   h <- pedon$horizons
   layers_in_section <- which(!is.na(h$top_cm) & h$top_cm <= max_top_cm)
-  test <- test_numeric_above(h, "redoximorphic_features_pct",
-                                threshold = min_redox_pct,
-                                candidate_layers = layers_in_section)
-  # redox features are a field observation: not recorded, absent
-  # (v0.9.445, audit G2/B21)
-  test$passed <- isTRUE(test$passed)
-  test$missing <- character(0)
-  position <- if (length(test$layers) > 0L &&
-                    any(h$top_cm[test$layers] <= 50, na.rm = TRUE))
-                "epirredoxico" else if (length(test$layers) > 0L)
+  rx <- h$redoximorphic_features_pct
+  ct <- .field_term(h$mottle_contrast %||% rep(NA_character_, nrow(h)))
+  holds <- vapply(layers_in_section, function(i) {
+    if (is.na(rx[i]) || rx[i] < min_redox_pct) return(FALSE)
+    if (rx[i] > abundant_pct) return(TRUE)
+    if (is.na(ct[i]) || !nzchar(ct[i])) return(NA)
+    grepl("distinct|prominent|distint|proemin", ct[i])
+  }, logical(1))
+  layers <- layers_in_section[holds %in% TRUE]
+  undecided <- layers_in_section[is.na(holds)]
+  passed <- if (length(layers)) TRUE else if (length(undecided)) NA else FALSE
+  position <- if (length(layers) > 0L &&
+                    any(h$top_cm[layers] <= 50, na.rm = TRUE))
+                "epirredoxico" else if (length(layers) > 0L)
                 "endorredoxico" else NA_character_
   DiagnosticResult$new(
-    name = "carater_redoxico", passed = test$passed,
-    layers = test$layers,
-    evidence = list(redox = test, position = position),
-    missing = test$missing,
-    reference = "Embrapa (2018), SiBCS 5a ed., Cap 1, p. 36"
+    name = "carater_redoxico", passed = passed,
+    layers = layers,
+    evidence = list(redox_pct = rx[layers_in_section],
+                    mottle_contrast = ct[layers_in_section],
+                    holds = holds, layers_in_section = layers_in_section,
+                    position = position),
+    missing = if (is.na(passed)) "mottle_contrast" else character(0),
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 1, pp. 36-37"
   )
 }
 
@@ -2714,12 +2752,11 @@ carater_luvissolico <- function(pedon,
   evaluated <- 0L
   for (i in b_layers) {
     cec <- h$cec_cmol[i]; clay <- h$clay_pct[i]
-    ca <- h$ca_cmol[i]; mg <- h$mg_cmol[i]
-    k  <- h$k_cmol[i];  na_ <- h$na_cmol[i]
     ta <- if (!is.na(cec) && !is.na(clay) && clay > 0)
             cec * 100 / clay else NA_real_
-    s_total <- sum(c(ca, mg, k, na_), na.rm = TRUE)
-    if (all(is.na(c(ca, mg, k, na_)))) s_total <- NA_real_
+    # v0.9.448: the sum of bases of .sibcs_sum_bases(); until v0.9.447 the
+    # cations recorded were summed and the others taken as zero (audit L4)
+    s_total <- .sibcs_sum_bases(h, i)$value
     if (is.na(ta)) { missing <- c(missing, "cec_cmol", "clay_pct"); next }
     if (is.na(s_total)) {
       missing <- c(missing, "ca_cmol", "mg_cmol", "k_cmol", "na_cmol")

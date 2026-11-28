@@ -1160,6 +1160,15 @@
           },
           "carbonate_form_not_soft": {
             "type": ["string", "null"]
+          },
+          "ca_mg_cmol": {
+            "type": ["number", "null"]
+          },
+          "sum_bases_cmol": {
+            "type": ["number", "null"]
+          },
+          "cobbles_stones_wt_pct": {
+            "type": ["number", "null"]
           }
         },
         "additionalProperties": false

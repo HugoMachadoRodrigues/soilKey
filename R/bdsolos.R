@@ -87,14 +87,33 @@
   # (7.5 cm) is read from the first.
   boundary_distinctness = "(^transicao.*nitidez)",
   boundary_topography   = "(^transicao.*topografia)",
-  consistence_dry   = "(consistencia_seco|consistencia_seca|grau_de_consistencia_seca)",
+  # v0.9.448: the consistence, dry ("Grau de Consistencia - Seca") and moist
+  # ("- Umida"), in the classes of the schema (rupture_resistance, the dry
+  # consistence, and consistence_moist): "Muito dura" is "very hard",
+  # "Friavel" is "friable", and a range ("Dura a muito dura") is read by its
+  # lower end, as a minimum is (.bdsolos_consistence()). Until v0.9.447 the
+  # dry consistence went to a column the schema does not have and the moist
+  # one stayed in Portuguese, so that no test read either (audit L3).
+  rupture_resistance = "(consistencia_seco|consistencia_seca|grau_de_consistencia_seca)",
   consistence_moist = "(consistencia_umido|consistencia_umida|grau_de_consistencia_umida)",
+  # v0.9.448: the second and third structure of the horizon ("Grau de
+  # Desenvolvimento / Tamanho / Forma - 2a and 3a ocorrencia"), read with the
+  # first (.bdsolos_structure_occurrences(), audit L5).
+  structure_grade_2_raw = "(^grau_de_desenvolvimento_2)",
+  structure_grade_3_raw = "(^grau_de_desenvolvimento_3)",
+  structure_size_2_raw  = "(^tamanho_2)",
+  structure_size_3_raw  = "(^tamanho_3)",
+  structure_type_2_raw  = "(^forma_2)",
+  structure_type_3_raw  = "(^forma_3)",
   # ---- texture (BDsolos g/kg -> soilKey %)
   # Full BDsolos: "Composicao Granulometrica da terra fina - Argila (g/Kg)"
   clay_pct          = "(composicao_granulometrica_da_terra_fina_argila|^argila_g_kg|^argila$|argila_total)",
   silt_pct          = "(composicao_granulometrica_da_terra_fina_silte|^silte_g_kg|^silte$|silte_total)",
   sand_pct          = "(composicao_granulometrica_da_terra_fina_areia_total|^areia_total$|^areia_g_kg|^areia$)",
   coarse_fragments_pct = "(cascalho|^cf$|coarse_frag|fracoes_da_amostra_total_cascalho)",
+  # v0.9.448: "Fracoes da amostra total - Calhaus (g/Kg)", the fragments of 2
+  # to 20 cm, a mass fraction of the whole sample, converted to % (audit L9).
+  cobbles_stones_wt_pct = "(fracoes_da_amostra_total_calhaus)",
   # ---- acidity ----
   ph_h2o            = "(^ph_h2o$|ph_em_agua|ph_agua|^ph_water)",
   ph_kcl            = "(^ph_kcl$|ph_em_kcl)",
@@ -108,11 +127,25 @@
   k_cmol            = "(complexo_sortivo_potassio|k_troc|potassio_trocavel|^k$)",
   na_cmol           = "(complexo_sortivo_sodio|na_troc|sodio_trocavel|^na$)",
   al_cmol           = "(complexo_sortivo_aluminio_trocavel|al_troc|aluminio_trocavel|^al$)",
+  # v0.9.448: "Complexo Sortivo - Ca + Mg", where the survey determined the
+  # two together, and "- Valor S", the sum of bases the laboratory reports
+  # (audit L4). Neither fills ca_cmol or mg_cmol.
+  ca_mg_cmol        = "(^complexo_sortivo_ca_mg$)",
+  sum_bases_cmol    = "(^complexo_sortivo_valor_s)",
   cec_cmol          = "(complexo_sortivo_valor_t|^cec$|^ctc$|capacidade_troca_cationica)",
   bs_pct            = "(complexo_sortivo_valor_v|^v$|saturacao_bases|sat_bases|^bs$)",
   al_sat_pct        = "(complexo_sortivo_saturacao_por_aluminio|saturacao_aluminio|sat_aluminio|^m$)",
+  # v0.9.448: "Equivalente de Carbonato de Calcio" is in g/kg, though its
+  # header names no unit (values up to 930); converted to % (audit L1).
   caco3_pct         = "(equivalente_de_carbonato_de_calcio|caco3|carbonato_calcio)",
+  # v0.9.448: "Fosforo assimilavel (mg/kg)" is read with its decimal comma
+  # and a value below the limit of detection ("<1") as the limit; until
+  # v0.9.447 a single "<1" in a state file made the whole column text, and
+  # its decimal values were lost (audit L8).
   p_mehlich3_mg_kg  = "(fosforo_assimilavel|p_assim|^p$|p_mehlich)",
+  # v0.9.448: "Condutividade Eletrica" (dS/m), which the caracter salino and
+  # salico read; not read until v0.9.447 (audit L2).
+  ec_dS_m           = "(^condutividade_eletrica$)",
   # ---- physics ----
   bulk_density_g_cm3 = "(densidade_solo_aparente|densidade_solo|densidade_aparente|^ds$|^bd$)",
   # ---- iron / aluminium oxides ----
@@ -138,6 +171,10 @@
   # .bdsolos_mosqueado_to_pct(). Used by gleyic_properties / glei_horizon
   # to fire Gleissolos diagnostics on perfis hidromorficos.
   mottles_quantity_ord = "(mosqueado_quantidade|qtd_mosqueado|mosq_qtd)",
+  # v0.9.448: "Mosqueado - Contraste" (Difuso / Distinto / Proeminente), one
+  # entry per mottle, in the classes of the schema (faint / distinct /
+  # prominent; .bdsolos_mottle_contrast(), audit B23).
+  mottle_contrast      = "(^mosqueado_contraste$)",
   # ---- v0.9.235: the colours of a variegated horizon and of the mottles
   # ("Variegado - Matiz / Valor / Croma", "Mosqueado - Matiz / Valor /
   # Croma"). A cell lists one entry per colour, separated by ":" ("10YR:5YR",
@@ -171,27 +208,159 @@
 #'   ausente / empty / NA \tab 0 pct      \tab NA (missing) \cr
 #' }
 #'
+#' The export lists one entry per mottle, separated by ":" ("Comum:Pouca");
+#' the horizon has the largest of them. Since v0.9.448 a range ("Pouca a
+#' comum") is read by its lower end, as a minimum is (decision of 12 October
+#' 2026, audit L6); until then it was read by its upper term.
+#'
 #' @param x Character vector of mottle-quantity ordinal labels.
 #' @return Numeric vector of representative percent values (NA for
 #'         empty / unknown labels).
 #' @noRd
 .bdsolos_mosqueado_to_pct <- function(x) {
   if (length(x) == 0L) return(numeric(0))
-  s <- tolower(trimws(as.character(x)))
-  s <- gsub("[\u00C1\u00C0\u00C2\u00C3\u00E1\u00E0\u00E2\u00E3]", "a", s)
-  s <- gsub("[\u00C9\u00CA\u00E9\u00EA]", "e", s)
-  s <- gsub("[\u00CD\u00ED]", "i", s)
-  s <- gsub("[\u00D3\u00D4\u00D5\u00F3\u00F4\u00F5]", "o", s)
-  s <- gsub("[\u00DA\u00FA]", "u", s)
-  out <- rep(NA_real_, length(s))
-  out[grepl("\\babunda", s)] <- 30
-  out[grepl("\\bcomu",   s) & is.na(out)] <- 10
-  out[grepl("\\bpouc",   s) & is.na(out)] <-  1
-  # Ausente / vazio / NA -> NA (NOT 0): a missing observation is not
-  # the same as a confirmed-absent observation. The gleyic test
-  # interprets NA as "no information" and falls through to the next
-  # gleyic-evidence path (Munsell hue, v0.9.61).
-  out
+  pct <- c(1, 10, 30)
+  vapply(.bdsolos_entries(x), function(e) {
+    k <- .bdsolos_ordinal(e, c("^pouc", "^comu", "^abunda"))
+    # Ausente / vazio / NA -> NA (NOT 0): a missing observation is not
+    # the same as a confirmed-absent observation.
+    if (all(is.na(k))) NA_real_ else pct[max(k, na.rm = TRUE)]
+  }, numeric(1))
+}
+
+
+#' The entries of a BDsolos cell that lists one per mottle or per occurrence,
+#' separated by ":", each read by the lower end of its range ("Pouca a comum"
+#' is "pouca"), unaccented and in lower case. A list per element of `x`
+#' (character(0) for NA or an empty cell).
+#' @noRd
+.bdsolos_entries <- function(x) {
+  lapply(as.character(x), function(v) {
+    if (is.na(v) || !nzchar(trimws(v))) return(character(0))
+    e <- .field_term(strsplit(v, ":", fixed = TRUE)[[1]])
+    e <- trimws(sub("\\s+a\\s+.*$", "", e))
+    e[nzchar(e)]
+  })
+}
+
+
+#' The rank of each term in an ordered set of patterns (the first that
+#' matches; NA when none does).
+#' @noRd
+.bdsolos_ordinal <- function(x, patterns) {
+  vapply(x, function(v) {
+    k <- which(vapply(patterns, function(p) grepl(p, v), logical(1)))
+    if (length(k)) k[length(k)] else NA_integer_
+  }, integer(1), USE.NAMES = FALSE)
+}
+
+
+#' The contrast of the mottles of a horizon, in the classes of the schema
+#' (v0.9.448, audit B23): "Difuso" faint, "Distinto" distinct, "Proeminente"
+#' prominent; one entry per mottle, as the export lists them, separated by
+#' "; " ("distinct; faint"), each read by the lower end of a range ("Distinto
+#' a proeminente" is distinct). NA when none is recorded.
+#' @noRd
+.bdsolos_mottle_contrast <- function(x) {
+  cls <- c("faint", "distinct", "prominent")
+  vapply(.bdsolos_entries(x), function(e) {
+    k <- .bdsolos_ordinal(e, c("^difus", "^distint", "^proemin"))
+    k <- k[!is.na(k)]
+    if (length(k)) paste(cls[k], collapse = "; ") else NA_character_
+  }, character(1))
+}
+
+
+#' The consistence of a horizon, dry or moist, in the classes of the schema
+#' (v0.9.448, audit L3). Dry ("Grau de Consistencia - Seca"): solta loose,
+#' macia soft, ligeiramente dura slightly hard, dura hard, muito dura very
+#' hard, extremamente dura extremely hard; it goes to rupture_resistance.
+#' Moist ("- Umida"): solta loose, muito friavel very friable, friavel
+#' friable, firme firm, muito firme very firm, extremamente firme extremely
+#' firm. A range is read by its weaker class, whichever term the survey wrote
+#' first ("Dura a muito dura" is hard, "Firme a friavel" friable), as a
+#' minimum is read. A term the table does not have gives NA.
+#' @noRd
+.bdsolos_consistence <- function(x, state = c("dry", "moist")) {
+  state <- match.arg(state)
+  if (state == "dry") {
+    cls <- c("loose", "soft", "slightly hard", "hard", "very hard", "extremely hard")
+    pat <- c("^solt", "^maci", "^ligeiramente dur", "^dur", "^muito dur", "^extremamente dur")
+  } else {
+    cls <- c("loose", "very friable", "friable", "firm", "very firm", "extremely firm")
+    pat <- c("^solt", "^muito friave", "^friave", "^firm", "^muito firm", "^extremamente firm")
+  }
+  vapply(as.character(x), function(v) {
+    if (is.na(v) || !nzchar(trimws(v))) return(NA_character_)
+    terms <- trimws(strsplit(.field_term(v), "\\s+a\\s+")[[1]])
+    k <- .bdsolos_ordinal(terms, pat)
+    if (any(is.na(k))) NA_character_ else cls[min(k)]
+  }, character(1), USE.NAMES = FALSE)
+}
+
+
+#' A number as the BDsolos export types it (v0.9.448, audit L8): a decimal
+#' comma ("45,3") and a value below the limit of detection ("<1", "< 4,6",
+#' read as the limit, an upper bound); anything else that is not a number
+#' gives NA.
+#' @noRd
+.bdsolos_number <- function(x) {
+  if (is.numeric(x)) return(as.numeric(x))
+  v <- gsub(",", ".", trimws(as.character(x)), fixed = TRUE)
+  v <- sub("^<\\s*", "", v)
+  suppressWarnings(as.numeric(v))
+}
+
+
+#' The structure of a horizon read from the three occurrences of the export
+#' (v0.9.448, audit L5). The SiBCS tests of the B (nitico, textural,
+#' incipiente, the caracter argiluvico) ask for a blocky or prismatic
+#' structure, and a B described "granular e blocos subangulares" has one. In
+#' a B horizon (`designation`), where the first occurrence is not blocky,
+#' prismatic, columnar, wedge-shaped or parallelepipedic and a later one is,
+#' that occurrence (its form, grade and size together) is the structure of
+#' the horizon; elsewhere, and in the other layers, the first stays (the A
+#' chernozemico and the B latossolico read a granular structure as well).
+#' Returns the three columns.
+#' @noRd
+.bdsolos_structure_occurrences <- function(type, grade, size, raw,
+                                           designation = NULL) {
+  n <- length(type)
+  d <- if (is.null(designation)) rep(NA_character_, n) else as.character(designation)
+  in_b <- !is.na(d) & grepl("^B", .desg_master(d))
+  blocky <- function(x) !is.na(x) &
+    grepl("bloc|prism|colun|cuneif|paralelep", .field_term(x))
+  for (k in c("2", "3")) {
+    tk <- raw[[paste0("structure_type_", k, "_raw")]]
+    if (is.null(tk)) next
+    tk <- as.character(tk)
+    i <- in_b & !blocky(type) & blocky(tk)
+    if (!any(i)) next
+    gk <- raw[[paste0("structure_grade_", k, "_raw")]]
+    zk <- raw[[paste0("structure_size_", k, "_raw")]]
+    type[i]  <- tk[i]
+    grade[i] <- if (is.null(gk)) NA_character_ else as.character(gk)[i]
+    size[i]  <- if (is.null(zk)) NA_character_ else as.character(zk)[i]
+  }
+  list(type = type, grade = grade, size = size)
+}
+
+
+#' Litter layers measured upward from the mineral surface (v0.9.448, audit
+#' L7, reading R35 a): an O written "3-0" (top 3, bottom 0) lies from -3 to 0
+#' cm, the mineral surface staying at zero, and one written "5-3" from -5 to
+#' -3. A layer is read so when its top depth is greater than its bottom
+#' depth and its designation is that of a litter layer (O, or the 0 and A0 /
+#' Ao some surveys write); other inverted depths ("BC 153-0", typing errors)
+#' are left as they are.
+#' @noRd
+.bdsolos_upward_layers <- function(top, bottom, designation) {
+  d <- if (is.null(designation)) rep(NA_character_, length(top)) else as.character(designation)
+  up <- !is.na(top) & !is.na(bottom) & top > bottom &
+    !is.na(d) & grepl("^(O|0|A0|Ao)", trimws(d))
+  top[up] <- -top[up]
+  bottom[up] <- -bottom[up]
+  list(top = top, bottom = bottom)
 }
 
 
@@ -531,6 +700,33 @@ inspect_bdsolos_csv <- function(path, sep = NULL) {
 #' national export are extra samples; \code{\link{benchmark_bdsolos}}
 #' reports the kinds apart.
 #'
+#' Columns read since v0.9.448 (SiBCS audit L1 to L9, B23):
+#' \itemize{
+#'   \item \code{"Equivalente de Carbonato de Calcio"} and \code{"Fracoes da
+#'         Amostra Total - Calhaus (g/Kg)"}, both in g/kg, go to
+#'         \code{caco3_pct} and \code{cobbles_stones_wt_pct} in \%; the CaCO3
+#'         was stored unconverted until v0.9.447.
+#'   \item \code{"Condutividade Eletrica"} (dS/m) goes to \code{ec_dS_m}.
+#'   \item \code{"Complexo Sortivo - Ca + Mg"} and \code{"- Valor S"} go to
+#'         \code{ca_mg_cmol} and \code{sum_bases_cmol}; \code{ca_cmol} and
+#'         \code{mg_cmol} keep only what the survey gave apart.
+#'   \item The consistence, dry and moist, is put in the classes of the
+#'         schema (\code{rupture_resistance}, \code{consistence_moist}:
+#'         "Muito dura" is "very hard", "Friavel" "friable"), a range by its
+#'         weaker class.
+#'   \item The second and third structure: where the first is not blocky,
+#'         prismatic, columnar, wedge-shaped or parallelepipedic and a later
+#'         one is, that one (form, grade and size) is the structure of the
+#'         horizon.
+#'   \item The contrast of the mottles goes to \code{mottle_contrast}
+#'         ("faint", "distinct", "prominent", one per mottle, separated by
+#'         "; "); the amount of the mottles reads a range by its lower end.
+#'   \item The phosphorus keeps its decimal commas, and a value below the
+#'         limit of detection ("<1") is read as the limit.
+#'   \item A litter layer measured upward ("O1 3-0") lies above the mineral
+#'         surface, from -3 to 0 cm.
+#' }
+#'
 #' Profile-id columns are auto-detected: looks for any column whose
 #' normalised name matches
 #' \code{"id_perfil|profile_id|cod_perfil|^perfil$|sample_id|^id$"};
@@ -749,6 +945,7 @@ load_bdsolos_csv <- function(path, sep = NULL, verbose = TRUE) {
     # v0.9.235: the three cells of the variegated colours, and of the mottle
     # colours, are joined after the loop.
     if (grepl("^(variegated|mottle)_(hue|value|chroma)_raw$", sk) ||
+          grepl("^structure_(type|grade|size)_[23]_raw$", sk) ||
           identical(sk, "description_raw")) {
       colour_raw[[sk]] <- val
       next
@@ -762,9 +959,18 @@ load_bdsolos_csv <- function(path, sep = NULL, verbose = TRUE) {
         .bdsolos_mosqueado_to_pct(val)
       next
     }
+    if (identical(sk, "mottle_contrast")) {
+      hz_list[["mottle_contrast"]] <- .bdsolos_mottle_contrast(val)
+      next
+    }
+    if (sk %in% c("rupture_resistance", "consistence_moist")) {
+      hz_list[[sk]] <- .bdsolos_consistence(
+        val, if (sk == "rupture_resistance") "dry" else "moist")
+      next
+    }
     type_target <- spec[[sk]] %||% "character"
     if (type_target == "numeric") {
-      val <- suppressWarnings(as.numeric(val))
+      val <- .bdsolos_number(val)
       # BDsolos canonical columns are always g/kg for texture + OC.
       # Detect the source name to decide unit conversion deterministically.
       raw_norm <- .bdsolos_norm(raw)
@@ -797,6 +1003,16 @@ load_bdsolos_csv <- function(path, sep = NULL, verbose = TRUE) {
       if (sk == "coarse_fragments_pct" && grepl("g_kg", raw_norm)) {
         val <- val / 10  # g/kg -> %
       }
+      # v0.9.448: the calhaus (g/kg) and the CaCO3 equivalent (g/kg, with no
+      # unit in the header) are mass fractions too (audit L9, L1).
+      if (sk == "cobbles_stones_wt_pct" && grepl("g_kg", raw_norm)) {
+        val <- val / 10  # g/kg -> %
+      }
+      if (sk == "caco3_pct" && grepl("^equivalente_de_carbonato_de_calcio", raw_norm)) {
+        val <- val / 10  # g/kg -> %
+      }
+      # v0.9.448: a negative phosphorus is no determination (audit L8)
+      if (sk == "p_mehlich3_mg_kg") val[!is.na(val) & val < 0] <- NA_real_
     } else if (type_target == "integer") {
       val <- suppressWarnings(as.integer(val))
     } else if (type_target == "character") {
@@ -810,6 +1026,25 @@ load_bdsolos_csv <- function(path, sep = NULL, verbose = TRUE) {
       val <- as.logical(val)
     }
     hz_list[[sk]] <- val
+  }
+  # v0.9.448: the second and third structure (audit L5)
+  if (any(grepl("^structure_type_[23]_raw$", names(colour_raw)))) {
+    nr <- nrow(rows)
+    st <- .bdsolos_structure_occurrences(
+      hz_list[["structure_type"]]  %||% rep(NA_character_, nr),
+      hz_list[["structure_grade"]] %||% rep(NA_character_, nr),
+      hz_list[["structure_size"]]  %||% rep(NA_character_, nr),
+      colour_raw, hz_list[["designation"]])
+    hz_list[["structure_type"]]  <- st$type
+    hz_list[["structure_grade"]] <- st$grade
+    hz_list[["structure_size"]]  <- st$size
+  }
+  # v0.9.448: litter layers measured upward (audit L7, reading R35 a)
+  if (!is.null(hz_list[["top_cm"]]) && !is.null(hz_list[["bottom_cm"]])) {
+    ud <- .bdsolos_upward_layers(hz_list[["top_cm"]], hz_list[["bottom_cm"]],
+                                 hz_list[["designation"]])
+    hz_list[["top_cm"]] <- ud$top
+    hz_list[["bottom_cm"]] <- ud$bottom
   }
   if (!is.null(colour_raw$variegated_hue_raw)) {
     hz_list[["variegated_colors"]] <- .bdsolos_colour_list(
