@@ -14,6 +14,7 @@
 #   V  S + base saturation (NH4OAc) + moist and dry Munsell colour
 #   W  V + structure (type, grade, size) and consistence (rupture, moist)
 #   X  W + clay films
+#   Y  X + exchangeable Na + lab designations (with designation inference)
 #
 # "Oracle" regimes are read off the pedologist's own classification, so they
 # bound from above what a perfect climate-derived regime could add. They are
@@ -152,6 +153,9 @@ STRUCT_COLS <- c("structure_type", "structure_grade", "structure_size",
 # Scenario X adds to W the clay films of NASIS (argillic and kandic tests).
 FILM_COLS <- c("clay_films_amount", "clay_films_strength", "clay_films_pct",
                "argillans", "argillans_pct")
+# Scenario Y adds to X the exchangeable Na (lab; natric tests) and the lab
+# horizon designations, read with designation inference as in U.
+NA_COLS <- c("na_cmol", "esp_pct")
 
 add_solus_extra <- function(peds) {
   con <- DBI::dbConnect(RSQLite::SQLite(), GPKG); on.exit(DBI::dbDisconnect(con))
@@ -278,14 +282,16 @@ if (!is.null(scen$H)) {
   scen$V <- list(src = "solus_bscol", morph = FALSE, smr = "clim_hg", str = "clim")
   scen$W <- list(src = "solus_bscol_struct", morph = FALSE, smr = "clim_hg", str = "clim")
   scen$X <- list(src = "solus_bscol_struct_films", morph = FALSE, smr = "clim_hg", str = "clim")
+  scen$Y <- list(src = "solus_films_na_desg", morph = TRUE, smr = "clim_hg", str = "clim")
 }
 build_src <- function(name) {
   ex <- add_solus_extra(pan$nasis)
-  Map(function(p, e) to_solus(p, e, keep_desg = name == "solus_desg",
+  Map(function(p, e) to_solus(p, e, keep_desg = name %in% c("solus_desg", "solus_films_na_desg"),
                               slices = name == "solus_slice",
                               add_cols = switch(name, solus_bscol = BSCOL_COLS,
                                 solus_bscol_struct = c(BSCOL_COLS, STRUCT_COLS),
-                                solus_bscol_struct_films = c(BSCOL_COLS, STRUCT_COLS, FILM_COLS))),
+                                solus_bscol_struct_films = c(BSCOL_COLS, STRUCT_COLS, FILM_COLS),
+                                solus_films_na_desg = c(BSCOL_COLS, STRUCT_COLS, FILM_COLS, NA_COLS))),
       pan$nasis, ex)
 }
 pick_regime <- function(flag, oracle, climv, i) {
