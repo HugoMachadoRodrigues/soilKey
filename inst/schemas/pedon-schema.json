@@ -1169,6 +1169,9 @@
           },
           "cobbles_stones_wt_pct": {
             "type": ["number", "null"]
+          },
+          "p_mehlich1_mg_kg": {
+            "type": ["number", "null"]
           }
         },
         "additionalProperties": false

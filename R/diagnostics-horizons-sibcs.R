@@ -189,21 +189,7 @@ horizonte_A_chernozemico <- function(pedon,
   # v0.9.107: the chernic A may be split across stacked A horizons (A1/A2/...);
   # take the CONTIGUOUS run of A-master horizons from the surface so the
   # thickness test aggregates the whole chernic A, not just the topmost slice.
-  ord <- order(h$top_cm, na.last = NA)
-  candidates <- integer(0); prev_bot <- 0
-  for (i in ord) {
-    if (is.na(h$top_cm[i])) next
-    is_A <- grepl("^[0-9]*A", .desg_master(h$designation, site = pedon$site)[i] %||% "")
-    if (length(candidates) == 0L) {
-      if (h$top_cm[i] <= 5 && is_A) {
-        candidates <- i
-        prev_bot <- h$bottom_cm[i] %||% h$top_cm[i]
-      }
-    } else if (is_A && h$top_cm[i] <= prev_bot + 1) {
-      candidates <- c(candidates, i)
-      prev_bot <- h$bottom_cm[i] %||% prev_bot
-    } else break
-  }
+  candidates <- .sibcs_surface_a(h, site = pedon$site)
   if (length(candidates) == 0L) {
     return(DiagnosticResult$new(
       name = "horizonte_A_chernozemico",
@@ -213,6 +199,12 @@ horizonte_A_chernozemico <- function(pedon,
       reference = "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 50"
     ))
   }
+  # v0.9.450 (audit A5): an A with 400 g/kg or more of CaCO3 equivalent has
+  # the moist value up to 5, no dry value asked, and 25 g/kg of organic
+  # carbon or more in the upper 18 cm in place of 6 g/kg (items b and d,
+  # p. 50). A CaCO3 not determined is no carbonate (v0.9.445).
+  caco3 <- h$caco3_pct %||% rep(NA_real_, nrow(h))
+  oc_18 <- .sibcs_mean_over(h, "oc_pct", 0, 18)
   # v0.9.445 (audit G2/A4, reading R7 a): each sub-horizon is three-valued.
   # A carbon or V not measured, a moist or dry colour or a structure grade
   # not recorded leaves it undecided (until then the colour and the grade
@@ -223,11 +215,16 @@ horizonte_A_chernozemico <- function(pedon,
     i <- candidates[k]
     oc <- h$oc_pct[i]; v <- h$bs_pct[i]
     grade <- h$structure_grade[i] %||% NA_character_
-    c_oc  <- if (is.na(oc)) NA else oc * 10 >= min_oc_g_kg
+    carbonatic <- !is.na(caco3[i]) && caco3[i] >= 40
+    c_oc  <- if (carbonatic) { if (is.na(oc_18)) NA else oc_18 * 10 >= 25 }
+             else if (is.na(oc)) NA else oc * 10 >= min_oc_g_kg
     c_v   <- if (is.na(v)) NA else v >= min_v_pct
-    color_ok <- .and3(le(h$munsell_value_moist[i], max_value_moist),
-                      le(h$munsell_chroma_moist[i], max_chroma_moist),
-                      le(h$munsell_value_dry[i], max_value_dry))
+    color_ok <- if (carbonatic)
+                  .and3(le(h$munsell_value_moist[i], 5),
+                        le(h$munsell_chroma_moist[i], max_chroma_moist))
+                else .and3(le(h$munsell_value_moist[i], max_value_moist),
+                           le(h$munsell_chroma_moist[i], max_chroma_moist),
+                           le(h$munsell_value_dry[i], max_value_dry))
     # v0.9.136: SiBCS Cap 2 p.50 (criterion a) requires structure of grade
     # "predominantemente moderado ou forte"
     struct_ok <- if (.field_unrecorded(grade)) NA
@@ -238,60 +235,101 @@ horizonte_A_chernozemico <- function(pedon,
         is.na(h$munsell_chroma_moist[i])
       missing <- c(missing, c("oc_pct", "bs_pct", "munsell_moist",
                               "munsell_value_dry", "structure_grade")[
-        c(is.na(c_oc), is.na(c_v), moist_na, is.na(h$munsell_value_dry[i]),
-          is.na(struct_ok))])
+        c(is.na(c_oc), is.na(c_v), moist_na,
+          !carbonatic && is.na(h$munsell_value_dry[i]), is.na(struct_ok))])
     }
     details[[as.character(i)]] <- list(
       idx = i, oc_g_kg = oc * 10, bs_pct = v, color_ok = color_ok,
-      struct_ok = struct_ok, passed = state[k]
+      struct_ok = struct_ok, carbonatic = carbonatic, passed = state[k]
     )
   }
   passing  <- candidates[state %in% TRUE]
   possible <- candidates[!(state %in% FALSE)]
   # v0.9.136: SiBCS Cap 2 p.51 (criterion e) makes the minimum thickness
-  # conditional on solum depth and lithic contact, not a flat 18 cm:
-  #   - >= 10 cm if the A sits directly over a lithic / lithic-fragmentary
-  #     contact (no B horizon);
-  #   - >= 18 cm AND > 1/3 of the solum (A+B), when the solum < 75 cm;
-  #   - >= 25 cm, when the solum >= 75 cm.
-  # min_thickness_cm (default 18) is retained as the fallback used only when
-  # the solum depth cannot be established (no designation / bottom data).
-  desig_all <- .desg_master(h$designation %||% rep(NA_character_, nrow(h)), site = pedon$site)
-  is_B    <- !is.na(desig_all) & grepl("^[0-9]*B", desig_all)
-  is_rock <- !is.na(desig_all) & grepl("^[0-9]*(R|Cr|Cd)", desig_all)
-  if (any(is_B)) {
-    solum_cm <- suppressWarnings(max(h$bottom_cm[is_B], na.rm = TRUE))
-  } else {
-    nonrock <- which(!is_rock & !is.na(h$bottom_cm))
-    solum_cm <- if (length(nonrock))
-                  suppressWarnings(max(h$bottom_cm[nonrock], na.rm = TRUE))
-                else NA_real_
-  }
-  thick_of <- function(L) sum(h$bottom_cm[L] - h$top_cm[L], na.rm = TRUE)
-  over_rock_of <- function(L) {
-    a_bottom <- suppressWarnings(max(h$bottom_cm[L], na.rm = TRUE))
-    !any(is_B) && is.finite(a_bottom) &&
-      any(is_rock & !is.na(h$top_cm) & h$top_cm <= a_bottom + 1)
-  }
-  thick_ok <- function(L) {
-    if (length(L) == 0L) return(FALSE)
-    thickness <- thick_of(L)
-    if (over_rock_of(L)) thickness >= 10
-    else if (is.finite(solum_cm) && solum_cm >= 75) thickness >= 25
-    else if (is.finite(solum_cm)) thickness >= 18 && thickness > solum_cm / 3
-    else thickness >= min_thickness_cm
-  }
-  passed <- if (thick_ok(passing)) TRUE
-            else if (length(possible) > length(passing) && thick_ok(possible)) NA
+  # conditional on solum depth and lithic contact, not a flat 18 cm
+  # (.sibcs_a_thickness()).
+  tk <- function(L) .sibcs_a_thickness(h, L, site = pedon$site,
+                                       fallback_cm = min_thickness_cm)
+  passed <- if (isTRUE(tk(passing)$ok)) TRUE
+            else if (length(possible) > length(passing) && isTRUE(tk(possible)$ok)) NA
             else FALSE
+  tp <- tk(passing)
   DiagnosticResult$new(
     name = "horizonte_A_chernozemico",
     passed = passed, layers = if (isTRUE(passed)) passing else integer(0),
-    evidence = list(layers = details, thickness_cm = thick_of(passing),
-                     solum_cm = solum_cm, over_rock = over_rock_of(passing)),
+    evidence = list(layers = details, thickness_cm = tp$thickness_cm,
+                     solum_cm = tp$solum_cm, over_rock = tp$over_rock),
     missing = if (is.na(passed)) unique(missing) else character(0),
     reference = "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 50-51"
   )
+}
+
+
+#' The surface A of a profile (v0.9.450): the run of adjoining A
+#' sub-horizons from the surface, transitional AB, AC and AE included (their
+#' master is A), as the A chernozemico has read it since v0.9.107. The first
+#' starts within 5 cm of the zero of the description.
+#' @noRd
+.sibcs_surface_a <- function(h, site = NULL) {
+  dm <- .desg_master(h$designation %||% rep(NA_character_, nrow(h)), site = site)
+  ord <- order(h$top_cm, na.last = NA)
+  out <- integer(0); prev_bot <- 0
+  for (i in ord) {
+    is_A <- grepl("^[0-9]*A", dm[i] %||% "")
+    if (length(out) == 0L) {
+      if (h$top_cm[i] <= 5 && h$top_cm[i] >= 0 && is_A) {
+        out <- i
+        prev_bot <- h$bottom_cm[i] %||% h$top_cm[i]
+      }
+    } else if (is_A && h$top_cm[i] <= prev_bot + 1) {
+      out <- c(out, i)
+      prev_bot <- h$bottom_cm[i] %||% prev_bot
+    } else break
+  }
+  out
+}
+
+
+#' The thickness asked of the A chernozemico (item e, p. 51), which the A
+#' humico (item a) and the A proeminente share: 10 cm or more over a lithic
+#' contact; 18 cm and more than a third of the solum (A + B), or of A + C in
+#' a soil with no B, when that is under 75 cm; 25 cm when it is 75 cm or
+#' more. `fallback_cm` where the solum cannot be established. Returns
+#' whether the layers `L` meet it, with the figures.
+#' @noRd
+.sibcs_a_thickness <- function(h, L, site = NULL, fallback_cm = 18) {
+  dm <- .desg_master(h$designation %||% rep(NA_character_, nrow(h)), site = site)
+  is_B    <- !is.na(dm) & grepl("^[0-9]*B", dm)
+  is_rock <- !is.na(dm) & grepl("^[0-9]*(R|Cr|Cd)", dm)
+  solum_cm <- if (any(is_B)) suppressWarnings(max(h$bottom_cm[is_B], na.rm = TRUE)) else {
+    nonrock <- which(!is_rock & !is.na(h$bottom_cm))
+    if (length(nonrock)) suppressWarnings(max(h$bottom_cm[nonrock], na.rm = TRUE)) else NA_real_
+  }
+  if (length(L) == 0L)
+    return(list(ok = FALSE, thickness_cm = 0, solum_cm = solum_cm, over_rock = FALSE))
+  thickness <- sum(h$bottom_cm[L] - h$top_cm[L], na.rm = TRUE)
+  a_bottom <- suppressWarnings(max(h$bottom_cm[L], na.rm = TRUE))
+  over_rock <- !any(is_B) && is.finite(a_bottom) &&
+    any(is_rock & !is.na(h$top_cm) & h$top_cm <= a_bottom + 1)
+  ok <- if (over_rock) thickness >= 10
+        else if (is.finite(solum_cm) && solum_cm >= 75) thickness >= 25
+        else if (is.finite(solum_cm)) thickness >= 18 && thickness > solum_cm / 3
+        else thickness >= fallback_cm
+  list(ok = ok, thickness_cm = thickness, solum_cm = solum_cm, over_rock = over_rock)
+}
+
+
+#' The mean of a column over the depths `from` to `to` cm, weighted by the
+#' thickness of each layer inside them; NA when a layer inside them has no
+#' value or the depths are not all covered.
+#' @noRd
+.sibcs_mean_over <- function(h, col, from, to) {
+  x <- h[[col]]
+  if (is.null(x)) return(NA_real_)
+  w <- pmax(0, pmin(h$bottom_cm, to) - pmax(h$top_cm, from))
+  w[is.na(w)] <- 0
+  if (sum(w) < (to - from) - 1e-6 || anyNA(x[w > 0])) return(NA_real_)
+  sum(x[w > 0] * w[w > 0]) / sum(w)
 }
 
 
@@ -300,93 +338,85 @@ horizonte_A_chernozemico <- function(pedon,
 #' Horizonte A com cor moderadamente escura (value/chroma <= 4),
 #' V < 65\%, e C organico total >= 60 + 0.1 * argila_media (g/kg).
 #' Espessura \\>= a do A chernozemico.
+#'
+#' Since v0.9.450 (audit A1 to A3, reading R8 a) the A is the run of its
+#' sub-horizons from the surface, AB, AC and AE included
+#' (\code{.sibcs_surface_a()}): the carbon of each times its thickness is
+#' summed and the clay is their weighted mean, as the worked example of
+#' Tabela 1 sums A1, A2 and AB (pp. 51-52); until v0.9.449 only the layers
+#' starting within 5 cm were read. The thickness is that of the A
+#' chernozemico (item a; \code{.sibcs_a_thickness()}), not a flat 18 cm; and
+#' the carbon, its weighted mean over the A, is below the 80 g/kg of the
+#' horizonte histico (item b).
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @param min_v_pct_max Numeric threshold or option (see Details).
-#' @param min_thickness_cm Numeric threshold or option (see Details).
+#' @param min_thickness_cm The thickness asked where the solum cannot be
+#'   established.
+#' @param max_oc_g_kg The histic minimum, below which the carbon must lie.
 #' @noRd
 horizonte_A_humico <- function(pedon, min_v_pct_max = 65,
-                                  min_thickness_cm = 18) {
+                                  min_thickness_cm = 18, max_oc_g_kg = 80) {
   h <- pedon$horizons
-  candidates <- which(!is.na(h$top_cm) & h$top_cm <= 5)
-  if (length(candidates) == 0L) {
-    return(DiagnosticResult$new(
-      name = "horizonte_A_humico",
-      passed = FALSE, layers = integer(0),
-      evidence = list(reason = "no surface candidate layer"),
-      missing = "top_cm",
-      reference = "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 51-52"
-    ))
-  }
-  # Walk through contiguous A layers; sum CO * espessura, mean argila.
-  a_layers <- candidates
-  for (k in seq_along(candidates)[-1]) {
-    if (candidates[k] - candidates[k - 1L] != 1L) {
-      a_layers <- candidates[seq_len(k - 1L)]
-      break
-    }
-    # Stop accumulating at a clear B horizon.
-    if (!is.na(h$designation[candidates[k]]) &&
-        grepl("^B", .desg_master(h$designation, site = pedon$site)[candidates[k]])) {
-      a_layers <- candidates[seq_len(k - 1L)]
-      break
-    }
-  }
+  ref <- "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 51-52"
+  a_layers <- .sibcs_surface_a(h, site = pedon$site)
   if (length(a_layers) == 0L) {
     return(DiagnosticResult$new(
       name = "horizonte_A_humico", passed = FALSE,
-      layers = integer(0), evidence = list(),
-      missing = character(0),
-      reference = "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 51-52"
+      layers = integer(0), evidence = list(reason = "no surface A"),
+      missing = character(0), reference = ref
     ))
   }
-  thickness_dm <- sum((h$bottom_cm[a_layers] - h$top_cm[a_layers]) / 10,
-                        na.rm = TRUE)
-  oc_g_kg <- h$oc_pct[a_layers] * 10
   espess_dm <- (h$bottom_cm[a_layers] - h$top_cm[a_layers]) / 10
-  argila_media <- weighted.mean(h$clay_pct[a_layers] * 10,
-                                 espess_dm, na.rm = TRUE)
-  oc_total <- sum(oc_g_kg * espess_dm, na.rm = TRUE)
+  oc_g_kg <- h$oc_pct[a_layers] * 10
+  clay_g_kg <- h$clay_pct[a_layers] * 10
+  argila_media <- if (anyNA(clay_g_kg) || anyNA(espess_dm)) NA_real_
+                  else sum(clay_g_kg * espess_dm) / sum(espess_dm)
+  oc_total <- sum(oc_g_kg * espess_dm)
   threshold <- 60 + 0.1 * argila_media
-  # v0.9.27: guard against all-NA bs_pct returning -Inf with warning.
+  oc_mean <- if (anyNA(oc_g_kg) || anyNA(espess_dm)) NA_real_
+             else sum(oc_g_kg * espess_dm) / sum(espess_dm)
   bs_vals <- h$bs_pct[a_layers]
   v_max <- if (any(!is.na(bs_vals))) max(bs_vals, na.rm = TRUE) else NA_real_
-  thickness_cm <- thickness_dm * 10
-  # v0.9.136: SiBCS Cap 2 p.51 opens the A humico definition with "valor e
-  # croma (cor do solo umido) iguais ou inferiores a 4". The prior code never
-  # checked colour, so an A meeting only the CO inequation could pass even if
-  # light-coloured. refine-when-present: an A sub-horizon carrying a RECORDED
-  # value/chroma (moist) > 4 disqualifies; absent colour (all NA) leaves the
-  # result byte-identical to the pre-v0.9.136 behaviour.
+  tk <- .sibcs_a_thickness(h, a_layers, site = pedon$site,
+                           fallback_cm = min_thickness_cm)
   vm_a <- h$munsell_value_moist[a_layers]
   cm_a <- h$munsell_chroma_moist[a_layers]
   # v0.9.445 (audit G2/A4): each condition is three-valued. A moist colour
-  # not recorded leaves the colour undecided (it passed); a carbon, clay or V
-  # not measured leaves its condition undecided (it failed), unless the
-  # recorded layers decide it.
+  # not recorded leaves the colour undecided; a carbon, clay or V not
+  # measured leaves its condition undecided, unless the recorded layers
+  # decide it.
   color_ok <- if (any(vm_a > 4 | cm_a > 4, na.rm = TRUE)) FALSE
               else if (anyNA(vm_a) || anyNA(cm_a)) NA else TRUE
-  oc_ok <- if (is.finite(threshold) && oc_total >= threshold) TRUE
-           else if (!is.finite(threshold) || anyNA(oc_g_kg)) NA else FALSE
+  # the carbon recorded may reach the threshold already; more can only add
+  oc_known <- sum(oc_g_kg * espess_dm, na.rm = TRUE)
+  oc_ok <- if (is.na(threshold)) NA
+           else if (oc_known >= threshold) TRUE
+           else if (anyNA(oc_g_kg) || anyNA(espess_dm)) NA else FALSE
+  oc_below_histic <- if (is.na(oc_mean)) NA else oc_mean < max_oc_g_kg
   v_ok <- if (any(bs_vals >= min_v_pct_max, na.rm = TRUE)) FALSE
           else if (anyNA(bs_vals)) NA else TRUE
-  passed <- .and3(oc_ok, v_ok, thickness_cm >= min_thickness_cm, color_ok)
+  passed <- .and3(oc_ok, oc_below_histic, v_ok, tk$ok, color_ok)
   humico_missing <- if (is.na(passed))
-    c("oc_pct", "bs_pct", "munsell_moist")[c(is.na(oc_ok), is.na(v_ok),
-                                             is.na(color_ok))]
+    c("oc_pct", "clay_pct", "bs_pct", "munsell_moist")[
+      c(is.na(oc_ok) || is.na(oc_below_histic), anyNA(clay_g_kg),
+        is.na(v_ok), is.na(color_ok))]
   else character(0)
   DiagnosticResult$new(
     name = "horizonte_A_humico",
     passed = passed, layers = if (isTRUE(passed)) a_layers else integer(0),
     evidence = list(
+      a_layers = a_layers,
       argila_media_g_kg = argila_media,
       oc_total_g_dm_kg = oc_total,
       threshold = threshold,
+      oc_mean_g_kg = oc_mean,
       bs_pct_max = v_max,
       color_ok = color_ok,
-      thickness_cm = thickness_cm
+      thickness_cm = tk$thickness_cm,
+      solum_cm = tk$solum_cm
     ),
     missing = humico_missing,
-    reference = "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 51-52"
+    reference = ref
   )
 }
 
@@ -426,91 +456,108 @@ horizonte_A_proeminente <- function(pedon) {
 
 #' Horizonte A antropico (SiBCS) (SiBCS Cap 2, p 53)
 #'
-#' Antropic surface formed by long human use; \\>= 20 cm + P Mehlich-1
-#' \\>= 30 mg/kg + evidencias antropogenicas. Reuso de \code{\link{hortic}}
-#' (WRB) com criterios SiBCS-specific.
+#' A horizon formed or modified by long human use. The evidence of human
+#' activity (ceramic or lithic artefacts, bones, shells, charcoal and ash) is
+#' "de presenca obrigatoria"; besides it, at least one A sub-horizon (AB, AC
+#' and AE included) has 20 cm or more and 30 mg/kg or more of phosphorus
+#' extracted with Mehlich-1.
+#'
+#' Since v0.9.450 (audit A6) the horizon is read as the text gives it: the
+#' artefacts recorded in the A (\code{artefacts_pct}; a field observation,
+#' absent where not recorded), and a sub-horizon of the A
+#' (\code{.sibcs_surface_a()}) of 20 cm with \code{p_mehlich1_mg_kg} of 30
+#' or more; a phosphorus not determined leaves that sub-horizon undecided.
+#' Until v0.9.449 it was the WRB hortic horizon, which adds a carbon minimum
+#' of 0.6 \%, reads the layers starting within 5 cm only, and reads the
+#' Mehlich-3 phosphorus.
 #' @param pedon A \code{\link{PedonRecord}}.
+#' @param min_thickness_cm,min_p_mg_kg The two requirements of a sub-horizon.
 #' @noRd
-horizonte_A_antropico <- function(pedon) {
-  res <- hortic(pedon, min_thickness = 20, min_oc = 0.6,
-                  min_p_mehlich3 = 30)
-  # SiBCS Cap 2 p.53: the espessura >= 20 cm "e" P-Mehlich1 >= 30 mg/kg
-  # requirements are an AND (verbatim connector "e"), which hortic already
-  # enforces -- so no logic change there. But the manual ALSO makes the
-  # presence of human artefacts (ceramica / litico / ossos / conchas /
-  # carvao-cinzas) "de presenca OBRIGATORIA". The prior wrapper omitted that
-  # gate, so any P-rich thick surface keyed as antropico without artefacts.
-  # v0.9.445 (audit G2/A6): the artefacts are a field observation, absent
-  # where they are not recorded, so the horizon is absent too. From v0.9.136
-  # an unrecorded artefact column deferred to hortic, and a thick P-rich A
-  # with no record of artefacts was an A antropico.
+horizonte_A_antropico <- function(pedon, min_thickness_cm = 20, min_p_mg_kg = 30) {
   h <- pedon$horizons
-  art <- h[["artefacts_pct"]]
-  has_art_data <- !is.null(art) && any(!is.na(art))
-  lyr <- if (length(res$layers)) res$layers else seq_len(nrow(h))
-  artefacts_present <- has_art_data && any(!is.na(art[lyr]) & art[lyr] > 0)
-  passed <- if (!artefacts_present) FALSE else res$passed
+  ref <- "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 53"
+  a_layers <- .sibcs_surface_a(h, site = pedon$site)
+  art <- h[["artefacts_pct"]] %||% rep(NA_real_, nrow(h))
+  artefacts_present <- length(a_layers) > 0L &&
+    any(!is.na(art[a_layers]) & art[a_layers] > 0)
+  p1 <- h[["p_mehlich1_mg_kg"]] %||% rep(NA_real_, nrow(h))
+  thick <- h$bottom_cm - h$top_cm
+  sub_ok <- vapply(a_layers, function(i) {
+    t_ok <- if (is.na(thick[i])) NA else thick[i] >= min_thickness_cm
+    p_ok <- if (is.na(p1[i])) NA else p1[i] >= min_p_mg_kg
+    .and3(t_ok, p_ok)
+  }, NA)
+  passed <- if (!artefacts_present) FALSE
+            else if (any(sub_ok %in% TRUE)) TRUE
+            else if (anyNA(sub_ok)) NA else FALSE
   DiagnosticResult$new(
     name = "horizonte_A_antropico", passed = passed,
-    layers = if (isTRUE(passed)) res$layers else integer(0),
-    evidence = list(hortic = res, artefacts_recorded = has_art_data,
-                    artefacts_present = artefacts_present),
-    missing = if (artefacts_present) res$missing else character(0),
-    reference = "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 53"
+    layers = if (isTRUE(passed)) a_layers[sub_ok %in% TRUE] else integer(0),
+    evidence = list(a_layers = a_layers, artefacts_present = artefacts_present,
+                    p_mehlich1_mg_kg = p1[a_layers],
+                    thickness_cm = thick[a_layers], sub_horizons = sub_ok),
+    missing = if (is.na(passed)) "p_mehlich1_mg_kg" else character(0),
+    reference = ref
   )
 }
 
 
 #' Horizonte A fraco (SiBCS Cap 2, p 53): cor clara + estrutura grao
 #' simples/macica + OC < 6 g/kg; OR espessura < 5 cm.
+#'
+#' Since v0.9.450 (audit A7) the thickness under 5 cm is that of the whole
+#' surface horizon, its sub-horizons together ("todo horizonte superficial
+#' com menos de 5 cm de espessura e fraco"); until v0.9.449 a 3 cm A1 over an
+#' A2 made the A fraco. Item (a) is read in each sub-horizon of the A and is
+#' three-valued: a dry value, a grade or a carbon not recorded leaves it
+#' undecided.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 horizonte_A_fraco <- function(pedon) {
   h <- pedon$horizons
-  candidates <- which(!is.na(h$top_cm) & h$top_cm <= 5)
-  if (length(candidates) == 0L) {
+  ref <- "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 53"
+  a <- .sibcs_surface_a(h, site = pedon$site)
+  # a profile whose layers carry no designation: its first layer
+  if (!length(a) && all(is.na(h$designation))) {
+    first <- which(!is.na(h$top_cm) & h$top_cm >= 0 & h$top_cm <= 5)
+    a <- first[order(h$top_cm[first])][seq_len(min(1L, length(first)))]
+  }
+  if (!length(a)) {
     return(DiagnosticResult$new(
       name = "horizonte_A_fraco", passed = FALSE,
       layers = integer(0), evidence = list(),
-      missing = "top_cm",
-      reference = "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 53"
+      missing = "top_cm", reference = ref
     ))
   }
-  passing <- integer(0); details <- list(); missing <- character(0)
-  for (i in candidates) {
-    vm <- h$munsell_value_moist[i]
-    vd <- h$munsell_value_dry[i]
-    oc <- h$oc_pct[i]
-    grade <- h$structure_grade[i] %||% NA_character_
-    thickness_cm <- (h$bottom_cm[i] - h$top_cm[i])
-    if (is.na(thickness_cm)) {
-      missing <- c(missing, "bottom_cm"); next
-    }
-    if (thickness_cm < 5) {
-      details[[as.character(i)]] <- list(idx = i, thickness_cm = thickness_cm,
-                                          path = "thin", passed = TRUE)
-      passing <- c(passing, i); next
-    }
-    color_ok <- (!is.na(vm) && vm >= 4) &&
-                  (!is.na(vd) && vd >= 6)
-    oc_low   <- !is.na(oc) && (oc * 10) < 6
-    struct_weak <- !is.na(grade) &&
-                     grepl("grain|massive|fraca|weak", grade,
-                              ignore.case = TRUE)
-    layer_pass <- color_ok && oc_low && struct_weak
-    details[[as.character(i)]] <- list(idx = i, color_ok = color_ok,
-                                        oc_g_kg = if (!is.na(oc)) oc*10 else NA,
-                                        struct_weak = struct_weak,
-                                        path = "developmental",
-                                        passed = layer_pass)
-    if (layer_pass) passing <- c(passing, i)
+  whole <- suppressWarnings(max(h$bottom_cm[a], na.rm = TRUE) - min(h$top_cm[a]))
+  if (is.finite(whole) && whole < 5) {
+    return(DiagnosticResult$new(
+      name = "horizonte_A_fraco", passed = TRUE, layers = a,
+      evidence = list(path = "thin", whole_thickness_cm = whole),
+      missing = character(0), reference = ref
+    ))
   }
-  passed <- length(passing) > 0L
+  ge <- function(x, t) if (is.na(x)) NA else x >= t
+  state <- vapply(a, function(i) {
+    grade <- h$structure_grade[i] %||% NA_character_
+    type  <- h$structure_type[i] %||% NA_character_
+    weak <- if (!.field_unrecorded(type) &&
+                  grepl("grain|graos|massive|macica", .field_term(type))) TRUE
+            else if (.field_unrecorded(grade)) NA
+            else .field_grade_class(grade) %in% 0:1
+    oc_low <- if (is.na(h$oc_pct[i])) NA else h$oc_pct[i] * 10 < 6
+    .and3(ge(h$munsell_value_moist[i], 4), ge(h$munsell_value_dry[i], 6),
+          weak, oc_low)
+  }, NA)
+  passed <- if (any(state %in% TRUE)) TRUE else if (anyNA(state)) NA else FALSE
   DiagnosticResult$new(
     name = "horizonte_A_fraco", passed = passed,
-    layers = passing, evidence = list(layers = details),
-    missing = unique(missing),
-    reference = "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 53"
+    layers = if (isTRUE(passed)) a[state %in% TRUE] else integer(0),
+    evidence = list(path = "developmental", whole_thickness_cm = whole,
+                    a_layers = a, sub_horizons = state),
+    missing = if (is.na(passed))
+      c("munsell_value_dry", "structure_grade", "oc_pct") else character(0),
+    reference = ref
   )
 }
 
@@ -518,6 +565,10 @@ horizonte_A_fraco <- function(pedon) {
 #' Horizonte A moderado (SiBCS Cap 2, p 53-54): catch-all.
 #' Returns TRUE quando o solo tem horizonte superficial mas nao se
 #' enquadra nas demais classes diagnosticas superficiais.
+#'
+#' Since v0.9.450 (audit A7) the A moderado is undecided where one of the
+#' other surface horizons is: it is what meets none of them, and an
+#' undecided one may be met.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 horizonte_A_moderado <- function(pedon) {
@@ -529,14 +580,17 @@ horizonte_A_moderado <- function(pedon) {
     antropico  = horizonte_A_antropico(pedon),
     fraco      = horizonte_A_fraco(pedon)
   )
-  any_other <- any(vapply(others, function(d) isTRUE(d$passed),
-                            logical(1)))
-  has_a <- any(!is.na(pedon$horizons$top_cm) & pedon$horizons$top_cm <= 5)
-  passed <- has_a && !any_other
+  st <- vapply(others, function(d) {
+    p <- d$passed; if (length(p) == 1L) as.logical(p) else NA }, NA)
+  h <- pedon$horizons
+  has_a <- any(!is.na(h$top_cm) & h$top_cm >= 0 & h$top_cm <= 5)
+  passed <- if (!has_a || any(st %in% TRUE)) FALSE else if (anyNA(st)) NA else TRUE
   DiagnosticResult$new(
     name = "horizonte_A_moderado", passed = passed,
-    layers = if (passed) which(pedon$horizons$top_cm <= 5) else integer(0),
-    evidence = others, missing = character(0),
+    layers = if (isTRUE(passed)) which(!is.na(h$top_cm) & h$top_cm >= 0 &
+                                         h$top_cm <= 5) else integer(0),
+    evidence = others,
+    missing = if (is.na(passed)) names(st)[is.na(st)] else character(0),
     reference = "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 53-54"
   )
 }
@@ -666,17 +720,37 @@ B_textural <- function(pedon, ...) {
                missing = if (unknown) c("sand_pct", "silt_pct", "clay_pct")
                          else character(0)))
   }
-  # thickness, items (a) to (e): 7.5 cm in every case
-  thickness <- sum(h$bottom_cm[bt] - h$top_cm[bt], na.rm = TRUE)
-  if (!(thickness >= 7.5))
-    return(out(FALSE, evidence = list(reason = "thickness",
-                                      thickness_cm = thickness)))
-
   b_top <- min(h$top_cm[b])
   ord   <- order(h$top_cm)
   pos   <- match(b[1], ord)
   up    <- if (!is.na(pos) && pos > 1L) ord[pos - 1L] else NA_integer_
   above <- which((is_a | is_e) & !is.na(h$top_cm) & h$top_cm < b_top)
+
+  # thickness, items (a) to (e). v0.9.450 (reading R6 a): 15 cm where the A
+  # and B together exceed 150 cm (item b) or the A or E right above the B is
+  # areia or areia franca (item c); 7.5 cm otherwise (items a and e; the 10
+  # % of item a never asks more). Until v0.9.449, 7.5 cm in every case.
+  # Lamellae (item d) are not tested.
+  thickness <- sum(h$bottom_cm[bt] - h$top_cm[bt], na.rm = TRUE)
+  ab_cm <- sum((h$bottom_cm - h$top_cm)[which((is_a | is_b) & !is.na(h$top_cm))],
+               na.rm = TRUE)
+  sandy_above <- if (!is.na(up) && (is_a[up] || is_e[up])) {
+    f <- .francoarenosa_or_finer(h$silt_pct[up], h$clay_pct[up])
+    if (is.na(f)) NA else !f
+  } else FALSE
+  min_thick <- if (ab_cm > 150 || isTRUE(sandy_above)) 15 else 7.5
+  thick_ok <- if (thickness >= 15) TRUE
+              else if (thickness < 7.5) FALSE
+              else if (min_thick == 15) FALSE
+              else if (is.na(sandy_above)) NA else TRUE
+  if (isFALSE(thick_ok))
+    return(out(FALSE, evidence = list(reason = "thickness",
+                                      thickness_cm = thickness,
+                                      min_thickness_cm = min_thick)))
+  if (is.na(thick_ok))
+    return(out(NA, evidence = list(reason = "thickness",
+                                   thickness_cm = thickness),
+               missing = c("silt_pct", "clay_pct")))
 
   # (h) relacao textural
   # v0.9.445 (audit G2/A9): a ratio that cannot be computed for want of the
@@ -1115,58 +1189,66 @@ B_incipiente <- function(pedon, min_thickness = 10) {
   # WRB argic and ferralic horizons (30 cm, 16 cmolc) were tested.
   fer  <- B_latossolico(pedon)
   arg  <- B_textural(pedon)
-  esp  <- spodic(pedon)
-  plan <- planic_features(pedon)
   # v0.9.245: the vertic horizon of this system (20 cm, cracks of 1 cm, the
   # structure of the book), which "tem precedencia diagnostica sobre os
   # horizontes B incipiente, B nitico e glei" (p. 73); the WRB one was tested.
   ver  <- horizonte_vertico(pedon)
   # v0.9.137: SiBCS Cap 2 p.60 (a) -- B incipiente must ALSO NOT show
   # cementation/hardening (duripa, petrocalcico), fragipa brittleness, the
-  # plinthite of a plintico, nor distinct gleyic reduction. The prior list
-  # missed these five, so a cemented Bkm (petrocalcico) or a gleyed Bg could
-  # leak through the ^B[wikvgnzj] designation gate (which admits k and g).
-  # Each test returns no layers when its evidence is absent, so the added
-  # exclusions are byte-identical on pedons lacking that evidence.
-  dur  <- duric_horizon(pedon)
-  pet  <- petrocalcic(pedon)
-  fra  <- fragic(pedon)
-  pli  <- plinthic(pedon)
+  # plinthite of a plintico, nor distinct gleyic reduction.
+  # v0.9.450 (audit A11): the horizons of this system, the B nitico among
+  # them, which item (a) lists and the WRB tests (spodic, planic, duric,
+  # petrocalcic, fragic, plinthic) stood for until v0.9.449.
+  nit  <- B_nitico(pedon)
+  esp  <- B_espodico(pedon)
+  plan <- B_planico(pedon)
+  dur  <- duripa(pedon)
+  pet  <- horizonte_petrocalcico(pedon)
+  fra  <- fragipa(pedon)
+  pli  <- horizonte_plintico(pedon)
   # v0.9.310: the glei horizon of this system, not the WRB 2022 gleyic
   # properties, whose colour criterion 1b (2.5Y or 5Y with chroma <= 2) reads
   # a dark Vertissolo matrix as reductimorphic
   gle  <- horizonte_glei(pedon)
-  excluded <- unique(c(if (isTRUE(fer$passed)) fer$layers else integer(0),
-                        if (isTRUE(arg$passed)) arg$layers else integer(0),
-                        esp$layers %||% integer(0),
-                        plan$layers %||% integer(0),
-                        if (isTRUE(ver$passed)) ver$layers else integer(0),
-                        dur$layers %||% integer(0),
-                        pet$layers %||% integer(0),
-                        fra$layers %||% integer(0),
-                        pli$layers %||% integer(0),
-                        if (isTRUE(gle$passed)) gle$layers else integer(0)))
+  lay <- function(r) if (isTRUE(r$passed)) r$layers %||% integer(0) else integer(0)
+  excluded <- unique(c(lay(fer), lay(arg), lay(nit), lay(esp), lay(plan),
+                       lay(ver), lay(dur), lay(pet), lay(fra), lay(pli),
+                       lay(gle)))
   layers_ok <- setdiff(candidates, excluded)
+  # v0.9.450 (audit A10): item (c), texture francoarenosa or finer. A layer
+  # coarser is no B incipiente; one whose texture is not measured may be.
+  tex <- .francoarenosa_or_finer(h$silt_pct[layers_ok], h$clay_pct[layers_ok])
+  layers_tex <- layers_ok[tex %in% TRUE]
+  layers_maybe <- layers_ok[!(tex %in% FALSE)]
   # v0.9.246: "deve ter no minimo 10 cm de espessura" is said of the horizon:
   # the thickness is that of its adjoining sub-horizons, as in the
   # B latossolico since v0.9.241.
   thick_test <- test_minimum_thickness(h, min_cm = min_thickness,
-                                          candidate_layers = layers_ok,
+                                          candidate_layers = layers_tex,
                                           adjoining = TRUE)
-  passed <- isTRUE(thick_test$passed) && length(thick_test$layers) > 0L
+  thick_maybe <- test_minimum_thickness(h, min_cm = min_thickness,
+                                           candidate_layers = layers_maybe,
+                                           adjoining = TRUE)
+  passed <- if (isTRUE(thick_test$passed) && length(thick_test$layers) > 0L) TRUE
+            else if (length(layers_maybe) > length(layers_tex) &&
+                       isTRUE(thick_maybe$passed)) NA
+            else FALSE
   DiagnosticResult$new(
     name = "B_incipiente", passed = passed,
-    layers = thick_test$layers,
+    layers = if (isTRUE(passed)) thick_test$layers else integer(0),
     evidence = list(
       designation = desg_match,
       thickness   = thick_test,
-      excluded_by = list(B_latossolico = fer$layers, B_textural = arg$layers,
-                           spodic = esp$layers, planic = plan$layers,
-                           vertic = ver$layers, duric = dur$layers,
-                           petrocalcic = pet$layers, fragic = fra$layers,
-                           plinthic = pli$layers, gleyic = gle$layers)
+      texture_francoarenosa_or_finer = stats::setNames(tex, layers_ok),
+      excluded_by = list(B_latossolico = lay(fer), B_textural = lay(arg),
+                           B_nitico = lay(nit), B_espodico = lay(esp),
+                           B_planico = lay(plan), vertico = lay(ver),
+                           duripa = lay(dur), petrocalcico = lay(pet),
+                           fragipa = lay(fra), plintico = lay(pli),
+                           glei = lay(gle))
     ),
-    missing = c(desg_match$missing, thick_test$missing),
+    missing = c(desg_match$missing, thick_test$missing,
+                if (is.na(passed)) c("silt_pct", "clay_pct")),
     reference = "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 59-61"
   )
 }
@@ -1236,13 +1318,18 @@ B_nitico <- function(pedon, min_thickness = 30, min_clay_pct = 35,
   }
   clay_ok <- b_layers[!is.na(h$clay_pct[b_layers]) &
                         h$clay_pct[b_layers] >= min_clay_pct]
-  # Step 2: pequeno incremento de argila B/A
-  a_layers <- which(!is.na(h$designation) & grepl("^A", .desg_master(h$designation, site = pedon$site)))
-  ratio <- if (length(a_layers) > 0L && length(clay_ok) > 0L)
-             mean(h$clay_pct[clay_ok], na.rm = TRUE) /
-               mean(h$clay_pct[a_layers], na.rm = TRUE)
-           else NA_real_
-  ratio_ok <- !is.na(ratio) && ratio <= max_b_a_ratio
+  # Step 2: pequeno incremento de argila B/A.
+  # v0.9.450 (audit A12): the relacao textural of footnote 4 (p. 56), with
+  # its control section and the BC left out (test_ratio_textural_sibcs()),
+  # which the B nitico names ("relacao textural B/A sempre igual ou inferior
+  # a 1,5", p. 61). Until v0.9.449 the mean clay of the B layers of 35 % or
+  # more over that of every A layer. A ratio that cannot be computed for
+  # want of clay is undecided.
+  rt <- test_ratio_textural_sibcs(h, site = pedon$site)
+  ratio <- rt$details$ratio %||% NA_real_
+  ratio_ok <- if (is.finite(ratio)) ratio <= max_b_a_ratio
+              else if ("clay_pct" %in% (rt$missing %||% character(0))) NA
+              else FALSE
   # Step 3: estrutura em blocos / prismatica / polyhedral.
   # v0.9.10: added "polyhedral" / "polyedric" -- canonical SiBCS B
   # nitico structure descriptor in tropical Nitossolos (estrutura em
@@ -1322,8 +1409,8 @@ B_nitico <- function(pedon, min_thickness = 30, min_clay_pct = 35,
   ceros3 <- if (any(ceros_amount & ceros_grade & ceros_grade_known)) TRUE
             else if (cerosidade_ok) NA
             else FALSE
-  base_ok <- length(clay_ok) > 0L && ratio_ok && isTRUE(thk$passed) && ativ_ok
-  passed <- .and3(base_ok, struct3, ceros3)
+  base_ok <- length(clay_ok) > 0L && isTRUE(thk$passed) && ativ_ok
+  passed <- .and3(base_ok, ratio_ok, struct3, ceros3)
   DiagnosticResult$new(
     name = "B_nitico", passed = passed,
     layers = if (isTRUE(passed)) clay_ok else integer(0),
@@ -1337,7 +1424,8 @@ B_nitico <- function(pedon, min_thickness = 30, min_clay_pct = 35,
       carater_alitico  = ali
     ),
     missing = if (is.na(passed))
-      unique(c(if (is.na(struct3)) c("structure_type", "structure_grade"),
+      unique(c(if (is.na(ratio_ok)) "clay_pct",
+               if (is.na(struct3)) c("structure_type", "structure_grade"),
                if (is.na(ceros3)) "clay_films_strength"))
       else thk$missing,
     reference = "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 61-62"
@@ -1380,7 +1468,8 @@ B_nitico <- function(pedon, min_thickness = 30, min_clay_pct = 35,
 #' It is a reading by analogy, decided on 2026-10-13, and not the letter of
 #' the book: the colours alone are those of the B textural of many an
 #' Argissolo below an E. Items (b) and (c), the cementation and the ortstein,
-#' are not tested.
+#' are not tested. Since v0.9.450 (reading R13 a) a Bh, Bhs or Bs below an E,
+#' with 0.5 \% of organic carbon or more, is a B espodico too.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @param ... Reserved for future arguments.
 #' @return A \code{\link{DiagnosticResult}} recording whether the diagnostic is present, the qualifying layers, and the supporting evidence.
@@ -1395,6 +1484,27 @@ B_espodico <- function(pedon, ...) {
       res$evidence <- ev
       res$passed <- TRUE
       res$layers <- it$layers
+    }
+  }
+  # v0.9.450 (audit A14, reading R13 a): a B the survey designates as
+  # spodic (Bh, Bhs, Bs, Bsh, numbered or cemented), below an E, albico or
+  # not ("um horizonte E (albico ou nao) sobrejacente", p. 65), with 0.5 %
+  # of organic carbon or more. Until v0.9.449 the WRB test asked a WRB albic
+  # E above it, by the WRB colour limits, and so never held without them.
+  if (!isTRUE(res$passed)) {
+    h <- pedon$horizons
+    dm <- .desg_master(h$designation, site = pedon$site)
+    bs <- which(!is.na(dm) & grepl("^B(h|s|hs|sh)([0-9m]|$)", dm) &
+                  !is.na(h$top_cm) & !is.na(h$oc_pct) & h$oc_pct >= 0.5)
+    e <- which(!is.na(dm) & grepl("^E", dm) & !is.na(h$top_cm))
+    L <- bs[vapply(bs, function(i) any(h$top_cm[e] < h$top_cm[i]), NA)]
+    if (length(L) > 0L) {
+      ev <- res$evidence
+      ev$designation_route <- list(layers = L, e_layers = e)
+      res$evidence <- ev
+      res$passed <- TRUE
+      res$layers <- L
+      res$missing <- character(0)
     }
   }
   if (.morph_inference_enabled() && !isTRUE(res$passed)) {
@@ -1714,15 +1824,38 @@ B_planico <- function(pedon) {
 
 #' Horizonte E albico (SiBCS Cap 2, p 66-67; v0.7)
 #'
-#' Reuso de \code{\link{albic}} (WRB Ch 3.1) com criterios identicos.
+#' Since v0.9.450 (audit A26) the E albico of the book: an E horizon of 1 cm
+#' or more with one of the colours of items (a) to (d), p. 66: (a) moist value
+#' 6 or more and moist chroma 3 or less; (b) dry value 7 or more and moist
+#' chroma 3 or less; (c) moist value 4 or more, dry value 5 or more and moist
+#' chroma 2 or less; (d) moist value 3 or more, dry value 6 or more and moist
+#' chroma 2 or less. A colour not recorded leaves an item undecided. Until
+#' v0.9.449 the WRB albic horizon, with its own colour limits.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @param ... Reserved for future arguments.
 #' @noRd
 horizonte_E_albico <- function(pedon, ...) {
-  res <- albic(pedon, ...)
-  res$name <- "horizonte_E_albico"
-  res$reference <- "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 66-67"
-  res
+  h <- pedon$horizons
+  dm <- .desg_master(h$designation, site = pedon$site)
+  e <- which(!is.na(dm) & grepl("^E", dm) & !is.na(h$top_cm) &
+               !is.na(h$bottom_cm) & h$bottom_cm - h$top_cm >= 1)
+  ge <- function(x, t) if (is.na(x)) NA else x >= t
+  le <- function(x, t) if (is.na(x)) NA else x <= t
+  st <- vapply(e, function(i) {
+    vm <- h$munsell_value_moist[i]; vd <- h$munsell_value_dry[i]
+    cm <- h$munsell_chroma_moist[i]
+    .usda_or3(.and3(ge(vm, 6), le(cm, 3)), .and3(ge(vd, 7), le(cm, 3)),
+              .and3(ge(vm, 4), ge(vd, 5), le(cm, 2)),
+              .and3(ge(vm, 3), ge(vd, 6), le(cm, 2)))
+  }, NA)
+  passed <- if (any(st %in% TRUE)) TRUE else if (anyNA(st)) NA else FALSE
+  DiagnosticResult$new(
+    name = "horizonte_E_albico", passed = passed,
+    layers = e[st %in% TRUE], evidence = list(e_layers = e, colours = st),
+    missing = if (is.na(passed)) c("munsell_value_moist", "munsell_value_dry",
+                                   "munsell_chroma_moist") else character(0),
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 66-67"
+  )
 }
 
 
@@ -1745,49 +1878,52 @@ horizonte_plintico <- function(pedon, min_plinthite_pct = 15,
 }
 
 # The computation of horizonte_plintico().
+# v0.9.450 (audit A25): plinthite of 15 % or more by volume in 15 cm or more
+# of adjoining layers, as the text gives it (p. 67); until v0.9.449 the WRB
+# 2022 plinthic horizon, which adds iron criteria (Fe-dith >= 2.5 %, Feox /
+# Fed < 0.1) the book does not ask.
 .horizonte_plintico_uncached <- function(pedon, min_plinthite_pct = 15,
                                   min_thickness = 15) {
-  res <- plinthic(pedon, min_thickness = min_thickness,
-                    min_plinthite_pct = min_plinthite_pct)
+  h <- pedon$horizons
+  plin <- h$plinthite_pct %||% rep(NA_real_, nrow(h))
+  # plinthite is a field observation; a layer with none recorded has none
+  # (v0.9.445, audit G2)
+  cand <- which(!is.na(plin) & plin >= min_plinthite_pct)
+  thk <- test_minimum_thickness(h, min_cm = min_thickness,
+                                candidate_layers = cand, adjoining = TRUE)
+  res <- DiagnosticResult$new(
+    name = "horizonte_plintico", passed = isTRUE(thk$passed),
+    layers = if (isTRUE(thk$passed)) thk$layers else integer(0),
+    evidence = list(plinthite_layers = cand, thickness = thk),
+    missing = character(0),
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 67-68"
+  )
   # v0.9.234: the Brazilian surveys before the present notation wrote
-  # plinthite as "pl" (B21pl, Cpl) where "f" is written today (Btf). The
-  # morphological mode reads the "f" in plinthic(); here it reads the "pl"
-  # too, with the same thickness.
+  # plinthite as "pl" (B21pl, Cpl) where "f" is written today (Btf). In the
+  # morphological mode the "f" and the "pl" are read, with the same
+  # thickness.
   # v0.9.248: and the "p1" that stands for it in B and C horizons (B2tp1,
   # Cp1, B2tp1cn), the letter "l" written as the figure 1. It is read so
   # unless the profile numbers such horizons on ("p2"), in which case the
   # "p1" is the first of a series. "Ap1" is a ploughed layer.
   if (.morph_inference_enabled() && !isTRUE(res$passed)) {
-    h  <- pedon$horizons
     d  <- .desg_master(h$designation, site = pedon$site)
     numbered <- any(!is.na(d) & grepl("^[BC][a-z0-9]*p[2-9]", d))
     pl <- which(!is.na(d) & (grepl("^[A-Z][a-z0-9]*pl", d) |
+                               grepl("^[BC][a-z0-9]*f", d) |
                                (!numbered & grepl("^[BC][a-z0-9]*p1", d))))
-    thk <- sum(pmax(h$bottom_cm[pl] - h$top_cm[pl], 0), na.rm = TRUE)
-    if (length(pl) > 0L && thk >= min_thickness) {
+    tk <- sum(pmax(h$bottom_cm[pl] - h$top_cm[pl], 0), na.rm = TRUE)
+    if (length(pl) > 0L && tk >= min_thickness) {
       res$passed <- TRUE
       res$layers <- pl
       ev <- res$evidence
       ev$designation_inference <- list(
         passed = TRUE, layers = pl, source = "designation_pl",
         details = list(matched_designations = as.character(h$designation[pl]),
-                       total_thickness_cm = thk, min_thickness = min_thickness))
+                       total_thickness_cm = tk, min_thickness = min_thickness))
       res$evidence <- ev
     }
   }
-  # v0.9.445 (audit G2): plinthite is a field observation; a layer with none
-  # recorded has none. A horizon undecided only for want of it, or in a
-  # profile that records no plinthite at all (whatever the iron data the WRB
-  # 2022 criteria ask, audit A25), is absent.
-  plin <- pedon$horizons$plinthite_pct
-  if (is.na(res$passed) &&
-        (all(is.na(plin)) ||
-           !length(setdiff(res$missing %||% character(0), "plinthite_pct")))) {
-    res$passed <- FALSE
-    res$missing <- character(0)
-  }
-  res$name <- "horizonte_plintico"
-  res$reference <- "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 67-68"
   res
 }
 
@@ -1805,20 +1941,25 @@ horizonte_concrecionario <- function(pedon, min_petroplinthite_pct = 50,
   h <- pedon$horizons
   # plinthite_pct as proxy for petroplintita; refine via designation Ac/Bc/Cc
   desg <- test_pattern_match(.h_master(h, site = pedon$site), "designation", "^[ABCE]c|c[g]?[fr]?$")
-  pp <- test_numeric_above(h, "plinthite_pct",
-                              threshold = min_petroplinthite_pct,
-                              candidate_layers = desg$layers)
+  # v0.9.450 (audit A17, reading R15 a): the coarse material of the horizon
+  # is read from the coarse fragments (coarse_fragments_pct) of a layer the
+  # survey designates "c", where the volume of petroplinthite is not
+  # recorded; until v0.9.449 the plinthite volume alone, never recorded.
+  pp <- h$plinthite_pct %||% rep(NA_real_, nrow(h))
+  cf <- h$coarse_fragments_pct %||% rep(NA_real_, nrow(h))
+  L <- desg$layers[(!is.na(pp[desg$layers]) & pp[desg$layers] >= min_petroplinthite_pct) |
+                     (!is.na(cf[desg$layers]) & cf[desg$layers] >= min_petroplinthite_pct)]
   # v0.9.246: "deve apresentar no minimo 30 cm de espessura", of adjoining
   # sub-horizons
   thk <- test_minimum_thickness(h, min_cm = min_thickness,
-                                   candidate_layers = pp$layers,
+                                   candidate_layers = L,
                                    adjoining = TRUE)
   passed <- isTRUE(thk$passed)
   DiagnosticResult$new(
     name = "horizonte_concrecionario", passed = passed,
-    layers = thk$layers,
-    evidence = list(designation = desg, petroplintita = pp, thickness = thk),
-    missing = unique(c(desg$missing, pp$missing, thk$missing)),
+    layers = if (passed) thk$layers else integer(0),
+    evidence = list(designation = desg, coarse_layers = L, thickness = thk),
+    missing = character(0),
     reference = "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 68-69"
   )
 }
@@ -1998,52 +2139,68 @@ horizonte_glei <- function(pedon, min_thickness = 15) {
 
 #' Horizonte calcico (SiBCS Cap 2, p 71-72; v0.7)
 #'
-#' Reuso direto de \code{\link{calcic}} (WRB Ch 3.1.5) -- criterios
-#' identicos: 150 g/kg CaCO3 + 50 g/kg a mais que sub-jacente +
-#' espessura \\>= 15 cm.
+#' 15 cm or more, enriched with secondary calcium carbonate, with 150 g/kg
+#' or more of CaCO3 equivalent and at least 50 g/kg more than the horizon or
+#' layer right below; the decrease is not asked over a highly calcareous
+#' material (400 g/kg or more). The enrichment may be shown by volume where
+#' the secondary carbonate is gravel, concretions or powder
+#' (\code{secondary_carbonates_pct} of 5 \% or more).
+#'
+#' Since v0.9.450 (audit A18) the 15 cm are those of the horizon, of its
+#' adjoining sub-horizons, and the enrichment is that of the horizon (the mean
+#' of its sub-horizons, weighted by their thickness) over the layer right
+#' below it (until v0.9.449, each layer alone, over the least calcareous of
+#' all the layers below). A CaCO3 not determined is no carbonate (v0.9.445), the
+#' layer below included; a deepest layer, with nothing sampled below it,
+#' leaves the enrichment undecided.
 #' @param pedon A \code{\link{PedonRecord}}.
-#' @param ... Reserved for future arguments.
+#' @param min_caco3_pct,min_delta_pct,substrate_pct,min_thickness The limits.
+#' @param ... Ignored.
 #' @noRd
-horizonte_calcico <- function(pedon, ...) {
-  res <- .calcic_impl(pedon, ...)   # v0.9.314: not the WRB 2022 reading of calcic()
-  # v0.9.139: SiBCS Cap 2 p.71 requires the calcic horizon to carry >= 50 g/kg
-  # (5% absolute) MORE CaCO3 than the subjacent layer -- and, unlike WRB/USDA,
-  # SiBCS has NO protocalcic morphological alternative (the "expresso em volume"
-  # caveat is only a measurement method for gravelly secondary carbonate, still
-  # the same +50 enrichment). So the enrichment is enforced HERE (SiBCS-only),
-  # not in the shared calcic() core, whose WRB/USDA consumers rely on the
-  # unmeasured protocalcic OR-path (see calcic_enrichment_v09139.md). Refine-
-  # when-present: only drops a layer that can be disproven.
-  if (isTRUE(res$passed)) {
-    hh  <- pedon$horizons
-    enr <- test_caco3_enrichment(hh, candidate_layers = res$layers)
-    # v0.9.142: the SiBCS "expresso em volume" alternative -- the +50 enrichment
-    # may instead be shown as >= 5% by-volume secondary carbonate (gravelly /
-    # concretionary / powdery). refine-when-present: absent -> byte-identical.
-    sc    <- hh[["secondary_carbonates_pct"]]
-    byvol <- if (!is.null(sc))
-               res$layers[!is.na(sc[res$layers]) & sc[res$layers] >= 5]
-             else integer(0)
-    keep <- union(enr$layers, byvol)
-    if (length(keep) == 0L) {
-      res$passed <- FALSE
-      res$layers <- integer(0)
-    } else {
-      res$layers <- keep
+horizonte_calcico <- function(pedon, min_caco3_pct = 15, min_delta_pct = 5,
+                              substrate_pct = 40, min_thickness = 15, ...) {
+  h <- pedon$horizons
+  ref <- "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 71-72"
+  cc <- h$caco3_pct %||% rep(NA_real_, nrow(h))
+  sc <- h[["secondary_carbonates_pct"]] %||% rep(NA_real_, nrow(h))
+  ord <- order(h$top_cm, na.last = NA)
+  cand <- which(!is.na(cc) & cc >= min_caco3_pct & !is.na(h$top_cm) &
+                  !is.na(h$bottom_cm))
+  cand <- cand[order(h$top_cm[cand])]
+  # the horizon: adjoining layers of 150 g/kg or more, of 15 cm or more,
+  # compared as a whole (its mean, weighted by thickness) with the layer
+  # right below it, which may itself hold 150 g/kg or more; every run of
+  # adjoining such layers is tried
+  grp <- if (length(cand)) cumsum(c(TRUE, h$top_cm[cand][-1L] >
+                                      h$bottom_cm[cand][-length(cand)] + 1e-6))
+         else integer(0)
+  state <- logical(0); groups <- list()
+  for (g in unique(grp)) {
+    G <- cand[grp == g]
+    for (i1 in seq_along(G)) for (i2 in i1:length(G)) {
+      L <- G[i1:i2]
+      w <- h$bottom_cm[L] - h$top_cm[L]
+      if (sum(w) < min_thickness) next
+      k <- match(L[length(L)], ord)
+      st <- if (any(!is.na(sc[L]) & sc[L] >= 5)) TRUE
+            else if (is.na(k) || k == length(ord)) NA
+            else {
+              cb <- cc[ord[k + 1L]]; if (is.na(cb)) cb <- 0
+              if (cb >= substrate_pct) TRUE
+              else sum(cc[L] * w) / sum(w) - cb >= min_delta_pct
+            }
+      state <- c(state, st); groups[[length(groups) + 1L]] <- L
     }
-    res$evidence <- c(res$evidence %||% list(),
-                       list(enrichment = enr, by_volume_layers = byvol))
   }
-  # v0.9.445 (Hugo, 2026-11-27): a CaCO3 not determined is no carbonate (the
-  # surveys determine it only where the soil effervesces); a horizon
-  # undecided in a profile with no CaCO3 determined is absent
-  if (is.na(res$passed) && all(is.na(pedon$horizons$caco3_pct))) {
-    res$passed <- FALSE
-    res$missing <- character(0)
-  }
-  res$name <- "horizonte_calcico"
-  res$reference <- "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 71-72"
-  res
+  passed <- if (any(state %in% TRUE)) TRUE else if (anyNA(state)) NA else FALSE
+  layers <- sort(unique(unlist(groups[state %in% TRUE], use.names = FALSE))) %||% integer(0)
+  DiagnosticResult$new(
+    name = "horizonte_calcico", passed = passed,
+    layers = if (isTRUE(passed)) layers else integer(0),
+    evidence = list(candidates = cand, horizons = groups, enrichment = state),
+    missing = if (is.na(passed)) "caco3_pct" else character(0),
+    reference = ref
+  )
 }
 
 
@@ -2063,44 +2220,60 @@ horizonte_petrocalcico <- function(pedon, ...) {
 
 #' Horizonte sulfurico (SiBCS Cap 2, p 72-73; v0.7)
 #'
-#' Reuso de \code{\link{thionic}} (WRB v0.3.3): pH \\<= 3.5 + sulfidic
-#' material + espessura \\>= 15 cm.
+#' 15 cm or more of material with pH (water, 1:2.5) of 3.5 or less, with one
+#' or more of: (a) jarosite; (b) sulfidic materials right below it; (c) 0.05
+#' \% or more of water-soluble sulfate.
+#'
+#' Since v0.9.450 (audit A23) the three items of the book: jarosite
+#' (\code{jarosite_present}) or sulfate (\code{sulfate_s_pct}, 0.05 \% or
+#' more) in the horizon, or materiais sulfidricos in the layer right below
+#' it, read from the incubation (pH above 3.5 that drops 0.5 or more to 4.0
+#' or less, \code{incubation_ph}) or, where no incubation is recorded, from
+#' the sulfidic sulfur (\code{sulfidic_s_pct} of 0.5 \% or more, as the
+#' caracter tionico reads it). Until v0.9.449 the WRB thionic horizon, whose
+#' sulfidic sulfur lies in the horizon itself. Jarosite and sulfate are read
+#' where recorded and are absent otherwise.
 #' @param pedon A \code{\link{PedonRecord}}.
-#' @param ... Reserved for future arguments.
+#' @param max_ph,min_thickness The limits.
+#' @param ... Ignored.
 #' @noRd
-horizonte_sulfurico <- function(pedon, ...) {
-  # v0.9.246: the 15 cm are those of the horizon, of adjoining sub-horizons,
-  # on this path and on the jarosite path below
-  res <- thionic(pedon, max_pH = 3.5, adjoining = TRUE, ...)
-  # SiBCS Cap 2 p.72-73: sulfurico = thickness >= 15 cm + pH(H2O 1:2.5) <= 3.5
-  # AND >= 1 of (a) jarosite, (b) sulfidic material immediately below,
-  # (c) >= 0.05% water-soluble sulfate. thionic encodes only the sulfidic-
-  # material path. v0.9.137 adds the JAROSITE OR-path (jarosite_present field,
-  # v0.9.133) -- refine-when-present, so a pedon with no jarosite datum keeps
-  # thionic's result unchanged. (The soluble-sulfate path stays schema-blocked:
-  # no soluble-sulfate column.)
+horizonte_sulfurico <- function(pedon, max_ph = 3.5, min_thickness = 15, ...) {
   h <- pedon$horizons
-  jar <- h[["jarosite_present"]]
-  if (!isTRUE(res$passed) && !is.null(jar) && any(jar %in% TRUE)) {
-    ph_low     <- test_ph_below(h, max_ph = 3.5)
-    jar_layers <- which(jar %in% TRUE)
-    cand       <- intersect(ph_low$layers, jar_layers)
-    if (length(cand)) {
-      thk <- test_minimum_thickness(h, min_cm = 15, candidate_layers = cand,
-                                    adjoining = TRUE)
-      if (isTRUE(thk$passed)) {
-        return(DiagnosticResult$new(
-          name = "horizonte_sulfurico", passed = TRUE, layers = thk$layers,
-          evidence = list(thionic = res, jarosite_path = TRUE,
-                           ph = ph_low, thickness = thk),
-          missing = character(0),
-          reference = "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 72-73"))
-      }
-    }
+  ref <- "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 72-73"
+  ph <- h$ph_h2o
+  acid <- which(!is.na(ph) & ph <= max_ph & !is.na(h$top_cm) & !is.na(h$bottom_cm))
+  if (!length(acid)) {
+    return(DiagnosticResult$new(name = "horizonte_sulfurico", passed = FALSE,
+      layers = integer(0), evidence = list(reason = "no layer of pH 3.5 or less"),
+      missing = character(0), reference = ref))
   }
-  res$name <- "horizonte_sulfurico"
-  res$reference <- "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 72-73"
-  res
+  jar <- h[["jarosite_present"]] %||% rep(NA, nrow(h))
+  so4 <- h[["sulfate_s_pct"]] %||% rep(NA_real_, nrow(h))
+  inc <- h[["incubation_ph"]] %||% rep(NA_real_, nrow(h))
+  sfd <- h[["sulfidic_s_pct"]] %||% rep(NA_real_, nrow(h))
+  sulfidic <- function(i) {
+    if (is.na(ph[i]) || ph[i] <= max_ph) return(FALSE)
+    if (!is.na(inc[i])) return(ph[i] - inc[i] >= 0.5 && inc[i] <= 4.0)
+    !is.na(sfd[i]) && sfd[i] >= 0.5
+  }
+  acid <- acid[order(h$top_cm[acid])]
+  grp <- cumsum(c(TRUE, h$top_cm[acid][-1L] > h$bottom_cm[acid][-length(acid)] + 1e-6))
+  ord <- order(h$top_cm, na.last = NA)
+  layers <- integer(0)
+  for (g in unique(grp)) {
+    L <- acid[grp == g]
+    if (sum(h$bottom_cm[L] - h$top_cm[L]) < min_thickness) next
+    item_ac <- any(jar[L] %in% TRUE) || any(!is.na(so4[L]) & so4[L] >= 0.05)
+    k <- match(L[length(L)], ord)
+    below <- if (!is.na(k) && k < length(ord)) ord[k + 1L] else NA_integer_
+    item_b <- !is.na(below) && sulfidic(below)
+    if (item_ac || item_b) layers <- c(layers, L)
+  }
+  DiagnosticResult$new(
+    name = "horizonte_sulfurico", passed = length(layers) > 0L,
+    layers = layers, evidence = list(acid_layers = acid),
+    missing = character(0), reference = ref
+  )
 }
 
 
@@ -2220,12 +2393,34 @@ horizonte_vertico <- function(pedon, ...) {
 #' Reuso de \code{\link{fragic}} (WRB v0.3.3): horizonte
 #' subsuperficial endurecido quando seco, baixa MO, BD elevada,
 #' quebradicidade.
+#'
+#' Since v0.9.450 (audit A16, reading R14 a) a horizon the survey designates
+#' with "x" (Bx, Btx, Cx) is a fragipa, of 15 cm or more of adjoining layers,
+#' unless its dry consistence is recorded and is not hard, very hard or
+#' extremely hard (p. 73). The book gives no bulk-density limit; the WRB
+#' fragic horizon (1.65 g/cm3) still counts where it holds. The fragipa is a
+#' field observation: where neither shows it, it is absent.
 #' @param pedon A \code{\link{PedonRecord}}.
-#' @param ... Reserved for future arguments.
+#' @param ... Passed to \code{fragic()}.
 #' @return A \code{\link{DiagnosticResult}} recording whether the diagnostic is present, the qualifying layers, and the supporting evidence.
 #' @export
 fragipa <- function(pedon, ...) {
   res <- fragic(pedon, ...)
+  if (!isTRUE(res$passed)) {
+    h <- pedon$horizons
+    dm <- .desg_master(h$designation, site = pedon$site)
+    rr <- .field_term(h$rupture_resistance %||% rep(NA_character_, nrow(h)))
+    hard <- is.na(rr) | grepl("^(hard|very hard|extremely hard|dur|muito dur|extremamente dur)", rr)
+    x <- which(!is.na(dm) & grepl("^[A-Z]+[a-wyz0-9]*x", dm) & hard)
+    thk <- test_minimum_thickness(h, min_cm = 15, candidate_layers = x,
+                                  adjoining = TRUE)
+    ev <- res$evidence
+    ev$designation_x <- list(layers = x, thickness = thk)
+    res$evidence <- ev
+    res$passed <- isTRUE(thk$passed)
+    res$layers <- if (isTRUE(thk$passed)) thk$layers else integer(0)
+    res$missing <- character(0)
+  }
   res$name <- "fragipa"
   res$reference <- "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 73-74"
   res
@@ -2234,15 +2429,34 @@ fragipa <- function(pedon, ...) {
 
 #' Duripa (SiBCS Cap 2, p 74; v0.7)
 #'
-#' Reuso de \code{\link{duric_horizon}} (WRB Ch 3.1): subsuperficial
-#' cimentado por silica, continuo ou em \\>= 50\% volume.
+#' A subsurface horizon cemented by silica, continuous or in 50 \% or more of
+#' the volume of another horizon, very firm or extremely firm and brittle
+#' when moist (p. 74).
+#'
+#' Since v0.9.450 (audit A24) the horizon of the book: a layer with a duripan
+#' of 50 \% or more of its volume (\code{duripan_pct}), or one the survey
+#' designates as cemented by silica ("qm": Bqm, Cqm), or one strongly
+#' cemented or indurated (\code{cementation_class}) whose designation names
+#' silica ("q"). Until v0.9.449 the WRB duric horizon (10 \% of durinodes),
+#' which is not a pan. The cementation is a field observation, absent where
+#' not recorded.
 #' @param pedon A \code{\link{PedonRecord}}.
-#' @param ... Reserved for future arguments.
+#' @param ... Ignored.
 #' @return A \code{\link{DiagnosticResult}} recording whether the diagnostic is present, the qualifying layers, and the supporting evidence.
 #' @export
 duripa <- function(pedon, ...) {
-  res <- duric_horizon(pedon, ...)
-  res$name <- "duripa"
-  res$reference <- "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 74"
-  res
+  h <- pedon$horizons
+  dm <- .desg_master(h$designation %||% rep(NA_character_, nrow(h)), site = pedon$site)
+  dp <- h$duripan_pct %||% rep(NA_real_, nrow(h))
+  cem <- .field_term(h$cementation_class %||% rep(NA_character_, nrow(h)))
+  strong <- !is.na(cem) & grepl("strong|indurat|fort|extrem", cem)
+  q <- !is.na(dm) & grepl("^[A-Z]+[a-z0-9]*q", dm)
+  qm <- !is.na(dm) & grepl("^[A-Z]+[a-z0-9]*q[a-z0-9]*m|^[A-Z]+[a-z0-9]*m[a-z0-9]*q", dm)
+  L <- which((!is.na(dp) & dp >= 50) | qm | (strong & q))
+  DiagnosticResult$new(
+    name = "duripa", passed = length(L) > 0L, layers = L,
+    evidence = list(duripan_pct = dp[L], designation = h$designation[L]),
+    missing = character(0),
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 74"
+  )
 }
