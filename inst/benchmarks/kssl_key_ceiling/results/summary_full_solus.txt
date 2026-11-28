@@ -14,6 +14,9 @@ No-information rate (majority order): 27.6 %
  9:        S       SOLUS properties + climate 26726       9.9  9.6–10.3
 10:        T          S at SOLUS depth slices 26726       9.9  9.5–10.2
 11:        U             S + lab designations 26726      31.3 30.7–31.8
+12:        V     S + base saturation + colour 26726      10.5 10.2–10.9
+13:        W      V + structure + consistence 26726      26.7 26.1–27.2
+14:        X                   W + clay films 26726      43.4 42.8–44.0
     order_balacc order_kappa suborder_acc gg_acc
            <num>       <num>        <num>  <num>
  1:         26.4       0.240         16.2    9.2
@@ -27,6 +30,9 @@ No-information rate (majority order): 27.6 %
  9:         13.7       0.002          5.2    2.4
 10:         13.6       0.002          5.1    2.3
 11:         23.5       0.181         19.8   12.6
+12:         14.2       0.010          5.7    2.5
+13:         20.7       0.151         11.2    4.6
+14:         28.0       0.322         23.2   14.3
 
 Error anatomy (counts):
 Key: <err_class>
@@ -37,13 +43,13 @@ Key: <err_class>
 3:       preempted by an earlier order  1116  2086  2164  2174  2164  2174
 4:      true order failed its criteria  2389  2949  2950  3002  2950  3002
 5: true order undecided (missing data) 13631  6518  6502  6369  5298  5165
-       G     H     S     T     U
-   <int> <int> <int> <int> <int>
-1: 15633 16038  2650  2641  8358
-2:     0     0     0     1     0
-3:  2219  2682   360   347   909
-4:  3570  2882  1771  1564  1765
-5:  5304  5124 21945 22173 15694
+       G     H     S     T     U     V     W     X
+   <int> <int> <int> <int> <int> <int> <int> <int>
+1: 15633 16038  2650  2641  8358  2811  7129 11598
+2:     0     0     0     1     0     0     0     0
+3:  2219  2682   360   347   909   363  1679  2021
+4:  3570  2882  1771  1564  1765  3156  3350  3408
+5:  5304  5124 21945 22173 15694 20396 14568  9699
 
 Top pre-empting orders:
     scenario                 err_type     N
@@ -92,6 +98,18 @@ Top pre-empting orders:
 42:        U    preempted_by_Alfisols   286
 43:        U preempted_by_Inceptisols   226
 44:        U     preempted_by_Oxisols    76
+45:        V preempted_by_Inceptisols   266
+46:        V     preempted_by_Oxisols    73
+47:        V   preempted_by_Histosols    14
+48:        V    preempted_by_Ultisols     6
+49:        W preempted_by_Inceptisols  1176
+50:        W   preempted_by_Mollisols   406
+51:        W     preempted_by_Oxisols    73
+52:        W   preempted_by_Histosols    14
+53:        X preempted_by_Inceptisols  1125
+54:        X   preempted_by_Mollisols   325
+55:        X    preempted_by_Ultisols   251
+56:        X    preempted_by_Alfisols   233
     scenario                 err_type     N
       <char>                   <char> <int>
 
@@ -164,6 +182,24 @@ Most frequent missing attributes blocking the true order:
 64:        U         munsell_value_dry 10764
 65:        U            structure_type 10440
 66:        U        rupture_resistance 10033
+67:        V            structure_type 10009
+68:        V         clay_films_amount  9008
+69:        V        rupture_resistance  7412
+70:        V                   na_cmol  5839
+71:        V                 caco3_pct  5583
+72:        V      munsell_chroma_moist  4693
+73:        W         clay_films_amount  8805
+74:        W                   na_cmol  5674
+75:        W         munsell_value_dry  3596
+76:        W                    bs_pct  3181
+77:        W                 caco3_pct  2836
+78:        W                    oc_pct  2382
+79:        X         munsell_value_dry  3601
+80:        X         clay_films_amount  3175
+81:        X                    bs_pct  3119
+82:        X                 caco3_pct  2831
+83:        X                    oc_pct  2379
+84:        X                   na_cmol  1659
     scenario                      attr     N
       <char>                    <char> <int>
 
@@ -181,19 +217,19 @@ Recall per reference order (%):
  9:    andisols   476     0    41    41    41    41    41    41    41     0
 10:   histosols   320    56    68    68    68    68    68    68    68    54
 11:    gelisols     3     0     0     0     0     0     0     0     0     0
-        T     U
-    <num> <num>
- 1:     0     0
- 2:     0    84
- 3:     7     7
- 4:     0     0
- 5:    89    85
- 6:     0    26
- 7:     0     0
- 8:     0     0
- 9:     0     0
-10:    53    56
-11:     0     0
+        T     U     V     W     X
+    <num> <num> <num> <num> <num>
+ 1:     0     0     0    41    40
+ 2:     0    84     0     0    62
+ 3:     7     7     8    77    71
+ 4:     0     0     5     5    33
+ 5:    89    85    89    50    49
+ 6:     0    26     0     0     0
+ 7:     0     0     0     0     0
+ 8:     0     0     0     0     0
+ 9:     0     0     0     0     0
+10:    53    56    54    54    54
+11:     0     0     0     0     0
 
 SMR climate vs record (aquic excluded): Thornthwaite 74 % | Hargreaves 80.6 % of  18441 
     record hargreaves     N
