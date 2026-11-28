@@ -119,10 +119,11 @@ test_that("the other orders are read as before, whatever they state", {
 })
 
 test_that("at the suborder level the stated order is used too", {
-  expect_equal(normalise_febr_sibcs("PODZÓLICO VERMELHO-AMARELO EUTRÓFICO Ta", level = "subordem"),
-               "Luvissolos Vermelho-amarelos")
-  expect_equal(normalise_febr_sibcs("PODZÓLICO VERMELHO-AMARELO Tb", level = "subordem"),
-               "Argissolos Vermelho-amarelos")
+  # v0.9.447: old names and labels moved to another order give no subordem
+  # (reading R29 a)
+  expect_true(is.na(normalise_febr_sibcs("PODZ\u00d3LICO VERMELHO-AMARELO EUTR\u00d3FICO Ta", level = "subordem")))
+  expect_true(is.na(normalise_febr_sibcs("PODZ\u00d3LICO VERMELHO-AMARELO Tb", level = "subordem")))
+  expect_true(is.na(normalise_febr_sibcs("ARGISSOLO VERMELHO-AMARELO EUTR\u00d3FICO Ta", level = "subordem")))
 })
 
 test_that("a profile with such a label is scored against the order it states", {

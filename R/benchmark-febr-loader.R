@@ -295,6 +295,23 @@ load_febr_pedons <- function(path,
 )
 
 
+#' The subordens of SiBCS 5 as \code{classify_sibcs()} names them, read from
+#' the key (\code{inst/rules/sibcs5/key.yaml}).
+#' @noRd
+.sibcs_subordem_names <- function() {
+  r <- load_rules("sibcs5")$subordens
+  unname(unlist(lapply(r, function(x) vapply(x, function(e) e$name, ""))))
+}
+
+#' Upper case with the Portuguese accents taken off.
+#' @noRd
+.sibcs_ascii_upper <- function(x) {
+  x <- chartr("\u00E1\u00E0\u00E2\u00E3\u00E9\u00EA\u00ED\u00F3\u00F4\u00F5\u00FA\u00FC\u00E7",
+              "aaaaeeiooouuc", x)
+  toupper(chartr("\u00C1\u00C0\u00C2\u00C3\u00C9\u00CA\u00CD\u00D3\u00D4\u00D5\u00DA\u00DC\u00C7",
+                 "AAAAEEIOOOUUC", x))
+}
+
 #' The orders of SiBCS 5 (2018)
 #'
 #' As \code{classify_sibcs()$rsg_or_order} names them. A reference label that
@@ -402,9 +419,21 @@ load_febr_pedons <- function(path,
 #' names of \code{.SIBCS_LEGACY_TWO_WORD_MAP} ("TERRA ROXA ESTRUTURADA",
 #' "BRUNO NAO CALCICO") are looked up before those of
 #' \code{.SIBCS_LEGACY_ORDER_MAP}. A label the first word already places is
-#' read as before. At \code{level = "subordem"} an old name gives its order
-#' followed by the next word of the label, which is not a suborder of SiBCS 5
-#' in general: the old names are for comparisons at the order level.
+#' read as before.
+#'
+#' Since v0.9.447, at \code{level = "subordem"} the label gives a subordem
+#' only when it is written in the names of SiBCS 5: its first word is the
+#' order, and the words after it are one of the subordens of that order, as
+#' \code{classify_sibcs()} writes them ("ARGISSOLO VERMELHO-AMARELO." and
+#' "ARGISSOLO VERMELHO AMARELO" are both "Argissolos Vermelho-Amarelos"). An
+#' old name ("Glei Pouco Humico", "Podzolico Vermelho-Amarelo", "Cambissolo
+#' Eutrofico", "Luvissolo Hipocromico"), a label the stated attributes move to
+#' another order, and a label with the order alone give \code{NA} there:
+#' Anexo I correlates the old names with orders only (p. 342), so they are
+#' left out of the comparison at the subordem level (reading R29 a of the
+#' audit). Until v0.9.446 the next word was taken whatever it was, so the
+#' full stop of "VERMELHO-AMARELO." stayed in the name and "VERMELHO
+#' AMARELO" with a space was read as Vermelhos.
 #'
 #' Since v0.9.229 the order of the name is not the last word when the label
 #' states attributes that SiBCS 5 places elsewhere: a Podzolico
@@ -483,6 +512,27 @@ normalise_febr_sibcs <- function(x, level = c("order", "subordem")) {
     list(order = NA_character_, rest = character(0))
   }
 
+  # v0.9.447: the subordem a label writes in the names of SiBCS 5, NA when
+  # it writes none (an old name, the order alone).
+  subs_all <- if (level == "subordem") .sibcs_subordem_names() else character(0)
+  fold <- function(x) gsub("[^A-Z]", "", .sibcs_ascii_upper(x))
+  subordem_of <- function(label, ordem) {
+    w <- strsplit(label, "[[:space:]-]+")[[1]]
+    w <- gsub("^[^A-Z0-9]+|[^A-Z0-9]+$", "", w)
+    w <- w[nzchar(w)]
+    if (length(w) < 2L || !identical(title(pluralise(w[1])), ordem))
+      return(NA_character_)
+    subs <- subs_all[startsWith(subs_all, paste0(ordem, " "))]
+    keys <- fold(sub("^[^ ]+ ", "", subs))
+    w <- w[-1]
+    for (k in min(3L, length(w)):1L) {
+      cand <- paste0(paste(w[seq_len(k - 1L)], collapse = ""), pluralise(w[k]))
+      hit <- which(keys == cand)
+      if (length(hit)) return(subs[hit[1L]])
+    }
+    NA_character_
+  }
+
   out <- character(length(s))
   for (i in seq_along(s)) {
     if (is.na(s[i])) { out[i] <- NA_character_; next }
@@ -511,13 +561,11 @@ normalise_febr_sibcs <- function(x, level = c("order", "subordem")) {
     }
     # v0.9.229: what the label states can place it in another order than its
     # name does ("PODZOLICO VERMELHO-AMARELO EUTROFICO Ta" is a Luvissolo).
+    named <- ordem_t
     ordem_t <- .sibcs_stated_order(ordem_t, s[i])
-    if (level == "order" || length(rest) < 1L) {
-      out[i] <- ordem_t
-    } else {
-      sub <- pluralise(rest[1])
-      out[i] <- paste(ordem_t, title(sub))
-    }
+    out[i] <- if (level == "order") ordem_t
+              else if (!identical(ordem_t, named)) NA_character_
+              else subordem_of(s[i], ordem_t)
   }
   out
 }

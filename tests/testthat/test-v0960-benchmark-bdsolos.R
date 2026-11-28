@@ -304,11 +304,11 @@ test_that("normalise_febr_sibcs returns NA for orphan 'Solos' fragments", {
 })
 
 
-test_that("normalise_febr_sibcs subordem also propagates legacy map", {
+test_that("normalise_febr_sibcs subordem leaves old names out", {
   skip_on_cran()
-  expect_equal(normalise_febr_sibcs("PODZOLICO VERMELHO-AMARELO",
-                                       level = "subordem"),
-                "Argissolos Vermelho-amarelos")
+  # v0.9.447: Anexo I correlates old names with orders only (reading R29 a)
+  expect_true(is.na(normalise_febr_sibcs("PODZOLICO VERMELHO-AMARELO",
+                                         level = "subordem")))
   # Out-of-scope Order at subordem level returns NA, not "NA <token>"
   expect_true(is.na(normalise_febr_sibcs("SOLOS HALOMORFICOS",
                                             level = "subordem")))
