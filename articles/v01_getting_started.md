@@ -512,7 +512,7 @@ soilKey:::atividade_argila_alta(make_nitossolo_canonical())$passed   # FALSE -> 
 
 # Caráter alítico (Cap 1, p 32): Al >= 4 cmol_c/kg + sat Al >= 50% + V < 50%
 soilKey:::carater_alitico(make_argissolo_canonical())$passed
-#> [1] NA
+#> [1] FALSE
 ```
 
 ## 13. v0.7 scope and the v0.3.3+ roadmap

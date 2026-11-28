@@ -92,6 +92,37 @@ the national export are extra samples;
 [`benchmark_bdsolos`](https://hugomachadorodrigues.github.io/soilKey/reference/benchmark_bdsolos.md)
 reports the kinds apart.
 
+Columns read since v0.9.449 (SiBCS audit L1 to L9, B23):
+
+- `"Equivalente de Carbonato de Calcio"` and
+  `"Fracoes da Amostra Total - Calhaus (g/Kg)"`, both in g/kg, go to
+  `caco3_pct` and `cobbles_stones_wt_pct` in %; the CaCO3 was stored
+  unconverted until v0.9.447.
+
+- `"Condutividade Eletrica"` (dS/m) goes to `ec_dS_m`.
+
+- `"Complexo Sortivo - Ca + Mg"` and `"- Valor S"` go to `ca_mg_cmol`
+  and `sum_bases_cmol`; `ca_cmol` and `mg_cmol` keep only what the
+  survey gave apart.
+
+- The consistence, dry and moist, is put in the classes of the schema
+  (`rupture_resistance`, `consistence_moist`: "Muito dura" is "very
+  hard", "Friavel" "friable"), a range by its weaker class.
+
+- The second and third structure: where the first is not blocky,
+  prismatic, columnar, wedge-shaped or parallelepipedic and a later one
+  is, that one (form, grade and size) is the structure of the horizon.
+
+- The contrast of the mottles goes to `mottle_contrast` ("faint",
+  "distinct", "prominent", one per mottle, separated by "; "); the
+  amount of the mottles reads a range by its lower end.
+
+- The phosphorus keeps its decimal commas, and a value below the limit
+  of detection ("\<1") is read as the limit.
+
+- A litter layer measured upward ("O1 3-0") lies above the mineral
+  surface, from -3 to 0 cm.
+
 Profile-id columns are auto-detected: looks for any column whose
 normalised name matches
 `"id_perfil|profile_id|cod_perfil|^perfil$|sample_id|^id$"`; falls back
