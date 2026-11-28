@@ -68,7 +68,7 @@ str(horizontes[, .(designation, top_cm, bottom_cm, ph_h2o, clay_pct, bs_pct)])
 #>  $ ph_h2o     : num  5.5 5.3 5 5 5.1
 #>  $ clay_pct   : num  18 28 45 42 38
 #>  $ bs_pct     : num  35 25 20 18 20
-#>  - attr(*, ".internal.selfref")=<pointer: 0x5d34152cf1b0>
+#>  - attr(*, ".internal.selfref")=<pointer: 0x6156bc9811b0>
 ```
 
 Construindo o `PedonRecord` (R6 com `site` + `horizons`):
@@ -152,8 +152,8 @@ print(res$sibcs)
 #> 
 #> ── ClassificationResult (SiBCS 5a edicao) ──
 #> 
-#> Name: Argissolos Vermelhos Distróficos típicos, textura argilosa, A moderado,
-#> Tmob
+#> Name: Argissolos Vermelho-Amarelos Distróficos típicos, textura argilosa, A
+#> moderado, Tmob
 #> RSG/Order: Argissolos
 #> Evidence grade: C
 #> 
@@ -170,7 +170,7 @@ print(res$sibcs)
 #> ! The name was reached past 2 undecided test(s) (ordens:E, ordens:F): it holds only if they fail, so it is inferred by elimination and the evidence grade is at most C. See $ambiguities and $missing_data.
 #> 
 #> ── Key trace
-#> (30 classes tested before assignment)
+#> (33 classes tested before assignment)
 #> 1. O Organossolos -- failed
 #> 2. R Neossolos -- failed
 #> 3. V Vertissolos -- failed
@@ -187,32 +187,37 @@ print(res$sibcs)
 #> 14. PBAC Argissolos Bruno-Acinzentados -- failed
 #> 15. PAC Argissolos Acinzentados -- failed
 #> 16. PA Argissolos Amarelos -- failed
-#> 17. PV Argissolos Vermelhos -- PASSED
-#> 18. PV Argissolos Vermelhos -- assigned
-#> 19. PVtal Argissolos Vermelhos Ta Alumínicos -- failed
-#> 20. PVal Argissolos Vermelhos Alumínicos -- failed
-#> 21. PVtd Argissolos Vermelhos Ta Distróficos -- failed
-#> 22. PVd Argissolos Vermelhos Distróficos -- PASSED
-#> 23. PVd Argissolos Vermelhos Distróficos -- assigned
-#> 24. PVdEs Argissolos Vermelhos Distróficos espessarênicos -- failed
-#> 25. PVdAr Argissolos Vermelhos Distróficos arênicos -- failed
-#> 26. PVdAbPl Argissolos Vermelhos Distróficos abrúpticos plintossólicos --
+#> 17. PV Argissolos Vermelhos -- failed
+#> 18. PVA Argissolos Vermelho-Amarelos -- PASSED
+#> 19. PVA Argissolos Vermelho-Amarelos -- assigned
+#> 20. PVAtal Argissolos Vermelho-Amarelos Ta Alumínicos -- failed
+#> 21. PVAal Argissolos Vermelho-Amarelos Alumínicos -- failed
+#> 22. PVAtd Argissolos Vermelho-Amarelos Ta Distróficos -- failed
+#> 23. PVAd Argissolos Vermelho-Amarelos Distróficos -- PASSED
+#> 24. PVAd Argissolos Vermelho-Amarelos Distróficos -- assigned
+#> 25. PVAdEsAb Argissolos Vermelho-Amarelos Distróficos espessarênicos abrúpticos
+#> -- failed
+#> 26. PVAdEs Argissolos Vermelho-Amarelos Distróficos espessarênicos -- failed
+#> 27. PVAdArAb Argissolos Vermelho-Amarelos Distróficos arênicos abrúpticos --
 #> failed
-#> 27. PVdAb Argissolos Vermelhos Distróficos abrúpticos -- failed
-#> 28. PVdPl Argissolos Vermelhos Distróficos plintossólicos -- failed
-#> 29. PVdPs Argissolos Vermelhos Distróficos planossólicos -- failed
-#> 30. PVdNi Argissolos Vermelhos Distróficos nitossólicos -- failed (1 attrs
-#> missing)
-#> 31. PVdLa Argissolos Vermelhos Distróficos latossólicos -- failed
-#> 32. PVdTp Argissolos Vermelhos Distróficos típicos -- PASSED
-#> 33. PVdTp Argissolos Vermelhos Distróficos típicos -- assigned
-#> 34. grupamento_textural argilosa -- info
-#> 35. distribuicao_cascalhos distribuicao_cascalhos -- info
-#> 36. constituicao_esqueletica constituicao_esqueletica -- info
-#> 37. tipo_horizonte_superficial moderado -- info
-#> 38. atividade_argila Tmob -- info
-#> 39. oxidos_ferro oxidos_ferro -- info
-#> 40. ??  textura argilosa, A moderado, Tmob -- info
+#> 28. PVAdAr Argissolos Vermelho-Amarelos Distróficos arênicos -- failed
+#> 29. PVAdAb Argissolos Vermelho-Amarelos Distróficos abrúpticos -- failed
+#> 30. PVAdPp Argissolos Vermelho-Amarelos Distróficos petroplínticos -- failed (3
+#> attrs missing)
+#> 31. PVAdPl Argissolos Vermelho-Amarelos Distróficos plintossólicos -- failed
+#> 32. PVAdPs Argissolos Vermelho-Amarelos Distróficos planossólicos -- failed
+#> 33. PVAdNi Argissolos Vermelho-Amarelos Distróficos nitossólicos -- failed (1
+#> attrs missing)
+#> 34. PVAdLa Argissolos Vermelho-Amarelos Distróficos latossólicos -- failed
+#> 35. PVAdTp Argissolos Vermelho-Amarelos Distróficos típicos -- PASSED
+#> 36. PVAdTp Argissolos Vermelho-Amarelos Distróficos típicos -- assigned
+#> 37. grupamento_textural argilosa -- info
+#> 38. distribuicao_cascalhos distribuicao_cascalhos -- info
+#> 39. constituicao_esqueletica constituicao_esqueletica -- info
+#> 40. tipo_horizonte_superficial moderado -- info
+#> 41. atividade_argila Tmob -- info
+#> 42. oxidos_ferro oxidos_ferro -- info
+#> 43. ??  textura argilosa, A moderado, Tmob -- info
 ```
 
 A descida vai do nivel da Ordem (`Argissolos`) ate o Subgrupo, passando
@@ -368,7 +373,7 @@ data.frame(
 #> 2    WRB 2022
 #> 3 USDA-ST 13a
 #>                                                                                   Classe
-#> 1           Argissolos Vermelhos Distróficos típicos, textura argilosa, A moderado, Tmob
+#> 1   Argissolos Vermelho-Amarelos Distróficos típicos, textura argilosa, A moderado, Tmob
 #> 2 Rhodic Ferralic Lixisol (Clayic, Cutanic, Differentic, Epic, Geric, Ochric, Profondic)
 #> 3                                                                               Ultisols
 #>   EvidGrade

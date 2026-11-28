@@ -1,5 +1,76 @@
 # Changelog
 
+## soilKey 0.9.447
+
+The third change of the SiBCS 5th edition (2018) audit: the colour
+subordens, the Brunos, and the reading of the BDsolos labels at the
+subordem level (audit C6, C7, N1, N2; readings R3 a, R4 a, R29 a,
+decided by Hugo Rodrigues on 27 November 2026).
+
+- **Colour subordens read as the text says** (C6). The moist hue is
+  placed on a continuous scale (`.sibcs_hue_score()`), so every Munsell
+  hue is read (3.5YR, 4YR, 6YR…) and the red hues 10R to 2.5R no longer
+  rank as yellower than 10YR, which let them pass “7,5YR ou mais
+  amarelo”. The colour is taken in the maior parte of the first 100 cm
+  of the B, BA included (`.sibcs_b_first_100()`,
+  `.sibcs_maior_parte()`), BA excluded for the Nitossolos Vermelhos
+  (p. 234); until 0.9.446 one B layer decided. The maior parte is taken
+  on the thickness whose colour is recorded (reading R3 a); with no
+  colour in the section the test is undecided. This applies to the
+  Argissolos Acinzentados, Amarelos and Vermelhos, the Latossolos
+  Amarelos and Vermelhos, the Nitossolos Vermelhos and the Luvissolos
+  Crômicos (caráter crômico, p. 34).
+- **Argissolos Bruno-Acinzentados** (p. 115): value 3 to 4 (it was 4 or
+  less), and the darkening of the upper part of the B is tested: moist
+  value or chroma below the sub-horizon right below, and dry value or
+  chroma below one of the sub-horizons above. Dry colour is rarely
+  recorded, so the class is mostly undecided: 171 complete profiles were
+  named so, none now.
+- **Latossolos and Nitossolos Brunos** (C7; pp. 195, 234): caráter
+  retrátil, and an A húmico or organic carbon above 10 g/kg down to 70
+  cm (40 cm for the Nitossolos), and the brunada colour (7,5YR or
+  yellower with value 4 or less and chroma 6 or less, or 5YR with value
+  4 or less and chroma under 6) predominant in the upper half of the B
+  (reading R4 a). Until 0.9.446 the colour alone, of any B layer, on the
+  broken hue scale. No BDsolos profile records the caráter retrátil, so
+  none is a Bruno (201 were). The other two paths work: 31 complete
+  Latossolos and Nitossolos have the colour and the A húmico or the
+  carbon, 12 of them with a Brunos label.
+- **Labels at the subordem level** (N1, N2, R29 a).
+  `normalise_febr_sibcs(level = "subordem")` gives a subordem only when
+  the label writes one of SiBCS 5, in the form
+  [`classify_sibcs()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_sibcs.md)
+  names it (“ARGISSOLO VERMELHO-AMARELO.” and “ARGISSOLO VERMELHO
+  AMARELO” are both “Argissolos Vermelho-Amarelos”; the full stop stayed
+  in the name and the space made Vermelhos before). Old names, labels
+  whose stated attributes move them to another order, and labels with
+  the order alone give `NA`, so they are left out of the subordem score:
+  Anexo I correlates the old names with orders only (p. 342).
+
+Measured on the 4,674 complete BDsolos profiles against 0.9.445:
+
+|                                             | 0.9.445 | 0.9.447        |
+|---------------------------------------------|---------|----------------|
+| Order agreement                             | 2,957   | 2,957          |
+| Subordem labels scored                      | 4,612   | 2,955          |
+| Subordem agreement, labels scored as before | 1,097   | 1,349          |
+| Subordem agreement, labels of SiBCS 5 only  | 1,081   | 1,311 (44.4 %) |
+| Named “cor a determinar”                    | 73      | 111            |
+
+- 821 names change, none at the order. Of the 1,657 labels no longer
+  scored, 1,300 are old names by their first word and 357 write a modern
+  order with no subordem of SiBCS 5 (“Latossolos Roxos”, “Cambissolos
+  Eutróficos”, “Luvissolos Hipocrômicos”…).
+- On the labels of SiBCS 5, 289 profiles gain the subordem and 59 lose
+  it; Argissolos 155 to 244 of 681, Latossolos 390 to 520 of 1,018,
+  Nitossolos 25 to 38 of 125, Luvissolos 32 to 30 of 57. Of the losses,
+  25 now stop at “cor a determinar”: no colour is recorded in the first
+  100 cm of the B, where the catch-all used to take them.
+- Fixtures:
+  [`make_alisol_canonical()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_alisol_canonical.md)
+  goes from Argissolos Bruno-Acinzentados Ta Alumínicos típicos to
+  Argissolos Amarelos Ta Alumínicos típicos.
+
 ## soilKey 0.9.446
 
 The KSSL key-ceiling benchmark (`inst/benchmarks/kssl_key_ceiling/`)

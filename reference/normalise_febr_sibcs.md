@@ -49,10 +49,22 @@ separates words as a space does ("LATOSSOLO-VERMELHO",
 "SOLONETZ-SOLODIZADO"), and the names of `.SIBCS_LEGACY_TWO_WORD_MAP`
 ("TERRA ROXA ESTRUTURADA", "BRUNO NAO CALCICO") are looked up before
 those of `.SIBCS_LEGACY_ORDER_MAP`. A label the first word already
-places is read as before. At `level = "subordem"` an old name gives its
-order followed by the next word of the label, which is not a suborder of
-SiBCS 5 in general: the old names are for comparisons at the order
-level.
+places is read as before.
+
+Since v0.9.447, at `level = "subordem"` the label gives a subordem only
+when it is written in the names of SiBCS 5: its first word is the order,
+and the words after it are one of the subordens of that order, as
+[`classify_sibcs()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_sibcs.md)
+writes them ("ARGISSOLO VERMELHO-AMARELO." and "ARGISSOLO VERMELHO
+AMARELO" are both "Argissolos Vermelho-Amarelos"). An old name ("Glei
+Pouco Humico", "Podzolico Vermelho-Amarelo", "Cambissolo Eutrofico",
+"Luvissolo Hipocromico"), a label the stated attributes move to another
+order, and a label with the order alone give `NA` there: Anexo I
+correlates the old names with orders only (p. 342), so they are left out
+of the comparison at the subordem level (reading R29 a of the audit).
+Until v0.9.446 the next word was taken whatever it was, so the full stop
+of "VERMELHO-AMARELO." stayed in the name and "VERMELHO AMARELO" with a
+space was read as Vermelhos.
 
 Since v0.9.229 the order of the name is not the last word when the label
 states attributes that SiBCS 5 places elsewhere: a Podzolico
