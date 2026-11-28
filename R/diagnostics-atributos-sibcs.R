@@ -392,7 +392,7 @@ carater_hipocarbonatico <- function(pedon, max_depth_cm = NULL) {
 # ---- The sum of bases (valor S) ------------------------------------------
 
 #' The sum of exchangeable bases (valor S, SiBCS Cap 1, p. 30) of layer `i`,
-#' in cmolc/kg (v0.9.448, audit L4, reading R17 a): Ca + Mg + K + Na where
+#' in cmolc/kg (v0.9.449, audit L4, reading R17 a): Ca + Mg + K + Na where
 #' the four are recorded; Ca + Mg determined together (`ca_mg_cmol`) + K + Na
 #' where Ca and Mg are not given apart; the sum the laboratory reports
 #' (`sum_bases_cmol`); and, last, V x T / 100. NA when none can be read.
@@ -501,7 +501,7 @@ carater_plintico <- function(pedon, min_plinthite_pct = 5,
 #' \code{epirredoxico} se dentro de 50 cm; \code{endorredoxico} se
 #' 50-150 cm.
 #'
-#' Since v0.9.448 (audit B23) the contrast of the mottles is read: a layer
+#' Since v0.9.449 (audit B23) the contrast of the mottles is read: a layer
 #' holds with mottles of \code{min_redox_pct} or more that are distinct or
 #' prominent, or with abundant mottles (more than 20 \%) of any contrast. The
 #' mottles are a field observation, absent where not recorded (v0.9.445);
@@ -2754,7 +2754,7 @@ carater_luvissolico <- function(pedon,
     cec <- h$cec_cmol[i]; clay <- h$clay_pct[i]
     ta <- if (!is.na(cec) && !is.na(clay) && clay > 0)
             cec * 100 / clay else NA_real_
-    # v0.9.448: the sum of bases of .sibcs_sum_bases(); until v0.9.447 the
+    # v0.9.449: the sum of bases of .sibcs_sum_bases(); until v0.9.447 the
     # cations recorded were summed and the others taken as zero (audit L4)
     s_total <- .sibcs_sum_bases(h, i)$value
     if (is.na(ta)) { missing <- c(missing, "cec_cmol", "clay_pct"); next }

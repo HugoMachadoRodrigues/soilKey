@@ -81,7 +81,7 @@ its layers is that of the samples. About a third of the records of the
 national export are extra samples; \code{\link{benchmark_bdsolos}}
 reports the kinds apart.
 
-Columns read since v0.9.448 (SiBCS audit L1 to L9, B23):
+Columns read since v0.9.449 (SiBCS audit L1 to L9, B23):
 \itemize{
   \item \code{"Equivalente de Carbonato de Calcio"} and \code{"Fracoes da
         Amostra Total - Calhaus (g/Kg)"}, both in g/kg, go to

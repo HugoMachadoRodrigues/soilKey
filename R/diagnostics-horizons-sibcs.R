@@ -51,7 +51,7 @@
 #' the depths of the description: zero, or the top of the uppermost layer
 #' recorded upward (minus 120 for "O 120-0"). The depths of the profile are
 #' not changed, and a layer that is no O or H is not read this way. Since
-#' v0.9.448 the top of the soil is also that of a layer above the zero of the
+#' v0.9.449 the top of the soil is also that of a layer above the zero of the
 #' description, as the BDsolos loader places a litter layer written "3-0"
 #' (from -3 to 0 cm; audit L7, reading R35 a).
 #'

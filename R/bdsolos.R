@@ -87,7 +87,7 @@
   # (7.5 cm) is read from the first.
   boundary_distinctness = "(^transicao.*nitidez)",
   boundary_topography   = "(^transicao.*topografia)",
-  # v0.9.448: the consistence, dry ("Grau de Consistencia - Seca") and moist
+  # v0.9.449: the consistence, dry ("Grau de Consistencia - Seca") and moist
   # ("- Umida"), in the classes of the schema (rupture_resistance, the dry
   # consistence, and consistence_moist): "Muito dura" is "very hard",
   # "Friavel" is "friable", and a range ("Dura a muito dura") is read by its
@@ -96,7 +96,7 @@
   # one stayed in Portuguese, so that no test read either (audit L3).
   rupture_resistance = "(consistencia_seco|consistencia_seca|grau_de_consistencia_seca)",
   consistence_moist = "(consistencia_umido|consistencia_umida|grau_de_consistencia_umida)",
-  # v0.9.448: the second and third structure of the horizon ("Grau de
+  # v0.9.449: the second and third structure of the horizon ("Grau de
   # Desenvolvimento / Tamanho / Forma - 2a and 3a ocorrencia"), read with the
   # first (.bdsolos_structure_occurrences(), audit L5).
   structure_grade_2_raw = "(^grau_de_desenvolvimento_2)",
@@ -111,7 +111,7 @@
   silt_pct          = "(composicao_granulometrica_da_terra_fina_silte|^silte_g_kg|^silte$|silte_total)",
   sand_pct          = "(composicao_granulometrica_da_terra_fina_areia_total|^areia_total$|^areia_g_kg|^areia$)",
   coarse_fragments_pct = "(cascalho|^cf$|coarse_frag|fracoes_da_amostra_total_cascalho)",
-  # v0.9.448: "Fracoes da amostra total - Calhaus (g/Kg)", the fragments of 2
+  # v0.9.449: "Fracoes da amostra total - Calhaus (g/Kg)", the fragments of 2
   # to 20 cm, a mass fraction of the whole sample, converted to % (audit L9).
   cobbles_stones_wt_pct = "(fracoes_da_amostra_total_calhaus)",
   # ---- acidity ----
@@ -127,7 +127,7 @@
   k_cmol            = "(complexo_sortivo_potassio|k_troc|potassio_trocavel|^k$)",
   na_cmol           = "(complexo_sortivo_sodio|na_troc|sodio_trocavel|^na$)",
   al_cmol           = "(complexo_sortivo_aluminio_trocavel|al_troc|aluminio_trocavel|^al$)",
-  # v0.9.448: "Complexo Sortivo - Ca + Mg", where the survey determined the
+  # v0.9.449: "Complexo Sortivo - Ca + Mg", where the survey determined the
   # two together, and "- Valor S", the sum of bases the laboratory reports
   # (audit L4). Neither fills ca_cmol or mg_cmol.
   ca_mg_cmol        = "(^complexo_sortivo_ca_mg$)",
@@ -135,15 +135,15 @@
   cec_cmol          = "(complexo_sortivo_valor_t|^cec$|^ctc$|capacidade_troca_cationica)",
   bs_pct            = "(complexo_sortivo_valor_v|^v$|saturacao_bases|sat_bases|^bs$)",
   al_sat_pct        = "(complexo_sortivo_saturacao_por_aluminio|saturacao_aluminio|sat_aluminio|^m$)",
-  # v0.9.448: "Equivalente de Carbonato de Calcio" is in g/kg, though its
+  # v0.9.449: "Equivalente de Carbonato de Calcio" is in g/kg, though its
   # header names no unit (values up to 930); converted to % (audit L1).
   caco3_pct         = "(equivalente_de_carbonato_de_calcio|caco3|carbonato_calcio)",
-  # v0.9.448: "Fosforo assimilavel (mg/kg)" is read with its decimal comma
+  # v0.9.449: "Fosforo assimilavel (mg/kg)" is read with its decimal comma
   # and a value below the limit of detection ("<1") as the limit; until
   # v0.9.447 a single "<1" in a state file made the whole column text, and
   # its decimal values were lost (audit L8).
   p_mehlich3_mg_kg  = "(fosforo_assimilavel|p_assim|^p$|p_mehlich)",
-  # v0.9.448: "Condutividade Eletrica" (dS/m), which the caracter salino and
+  # v0.9.449: "Condutividade Eletrica" (dS/m), which the caracter salino and
   # salico read; not read until v0.9.447 (audit L2).
   ec_dS_m           = "(^condutividade_eletrica$)",
   # ---- physics ----
@@ -171,7 +171,7 @@
   # .bdsolos_mosqueado_to_pct(). Used by gleyic_properties / glei_horizon
   # to fire Gleissolos diagnostics on perfis hidromorficos.
   mottles_quantity_ord = "(mosqueado_quantidade|qtd_mosqueado|mosq_qtd)",
-  # v0.9.448: "Mosqueado - Contraste" (Difuso / Distinto / Proeminente), one
+  # v0.9.449: "Mosqueado - Contraste" (Difuso / Distinto / Proeminente), one
   # entry per mottle, in the classes of the schema (faint / distinct /
   # prominent; .bdsolos_mottle_contrast(), audit B23).
   mottle_contrast      = "(^mosqueado_contraste$)",
@@ -209,7 +209,7 @@
 #' }
 #'
 #' The export lists one entry per mottle, separated by ":" ("Comum:Pouca");
-#' the horizon has the largest of them. Since v0.9.448 a range ("Pouca a
+#' the horizon has the largest of them. Since v0.9.449 a range ("Pouca a
 #' comum") is read by its lower end, as a minimum is (decision of 12 October
 #' 2026, audit L6); until then it was read by its upper term.
 #'
@@ -256,7 +256,7 @@
 
 
 #' The contrast of the mottles of a horizon, in the classes of the schema
-#' (v0.9.448, audit B23): "Difuso" faint, "Distinto" distinct, "Proeminente"
+#' (v0.9.449, audit B23): "Difuso" faint, "Distinto" distinct, "Proeminente"
 #' prominent; one entry per mottle, as the export lists them, separated by
 #' "; " ("distinct; faint"), each read by the lower end of a range ("Distinto
 #' a proeminente" is distinct). NA when none is recorded.
@@ -272,7 +272,7 @@
 
 
 #' The consistence of a horizon, dry or moist, in the classes of the schema
-#' (v0.9.448, audit L3). Dry ("Grau de Consistencia - Seca"): solta loose,
+#' (v0.9.449, audit L3). Dry ("Grau de Consistencia - Seca"): solta loose,
 #' macia soft, ligeiramente dura slightly hard, dura hard, muito dura very
 #' hard, extremamente dura extremely hard; it goes to rupture_resistance.
 #' Moist ("- Umida"): solta loose, muito friavel very friable, friavel
@@ -299,7 +299,7 @@
 }
 
 
-#' A number as the BDsolos export types it (v0.9.448, audit L8): a decimal
+#' A number as the BDsolos export types it (v0.9.449, audit L8): a decimal
 #' comma ("45,3") and a value below the limit of detection ("<1", "< 4,6",
 #' read as the limit, an upper bound); anything else that is not a number
 #' gives NA.
@@ -313,7 +313,7 @@
 
 
 #' The structure of a horizon read from the three occurrences of the export
-#' (v0.9.448, audit L5). The SiBCS tests of the B (nitico, textural,
+#' (v0.9.449, audit L5). The SiBCS tests of the B (nitico, textural,
 #' incipiente, the caracter argiluvico) ask for a blocky or prismatic
 #' structure, and a B described "granular e blocos subangulares" has one. In
 #' a B horizon (`designation`), where the first occurrence is not blocky,
@@ -346,7 +346,7 @@
 }
 
 
-#' Litter layers measured upward from the mineral surface (v0.9.448, audit
+#' Litter layers measured upward from the mineral surface (v0.9.449, audit
 #' L7, reading R35 a): an O written "3-0" (top 3, bottom 0) lies from -3 to 0
 #' cm, the mineral surface staying at zero, and one written "5-3" from -5 to
 #' -3. A layer is read so when its top depth is greater than its bottom
@@ -700,7 +700,7 @@ inspect_bdsolos_csv <- function(path, sep = NULL) {
 #' national export are extra samples; \code{\link{benchmark_bdsolos}}
 #' reports the kinds apart.
 #'
-#' Columns read since v0.9.448 (SiBCS audit L1 to L9, B23):
+#' Columns read since v0.9.449 (SiBCS audit L1 to L9, B23):
 #' \itemize{
 #'   \item \code{"Equivalente de Carbonato de Calcio"} and \code{"Fracoes da
 #'         Amostra Total - Calhaus (g/Kg)"}, both in g/kg, go to
@@ -1003,7 +1003,7 @@ load_bdsolos_csv <- function(path, sep = NULL, verbose = TRUE) {
       if (sk == "coarse_fragments_pct" && grepl("g_kg", raw_norm)) {
         val <- val / 10  # g/kg -> %
       }
-      # v0.9.448: the calhaus (g/kg) and the CaCO3 equivalent (g/kg, with no
+      # v0.9.449: the calhaus (g/kg) and the CaCO3 equivalent (g/kg, with no
       # unit in the header) are mass fractions too (audit L9, L1).
       if (sk == "cobbles_stones_wt_pct" && grepl("g_kg", raw_norm)) {
         val <- val / 10  # g/kg -> %
@@ -1011,7 +1011,7 @@ load_bdsolos_csv <- function(path, sep = NULL, verbose = TRUE) {
       if (sk == "caco3_pct" && grepl("^equivalente_de_carbonato_de_calcio", raw_norm)) {
         val <- val / 10  # g/kg -> %
       }
-      # v0.9.448: a negative phosphorus is no determination (audit L8)
+      # v0.9.449: a negative phosphorus is no determination (audit L8)
       if (sk == "p_mehlich3_mg_kg") val[!is.na(val) & val < 0] <- NA_real_
     } else if (type_target == "integer") {
       val <- suppressWarnings(as.integer(val))
@@ -1027,7 +1027,7 @@ load_bdsolos_csv <- function(path, sep = NULL, verbose = TRUE) {
     }
     hz_list[[sk]] <- val
   }
-  # v0.9.448: the second and third structure (audit L5)
+  # v0.9.449: the second and third structure (audit L5)
   if (any(grepl("^structure_type_[23]_raw$", names(colour_raw)))) {
     nr <- nrow(rows)
     st <- .bdsolos_structure_occurrences(
@@ -1039,7 +1039,7 @@ load_bdsolos_csv <- function(path, sep = NULL, verbose = TRUE) {
     hz_list[["structure_grade"]] <- st$grade
     hz_list[["structure_size"]]  <- st$size
   }
-  # v0.9.448: litter layers measured upward (audit L7, reading R35 a)
+  # v0.9.449: litter layers measured upward (audit L7, reading R35 a)
   if (!is.null(hz_list[["top_cm"]]) && !is.null(hz_list[["bottom_cm"]])) {
     ud <- .bdsolos_upward_layers(hz_list[["top_cm"]], hz_list[["bottom_cm"]],
                                  hz_list[["designation"]])
