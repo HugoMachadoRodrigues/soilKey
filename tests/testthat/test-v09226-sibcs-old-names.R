@@ -135,9 +135,9 @@ test_that("a label the first word already places is read as before", {
   expect_equal(normalise_febr_sibcs(now),
                c("Argissolos", "Latossolos", "Argissolos", "Gleissolos", "Neossolos",
                  "Neossolos", "Espodossolos", "Espodossolos"))
+  # v0.9.447: an old name gives no subordem (reading R29 a)
   expect_equal(normalise_febr_sibcs(now[1:3], level = "subordem"),
-               c("Argissolos Vermelho-amarelos", "Latossolos Vermelhos",
-                 "Argissolos Vermelho-amarelos"))
+               c("Argissolos Vermelho-Amarelos", "Latossolos Vermelhos", NA))
 })
 
 test_that("both maps point to orders of SiBCS 5, in the form the function looks up", {

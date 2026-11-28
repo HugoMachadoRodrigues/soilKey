@@ -34,8 +34,12 @@ test_that("every order of SiBCS 5 and every entry of the legacy map still gets t
   singular <- toupper(sub("s$", "", .SIBCS_ORDERS))
   expect_equal(normalise_febr_sibcs(singular), .SIBCS_ORDERS)
   expect_equal(normalise_febr_sibcs(toupper(.SIBCS_ORDERS)), .SIBCS_ORDERS)
+  # v0.9.447: a subordem of SiBCS 5 as the key names it, NA where the order
+  # has no Haplicos
+  subs <- .sibcs_subordem_names()
+  hap <- paste(.SIBCS_ORDERS, "H\u00e1plicos")
   expect_equal(normalise_febr_sibcs(paste(singular, "HAPLICO"), level = "subordem"),
-               paste(.SIBCS_ORDERS, "Haplicos"))
+               ifelse(hap %in% subs, hap, NA_character_))
   # what the legacy map points to is an order, or NA
   target <- unname(.SIBCS_LEGACY_ORDER_MAP)
   expect_true(all(is.na(target) | target %in% .SIBCS_ORDERS))

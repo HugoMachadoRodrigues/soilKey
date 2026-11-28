@@ -26,24 +26,175 @@
   if (nrow(h) >= 2L) seq.int(2L, nrow(h)) else integer(0)
 }
 
-# Helper: hue-name predicate. Aceita patterns como "5YR" ou cores mais
-# vermelhas/amarelas. WRB uses 7.5R, 5R, 2.5YR, 5YR, 7.5YR, 10YR, 2.5Y,
-# 5Y, 10Y.
-.hue_redder_or_eq <- function(hues, target_hue) {
-  ladder <- c("10R" = 10, "7.5R" = 9, "5R" = 8, "2.5R" = 7,
-              "10YR" = 6, "7.5YR" = 5, "5YR" = 4, "2.5YR" = 3,
-              "10Y" = 2, "7.5Y" = 1.5, "5Y" = 1, "2.5Y" = 0)
-  # NOTE: index goes redder -> yellower; invert for "redder than".
-  red_score <- function(h) {
-    if (is.na(h)) return(NA_real_)
-    key <- toupper(trimws(h))
-    if (key %in% names(ladder)) ladder[[key]] else NA_real_
+# v0.9.447 (audit C6): the colour subordens read the moist colour (Cap 2,
+# p. 107) on a continuous hue scale, in the maior parte of the section the
+# text names. Until v0.9.446 a ladder of twelve hues ranked 10R to 2.5R as
+# yellower than 10YR, so red hues passed "7,5YR ou mais amarelo"; the hues in
+# between (3.5YR, 4YR, 6YR...) were not read; and one B layer decided.
+
+# The place of a Munsell hue on the circle, growing from red to yellow:
+# 10RP is 0, 10R is 10, 10YR is 20, 10Y is 30. "2,5YR ou mais vermelho" is a
+# score of 12.5 or less, "7,5YR ou mais amarelo" 17.5 or more. A neutral hue
+# (N) or what is not a hue gives NA.
+.sibcs_hue_score <- function(hue) {
+  off <- c(RP = -10, R = 0, YR = 10, Y = 20, GY = 30, G = 40, BG = 50,
+           B = 60, PB = 70, P = 80)
+  vapply(hue, function(x) {
+    p <- .munsell_hue_parts(x)
+    if (is.na(p$family) || p$family == "N" || is.na(p$number)) return(NA_real_)
+    off[[p$family]] + p$number
+  }, numeric(1), USE.NAMES = FALSE)
+}
+
+# The section of the colour subordens: the first 100 cm of the B, BA with it
+# (\code{.sibcs_b_first_100()}), or without the BA where the text excludes it
+# (Nitossolos Vermelhos, p. 234). In a profile with no B layer with its two
+# depths, the layers below the surface one, as \code{.b_layers()} takes them.
+.sibcs_colour_section <- function(pedon, include_ba = TRUE) {
+  h <- pedon$horizons
+  sec <- .sibcs_b_first_100(h, site = pedon$site)
+  if (!is.null(sec) && !include_ba) {
+    dm <- .desg_master(h$designation[sec$layers], site = pedon$site)
+    keep <- !grepl("^(BA|B/A)", dm)
+    sec$layers <- sec$layers[keep]
+    sec$thickness_cm <- sec$thickness_cm[keep]
   }
-  target <- red_score(target_hue)
-  vapply(hues, function(h) {
-    s <- red_score(h)
-    if (is.na(s) || is.na(target)) NA else s >= target
-  }, logical(1))
+  if (is.null(sec) || length(sec$layers) == 0L) {
+    i <- if (nrow(h) >= 2L) seq.int(2L, nrow(h)) else integer(0)
+    th <- h$bottom_cm[i] - h$top_cm[i]
+    th[is.na(th) | th < 0] <- 0
+    sec <- list(layers = i, thickness_cm = th, fallback = TRUE)
+  }
+  sec
+}
+
+# Whether a colour holds in the maior parte of the section: \code{test} takes
+# the hue score, the moist value and the moist chroma of the layers and gives
+# TRUE, FALSE or NA for each. The maior parte is taken on the thickness whose
+# colour is recorded (reading R3 a, as the activity of the clay and V are
+# read), so a layer with no colour neither helps nor hinders.
+.sibcs_colour_result <- function(pedon, name, test, include_ba = TRUE,
+                                 reference) {
+  h <- pedon$horizons
+  sec <- .sibcs_colour_section(pedon, include_ba = include_ba)
+  L <- sec$layers
+  hues <- h$munsell_hue_moist[L]
+  vals <- h$munsell_value_moist[L]
+  chrs <- h$munsell_chroma_moist[L]
+  holds <- if (length(L)) test(.sibcs_hue_score(hues), vals, chrs) else logical(0)
+  mp <- .sibcs_maior_parte(sec, holds)
+  DiagnosticResult$new(
+    name = name, passed = mp$passed,
+    layers = L[which(holds)],
+    evidence = list(b_layers = L, hues = hues, values = vals, chromas = chrs,
+                    holds = holds, thickness_cm = sec$thickness_cm,
+                    thickness_holding_cm = mp$holding_cm,
+                    thickness_known_cm = mp$known_cm),
+    missing = if (is.na(mp$passed))
+      c("munsell_hue_moist", "munsell_value_moist", "munsell_chroma_moist")
+    else character(0),
+    reference = reference
+  )
+}
+
+# The colour tests, one value per layer (NA where the colour does not say).
+.sibcs_col_vermelho <- function(s, v, c) s <= 12.5
+.sibcs_col_amarelo  <- function(s, v, c) s >= 17.5
+.sibcs_col_acinzentado <- function(s, v, c) .sibcs_and3v(s >= 17.5, v >= 5, c < 4)
+.sibcs_col_bruno_acinzentado <- function(s, v, c)
+  .sibcs_and3v(s >= 15, v >= 3, v <= 4, c <= 4)
+# Carater cromico (Cap 1, p. 34): (a) 5YR or redder, value 3 or more and
+# chroma 4 or more; (b) yellower than 5YR to 10YR, value 4 or more and chroma
+# 4 or more; (c) yellower than 10YR to 5Y, value 5 or more and chroma above 4.
+.sibcs_col_cromico <- function(s, v, c) {
+  out <- rep(NA, length(s))
+  a <- s <= 15; b <- s > 15 & s <= 20; cc <- s > 20 & s <= 25
+  out[a %in% TRUE] <- .sibcs_and3v(v >= 3, c >= 4)[a %in% TRUE]
+  out[b %in% TRUE] <- .sibcs_and3v(v >= 4, c >= 4)[b %in% TRUE]
+  out[cc %in% TRUE] <- .sibcs_and3v(v >= 5, c > 4)[cc %in% TRUE]
+  out[(s > 25) %in% TRUE] <- FALSE
+  out
+}
+# The brunada colour of the Latossolos and Nitossolos Brunos (pp. 195, 234):
+# 7,5YR or yellower with value 4 or less and chroma 6 or less; or 5YR (up to
+# 7,5YR) with value 4 or less and chroma under 6.
+.sibcs_col_bruno <- function(s, v, c) {
+  out <- rep(FALSE, length(s))
+  out[is.na(s)] <- NA
+  y <- s >= 17.5; m <- s >= 15 & s < 17.5
+  out[y %in% TRUE] <- .sibcs_and3v(v <= 4, c <= 6)[y %in% TRUE]
+  out[m %in% TRUE] <- .sibcs_and3v(v <= 4, c < 6)[m %in% TRUE]
+  out
+}
+
+# A three-valued AND taken element by element: FALSE where any is FALSE,
+# TRUE where all are TRUE, NA otherwise.
+.sibcs_and3v <- function(...) {
+  x <- list(...)
+  n <- max(lengths(x))
+  vapply(seq_len(n), function(i) .and3(vapply(x, `[`, NA, i)), NA)
+}
+
+# The upper part of the B (inclusive BA) for the Brunos: the upper half of the
+# B, BA with it and BC not (reading R4 a), each layer with the thickness it has
+# inside that half.
+.sibcs_b_upper_half <- function(pedon) {
+  h <- pedon$horizons
+  dm <- .desg_master(h$designation, site = pedon$site)
+  b <- which(!is.na(dm) & grepl("^B", dm) & !grepl("^B/?C", dm) &
+               !is.na(h$top_cm) & !is.na(h$bottom_cm) & h$bottom_cm > h$top_cm)
+  if (length(b) == 0L) return(NULL)
+  top <- min(h$top_cm[b]); bottom <- max(h$bottom_cm[b])
+  limit <- top + (bottom - top) / 2
+  b <- b[h$top_cm[b] < limit]
+  b <- b[order(h$top_cm[b])]
+  list(layers = b, top_cm = top, limit_cm = limit,
+       thickness_cm = pmin(h$bottom_cm[b], limit) - h$top_cm[b])
+}
+
+# Latossolos and Nitossolos Brunos (pp. 195, 234): carater retratil, and an A
+# humico or organic carbon above 10 g/kg down to \code{oc_depth_cm}, and the
+# brunada colour predominant in the upper part of the B. Until v0.9.446 the
+# colour alone, of any B layer, with chroma 5 or less.
+.sibcs_bruno <- function(pedon, name, oc_depth_cm, reference) {
+  h <- pedon$horizons
+  sec <- .sibcs_b_upper_half(pedon)
+  colour <- NA; L <- integer(0); holds <- logical(0); mp <- NULL
+  if (!is.null(sec)) {
+    L <- sec$layers
+    holds <- .sibcs_col_bruno(.sibcs_hue_score(h$munsell_hue_moist[L]),
+                              h$munsell_value_moist[L],
+                              h$munsell_chroma_moist[L])
+    mp <- .sibcs_maior_parte(sec, holds)
+    colour <- mp$passed
+  }
+  retratil <- carater_retratil(pedon)$passed
+  humico <- horizonte_A_humico(pedon)$passed
+  upto <- which(!is.na(h$top_cm) & h$top_cm < oc_depth_cm)
+  oc <- h$oc_pct[upto]
+  carbon <- if (length(upto) == 0L) NA
+            else if (any((oc <= 1) %in% TRUE)) FALSE
+            else if (anyNA(oc)) NA else TRUE
+  carbon_or_humico <- .usda_or3(humico, carbon)
+  passed <- .and3(retratil, carbon_or_humico, colour)
+  missing <- character(0)
+  if (is.na(passed)) {
+    if (is.na(colour)) missing <- c(missing, "munsell_hue_moist",
+                                    "munsell_value_moist", "munsell_chroma_moist")
+    if (is.na(carbon_or_humico)) missing <- c(missing, "oc_pct")
+    if (is.na(retratil)) missing <- c(missing, "cole_value")
+  }
+  DiagnosticResult$new(
+    name = name, passed = passed,
+    layers = if (isTRUE(passed)) L[which(holds)] else integer(0),
+    evidence = list(retratil = retratil, A_humico = humico,
+                    carbon_above_10_g_kg = carbon, oc_depth_cm = oc_depth_cm,
+                    colour = colour, upper_b_layers = L, holds = holds,
+                    thickness_holding_cm = mp$holding_cm,
+                    thickness_known_cm = mp$known_cm),
+    missing = missing,
+    reference = reference
+  )
 }
 
 
@@ -51,109 +202,87 @@
 # 1. ARGISSOLOS (Cap 5) -- 5 subordens
 # ============================================================
 
-#' Argissolos Bruno-Acinzentados (SiBCS Cap 5)
+#' Argissolos Bruno-Acinzentados (SiBCS Cap 5, p. 115)
 #'
-#' Argissolos com horizonte B textural, com matiz \\>= 5YR e cor escura
-#' (valor \\<= 4 + croma \\<= 4 umidos) na maior parte do B (inclusive
-#' BA).
+#' Matiz 5YR ou mais amarelo, valor de 3 a 4 e croma \\<= 4 na maior parte
+#' dos primeiros 100 cm do B (inclusive BA), and an expressive darkening of
+#' the upper part of the B: (a) moist value and/or chroma below those of the
+#' sub-horizon right below, and (b) dry value and/or chroma below those of at
+#' least one sub-horizon above the darkened B. Since v0.9.447 the value is 3
+#' to 4 (it was 4 or less) and the darkening is tested; with no dry colour
+#' recorded it is undecided.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 argissolo_bruno_acinzentado <- function(pedon) {
+  ref <- "Embrapa (2018), SiBCS 5a ed., Cap 5, Argissolos -- Bruno-Acinzentados"
+  m <- .sibcs_colour_result(pedon, "argissolo_bruno_acinzentado",
+                            .sibcs_col_bruno_acinzentado, reference = ref)
+  if (isFALSE(m$passed)) return(m)
   h <- pedon$horizons
-  bl <- .b_layers(pedon)
-  hues <- h$munsell_hue_moist[bl]
-  vals <- h$munsell_value_moist[bl]
-  chrs <- h$munsell_chroma_moist[bl]
-  ok <- !is.na(hues) & !is.na(vals) & !is.na(chrs) &
-          .hue_redder_or_eq(hues, "5YR") &
-          vals <= 4 & chrs <= 4
-  passed <- any(ok, na.rm = TRUE)
+  sec <- .sibcs_b_first_100(h, site = pedon$site)
+  o <- order(h$top_cm)
+  up <- if (is.null(sec)) NA_integer_ else sec$layers[1L]
+  pos <- match(up, o)
+  below <- if (!is.na(pos) && pos < length(o)) o[pos + 1L] else NA_integer_
+  moist_darker <- if (is.na(below)) NA else
+    .usda_or3(h$munsell_value_moist[up] < h$munsell_value_moist[below],
+            h$munsell_chroma_moist[up] < h$munsell_chroma_moist[below])
+  above <- if (!is.na(pos) && pos > 1L) o[seq_len(pos - 1L)] else integer(0)
+  vd <- h$munsell_value_dry; cd <- h$munsell_chroma_dry
+  dry_darker <- if (length(above) == 0L || is.null(vd) || is.null(cd)) NA else
+    .usda_or3(vd[up] < vd[above], cd[up] < cd[above])
+  passed <- .and3(m$passed, moist_darker, dry_darker)
+  ev <- m$evidence
+  ev$darkened_layer <- up
+  ev$moist_darker_than_below <- moist_darker
+  ev$dry_darker_than_above <- dry_darker
+  missing <- character(0)
+  if (is.na(passed)) {
+    missing <- m$missing
+    if (is.na(dry_darker)) missing <- c(missing, "munsell_value_dry",
+                                        "munsell_chroma_dry")
+  }
   DiagnosticResult$new(
-    name = "argissolo_bruno_acinzentado",
-    passed = passed,
-    layers = bl[which(ok)],
-    evidence = list(b_layers = bl, hues = hues,
-                     values = vals, chromas = chrs),
-    missing = if (all(is.na(hues))) "munsell_hue_moist" else character(0),
-    reference = "Embrapa (2018), SiBCS 5a ed., Cap 5, Argissolos -- Bruno-Acinzentados"
+    name = "argissolo_bruno_acinzentado", passed = passed,
+    layers = if (isTRUE(passed)) m$layers else integer(0),
+    evidence = ev, missing = unique(missing), reference = ref
   )
 }
 
 
-#' Argissolos Acinzentados (SiBCS Cap 5)
+#' Argissolos Acinzentados (SiBCS Cap 5, p. 116)
 #'
-#' Matiz \\>= 7.5YR, valor \\>= 5, croma \\< 4 (cores mais cinzentas /
-#' palidas), na maior parte do B (inclusive BA).
+#' Matiz 7,5YR ou mais amarelo, valor \\>= 5 e croma \\< 4 na maior parte
+#' dos primeiros 100 cm do B (inclusive BA).
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 argissolo_acinzentado <- function(pedon) {
-  h <- pedon$horizons
-  bl <- .b_layers(pedon)
-  hues <- h$munsell_hue_moist[bl]
-  vals <- h$munsell_value_moist[bl]
-  chrs <- h$munsell_chroma_moist[bl]
-  ok <- !is.na(hues) & !is.na(vals) & !is.na(chrs) &
-          .hue_redder_or_eq(hues, "7.5YR") &
-          vals >= 5 & chrs < 4
-  passed <- any(ok, na.rm = TRUE)
-  DiagnosticResult$new(
-    name = "argissolo_acinzentado",
-    passed = passed,
-    layers = bl[which(ok)],
-    evidence = list(b_layers = bl, hues = hues,
-                     values = vals, chromas = chrs),
-    missing = if (all(is.na(hues))) "munsell_hue_moist" else character(0),
-    reference = "Embrapa (2018), SiBCS 5a ed., Cap 5, Argissolos -- Acinzentados"
-  )
+  .sibcs_colour_result(pedon, "argissolo_acinzentado", .sibcs_col_acinzentado,
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 5, Argissolos -- Acinzentados")
 }
 
 
-#' Argissolos Amarelos (SiBCS Cap 5)
+#' Argissolos Amarelos (SiBCS Cap 5, p. 116)
 #'
-#' Matiz \\>= 7.5YR (mais amarelo) na maior parte do B, sem ser
-#' Acinzentado (croma \\>= 4).
+#' Matiz 7,5YR ou mais amarelo na maior parte dos primeiros 100 cm do B
+#' (inclusive BA), not in the classes before it.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 argissolo_amarelo <- function(pedon) {
-  h <- pedon$horizons
-  bl <- .b_layers(pedon)
-  hues <- h$munsell_hue_moist[bl]
-  vals <- h$munsell_value_moist[bl]
-  chrs <- h$munsell_chroma_moist[bl]
-  ok <- !is.na(hues) & .hue_redder_or_eq(hues, "7.5YR") &
-          (is.na(chrs) | chrs >= 4)
-  passed <- any(ok, na.rm = TRUE)
-  DiagnosticResult$new(
-    name = "argissolo_amarelo", passed = passed,
-    layers = bl[which(ok)],
-    evidence = list(b_layers = bl, hues = hues, chromas = chrs),
-    missing = if (all(is.na(hues))) "munsell_hue_moist" else character(0),
-    reference = "Embrapa (2018), SiBCS 5a ed., Cap 5, Argissolos -- Amarelos"
-  )
+  .sibcs_colour_result(pedon, "argissolo_amarelo", .sibcs_col_amarelo,
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 5, Argissolos -- Amarelos")
 }
 
 
-#' Argissolos Vermelhos (SiBCS Cap 5)
+#' Argissolos Vermelhos (SiBCS Cap 5, p. 116)
 #'
-#' Matiz \\<= 2.5YR (mais vermelho) na maior parte do B.
+#' Matiz 2,5YR ou mais vermelho na maior parte dos primeiros 100 cm do B
+#' (inclusive BA).
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 argissolo_vermelho <- function(pedon) {
-  h <- pedon$horizons
-  bl <- .b_layers(pedon)
-  hues <- h$munsell_hue_moist[bl]
-  ok <- !is.na(hues) & sapply(hues, function(hu) {
-    if (is.na(hu)) FALSE else
-      grepl("^(2\\.5YR|10R|7\\.5R|5R|2\\.5R)\\b", hu, ignore.case = TRUE)
-  })
-  passed <- any(ok, na.rm = TRUE)
-  DiagnosticResult$new(
-    name = "argissolo_vermelho", passed = passed,
-    layers = bl[which(ok)],
-    evidence = list(b_layers = bl, hues = hues),
-    missing = if (all(is.na(hues))) "munsell_hue_moist" else character(0),
-    reference = "Embrapa (2018), SiBCS 5a ed., Cap 5, Argissolos -- Vermelhos"
-  )
+  .sibcs_colour_result(pedon, "argissolo_vermelho", .sibcs_col_vermelho,
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 5, Argissolos -- Vermelhos")
 }
 
 
@@ -442,65 +571,33 @@ gleissolo_haplico <- function(pedon) {
 # 6. LATOSSOLOS (Cap 10) -- 4 subordens
 # ============================================================
 
-#' Latossolos Brunos (Cap 10): matiz \\>= 7.5YR + valor \\<= 4 + croma
-#' \\<= 5 (cores brunadas) OR caracter retratil.
+#' Latossolos Brunos (Cap 10, p. 195): caracter retratil, and an A humico or
+#' organic carbon above 10 g/kg down to 70 cm, and in the upper part of the B
+#' (inclusive BA) a brunada colour, 7,5YR or yellower with value \\<= 4 and
+#' chroma \\<= 6, or 5YR with value \\<= 4 and chroma \\< 6 (moist).
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 latossolo_bruno <- function(pedon) {
-  h <- pedon$horizons
-  bl <- .b_layers(pedon)
-  hues <- h$munsell_hue_moist[bl]
-  vals <- h$munsell_value_moist[bl]
-  chrs <- h$munsell_chroma_moist[bl]
-  ok <- !is.na(hues) & !is.na(vals) & !is.na(chrs) &
-          .hue_redder_or_eq(hues, "7.5YR") & vals <= 4 & chrs <= 5
-  passed <- any(ok, na.rm = TRUE)
-  DiagnosticResult$new(
-    name = "latossolo_bruno", passed = passed,
-    layers = bl[which(ok)],
-    evidence = list(hues = hues, values = vals, chromas = chrs),
-    missing = if (all(is.na(hues))) "munsell_hue_moist" else character(0),
-    reference = "Embrapa (2018), SiBCS 5a ed., Cap 10, Latossolos -- Brunos"
-  )
+  .sibcs_bruno(pedon, "latossolo_bruno", oc_depth_cm = 70,
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 10, Latossolos -- Brunos")
 }
 
-#' Latossolos Amarelos (Cap 10): matiz \\>= 7.5YR (mais amarelo).
+#' Latossolos Amarelos (Cap 10, p. 195): matiz 7,5YR ou mais amarelo na maior
+#' parte dos primeiros 100 cm do B (inclusive BA).
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 latossolo_amarelo <- function(pedon) {
-  h <- pedon$horizons
-  bl <- .b_layers(pedon)
-  hues <- h$munsell_hue_moist[bl]
-  ok <- !is.na(hues) & .hue_redder_or_eq(hues, "7.5YR")
-  passed <- any(ok, na.rm = TRUE)
-  DiagnosticResult$new(
-    name = "latossolo_amarelo", passed = passed,
-    layers = bl[which(ok)],
-    evidence = list(hues = hues),
-    missing = if (all(is.na(hues))) "munsell_hue_moist" else character(0),
-    reference = "Embrapa (2018), SiBCS 5a ed., Cap 10, Latossolos -- Amarelos"
-  )
+  .sibcs_colour_result(pedon, "latossolo_amarelo", .sibcs_col_amarelo,
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 10, Latossolos -- Amarelos")
 }
 
-#' Latossolos Vermelhos (Cap 10): matiz \\<= 2.5YR (mais vermelho).
+#' Latossolos Vermelhos (Cap 10, p. 195): matiz 2,5YR ou mais vermelho na
+#' maior parte dos primeiros 100 cm do B (inclusive BA).
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 latossolo_vermelho <- function(pedon) {
-  h <- pedon$horizons
-  bl <- .b_layers(pedon)
-  hues <- h$munsell_hue_moist[bl]
-  ok <- !is.na(hues) & sapply(hues, function(hu) {
-    if (is.na(hu)) FALSE else
-      grepl("^(2\\.5YR|10R|7\\.5R|5R|2\\.5R)\\b", hu, ignore.case = TRUE)
-  })
-  passed <- any(ok, na.rm = TRUE)
-  DiagnosticResult$new(
-    name = "latossolo_vermelho", passed = passed,
-    layers = bl[which(ok)],
-    evidence = list(hues = hues),
-    missing = if (all(is.na(hues))) "munsell_hue_moist" else character(0),
-    reference = "Embrapa (2018), SiBCS 5a ed., Cap 10, Latossolos -- Vermelhos"
-  )
+  .sibcs_colour_result(pedon, "latossolo_vermelho", .sibcs_col_vermelho,
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 10, Latossolos -- Vermelhos")
 }
 
 #' Latossolos Vermelho-Amarelos (catch-all).
@@ -520,39 +617,13 @@ latossolo_vermelho_amarelo <- function(pedon) {
 # 7. LUVISSOLOS (Cap 11) -- 2 subordens
 # ============================================================
 
-#' Luvissolos Cromicos (Cap 11): caracter cromico (cores fortes em B).
-#' Aplicado pela presenca de Munsell vermelho-amarelado em B com cromas
-#' altos.
+#' Luvissolos Cromicos (Cap 11, p. 213): caracter cromico (Cap 1, p. 34) na
+#' maior parte dos primeiros 100 cm do B (inclusive BA).
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 luvissolo_cromico <- function(pedon) {
-  h <- pedon$horizons
-  bl <- .b_layers(pedon)
-  hues <- h$munsell_hue_moist[bl]
-  vals <- h$munsell_value_moist[bl]
-  chrs <- h$munsell_chroma_moist[bl]
-  # caracter cromico: B com cores definidas (ver SiBCS Cap 1, Caracter cromico)
-  # 5YR ou mais vermelho com V>=3 e C>=4; OR matiz 5YR-10YR V>=4 C>=4;
-  # OR matiz 10YR-5Y V>=5 C>4
-  ok <- mapply(function(hu, v, c) {
-    if (is.na(hu) || is.na(v) || is.na(c)) return(FALSE)
-    if (grepl("^(2\\.5YR|10R|7\\.5R|5R|2\\.5R|5YR)", hu,
-                  ignore.case = TRUE)) v >= 3 && c >= 4
-    else if (grepl("^(7\\.5YR|10YR)", hu, ignore.case = TRUE)) v >= 4 && c >= 4
-    # SiBCS Cap 1 (c): only matiz mais amarelo que 10YR ate 5Y (2.5Y/5Y);
-    # the catch-all else previously applied (c) to ANY other hue, incl. hues
-    # yellower than 5Y.
-    else if (grepl("^(2\\.5Y|5Y)", hu, ignore.case = TRUE)) v >= 5 && c > 4
-    else FALSE
-  }, hues, vals, chrs)
-  passed <- any(ok, na.rm = TRUE)
-  DiagnosticResult$new(
-    name = "luvissolo_cromico", passed = passed,
-    layers = bl[which(ok)],
-    evidence = list(hues = hues, values = vals, chromas = chrs),
-    missing = if (all(is.na(hues))) "munsell_hue_moist" else character(0),
-    reference = "Embrapa (2018), SiBCS 5a ed., Cap 11, Luvissolos -- Cromicos"
-  )
+  .sibcs_colour_result(pedon, "luvissolo_cromico", .sibcs_col_cromico,
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 11, Luvissolos -- Cromicos")
 }
 
 #' Luvissolos Haplicos (catch-all).
@@ -718,46 +789,23 @@ neossolo_regolitico <- function(pedon) {
 # 9. NITOSSOLOS (Cap 13) -- 3 subordens
 # ============================================================
 
-#' Nitossolos Brunos (Cap 13): matiz \\>= 7.5YR + valor <= 4 + croma <= 5.
+#' Nitossolos Brunos (Cap 13, p. 234): as the Latossolos Brunos, with the
+#' carbon above 10 g/kg down to 40 cm.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 nitossolo_bruno <- function(pedon) {
-  h <- pedon$horizons
-  bl <- .b_layers(pedon)
-  hues <- h$munsell_hue_moist[bl]
-  vals <- h$munsell_value_moist[bl]
-  chrs <- h$munsell_chroma_moist[bl]
-  ok <- !is.na(hues) & !is.na(vals) & !is.na(chrs) &
-          .hue_redder_or_eq(hues, "7.5YR") & vals <= 4 & chrs <= 5
-  passed <- any(ok, na.rm = TRUE)
-  DiagnosticResult$new(
-    name = "nitossolo_bruno", passed = passed,
-    layers = bl[which(ok)],
-    evidence = list(hues = hues, values = vals, chromas = chrs),
-    missing = if (all(is.na(hues))) "munsell_hue_moist" else character(0),
-    reference = "Embrapa (2018), SiBCS 5a ed., Cap 13, Nitossolos -- Brunos"
-  )
+  .sibcs_bruno(pedon, "nitossolo_bruno", oc_depth_cm = 40,
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 13, Nitossolos -- Brunos")
 }
 
-#' Nitossolos Vermelhos (Cap 13): matiz \\<= 2.5YR.
+#' Nitossolos Vermelhos (Cap 13, p. 234): matiz 2,5YR ou mais vermelho na
+#' maior parte dos primeiros 100 cm do B (exclusive BA).
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 nitossolo_vermelho <- function(pedon) {
-  h <- pedon$horizons
-  bl <- .b_layers(pedon)
-  hues <- h$munsell_hue_moist[bl]
-  ok <- !is.na(hues) & sapply(hues, function(hu) {
-    if (is.na(hu)) FALSE else
-      grepl("^(2\\.5YR|10R|7\\.5R|5R|2\\.5R)\\b", hu, ignore.case = TRUE)
-  })
-  passed <- any(ok, na.rm = TRUE)
-  DiagnosticResult$new(
-    name = "nitossolo_vermelho", passed = passed,
-    layers = bl[which(ok)],
-    evidence = list(hues = hues),
-    missing = if (all(is.na(hues))) "munsell_hue_moist" else character(0),
-    reference = "Embrapa (2018), SiBCS 5a ed., Cap 13, Nitossolos -- Vermelhos"
-  )
+  .sibcs_colour_result(pedon, "nitossolo_vermelho", .sibcs_col_vermelho,
+    include_ba = FALSE,
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 13, Nitossolos -- Vermelhos")
 }
 
 #' Nitossolos Haplicos (catch-all).
