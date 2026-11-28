@@ -22,6 +22,7 @@ failed its criteria, or the true order stayed undecided for want of data.
 | V | S + NH4OAc base saturation (lab) + moist and dry Munsell colour (NASIS) |
 | W | V + structure (type, grade, size) and consistence (rupture resistance, moist) |
 | X | W + clay films |
+| Y | X + exchangeable Na and ESP (lab) + the lab horizon designations, with designation inference |
 
 The SOLUS set is clay, silt, sand, organic C, pH (1:1 H2O), CEC at pH 7,
 ECEC, CaCO3, gypsum, EC, SAR, bulk density and coarse fragments. It is a
@@ -45,6 +46,7 @@ No-information rate (majority order): 27.6 %.
 | V S + base saturation + colour | 10.5 % | 0.01 | 5.7 % | 2.5 % |
 | W V + structure + consistence | 26.7 % | 0.15 | 11.2 % | 4.6 % |
 | X W + clay films | 43.4 % | 0.32 | 23.2 % | 14.3 % |
+| Y X + exchangeable Na + designations | 54.0 % | 0.45 | 31.9 % | 19.9 % |
 
 With SOLUS properties alone the key falls below the no-information rate:
 82 % of the pedons leave their true order undecided, and the key keys out
@@ -66,6 +68,16 @@ saturation by sum of cations (754 Ultisols key out as Alfisols with the
 NH4OAc value only), exchangeable Na, the oxalate extracts and slickensides,
 and cells the KSSL/NASIS record itself leaves blank.
 
+Y adds the exchangeable Na and the designations (54.0 %; 72.1 % where the
+true order is decidable). The Aridisols go from 0 to 66 %, the Alfisols
+from 62 to 80 % and the Entisols from 49 to 69 %, the values of H; the
+Ultisols reach 42 % and the Spodosols 19 %. The 6 points left to H are
+the Vertisols (0 %, against 49 % in H: 505 of 507 fail their criteria
+without slickensides), the Ultisols that key out as Alfisols (1,238), the
+Mollisols left undecided (3,421; dry colour, base saturation, CaCO3 and
+organic C missing) and the Andisols and Spodosols, which need the oxalate
+extracts, phosphate retention and volcanic glass.
+
 ## Running it
 
 The scripts use the local paths of the package checkout and of the KSSL
@@ -80,6 +92,7 @@ Rscript 06_split_panel.R <cache> <chunk_root>  # 3000-pedon chunks
 ./run_bscol_chunks.sh                          # scenario V
 ./run_struct_chunks.sh                         # scenario W
 ./run_films_chunks.sh                          # scenario X
+./run_nadesg_chunks.sh                         # scenario Y
 Rscript 04_summarise.R <results>               # accuracy, anatomy, recall
 Rscript 05_diagnose.R <results> <scenario>     # per-order bottlenecks
 ```

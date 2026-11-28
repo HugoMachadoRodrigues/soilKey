@@ -1,3 +1,20 @@
+# soilKey 0.9.448
+
+The KSSL key-ceiling benchmark (`inst/benchmarks/kssl_key_ceiling/`) gains
+scenario Y: X plus the exchangeable Na and ESP from the lab and the lab
+horizon designations, read with designation inference. No package code
+changes.
+
+* 54.0 % of the orders right on the 26,726 pedons (kappa 0.45), against
+  43.4 % for X and 60.0 % for the lab + morphology + climate scenario H;
+  72.1 % where the true order is decidable.
+* The designations unlock the Aridisols (0 to 66 %), and the Alfisols (62
+  to 80 %) and Entisols (49 to 69 %) reach the values of H. The Ultisols go
+  from 33 to 42 % and the Spodosols from 0 to 19 %.
+* What is left to H is the Vertisols (no slickensides, 0 %), 1,238 Ultisols
+  keyed as Alfisols, 3,421 Mollisols left undecided, and the Andisols and
+  Spodosols, which need the oxalate extracts.
+
 # soilKey 0.9.447
 
 The third change of the SiBCS 5th edition (2018) audit: the colour subordens,
