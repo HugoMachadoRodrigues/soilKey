@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.445</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.446</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,6 +52,16 @@
       <small>Source: <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.446" id="soilkey-09446">soilKey 0.9.446<a class="anchor" aria-label="anchor" href="#soilkey-09446"></a></h2>
+<p>The KSSL key-ceiling benchmark (<code>inst/benchmarks/kssl_key_ceiling/</code>) gains three scenarios that add back, on top of the SOLUS100 properties, what the USDA key reads and SOLUS does not map. No package code changes.</p>
+<ul><li>
+<strong>V, base saturation and colour.</strong> NH4OAc base saturation and the moist and dry Munsell colour: 10.5 % of the orders right on the 26,726 pedons, against 9.9 % with the SOLUS properties alone. The mollic epipedon still stays undecided without structure and consistence.</li>
+<li>
+<strong>W, structure and consistence.</strong> 26.7 %. The Mollisols recall goes from 0 to 41 % and the Inceptisols from 8 to 77 %; the cambic horizon also takes 1,176 Entisols.</li>
+<li>
+<strong>X, clay films.</strong> 43.4 %, above the no-information rate (27.6 %). The argillic horizon brings the Alfisols from 0 to 62 % and the Ultisols from 5 to 33 %. The gap to the lab + morphology + climate scenario (60.0 %) is mostly the designations, the base saturation by sum of cations, the exchangeable Na, the oxalate extracts and slickensides.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.445" id="soilkey-09445">soilKey 0.9.445<a class="anchor" aria-label="anchor" href="#soilkey-09445"></a></h2>
 <p>The second change of the SiBCS 2018 audit (decision G2, Hugo, 2026-11-27): the rule for data that are not recorded now holds in the SiBCS diagnostics. A field observation that is not recorded is absent. A measurement, a colour, a structure or a boundary that is not recorded is undecided. On the 4,674 complete BDsolos profiles with a readable label, order agreement goes from 2,980 to 2,957 and subordem agreement from 1,104 to 1,097. Grade A rises from 150 to 391, since the many field observations that were undecided (plinthite, redox features, cementation) are now absent.</p>

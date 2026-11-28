@@ -1,5 +1,24 @@
 # Changelog
 
+## soilKey 0.9.446
+
+The KSSL key-ceiling benchmark (`inst/benchmarks/kssl_key_ceiling/`)
+gains three scenarios that add back, on top of the SOLUS100 properties,
+what the USDA key reads and SOLUS does not map. No package code changes.
+
+- **V, base saturation and colour.** NH4OAc base saturation and the
+  moist and dry Munsell colour: 10.5 % of the orders right on the 26,726
+  pedons, against 9.9 % with the SOLUS properties alone. The mollic
+  epipedon still stays undecided without structure and consistence.
+- **W, structure and consistence.** 26.7 %. The Mollisols recall goes
+  from 0 to 41 % and the Inceptisols from 8 to 77 %; the cambic horizon
+  also takes 1,176 Entisols.
+- **X, clay films.** 43.4 %, above the no-information rate (27.6 %). The
+  argillic horizon brings the Alfisols from 0 to 62 % and the Ultisols
+  from 5 to 33 %. The gap to the lab + morphology + climate scenario
+  (60.0 %) is mostly the designations, the base saturation by sum of
+  cations, the exchangeable Na, the oxalate extracts and slickensides.
+
 ## soilKey 0.9.445
 
 The second change of the SiBCS 2018 audit (decision G2, Hugo,
