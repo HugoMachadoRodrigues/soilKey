@@ -10,3 +10,6 @@ H,C + PRISM climate (Hargreaves),26726,60,59.4–60.6,51.6,0.52,35.6,23
 S,SOLUS properties + climate,26726,9.9,9.6–10.3,13.7,0.002,5.2,2.4
 T,S at SOLUS depth slices,26726,9.9,9.5–10.2,13.6,0.002,5.1,2.3
 U,S + lab designations,26726,31.3,30.7–31.8,23.5,0.181,19.8,12.6
+V,S + base saturation + colour,26726,10.5,10.2–10.9,14.2,0.01,5.7,2.5
+W,V + structure + consistence,26726,26.7,26.1–27.2,20.7,0.151,11.2,4.6
+X,W + clay films,26726,43.4,42.8–44.0,28,0.322,23.2,14.3

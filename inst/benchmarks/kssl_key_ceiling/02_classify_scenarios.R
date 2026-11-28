@@ -1,4 +1,4 @@
-# Run the USDA key on the KSSL panel under six information scenarios and
+# Run the USDA key on the KSSL panel under a ladder of information scenarios and
 # record, for each pedon, the predicted classes and WHY the order was wrong.
 #
 #   A  lab only, strict                      (what a property map could feed)
@@ -11,6 +11,9 @@
 #   S  SOLUS100 properties only + climate regimes (H), no designations
 #   U  S + the lab horizon designations (with designation inference)
 #   T  S resampled to the SOLUS depth slices (0-5-15-30-60-100-150-200 cm)
+#   V  S + base saturation (NH4OAc) + moist and dry Munsell colour
+#   W  V + structure (type, grade, size) and consistence (rupture, moist)
+#   X  W + clay films
 #
 # "Oracle" regimes are read off the pedologist's own classification, so they
 # bound from above what a perfect climate-derived regime could add. They are
@@ -137,6 +140,18 @@ SOLUS_COLS <- c("clay_pct", "silt_pct", "sand_pct", "oc_pct", "ph_h2o",
                 "cec_cmol", "ecec_cmol", "caco3_pct", "caso4_pct", "ec_dS_m",
                 "sar", "bulk_density_g_cm3", "coarse_fragments_pct")
 SOLUS_SLICES <- c(0, 5, 15, 30, 60, 100, 150, 200)
+# Scenario V adds to S two properties SOLUS does not map: NH4OAc base
+# saturation (lab) and the moist and dry Munsell colour (NASIS).
+BSCOL_COLS <- c("bs_pct", "munsell_hue_moist", "munsell_value_moist",
+                "munsell_chroma_moist", "munsell_hue_dry", "munsell_value_dry",
+                "munsell_chroma_dry")
+# Scenario W adds to V the structure and consistence of NASIS (the mollic
+# epipedon tests both).
+STRUCT_COLS <- c("structure_type", "structure_grade", "structure_size",
+                 "rupture_resistance", "consistence_moist")
+# Scenario X adds to W the clay films of NASIS (argillic and kandic tests).
+FILM_COLS <- c("clay_films_amount", "clay_films_strength", "clay_films_pct",
+               "argillans", "argillans_pct")
 
 add_solus_extra <- function(peds) {
   con <- DBI::dbConnect(RSQLite::SQLite(), GPKG); on.exit(DBI::dbDisconnect(con))
@@ -165,9 +180,9 @@ add_solus_extra <- function(peds) {
 
 # Keep only SOLUS properties; optionally the lab designations; optionally
 # resample to the SOLUS depth slices (depth-weighted means).
-to_solus <- function(p, extra, keep_desg = FALSE, slices = FALSE) {
+to_solus <- function(p, extra, keep_desg = FALSE, slices = FALSE, add_cols = NULL) {
   h <- extra$h
-  keep <- c("top_cm", "bottom_cm", if (keep_desg) "designation", SOLUS_COLS)
+  keep <- c("top_cm", "bottom_cm", if (keep_desg) "designation", SOLUS_COLS, add_cols)
   h <- h[, intersect(keep, names(h)), with = FALSE]
   if (slices) {
     h <- h[!is.na(top_cm) & !is.na(bottom_cm) & bottom_cm > top_cm]
@@ -260,11 +275,18 @@ if (!is.null(scen$H)) {
   scen$S <- list(src = "solus",       morph = FALSE, smr = "clim_hg", str = "clim")
   scen$U <- list(src = "solus_desg",  morph = TRUE,  smr = "clim_hg", str = "clim")
   scen$T <- list(src = "solus_slice", morph = FALSE, smr = "clim_hg", str = "clim")
+  scen$V <- list(src = "solus_bscol", morph = FALSE, smr = "clim_hg", str = "clim")
+  scen$W <- list(src = "solus_bscol_struct", morph = FALSE, smr = "clim_hg", str = "clim")
+  scen$X <- list(src = "solus_bscol_struct_films", morph = FALSE, smr = "clim_hg", str = "clim")
 }
 build_src <- function(name) {
   ex <- add_solus_extra(pan$nasis)
   Map(function(p, e) to_solus(p, e, keep_desg = name == "solus_desg",
-                              slices = name == "solus_slice"), pan$nasis, ex)
+                              slices = name == "solus_slice",
+                              add_cols = switch(name, solus_bscol = BSCOL_COLS,
+                                solus_bscol_struct = c(BSCOL_COLS, STRUCT_COLS),
+                                solus_bscol_struct_films = c(BSCOL_COLS, STRUCT_COLS, FILM_COLS))),
+      pan$nasis, ex)
 }
 pick_regime <- function(flag, oracle, climv, i) {
   if (isTRUE(flag)) oracle[i] else if (identical(flag, "clim")) climv[i] else

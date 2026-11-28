@@ -19,6 +19,9 @@ failed its criteria, or the true order stayed undecided for want of data.
 | S | only the properties SOLUS100 maps, from the pedon's own lab data, + the H regimes |
 | U | S + the lab horizon designations |
 | T | S resampled to the SOLUS depth slices (0-5-15-30-60-100-150-200 cm) |
+| V | S + NH4OAc base saturation (lab) + moist and dry Munsell colour (NASIS) |
+| W | V + structure (type, grade, size) and consistence (rupture resistance, moist) |
+| X | W + clay films |
 
 The SOLUS set is clay, silt, sand, organic C, pH (1:1 H2O), CEC at pH 7,
 ECEC, CaCO3, gypsum, EC, SAR, bulk density and coarse fragments. It is a
@@ -39,6 +42,9 @@ No-information rate (majority order): 27.6 %.
 | S SOLUS properties | 9.9 % | 0.00 | 5.2 % | 2.4 % |
 | T S at SOLUS slices | 9.9 % | 0.00 | 5.1 % | 2.3 % |
 | U S + designations | 31.3 % | 0.18 | 19.8 % | 12.6 % |
+| V S + base saturation + colour | 10.5 % | 0.01 | 5.7 % | 2.5 % |
+| W V + structure + consistence | 26.7 % | 0.15 | 11.2 % | 4.6 % |
+| X W + clay films | 43.4 % | 0.32 | 23.2 % | 14.3 % |
 
 With SOLUS properties alone the key falls below the no-information rate:
 82 % of the pedons leave their true order undecided, and the key keys out
@@ -47,6 +53,18 @@ Munsell colour, structure and rupture resistance (mollic, umbric and
 cambic tests), clay films and exchangeable Na (argillic and natric),
 oxalate Al and Fe (spodic, andic) and slickensides (Vertisols). Where the
 true order is decidable, S is right on 55 % of the pedons.
+
+V, W and X add back, one layer at a time, what the key reads that SOLUS
+does not map. Base saturation and colour alone change little (10.5 %): the
+mollic epipedon also tests structure and consistence. With them (W) the
+Mollisols recall goes from 0 to 41 % and the Inceptisols from 8 to 77 %,
+though the cambic horizon now also takes 1,176 Entisols. Clay films (X)
+unlock the argillic horizon: Alfisols 0 to 62 %, Ultisols 5 to 33 %, and
+the key passes the no-information rate (43.4 %). What is left to H
+(60.0 %) is mostly the designations (Aridisols stay at 0 %), the base
+saturation by sum of cations (754 Ultisols key out as Alfisols with the
+NH4OAc value only), exchangeable Na, the oxalate extracts and slickensides,
+and cells the KSSL/NASIS record itself leaves blank.
 
 ## Running it
 
@@ -59,6 +77,9 @@ Rscript 03_climate_regimes.R <cache> <out> <prism_dir>
 Rscript 06_split_panel.R <cache> <chunk_root>  # 3000-pedon chunks
 ./run_full_chunks.sh                           # scenarios A-H
 ./run_solus_chunks.sh                          # scenarios S, U, T
+./run_bscol_chunks.sh                          # scenario V
+./run_struct_chunks.sh                         # scenario W
+./run_films_chunks.sh                          # scenario X
 Rscript 04_summarise.R <results>               # accuracy, anatomy, recall
 Rscript 05_diagnose.R <results> <scenario>     # per-order bottlenecks
 ```
