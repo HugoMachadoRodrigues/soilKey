@@ -15,6 +15,8 @@
 #   W  V + structure (type, grade, size) and consistence (rupture, moist)
 #   X  W + clay films
 #   Y  X + exchangeable Na + lab designations (with designation inference)
+#   Z  Y + slickensides, COLE, oxalate Al/Fe/Si and the bases and CEC at
+#      pH 8.2 (base saturation by sum of cations)
 #
 # "Oracle" regimes are read off the pedologist's own classification, so they
 # bound from above what a perfect climate-derived regime could add. They are
@@ -30,7 +32,7 @@ only  <- if (length(args) >= 4) strsplit(args[4], ",")[[1]] else NULL
 dir.create(out, showWarnings = FALSE, recursive = TRUE)
 
 SK <- "/Users/rodrigues.h/Library/CloudStorage/OneDrive-Personal/Packages/soilKey"
-suppressMessages(pkgload::load_all(SK, quiet = TRUE))
+suppressMessages(pkgload::load_all(Sys.getenv("SOILKEY_PKG", SK), quiet = TRUE))  # SOILKEY_PKG: pinned package copy
 library(data.table)
 
 pan  <- readRDS(file.path(cache, "kssl_panel.rds"))
@@ -156,6 +158,15 @@ FILM_COLS <- c("clay_films_amount", "clay_films_strength", "clay_films_pct",
 # Scenario Y adds to X the exchangeable Na (lab; natric tests) and the lab
 # horizon designations, read with designation inference as in U.
 NA_COLS <- c("na_cmol", "esp_pct")
+# Scenario Z adds to Y the slickensides (NASIS) and COLE (Vertisols), the
+# ammonium oxalate Al, Fe and Si (andic and spodic tests) and the bases and
+# the CEC and acidity at pH 8.2 (base saturation by sum of cations, Ultisols
+# against Alfisols). The pH 8.2 CEC and acidity are lab data already added to
+# every pedon by add_lab_salts(); to_solus() blanks them in S-Y because SOLUS
+# does not map them, and Z keeps them.
+Z_COLS <- c("slickensides", "cole_value", "al_ox_pct", "fe_ox_pct", "si_ox_pct",
+            "ca_cmol", "mg_cmol", "k_cmol", "cec_ph82_cmol",
+            "extractable_acidity_ph82_cmol")
 
 add_solus_extra <- function(peds) {
   con <- DBI::dbConnect(RSQLite::SQLite(), GPKG); on.exit(DBI::dbDisconnect(con))
@@ -163,6 +174,8 @@ add_solus_extra <- function(peds) {
   q <- sprintf("SELECT l.pedon_key, l.hzn_top, l.hzn_bot,
                        c.ecec_base_plus_aluminum AS ecec,
                        c.sodium_absorption_ratio AS sar,
+                       c.sum_of_cations_cec_pH_8_2 AS cec82,
+                       c.acidity_bacl2_tea_ph_8_2 AS acid,
                        f.total_frag_wt_pct_gt_2_mm_ws AS frag
                   FROM lab_layer l
                   LEFT JOIN lab_chemical_properties c USING (layer_key)
@@ -175,6 +188,8 @@ add_solus_extra <- function(peds) {
     i <- match(paste(h$top_cm, h$bottom_cm), paste(ss$hzn_top, ss$hzn_bot))
     h$ecec_cmol <- as.numeric(ss$ecec[i])
     h$sar <- as.numeric(ss$sar[i])
+    h$cec_ph82_cmol <- as.numeric(ss$cec82[i])
+    h$extractable_acidity_ph82_cmol <- as.numeric(ss$acid[i])
     # SOLUS fragvol is % by volume; the lab gives % by weight of the whole
     # soil (an approximation, larger than the volume for the same fragments).
     h$coarse_fragments_pct <- as.numeric(ss$frag[i])
@@ -283,15 +298,17 @@ if (!is.null(scen$H)) {
   scen$W <- list(src = "solus_bscol_struct", morph = FALSE, smr = "clim_hg", str = "clim")
   scen$X <- list(src = "solus_bscol_struct_films", morph = FALSE, smr = "clim_hg", str = "clim")
   scen$Y <- list(src = "solus_films_na_desg", morph = TRUE, smr = "clim_hg", str = "clim")
+  scen$Z <- list(src = "solus_z", morph = TRUE, smr = "clim_hg", str = "clim")
 }
 build_src <- function(name) {
   ex <- add_solus_extra(pan$nasis)
-  Map(function(p, e) to_solus(p, e, keep_desg = name %in% c("solus_desg", "solus_films_na_desg"),
+  Map(function(p, e) to_solus(p, e, keep_desg = name %in% c("solus_desg", "solus_films_na_desg", "solus_z"),
                               slices = name == "solus_slice",
                               add_cols = switch(name, solus_bscol = BSCOL_COLS,
                                 solus_bscol_struct = c(BSCOL_COLS, STRUCT_COLS),
                                 solus_bscol_struct_films = c(BSCOL_COLS, STRUCT_COLS, FILM_COLS),
-                                solus_films_na_desg = c(BSCOL_COLS, STRUCT_COLS, FILM_COLS, NA_COLS))),
+                                solus_films_na_desg = c(BSCOL_COLS, STRUCT_COLS, FILM_COLS, NA_COLS),
+                                solus_z = c(BSCOL_COLS, STRUCT_COLS, FILM_COLS, NA_COLS, Z_COLS))),
       pan$nasis, ex)
 }
 pick_regime <- function(flag, oracle, climv, i) {

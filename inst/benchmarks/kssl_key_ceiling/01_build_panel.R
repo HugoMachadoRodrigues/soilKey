@@ -11,7 +11,7 @@ dir.create(cache, showWarnings = FALSE, recursive = TRUE)
 SK   <- "/Users/rodrigues.h/Library/CloudStorage/OneDrive-Personal/Packages/soilKey"
 GPKG <- file.path(SK, "soil_data/KSSL/ncss_labdata.gpkg")
 SQL  <- file.path(SK, "soil_data/KSSL/NASIS_Morphological_09142021.sqlite")
-suppressMessages(pkgload::load_all(SK, quiet = TRUE))
+suppressMessages(pkgload::load_all(Sys.getenv("SOILKEY_PKG", SK), quiet = TRUE))  # SOILKEY_PKG: pinned package copy
 library(data.table)
 
 # ---- 1. all lab pedons (cached) --------------------------------------------

@@ -1,23 +1,24 @@
 
 No-information rate (majority order): 27.6 %
 
-    scenario                              label     n order_acc  order_ci
-      <char>                             <char> <int>     <num>    <char>
- 1:        A                           lab only 26726      35.9 35.3–36.5
- 2:        B                 + NASIS morphology 26726      56.8 56.2–57.4
- 3:        C            + designation inference 26726      56.5 55.9–57.1
- 4:        D          C + recorded STR (oracle) 26726      56.8 56.2–57.4
- 5:        E          C + recorded SMR (oracle) 26726      61.0 60.5–61.6
- 6:        F         C + both recorded (oracle) 26726      61.3 60.7–61.9
- 7:        G   C + PRISM climate (Thornthwaite) 26726      58.5 57.9–59.1
- 8:        H     C + PRISM climate (Hargreaves) 26726      60.0 59.4–60.6
- 9:        S         SOLUS properties + climate 26726       9.9  9.6–10.3
-10:        T            S at SOLUS depth slices 26726       9.9  9.5–10.2
-11:        U               S + lab designations 26726      31.3 30.7–31.8
-12:        V       S + base saturation + colour 26726      10.5 10.2–10.9
-13:        W        V + structure + consistence 26726      26.7 26.1–27.2
-14:        X                     W + clay films 26726      43.4 42.8–44.0
-15:        Y X + exchangeable Na + designations 26726      54.0 53.4–54.6
+    scenario                                label     n order_acc  order_ci
+      <char>                               <char> <int>     <num>    <char>
+ 1:        A                             lab only 26726      35.9 35.3–36.5
+ 2:        B                   + NASIS morphology 26726      56.8 56.2–57.4
+ 3:        C              + designation inference 26726      56.5 55.9–57.1
+ 4:        D            C + recorded STR (oracle) 26726      56.8 56.2–57.4
+ 5:        E            C + recorded SMR (oracle) 26726      61.0 60.5–61.6
+ 6:        F           C + both recorded (oracle) 26726      61.3 60.7–61.9
+ 7:        G     C + PRISM climate (Thornthwaite) 26726      58.5 57.9–59.1
+ 8:        H       C + PRISM climate (Hargreaves) 26726      60.0 59.4–60.6
+ 9:        S           SOLUS properties + climate 26726       9.9  9.6–10.3
+10:        T              S at SOLUS depth slices 26726       9.9  9.5–10.2
+11:        U                 S + lab designations 26726      31.3 30.7–31.8
+12:        V         S + base saturation + colour 26726      10.5 10.2–10.9
+13:        W          V + structure + consistence 26726      26.7 26.1–27.2
+14:        X                       W + clay films 26726      43.4 42.8–44.0
+15:        Y   X + exchangeable Na + designations 26726      54.0 53.4–54.6
+16:        Z Y + slickensides, oxalate, BS by sum 26726      56.3 55.7–56.9
     order_balacc order_kappa suborder_acc gg_acc
            <num>       <num>        <num>  <num>
  1:         26.4       0.240         16.2    9.2
@@ -35,6 +36,7 @@ No-information rate (majority order): 27.6 %
 13:         20.7       0.151         11.2    4.6
 14:         28.0       0.322         23.2   14.3
 15:         39.2       0.445         31.9   19.9
+16:         45.5       0.476         33.5   20.9
 
 Error anatomy (counts):
 Key: <err_class>
@@ -45,13 +47,13 @@ Key: <err_class>
 3:       preempted by an earlier order  1116  2086  2164  2174  2164  2174
 4:      true order failed its criteria  2389  2949  2950  3002  2950  3002
 5: true order undecided (missing data) 13631  6518  6502  6369  5298  5165
-       G     H     S     T     U     V     W     X     Y
-   <int> <int> <int> <int> <int> <int> <int> <int> <int>
-1: 15633 16038  2650  2641  8358  2811  7129 11598 14445
-2:     0     0     0     1     0     0     0     0     0
-3:  2219  2682   360   347   909   363  1679  2021  2277
-4:  3570  2882  1771  1564  1765  3156  3350  3408  3303
-5:  5304  5124 21945 22173 15694 20396 14568  9699  6701
+       G     H     S     T     U     V     W     X     Y     Z
+   <int> <int> <int> <int> <int> <int> <int> <int> <int> <int>
+1: 15633 16038  2650  2641  8358  2811  7129 11598 14445 15047
+2:     0     0     0     1     0     0     0     0     0     0
+3:  2219  2682   360   347   909   363  1679  2021  2277  2525
+4:  3570  2882  1771  1564  1765  3156  3350  3408  3303  2871
+5:  5304  5124 21945 22173 15694 20396 14568  9699  6701  6283
 
 Top pre-empting orders:
     scenario                 err_type     N
@@ -116,6 +118,10 @@ Top pre-empting orders:
 58:        Y    preempted_by_Alfisols   417
 59:        Y preempted_by_Inceptisols   370
 60:        Y    preempted_by_Ultisols   320
+61:        Z   preempted_by_Aridisols   760
+62:        Z    preempted_by_Ultisols   460
+63:        Z    preempted_by_Alfisols   392
+64:        Z preempted_by_Inceptisols   364
     scenario                 err_type     N
       <char>                   <char> <int>
 
@@ -212,6 +218,12 @@ Most frequent missing attributes blocking the true order:
 88:        Y                    oc_pct  2208
 89:        Y        rupture_resistance  1473
 90:        Y      munsell_chroma_moist  1456
+91:        Z                 caco3_pct  2777
+92:        Z         munsell_value_dry  2738
+93:        Z                    bs_pct  2722
+94:        Z                    oc_pct  2197
+95:        Z        rupture_resistance  1467
+96:        Z      munsell_chroma_moist  1441
     scenario                      attr     N
       <char>                    <char> <int>
 
@@ -229,19 +241,19 @@ Recall per reference order (%):
  9:    andisols   476     0    41    41    41    41    41    41    41     0
 10:   histosols   320    56    68    68    68    68    68    68    68    54
 11:    gelisols     3     0     0     0     0     0     0     0     0     0
-        T     U     V     W     X     Y
-    <num> <num> <num> <num> <num> <num>
- 1:     0     0     0    41    40    38
- 2:     0    84     0     0    62    80
- 3:     7     7     8    77    71    61
- 4:     0     0     5     5    33    42
- 5:    89    85    89    50    49    69
- 6:     0    26     0     0     0    66
- 7:     0     0     0     0     0    19
- 8:     0     0     0     0     0     0
- 9:     0     0     0     0     0     0
-10:    53    56    54    54    54    56
-11:     0     0     0     0     0     0
+        T     U     V     W     X     Y     Z
+    <num> <num> <num> <num> <num> <num> <num>
+ 1:     0     0     0    41    40    38    37
+ 2:     0    84     0     0    62    80    78
+ 3:     7     7     8    77    71    61    60
+ 4:     0     0     5     5    33    42    58
+ 5:    89    85    89    50    49    69    69
+ 6:     0    26     0     0     0    66    66
+ 7:     0     0     0     0     0    19    26
+ 8:     0     0     0     0     0     0    49
+ 9:     0     0     0     0     0     0     0
+10:    53    56    54    54    54    56    56
+11:     0     0     0     0     0     0     0
 
 SMR climate vs record (aquic excluded): Thornthwaite 74 % | Hargreaves 80.6 % of  18441 
     record hargreaves     N
