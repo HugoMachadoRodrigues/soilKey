@@ -171,7 +171,7 @@ test_that("a Nitossolo keeps its B nitico when a layer below the B has a high ra
 
 test_that("the canonical profiles keep their names", {
   skip_on_cran()
-  # v0.9.454 (audit D21): its solum (A + B, E in, BC out) is over 80 cm, a Palico
+  # v0.9.455 (audit D21): its solum (A + B, E in, BC out) is over 80 cm, a Palico
   expect_equal(classify_sibcs(make_luvissolo_canonical(), on_missing = "silent")$name,
                "Luvissolos Crômicos Pálicos típicos")
   expect_equal(classify_sibcs(make_argissolo_canonical(), on_missing = "silent")$name,

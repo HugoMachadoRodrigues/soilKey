@@ -1069,7 +1069,7 @@ contato_litico <- function(pedon, max_depth_cm = NULL) {
   h <- pedon$horizons
   res <- continuous_rock(pedon)
   layers <- res$layers
-  # v0.9.454 (audit D22): a contact "dentro de 50 cm" may lie at 50 cm, the
+  # v0.9.455 (audit D22): a contact "dentro de 50 cm" may lie at 50 cm, the
   # depth of the soil above it; until v0.9.453 it had to begin above it
   if (!is.null(max_depth_cm) && length(layers) > 0L) {
     in_depth <- !is.na(h$top_cm[layers]) & h$top_cm[layers] <= max_depth_cm
@@ -1275,7 +1275,7 @@ contato_litico_fragmentario <- function(pedon, max_depth_cm = NULL) {
   # v0.9.455 (audit E14): "na maior parte dos horizontes e/ou camadas dentro
   # de 100 cm a partir da sua superficie" (pp. 244-245): the H and O layers
   # that begin within 100 cm, by thickness, among those whose class can be
-  # told. Until v0.9.454 one layer of the class was enough.
+  # told. Until v0.9.455 one layer of the class was enough.
   holds <- ifelse(!is.na(cls) & cls == target, TRUE, ifelse(could, NA, FALSE))
   tp <- h$top_cm[hist_idx]; bt <- h$bottom_cm[hist_idx]
   in100 <- !is.na(tp) & !is.na(bt) & bt > tp & tp < 100
@@ -1545,7 +1545,7 @@ carater_ebanico <- function(pedon, max_depth_cm = 100,
 #' @param min_cole,min_crack_width Not used since v0.9.452; kept so that
 #'        existing calls still work.
 #' @param b_first_100 TRUE to read it in the first 100 cm of the B only (the
-#'        Latossolos retraticos, since v0.9.454).
+#'        Latossolos retraticos, since v0.9.455).
 #' @return \code{\link{DiagnosticResult}}.
 #' @references Embrapa (2018), SiBCS 5a ed., Cap 1, p 38.
 #' @noRd
@@ -1557,7 +1557,7 @@ carater_retratil <- function(pedon, max_depth_cm = NULL,
   rp <- h$retractile_present %||% rep(NA, nrow(h))
   ok <- as.logical(rp) %in% TRUE
   if (!is.null(max_depth_cm)) ok <- ok & !is.na(h$top_cm) & h$top_cm < max_depth_cm
-  # v0.9.454 (audit D17): the Latossolos retraticos read it "dentro dos
+  # v0.9.455 (audit D17): the Latossolos retraticos read it "dentro dos
   # primeiros 100 cm do horizonte B (inclusive BA)" (pp. 206-208)
   if (isTRUE(b_first_100)) {
     sec <- .sibcs_b_first_100(h, site = pedon$site)
@@ -2282,7 +2282,7 @@ carater_sombrico <- function(pedon,
 #' @references Embrapa (2018), SiBCS 5a ed., Cap 11, p 214.
 #' @noRd
 carater_palico <- function(pedon, min_solum_cm = 80) {
-  # v0.9.454 (audit D21): the solum of the text, "A + B, inclusive E e
+  # v0.9.455 (audit D21): the solum of the text, "A + B, inclusive E e
   # exclusive BC" (p. 214): every A, E and B layer, BA, Btn, Btg, Btx, Btf,
   # Btc and B21t with them, the BC, B/C and AC left out. Until v0.9.453 a
   # pattern of the designations missed most B sub-horizons.
@@ -2408,7 +2408,7 @@ carater_psamitico <- function(pedon,
                                 max_clay_pct = 20,
                                 max_depth_cm = 150,
                                 no_cr_within_cm = NULL) {
-  # v0.9.454 (audit D19): "conteudo de argila inferior a 200 g/kg na maior
+  # v0.9.455 (audit D19): "conteudo de argila inferior a 200 g/kg na maior
   # parte dos primeiros 150 cm" (p. 203): the clay below 20 % in more than
   # half of the thickness where it is measured; until v0.9.453 the mean clay
   # weighted by thickness
@@ -2466,7 +2466,7 @@ carater_tionico <- function(pedon,
                               min_depth_cm = 100,
                               max_depth_cm = 150) {
   # v0.9.455 (audit E24): "a profundidades maiores que 100 cm e menores ou
-  # iguais a 150 cm" (p. 181); until v0.9.454 a top at 100 cm counted
+  # iguais a 150 cm" (p. 181); until v0.9.455 a top at 100 cm counted
   hs <- horizonte_sulfurico(pedon)
   layers <- hs$layers
   h <- pedon$horizons
@@ -2527,7 +2527,7 @@ carater_espodico_profundo <- function(pedon,
                                          max_top_cm = 400) {
   # v0.9.455 (audit E5): the depth of the B espodico itself, its top
   # "a uma profundidade maior que 200 cm e menor ou igual a 400 cm" (or "menor
-  # ou igual a 200 cm" with min_top_cm = -1), pp. 166-168. Until v0.9.454 the
+  # ou igual a 200 cm" with min_top_cm = -1), pp. 166-168. Until v0.9.455 the
   # caracter espodico, which needs the oxalate, stood for it, so the
   # Hidromorficos and Hiperespessos were never reached.
   be <- B_espodico(pedon)
@@ -2571,7 +2571,7 @@ carater_espodico_profundo <- function(pedon,
 #' (\code{manganiferous_nodules_pct}, \code{fe_mn_nodules_pct}) in the E
 #' or the B espodico; for "ferri" also mottles (\code{redoximorphic_features_pct},
 #' \code{mottles_present}) or a g in their designation. Field observations,
-#' absent when not recorded. Until v0.9.454 one test for the three: a glei
+#' absent when not recorded. Until v0.9.455 one test for the three: a glei
 #' horizon or a caracter redoxico anywhere within 100 cm, or an Eg.
 #'
 #' @param pedon A \code{\link{PedonRecord}}.
@@ -2620,7 +2620,7 @@ carater_hidromorfico <- function(pedon, max_depth_cm = 100,
 #' 100 cm and within 200 cm (espessarenicos). New in v0.9.455 (audit E7): the
 #' texture is areia or areia franca (finer than francoarenosa nowhere) in
 #' every layer above the B espodico, undecided where a layer has no texture.
-#' Until v0.9.454 the subgroups read the depth of the first layer with 15 \%
+#' Until v0.9.455 the subgroups read the depth of the first layer with 15 \%
 #' of clay, which a sandy B espodico never gives.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @param min_depth_cm,max_depth_cm The window of the top of the B espodico.
@@ -2714,7 +2714,7 @@ carater_gleissolico <- function(pedon, max_depth_cm = 150) {
 #' incipiente", within 200 cm (pp. 204-212). DISTINTO do
 #' \code{carater_cambissolico} (Cap 14 Organossolos Folicos).
 #'
-#' Since v0.9.454 (audit D11, reading R23 a, decided by Hugo Rodrigues on 27
+#' Since v0.9.455 (audit D11, reading R23 a, decided by Hugo Rodrigues on 27
 #' November 2026) the two are read from what the description records,
 #' \code{weatherable_minerals_visible_pct} and
 #' \code{rock_fragments_described_pct}, field observations, absent when not
@@ -2840,7 +2840,7 @@ carater_espessarenico <- function(pedon,
                                      min_depth_cm = 100,
                                      max_depth_cm = 200) {
   # v0.9.455 (audit E24): "ate uma profundidade maior que 100 cm"; until
-  # v0.9.454 a boundary at 100 cm was espessarenico and arenico both
+  # v0.9.455 a boundary at 100 cm was espessarenico and arenico both
   res <- carater_arenico(pedon,
                             max_clay_pct = max_clay_pct,
                             min_depth_cm = min_depth_cm,
@@ -3092,7 +3092,7 @@ carater_nitossolico <- function(pedon,
   hues <- hues[!is.na(hues)]
   policromia_ok <- length(hues) >= 2L
   differs <- isTRUE(ratio_ok) || isTRUE(policromia_ok)
-  # v0.9.454 (audit D20, reading R25 a, decided by Hugo Rodrigues on 27
+  # v0.9.455 (audit D20, reading R25 a, decided by Hugo Rodrigues on 27
   # November 2026): "morfologia (estrutura e cerosidade) semelhante aos
   # Nitossolos" (pp. 129-138): the structure of the B nitico too, blocks or
   # prisms of moderate or strong grade in a B layer, as B_nitico() reads it,
@@ -3117,7 +3117,7 @@ carater_nitossolico <- function(pedon,
 # The structure of the B nitico (Cap 2, p. 62 c) in layers L: blocks or prisms
 # (polyhedral with them) of moderate or strong grade. TRUE when a layer has
 # both recorded; NA when a layer could have them, its type or its grade not
-# recorded; FALSE otherwise (v0.9.454).
+# recorded; FALSE otherwise (v0.9.455).
 .sibcs_nitic_structure3 <- function(h, L) {
   if (length(L) == 0L) return(FALSE)
   st <- .field_term(h$structure_type[L])
@@ -3153,7 +3153,7 @@ carater_leptico <- function(pedon,
   layers <- res$layers
   h <- pedon$horizons
   if (length(layers) > 0L) {
-    # v0.9.454 (audit D22): "a uma profundidade maior que 50 cm e menor ou
+    # v0.9.455 (audit D22): "a uma profundidade maior que 50 cm e menor ou
     # igual a 100 cm"; a contact at 50 cm is a litico
     in_window <- !is.na(h$top_cm[layers]) &
                    h$top_cm[layers] > min_depth_cm &
@@ -3191,7 +3191,7 @@ carater_leptofragmentario <- function(pedon,
   layers <- res$layers
   h <- pedon$horizons
   if (length(layers) > 0L) {
-    # v0.9.454 (audit D22): "a uma profundidade maior que 50 cm e menor ou
+    # v0.9.455 (audit D22): "a uma profundidade maior que 50 cm e menor ou
     # igual a 100 cm"; a contact at 50 cm is a litico
     in_window <- !is.na(h$top_cm[layers]) &
                    h$top_cm[layers] > min_depth_cm &
@@ -3287,7 +3287,7 @@ carater_luvissolico <- function(pedon,
                                    min_ta       = 20,
                                    min_s        = 5,
                                    max_depth_cm = 100) {
-  # v0.9.454 (audit D18): "ambos na maior parte dos primeiros 100 cm do
+  # v0.9.455 (audit D18): "ambos na maior parte dos primeiros 100 cm do
   # horizonte B (inclusive BA)" (pp. 134, 138), by thickness among the layers
   # where both are known; until v0.9.453 one B layer was enough
   h <- pedon$horizons
@@ -3607,14 +3607,14 @@ carater_latossolico <- function(pedon, max_depth_cm = 150) {
 }
 
 
-# ---- v0.9.454: the intergrades of the six orders of audit D ---------------
+# ---- v0.9.455: the intergrades of the six orders of audit D ---------------
 
 #' Latossolos argissolicos (SiBCS Cap 10, pp. 201-212)
 #'
 #' "Solos com relacao textural B/A igual ou maior que 1,4, e/ou que
 #' apresentam, em alguma parte do horizonte B (exclusive BA), estrutura em
 #' blocos moderada e cerosidade pouca e fraca dentro de 200 cm". Since
-#' v0.9.454 (audit D6, reading R24 a, decided by Hugo Rodrigues on 27
+#' v0.9.455 (audit D6, reading R24 a, decided by Hugo Rodrigues on 27
 #' November 2026) the "e/ou" of the text: the ratio by the means of item (h)
 #' of the B textural, or the morphology in a B layer (BA left out) that
 #' begins within 200 cm. Until v0.9.453 the subgroups called the caracter
@@ -3668,7 +3668,7 @@ carater_argissolico_lat <- function(pedon, min_ratio = 1.4, max_depth_cm = 200) 
 #' "B incipiente com caracteristicas morfologicas similares as do B
 #' latossolico, porem com espessura ou uma ou mais caracteristicas fisicas,
 #' quimicas ou mineralogicas que nao atendem aos requisitos para horizonte B
-#' latossolico, dentro de 150 cm". Since v0.9.454 (audit D8, reading R22 a,
+#' latossolico, dentro de 150 cm". Since v0.9.455 (audit D8, reading R22 a,
 #' decided by Hugo Rodrigues on 27 November 2026) the characteristic read is
 #' the clay activity: a B with the other requirements of the B latossolico,
 #' 50 cm thick, whose CEC is 17 to under 27 cmolc/kg of clay, beginning
@@ -3695,7 +3695,7 @@ carater_latossolico_camb <- function(pedon, max_depth_cm = 150) {
 }
 
 #' Nitossolos latossolicos (SiBCS Cap 13, pp. 239-242): "horizonte B
-#' latossolico abaixo do horizonte B nitico dentro de 150 cm". Since v0.9.454
+#' latossolico abaixo do horizonte B nitico dentro de 150 cm". Since v0.9.455
 #' (audit D9) the B nitico is the horizon above; until v0.9.453 the
 #' subgroups called the test of the Argissolos, a B latossolico below a B
 #' textural.
@@ -3727,7 +3727,7 @@ carater_latossolico_nito <- function(pedon, max_depth_cm = 150) {
 
 #' Plintossolicos (SiBCS Cap 5, 6, 10, 11, 13): "carater plintico ou
 #' horizonte plintico em posicao nao diagnostica para Plintossolos dentro de
-#' 150 cm" (200 cm in the Latossolos). Since v0.9.454 (audit D14, D15) the
+#' 150 cm" (200 cm in the Latossolos). Since v0.9.455 (audit D14, D15) the
 #' horizonte plintico counts with the character, within the depth of the
 #' class; until v0.9.453 the subgroups called the caracter plintico alone,
 #' at any depth.
@@ -3798,7 +3798,7 @@ carater_bi_glei <- function(pedon, max_depth_cm = 150) {
 
 #' Gleissolos luvissolicos (SiBCS Cap 9): "horizonte B textural coincidente
 #' com horizonte glei dentro de 150 cm e sem mudanca textural abrupta". New
-#' in v0.9.455 (audit E9); until v0.9.454 a B textural anywhere passed.
+#' in v0.9.455 (audit E9); until v0.9.455 a B textural anywhere passed.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @param max_depth_cm Default 150.
 #' @noRd
@@ -3844,7 +3844,7 @@ carater_argissolico_glei <- function(pedon, max_depth_cm = 150) {
 #' presenca de 4 ou mais camadas estratificadas dentro de 100 cm, as quais
 #' se diferenciam, sobretudo, quanto a granulometria". New in v0.9.455
 #' (audit E20): the caracter fluvico within 100 cm with four layers or more
-#' that begin within 100 cm; until v0.9.454 the caracter fluvico within 150
+#' that begin within 100 cm; until v0.9.455 the caracter fluvico within 150
 #' cm, of the other orders.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
@@ -3863,7 +3863,7 @@ carater_neofluvissolico_glei <- function(pedon, max_depth_cm = 100, min_layers =
 #' Horizonte H histico (SiBCS Cap 2, p. 49): the horizonte histico in an H
 #' layer, deposited under excess water. The Gleissolos Tiomorficos Histicos
 #' (p. 176) and the Neossolos Quartzarenicos Hidromorficos (p. 223) ask the
-#' H; new in v0.9.455 (audit E25), until v0.9.454 an O passed too.
+#' H; new in v0.9.455 (audit E25), until v0.9.455 an O passed too.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 horizonte_H_histico <- function(pedon) {
@@ -3890,7 +3890,7 @@ horizonte_H_histico <- function(pedon) {
 #' drainage class of the site (imperfectly, poorly or very poorly drained)
 #' records the water table; with it, (a) or the colours of (d) in a layer
 #' within 50 cm. Items (b) and (c) are observations of the water table that
-#' no field records, absent. Until v0.9.454 the hydromorphic test of the
+#' no field records, absent. Until v0.9.455 the hydromorphic test of the
 #' Espodossolos stood for it.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
@@ -3930,7 +3930,7 @@ carater_hidromorfico_rq <- function(pedon) {
 #' menor que 15 cm, nao caracterizando o horizonte B textural, dentro de 150
 #' cm". New in v0.9.455 (audit E16), read from \code{lamellae_cumulative_cm}
 #' (above 0 and under 15 cm), a field observation, absent when not recorded;
-#' until v0.9.454 the subgroup asked for a B textural, which a Neossolo
+#' until v0.9.455 the subgroup asked for a B textural, which a Neossolo
 #' cannot have.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
@@ -3953,7 +3953,7 @@ carater_lamelas_rq <- function(pedon, max_depth_cm = 150) {
 #' v0.9.455 (audit E16): a layer within 150 cm of areia franca near the
 #' limit (silt plus twice the clay of 25 \% or more, under 30 \%) with weak
 #' granular structure; undecided where the structure of such a layer is not
-#' recorded. Until v0.9.454 the subgroup asked for a B textural.
+#' recorded. Until v0.9.455 the subgroup asked for a B textural.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 carater_latossolico_rq <- function(pedon, max_depth_cm = 150) {
@@ -3977,7 +3977,7 @@ carater_latossolico_rq <- function(pedon, max_depth_cm = 150) {
 #' The B latossolico or the B incipiente within 150 cm, coincident or not
 #' with the horizonte concrecionario: the Plintossolos Petricos
 #' Concrecionarios latossolicos and cambissolicos (SiBCS Cap 16, p. 265).
-#' New in v0.9.455 (audit E17); until v0.9.454 the tests of the Argissolos.
+#' New in v0.9.455 (audit E17); until v0.9.455 the tests of the Argissolos.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @param horizon "latossolico" or "incipiente".
 #' @noRd
@@ -4330,7 +4330,7 @@ subgrupo_planossolo_espessos <- function(pedon,
   topo_min <- min(bp_tops)
   # v0.9.455 (audit E26): "com textura francoarenosa ou mais fina em um ou
   # mais horizontes desde a sua superficie ate o inicio do horizonte B
-  # planico" (pp. 254-259); until v0.9.454 the texture was left to the order
+  # planico" (pp. 254-259); until v0.9.455 the texture was left to the order
   # of the list, which in the Salicos and Aluminicos has no espessarenicos
   # before the espessos
   above <- which(!is.na(h$top_cm) & h$top_cm < topo_min)
@@ -4392,7 +4392,7 @@ subgrupo_planossolo_mesicos <- function(pedon,
   topo_min <- min(bp_tops)
   # v0.9.455 (audit E26): "com textura francoarenosa ou mais fina em um ou
   # mais horizontes desde a sua superficie ate o inicio do horizonte B
-  # planico" (pp. 254-259); until v0.9.454 the texture was left to the order
+  # planico" (pp. 254-259); until v0.9.455 the texture was left to the order
   # of the list, which in the Salicos and Aluminicos has no espessarenicos
   # before the espessos
   above <- which(!is.na(h$top_cm) & h$top_cm < topo_min)
