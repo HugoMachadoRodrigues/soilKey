@@ -1,3 +1,93 @@
+# soilKey 0.9.454
+
+The eighth change of the SiBCS 5th edition (2018) audit: the great groups
+and subgroups of the Argissolos, Cambissolos, Chernossolos, Latossolos,
+Luvissolos and Nitossolos (audit D5 to D23; readings R22 a, R23 a, R24 a
+and R25 a, decided by Hugo Rodrigues on 27 November 2026). D1 came with
+0.9.444. D2 to D4, D7, D10, D12, D13 and D16 came with the attributes of
+0.9.452.
+
+* **Nitossolos férricos** (D5; pp. 234-235). The Fe2O3 starts at 150 g/kg,
+  as the text gives it for the Nitossolos. Before, the 180 g/kg of the other
+  orders was used.
+* **Latossolos argissólicos** (D6, R24 a; pp. 201-212). The text's "e/ou":
+  a ratio B/A of 1.4 or more by the means of item (h), or, in a B layer
+  (BA left out) within 200 cm, moderate blocky structure with few and weak
+  cerosidade. This is `carater_argissolico_lat()`. Before, the subgroups
+  called the caráter argilúvico.
+* **Cambissolos latossólicos** (D8, R22 a; pp. 144-155). A B with the other
+  requirements of the B latossólico, 50 cm thick, whose CEC is 17 to under
+  27 cmolc/kg of clay, within 150 cm (`carater_latossolico_camb()`).
+  Before, the test was the Argissolos one, a B latossólico below a B
+  textural, which a Cambissolo cannot meet.
+* **Nitossolos latossólicos** (D9; pp. 239-242). The B latossólico must lie
+  below the B nítico, within 150 cm (`carater_latossolico_nito()`).
+* **Cambissólicos** (D11, R23 a; pp. 126, 204-212, 215).
+  * The weatherable minerals and the rock fragments are read from what the
+    description records, in two new fields: `weatherable_minerals_visible_pct`
+    and `rock_fragments_described_pct`. Both are field observations, absent
+    when not recorded.
+  * The laboratory gravel (`coarse_fragments_pct`) can be of any material
+    and is no longer read as rock fragments.
+  * Every B layer counts (BA, Btg, Btn and Btf included); BC and B/C do not.
+  * In the Latossolos the window is 200 cm, and any amount below the limits
+    of the B incipiente counts.
+* **Plintossólicos and petroplínticos** (D14, D15). The horizonte plíntico
+  counts with the caráter plíntico (`carater_plintossolico()`). The window
+  is 150 cm, or 200 cm in the Latossolos, where the petroplínticos also
+  read 200 cm.
+* **Retráticos** (D17). Read in the first 100 cm of the B of the Latossolos.
+* **Luvissólicos** (D18; pp. 134, 138). Ta of 20 or more and S of 5 or more,
+  both in the maior parte of the first 100 cm of the B. Before, one B layer
+  was enough.
+* **Psamíticos** (D19; p. 203). Clay under 200 g/kg in the maior parte of
+  the first 150 cm. Before, the thickness-weighted mean was used.
+* **Nitossólicos** (D20, R25 a; pp. 129-138). The structure of the B nítico
+  is now required with the cerosidade: blocks or prisms of moderate or
+  strong grade, undecided where not recorded.
+* **Luvissolos Pálicos** (D21; p. 214). The solum is every A, E and B layer;
+  BC, B/C and AC are left out. Before, a designation pattern missed most B
+  sub-horizons.
+* **Contact depths** (D22). A contact "dentro de 50 cm" may lie at 50 cm,
+  in `contato_litico()` and `contato_litico_fragmentario()`. The lépticos
+  and leptofragmentários lie deeper than 50 cm.
+* **Chernossolos Rêndzicos Petrocálcicos** (D23; p. 158). The petrocálcico
+  must begin within 150 cm (`horizonte_petrocalcico(max_depth_cm =)`).
+
+Measured on the 4,674 complete BDsolos profiles against 0.9.453:
+
+| | 0.9.453 | 0.9.454 |
+|---|---|---|
+| Order agreement | 2,956 | 2,956 |
+| Subordem agreement (2,955 SiBCS 5 labels) | 1,299 | 1,300 |
+| Great group agreement (1,513 labels) | 572 | 575 |
+| Subgroup agreement (781 labels) | 223 | 233 |
+| Grade A | 710 | 698 |
+
+* 339 complete names change: Latossolos 231, Argissolos 40, Luvissolos 32,
+  Cambissolos 22, Nitossolos 8, Neossolos 6.
+* Name counts on the complete profiles:
+  * argissólicos +196 (Latossolos);
+  * cambissólicos −53 (no rock fragments are recorded in BDsolos);
+  * Pálicos 13 to 45;
+  * latossólicos 56 to 77;
+  * luvissólicos −16;
+  * Eutroférricos 56 to 61 and Distroférricos 91 to 94 (Nitossolos);
+  * nitossólicos 93 to 99;
+  * psamíticos 56 to 50.
+* The subgroup gains are mostly Latossolos Amarelos argissólicos (+6) and
+  Cambissolos latossólicos (+4). Of the 6 losses, 5 are típicos labels now
+  named argissólicos or latossólicos, and 1 is a Latossolo cambissólico
+  label now named típico.
+* Four Neossolos Quartzarênicos lépticos with a contact at 50 cm become
+  Litólicos. Two Cambissolos lépticos become típicos, since their great
+  groups have no líticos subgroup.
+* Three fixtures change:
+  * `make_luvisol_canonical()` goes from Pálicos cambissólicos to Pálicos
+    típicos.
+  * `make_luvissolo_canonical()` and `make_retisol_canonical()` go from
+    Órticos típicos to Pálicos típicos.
+
 # soilKey 0.9.453
 
 The seventh change of the SiBCS 5th edition (2018) audit: the definitions of

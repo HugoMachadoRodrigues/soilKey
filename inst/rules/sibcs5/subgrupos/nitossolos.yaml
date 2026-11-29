@@ -119,7 +119,7 @@ subgrupos:
       name: "Nitossolos Vermelhos Distroférricos latossólicos"
       tests:
         all_of:
-          - carater_latossolico: {}
+          - carater_latossolico_nito: {}
     - code: "NVdfTp"
       name: "Nitossolos Vermelhos Distroférricos típicos"
       tests:
@@ -129,7 +129,7 @@ subgrupos:
       name: "Nitossolos Vermelhos Distróficos latossólicos"
       tests:
         all_of:
-          - carater_latossolico: {}
+          - carater_latossolico_nito: {}
     - code: "NVdTp"
       name: "Nitossolos Vermelhos Distróficos típicos"
       tests:
@@ -139,12 +139,12 @@ subgrupos:
       name: "Nitossolos Vermelhos Eutroférricos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "NVefLa"
       name: "Nitossolos Vermelhos Eutroférricos latossólicos"
       tests:
         all_of:
-          - carater_latossolico: {}
+          - carater_latossolico_nito: {}
     - code: "NVefCh"
       name: "Nitossolos Vermelhos Eutroférricos chernossólicos"
       tests:
@@ -169,7 +169,7 @@ subgrupos:
       name: "Nitossolos Vermelhos Eutróficos latossólicos"
       tests:
         all_of:
-          - carater_latossolico: {}
+          - carater_latossolico_nito: {}
     - code: "NVeCh"
       name: "Nitossolos Vermelhos Eutróficos chernossólicos"
       tests:
@@ -190,7 +190,7 @@ subgrupos:
       name: "Nitossolos Háplicos Alumínicos latossólicos"
       tests:
         all_of:
-          - carater_latossolico: {}
+          - carater_latossolico_nito: {}
     - code: "NXalTp"
       name: "Nitossolos Háplicos Alumínicos típicos"
       tests:
@@ -200,7 +200,7 @@ subgrupos:
       name: "Nitossolos Háplicos Distróficos latossólicos"
       tests:
         all_of:
-          - carater_latossolico: {}
+          - carater_latossolico_nito: {}
     - code: "NXdHu"
       name: "Nitossolos Háplicos Distróficos húmicos"
       tests:

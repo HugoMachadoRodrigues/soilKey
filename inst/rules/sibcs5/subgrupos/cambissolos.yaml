@@ -90,7 +90,7 @@ subgrupos:
       name: "Cambissolos Húmicos Aluminoférricos latossólicos"
       tests:
         all_of:
-          - carater_latossolico: {}
+          - carater_latossolico_camb: {}
     - code: "CHUafTp"
       name: "Cambissolos Húmicos Aluminoférricos típicos"
       tests:
@@ -134,7 +134,7 @@ subgrupos:
       name: "Cambissolos Húmicos Distroférricos latossólicos"
       tests:
         all_of:
-          - carater_latossolico: {}
+          - carater_latossolico_camb: {}
     - code: "CHUdfTp"
       name: "Cambissolos Húmicos Distroférricos típicos"
       tests:
@@ -161,7 +161,7 @@ subgrupos:
       name: "Cambissolos Húmicos Distróficos latossólicos"
       tests:
         all_of:
-          - carater_latossolico: {}
+          - carater_latossolico_camb: {}
     - code: "CHUdTp"
       name: "Cambissolos Húmicos Distróficos típicos"
       tests:
@@ -363,7 +363,7 @@ subgrupos:
       name: "Cambissolos Háplicos Perférricos latossólicos"
       tests:
         all_of:
-          - carater_latossolico: {}
+          - carater_latossolico_camb: {}
     - code: "CXpfTp"
       name: "Cambissolos Háplicos Perférricos típicos"
       tests:
@@ -497,7 +497,7 @@ subgrupos:
       name: "Cambissolos Háplicos Tb Alumínicos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "CXbalEp"
       name: "Cambissolos Háplicos Tb Alumínicos espodossólicos"
       tests:
@@ -546,7 +546,7 @@ subgrupos:
       name: "Cambissolos Háplicos Tb Distróficos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "CXbdAr"
       name: "Cambissolos Háplicos Tb Distróficos argissólicos"
       tests:
@@ -556,7 +556,7 @@ subgrupos:
       name: "Cambissolos Háplicos Tb Distróficos latossólicos"
       tests:
         all_of:
-          - carater_latossolico: {}
+          - carater_latossolico_camb: {}
     - code: "CXbdTp"
       name: "Cambissolos Háplicos Tb Distróficos típicos"
       tests:
@@ -593,7 +593,7 @@ subgrupos:
       name: "Cambissolos Háplicos Tb Eutroférricos latossólicos"
       tests:
         all_of:
-          - carater_latossolico: {}
+          - carater_latossolico_camb: {}
     - code: "CXbefTp"
       name: "Cambissolos Háplicos Tb Eutroférricos típicos"
       tests:
@@ -616,7 +616,7 @@ subgrupos:
       tests:
         all_of:
           - carater_solodico: { max_depth_cm: 150 }
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "CXbePs"
       name: "Cambissolos Háplicos Tb Eutróficos planossólicos"
       tests:
@@ -626,7 +626,7 @@ subgrupos:
       name: "Cambissolos Háplicos Tb Eutróficos latossólicos"
       tests:
         all_of:
-          - carater_latossolico: {}
+          - carater_latossolico_camb: {}
     - code: "CXbeCh"
       name: "Cambissolos Háplicos Tb Eutróficos chernossólicos"
       tests:

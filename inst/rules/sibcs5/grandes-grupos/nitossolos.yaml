@@ -19,7 +19,7 @@ grandes_grupos:
       tests:
         all_of:
           - carater_aluminico: {}
-          - carater_ferrico: {}
+          - carater_ferrico: { min_fe2o3_pct: 15 }
     - code: "NBal"
       name: "Nitossolos Brunos Alumínicos"
       tests:
@@ -30,7 +30,7 @@ grandes_grupos:
       tests:
         all_of:
           - distrofico: {}
-          - carater_ferrico: {}
+          - carater_ferrico: { min_fe2o3_pct: 15 }
     - code: "NBd"
       name: "Nitossolos Brunos Distróficos"
       tests:
@@ -54,7 +54,7 @@ grandes_grupos:
       tests:
         all_of:
           - distrofico: {}
-          - carater_ferrico: {}
+          - carater_ferrico: { min_fe2o3_pct: 15 }
     - code: "NVd"
       name: "Nitossolos Vermelhos Distróficos"
       tests:
@@ -65,7 +65,7 @@ grandes_grupos:
       tests:
         all_of:
           - eutrofico: {}
-          - carater_ferrico: {}
+          - carater_ferrico: { min_fe2o3_pct: 15 }
     - code: "NVe"
       name: "Nitossolos Vermelhos Eutróficos"
       tests:
