@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.453</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.454</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,6 +52,14 @@
       <small>Source: <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.454" id="soilkey-09454">soilKey 0.9.454<a class="anchor" aria-label="anchor" href="#soilkey-09454"></a></h2>
+<p>The KSSL key-ceiling benchmark (<code>inst/benchmarks/kssl_key_ceiling/</code>) gains scenario Z3: Z2 plus the pH in NaF and, where the 33 kPa and oven-dry bulk densities are missing, the field-moist one. No package code changes.</p>
+<ul><li>56.6 % of the orders right on the 26,726 pedons (balanced accuracy 47.9 %), against 56.5 % for Z2. The Andisols go from 22 to 28 %; those still undecided lack mostly volcanic glass and the 0.02-2 mm fraction.</li>
+<li>On the pedons classified since 1999, 55.4 % (H: 61.3 %).</li>
+<li>
+<code>02_classify_scenarios.R</code> builds the SOLUS inputs on all the cores, as the conversion to a PedonRecord was the slow step of a run; the results are the same. It also defines scenarios Z4 to Z11, whose results follow.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.453" id="soilkey-09453">soilKey 0.9.453<a class="anchor" aria-label="anchor" href="#soilkey-09453"></a></h2>
 <p>The KSSL key-ceiling benchmark (<code>inst/benchmarks/kssl_key_ceiling/</code>) gains scenario Z2, Z plus the phosphate retention and the volcanic glass of the lab, and a summary by date of the reference classification. No package code changes.</p>

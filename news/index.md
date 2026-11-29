@@ -1,5 +1,21 @@
 # Changelog
 
+## soilKey 0.9.454
+
+The KSSL key-ceiling benchmark (`inst/benchmarks/kssl_key_ceiling/`)
+gains scenario Z3: Z2 plus the pH in NaF and, where the 33 kPa and
+oven-dry bulk densities are missing, the field-moist one. No package
+code changes.
+
+- 56.6 % of the orders right on the 26,726 pedons (balanced accuracy
+  47.9 %), against 56.5 % for Z2. The Andisols go from 22 to 28 %; those
+  still undecided lack mostly volcanic glass and the 0.02-2 mm fraction.
+- On the pedons classified since 1999, 55.4 % (H: 61.3 %).
+- `02_classify_scenarios.R` builds the SOLUS inputs on all the cores, as
+  the conversion to a PedonRecord was the slow step of a run; the
+  results are the same. It also defines scenarios Z4 to Z11, whose
+  results follow.
+
 ## soilKey 0.9.453
 
 The KSSL key-ceiling benchmark (`inst/benchmarks/kssl_key_ceiling/`)
