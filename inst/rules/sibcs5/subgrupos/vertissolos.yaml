@@ -16,7 +16,7 @@ subgrupos:
       name: "Vertissolos Hidromórficos Carbonáticos solódicos"
       tests:
         all_of:
-          - carater_solodico: {}
+          - carater_solodico: { max_depth_cm: 150 }
     - code: "VGcaTp"
       name: "Vertissolos Hidromórficos Carbonáticos típicos"
       tests:
@@ -38,7 +38,7 @@ subgrupos:
       name: "Vertissolos Hidromórficos Sálicos solódicos"
       tests:
         all_of:
-          - carater_solodico: {}
+          - carater_solodico: { max_depth_cm: 150 }
     - code: "VGslTp"
       name: "Vertissolos Hidromórficos Sálicos típicos"
       tests:
@@ -49,7 +49,7 @@ subgrupos:
       name: "Vertissolos Hidromórficos Órticos solódicos"
       tests:
         all_of:
-          - carater_solodico: {}
+          - carater_solodico: { max_depth_cm: 150 }
     - code: "VGoCh"
       name: "Vertissolos Hidromórficos Órticos chernossólicos"
       tests:
@@ -88,7 +88,7 @@ subgrupos:
       name: "Vertissolos Ebânicos Órticos solódicos"
       tests:
         all_of:
-          - carater_solodico: {}
+          - carater_solodico: { max_depth_cm: 150 }
     - code: "VEoGl"
       name: "Vertissolos Ebânicos Órticos gleissólicos"
       tests:
@@ -120,7 +120,7 @@ subgrupos:
       name: "Vertissolos Háplicos Carbonáticos solódicos"
       tests:
         all_of:
-          - carater_solodico: {}
+          - carater_solodico: { max_depth_cm: 150 }
     - code: "VXcaGl"
       name: "Vertissolos Háplicos Carbonáticos gleissólicos"
       tests:
@@ -177,7 +177,7 @@ subgrupos:
       name: "Vertissolos Háplicos Sálicos solódicos"
       tests:
         all_of:
-          - carater_solodico: {}
+          - carater_solodico: { max_depth_cm: 150 }
     - code: "VXslGl"
       name: "Vertissolos Háplicos Sálicos gleissólicos"
       tests:
@@ -209,7 +209,7 @@ subgrupos:
       tests:
         all_of:
           - carater_hipocarbonatico: { max_depth_cm: 150 }
-          - carater_solodico: {}
+          - carater_solodico: { max_depth_cm: 150 }
     - code: "VXoHcCh"
       name: "Vertissolos Háplicos Órticos hipocarbonáticos chernossólicos"
       tests:
@@ -220,7 +220,7 @@ subgrupos:
       name: "Vertissolos Háplicos Órticos solódicos"
       tests:
         all_of:
-          - carater_solodico: {}
+          - carater_solodico: { max_depth_cm: 150 }
     - code: "VXoGl"
       name: "Vertissolos Háplicos Órticos gleissólicos"
       tests:

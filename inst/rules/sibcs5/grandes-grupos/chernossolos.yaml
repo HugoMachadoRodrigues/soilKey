@@ -28,7 +28,7 @@ grandes_grupos:
       name: "Chernossolos Rêndzicos Petrocálcicos"
       tests:
         all_of:
-          - horizonte_petrocalcico: {}
+          - horizonte_petrocalcico: { max_depth_cm: 150 }
     - code: "MDli"
       name: "Chernossolos Rêndzicos Líticos"
       tests:

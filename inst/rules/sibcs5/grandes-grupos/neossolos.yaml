@@ -26,7 +26,7 @@ grandes_grupos:
       name: "Neossolos Litólicos Carbonáticos"
       tests:
         all_of:
-          - carater_carbonatico: { max_depth_cm: 50 }
+          - carater_carbonatico_litolico: {}
     - code: "RLch"
       name: "Neossolos Litólicos Chernossólicos"
       tests:
@@ -36,12 +36,12 @@ grandes_grupos:
       name: "Neossolos Litólicos Distróficos"
       tests:
         all_of:
-          - distrofico: {}
+          - distrofico: { section: all_50 }
     - code: "RLe"
       name: "Neossolos Litólicos Eutróficos"
       tests:
         all_of:
-          - eutrofico: {}
+          - eutrofico: { section: all_50 }
 
   # -- RY -----
   "RY":
@@ -69,20 +69,20 @@ grandes_grupos:
       name: "Neossolos Flúvicos Ta Eutróficos"
       tests:
         all_of:
-          - atividade_argila_alta: {}
-          - eutrofico: {}
+          - atividade_argila_alta: { section: c_150 }
+          - eutrofico: { section: c_150 }
     - code: "RYbd"
       name: "Neossolos Flúvicos Tb Distróficos"
       tests:
         all_of:
-          - atividade_argila_baixa: {}  # Tb (v0.9.452, R21 a)
-          - distrofico: {}
+          - atividade_argila_baixa: { section: c_150 }  # Tb (v0.9.452, R21 a)
+          - distrofico: { section: c_150 }
     - code: "RYbe"
       name: "Neossolos Flúvicos Tb Eutróficos"
       tests:
         all_of:
-          - atividade_argila_baixa: {}  # Tb (v0.9.452, R21 a)
-          - eutrofico: {}
+          - atividade_argila_baixa: { section: c_150 }  # Tb (v0.9.452, R21 a)
+          - eutrofico: { section: c_150 }
 
   # -- RR -----
   "RR":
@@ -90,7 +90,7 @@ grandes_grupos:
       name: "Neossolos Regolíticos Psamíticos"
       tests:
         all_of:
-          - carater_psamitico: {}
+          - carater_psamitico: { no_cr_within_cm: 50 }
     - code: "RRhu"
       name: "Neossolos Regolíticos Húmicos"
       tests:
@@ -100,12 +100,12 @@ grandes_grupos:
       name: "Neossolos Regolíticos Distróficos"
       tests:
         all_of:
-          - distrofico: {}
+          - distrofico: { section: c_150 }
     - code: "RRe"
       name: "Neossolos Regolíticos Eutróficos"
       tests:
         all_of:
-          - eutrofico: {}
+          - eutrofico: { section: c_150 }
 
   # -- RQ -----
   "RQ":
@@ -113,7 +113,7 @@ grandes_grupos:
       name: "Neossolos Quartzarênicos Hidromórficos"
       tests:
         all_of:
-          - carater_hidromorfico: {}
+          - carater_hidromorfico_rq: {}
     - code: "RQo"
       name: "Neossolos Quartzarênicos Órticos"
       tests:

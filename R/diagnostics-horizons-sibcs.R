@@ -2218,10 +2218,20 @@ horizonte_calcico <- function(pedon, min_caco3_pct = 15, min_delta_pct = 5,
 #'
 #' Reuso de \code{\link{petrocalcic}} (WRB v0.3.3).
 #' @param pedon A \code{\link{PedonRecord}}.
+#' @param max_depth_cm The depth within which the horizon must begin
+#'        (default NULL, any; since v0.9.458).
 #' @param ... Reserved for future arguments.
 #' @noRd
-horizonte_petrocalcico <- function(pedon, ...) {
+horizonte_petrocalcico <- function(pedon, max_depth_cm = NULL, ...) {
   res <- petrocalcic(pedon, ...)
+  # v0.9.458 (audit D23): the Chernossolos Rendzicos Petrocalcicos ask it
+  # "dentro de 150 cm a partir da sua superficie" (p. 158)
+  if (!is.null(max_depth_cm) && isTRUE(res$passed)) {
+    top <- pedon$horizons$top_cm[res$layers]
+    keep <- !is.na(top) & top < max_depth_cm
+    res$layers <- res$layers[keep]
+    if (!any(keep)) res$passed <- FALSE
+  }
   res$name <- "horizonte_petrocalcico"
   res$reference <- "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 72"
   res

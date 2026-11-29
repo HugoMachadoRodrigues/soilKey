@@ -33,11 +33,13 @@ test_that("carater_gleissolico passes when horizonte_glei within depth", {
 })
 
 test_that("carater_cambissolico_arg passes for B com >= 5% frag rocha", {
+  # v0.9.458 (audit D11, reading R23 a): the rock fragments the description
+  # records; the gravel fraction (coarse_fragments_pct) is not read
   hz <- data.table::data.table(
     top_cm = c(0, 30),
     bottom_cm = c(30, 150),
     designation = c("A", "Bw"),
-    coarse_fragments_pct = c(NA_real_, 8)   # >= 5%
+    rock_fragments_described_pct = c(NA_real_, 8)   # >= 5%
   )
   pr <- PedonRecord$new(
     site = list(id = "CBA", lat = 0, lon = 0, country = "TEST",

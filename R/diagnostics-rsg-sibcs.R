@@ -287,11 +287,24 @@ espodossolo <- function(pedon, max_top_cm = 200) {
   }
   h <- pedon$horizons
   espod_top <- min(h$top_cm[res$layers], na.rm = TRUE)
-  passed <- espod_top <= max_top_cm
+  # v0.9.458 (audit E5): "ou de 400 cm, se a soma dos horizontes A e E ou dos
+  # horizontes histico e E ultrapassar 200 cm" (Cap 3, p. 90; Cap 8, p.
+  # 165): with only A, E and histic layers above the B espodico, an E among
+  # them, the limit is 400 cm. Until v0.9.457 the B espodico had to begin
+  # within 200 cm, so the Hiperespessos classes could not be reached.
+  limit <- max_top_cm
+  if (is.finite(espod_top) && espod_top > max_top_cm) {
+    dm <- .desg_master(h$designation, site = pedon$site)
+    above <- which(!is.na(h$top_cm) & h$top_cm < espod_top)
+    if (length(above) > 0L && all(!is.na(dm[above])) &&
+          all(grepl("^(A|E|H|O)", dm[above])) && any(grepl("^E", dm[above])))
+      limit <- 400
+  }
+  passed <- espod_top <= limit
   DiagnosticResult$new(
     name = "espodossolo", passed = passed,
     layers = res$layers,
-    evidence = list(espodico = res, top_cm = espod_top),
+    evidence = list(espodico = res, top_cm = espod_top, limit_cm = limit),
     missing = character(0),
     reference = "Embrapa (2018), SiBCS 5a ed., Cap 4, p. 112"
   )
@@ -379,12 +392,32 @@ gleissolo <- function(pedon) {
     isTRUE(co$passed) && any(h$top_cm[co$layers] <= 200, na.rm = TRUE),
     isTRUE(li$passed) && any(h$top_cm[li$layers] <= 200, na.rm = TRUE)
   ))
-  passed <- (in_50 || in_150) && !has_plinthic_200
+  # v0.9.458 (audit C19): "ou outro horizonte diagnostico acima do horizonte
+  # glei" (Cap 4, p. 113). A subsurface diagnostic horizon whose layers lie
+  # above the first glei layer, none of them glei, takes the profile out, as
+  # the first diagnostic horizon prevails (p. 110 b). Not tested until
+  # v0.9.452.
+  above_glei <- character(0)
+  if (is.finite(glei_top)) {
+    others <- list(B_textural = B_textural, B_latossolico = B_latossolico,
+                   B_nitico = B_nitico, B_incipiente = B_incipiente,
+                   B_espodico = B_espodico, B_planico = B_planico,
+                   horizonte_vertico = horizonte_vertico)
+    for (nm in names(others)) {
+      r <- tryCatch(others[[nm]](pedon), error = function(e) NULL)
+      if (is.null(r) || !isTRUE(r$passed) || length(r$layers) == 0L) next
+      L <- setdiff(r$layers, g$layers)
+      if (length(L) && any(!is.na(h$bottom_cm[L]) & h$bottom_cm[L] <= glei_top))
+        above_glei <- c(above_glei, nm)
+    }
+  }
+  passed <- (in_50 || in_150) && !has_plinthic_200 && length(above_glei) == 0L
   DiagnosticResult$new(
     name = "gleissolo", passed = passed,
     layers = g$layers,
     evidence = list(glei = g, glei_top_cm = glei_top,
                      plinthic_within_200 = has_plinthic_200,
+                     diagnostic_above_glei = above_glei,
                      plintico = pl, concrecionario = co, litoplintico = li),
     missing = g$missing,
     reference = "Embrapa (2018), SiBCS 5a ed., Cap 4, p. 112-113"
@@ -422,7 +455,12 @@ latossolo <- function(pedon, max_top_cm = 200) {
   # thick BC, for instance) makes no Latossolo; a B nitico already excludes
   # the B latossolico.
   bt <- B_textural(pedon)
-  below_b_textural <- isTRUE(bt$passed)
+  # v0.9.458 (audit C18): only a B textural above the B latossolico takes the
+  # profile out ("o primeiro horizonte diagnostico de subsuperficie [...]
+  # tem prevalencia", p. 110 b); one below it is of no weight at the order.
+  # Until v0.9.457 a B textural anywhere excluded the Latossolos.
+  below_b_textural <- isTRUE(bt$passed) && length(bt$layers) > 0L &&
+    min(h$top_cm[bt$layers], na.rm = TRUE) <= lat_top
   # v0.9.249: the same for a B nitico above the B latossolico. Until
   # v0.9.248 a B nitico anywhere voided the B latossolico itself; it now
   # takes out its own layers only, and the rule of the key is applied here.
@@ -736,14 +774,20 @@ nitossolo <- function(pedon) {
   h <- pedon$horizons
   # Argila >= 35% from surface
   surface_layers <- which(!is.na(h$top_cm) & h$top_cm <= 30)
-  surface_clay_ok <- length(surface_layers) > 0L &&
-                       all(!is.na(h$clay_pct[surface_layers]) &
-                              h$clay_pct[surface_layers] >= 35)
-  passed <- isTRUE(bn$passed) && surface_clay_ok
+  # v0.9.458 (decision G1): a clay not measured in a surface layer leaves the
+  # step undecided; it failed. The clay activity of the text ("argila de
+  # atividade baixa ou atividade alta desde que conjugada com carater
+  # aluminico", p. 114, audit C17) is item (d) of the B nitico since v0.9.452.
+  sc <- h$clay_pct[surface_layers]
+  surface_clay_ok <- if (length(surface_layers) == 0L) FALSE
+                     else if (any(sc < 35, na.rm = TRUE)) FALSE
+                     else if (anyNA(sc)) NA
+                     else TRUE
+  passed <- .and3(bn$passed, surface_clay_ok)
   DiagnosticResult$new(
     name = "nitossolo", passed = passed, layers = bn$layers,
     evidence = list(B_nitico = bn, surface_clay_ok = surface_clay_ok),
-    missing = bn$missing,
+    missing = unique(c(bn$missing, if (is.na(surface_clay_ok)) "clay_pct")),
     reference = "Embrapa (2018), SiBCS 5a ed., Cap 4, p. 114"
   )
 }

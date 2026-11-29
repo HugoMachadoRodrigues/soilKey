@@ -1,9 +1,5 @@
-# Tests for familia_mineralogia_argila_geral() -- SiBCS Cap 18
-# extension that covers Argissolos / Cambissolos / Plintossolos /
-# Vertissolos / Luvissolos / Nitossolos / Chernossolos / Planossolos
-# / Gleissolos. Adds the four mineralogia da argila classes the
-# Latossolo-only function did not address: esmectitica, caulinitica,
-# oxidica, mista.
+# Tests for familia_mineralogia_argila_geral() -- SiBCS Cap 18, the Ki/Kr
+# classes of the clay for the orders other than the Latossolos.
 
 
 make_pedon_with_sulfuric <- function(ta = NA_real_, ki = NA_real_,
@@ -36,33 +32,36 @@ make_pedon_with_sulfuric <- function(ta = NA_real_, ki = NA_real_,
 }
 
 
-test_that("familia_mineralogia_argila_geral assigns 'esmectitica' when T_argila >= 27", {
+# v0.9.458 (audit F22): the text has only the Ki/Kr classes (Cap 18, p.
+# 286); the "esmectitica" and "mista" of v0.7.14 are gone, and the classes
+# are those of the Latossolos.
+
+test_that("familia_mineralogia_argila_geral gives no class from the activity alone", {
   pr <- make_pedon_with_sulfuric(ta = 35)
   res <- familia_mineralogia_argila_geral(pr)
-  expect_equal(res$value, "esmectítica")
+  expect_null(res$value)
 })
 
 
-test_that("familia_mineralogia_argila_geral assigns 'oxidica' when Kr < 0.75", {
+test_that("familia_mineralogia_argila_geral assigns 'gibsitico-oxidico' when Ki and Kr <= 0.75", {
   pr <- make_pedon_with_sulfuric(ta = 10, ki = 0.5, kr = 0.4)
   res <- familia_mineralogia_argila_geral(pr)
-  expect_equal(res$value, "oxídica")
+  expect_equal(res$value, "gibs\u00edtico-ox\u00eddico")
 })
 
 
-test_that("familia_mineralogia_argila_geral assigns 'caulinitica' when Ki/Kr both >= 0.75 and T low", {
+test_that("familia_mineralogia_argila_geral assigns 'caulinitico' when Ki and Kr > 0.75", {
   pr <- make_pedon_with_sulfuric(ta = 12, ki = 1.5, kr = 1.0)
   res <- familia_mineralogia_argila_geral(pr)
-  expect_equal(res$value, "caulinítica")
+  expect_equal(res$value, "caulin\u00edtico")
 })
 
 
-test_that("familia_mineralogia_argila_geral assigns 'mista' when no gate closes", {
-  # Ki below the caulinitica threshold but Kr above the oxidica one;
-  # T low. Falls into the catch-all 'mista' bucket.
+test_that("familia_mineralogia_argila_geral gives no class where Ki and Kr do not fit the text", {
+  # Ki under 0.75 with Kr above it: none of the three classes
   pr <- make_pedon_with_sulfuric(ta = 12, ki = 0.6, kr = 1.0)
   res <- familia_mineralogia_argila_geral(pr)
-  expect_equal(res$value, "mista")
+  expect_null(res$value)
 })
 
 

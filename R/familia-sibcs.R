@@ -131,6 +131,67 @@ FamilyAttribute <- R6::R6Class("FamilyAttribute",
 }
 
 
+# v0.9.458 (audit F3, F4, reading R33 a): the classes of the texture of a
+# part of the profile, and the notation. The silt, when not given, is what
+# the sand and the clay leave.
+.familia_grupo_classe <- function(sand, clay) {
+  if (is.na(clay) || is.na(sand)) return(NULL)
+  if (sand - clay > 70) "arenosa"
+  else if (clay > 60) "muito_argilosa"
+  else if (clay >= 35) "argilosa"
+  else if (sand > 15) "m\u00e9dia"
+  else "siltosa"
+}
+
+# The subgrupamento of p. 283 by the textural classes of the triangle (Fig.
+# 1): muito arenosa the areia, arenosa-media the areia franca, media-arenosa
+# the francoarenosa with more than 520 g/kg of sand, media-argilosa the
+# franco-argiloarenosa.
+.familia_subgrupo_classe <- function(sand, silt, clay) {
+  if (is.na(clay) || is.na(sand)) return(NULL)
+  if (is.na(silt)) silt <- max(0, 100 - sand - clay)
+  areia <- silt + 1.5 * clay < 15
+  areia_franca <- !areia && silt + 2 * clay < 30
+  francoarenosa <- !areia && !areia_franca &&
+    ((clay >= 7 && clay < 20 && sand > 52) || (clay < 7 && silt < 50))
+  franco_argiloarenosa <- clay >= 20 && clay < 35 && silt < 28 && sand > 45
+  if (clay > 60) "muito_argilosa"
+  else if (clay >= 35) "argilosa"
+  else if (areia) "muito_arenosa"
+  else if (areia_franca) "arenosa-media"
+  else if (francoarenosa && sand > 52) "media-arenosa"
+  else if (franco_argiloarenosa) "media-argilosa"
+  else if (sand < 15) "siltosa"
+  else "media-siltosa"
+}
+
+# The texture of the family in the notation of the text (Cap 1, pp. 46-47;
+# Cap 18, p. 284): one class, or a binary one, the A and E against the B and
+# C, when the two differ ("media/argilosa"). The mineral horizons within the
+# control section, weighted by thickness.
+.familia_textura_notacao <- function(pedon, max_depth_cm, classe_fun, sub = FALSE) {
+  h <- .mineral_horizons(pedon$horizons, site = pedon$site)
+  dm <- .desg_master(h$designation, site = pedon$site)
+  part <- function(hh) {
+    cl <- .weighted_avg_in_depth(hh, "clay_pct", max_depth_cm = max_depth_cm)
+    sa <- .weighted_avg_in_depth(hh, "sand_pct", max_depth_cm = max_depth_cm)
+    si <- .weighted_avg_in_depth(hh, "silt_pct", max_depth_cm = max_depth_cm)
+    list(cl = cl, sa = sa, si = si,
+         classe = if (sub) classe_fun(sa, si, cl) else classe_fun(sa, cl))
+  }
+  all <- part(h)
+  up <- !is.na(dm) & grepl("^(A|E)", dm) & !grepl("^(AB|AC)", dm)
+  lo <- !is.na(dm) & grepl("^(B|C)", dm)
+  a <- if (any(up)) part(h[up, , drop = FALSE]) else NULL
+  b <- if (any(lo)) part(h[lo, , drop = FALSE]) else NULL
+  value <- all$classe
+  if (!is.null(a) && !is.null(b) && !is.null(a$classe) && !is.null(b$classe) &&
+        !identical(a$classe, b$classe))
+    value <- paste0(a$classe, "/", b$classe)
+  list(value = value, clay = all$cl, sand = all$sa, silt = all$si,
+       upper = a$classe, lower = b$classe)
+}
+
 # ---- Dimensao 1: Grupamento textural (Cap 1, p 46) -------------------------
 
 #' Familia: grupamento textural (Cap 1, p 46)
@@ -157,13 +218,11 @@ FamilyAttribute <- R6::R6Class("FamilyAttribute",
 #'             Cap 18, p. 281.
 #' @noRd
 familia_grupamento_textural <- function(pedon, max_depth_cm = 200) {
-  h <- .mineral_horizons(pedon$horizons, site = pedon$site)
-  clay <- .weighted_avg_in_depth(h, "clay_pct", max_depth_cm = max_depth_cm)
-  sand <- .weighted_avg_in_depth(h, "sand_pct", max_depth_cm = max_depth_cm)
-  if (is.na(clay) || is.na(sand)) {
+  tx <- .familia_textura_notacao(pedon, max_depth_cm, .familia_grupo_classe)
+  if (is.na(tx$clay) || is.na(tx$sand)) {
     miss <- character(0)
-    if (is.na(clay)) miss <- c(miss, "clay_pct")
-    if (is.na(sand)) miss <- c(miss, "sand_pct")
+    if (is.na(tx$clay)) miss <- c(miss, "clay_pct")
+    if (is.na(tx$sand)) miss <- c(miss, "sand_pct")
     return(FamilyAttribute$new(
       name = "grupamento_textural", value = NULL,
       evidence = list(reason = "textura insuficiente"),
@@ -171,17 +230,11 @@ familia_grupamento_textural <- function(pedon, max_depth_cm = 200) {
       reference = "Embrapa (2018), SiBCS 5a ed., Cap 1, p 46"
     ))
   }
-  # Convert to g/kg basis (clay_pct is in %, so threshold 35 == 350 g/kg).
-  classe <- if (sand - clay > 70) "arenosa"
-            else if (clay > 60) "muito_argilosa"
-            else if (clay >= 35 && clay <= 60) "argilosa"
-            else if (clay < 35 && sand > 15) "m\u00e9dia"
-            else if (clay < 35 && sand < 15) "siltosa"
-            else NULL  # zona nao classificavel (raro)
   FamilyAttribute$new(
-    name = "grupamento_textural", value = classe,
-    evidence = list(clay_pct_avg = clay, sand_pct_avg = sand,
-                      max_depth_cm = max_depth_cm),
+    name = "grupamento_textural", value = tx$value,
+    evidence = list(clay_pct_avg = tx$clay, sand_pct_avg = tx$sand,
+                    a_e = tx$upper, b_c = tx$lower,
+                    max_depth_cm = max_depth_cm),
     missing = character(0),
     reference = "Embrapa (2018), SiBCS 5a ed., Cap 1, p 46-47"
   )
@@ -221,14 +274,12 @@ familia_grupamento_textural <- function(pedon, max_depth_cm = 200) {
 #' @references Embrapa (2018), SiBCS 5a ed., Cap 18, p. 283.
 #' @noRd
 familia_subgrupamento_textural <- function(pedon, max_depth_cm = 200) {
-  h <- .mineral_horizons(pedon$horizons, site = pedon$site)
-  clay <- .weighted_avg_in_depth(h, "clay_pct", max_depth_cm = max_depth_cm)
-  sand <- .weighted_avg_in_depth(h, "sand_pct", max_depth_cm = max_depth_cm)
-  silt <- .weighted_avg_in_depth(h, "silt_pct", max_depth_cm = max_depth_cm)
-  if (is.na(clay) || is.na(sand)) {
+  tx <- .familia_textura_notacao(pedon, max_depth_cm, .familia_subgrupo_classe,
+                                 sub = TRUE)
+  if (is.na(tx$clay) || is.na(tx$sand)) {
     miss <- character(0)
-    if (is.na(clay)) miss <- c(miss, "clay_pct")
-    if (is.na(sand)) miss <- c(miss, "sand_pct")
+    if (is.na(tx$clay)) miss <- c(miss, "clay_pct")
+    if (is.na(tx$sand)) miss <- c(miss, "sand_pct")
     return(FamilyAttribute$new(
       name = "subgrupamento_textural", value = NULL,
       evidence = list(reason = "textura insuficiente"),
@@ -236,19 +287,11 @@ familia_subgrupamento_textural <- function(pedon, max_depth_cm = 200) {
       reference = "Embrapa (2018), SiBCS 5a ed., Cap 18, p 283"
     ))
   }
-  classe <- if (clay > 60) "muito_argilosa"
-            else if (clay >= 35 && clay <= 60) "argilosa"
-            else if (sand >= 85 && clay <= 10) "muito_arenosa"
-            else if (sand >= 70 && sand < 91 && clay <= 15) "arenosa-media"
-            else if (clay < 20 && sand > 52) "media-arenosa"
-            else if (clay >= 20 && clay <= 35 && sand >= 45) "media-argilosa"
-            else if (clay < 35 && sand < 15) "siltosa"
-            else if (clay < 35 && sand >= 15) "media-siltosa"
-            else NULL
   FamilyAttribute$new(
-    name = "subgrupamento_textural", value = classe,
-    evidence = list(clay_pct_avg = clay, sand_pct_avg = sand,
-                      silt_pct_avg = silt, max_depth_cm = max_depth_cm),
+    name = "subgrupamento_textural", value = tx$value,
+    evidence = list(clay_pct_avg = tx$clay, sand_pct_avg = tx$sand,
+                    silt_pct_avg = tx$silt, a_e = tx$upper, b_c = tx$lower,
+                    max_depth_cm = max_depth_cm),
     missing = character(0),
     reference = "Embrapa (2018), SiBCS 5a ed., Cap 18, p 283"
   )
@@ -325,24 +368,30 @@ familia_distribuicao_cascalhos <- function(pedon, max_depth_cm = 200) {
 #'             p 284.
 #' @noRd
 familia_constituicao_esqueletica <- function(pedon, max_depth_cm = 200) {
+  # v0.9.458 (audit F5, reading R31 a, decided by Hugo Rodrigues on 27
+  # November 2026): the material over 2 cm is read from the calhaus of the
+  # laboratory (cobbles_stones_wt_pct, a mass, 2 to 20 cm), taken as an
+  # estimate of its volume. The gravel (coarse_fragments_pct, 2 mm to 2 cm)
+  # is not material over 2 cm and is not read; until v0.9.457 it was.
   h <- .mineral_horizons(pedon$horizons, site = pedon$site)
-  cf <- .weighted_avg_in_depth(h, "coarse_fragments_pct",
+  if (is.null(h$cobbles_stones_wt_pct))
+    h$cobbles_stones_wt_pct <- rep(NA_real_, nrow(h))
+  cf <- .weighted_avg_in_depth(h, "cobbles_stones_wt_pct",
                                   max_depth_cm = max_depth_cm)
   if (is.na(cf)) {
     return(FamilyAttribute$new(
       name = "constituicao_esqueletica", value = NULL,
-      evidence = list(reason = "coarse_fragments_pct nao informado"),
-      missing = "coarse_fragments_pct",
+      evidence = list(reason = "cobbles_stones_wt_pct nao informado"),
+      missing = "cobbles_stones_wt_pct",
       reference = "Embrapa (2018), SiBCS 5a ed., Cap 1, p 48"
     ))
   }
   classe <- if (cf > 35 && cf < 90) "esquel\u00e9tica" else NULL
   FamilyAttribute$new(
     name = "constituicao_esqueletica", value = classe,
-    evidence = list(coarse_fragments_pct_avg = cf,
-                      max_depth_cm = max_depth_cm,
-                      note = "v0.7.14.A: aproximado via coarse_fragments_pct;",
-                      note2 = "fragmentos > 2 cm nao distinguidos no schema"),
+    evidence = list(cobbles_stones_wt_pct_avg = cf,
+                    max_depth_cm = max_depth_cm, estimated = TRUE,
+                    note = "the mass of the calhaus read as the volume over 2 cm"),
     missing = character(0),
     reference = "Embrapa (2018), SiBCS 5a ed., Cap 1, p 48"
   )
@@ -370,12 +419,16 @@ familia_constituicao_esqueletica <- function(pedon, max_depth_cm = 200) {
 #' @noRd
 familia_tipo_horizonte_superficial <- function(pedon) {
   hi <- horizonte_histico(pedon)
+  an <- horizonte_A_antropico(pedon)
   ch <- horizonte_A_chernozemico(pedon)
   hu <- horizonte_A_humico(pedon)
   pr <- horizonte_A_proeminente(pedon)
   mo <- horizonte_A_moderado(pedon)
   fr <- horizonte_A_fraco(pedon)
+  # v0.9.458 (audit F7, reading R30 a): the A antropico, a surface
+  # diagnostic horizon of its own (Cap 2, p. 53), right after the histico
   classe <- if (isTRUE(hi$passed)) "h\u00edstico"
+            else if (isTRUE(an$passed)) "antr\u00f3pico"
             else if (isTRUE(ch$passed)) "chernoz\u00eamico"
             else if (isTRUE(hu$passed)) "h\u00famico"
             else if (isTRUE(pr$passed)) "proeminente"
@@ -388,9 +441,24 @@ familia_tipo_horizonte_superficial <- function(pedon) {
                     pr$missing %||% character(0),
                     mo$missing %||% character(0),
                     fr$missing %||% character(0)))
+  # v0.9.458 (audit F6, decision G2): the A moderado is what is left when the
+  # other types fail; where the surface horizon has no carbon, no V or no
+  # moist colour they could not be told, and the type is undecided
+  if (identical(classe, "moderado")) {
+    h <- pedon$horizons
+    k <- if (nrow(h)) which.min(h$top_cm) else integer(0)
+    if (length(k) && (is.na(h$oc_pct[k]) || is.na(h$bs_pct[k]) ||
+                        is.na(h$munsell_value_moist[k]) ||
+                        is.na(h$munsell_chroma_moist[k]))) {
+      classe <- NULL
+      miss <- unique(c(miss, "oc_pct", "bs_pct", "munsell_value_moist",
+                       "munsell_chroma_moist"))
+    }
+  }
   FamilyAttribute$new(
     name = "tipo_horizonte_superficial", value = classe,
     evidence = list(histico = isTRUE(hi$passed),
+                      antropico = isTRUE(an$passed),
                       chernozemico = isTRUE(ch$passed),
                       humico = isTRUE(hu$passed),
                       proeminente = isTRUE(pr$passed),
@@ -452,7 +520,7 @@ familia_tipo_horizonte_superficial <- function(pedon) {
                   skip_sat_bases = TRUE, skip_alico = TRUE,
                   mineralogia_areia = FALSE,
                   mineralogia_argila_lat = TRUE,
-                  skip_atividade_argila = TRUE,
+                  skip_atividade_argila = FALSE,
                   skip_oxidos_ferro = FALSE,
                   andico = FALSE),
     "C" = list(use_subgrupamento = FALSE, skip_tipo_A = FALSE,
@@ -466,7 +534,7 @@ familia_tipo_horizonte_superficial <- function(pedon) {
                   skip_sat_bases = TRUE, skip_alico = FALSE,
                   mineralogia_areia = TRUE,
                   mineralogia_argila_lat = FALSE,
-                  skip_atividade_argila = TRUE,
+                  skip_atividade_argila = FALSE,
                   skip_oxidos_ferro = FALSE,
                   andico = FALSE),
     "E" = list(use_subgrupamento = TRUE,  skip_tipo_A = FALSE,
@@ -501,7 +569,7 @@ familia_tipo_horizonte_superficial <- function(pedon) {
                   skip_sat_bases = TRUE, skip_alico = TRUE,
                   mineralogia_areia = TRUE,
                   mineralogia_argila_lat = FALSE,
-                  skip_atividade_argila = TRUE,
+                  skip_atividade_argila = FALSE,
                   skip_oxidos_ferro = TRUE,
                   andico = FALSE),
     "S" = list(use_subgrupamento = FALSE, skip_tipo_A = FALSE,
@@ -522,7 +590,7 @@ familia_tipo_horizonte_superficial <- function(pedon) {
                   skip_sat_bases = FALSE, skip_alico = FALSE,
                   mineralogia_areia = TRUE,
                   mineralogia_argila_lat = FALSE,
-                  skip_atividade_argila = TRUE,
+                  skip_atividade_argila = FALSE,
                   skip_oxidos_ferro = TRUE,
                   andico = FALSE),
     "O" = list(use_subgrupamento = FALSE, skip_tipo_A = TRUE,
@@ -595,10 +663,41 @@ classify_sibcs_familia <- function(pedon,
                                             skip_oxidos_ferro = FALSE,
                                             andico = FALSE)
 
-  # Override: SGs arenicos / espessarenicos sempre usam subgrupamento
+  nome <- if (is.null(nome_superior)) "" else paste(nome_superior, collapse = " ")
+  # v0.9.458 (audit F9, F11; decision of 0.9.297): the base saturation and
+  # the "alico" are left out where the class itself already says them, read
+  # on its name (below), and in the Chernossolos and Luvissolos, whose order
+  # asks the high V (Cap 3, pp. 90, 95). Until v0.9.457 they were also left
+  # out by order, in most orders.
+  cfg$skip_sat_bases <- ordem_code %in% c("M", "T")
+  cfg$skip_alico <- FALSE
+  # v0.9.458 (audit F2): the subgrupamento of the arenicos and espessarenicos
+  # of the Argissolos, Luvissolos, Planossolos and Plintossolos, read on the
+  # name; until v0.9.457 on the end of the code, which half of them missed
+  if (ordem_code %in% c("P", "T", "S", "F") &&
+        grepl("ar(\u00ea|e)nicos|espessar(\u00ea|e)nicos", nome, ignore.case = TRUE))
+    cfg$use_subgrupamento <- TRUE
   if (!is.null(sg_code) && grepl("(Ar|Ea)$", sg_code)) {
     cfg$use_subgrupamento <- TRUE
   }
+  # v0.9.458 (audit F1, reading R34 a): the textural group is for every class
+  # "a excecao dos Neossolos Quartzarenicos" (p. 282); they take the
+  # subgrupamento
+  if (grepl("Quartzar(\u00ea|e)nicos", nome, ignore.case = TRUE))
+    cfg$use_subgrupamento <- TRUE
+  # v0.9.458 (audit F16, F17): among the Neossolos only the Litolicos and the
+  # Regoliticos take the iron oxides (p. 287)
+  if (ordem_code == "R" &&
+        !grepl("Lit(\u00f3|o)licos|Regol(\u00ed|i)ticos", nome, ignore.case = TRUE))
+    cfg$skip_oxidos_ferro <- TRUE
+  # v0.9.458 (audit F18): nor where the great group already says them
+  if (grepl("f(\u00e9|e)rricos", nome, ignore.case = TRUE))
+    cfg$skip_oxidos_ferro <- TRUE
+  # v0.9.458 (audit F20): the andico for the Cambissolos Histicos and the
+  # Organossolos Folicos only (p. 287)
+  if (!grepl("Cambissolos H(\u00ed|i)sticos|Organossolos F(\u00f3|o)licos", nome,
+             ignore.case = TRUE))
+    cfg$andico <- FALSE
 
   out <- list()
 
@@ -624,10 +723,24 @@ classify_sibcs_familia <- function(pedon,
       familia_constituicao_esqueletica(pedon, max_depth_cm = max_depth_cm)
   }
 
+  # v0.9.458 (audit F23): the concretions, with the prefix of their depth
+  # ("endoconcrecionario", p. 81), where the class does not say them
+  if (!grepl("concrecion|petroplint|P(\u00e9|e)tricos", nome, ignore.case = TRUE)) {
+    out$concrecionario <- familia_concrecionario(pedon)
+  }
+
   # Dimensao 5: tipo de A diagnostico
   if (!isTRUE(cfg$skip_tipo_A)) {
     out$tipo_horizonte_superficial <-
       familia_tipo_horizonte_superficial(pedon)
+    # v0.9.458 (audit F8): "exceto para as que ja os consideram em nivel
+    # categorico mais elevado" (p. 284): a type the name already says
+    v <- out$tipo_horizonte_superficial$value
+    if (!is.null(v) &&
+          ((v == "h\u00famico" && grepl("h(\u00fa|u)mic", nome, ignore.case = TRUE)) ||
+           (v == "h\u00edstico" && grepl("h(\u00ed|i)stic", nome, ignore.case = TRUE)) ||
+           (v == "chernoz\u00eamico" && grepl("chernoss(\u00f3|o)lic", nome, ignore.case = TRUE))))
+      out$tipo_horizonte_superficial$value <- NULL
   }
 
   # v0.9.297: "exceto para as que ja a consideram em nivel categorico mais
@@ -636,8 +749,9 @@ classify_sibcs_familia <- function(pedon,
   # that already says Aluminicos takes no "alico" (Hugo's decision,
   # 2026-10-28). Until then Gleissolos Haplicos Ta Eutroficos repeated
   # "eutrofico".
-  nome <- if (is.null(nome_superior)) "" else paste(nome_superior, collapse = " ")
-  if (grepl("eutr(\u00f3|o)fic|distr(\u00f3|o)fic", nome, ignore.case = TRUE)) {
+  # v0.9.458: the Eutroferricos, Distroferricos, Eutrocoesos and Distrocoesos
+  # say it too
+  if (grepl("(eutr|distr)(\u00f3|o)", nome, ignore.case = TRUE)) {
     cfg$skip_sat_bases <- TRUE
   }
   if (grepl("alum(\u00ed|i)nic", nome, ignore.case = TRUE)) {
@@ -675,7 +789,9 @@ classify_sibcs_familia <- function(pedon,
 
   # Dimensao 11 (v0.7.14.C): teor de oxidos de ferro
   if (!isTRUE(cfg$skip_oxidos_ferro)) {
-    out$oxidos_ferro <- familia_oxidos_ferro(pedon)
+    # v0.9.458 (audit F19): the Nitossolos are ferricos from 150 g/kg (p. 42)
+    out$oxidos_ferro <- familia_oxidos_ferro(
+      pedon, min_ferrico_pct = if (ordem_code == "N") 15 else 18)
   }
 
   # Dimensao 12 (v0.7.14.C): propriedades andicas
@@ -699,6 +815,34 @@ classify_sibcs_familia <- function(pedon,
 
 
 # ---- v0.7.14.B: prefixos epi/meso/endo + saturacoes ----------------------
+
+#' Familia: concrecoes (Cap 18, p 81, 284-285; v0.9.458, audit F23)
+#'
+#' The petroplinthite of the caracter or the horizonte concrecionario, with
+#' the prefix of the depth where it begins: "epiconcrecionario",
+#' "mesoconcrecionario", "endoconcrecionario" (the example of p. 81). Read
+#' from what the survey records (a "cn" designation, the site field
+#' \code{petroplinthite_present}); a field observation, absent when not
+#' recorded.
+#' @param pedon A \code{\link{PedonRecord}}.
+#' @return \code{\link{FamilyAttribute}}.
+#' @noRd
+familia_concrecionario <- function(pedon) {
+  cc <- carater_concrecionario(pedon, max_depth_cm = 200)
+  hc <- horizonte_concrecionario(pedon)
+  h <- pedon$horizons
+  L <- unique(c(cc$layers, if (isTRUE(hc$passed)) hc$layers))
+  prefixo <- if (length(L)) .classifica_prefixo_profundidade(h$top_cm[L]) else NULL
+  classe <- if (isTRUE(cc$passed) || isTRUE(hc$passed))
+              paste0(prefixo %||% "", "concrecion\u00e1rio") else NULL
+  FamilyAttribute$new(
+    name = "concrecionario", value = classe,
+    evidence = list(carater_concrecionario = cc$passed,
+                    horizonte_concrecionario = hc$passed, layers = L),
+    missing = character(0),
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 18, pp 81, 284-285"
+  )
+}
 
 # Helper interno: recebe vetor de top_cm onde um atributo ocorre,
 # devolve "epi" / "meso" / "endo" / NULL (atributo nao ocorre).
@@ -763,12 +907,21 @@ familia_prefixo_profundidade <- function(diag, horizons) {
 #' @noRd
 familia_saturacao_bases <- function(pedon, max_depth_cm = 150,
                                        threshold = 50) {
+  # v0.9.458 (audit F10, reading R36 a): V is taken in the subsurface
+  # diagnostic horizon, B or C (Cap 1, p. 31): the B layers (BC out), or the C
+  # with no B; no prefix epi-, meso-, endo- until "quando pertinente" has a
+  # reading. Until v0.9.457 every horizon within 150 cm, the A included.
   h <- pedon$horizons
-  v <- .weighted_avg_in_depth(h, "bs_pct", max_depth_cm = max_depth_cm)
+  dm <- .desg_master(h$designation, site = pedon$site)
+  b <- !is.na(dm) & grepl("^B", dm) & !grepl("^B/?C", dm)
+  hh <- if (any(b)) h[b, , drop = FALSE]
+        else h[!is.na(dm) & grepl("^C", dm), , drop = FALSE]
+  v <- if (nrow(hh)) .weighted_avg_in_depth(hh, "bs_pct", max_depth_cm = max_depth_cm)
+       else NA_real_
   if (is.na(v)) {
     return(FamilyAttribute$new(
       name = "saturacao_bases", value = NULL,
-      evidence = list(reason = "bs_pct nao informado"),
+      evidence = list(reason = "bs_pct nao informado no B ou C"),
       missing = "bs_pct",
       reference = "Embrapa (2018), SiBCS 5a ed., Cap 1, p 31"
     ))
@@ -777,7 +930,8 @@ familia_saturacao_bases <- function(pedon, max_depth_cm = 150,
   FamilyAttribute$new(
     name = "saturacao_bases", value = classe,
     evidence = list(bs_pct_avg = v, threshold = threshold,
-                      max_depth_cm = max_depth_cm),
+                      max_depth_cm = max_depth_cm,
+                      horizon = if (any(b)) "B" else "C"),
     missing = character(0),
     reference = "Embrapa (2018), SiBCS 5a ed., Cap 1, p 31; Cap 18, p 285"
   )
@@ -812,12 +966,14 @@ familia_saturacao_aluminio <- function(pedon,
                                           min_al_sat = 50,
                                           min_al_cmol = 0.5) {
   h <- pedon$horizons
-  layers_b <- which(!is.na(h$designation) &
-                       grepl("^B|^C", .desg_master(h$designation, site = pedon$site)))
+  # v0.9.458 (audit F12, reading R32 a): any mineral layer, the A included,
+  # whose depth gives the prefix ("epialico"); until v0.9.457 the B and C
+  dm <- .desg_master(h$designation, site = pedon$site)
+  layers_b <- which(is.na(dm) | !grepl("^(R|H|O)", dm))
   if (length(layers_b) == 0L) {
     return(FamilyAttribute$new(
       name = "saturacao_aluminio", value = NULL,
-      evidence = list(reason = "no B/C horizons"),
+      evidence = list(reason = "no mineral horizons"),
       missing = "designation",
       reference = "Embrapa (2018), SiBCS 5a ed., Cap 18, p 285"
     ))
@@ -1067,16 +1223,15 @@ familia_mineralogia_argila_geral <- function(pedon,
     ))
   }
 
-  classe <- if (!is.na(ta) && ta >= ta_threshold) {
-    "esmect\u00edtica"
-  } else if (!is.na(kr) && kr < kr_caulinitico_min) {
-    "ox\u00eddica"
-  } else if (!is.na(ki) && ki >= ki_caulinitico_min &&
-              !is.na(kr) && kr >= kr_caulinitico_min) {
-    "caulin\u00edtica"
-  } else {
-    "mista"
-  }
+  # v0.9.458 (audit F22): the text has only the Ki/Kr classes (p. 286),
+  # for the Latossolos and, with data, the Argissolos, Cambissolos and
+  # Plintossolos; the "esmectitica" (T >= 27) and "mista" of v0.7.14 are not
+  # in it. The activity is still reported in the evidence.
+  classe <- if (is.na(ki) || is.na(kr)) NULL
+            else if (ki > ki_caulinitico_min && kr > kr_caulinitico_min) "caulin\u00edtico"
+            else if (ki > ki_caulinitico_min && kr <= kr_caulinitico_min) "caulin\u00edtico-ox\u00eddico"
+            else if (ki <= ki_caulinitico_min && kr <= kr_caulinitico_min) "gibs\u00edtico-ox\u00eddico"
+            else NULL
 
   FamilyAttribute$new(
     name = "mineralogia_argila", value = classe,
@@ -1111,28 +1266,50 @@ familia_mineralogia_argila_geral <- function(pedon,
 #' @return \code{\link{FamilyAttribute}}.
 #' @references Embrapa (2018), SiBCS 5a ed., Cap 18, p 287.
 #' @noRd
-familia_atividade_argila <- function(pedon, max_depth_cm = 150) {
+familia_atividade_argila <- function(pedon, max_depth_cm = 200) {
+  # v0.9.458 (audit F13, F14): "na maior parte do horizonte B (inclusive BA)
+  # ou no horizonte C (inclusive CA), quando nao existe B, dentro da secao de
+  # controle" and "nao e utilizado para solos de classes de textura areia e
+  # areia franca" (p. 287): the B layers (BC out), or the C with no B, the
+  # ratio of their thickness-weighted CEC and clay; not applied when their
+  # texture is areia or areia franca. Until v0.9.457 every horizon within
+  # 150 cm, the A included, and a clay under 1.5 % was the only exclusion.
   h <- pedon$horizons
-  cec <- .weighted_avg_in_depth(h, "cec_cmol",
-                                   max_depth_cm = max_depth_cm)
-  clay <- .weighted_avg_in_depth(h, "clay_pct",
-                                    max_depth_cm = max_depth_cm)
+  dm <- .desg_master(h$designation, site = pedon$site)
+  b <- !is.na(dm) & grepl("^B", dm) & !grepl("^B/?C", dm)
+  hh <- if (any(b)) h[b, , drop = FALSE]
+        else h[!is.na(dm) & grepl("^C", dm), , drop = FALSE]
+  cec <- if (nrow(hh)) .weighted_avg_in_depth(hh, "cec_cmol", max_depth_cm = max_depth_cm) else NA_real_
+  clay <- if (nrow(hh)) .weighted_avg_in_depth(hh, "clay_pct", max_depth_cm = max_depth_cm) else NA_real_
+  silt <- if (nrow(hh)) .weighted_avg_in_depth(hh, "silt_pct", max_depth_cm = max_depth_cm) else NA_real_
   miss <- character(0)
   if (is.na(cec)) miss <- c(miss, "cec_cmol")
   if (is.na(clay)) miss <- c(miss, "clay_pct")
   if (length(miss) > 0L) {
     return(FamilyAttribute$new(
       name = "atividade_argila", value = NULL,
-      evidence = list(reason = "CEC ou clay nao informado"),
+      evidence = list(reason = "CEC ou clay nao informado no B ou C"),
       missing = miss,
       reference = "Embrapa (2018), SiBCS 5a ed., Cap 18, p 287"
     ))
   }
-  if (clay < 1.5) {  # ~ areia / areia franca: nao aplicavel
+  sand <- if (nrow(hh)) .weighted_avg_in_depth(hh, "sand_pct", max_depth_cm = max_depth_cm) else NA_real_
+  if (is.na(silt) && !is.na(sand)) silt <- max(0, 100 - sand - clay)
+  fine <- .francoarenosa_or_finer(silt, clay)
+  if (is.na(fine)) {
+    return(FamilyAttribute$new(
+      name = "atividade_argila", value = NULL,
+      evidence = list(reason = "classe textural indecidida (areia ou areia franca?)",
+                        clay_pct = clay),
+      missing = "silt_pct",
+      reference = "Embrapa (2018), SiBCS 5a ed., Cap 18, p 287"
+    ))
+  }
+  if (isFALSE(fine)) {
     return(FamilyAttribute$new(
       name = "atividade_argila", value = NULL,
       evidence = list(reason = "textura areia/areia franca",
-                        clay_pct = clay),
+                        clay_pct = clay, silt_pct = silt),
       missing = character(0),
       reference = "Embrapa (2018), SiBCS 5a ed., Cap 18, p 287"
     ))
@@ -1146,7 +1323,8 @@ familia_atividade_argila <- function(pedon, max_depth_cm = 150) {
   FamilyAttribute$new(
     name = "atividade_argila", value = classe,
     evidence = list(cec_cmol_avg = cec, clay_pct_avg = clay,
-                      T_argila_cmol_kg = T_argila),
+                      T_argila_cmol_kg = T_argila,
+                      horizon = if (any(b)) "B" else "C"),
     missing = character(0),
     reference = "Embrapa (2018), SiBCS 5a ed., Cap 18, p 287"
   )
@@ -1176,9 +1354,13 @@ familia_atividade_argila <- function(pedon, max_depth_cm = 150) {
 #' @return \code{\link{FamilyAttribute}}.
 #' @references Embrapa (2018), SiBCS 5a ed., Cap 1, p 42.
 #' @noRd
-familia_oxidos_ferro <- function(pedon, max_depth_cm = 150) {
+familia_oxidos_ferro <- function(pedon, max_depth_cm = 150, min_ferrico_pct = 18) {
   h <- pedon$horizons
   b_layers <- which(!is.na(h$designation) & grepl("^B", .desg_master(h$designation, site = pedon$site)))
+  # v0.9.458 (audit F16): the Neossolos Litolicos and Regoliticos, which take
+  # the iron oxides (p. 287), have no B; their horizons are read
+  if (length(b_layers) == 0L && any(!is.na(h$fe2o3_sulfuric_pct)))
+    b_layers <- which(!is.na(h$fe2o3_sulfuric_pct))
   if (length(b_layers) == 0L) {
     return(FamilyAttribute$new(
       name = "oxidos_ferro", value = NULL,
@@ -1198,7 +1380,7 @@ familia_oxidos_ferro <- function(pedon, max_depth_cm = 150) {
     ))
   }
   classe <- if (fe_avg < 8) "hipof\u00e9rrico"
-            else if (fe_avg < 18) "mesof\u00e9rrico"
+            else if (fe_avg < min_ferrico_pct) "mesof\u00e9rrico"
             else if (fe_avg < 36) "f\u00e9rrico"
             else "perf\u00e9rrico"
   FamilyAttribute$new(
@@ -1274,6 +1456,10 @@ familia_andico <- function(pedon, max_db = 0.9, min_pret = 85,
 # H/O (horizontes organicos no SiBCS Cap 14).
 .organic_layers <- function(h, site = NULL) {
   is_org <- !is.na(h$designation) & grepl("^[HO]", .desg_master(h$designation, site = site))
+  # v0.9.458 (audit F21): organic material is defined by its carbon, 80 g/kg
+  # or more (Cap 1); a layer with that carbon is organic whatever its
+  # designation
+  if (!is.null(h$oc_pct)) is_org <- is_org | (!is.na(h$oc_pct) & h$oc_pct >= 8)
   which(is_org)
 }
 
@@ -1388,7 +1574,13 @@ familia_organossolo_espessura <- function(pedon, min_cm = 100) {
       reference = "Embrapa (2018), SiBCS 5a ed., Cap 18, p 287"
     ))
   }
-  thk <- sum(pmax(h$bottom_cm[org] - h$top_cm[org], 0), na.rm = TRUE)
+  # v0.9.458 (audit F21): "mais de 100 cm de material organico a partir da
+  # sua superficie" (p. 288): the organic layers continuous from the top
+  oo <- order(h$top_cm); thk <- 0
+  for (j in oo) {
+    if (j %in% org) thk <- thk + max(h$bottom_cm[j] - h$top_cm[j], 0, na.rm = TRUE)
+    else break
+  }
   classe <- if (thk > min_cm) "espesso" else NULL
   FamilyAttribute$new(
     name = "espessura_organica", value = classe,
@@ -1438,9 +1630,11 @@ familia_organossolo_lenhosidade <- function(pedon) {
     ))
   }
   max_wf <- max(wf, na.rm = TRUE)
-  classe <- if (max_wf > 50) "extremamente_lenhoso"
-            else if (max_wf >= 30) "muito_lenhoso"
-            else if (max_wf >= 10) "lenhoso"
+  # v0.9.458 (reading R36 a): the classes of the stoniness (Santos et al.,
+  # 2015), 3-15, 15-50 and 50-90 %; until v0.9.457 10, 30 and 50 %
+  classe <- if (max_wf >= 50) "extremamente_lenhoso"
+            else if (max_wf >= 15) "muito_lenhoso"
+            else if (max_wf >= 3) "lenhoso"
             else NULL
   FamilyAttribute$new(
     name = "lenhosidade", value = classe,
@@ -1486,6 +1680,10 @@ familia_organossolo_lenhosidade <- function(pedon) {
 
 # The book's term for one value of one dimension.
 .familia_termo <- function(dimensao, valor) {
+  # v0.9.458: a binary notation ("media/argilosa") is written part by part
+  if (grepl("/", valor, fixed = TRUE))
+    return(paste(vapply(strsplit(valor, "/", fixed = TRUE)[[1]],
+                        function(x) .familia_termo(dimensao, x), ""), collapse = "/"))
   t <- .familia_termos()[[dimensao]]
   if (!is.null(t) && valor %in% names(t)) return(unname(t[[valor]]))
   gsub("_", " ", valor, fixed = TRUE)

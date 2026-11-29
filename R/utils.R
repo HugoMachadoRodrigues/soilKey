@@ -456,7 +456,10 @@ horizon_column_spec <- function() {
     # ---- v0.9.450: SiBCS horizons (audit A6) ----
     p_mehlich1_mg_kg              = "numeric",   # phosphorus extracted with Mehlich-1, mg/kg (the "P assimilavel" of the Embrapa laboratories); the SiBCS A antropico (>= 30 mg/kg, p. 53)
     # ---- v0.9.452: SiBCS attributes (audit B25, reading R20 a) ----
-    retractile_present            = "logical"    # the SiBCS caracter retratil observed in the field: marked shrinkage of the soil mass on drying, with pronounced vertical cracks and large prisms (p. 38)
+    retractile_present            = "logical",   # the SiBCS caracter retratil observed in the field: marked shrinkage of the soil mass on drying, with pronounced vertical cracks and large prisms (p. 38)
+    # ---- v0.9.458: SiBCS intergrades (audit D11, reading R23 a) ----
+    weatherable_minerals_visible_pct = "numeric", # weatherable primary minerals visible to the eye or with a 10x lens, % estimated in the description; the SiBCS cambissolicos (>= 4 %)
+    rock_fragments_described_pct  = "numeric"    # fragments of rock the description records in the horizon, % by volume (not the gravel fraction of any material); the SiBCS cambissolicos (>= 5 %)
   )
 }
 

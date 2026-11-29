@@ -300,16 +300,18 @@ subordens:
       tests:
         all_of:
           - neossolo_fluvico: {}
+    - code: "RR"
+      name: "Neossolos Regolíticos"
+      tests:
+        all_of:
+          - neossolo_regolitico: {}
+      notes: "v0.9.458 (audit C10, R1 a): the third class of the key, with its requirements (a) or (b); no longer the catch-all."
     - code: "RQ"
       name: "Neossolos Quartzarênicos"
       tests:
         all_of:
           - neossolo_quartzarenico: {}
-    - code: "RR"
-      name: "Neossolos Regolíticos"
-      tests:
-        default: true
-      notes: "Catch-all final dos Neossolos."
+      notes: "Outros solos (p. 220), with the texture areia or areia franca to 150 cm; the last class, tested."
 
   # -----------------------------------------------------------
   # N -- Nitossolos (Cap 13)

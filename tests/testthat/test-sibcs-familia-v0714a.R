@@ -195,11 +195,12 @@ test_that("cascalhos: muito_cascalhenta quando cf > 50", {
 # 5. familia_constituicao_esqueletica
 # ------------------------------------------------------------------
 
-test_that("esqueletica: passa para coarse 35-90%", {
+test_that("esqueletica: passa para calhaus 35-90% (v0.9.458, audit F5, R31 a)", {
+  # the material over 2 cm is read from the calhaus; the gravel is not
   hz <- data.table::data.table(
     top_cm = 0, bottom_cm = 200,
     designation = "B", clay_pct = 30, silt_pct = 20, sand_pct = 50,
-    coarse_fragments_pct = 50
+    cobbles_stones_wt_pct = 50
   )
   pr <- PedonRecord$new(
     site = list(id="t", lat=0, lon=0, country="BR", parent_material="t"),

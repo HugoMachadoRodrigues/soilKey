@@ -81,6 +81,21 @@ diagnostics:
   carater_vertissolico:         { function: carater_vertissolico,         status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.7.5 }
   carater_vertico:              { function: carater_vertico,              status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.9.452 }
   carater_argiluvico:           { function: carater_argiluvico,           status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.7.5 }
+  carater_argissolico_lat:      { function: carater_argissolico_lat,      status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.9.458 }
+  carater_latossolico_camb:     { function: carater_latossolico_camb,     status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.9.458 }
+  carater_latossolico_nito:     { function: carater_latossolico_nito,     status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.9.458 }
+  carater_plintossolico:        { function: carater_plintossolico,        status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.9.458 }
+  carater_arenico_espodico:     { function: carater_arenico_espodico,     status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.9.458 }
+  carater_bi_glei:              { function: carater_bi_glei, status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.9.458 }
+  carater_bt_glei:              { function: carater_bt_glei, status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.9.458 }
+  carater_argissolico_glei:     { function: carater_argissolico_glei, status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.9.458 }
+  carater_neofluvissolico_glei: { function: carater_neofluvissolico_glei, status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.9.458 }
+  horizonte_H_histico:          { function: horizonte_H_histico, status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.9.458 }
+  carater_hidromorfico_rq:      { function: carater_hidromorfico_rq, status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.9.458 }
+  carater_lamelas_rq:           { function: carater_lamelas_rq, status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.9.458 }
+  carater_latossolico_rq:       { function: carater_latossolico_rq, status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.9.458 }
+  carater_b_plintossolo_concrecionario:{ function: carater_b_plintossolo_concrecionario, status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.9.458 }
+  carater_carbonatico_litolico: { function: carater_carbonatico_litolico, status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.9.458 }
 
   # ----- v0.7.5.D SiBCS Cap 8 Espodossolos Grandes Grupos -----
   carater_espodico_profundo:    { function: carater_espodico_profundo,    status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.7.5 }

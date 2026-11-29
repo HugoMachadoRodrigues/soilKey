@@ -307,7 +307,7 @@ subgrupos:
       name: "Neossolos Quartzarênicos Hidromórficos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "RQhmEp"
       name: "Neossolos Quartzarênicos Hidromórficos espodossólicos"
       tests:
@@ -362,7 +362,7 @@ subgrupos:
       name: "Neossolos Quartzarênicos Órticos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "RQoEp"
       name: "Neossolos Quartzarênicos Órticos espodossólicos"
       tests:
@@ -372,12 +372,12 @@ subgrupos:
       name: "Neossolos Quartzarênicos Órticos argissólicos"
       tests:
         all_of:
-          - carater_argiluvico: {}
+          - carater_lamelas_rq: {}
     - code: "RQoLa"
       name: "Neossolos Quartzarênicos Órticos latossólicos"
       tests:
         all_of:
-          - carater_latossolico: {}
+          - carater_latossolico_rq: {}
     - code: "RQoEh"
       name: "Neossolos Quartzarênicos Órticos espesso-húmicos"
       tests:

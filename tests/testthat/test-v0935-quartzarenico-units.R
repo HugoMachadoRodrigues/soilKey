@@ -24,19 +24,20 @@ test_that("neossolo_quartzarenico fires on canonical sandy profile", {
   expect_true(isTRUE(res$passed))
 })
 
-test_that("neossolo_quartzarenico fires on areia-franca (clay 18 %, sand 75 %)", {
-  # Areia franca per SiBCS: sand >= 700 g/kg AND clay < 200 g/kg
-  # (i.e. sand >= 70 % AND clay < 20 % in our schema).
-  p <- PedonRecord$new(
+test_that("neossolo_quartzarenico fires on areia franca, not on francoarenosa (v0.9.458, audit C13)", {
+  # Since v0.9.458 the texture is the class of the text: areia or areia
+  # franca, silt plus twice the clay below 30 %. Sand 75 % with clay 18 %
+  # is a francoarenosa, which the rule of v0.9.35 (sand >= 70 % and clay
+  # < 20 %) admitted.
+  mk <- function(sand, clay, silt) PedonRecord$new(
     site = list(id = "qa-2", lat = -15, lon = -47, country = "BR"),
     horizons = mk_h(top_cm    = c(0, 30),
                       bottom_cm = c(30, 100),
                       designation = c("A", "C"),
-                      sand_pct = c(75, 78),
-                      clay_pct = c(18, 16),
-                      silt_pct = c(7, 6))
+                      sand_pct = sand, clay_pct = clay, silt_pct = silt)
   )
-  expect_true(isTRUE(neossolo_quartzarenico(p)$passed))
+  expect_true(isTRUE(neossolo_quartzarenico(mk(c(80, 82), c(9, 8), c(11, 10)))$passed))
+  expect_false(isTRUE(neossolo_quartzarenico(mk(c(75, 78), c(18, 16), c(7, 6)))$passed))
 })
 
 test_that("neossolo_quartzarenico does NOT fire on loamy profile (clay 25 %)", {

@@ -84,12 +84,12 @@ subgrupos:
       name: "Plintossolos Pétricos Concrecionários latossólicos"
       tests:
         all_of:
-          - carater_latossolico: {}
+          - carater_b_plintossolo_concrecionario: { horizon: latossolico }
     - code: "FFcoCa"
       name: "Plintossolos Pétricos Concrecionários cambissólicos"
       tests:
         all_of:
-          - carater_cambissolico_arg: {}
+          - carater_b_plintossolo_concrecionario: { horizon: incipiente }
     - code: "FFcoHu"
       name: "Plintossolos Pétricos Concrecionários húmicos"
       tests:
@@ -147,7 +147,7 @@ subgrupos:
       name: "Plintossolos Argilúvicos Distróficos solódicos"
       tests:
         all_of:
-          - carater_solodico: {}
+          - carater_solodico: { max_depth_cm: 150 }
     - code: "FTdEa"
       name: "Plintossolos Argilúvicos Distróficos espessarênicos"
       tests:
@@ -193,7 +193,7 @@ subgrupos:
       name: "Plintossolos Argilúvicos Eutróficos solódicos"
       tests:
         all_of:
-          - carater_solodico: {}
+          - carater_solodico: { max_depth_cm: 150 }
     - code: "FTeEa"
       name: "Plintossolos Argilúvicos Eutróficos espessarênicos"
       tests:
@@ -235,7 +235,7 @@ subgrupos:
       name: "Plintossolos Háplicos Ácricos solódicos"
       tests:
         all_of:
-          - carater_solodico: {}
+          - carater_solodico: { max_depth_cm: 150 }
     - code: "FXacEs"
       name: "Plintossolos Háplicos Ácricos espessos"
       tests:
@@ -287,7 +287,7 @@ subgrupos:
       name: "Plintossolos Háplicos Alumínicos solódicos"
       tests:
         all_of:
-          - carater_solodico: {}
+          - carater_solodico: { max_depth_cm: 150 }
     - code: "FXalPp"
       name: "Plintossolos Háplicos Alumínicos petroplínticos"
       tests:
@@ -328,7 +328,7 @@ subgrupos:
       name: "Plintossolos Háplicos Distróficos solódicos"
       tests:
         all_of:
-          - carater_solodico: {}
+          - carater_solodico: { max_depth_cm: 150 }
     - code: "FXdEs"
       name: "Plintossolos Háplicos Distróficos espessos"
       tests:
@@ -374,7 +374,7 @@ subgrupos:
       name: "Plintossolos Háplicos Eutróficos solódicos"
       tests:
         all_of:
-          - carater_solodico: {}
+          - carater_solodico: { max_depth_cm: 150 }
     - code: "FXeEs"
       name: "Plintossolos Háplicos Eutróficos espessos"
       tests:

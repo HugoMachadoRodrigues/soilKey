@@ -208,7 +208,7 @@ test_that("motor: ordem G inclui saturacao_bases e saturacao_aluminio", {
   expect_equal(out$saturacao_bases$value, "distrófico")
 })
 
-test_that("motor: ordem L (Latossolos) skipa saturacao_bases e alico", {
+test_that("motor: the name, not the order, leaves out V and alico (v0.9.458, audit F9, F11)", {
   hz <- data.table::data.table(
     top_cm = c(0, 30),
     bottom_cm = c(30, 200),
@@ -219,9 +219,13 @@ test_that("motor: ordem L (Latossolos) skipa saturacao_bases e alico", {
     site = list(id="t", lat=0, lon=0, country="BR", parent_material="t"),
     horizons = ensure_horizon_schema(hz)
   )
-  out <- classify_sibcs_familia(pr, ordem_code = "L")
+  out <- classify_sibcs_familia(pr, ordem_code = "L",
+                                nome_superior = "Latossolos Vermelhos Distroficos tipicos")
   expect_false("saturacao_bases" %in% names(out))
-  expect_false("saturacao_aluminio" %in% names(out))
+  expect_true("saturacao_aluminio" %in% names(out))
+  al <- classify_sibcs_familia(pr, ordem_code = "L",
+                               nome_superior = "Latossolos Amarelos Aluminicos tipicos")
+  expect_false("saturacao_aluminio" %in% names(al))
 })
 
 # ------------------------------------------------------------------

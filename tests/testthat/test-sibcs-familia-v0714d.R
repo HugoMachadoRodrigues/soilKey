@@ -94,12 +94,12 @@ test_that("espessura_organica: NULL quando soma organico <= 100", {
 # 3. familia_organossolo_lenhosidade
 # ------------------------------------------------------------------
 
-test_that("lenhosidade: 'lenhoso' quando woody 10-30%", {
+test_that("lenhosidade: 'lenhoso' quando woody 3-15% (v0.9.458, reading R36 a)", {
   hz <- data.table::data.table(
     top_cm = c(0, 50),
     bottom_cm = c(50, 100),
     designation = c("H", "H2"),
-    woody_fragments_pct = c(15, 12)
+    woody_fragments_pct = c(10, 8)
   )
   pr <- PedonRecord$new(
     site = list(id="t", lat=0, lon=0, country="BR", parent_material="t"),
@@ -151,7 +151,7 @@ test_that("motor: ordem O inclui as 3 dimensoes Organossolo", {
     clay_pct = c(NA_real_, NA_real_, 50),
     silt_pct = c(NA_real_, NA_real_, 30),
     sand_pct = c(NA_real_, NA_real_, 20),
-    woody_fragments_pct = c(20, 25, NA_real_)
+    woody_fragments_pct = c(10, 12, NA_real_)
   )
   pr <- PedonRecord$new(
     site = list(id="t", lat=0, lon=0, country="BR", parent_material="t"),
