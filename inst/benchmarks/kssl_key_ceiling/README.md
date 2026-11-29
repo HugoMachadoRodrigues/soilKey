@@ -20,13 +20,14 @@ failed its criteria, or the true order stayed undecided for want of data.
 | U | S + the lab horizon designations |
 | T | S resampled to the SOLUS depth slices (0-5-15-30-60-100-150-200 cm) |
 | V | S + NH4OAc base saturation (lab) + moist and dry Munsell colour (NASIS) |
-| W | V + structure (type, grade, size) and consistence (rupture resistance, moist) |
+| W | V + structure (type, grade, size); the consistence columns are added too, but the soilKey NASIS loader leaves them empty (see Z5) |
 | X | W + clay films |
 | Y | X + exchangeable Na and ESP (lab) + the lab horizon designations, with designation inference |
 | Z | Y + slickensides (NASIS), COLE, ammonium oxalate Al, Fe and Si, and the bases, CEC and acidity at pH 8.2 (lab; base saturation by sum of cations) |
 | Z2 | Z + phosphate retention (New Zealand method) and volcanic glass (grain counts) (lab) |
 | Z3 | Z2 + pH in NaF (lab) and the field-moist bulk density where the 33 kPa and oven-dry ones are missing |
 | Z4 | Z3 + the share of the fine earth in 0.02-2.0 mm (coarse silt + total sand, lab) |
+| Z5 | Z4 + the dry and moist rupture resistance recorded in NASIS (consistence) |
 
 The SOLUS set is clay, silt, sand, organic C, pH (1:1 H2O), CEC at pH 7,
 ECEC, CaCO3, gypsum, EC, SAR, bulk density and coarse fragments. It is a
@@ -48,13 +49,14 @@ No-information rate (majority order): 27.6 %.
 | T S at SOLUS slices | 9.9 % | 0.00 | 5.1 % | 2.3 % |
 | U S + designations | 31.3 % | 0.18 | 19.8 % | 12.6 % |
 | V S + base saturation + colour | 10.5 % | 0.01 | 5.7 % | 2.5 % |
-| W V + structure + consistence | 26.7 % | 0.15 | 11.2 % | 4.6 % |
+| W V + structure (consistence empty) | 26.7 % | 0.15 | 11.2 % | 4.6 % |
 | X W + clay films | 43.4 % | 0.32 | 23.2 % | 14.3 % |
 | Y X + exchangeable Na + designations | 54.0 % | 0.45 | 31.9 % | 19.9 % |
 | Z Y + slickensides, oxalate, BS by sum | 56.3 % | 0.48 | 33.5 % | 20.9 % |
 | Z2 Z + phosphate retention + volcanic glass | 56.5 % | 0.48 | 33.6 % | 20.9 % |
 | Z3 Z2 + pH NaF + field-moist bulk density | 56.6 % | 0.48 | 33.6 % | 20.9 % |
 | Z4 Z3 + 0.02-2 mm fraction | 56.6 % | 0.48 | 33.6 % | 20.9 % |
+| Z5 Z4 + NASIS rupture resistance | 56.7 % | 0.48 | 33.6 % | 20.9 % |
 
 With SOLUS properties alone the key falls below the no-information rate:
 82 % of the pedons leave their true order undecided, and the key keys out
@@ -66,7 +68,8 @@ true order is decidable, S is right on 55 % of the pedons.
 
 V, W and X add back, one layer at a time, what the key reads that SOLUS
 does not map. Base saturation and colour alone change little (10.5 %): the
-mollic epipedon also tests structure and consistence. With them (W) the
+mollic epipedon also tests structure and consistence. With structure (W;
+the consistence columns stayed empty, see Z5) the
 Mollisols recall goes from 0 to 41 % and the Inceptisols from 8 to 77 %,
 though the cambic horizon now also takes 1,176 Entisols. Clay films (X)
 unlock the argillic horizon: Alfisols 0 to 62 %, Ultisols 5 to 33 %, and
@@ -131,6 +134,18 @@ without it the test falls back on sand alone. The order accuracy stays at
 476), and 30 pedons change order, 22 of them to Andisols (12 rightly). Volcanic glass
 is now the one measurement the undecided Andisols lack (137).
 
+Z5 adds the consistence recorded in NASIS: the dry rupture resistance
+(`rupresblkdry`), which the mollic epipedon test reads where the structure
+is massive, and the moist one (`rupresblkmst`). The soilKey NASIS loader
+reads neither, so the consistence of scenarios W to Z4 (and of H) was
+empty: the gain of W came from structure alone. The dry colour is not
+added again: the panel already holds every dry colour NASIS records (54 %
+of the horizons). Z5 gets 56.7 % (balanced accuracy 48.2 %); 72 pedons
+change order, 48 to the right one and 14 away from it, most of them to
+Mollisols (37 to 38 %). Rupture resistance now blocks 930 Mollisols
+instead of 1,246; dry colour, base saturation, CaCO3 and organic carbon
+still block about 2,000 each.
+
 ### By date of the reference classification
 
 The reference is the classification of the sampled pedon (`samp_taxorder`),
@@ -147,6 +162,7 @@ of the filtered sets.
 | Z2 | 56.5 % | 57.9 % | 55.3 % | 53.4 % |
 | Z3 | 56.6 % | 58.0 % | 55.4 % | 53.6 % |
 | Z4 | 56.6 % | 58.1 % | 55.5 % | 53.7 % |
+| Z5 | 56.7 % | 58.2 % | 55.6 % | 54.1 % |
 
 The SOLUS scenarios do not gain from the filter: outdated reference classes
 cost them little. H gains, and the gap from Z2 to H grows from 3.5 points
@@ -162,8 +178,8 @@ Andisols and 79 against 67 % for the Histosols.
 The scripts use the local paths of the package checkout and of the KSSL
 GeoPackage (`soil_data/KSSL/`), as the other benchmarks here do. Set
 `SOILKEY_PKG` to a copy of the package to run against that copy instead of
-the checkout. `02_classify_scenarios.R` also defines the scenarios after Z4
-(Z5 to Z11); their results are added as their runs finish.
+the checkout. `02_classify_scenarios.R` also defines the scenarios after Z5
+(Z6 to Z11); their results are added as their runs finish.
 
 ```
 Rscript 01_build_panel.R <cache> [n]           # panel (lab + NASIS)
@@ -179,6 +195,7 @@ Rscript 06_split_panel.R <cache> <chunk_root>  # 3000-pedon chunks
 ./run_z2_chunks.sh                             # scenario Z2
 ./run_z3_chunks.sh                             # scenario Z3
 ./run_z4_chunks.sh                             # scenario Z4
+./run_z5_chunks.sh                             # scenario Z5
 Rscript 04_summarise.R <results>               # accuracy, anatomy, recall
 Rscript 05_diagnose.R <results> <scenario>     # per-order bottlenecks
 Rscript 07_by_classdate.R <results>            # by date of the reference
