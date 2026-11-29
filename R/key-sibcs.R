@@ -189,6 +189,23 @@ run_sibcs_subgrupo <- function(pedon, gg_code, rules = NULL) {
           paste(nm, collapse = ", "))
 }
 
+# The classes assigned at each level whose test passed by an inference
+# (a diagnostic result with evidence$inferred TRUE), named by code, each with
+# the inference it made (v0.9.453).
+.sibcs_inferred_classes <- function(level_traces, level_assigned) {
+  out <- list()
+  for (lv in names(level_assigned)) {
+    code <- level_assigned[[lv]]
+    if (is.null(code)) next
+    ev <- level_traces[[lv]][[code]]$evidence
+    for (x in ev) {
+      e <- tryCatch(x$evidence, error = function(err) NULL)
+      if (is.list(e) && isTRUE(e$inferred))
+        out[[code]] <- e$inference %||% "inferred"
+    }
+  }
+  out
+}
 
 #' Classifica um pedon segundo o SiBCS 5a edicao (1o + 2o + 3o + 4o niveis)
 #'
@@ -241,6 +258,12 @@ run_sibcs_subgrupo <- function(pedon, gg_code, rules = NULL) {
 #' brackets as the candidates ("[Ordem indeterminada no SiBCS: ..., ou nao
 #' classificado]", grade C at most), or is "[Nao classificado no SiBCS]"
 #' when every order failed; \code{rsg_or_order} is then \code{NA}.
+#'
+#' Since v0.9.453 (audit C12, reading R2 a) a class whose test passed by an
+#' inference the text does not make, a diagnostic with
+#' \code{evidence$inferred = TRUE} (the Neossolos Litolicos of a description
+#' that stops at 50 cm or less with no B horizon), also has the grade C at
+#' most, with a warning that names the inference.
 #' @return Um \code{\link{ClassificationResult}} cujo \code{name} eh o
 #'         nome completo da classe atribuida no nivel mais profundo
 #'         (Grande Grupo > Subordem > Ordem) e \code{rsg_or_order} eh
@@ -420,6 +443,19 @@ classify_sibcs <- function(pedon,
       "Not classified: none of the 13 orders passed, and the key has no ",
       "residual order (the Argissolos ask for a B textural, p. 114). See ",
       "$trace$ordens for the test that failed in each."))
+  }
+  # v0.9.453 (audit C12, reading R2 a): a class whose test passed by an
+  # inference the text does not make (the Neossolos Litolicos of a
+  # description that stops at 50 cm with no B) holds only as that
+  # inference, so the grade falls to C, as past an undecided test.
+  inferred <- .sibcs_inferred_classes(level_traces, level_assigned)
+  if (length(inferred) > 0L) {
+    if (!is.na(grade) && grade %in% c("A", "B")) grade <- "C"
+    warnings <- c(warnings, sprintf(paste0(
+      "%s passed by inference, not by a recorded property (%s): the ",
+      "evidence grade is at most C."),
+      paste(names(inferred), collapse = ", "),
+      paste(unlist(inferred), collapse = "; ")))
   }
   for (lv in setdiff(und$undecided_levels, "ordens")) {
     warnings <- c(warnings, sprintf(paste0(

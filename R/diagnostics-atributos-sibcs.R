@@ -1327,13 +1327,31 @@ carater_acrico <- function(pedon,
 #'
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @param max_depth_cm The depth of the first part of the B, or of the C.
+#' @param section \code{"b_first_100"} (default), the first 100 cm of the B,
+#'        else the C layers within \code{max_depth_cm}; \code{"b_and_c"}, the
+#'        B and C layers, BA and CA with them, within \code{max_depth_cm}
+#'        (Vertissolos Ebanicos, p. 273; since v0.9.453).
 #' @return \code{\link{DiagnosticResult}}.
 #' @references Embrapa (2018), SiBCS 5a ed., Cap 1, p 35; Cap 7; Cap 17.
 #' @noRd
-carater_ebanico <- function(pedon, max_depth_cm = 100) {
+carater_ebanico <- function(pedon, max_depth_cm = 100,
+                            section = c("b_first_100", "b_and_c")) {
+  section <- match.arg(section)
   h <- pedon$horizons
   ref <- "Embrapa (2018), SiBCS 5a ed., Cap 1, p 35"
-  sec <- .sibcs_b_first_100(h, depth_cm = max_depth_cm, site = pedon$site)
+  sec <- if (section == "b_first_100")
+           .sibcs_b_first_100(h, depth_cm = max_depth_cm, site = pedon$site)
+  if (section == "b_and_c") {
+    # v0.9.453 (audit C20): the Vertissolos Ebanicos read the character "na
+    # maior parte dos horizontes B e/ou C (inclusive BA ou CA) dentro de 100
+    # cm da superficie" (p. 273)
+    dm <- .desg_master(h$designation, site = pedon$site)
+    L <- which(!is.na(dm) & grepl("^(B|C)", dm) & !is.na(h$top_cm) &
+                 !is.na(h$bottom_cm) & h$bottom_cm > h$top_cm &
+                 h$top_cm < max_depth_cm)
+    sec <- if (length(L)) list(layers = L,
+                               thickness_cm = pmin(h$bottom_cm[L], max_depth_cm) - h$top_cm[L])
+  }
   if (is.null(sec)) {
     dm <- .desg_master(h$designation, site = pedon$site)
     L <- which(!is.na(dm) & grepl("^C", dm) & !is.na(h$top_cm) &

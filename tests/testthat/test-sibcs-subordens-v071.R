@@ -22,6 +22,12 @@ test_that("each ordem has at least one subordem and the last is a catch-all", {
     # so the engine assigns it deterministically as catch-all without
     # re-invoking a per-subordem diagnostic function.
     last_entry <- subs[[length(subs)]]
+    # v0.9.453 (audit C10, reading R1 a): the Neossolos end with the
+    # Quartzarenicos, "Outros solos" with a texture of their own, tested
+    if (code == "R") {
+      expect_equal(last_entry$code, "RQ")
+      next
+    }
     expect_true(
       isTRUE(last_entry$tests$default),
       info = sprintf(

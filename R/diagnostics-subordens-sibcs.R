@@ -304,17 +304,37 @@ argissolo_vermelho_amarelo <- function(pedon) {
 # 2. CAMBISSOLOS (Cap 6) -- 4 subordens
 # ============================================================
 
-#' Cambissolos Histicos (Cap 6): horizonte histico sem espessura para Organossolo.
+# The layers of the horizonte histico designated O, the O histico of the
+# text: material deposited under free drainage, saturated for less than 30
+# consecutive days in the rainy season (Cap 2, p. 49). TRUE when the histic
+# horizon passes with an O layer, NA when it is undecided and an O layer is
+# there, FALSE otherwise (v0.9.453).
+.sibcs_o_histico <- function(pedon) {
+  hh <- horizonte_histico(pedon)
+  h <- pedon$horizons
+  parts <- .sibcs_desg_parts(h, site = pedon$site)
+  o <- which(parts$master %in% "O")
+  o_in <- intersect(hh$layers, o)
+  passed <- if (isTRUE(hh$passed)) length(o_in) > 0L
+            else if (is.na(hh$passed) && length(o) > 0L) NA
+            else FALSE
+  list(passed = passed, layers = if (isTRUE(passed)) o_in else integer(0),
+       histico = hh, missing = if (is.na(passed)) hh$missing else character(0))
+}
+
+#' Cambissolos Histicos (Cap 6, p. 139): horizonte O histico sem atender aos
+#' criterios de espessura para Organossolos. Since v0.9.453 (audit C20) the
+#' histic horizon is an O, as the text asks; until v0.9.452 an H passed too.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 cambissolo_histico <- function(pedon) {
-  h <- horizonte_histico(pedon)
-  passed <- isTRUE(h$passed) && !isTRUE(organossolo(pedon)$passed)
+  oh <- .sibcs_o_histico(pedon)
+  passed <- if (isTRUE(organossolo(pedon)$passed)) FALSE else oh$passed
   DiagnosticResult$new(
     name = "cambissolo_histico", passed = passed,
-    layers = h$layers, evidence = list(histico = h),
-    missing = h$missing,
-    reference = "Embrapa (2018), SiBCS 5a ed., Cap 6, Cambissolos -- Histicos"
+    layers = oh$layers, evidence = list(o_histico = oh, histico = oh$histico),
+    missing = oh$missing,
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 6, Cambissolos -- Histicos (p 139)"
   )
 }
 
@@ -361,21 +381,54 @@ cambissolo_haplico <- function(pedon) {
 # 3. CHERNOSSOLOS (Cap 7) -- 4 subordens
 # ============================================================
 
-#' Chernossolos Rendzicos (Cap 7): A chernozemico + (calcico/petrocalcico
-#' OR carater carbonatico).
+#' Chernossolos Rendzicos (Cap 7, p. 157)
+#'
+#' A chernozemico and (a) a calcico or petrocalcico horizon or the carater
+#' carbonatico coinciding with the A chernozemico and/or with the C horizon,
+#' a Bi under 10 cm between the two admitted; or (b) a lithic contact, the A
+#' chernozemico holding 150 g/kg of calcium carbonate equivalent or more.
+#' Since v0.9.453 (audit C20) the carbonate is read where the text places it,
+#' in the layers of the A chernozemico or of the C, with no B layer of 10 cm
+#' or more in the profile, and path (b) is tested. Until v0.9.452 a carbonate
+#' anywhere passed. A CaCO3 not determined is no carbonate (Hugo Rodrigues,
+#' 27 November 2026).
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 chernossolo_rendzico <- function(pedon) {
+  h <- pedon$horizons
+  ach <- horizonte_A_chernozemico(pedon)
   cal <- horizonte_calcico(pedon)
   pet <- horizonte_petrocalcico(pedon)
   cb  <- carater_carbonatico(pedon)
-  passed <- isTRUE(cal$passed) || isTRUE(pet$passed) || isTRUE(cb$passed)
+  parts <- .sibcs_desg_parts(h, site = pedon$site)
+  c_layers <- which(parts$master %in% "C")
+  b_layers <- which(!is.na(parts$master) & grepl("^B", parts$master))
+  b_thick <- sum(pmax(0, h$bottom_cm[b_layers] - h$top_cm[b_layers]), na.rm = TRUE)
+  where <- unique(c(ach$layers, c_layers))
+  carb_layers <- function(r) if (isTRUE(r$passed)) intersect(r$layers, where) else integer(0)
+  L_a <- unique(c(carb_layers(cal), carb_layers(pet), carb_layers(cb)))
+  path_a <- length(L_a) > 0L && b_thick < 10
+  # undecided only when the calcic horizon is (the carbonate itself is never)
+  if (!path_a && b_thick < 10 && (is.na(cal$passed) || is.na(pet$passed)))
+    path_a <- NA
+  cl <- contato_litico(pedon)
+  A <- ach$layers
+  caco3_a <- h$caco3_pct[A]
+  caco3_a[is.na(caco3_a)] <- 0
+  th <- pmax(0, h$bottom_cm[A] - h$top_cm[A])
+  carb_a <- length(A) > 0L && sum(th, na.rm = TRUE) > 0 &&
+    sum(caco3_a * th, na.rm = TRUE) / sum(th, na.rm = TRUE) >= 15
+  path_b <- .and3(cl$passed, carb_a)
+  passed <- .usda_or3(path_a, path_b)
   DiagnosticResult$new(
     name = "chernossolo_rendzico", passed = passed,
-    layers = unique(c(cal$layers, pet$layers, cb$layers)),
-    evidence = list(calcico = cal, petrocalcico = pet, carbonatico = cb),
-    missing = unique(c(cal$missing, pet$missing, cb$missing)),
-    reference = "Embrapa (2018), SiBCS 5a ed., Cap 7, Chernossolos -- Rendzicos"
+    layers = if (isTRUE(path_a)) L_a else if (isTRUE(path_b)) A else integer(0),
+    evidence = list(calcico = cal, petrocalcico = pet, carbonatico = cb,
+                    a_chernozemico = ach, b_thickness_cm = b_thick,
+                    path_a = path_a, path_b = path_b, contato_litico = cl),
+    missing = if (is.na(passed)) unique(c(cal$missing, pet$missing, cl$missing))
+              else character(0),
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 7, Chernossolos -- Rendzicos (p 157)"
   )
 }
 
@@ -426,64 +479,70 @@ chernossolo_haplico <- function(pedon) {
 # 4. ESPODOSSOLOS (Cap 8) -- 3 subordens
 # ============================================================
 
-# v0.7.1: separamos via designation pattern. Bh = Humilúvico,
-# Bs/Bhs = Ferrilúvico/Ferri-humilúvico. Mais robusto seria checar
-# Al-Fe-OC ratios mas v5 usa o B espódico subtype.
+# Since v0.9.453 (audit C14) the subordens read the suffixes of the B
+# designations as the text names them: Bh and/or Bhm for the Humiluvicos,
+# Bs and/or Bsm for the Ferriluvicos, "principalmente, de modo isolado ou
+# sobrepostos a outros tipos de horizontes (espodicos ou nao espodicos)"
+# (p. 165), so a Bh over a Bs is a Humiluvico. The number of a sub-horizon
+# and of a discontinuity is left out (Bh1, B2h, B21h, 2Bh). Until v0.9.452
+# the patterns ^Bh\b and ^Bs\b missed Bh1, Bhm, Bsm, B2h and B21h, and the
+# Humiluvicos asked for no Bs anywhere.
 
-#' Espodossolos Humiluvicos (Cap 8): B espodico tipo Bh (org. + Al,
-#' pouco/sem Fe).
+# The B layers whose suffixes carry the letter of the class and not the
+# other one: "h" without "s" for the Humiluvicos (Bh, Bhm, Bh1, B2h), "s"
+# without "h" for the Ferriluvicos (Bs, Bsm); a Bhs carries both and is
+# left to the Ferri-humiluvicos.
+.sibcs_espodico_suffix_layers <- function(pedon, letter) {
+  other <- if (letter == "h") "s" else "h"
+  parts <- .sibcs_desg_parts(pedon$horizons, site = pedon$site)
+  sfx <- parts$suffix
+  ok <- parts$master %in% "B" & !is.na(sfx) &
+    grepl(letter, sfx, fixed = TRUE) & !grepl(other, sfx, fixed = TRUE)
+  which(ok)
+}
+
+#' Espodossolos Humiluvicos (Cap 8, p. 165): horizonte espodico identificado
+#' com os sufixos Bh e/ou Bhm, isolado ou sobreposto a outros horizontes.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 espodossolo_humiluvico <- function(pedon) {
-  h <- pedon$horizons
-  has_bh <- any(!is.na(h$designation) & grepl("^Bh\\b", .desg_master(h$designation, site = pedon$site)))
-  has_bhs_or_bs <- any(!is.na(h$designation) &
-                          grepl("^Bhs|^Bs", .desg_master(h$designation, site = pedon$site)))
-  passed <- has_bh && !has_bhs_or_bs
+  L <- .sibcs_espodico_suffix_layers(pedon, "h")
   DiagnosticResult$new(
-    name = "espodossolo_humiluvico", passed = passed,
-    layers = which(grepl("^Bh\\b", .desg_master(h$designation, site = pedon$site) %||% character(0))),
-    evidence = list(has_bh = has_bh, has_bhs_or_bs = has_bhs_or_bs),
+    name = "espodossolo_humiluvico", passed = length(L) > 0L,
+    layers = L, evidence = list(bh_layers = L),
     missing = character(0),
-    reference = "Embrapa (2018), SiBCS 5a ed., Cap 8, Espodossolos -- Humiluvicos"
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 8, Espodossolos -- Humiluvicos (p 165)"
   )
 }
 
-#' Espodossolos Ferriluvicos (Cap 8): B espodico tipo Bs (Fe + Al, baixo
-#' OC iluvial).
+#' Espodossolos Ferriluvicos (Cap 8, p. 165): horizonte espodico identificado
+#' com os sufixos Bs e/ou Bsm, isolado ou sobreposto a outros horizontes.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 espodossolo_ferriluvico <- function(pedon) {
-  h <- pedon$horizons
-  has_bs <- any(!is.na(h$designation) & grepl("^Bs\\b", .desg_master(h$designation, site = pedon$site)))
-  has_bhs <- any(!is.na(h$designation) & grepl("^Bhs", .desg_master(h$designation, site = pedon$site)))
-  passed <- has_bs && !has_bhs
+  L <- .sibcs_espodico_suffix_layers(pedon, "s")
   DiagnosticResult$new(
-    name = "espodossolo_ferriluvico", passed = passed,
-    layers = which(grepl("^Bs\\b", .desg_master(h$designation, site = pedon$site) %||% character(0))),
-    evidence = list(has_bs = has_bs, has_bhs = has_bhs),
+    name = "espodossolo_ferriluvico", passed = length(L) > 0L,
+    layers = L, evidence = list(bs_layers = L),
     missing = character(0),
-    reference = "Embrapa (2018), SiBCS 5a ed., Cap 8, Espodossolos -- Ferriluvicos"
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 8, Espodossolos -- Ferriluvicos (p 165)"
   )
 }
 
-#' Espodossolos Ferri-humiluvicos (Cap 8): B espodico tipo Bhs OR
-#' catch-all dos espodossolos.
+#' Espodossolos Ferri-humiluvicos (Cap 8, p. 165): "Outros Espodossolos que
+#' nao se enquadram nas classes anteriores", the catch-all of the key. The
+#' function reports the Bhs layers.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 espodossolo_ferri_humiluvico <- function(pedon) {
   h <- pedon$horizons
   has_bhs <- any(!is.na(h$designation) & grepl("^Bhs", .desg_master(h$designation, site = pedon$site)))
-  passed <- has_bhs ||
-              # catch-all: passa se nao casou nas duas primeiras
-              (!isTRUE(espodossolo_humiluvico(pedon)$passed) &&
-                 !isTRUE(espodossolo_ferriluvico(pedon)$passed))
   DiagnosticResult$new(
-    name = "espodossolo_ferri_humiluvico", passed = passed,
+    name = "espodossolo_ferri_humiluvico", passed = TRUE,
     layers = which(grepl("^Bhs", .desg_master(h$designation, site = pedon$site) %||% character(0))),
-    evidence = list(has_bhs = has_bhs),
+    evidence = list(has_bhs = has_bhs, catch_all = TRUE),
     missing = character(0),
-    reference = "Embrapa (2018), SiBCS 5a ed., Cap 8, Espodossolos -- Ferri-humiluvicos (or catch-all)"
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 8, Espodossolos -- Ferri-humiluvicos (catch-all)"
   )
 }
 
@@ -630,59 +689,33 @@ luvissolo_haplico <- function(pedon) {
 # 8. NEOSSOLOS (Cap 12) -- 4 subordens
 # ============================================================
 
-#' Neossolos Litolicos (Cap 12): contato litico ou litico fragmentario
-#' \\<= 50 cm.
+#' Neossolos Litolicos (Cap 12, p. 219): contato litico ou litico
+#' fragmentario dentro de 50 cm a partir da superficie.
 #'
-#' v0.9.29 adds an "implicit lithic contact" heuristic for the FEBR /
-#' BDsolos snapshot, where the surveyor often documents Neossolos
-#' Litolicos by simply stopping the profile description at the rock
-#' boundary (max profile depth \\<= 50 cm with no horizon explicitly
-#' marked R / Cr / Rk and no B horizon described). Per SiBCS Cap 12
-#' (p 219), Neossolos Litolicos are defined by lithic contact within
-#' 50 cm of the surface; in FEBR, this is signalled by the depth of
-#' the deepest described horizon rather than by an explicit pseudo-R
-#' record.
+#' Since v0.9.453 (audit C11) the contact is the one within 50 cm, as
+#' \code{contato_litico()} and \code{contato_litico_fragmentario()} read it
+#' with \code{max_depth_cm = 50}. Until v0.9.452 any contact passed once a
+#' layer began within 50 cm, which is every profile.
 #'
-#' The heuristic fires only when:
-#' \enumerate{
-#'   \item the deepest \code{bottom_cm} value is \\<= 50 cm,
-#'   \item no horizon designation begins with \code{B} (so we don't
-#'         accidentally flag shallow Argissolos / Latossolos / etc.
-#'         that have a Bt or Bw within 50 cm), AND
-#'   \item the canonical \code{contato_litico} / \code{contato_litico_
-#'         fragmentario} tests have NOT explicitly returned FALSE
-#'         (i.e. the surveyor did not describe a non-rock material
-#'         deeper than 50 cm).
-#' }
-#' Empirically, the heuristic flips ~190 of the 191 FEBR Litolicos
-#' from "neossolos regoliticos" (catch-all) to "neossolos litolicos"
-#' (correct), at the cost of a few false-positive Regoliticos that
-#' happen to be shallow (the FEBR confusion analysis showed only ~30
-#' shallow Regoliticos).
+#' A profile that ends at 50 cm or less with no B horizon described is taken
+#' to rest on the rock (v0.9.29), as the surveys often stop the description
+#' at the contact without a layer for it. Since v0.9.453 (audit C12, reading
+#' R2 a, decided by Hugo Rodrigues on 27 November 2026) this is a documented
+#' inference: the result carries \code{evidence$inferred = TRUE}, and a name
+#' reached through it has the evidence grade C at most, as a name reached
+#' past an undecided test. A contact the description records, or one that
+#' the depth of a lithic layer places within 50 cm, needs no inference.
 #'
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 neossolo_litolico <- function(pedon) {
-  cl <- contato_litico(pedon)
-  cf <- contato_litico_fragmentario(pedon)
+  cl <- contato_litico(pedon, max_depth_cm = 50)
+  cf <- contato_litico_fragmentario(pedon, max_depth_cm = 50)
   h <- pedon$horizons
+  direct <- .usda_or3(cl$passed, cf$passed)
 
-  # Direct evidence: explicit lithic / lithic-fragmentary contact
-  # within 50 cm.
-  shallow <- any(h$top_cm <= 50, na.rm = TRUE)
-  direct_pass <- (isTRUE(cl$passed) || isTRUE(cf$passed)) && shallow
-
-  # v0.9.29 implicit-contact heuristic. We deliberately do NOT
-  # require contato_litico to be TRUE / NA -- in FEBR snapshots
-  # contato_litico returns FALSE because the surveyor never entered
-  # an explicit "R" pseudo-horizon, even though the soil ends on
-  # rock. The heuristic conditions are:
-  #   * max profile depth <= 50 cm (shallow stop, suggestive of
-  #     rock contact)
-  #   * no B-horizon designation anywhere in the described horizons
-  #     (so we don't accidentally flag shallow Cambissolos /
-  #     Argissolos with a thin Bt or Bw within 50 cm)
-  #   * a non-empty bottom_cm column (otherwise we have no signal)
+  # the inference of v0.9.29: the description stops at 50 cm or less and
+  # no horizon designation begins with B
   has_B_des <- !is.null(h$designation) &&
                   any(!is.na(h$designation) &
                         grepl("^[0-9]*B", .desg_master(h$designation, site = pedon$site)))
@@ -692,20 +725,26 @@ neossolo_litolico <- function(pedon) {
                     !is.na(max_depth) && max_depth <= 50 &&
                     !isTRUE(has_B_des)
 
-  passed <- direct_pass || isTRUE(shallow_no_B)
+  inferred <- !isTRUE(direct) && isTRUE(shallow_no_B)
+  passed <- if (isTRUE(direct) || inferred) TRUE else direct
   evidence <- list(
     litico              = cl,
     litico_fragmentario = cf,
-    direct_pass         = direct_pass,
+    direct_pass         = direct,
     shallow_no_B_proxy  = shallow_no_B,
+    inferred            = inferred,
     max_profile_depth_cm = max_depth,
     has_B_designation    = has_B_des
   )
+  if (inferred)
+    evidence$inference <- paste0(
+      "no contact recorded: the description ends at ", max_depth,
+      " cm with no B horizon, taken to rest on the rock")
   DiagnosticResult$new(
     name = "neossolo_litolico", passed = passed,
     layers = unique(c(cl$layers, cf$layers)),
     evidence = evidence,
-    missing = unique(c(cl$missing, cf$missing)),
+    missing = if (is.na(passed)) unique(c(cl$missing, cf$missing)) else character(0),
     reference = "Embrapa (2018), SiBCS 5a ed., Cap 12, Neossolos -- Litolicos (p 219)"
   )
 }
@@ -723,51 +762,92 @@ neossolo_fluvico <- function(pedon) {
   )
 }
 
-#' Neossolos Quartzarenicos (Cap 12): textura areia/areia franca em
-#' todos os horizontes ate 150 cm + 95\% quartzo.
+#' Neossolos Regoliticos (Cap 12, pp. 219-220)
+#'
+#' The third subordem of the key, before the Quartzarenicos: soils with no
+#' lithic or lithic fragmentary contact within 50 cm (the Litolicos are
+#' keyed before), with an A or histic horizon over a C or Cr, and at least
+#' one of (a) 4 \% or more of weatherable primary minerals in the total sand,
+#' referred to 100 g of fine earth, in some horizon within 150 cm; (b) 5 \%
+#' or more of the volume of the C or Cr, within 150 cm, made of fragments of
+#' semi-weathered rock, saprolite or pseudomorphs of the rock.
+#'
+#' Since v0.9.453 (audit C10, reading R1 a, decided by Hugo Rodrigues on 27
+#' November 2026) the two requirements are tested. Item (b) is read from the
+#' coarse fragments (\code{coarse_fragments_pct}) of the C and Cr layers that
+#' begin within 150 cm. Item (a) is undecided: the data model has no
+#' weatherable minerals in the total sand (\code{weatherable_minerals_pct}
+#' is the 20-200 um fraction of the Oxisols), so a profile without the
+#' fragments of item (b) is a Regolitico only if those minerals are there,
+#' which the data do not say. Until v0.9.452 the class was the catch-all of
+#' the Neossolos and the last of the list.
+#' @param pedon A \code{\link{PedonRecord}}.
+#' @noRd
+neossolo_regolitico <- function(pedon) {
+  h <- pedon$horizons
+  ref <- "Embrapa (2018), SiBCS 5a ed., Cap 12, Neossolos -- Regoliticos (pp 219-220)"
+  parts <- .sibcs_desg_parts(h, site = pedon$site)
+  c_layers <- which(parts$master %in% "C" & !is.na(h$top_cm) & h$top_cm < 150)
+  cfp <- h$coarse_fragments_pct %||% rep(NA_real_, nrow(h))
+  frag <- cfp[c_layers]
+  item_b <- if (any(frag >= 5, na.rm = TRUE)) TRUE
+            else if (length(c_layers) == 0L || all(!is.na(frag))) FALSE
+            else NA
+  item_a <- NA
+  passed <- .usda_or3(item_a, item_b)
+  DiagnosticResult$new(
+    name = "neossolo_regolitico", passed = passed,
+    layers = if (isTRUE(item_b)) c_layers[which(frag >= 5)] else integer(0),
+    evidence = list(c_layers = c_layers, coarse_fragments_pct = frag,
+                    item_a_weatherable_minerals = item_a,
+                    item_b_rock_fragments = item_b),
+    missing = if (is.na(passed))
+      c("weatherable_minerals_sand_pct",
+        if (is.na(item_b)) "coarse_fragments_pct")
+      else character(0),
+    reference = ref
+  )
+}
+
+#' Neossolos Quartzarenicos (Cap 12, p. 220)
+#'
+#' "Outros solos" with no lithic contact within 50 cm, an A-C sequence and
+#' the texture areia or areia franca in every horizon down to 150 cm or to a
+#' lithic contact. Since v0.9.453 (audit C13) the texture is the class of
+#' the text, finer than francoarenosa (silt plus twice the clay below 30 \%,
+#' \code{.francoarenosa_or_finer()}), in each layer above 150 cm and above
+#' the rock; a layer whose texture is not measured leaves the test
+#' undecided. Until v0.9.452 sand of 70 \% or more with clay below 20 \% was
+#' enough, which admits the francoarenosa, and a layer with no texture was
+#' left out. The 95 \% of quartz, chalcedony and opal of the sands is not
+#' tested (no mineralogy of the sands in the data model). The class keys
+#' after the Regoliticos (p. 220), as the last of the list.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 neossolo_quartzarenico <- function(pedon) {
   h <- pedon$horizons
-  layers_in_150 <- which(h$top_cm <= 150)
-  if (length(layers_in_150) == 0L) {
+  ref <- "Embrapa (2018), SiBCS 5a ed., Cap 12, Neossolos -- Quartzarenicos"
+  dm <- .desg_master(h$designation, site = pedon$site)
+  rock <- !is.na(dm) & grepl("^R", dm)
+  L <- which(!is.na(h$top_cm) & h$top_cm < 150 & !rock)
+  if (length(L) == 0L) {
     return(DiagnosticResult$new(
       name = "neossolo_quartzarenico", passed = FALSE,
       layers = integer(0), evidence = list(),
-      missing = character(0),
-      reference = "Embrapa (2018), SiBCS 5a ed., Cap 12, Neossolos -- Quartzarenicos"
-    ))
+      missing = character(0), reference = ref))
   }
-  sand <- h$sand_pct[layers_in_150]
-  clay <- h$clay_pct[layers_in_150]
-  # SiBCS Cap 1 textural classes are defined in g/kg (areia >= 700 g/kg
-  # AND clay < 150-200 g/kg). v0.9.35: our schema stores sand_pct and
-  # clay_pct in PERCENT (0-100), so convert thresholds: sand >= 70 %,
-  # clay < 20 % (areia franca; the more permissive of the two textura
-  # arenosa cutoffs). The pre-v0.9.35 code used 700/200 unconverted,
-  # which never fired on properly-loaded FEBR data and caused the 9
-  # FEBR Quartzarenicos to be misrouted to Regoliticos.
-  is_arenoso <- !is.na(sand) & !is.na(clay) &
-                  sand >= 70 & clay < 20
-  passed <- length(is_arenoso) > 0L && all(is_arenoso, na.rm = TRUE)
+  finer <- .francoarenosa_or_finer(h$silt_pct[L], h$clay_pct[L])
+  sandy <- !finer
+  passed <- if (any(sandy %in% FALSE)) FALSE
+            else if (all(sandy %in% TRUE)) TRUE
+            else NA
   DiagnosticResult$new(
     name = "neossolo_quartzarenico", passed = passed,
-    layers = if (passed) layers_in_150 else integer(0),
-    evidence = list(sand = sand, clay = clay),
-    missing = if (all(is.na(sand))) "sand_pct" else character(0),
-    reference = "Embrapa (2018), SiBCS 5a ed., Cap 12, Neossolos -- Quartzarenicos"
-  )
-}
-
-#' Neossolos Regoliticos (catch-all dos Neossolos).
-#' @param pedon A \code{\link{PedonRecord}}.
-#' @noRd
-neossolo_regolitico <- function(pedon) {
-  DiagnosticResult$new(
-    name = "neossolo_regolitico", passed = TRUE,
-    layers = seq_len(nrow(pedon$horizons)),
-    evidence = list(catch_all = TRUE), missing = character(0),
-    reference = "Embrapa (2018), SiBCS 5a ed., Cap 12, Neossolos -- Regoliticos"
+    layers = if (isTRUE(passed)) L else integer(0),
+    evidence = list(layers = L, sand = h$sand_pct[L], silt = h$silt_pct[L],
+                    clay = h$clay_pct[L], areia_or_areia_franca = sandy),
+    missing = if (is.na(passed)) c("silt_pct", "clay_pct") else character(0),
+    reference = ref
   )
 }
 
@@ -826,20 +906,24 @@ organossolo_tiomorfico <- function(pedon) {
   )
 }
 
-#' Organossolos Folicos (Cap 14): horizonte O histico (drenado).
-#' Detectado via designation pattern \"^O\".
+#' Organossolos Folicos (Cap 14, p. 243): saturados com agua no maximo por
+#' 30 dias consecutivos por ano e com horizonte O histico. The O histico is
+#' that saturation (Cap 2, p. 49: an O is deposited under free drainage,
+#' saturated for less than 30 consecutive days), so since v0.9.453 (audit
+#' C20) the class is the horizonte histico read in an O layer, the
+#' designation that records the drainage. Until v0.9.452 any O layer passed,
+#' histic or not.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 organossolo_folico <- function(pedon) {
-  h <- pedon$horizons
-  ok <- !is.na(h$designation) & grepl("^O[ahde]?", .desg_master(h$designation, site = pedon$site))
-  passed <- any(ok)
+  oh <- .sibcs_o_histico(pedon)
   DiagnosticResult$new(
-    name = "organossolo_folico", passed = passed,
-    layers = which(ok),
-    evidence = list(designations = h$designation),
-    missing = character(0),
-    reference = "Embrapa (2018), SiBCS 5a ed., Cap 14, Organossolos -- Folicos"
+    name = "organossolo_folico", passed = oh$passed,
+    layers = oh$layers,
+    evidence = list(o_histico = oh, histico = oh$histico,
+                    designations = pedon$horizons$designation),
+    missing = oh$missing,
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 14, Organossolos -- Folicos (p 243)"
   )
 }
 
@@ -860,16 +944,50 @@ organossolo_haplico <- function(pedon) {
 # 11. PLANOSSOLOS (Cap 15) -- 2 subordens
 # ============================================================
 
-#' Planossolos Natricos (Cap 15): caracter sodico em \\< 100 cm.
+#' Planossolos Natricos (Cap 15, p. 251)
+#'
+#' Horizonte planico and (a) the carater sodico immediately below an A or E
+#' horizon, within 200 cm; or (b) the carater sodico in one or more horizons
+#' within 150 cm, the upper part of the B having exchangeable Mg + Na above
+#' Ca + H. Since v0.9.453 (audit C20) the two paths are tested: (a) in the
+#' first layer of the B planico, the layer below the A or E; (b) in the
+#' layers that begin within 150 cm, with the cations of the first layer of
+#' the B planico, the H+ as the CEC at pH 7 less the bases and the Al. Until
+#' v0.9.452 a sodic layer anywhere passed.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 planossolo_natrico <- function(pedon) {
+  h <- pedon$horizons
+  bp <- B_planico(pedon)
   cs <- carater_sodico(pedon)
+  first <- if (length(bp$layers)) bp$layers[which.min(h$top_cm[bp$layers])] else NA_integer_
+  pst_layer <- function(i) {
+    if (is.na(i)) return(FALSE)
+    cec <- h$cec_cmol[i]; na <- h$na_cmol[i]
+    if (is.na(cec) || is.na(na) || cec <= 0) return(NA)
+    100 * na / cec >= 15
+  }
+  path_a <- if (is.na(first)) FALSE
+            else if (is.na(h$top_cm[first]) || h$top_cm[first] >= 200) FALSE
+            else pst_layer(first)
+  sod150 <- carater_sodico(pedon, max_depth_cm = 150)
+  cations <- if (is.na(first)) FALSE else {
+    s_b <- .sibcs_sum_bases(h, first)$value
+    hh <- h$cec_cmol[first] - s_b - h$al_cmol[first]
+    lhs <- h$mg_cmol[first] + h$na_cmol[first]
+    rhs <- h$ca_cmol[first] + hh
+    if (is.na(lhs) || is.na(rhs)) NA else lhs > rhs
+  }
+  path_b <- .and3(sod150$passed, cations)
+  passed <- .usda_or3(path_a, path_b)
   DiagnosticResult$new(
-    name = "planossolo_natrico", passed = cs$passed,
-    layers = cs$layers, evidence = list(sodico = cs),
-    missing = cs$missing,
-    reference = "Embrapa (2018), SiBCS 5a ed., Cap 15, Planossolos -- Natricos"
+    name = "planossolo_natrico", passed = passed,
+    layers = if (isTRUE(path_a)) first else if (isTRUE(path_b)) sod150$layers else integer(0),
+    evidence = list(sodico = cs, b_planico_first_layer = first,
+                    path_a = path_a, path_b = path_b, mg_na_over_ca_h = cations),
+    missing = if (is.na(passed)) unique(c(cs$missing, "mg_cmol", "ca_cmol", "al_cmol"))
+              else character(0),
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 15, Planossolos -- Natricos (p 251)"
   )
 }
 
@@ -912,20 +1030,24 @@ plintossolo_petrico <- function(pedon) {
   )
 }
 
-#' Plintossolos Argiluvicos (Cap 16): horizonte plintico + B textural OR
-#' carater argiluvico.
+#' Plintossolos Argiluvicos (Cap 16, p. 261): horizonte plintico e horizonte
+#' B textural ou carater argiluvico. Since v0.9.453 (audit C20) the carater
+#' argiluvico is tested with the B textural, and the result is three-valued;
+#' until v0.9.452 only the B textural was read, with isTRUE().
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 plintossolo_argiluvico <- function(pedon) {
   hp <- horizonte_plintico(pedon)
   bt <- B_textural(pedon)
-  passed <- isTRUE(hp$passed) && isTRUE(bt$passed)
+  ca <- carater_argiluvico(pedon)
+  passed <- .and3(hp$passed, .usda_or3(bt$passed, ca$passed))
   DiagnosticResult$new(
     name = "plintossolo_argiluvico", passed = passed,
-    layers = intersect(hp$layers, bt$layers),
-    evidence = list(plintico = hp, b_textural = bt),
-    missing = unique(c(hp$missing, bt$missing)),
-    reference = "Embrapa (2018), SiBCS 5a ed., Cap 16, Plintossolos -- Argiluvicos"
+    layers = if (isTRUE(passed)) unique(c(hp$layers, bt$layers, ca$layers)) else integer(0),
+    evidence = list(plintico = hp, b_textural = bt, carater_argiluvico = ca),
+    missing = if (is.na(passed)) unique(c(hp$missing, bt$missing, ca$missing))
+              else character(0),
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 16, Plintossolos -- Argiluvicos (p 261)"
   )
 }
 
@@ -946,36 +1068,69 @@ plintossolo_haplico <- function(pedon) {
 # 13. VERTISSOLOS (Cap 17) -- 3 subordens
 # ============================================================
 
-#' Vertissolos Hidromorficos (Cap 17): horizonte glei OR caracter
-#' redoxico.
+#' Vertissolos Hidromorficos (Cap 17, p. 273)
+#'
+#' Horizonte glei within the first 50 cm, or between 50 and 100 cm when the
+#' horizons above it have greyish colours in the greater part. Since
+#' v0.9.453 (audit C20) the depth is tested and the carater redoxico, which
+#' the text does not name, is not read; until v0.9.452 a glei anywhere or a
+#' redoxico passed. The greyish colours are those the text gives the
+#' Argissolos Acinzentados (p. 116): hue 7.5YR or yellower, value 5 or more
+#' and chroma under 4, moist, in the maior parte of the thickness above the
+#' glei whose colour is recorded; a neutral hue (N) with value 5 or more is
+#' grey.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 vertissolo_hidromorfico <- function(pedon) {
+  h <- pedon$horizons
   hg <- horizonte_glei(pedon)
-  cr <- carater_redoxico(pedon)
-  passed <- isTRUE(hg$passed) || isTRUE(cr$passed)
+  ref <- "Embrapa (2018), SiBCS 5a ed., Cap 17, Vertissolos -- Hidromorficos (p 273)"
+  if (!isTRUE(hg$passed) || length(hg$layers) == 0L)
+    return(DiagnosticResult$new(
+      name = "vertissolo_hidromorfico", passed = hg$passed,
+      layers = integer(0), evidence = list(glei = hg),
+      missing = hg$missing, reference = ref))
+  top <- min(h$top_cm[hg$layers], na.rm = TRUE)
+  greyish <- NA
+  if (top < 50) passed <- TRUE
+  else if (top >= 100) passed <- FALSE
+  else {
+    L <- which(!is.na(h$top_cm) & !is.na(h$bottom_cm) & h$top_cm < top &
+                 h$bottom_cm > h$top_cm)
+    sec <- list(layers = L, thickness_cm = pmin(h$bottom_cm[L], top) - h$top_cm[L])
+    hue <- h$munsell_hue_moist[L]
+    v <- h$munsell_value_moist[L]; cc <- h$munsell_chroma_moist[L]
+    holds <- .sibcs_col_acinzentado(.sibcs_hue_score(hue), v, cc)
+    neutral <- !is.na(hue) & grepl("^\\s*N", toupper(hue))
+    holds[neutral] <- ifelse(is.na(v[neutral]), NA, v[neutral] >= 5)
+    greyish <- .sibcs_maior_parte(sec, holds)$passed
+    passed <- greyish
+  }
   DiagnosticResult$new(
     name = "vertissolo_hidromorfico", passed = passed,
-    layers = unique(c(hg$layers, cr$layers)),
-    evidence = list(glei = hg, redoxico = cr),
-    missing = unique(c(hg$missing, cr$missing)),
-    reference = "Embrapa (2018), SiBCS 5a ed., Cap 17, Vertissolos -- Hidromorficos"
+    layers = if (isTRUE(passed)) hg$layers else integer(0),
+    evidence = list(glei = hg, glei_top_cm = top, greyish_above = greyish),
+    missing = if (is.na(passed))
+      c("munsell_hue_moist", "munsell_value_moist", "munsell_chroma_moist")
+      else character(0),
+    reference = ref
   )
 }
 
-#' Vertissolos Ebanicos (Cap 17): caracter ebanico em B (cores escuras
-#' dominantes).
+#' Vertissolos Ebanicos (Cap 17, p. 273): carater ebanico na maior parte dos
+#' horizontes B e/ou C (inclusive BA ou CA) dentro de 100 cm da superficie.
+#' Since v0.9.453 (audit C20) the section is that of the text,
+#' \code{carater_ebanico(section = "b_and_c")}; until v0.9.452 it was the
+#' first 100 cm of the B of the Chernossolos Ebanicos.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 vertissolo_ebanico <- function(pedon) {
-  # reuse the ebanico Munsell test from chernossolo_ebanico but layers
-  # already vertic.
-  ce <- chernossolo_ebanico(pedon)
+  ce <- carater_ebanico(pedon, section = "b_and_c")
   DiagnosticResult$new(
     name = "vertissolo_ebanico", passed = ce$passed,
     layers = ce$layers, evidence = list(ebanico = ce),
     missing = ce$missing,
-    reference = "Embrapa (2018), SiBCS 5a ed., Cap 17, Vertissolos -- Ebanicos"
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 17, Vertissolos -- Ebanicos (p 273)"
   )
 }
 

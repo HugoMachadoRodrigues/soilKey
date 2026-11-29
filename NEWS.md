@@ -1,3 +1,100 @@
+# soilKey 0.9.453
+
+The seventh change of the SiBCS 5th edition (2018) audit: the definitions of
+the orders and the subordens (audit C10 to C20 and E5; readings R1 a and R2
+a, decided by Hugo Rodrigues on 27 November 2026). C3, C4, C15 and C16 came
+with 0.9.444, C6 and C7 with 0.9.447, and the clay activity of the
+Nitossolos (C17) with item (d) of the B nítico in 0.9.452.
+
+* **Neossolos subordens** (C10, R1 a; pp. 219-220). The key follows the
+  text: Litólicos, Flúvicos, Regolíticos, Quartzarênicos. The Regolíticos are
+  no longer the catch-all. They need (a) 4 % or more of weatherable primary
+  minerals in the total sand, or (b) 5 % or more of rock fragments or
+  saprolite in the C or Cr within 150 cm. Item (b) is read from the coarse
+  fragments of the C and Cr layers. Item (a) is undecided, because the data
+  model has no weatherable minerals of the total sand. A Neossolo meeting
+  neither item, and not sandy enough for the Quartzarênicos, gets no
+  subordem: the name stops at the order, and the Regolíticos are listed in
+  `$ambiguities`.
+* **Neossolos Litólicos** (C11, C12, R2 a; p. 219). The lithic contact is
+  read within 50 cm. Before, any contact counted, because every profile has
+  a layer beginning within 50 cm. A description that stops at 50 cm or less
+  with no B horizon is still taken to rest on the rock. That inference is
+  now documented: the result carries `evidence$inferred`, `classify_sibcs()`
+  lowers the grade to C at most, and a warning names the inference.
+* **Neossolos Quartzarênicos** (C13; p. 220). The texture is areia or areia
+  franca, finer than francoarenosa nowhere, in every layer above 150 cm and
+  above the rock. A layer whose texture is not measured leaves the test
+  undecided. Before, 70 % sand with clay under 20 % admitted the
+  francoarenosa.
+* **Espodossolos subordens** (C14; p. 165). The Humilúvicos read Bh and Bhm,
+  numbered or not (Bh1, B2h, B21h), whether alone or over other B horizons.
+  The Ferrilúvicos read Bs and Bsm the same way, and the Ferri-humilúvicos
+  are the residual of the text. Before, the patterns missed Bh1, Bhm, Bsm,
+  B2h and B21h, and the Humilúvicos asked for no Bs anywhere.
+* **Espodossolos at 400 cm** (E5; Cap 3, p. 90). With only A, E and histic
+  layers above the B espódico, an E among them, the B espódico may begin
+  down to 400 cm. Before, the limit was always 200 cm, so the Hiperespessos
+  classes could not be reached.
+* **Nitossolos** (G1). A clay not measured in a surface layer leaves the
+  350 g/kg requirement undecided. Before, it failed the requirement.
+* **Latossolos** (C18; p. 110 b). Only a B textural above the B latossólico
+  takes the profile out, since the first diagnostic horizon prevails.
+* **Gleissolos** (C19; p. 113). A subsurface diagnostic horizon above the
+  glei, none of its layers glei, takes the profile out. The horizons tested
+  are the B textural, latossólico, nítico, incipiente, espódico and plânico,
+  and the horizonte vértico. This was not tested before.
+* **Subordens defined more loosely than the text** (C20).
+  * Chernossolos Rêndzicos (p. 157). The carbonate must be in the layers of
+    the A chernozêmico or of the C, with no B of 10 cm or more. Path (b),
+    a lithic contact under an A with 150 g/kg of CaCO3, is now tested.
+  * Cambissolos Hísticos (p. 139) and Organossolos Fólicos (p. 243). Both
+    ask for an O hístico: an O layer of the horizonte hístico. The text
+    defines the O by a saturation under 30 consecutive days (Cap 2, p. 49).
+  * Planossolos Nátricos (p. 251). Two paths are tested: (a) the sodium in
+    the first layer of the B plânico, within 200 cm; (b) the sodium within
+    150 cm, with Mg + Na above Ca + H in the upper B, where H is the CEC
+    less the bases and the Al.
+  * Plintossolos Argilúvicos (p. 261). The caráter argilúvico now counts
+    with the B textural.
+  * Vertissolos Hidromórficos (p. 273). The glei must begin within 50 cm,
+    or between 50 and 100 cm under greyish horizons. Greyish uses the
+    colours the text gives the Argissolos Acinzentados (hue 7.5YR or
+    yellower, value 5 or more, chroma under 4), in the maior parte of the
+    layers above the glei. The caráter redóxico is no longer read.
+  * Vertissolos Ebânicos (p. 273). The caráter ebânico is read in the B and
+    C layers within 100 cm, through `carater_ebanico(section = "b_and_c")`.
+
+Measured on the 4,674 complete BDsolos profiles against 0.9.452:
+
+| | 0.9.452 | 0.9.453 |
+|---|---|---|
+| Order agreement | 2,956 | 2,956 |
+| Subordem agreement (2,955 SiBCS 5 labels) | 1,304 | 1,299 |
+| Grade A | 839 | 710 |
+
+* Two Gleissolos with a B textural above the glei leave the order. One goes
+  to the Argissolos and one to the Luvissolos. Neither agreed with its
+  label before or after.
+* 313 of the 741 complete Neossolos now stop at the order: 256 Regolíticos,
+  43 Quartzarênicos and 14 Litólicos. 93 Litólicos are named through the
+  inference, with grade C.
+* Subordem agreement loses 30 and gains 25 among the scored labels:
+  * Neossolos −11. The Quartzarênicos of textura francoarenosa cost 13
+    (several labels say "textura média"); between the Quartzarênicos and
+    the Regolíticos, 8 are lost and 9 gained.
+  * Espodossolos Humilúvicos +5.
+  * Vertissolos Hidromórficos to Háplicos +2.
+  * Planossolos Nátricos to Háplicos −1.
+* Three fixtures change:
+  * `make_arenosol_canonical()` stays a Quartzarênico, with grade C, since
+    the Regolíticos before it are undecided.
+  * `make_chernossolo_canonical()` goes from Rêndzicos Órticos típicos to
+    Háplicos Carbonáticos típicos. A 40 cm Bk lies between the A and the
+    carbonatic Ck, and the text admits only a Bi under 10 cm there.
+  * `make_gypsisol_canonical()` goes from Neossolos Regolíticos Eutróficos
+    típicos to Neossolos.
+
 # soilKey 0.9.452
 
 The sixth change of the SiBCS 5th edition (2018) audit: the diagnostic
