@@ -1,5 +1,18 @@
 # Changelog
 
+## soilKey 0.9.456
+
+The KSSL key-ceiling benchmark (`inst/benchmarks/kssl_key_ceiling/`)
+gains scenario Z5: Z4 plus the dry and moist rupture resistance recorded
+in NASIS. No package code changes.
+
+- The soilKey NASIS loader does not read the rupture resistance, so the
+  consistence of scenarios W to Z4, and of H, was empty: the gain of W
+  came from structure alone. The README now says so.
+- Z5 gets 56.7 % of the orders right on the 26,726 pedons (Z4: 56.6 %);
+  72 pedons change order, 48 to the right one and 14 away from it, most
+  of them to Mollisols (37 to 38 %).
+
 ## soilKey 0.9.455
 
 The KSSL key-ceiling benchmark (`inst/benchmarks/kssl_key_ceiling/`)
