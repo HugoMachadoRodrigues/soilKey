@@ -1,5 +1,17 @@
 # Changelog
 
+## soilKey 0.9.455
+
+The KSSL key-ceiling benchmark (`inst/benchmarks/kssl_key_ceiling/`)
+gains scenario Z4: Z3 plus the share of the fine earth in 0.02-2.0 mm
+(coarse silt plus total sand), which item 3a of the andic test and the
+Vitrandic subgroups read. No package code changes.
+
+- 56.6 % of the orders right on the 26,726 pedons, as for Z3 (balanced
+  accuracy 48.2 %, against 47.9 %). The Andisols go from 28 to 30 %; 30
+  pedons change order, 22 of them to Andisols (12 rightly).
+- Volcanic glass is now the one measurement the undecided Andisols lack.
+
 ## soilKey 0.9.454
 
 The KSSL key-ceiling benchmark (`inst/benchmarks/kssl_key_ceiling/`)
