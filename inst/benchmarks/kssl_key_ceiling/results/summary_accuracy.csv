@@ -19,3 +19,4 @@ Z2,Z + phosphate retention + volcanic glass,26726,56.5,55.9–57.1,47.4,0.479,33
 Z3,Z2 + pH NaF + field-moist bulk density,26726,56.6,56.0–57.2,47.9,0.481,33.6,20.9
 Z4,Z3 + 0.02-2 mm fraction,26726,56.6,56.0–57.2,48.2,0.481,33.6,20.9
 Z5,Z4 + NASIS rupture resistance,26726,56.7,56.1–57.3,48.2,0.482,33.6,20.9
+Z6,Z5 + NASIS effervescence + estimated OC,26726,56.8,56.2–57.4,48.3,0.483,33.7,20.9

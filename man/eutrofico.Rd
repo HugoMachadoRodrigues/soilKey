@@ -11,7 +11,7 @@ eutrofico(pedon, min_v = 50, section = NULL)
 
 \item{min_v}{Numeric threshold or option (see Details).}
 
-\item{section}{NULL (default), the section of the function; else the name of a section of the great groups, read by \code{.sibcs_named_section()} (since v0.9.457).}
+\item{section}{NULL (default), the section of the function; else the name of a section of the great groups, read by \code{.sibcs_named_section()} (since v0.9.458).}
 }
 \value{
 A \code{\link{DiagnosticResult}} recording whether the diagnostic is present, the qualifying layers, and the supporting evidence.

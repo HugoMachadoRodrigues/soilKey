@@ -274,7 +274,7 @@ test_that("andico: NULL quando densidade > 0.9", {
 # 6. classify_sibcs_familia integra novas dimensoes (parte C)
 # ------------------------------------------------------------------
 
-test_that("motor: ordem L (Latossolos) inclui mineralogia_argila, oxidos_ferro e atividade (v0.9.457, audit F15)", {
+test_that("motor: ordem L (Latossolos) inclui mineralogia_argila, oxidos_ferro e atividade (v0.9.458, audit F15)", {
   hz <- data.table::data.table(
     top_cm = c(0, 30),
     bottom_cm = c(30, 200),
@@ -314,7 +314,7 @@ test_that("motor: ordem C (Cambissolos) inclui mineralogia_areia e andico (Histi
   expect_true("mineralogia_areia" %in% names(out))
   expect_equal(out$mineralogia_areia$value, "micácea")
   expect_true("andico" %in% names(out))
-  # v0.9.457 (audit F20): the andico for the Cambissolos Histicos only
+  # v0.9.458 (audit F20): the andico for the Cambissolos Histicos only
   other <- classify_sibcs_familia(pr, ordem_code = "C",
                                   nome_superior = "Cambissolos Haplicos Tb Distroficos tipicos")
   expect_false("andico" %in% names(other))

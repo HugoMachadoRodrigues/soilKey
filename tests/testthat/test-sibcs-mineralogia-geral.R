@@ -32,7 +32,7 @@ make_pedon_with_sulfuric <- function(ta = NA_real_, ki = NA_real_,
 }
 
 
-# v0.9.457 (audit F22): the text has only the Ki/Kr classes (Cap 18, p.
+# v0.9.458 (audit F22): the text has only the Ki/Kr classes (Cap 18, p.
 # 286); the "esmectitica" and "mista" of v0.7.14 are gone, and the classes
 # are those of the Latossolos.
 

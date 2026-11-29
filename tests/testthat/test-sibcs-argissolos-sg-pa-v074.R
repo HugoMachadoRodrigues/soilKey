@@ -33,7 +33,7 @@ test_that("carater_gleissolico passes when horizonte_glei within depth", {
 })
 
 test_that("carater_cambissolico_arg passes for B com >= 5% frag rocha", {
-  # v0.9.457 (audit D11, reading R23 a): the rock fragments the description
+  # v0.9.458 (audit D11, reading R23 a): the rock fragments the description
   # records; the gravel fraction (coarse_fragments_pct) is not read
   hz <- data.table::data.table(
     top_cm = c(0, 30),

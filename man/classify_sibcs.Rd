@@ -77,7 +77,7 @@ brackets as the candidates ("[Ordem indeterminada no SiBCS: ..., ou nao
 classificado]", grade C at most), or is "[Nao classificado no SiBCS]"
 when every order failed; \code{rsg_or_order} is then \code{NA}.
 
-Since v0.9.457 (audit C12, reading R2 a) a class whose test passed by an
+Since v0.9.458 (audit C12, reading R2 a) a class whose test passed by an
 inference the text does not make, a diagnostic with
 \code{evidence$inferred = TRUE} (the Neossolos Litolicos of a description
 that stops at 50 cm or less with no B horizon), also has the grade C at

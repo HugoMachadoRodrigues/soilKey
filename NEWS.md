@@ -1,4 +1,4 @@
-# soilKey 0.9.457
+# soilKey 0.9.458
 
 The seventh to tenth changes of the SiBCS 5th edition (2018) audit, in one
 release: the definitions of the orders and the subordens, the great groups
@@ -384,6 +384,19 @@ Measured on the 4,744 complete BDsolos records, this part against the great grou
   * `make_latossolo_canonical()` and `make_ferralsol_canonical()` gain
     "Tmob";
   * the Chernossolos and Luvissolos fixtures gain "Tma".
+
+# soilKey 0.9.457
+
+The KSSL key-ceiling benchmark (`inst/benchmarks/kssl_key_ceiling/`) gains
+scenario Z6: Z5 plus the NASIS effervescence with HCl and the KSSL
+estimated organic carbon where no organic carbon is measured. No package
+code changes.
+
+* 56.8 % of the orders right on the 26,726 pedons (Z5: 56.7 %); 20 pedons
+  change order, 12 to the right one, mostly Alfisols that become Aridisols.
+* Neither source fills much: NASIS records effervescence mostly where it
+  is present, and the estimated organic carbon covers few of the upper
+  layers that lack a measured one.
 
 # soilKey 0.9.456
 
