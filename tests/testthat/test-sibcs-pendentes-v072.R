@@ -49,7 +49,11 @@
 # ===========================================================================
 
 test_that("saprico passes for low-fiber organic profile (< 17% rubbed)", {
+  # v0.9.452 (B12): with the pyrophosphate index of 3 or less (Cap 1, p. 43);
+  # without it, the layer may be hemico or saprico
   pr <- .make_organic_pedon(fiber_rubbed = 10)
+  expect_true(is.na(saprico(pr)$passed))
+  pr$horizons$pyrophosphate_index <- c(2, 2)
   res <- saprico(pr)
   expect_true(isTRUE(res$passed))
   expect_match(res$reference, "Cap 14")
@@ -70,7 +74,8 @@ test_that("hemico passes for intermediate fiber (17-40%)", {
 
 test_that("fibrico passes for high fiber (>= 40%) and von Post H1-H4", {
   skip_on_cran()
-  pr1 <- .make_organic_pedon(fiber_rubbed = 60)
+  # v0.9.452 (B12): 75 % of fibre or more needs no pyrophosphate index
+  pr1 <- .make_organic_pedon(fiber_rubbed = 80)
   pr2 <- .make_organic_pedon(von_post = 3L)
   expect_true(isTRUE(fibrico(pr1)$passed))
   expect_true(isTRUE(fibrico(pr2)$passed))
@@ -144,6 +149,8 @@ test_that("carater_acrico returns NA when pH/CECef both NA in B layers", {
 
 test_that("carater_ebanico passes for black + high-V + Ta profile", {
   pr <- .make_test_pedon(
+    munsell_hue_moist    = c("10YR", "10YR"),
+    munsell_value_dry    = c(4, 4),
     munsell_value_moist  = c(3, 2),
     munsell_chroma_moist = c(2, 1),
     bs_pct               = c(80, 90),
@@ -166,26 +173,30 @@ test_that("carater_ebanico FAILS when one B layer has chroma > 2", {
   expect_false(isTRUE(res$passed))
 })
 
-test_that("carater_ebanico FAILS when V% < 65 in any B layer", {
+test_that("carater_ebanico does not ask V of 65 % (B4: the text asks colours)", {
   pr <- .make_test_pedon(
+    munsell_hue_moist    = c("10YR", "10YR"),
+    munsell_value_dry    = c(4, 4),
     munsell_value_moist  = c(3, 2),
     munsell_chroma_moist = c(2, 2),
-    bs_pct               = c(80, 50),  # second layer below threshold
+    bs_pct               = c(80, 50),
     cec_cmol             = c(35, 40),
     clay_pct             = c(30, 50)
   )
-  expect_false(isTRUE(carater_ebanico(pr)$passed))
+  expect_true(isTRUE(carater_ebanico(pr)$passed))
 })
 
-test_that("carater_ebanico FAILS when atividade da argila is Tb (low)", {
+test_that("carater_ebanico does not ask a high activity (B4)", {
   pr <- .make_test_pedon(
+    munsell_hue_moist    = c("10YR", "10YR"),
+    munsell_value_dry    = c(4, 4),
     munsell_value_moist  = c(3, 2),
     munsell_chroma_moist = c(2, 1),
     bs_pct               = c(80, 90),
-    cec_cmol             = c(2, 3),    # Ta = 2*1000/(30*10) ~ 6.7 < 27
+    cec_cmol             = c(2, 3),
     clay_pct             = c(30, 50)
   )
-  expect_false(isTRUE(carater_ebanico(pr)$passed))
+  expect_true(isTRUE(carater_ebanico(pr)$passed))
 })
 
 
@@ -193,18 +204,20 @@ test_that("carater_ebanico FAILS when atividade da argila is Tb (low)", {
 # 4. Carater retratil (COLE >= 0.06 OR slickensides + cracks)
 # ===========================================================================
 
-test_that("carater_retratil passes when COLE >= 0.06", {
+test_that("carater_retratil is the field observation, not a COLE (B25, R20 a)", {
   pr <- .make_test_pedon(cole_value = c(0.04, 0.08))
+  expect_false(isTRUE(carater_retratil(pr)$passed))
+  pr <- .make_test_pedon(retractile_present = c(NA, TRUE))
   expect_true(isTRUE(carater_retratil(pr)$passed))
 })
 
-test_that("carater_retratil passes via slickensides + cracks pathway", {
+test_that("carater_retratil no longer passes via slickensides + cracks", {
   pr <- .make_test_pedon(
     cole_value      = c(NA_real_, NA_real_),
     slickensides    = c(NA_character_, "common"),
     cracks_width_cm = c(NA_real_, 2.5)
   )
-  expect_true(isTRUE(carater_retratil(pr)$passed))
+  expect_false(isTRUE(carater_retratil(pr)$passed))
 })
 
 test_that("carater_retratil FAILS without COLE and without slickensides", {

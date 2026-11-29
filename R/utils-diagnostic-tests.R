@@ -2314,12 +2314,21 @@ test_duripan_concentration <- function(h, min_pct = 10,
 #' points across consecutive layers (indicating depositional
 #' alternation), AND (c) OC does not decrease monotonically with depth.
 #'
+#' With \code{either = TRUE} (v0.9.452, the SiBCS carater fluvico, audit
+#' B10) the two signs are joined as the text joins them, "camadas
+#' estratificadas [...] e/ou distribuicao irregular [...] do carbono
+#' organico" (Cap 1, pp. 35-36), three-valued: one of them is enough, and a
+#' sign that cannot be told (clay or carbon not recorded) leaves the test
+#' undecided only when the other does not hold.
+#'
 #' @param h Numeric threshold or option (see Details).
 #' @param max_top_cm Numeric threshold or option (see Details).
 #' @param min_clay_swing Numeric threshold or option (see Details).
+#' @param either Join the two signs by "or" (TRUE) or "and" (FALSE).
 #' @noRd
 test_fluvic_stratification <- function(h, max_top_cm = 100,
-                                          min_clay_swing = 8) {
+                                          min_clay_swing = 8,
+                                          either = FALSE) {
   cl <- which(!is.na(h$top_cm) & h$top_cm < max_top_cm)
   if (length(cl) < 3L) {
     return(.subtest_result(
@@ -2332,7 +2341,7 @@ test_fluvic_stratification <- function(h, max_top_cm = 100,
   clays <- h$clay_pct[cl]
   ocs   <- h$oc_pct[cl]
 
-  if (any(is.na(clays))) {
+  if (any(is.na(clays)) && !isTRUE(either)) {
     return(.subtest_result(passed = NA, layers = integer(0),
                             missing = "clay_pct"))
   }
@@ -2346,7 +2355,7 @@ test_fluvic_stratification <- function(h, max_top_cm = 100,
   swings <- abs(diff(clays))
   d <- diff(clays)
   texture_alternates <- FALSE
-  if (length(d) >= 2L) {
+  if (length(d) >= 2L && !anyNA(clays)) {
     for (i in seq_len(length(d) - 1L)) {
       if (abs(d[i]) >= min_clay_swing && abs(d[i + 1]) >= min_clay_swing &&
             sign(d[i]) != 0 && sign(d[i + 1]) != 0 &&
@@ -2372,6 +2381,20 @@ test_fluvic_stratification <- function(h, max_top_cm = 100,
     desig_deeper <- h$designation[cl][-1]
     spodic_illuv <- !is.na(desig_deeper) & grepl("B[a-z]*[hs]", desig_deeper)
     any(rev & !spodic_illuv)
+  }
+
+  if (isTRUE(either)) {
+    tex <- if (anyNA(clays)) NA else texture_alternates
+    passed <- .usda_or3(tex, oc_irregular)
+    return(.subtest_result(
+      passed  = passed,
+      layers  = if (isTRUE(passed)) cl else integer(0),
+      missing = if (is.na(passed))
+        c(if (is.na(tex)) "clay_pct", if (is.na(oc_irregular)) "oc_pct")
+        else character(0),
+      details = list(texture_swings = swings, texture_alternates = tex,
+                     oc_irregular = oc_irregular)
+    ))
   }
 
   if (is.na(oc_irregular)) {

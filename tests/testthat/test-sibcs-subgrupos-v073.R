@@ -119,14 +119,14 @@ test_that("OXS tem 8 subgrupos incluindo OXShst (composto)", {
 # ---- 2. run_sibcs_subgrupo dispatcher -----------------------------------
 
 test_that("run_sibcs_subgrupo returns NULL for unknown GG", {
-  pr <- .make_organossolo_subgrupo("OJ", fiber_rubbed = 60)
+  pr <- .make_organossolo_subgrupo("OJ", fiber_rubbed = 80)
   expect_null(run_sibcs_subgrupo(pr, "ZZZ")$assigned)
 })
 
 test_that("run_sibcs_subgrupo falls back to tipico when no specific match", {
   skip_on_cran()
   # Pedon sem nenhum atributo discriminante -> deve cair em tipicos.
-  pr <- .make_organossolo_subgrupo("OJ", fiber_rubbed = 60)
+  pr <- .make_organossolo_subgrupo("OJ", fiber_rubbed = 80)
   res <- run_sibcs_subgrupo(pr, "OJF")
   expect_match(res$assigned$code, "tp$")
   expect_match(res$assigned$name, "típicos$")
@@ -137,7 +137,7 @@ test_that("run_sibcs_subgrupo falls back to tipico when no specific match", {
 
 test_that("OJFsa (salinos) catches profile com EC alta < 150 cm", {
   skip_on_cran()
-  pr <- .make_organossolo_subgrupo("OJ", fiber_rubbed = 60,
+  pr <- .make_organossolo_subgrupo("OJ", fiber_rubbed = 80,
                                        ec_layer1 = 5)  # 4 <= 5 < 7 = salino
   res <- run_sibcs_subgrupo(pr, "OJF")
   expect_equal(res$assigned$code, "OJFsa")
@@ -152,7 +152,7 @@ test_that("OJSso (solodicos) catches profile com PST 6-15% em horizonte sapric",
 })
 
 test_that("OXFte (terricos) catches profile com horizonte mineral >= 30 cm", {
-  pr <- .make_organossolo_subgrupo("OX", fiber_rubbed = 60,
+  pr <- .make_organossolo_subgrupo("OX", fiber_rubbed = 80,
                                        mineral_thickness = 35)
   res <- run_sibcs_subgrupo(pr, "OXF")
   expect_equal(res$assigned$code, "OXFte")
@@ -160,33 +160,35 @@ test_that("OXFte (terricos) catches profile com horizonte mineral >= 30 cm", {
 
 test_that("OXFtp (tipicos catch-all) is selected when no other criterion fires", {
   skip_on_cran()
-  pr <- .make_organossolo_subgrupo("OX", fiber_rubbed = 60)
+  pr <- .make_organossolo_subgrupo("OX", fiber_rubbed = 80)
   res <- run_sibcs_subgrupo(pr, "OXF")
   expect_equal(res$assigned$code, "OXFtp")
 })
 
 test_that("OOFli (liticos) catches Folico com R/Cr < 50 cm", {
-  pr <- .make_organossolo_subgrupo("OO", fiber_rubbed = 50,
+  pr <- .make_organossolo_subgrupo("OO", fiber_rubbed = 80,
                                        designation_layer2 = "R")
   res <- run_sibcs_subgrupo(pr, "OOF")
   expect_equal(res$assigned$code, "OOFli")
 })
 
-test_that("OOFfr (fragmentarios) catches Folico com Cr/Crf < 50 cm", {
-  pr <- .make_organossolo_subgrupo("OO", fiber_rubbed = 50,
+test_that("OOFfr (fragmentarios): a Cr is no lithic fragmentary contact", {
+  pr <- .make_organossolo_subgrupo("OO", fiber_rubbed = 80,
                                        designation_layer2 = "Cr")
   res <- run_sibcs_subgrupo(pr, "OOF")
-  # Cr: contato_litico_fragmentario passa primeiro pela ordem canonica.
-  # Mas tambem contato_litico (continuous_rock) pode pegar Cr -- depende
-  # do helper. Aceita li OU fr.
-  expect_match(res$assigned$code, "^OOF(li|fr)$")
+  # v0.9.452 (audit B6, reading R19 a): the Cr (brando) is set against the
+  # lithic and lithic fragmentary contacts (pp. 40, 122); the contact is
+  # read where the survey records it
+  expect_identical(res$assigned$code, "OOFtp")
+  pr$site$lithic_contact_fragmentary <- TRUE
+  expect_match(run_sibcs_subgrupo(pr, "OOF")$assigned$code, "^OOF(li|fr)$")
 })
 
 
 # ---- 4. classify_sibcs end-to-end ao 4o nivel -------------------------
 
 test_that("classify_sibcs trace exposes subgrupos block", {
-  pr <- .make_organossolo_subgrupo("OX", fiber_rubbed = 60)
+  pr <- .make_organossolo_subgrupo("OX", fiber_rubbed = 80)
   res <- classify_sibcs(pr, on_missing = "silent")
   expect_true("subgrupos" %in% names(res$trace))
   expect_true("subgrupo_assigned" %in% names(res$trace))
@@ -194,7 +196,7 @@ test_that("classify_sibcs trace exposes subgrupos block", {
 
 test_that("classify_sibcs descende ate o 4o nivel quando ordem=Organossolos", {
   skip_on_cran()
-  pr <- .make_organossolo_subgrupo("OX", fiber_rubbed = 60)
+  pr <- .make_organossolo_subgrupo("OX", fiber_rubbed = 80)
   res <- classify_sibcs(pr, on_missing = "silent")
   if (res$rsg_or_order == "Organossolos") {
     expect_false(is.null(res$trace$subgrupo_assigned))

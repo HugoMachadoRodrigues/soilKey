@@ -465,13 +465,15 @@ fluvic_material <- function(pedon, max_top_cm = 100, min_clay_swing = 8) {
 #' irregular SOC pattern, every layer above `max_top_cm`), read by the SiBCS
 #' carater fluvico.
 #' @noRd
-.fluvic_material_impl <- function(pedon, max_top_cm = 100, min_clay_swing = 8) {
+.fluvic_material_impl <- function(pedon, max_top_cm = 100, min_clay_swing = 8,
+                                  either = FALSE) {
   h <- pedon$horizons
 
   tests <- list()
   tests$stratification <- test_fluvic_stratification(h,
                                                        max_top_cm     = max_top_cm,
-                                                       min_clay_swing = min_clay_swing)
+                                                       min_clay_swing = min_clay_swing,
+                                                       either         = either)
 
   agg <- aggregate_subtests(tests)
 

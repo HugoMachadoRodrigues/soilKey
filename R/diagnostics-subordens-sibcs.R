@@ -182,7 +182,7 @@
     if (is.na(colour)) missing <- c(missing, "munsell_hue_moist",
                                     "munsell_value_moist", "munsell_chroma_moist")
     if (is.na(carbon_or_humico)) missing <- c(missing, "oc_pct")
-    if (is.na(retratil)) missing <- c(missing, "cole_value")
+    if (is.na(retratil)) missing <- c(missing, "retractile_present")
   }
   DiagnosticResult$new(
     name = name, passed = passed,
@@ -379,32 +379,19 @@ chernossolo_rendzico <- function(pedon) {
   )
 }
 
-#' Chernossolos Ebanicos (Cap 7): caracter ebanico em B.
-#' v0.7.1: detecta via Munsell em B - hue 7.5YR ou mais amarelo: V<4 +
-#' C<3 umido; OR hue mais vermelho 7.5YR: preto/cinza muito escuro.
+#' Chernossolos Ebanicos (Cap 7): carater ebanico (Cap 1, p. 35).
+#' Since v0.9.452 (audit B4) the character as \code{carater_ebanico()} tests
+#' it, the colours of the text, moist and dry, in the maior parte of the
+#' subsurface horizon. Until v0.9.450 one B layer with the moist colour was
+#' enough, an unrecorded colour was no, and a profile with no B layer threw
+#' an error.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 chernossolo_ebanico <- function(pedon) {
-  h <- pedon$horizons
-  bl <- .b_layers(pedon)
-  hues <- h$munsell_hue_moist[bl]
-  vals <- h$munsell_value_moist[bl]
-  chrs <- h$munsell_chroma_moist[bl]
-  ok <- mapply(function(hu, v, c) {
-    if (is.na(v) || is.na(c)) return(FALSE)
-    if (!is.na(hu) && grepl("(7\\.5YR|10YR|2\\.5Y|5Y|10Y)", hu,
-                                 ignore.case = TRUE)) {
-      v < 4 && c < 3
-    } else {
-      v <= 3 && c <= 2  # darker / more reddish
-    }
-  }, hues, vals, chrs)
-  passed <- any(ok, na.rm = TRUE)
+  r <- carater_ebanico(pedon)
   DiagnosticResult$new(
-    name = "chernossolo_ebanico", passed = passed,
-    layers = bl[which(ok)],
-    evidence = list(hues = hues, values = vals, chromas = chrs),
-    missing = if (all(is.na(vals))) "munsell_value_moist" else character(0),
+    name = "chernossolo_ebanico", passed = r$passed, layers = r$layers,
+    evidence = list(carater_ebanico = r), missing = r$missing,
     reference = "Embrapa (2018), SiBCS 5a ed., Cap 7, Chernossolos -- Ebanicos"
   )
 }

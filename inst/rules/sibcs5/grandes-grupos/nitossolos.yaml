@@ -18,13 +18,13 @@ grandes_grupos:
       name: "Nitossolos Brunos Aluminoférricos"
       tests:
         all_of:
-          - carater_alitico: {}
+          - carater_aluminico: {}
           - carater_ferrico: {}
     - code: "NBal"
       name: "Nitossolos Brunos Alumínicos"
       tests:
         all_of:
-          - carater_alitico: {}
+          - carater_aluminico: {}
     - code: "NBdf"
       name: "Nitossolos Brunos Distroférricos"
       tests:
@@ -43,12 +43,12 @@ grandes_grupos:
       tests:
         all_of:
           - atividade_argila_alta: {}
-          - carater_alitico: {}
+          - carater_aluminico: {}
     - code: "NVal"
       name: "Nitossolos Vermelhos Alumínicos"
       tests:
         all_of:
-          - carater_alitico: {}
+          - carater_aluminico: {}
     - code: "NVdf"
       name: "Nitossolos Vermelhos Distroférricos"
       tests:
@@ -78,12 +78,12 @@ grandes_grupos:
       tests:
         all_of:
           - atividade_argila_alta: {}
-          - carater_alitico: {}
+          - carater_aluminico: {}
     - code: "NXal"
       name: "Nitossolos Háplicos Alumínicos"
       tests:
         all_of:
-          - carater_alitico: {}
+          - carater_aluminico: {}
     - code: "NXd"
       name: "Nitossolos Háplicos Distróficos"
       tests:

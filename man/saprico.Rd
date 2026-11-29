@@ -13,9 +13,10 @@ saprico(pedon)
 \code{\link{DiagnosticResult}}.
 }
 \description{
-Material organico altamente decomposto: < 17\% de fibras esfregadas
-OU indice de von Post H7-H10. Discrimina Organossolos Sapricos no
-3o nivel categorico.
+Material organico altamente decomposto: < 17\% de fibras esfregadas e
+indice do pirofosfato <= 3 (Cap 1, p. 43), or, where the fibre content
+is not recorded, von Post H7-H10. Discrimina Organossolos Sapricos no 3o
+nivel categorico.
 }
 \references{
 Embrapa (2018), SiBCS 5a ed., Cap 14 (Organossolos),

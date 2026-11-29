@@ -41,7 +41,7 @@ grandes_grupos:
       name: "Planossolos Háplicos Alumínicos"
       tests:
         all_of:
-          - carater_alitico: {}
+          - carater_aluminico: {}
     - code: "SXd"
       name: "Planossolos Háplicos Distróficos"
       tests:

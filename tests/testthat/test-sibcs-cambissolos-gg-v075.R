@@ -76,18 +76,20 @@ test_that("carater_argiluvico passes para B textural < 150 cm", {
     cec_cmol = c(8, 6, 6),
     bs_pct = c(40, 30, 30),
     silt_pct = c(30, 25, 22),
-    sand_pct = c(55, 50, 40)
+    sand_pct = c(55, 50, 40),
+    # v0.9.452 (B8): item (b), prismatic or blocky of moderate grade or more
+    structure_type = c("granular", "blocos subangulares", "blocos subangulares"),
+    structure_grade = c("fraca", "moderada", "moderada")
   )
   pr <- PedonRecord$new(
     site = list(id = "AL", lat = -23, lon = -47, country = "BR",
                   parent_material = "test"),
     horizons = ensure_horizon_schema(hz)
   )
-  if (isTRUE(B_textural(pr)$passed)) {
-    expect_true(isTRUE(carater_argiluvico(pr)$passed))
-  } else {
-    skip("B_textural nao casa para esta fixture")
-  }
+  expect_true(isTRUE(carater_argiluvico(pr)$passed))
+  # without the structure recorded, the character is undecided
+  pr$horizons$structure_type <- NA_character_
+  expect_true(is.na(carater_argiluvico(pr)$passed))
 })
 
 

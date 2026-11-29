@@ -43,7 +43,8 @@ test_that("with no order passing, the undecided orders are the candidates", {
 test_that("the Tb great groups test Tb, and no list ends with an invented residual", {
   skip_on_cran()
   rules <- load_rules("sibcs5")
-  has_ta <- function(tests) any(grepl("atividade_argila_alta",
+  # since v0.9.452 the Tb is a test of its own (R21 a)
+  has_ta <- function(tests) any(grepl("atividade_argila_baixa",
                                       capture.output(str(tests))))
   for (code in names(rules$grandes_grupos)) {
     for (t in rules$grandes_grupos[[code]]) {

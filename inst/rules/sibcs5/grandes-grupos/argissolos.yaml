@@ -13,7 +13,7 @@
 # do horizonte B, inclusive BA):
 #
 #   Ta            atividade da argila >= 27 cmolc/kg argila
-#   Al  / alumin. carater_alitico (Al >= 4 cmolc/kg + sat Al >= 50% + V <50%)
+#   Al  / alumin. carater_aluminico (Al >= 4 cmolc/kg + sat Al >= 50% + V <50%)
 #   Distrofico    V% < 50% em B
 #   Eutrofico     V% >= 50% em B
 #   Coeso         consistencia muito-/extremamente-dura seca + friavel umida
@@ -36,12 +36,12 @@ grandes_grupos:
       tests:
         all_of:
           - atividade_argila_alta: {}
-          - carater_alitico: {}
+          - carater_aluminico: {}
     - code: "PBACal"
       name: "Argissolos Bruno-Acinzentados Alumínicos"
       tests:
         all_of:
-          - carater_alitico: {}
+          - carater_aluminico: {}
     - code: "PBACd"
       name: "Argissolos Bruno-Acinzentados Distróficos"
       tests:
@@ -78,12 +78,12 @@ grandes_grupos:
       tests:
         all_of:
           - atividade_argila_alta: {}
-          - carater_alitico: {}
+          - carater_aluminico: {}
     - code: "PAal"
       name: "Argissolos Amarelos Alumínicos"
       tests:
         all_of:
-          - carater_alitico: {}
+          - carater_aluminico: {}
     - code: "PAdc"
       name: "Argissolos Amarelos Distrocoesos"
       tests:
@@ -119,12 +119,12 @@ grandes_grupos:
       tests:
         all_of:
           - atividade_argila_alta: {}
-          - carater_alitico: {}
+          - carater_aluminico: {}
     - code: "PVal"
       name: "Argissolos Vermelhos Alumínicos"
       tests:
         all_of:
-          - carater_alitico: {}
+          - carater_aluminico: {}
     - code: "PVtd"
       name: "Argissolos Vermelhos Ta Distróficos"
       tests:
@@ -157,12 +157,12 @@ grandes_grupos:
       tests:
         all_of:
           - atividade_argila_alta: {}
-          - carater_alitico: {}
+          - carater_aluminico: {}
     - code: "PVAal"
       name: "Argissolos Vermelho-Amarelos Alumínicos"
       tests:
         all_of:
-          - carater_alitico: {}
+          - carater_aluminico: {}
     - code: "PVAtd"
       name: "Argissolos Vermelho-Amarelos Ta Distróficos"
       tests:

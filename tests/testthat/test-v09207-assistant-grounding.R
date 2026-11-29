@@ -54,8 +54,9 @@ test_that("qualifiers carry the rule soilKey applied (Eutric is not BS at pH 7)"
   expect_length(eu, 1L)
   expect_match(eu, "exchangeable bases >= exchangeable Al", fixed = TRUE)
   expect_match(eu, "Not base saturation", fixed = TRUE)
-  # SiBCS: eutrófico was tested and failed on V% -- the reason for Distróficos
-  expect_match(.ev_lines(ctx, "- eutrofico: not met")[1],
+  # SiBCS: the V% of the B is the reason for Distroficos (since v0.9.452 the
+  # distrofico is tested on its own, R21 a)
+  expect_match(.ev_lines(ctx, "- distrofico: met")[1],
                "bs_pct values #3=14, #4=13, #5=13 % (limit 50)", fixed = TRUE)
   expect_match(.ev_lines(ctx, "Classes after Latossolos")[1], "Argissolos", fixed = TRUE)
   expect_match(.ev_lines(ctx, "Classes after Oxisols")[1], "Ultisols", fixed = TRUE)

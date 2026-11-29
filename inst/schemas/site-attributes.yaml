@@ -939,6 +939,18 @@ attributes:
     unit: "-"
     description: "The soil type of the Japanese forest soil classification (1975) recorded for the site: BA, BB, BC, BD, BD(d), BE, BF, or PDI, PDII, PDIII for the Podzols; the types of the other 1975 groups (BlD, lBlD, RC, YD(d), dRB ...) are read by their moisture letter, and PW (wet podzols) gives no development phase. SCSJ 2017 forest soil phases (chapter V.3), read before the phases soilKey derives from the profile; a recorded type also says forest land when no land use is recorded."
     systems: [scsj2017]
+  - name: lithic_contact_fragmentary
+    section: "Description & notation"
+    type: "logical"
+    unit: "-"
+    description: "The survey records a lithic fragmentary contact in the profile (TRUE) or none (FALSE); the BDsolos loader reads it from Presenca contato litico fragmentario. Read by the SiBCS contato litico fragmentario, with the contact at the top of the first R or Cr layer, or at the bottom of the profile described; a Cr layer is no fragmentary contact by itself (Cap 1, p. 40; audit B6, reading R19 a)."
+    systems: [sibcs5]
+  - name: petroplinthite_present
+    section: "Description & notation"
+    type: "logical"
+    unit: "-"
+    description: "The survey records petroplinthite in the profile (TRUE) or none (FALSE); the BDsolos loader reads it from Presenca Petroplintita. Read by the SiBCS caracter concrecionario, as petroplinthite of 5 % or more, no survey recording its volume (Cap 1, p. 34; audit B22, reading R15 a)."
+    systems: [sibcs5]
   - name: valley_position
     section: "French system (Référentiel pédologique 2008)"
     type: "character"

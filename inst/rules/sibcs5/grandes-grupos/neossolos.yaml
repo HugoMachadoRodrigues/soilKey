@@ -75,13 +75,13 @@ grandes_grupos:
       name: "Neossolos Flúvicos Tb Distróficos"
       tests:
         all_of:
-          - none_of: [ { atividade_argila_alta: {} } ]  # Tb (v0.9.444, G1)
+          - atividade_argila_baixa: {}  # Tb (v0.9.452, R21 a)
           - distrofico: {}
     - code: "RYbe"
       name: "Neossolos Flúvicos Tb Eutróficos"
       tests:
         all_of:
-          - none_of: [ { atividade_argila_alta: {} } ]  # Tb (v0.9.444, G1)
+          - atividade_argila_baixa: {}  # Tb (v0.9.452, R21 a)
           - eutrofico: {}
 
   # -- RR -----
