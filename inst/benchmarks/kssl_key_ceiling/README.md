@@ -25,6 +25,7 @@ failed its criteria, or the true order stayed undecided for want of data.
 | Y | X + exchangeable Na and ESP (lab) + the lab horizon designations, with designation inference |
 | Z | Y + slickensides (NASIS), COLE, ammonium oxalate Al, Fe and Si, and the bases, CEC and acidity at pH 8.2 (lab; base saturation by sum of cations) |
 | Z2 | Z + phosphate retention (New Zealand method) and volcanic glass (grain counts) (lab) |
+| Z3 | Z2 + pH in NaF (lab) and the field-moist bulk density where the 33 kPa and oven-dry ones are missing |
 
 The SOLUS set is clay, silt, sand, organic C, pH (1:1 H2O), CEC at pH 7,
 ECEC, CaCO3, gypsum, EC, SAR, bulk density and coarse fragments. It is a
@@ -51,6 +52,7 @@ No-information rate (majority order): 27.6 %.
 | Y X + exchangeable Na + designations | 54.0 % | 0.45 | 31.9 % | 19.9 % |
 | Z Y + slickensides, oxalate, BS by sum | 56.3 % | 0.48 | 33.5 % | 20.9 % |
 | Z2 Z + phosphate retention + volcanic glass | 56.5 % | 0.48 | 33.6 % | 20.9 % |
+| Z3 Z2 + pH NaF + field-moist bulk density | 56.6 % | 0.48 | 33.6 % | 20.9 % |
 
 With SOLUS properties alone the key falls below the no-information rate:
 82 % of the pedons leave their true order undecided, and the key keys out
@@ -112,6 +114,14 @@ Of the 70 pedons keyed as Andisols against another reference order, 35 were
 classified before 1990, when there was no Andisol order (Andepts, Andic
 Umbrepts and similar).
 
+Z3 adds the pH in NaF, which the andic test reads in place of bulk density
+where that is not measured, and the field-moist bulk density where neither
+the 33 kPa nor the oven-dry value is recorded (56.6 %; balanced accuracy
+47.9 %). The KSSL "bulk density for calculations" is not used: where the
+measured values are missing it holds default estimates. The Andisols go
+from 22 to 28 % (133 of 476); those still undecided lack mostly volcanic
+glass (140) and the 0.02-2 mm fraction (59).
+
 ### By date of the reference classification
 
 The reference is the classification of the sampled pedon (`samp_taxorder`),
@@ -126,6 +136,7 @@ of the filtered sets.
 | H | 60.0 % | 62.6 % | 61.3 % | 64.1 % |
 | Z | 56.3 % | 57.5 % | 54.9 % | 53.4 % |
 | Z2 | 56.5 % | 57.9 % | 55.3 % | 53.4 % |
+| Z3 | 56.6 % | 58.0 % | 55.4 % | 53.6 % |
 
 The SOLUS scenarios do not gain from the filter: outdated reference classes
 cost them little. H gains, and the gap from Z2 to H grows from 3.5 points
@@ -141,7 +152,8 @@ Andisols and 79 against 67 % for the Histosols.
 The scripts use the local paths of the package checkout and of the KSSL
 GeoPackage (`soil_data/KSSL/`), as the other benchmarks here do. Set
 `SOILKEY_PKG` to a copy of the package to run against that copy instead of
-the checkout.
+the checkout. `02_classify_scenarios.R` also defines the scenarios after Z3
+(Z4 to Z11); their results are added as their runs finish.
 
 ```
 Rscript 01_build_panel.R <cache> [n]           # panel (lab + NASIS)
@@ -155,6 +167,7 @@ Rscript 06_split_panel.R <cache> <chunk_root>  # 3000-pedon chunks
 ./run_nadesg_chunks.sh                         # scenario Y
 ./run_zfull_chunks.sh                          # scenario Z
 ./run_z2_chunks.sh                             # scenario Z2
+./run_z3_chunks.sh                             # scenario Z3
 Rscript 04_summarise.R <results>               # accuracy, anatomy, recall
 Rscript 05_diagnose.R <results> <scenario>     # per-order bottlenecks
 Rscript 07_by_classdate.R <results>            # by date of the reference
