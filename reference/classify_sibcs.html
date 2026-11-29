@@ -21,7 +21,7 @@ catch-all default), a classificacao para no 2o nivel."><meta property="og:image"
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.457</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.458</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -158,6 +158,11 @@ level above. When no order passes, the name lists the undecided orders in
 brackets as the candidates ("[Ordem indeterminada no SiBCS: ..., ou nao
 classificado]", grade C at most), or is "[Nao classificado no SiBCS]"
 when every order failed; <code>rsg_or_order</code> is then <code>NA</code>.</p>
+<p>Since v0.9.458 (audit C12, reading R2 a) a class whose test passed by an
+inference the text does not make, a diagnostic with
+<code>evidence$inferred = TRUE</code> (the Neossolos Litolicos of a description
+that stops at 50 cm or less with no B horizon), also has the grade C at
+most, with a warning that names the inference.</p>
     </div>
 
     <div class="section level2">

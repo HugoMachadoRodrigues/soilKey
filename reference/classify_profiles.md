@@ -118,9 +118,9 @@ classify_profiles(h2, sites = s, map = m)[, c("profile_id", "wrb", "sibcs", "usd
 #>   profile_id                                                       wrb
 #> 1         p1 Geric Rhodic Ferralsol (Clayic, Epic, Oligoeutric, Humic)
 #> 2         p2                  Chernic Phaeozem (Loamic, Humic, Pachic)
-#>                                                                    sibcs
-#> 1 Latossolos Vermelhos Distróficos típicos, textura argilosa, A moderado
-#> 2                   Chernossolos Háplicos Órticos típicos, textura média
+#>                                                                          sibcs
+#> 1 Latossolos Vermelhos Distróficos típicos, textura argilosa, A moderado, Tmob
+#> 2                    Chernossolos Háplicos Órticos típicos, textura média, Tma
 #>                  usda
 #> 1      Typic Hapludox
 #> 2 Cumulic Haplustolls

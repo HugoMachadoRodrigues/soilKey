@@ -9,7 +9,7 @@ diagnostico subsuperficial (B ou C). 65% para A chernozemico."><meta property="o
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.457</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.458</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -62,7 +62,7 @@ diagnostico subsuperficial (B ou C). 65% para A chernozemico.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">eutrofico</span><span class="op">(</span><span class="va">pedon</span>, min_v <span class="op">=</span> <span class="fl">50</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">eutrofico</span><span class="op">(</span><span class="va">pedon</span>, min_v <span class="op">=</span> <span class="fl">50</span>, section <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -75,6 +75,10 @@ diagnostico subsuperficial (B ou C). 65% para A chernozemico.</p>
 
 <dt id="arg-min-v">min_v<a class="anchor" aria-label="anchor" href="#arg-min-v"></a></dt>
 <dd><p>Numeric threshold or option (see Details).</p></dd>
+
+
+<dt id="arg-section">section<a class="anchor" aria-label="anchor" href="#arg-section"></a></dt>
+<dd><p>NULL (default), the section of the function; else the name of a section of the great groups, read by <code>.sibcs_named_section()</code> (since v0.9.458).</p></dd>
 
 </dl></div>
     <div class="section level2">

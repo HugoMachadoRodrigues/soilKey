@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.457</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.458</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,6 +52,316 @@
       <small>Source: <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.458" id="soilkey-09458">soilKey 0.9.458<a class="anchor" aria-label="anchor" href="#soilkey-09458"></a></h2>
+<p>The seventh to tenth changes of the SiBCS 5th edition (2018) audit, in one release: the definitions of the orders and the subordens, the great groups and subgroups of the 13 orders, and the families (audit C10 to C20, E5, D5 to D23, E3 to E28 and F1 to F23; readings R1 a, R2 a, R22 a to R28 a, R30 a to R34 a and R36 a, decided by Hugo Rodrigues on 27 November 2026). Each part was measured against the one before it, the first against 0.9.452.</p>
+<div class="section level3">
+<h3 id="orders-and-subordens-audit-c10-to-c20-e5-0-9-458">Orders and subordens (audit C10 to C20, E5)<a class="anchor" aria-label="anchor" href="#orders-and-subordens-audit-c10-to-c20-e5-0-9-458"></a></h3>
+<p>C3, C4, C15 and C16 came with 0.9.444, C6 and C7 with 0.9.447, and the clay activity of the Nitossolos (C17) with item (d) of the B nítico in 0.9.452.</p>
+<ul><li>
+<strong>Neossolos subordens</strong> (C10, R1 a; pp. 219-220). The key follows the text: Litólicos, Flúvicos, Regolíticos, Quartzarênicos. The Regolíticos are no longer the catch-all. They need (a) 4 % or more of weatherable primary minerals in the total sand, or (b) 5 % or more of rock fragments or saprolite in the C or Cr within 150 cm. Item (b) is read from the coarse fragments of the C and Cr layers. Item (a) is undecided, because the data model has no weatherable minerals of the total sand. A Neossolo meeting neither item, and not sandy enough for the Quartzarênicos, gets no subordem: the name stops at the order, and the Regolíticos are listed in <code>$ambiguities</code>.</li>
+<li>
+<strong>Neossolos Litólicos</strong> (C11, C12, R2 a; p. 219). The lithic contact is read within 50 cm. Before, any contact counted, because every profile has a layer beginning within 50 cm. A description that stops at 50 cm or less with no B horizon is still taken to rest on the rock. That inference is now documented: the result carries <code>evidence$inferred</code>, <code><a href="../reference/classify_sibcs.html">classify_sibcs()</a></code> lowers the grade to C at most, and a warning names the inference.</li>
+<li>
+<strong>Neossolos Quartzarênicos</strong> (C13; p. 220). The texture is areia or areia franca, finer than francoarenosa nowhere, in every layer above 150 cm and above the rock. A layer whose texture is not measured leaves the test undecided. Before, 70 % sand with clay under 20 % admitted the francoarenosa.</li>
+<li>
+<strong>Espodossolos subordens</strong> (C14; p. 165). The Humilúvicos read Bh and Bhm, numbered or not (Bh1, B2h, B21h), whether alone or over other B horizons. The Ferrilúvicos read Bs and Bsm the same way, and the Ferri-humilúvicos are the residual of the text. Before, the patterns missed Bh1, Bhm, Bsm, B2h and B21h, and the Humilúvicos asked for no Bs anywhere.</li>
+<li>
+<strong>Espodossolos at 400 cm</strong> (E5; Cap 3, p. 90). With only A, E and histic layers above the B espódico, an E among them, the B espódico may begin down to 400 cm. Before, the limit was always 200 cm, so the Hiperespessos classes could not be reached.</li>
+<li>
+<strong>Nitossolos</strong> (G1). A clay not measured in a surface layer leaves the 350 g/kg requirement undecided. Before, it failed the requirement.</li>
+<li>
+<strong>Latossolos</strong> (C18; p. 110 b). Only a B textural above the B latossólico takes the profile out, since the first diagnostic horizon prevails.</li>
+<li>
+<strong>Gleissolos</strong> (C19; p. 113). A subsurface diagnostic horizon above the glei, none of its layers glei, takes the profile out. The horizons tested are the B textural, latossólico, nítico, incipiente, espódico and plânico, and the horizonte vértico. This was not tested before.</li>
+<li>
+<strong>Subordens defined more loosely than the text</strong> (C20).
+<ul><li>Chernossolos Rêndzicos (p. 157). The carbonate must be in the layers of the A chernozêmico or of the C, with no B of 10 cm or more. Path (b), a lithic contact under an A with 150 g/kg of CaCO3, is now tested.</li>
+<li>Cambissolos Hísticos (p. 139) and Organossolos Fólicos (p. 243). Both ask for an O hístico: an O layer of the horizonte hístico. The text defines the O by a saturation under 30 consecutive days (Cap 2, p. 49).</li>
+<li>Planossolos Nátricos (p. 251). Two paths are tested: (a) the sodium in the first layer of the B plânico, within 200 cm; (b) the sodium within 150 cm, with Mg + Na above Ca + H in the upper B, where H is the CEC less the bases and the Al.</li>
+<li>Plintossolos Argilúvicos (p. 261). The caráter argilúvico now counts with the B textural.</li>
+<li>Vertissolos Hidromórficos (p. 273). The glei must begin within 50 cm, or between 50 and 100 cm under greyish horizons. Greyish uses the colours the text gives the Argissolos Acinzentados (hue 7.5YR or yellower, value 5 or more, chroma under 4), in the maior parte of the layers above the glei. The caráter redóxico is no longer read.</li>
+<li>Vertissolos Ebânicos (p. 273). The caráter ebânico is read in the B and C layers within 100 cm, through <code>carater_ebanico(section = "b_and_c")</code>.</li>
+</ul></li>
+</ul><p>Measured on the 4,674 complete BDsolos profiles, this part against 0.9.452:</p>
+<table class="table"><thead><tr><th></th>
+<th>0.9.452</th>
+<th>after</th>
+</tr></thead><tbody><tr><td>Order agreement</td>
+<td>2,956</td>
+<td>2,956</td>
+</tr><tr><td>Subordem agreement (2,955 SiBCS 5 labels)</td>
+<td>1,304</td>
+<td>1,299</td>
+</tr><tr><td>Grade A</td>
+<td>839</td>
+<td>710</td>
+</tr></tbody></table><ul><li>Two Gleissolos with a B textural above the glei leave the order. One goes to the Argissolos and one to the Luvissolos. Neither agreed with its label before or after.</li>
+<li>313 of the 741 complete Neossolos now stop at the order: 256 Regolíticos, 43 Quartzarênicos and 14 Litólicos. 93 Litólicos are named through the inference, with grade C.</li>
+<li>Subordem agreement loses 30 and gains 25 among the scored labels:
+<ul><li>Neossolos −11. The Quartzarênicos of textura francoarenosa cost 13 (several labels say “textura média”); between the Quartzarênicos and the Regolíticos, 8 are lost and 9 gained.</li>
+<li>Espodossolos Humilúvicos +5.</li>
+<li>Vertissolos Hidromórficos to Háplicos +2.</li>
+<li>Planossolos Nátricos to Háplicos −1.</li>
+</ul></li>
+<li>Three fixtures change:
+<ul><li>
+<code><a href="../reference/make_arenosol_canonical.html">make_arenosol_canonical()</a></code> stays a Quartzarênico, with grade C, since the Regolíticos before it are undecided.</li>
+<li>
+<code><a href="../reference/make_chernossolo_canonical.html">make_chernossolo_canonical()</a></code> goes from Rêndzicos Órticos típicos to Háplicos Carbonáticos típicos. A 40 cm Bk lies between the A and the carbonatic Ck, and the text admits only a Bi under 10 cm there.</li>
+<li>
+<code><a href="../reference/make_gypsisol_canonical.html">make_gypsisol_canonical()</a></code> goes from Neossolos Regolíticos Eutróficos típicos to Neossolos.</li>
+</ul></li>
+</ul></div>
+<div class="section level3">
+<h3 id="great-groups-and-subgroups-of-six-orders-audit-d5-to-d23-0-9-458">Great groups and subgroups of six orders (audit D5 to D23)<a class="anchor" aria-label="anchor" href="#great-groups-and-subgroups-of-six-orders-audit-d5-to-d23-0-9-458"></a></h3>
+<p>The Argissolos, Cambissolos, Chernossolos, Latossolos, Luvissolos and Nitossolos (readings R22 a to R25 a). D1 came with 0.9.444. D2 to D4, D7, D10, D12, D13 and D16 came with the attributes of 0.9.452.</p>
+<ul><li>
+<strong>Nitossolos férricos</strong> (D5; pp. 234-235). The Fe2O3 starts at 150 g/kg, as the text gives it for the Nitossolos. Before, the 180 g/kg of the other orders was used.</li>
+<li>
+<strong>Latossolos argissólicos</strong> (D6, R24 a; pp. 201-212). The text’s “e/ou”: a ratio B/A of 1.4 or more by the means of item (h), or, in a B layer (BA left out) within 200 cm, moderate blocky structure with few and weak cerosidade. This is <code>carater_argissolico_lat()</code>. Before, the subgroups called the caráter argilúvico.</li>
+<li>
+<strong>Cambissolos latossólicos</strong> (D8, R22 a; pp. 144-155). A B with the other requirements of the B latossólico, 50 cm thick, whose CEC is 17 to under 27 cmolc/kg of clay, within 150 cm (<code>carater_latossolico_camb()</code>). Before, the test was the Argissolos one, a B latossólico below a B textural, which a Cambissolo cannot meet.</li>
+<li>
+<strong>Nitossolos latossólicos</strong> (D9; pp. 239-242). The B latossólico must lie below the B nítico, within 150 cm (<code>carater_latossolico_nito()</code>).</li>
+<li>
+<strong>Cambissólicos</strong> (D11, R23 a; pp. 126, 204-212, 215).
+<ul><li>The weatherable minerals and the rock fragments are read from what the description records, in two new fields: <code>weatherable_minerals_visible_pct</code> and <code>rock_fragments_described_pct</code>. Both are field observations, absent when not recorded.</li>
+<li>The laboratory gravel (<code>coarse_fragments_pct</code>) can be of any material and is no longer read as rock fragments.</li>
+<li>Every B layer counts (BA, Btg, Btn and Btf included); BC and B/C do not.</li>
+<li>In the Latossolos the window is 200 cm, and any amount below the limits of the B incipiente counts.</li>
+</ul></li>
+<li>
+<strong>Plintossólicos and petroplínticos</strong> (D14, D15). The horizonte plíntico counts with the caráter plíntico (<code>carater_plintossolico()</code>). The window is 150 cm, or 200 cm in the Latossolos, where the petroplínticos also read 200 cm.</li>
+<li>
+<strong>Retráticos</strong> (D17). Read in the first 100 cm of the B of the Latossolos.</li>
+<li>
+<strong>Luvissólicos</strong> (D18; pp. 134, 138). Ta of 20 or more and S of 5 or more, both in the maior parte of the first 100 cm of the B. Before, one B layer was enough.</li>
+<li>
+<strong>Psamíticos</strong> (D19; p. 203). Clay under 200 g/kg in the maior parte of the first 150 cm. Before, the thickness-weighted mean was used.</li>
+<li>
+<strong>Nitossólicos</strong> (D20, R25 a; pp. 129-138). The structure of the B nítico is now required with the cerosidade: blocks or prisms of moderate or strong grade, undecided where not recorded.</li>
+<li>
+<strong>Luvissolos Pálicos</strong> (D21; p. 214). The solum is every A, E and B layer; BC, B/C and AC are left out. Before, a designation pattern missed most B sub-horizons.</li>
+<li>
+<strong>Contact depths</strong> (D22). A contact “dentro de 50 cm” may lie at 50 cm, in <code>contato_litico()</code> and <code>contato_litico_fragmentario()</code>. The lépticos and leptofragmentários lie deeper than 50 cm.</li>
+<li>
+<strong>Chernossolos Rêndzicos Petrocálcicos</strong> (D23; p. 158). The petrocálcico must begin within 150 cm (<code>horizonte_petrocalcico(max_depth_cm =)</code>).</li>
+</ul><p>Measured on the 4,674 complete BDsolos profiles, this part against the orders and subordens above:</p>
+<table class="table"><thead><tr><th></th>
+<th>before</th>
+<th>after</th>
+</tr></thead><tbody><tr><td>Order agreement</td>
+<td>2,956</td>
+<td>2,956</td>
+</tr><tr><td>Subordem agreement (2,955 SiBCS 5 labels)</td>
+<td>1,299</td>
+<td>1,300</td>
+</tr><tr><td>Great group agreement (1,513 labels)</td>
+<td>572</td>
+<td>575</td>
+</tr><tr><td>Subgroup agreement (781 labels)</td>
+<td>223</td>
+<td>233</td>
+</tr><tr><td>Grade A</td>
+<td>710</td>
+<td>698</td>
+</tr></tbody></table><ul><li>339 complete names change: Latossolos 231, Argissolos 40, Luvissolos 32, Cambissolos 22, Nitossolos 8, Neossolos 6.</li>
+<li>Name counts on the complete profiles:
+<ul><li>argissólicos +196 (Latossolos);</li>
+<li>cambissólicos −53 (no rock fragments are recorded in BDsolos);</li>
+<li>Pálicos 13 to 45;</li>
+<li>latossólicos 56 to 77;</li>
+<li>luvissólicos −16;</li>
+<li>Eutroférricos 56 to 61 and Distroférricos 91 to 94 (Nitossolos);</li>
+<li>nitossólicos 93 to 99;</li>
+<li>psamíticos 56 to 50.</li>
+</ul></li>
+<li>The subgroup gains are mostly Latossolos Amarelos argissólicos (+6) and Cambissolos latossólicos (+4). Of the 6 losses, 5 are típicos labels now named argissólicos or latossólicos, and 1 is a Latossolo cambissólico label now named típico.</li>
+<li>Four Neossolos Quartzarênicos lépticos with a contact at 50 cm become Litólicos. Two Cambissolos lépticos become típicos, since their great groups have no líticos subgroup.</li>
+<li>Three fixtures change:
+<ul><li>
+<code><a href="../reference/make_luvisol_canonical.html">make_luvisol_canonical()</a></code> goes from Pálicos cambissólicos to Pálicos típicos.</li>
+<li>
+<code><a href="../reference/make_luvissolo_canonical.html">make_luvissolo_canonical()</a></code> and <code><a href="../reference/make_retisol_canonical.html">make_retisol_canonical()</a></code> go from Órticos típicos to Pálicos típicos.</li>
+</ul></li>
+</ul></div>
+<div class="section level3">
+<h3 id="great-groups-and-subgroups-of-seven-orders-audit-e3-to-e28-0-9-458">Great groups and subgroups of seven orders (audit E3 to E28)<a class="anchor" aria-label="anchor" href="#great-groups-and-subgroups-of-seven-orders-audit-e3-to-e28-0-9-458"></a></h3>
+<p>The Espodossolos, Gleissolos, Neossolos, Organossolos, Planossolos, Plintossolos and Vertissolos (readings R26 a to R28 a).</p>
+<ul><li>Already done in earlier changes:
+<ul><li>E1 and E8 came with 0.9.444;</li>
+<li>E2, E4, E13, E15 and E21 came with 0.9.452.</li>
+</ul></li>
+<li>
+<strong>Sections of the great groups</strong> (E3, E10 to E12, R26 a). The clay activity, the V and the caráter alumínico gain an argument <code>section = "bc_100"</code>, <code>"all_50"</code>, <code>"c_150"</code>, <code>"b_150"</code> or <code>"bc_first_100"</code>. These are the sections the text names for each order:
+<ul><li>the Gleissolos read the B and/or C within 100 cm of the surface;</li>
+<li>the Litólicos, the horizons within 50 cm;</li>
+<li>the Flúvicos and Regolíticos, the C within 150 cm, undecided without a C;</li>
+<li>the Planossolos Háplicos, the B within 150 cm, or 200 cm when the B begins deeper;</li>
+<li>the Plintossolos, the first 100 cm of the B and/or C.</li>
+</ul>
+Before, these read the first 100 cm of the B, or one C layer at any depth.</li>
+<li>
+<strong>Espodossolos</strong> (E5 to E7, R28 a; pp. 166-174).
+<ul><li>The Hidromórficos, Hidro-hiperespessos and Hiperespessos read the depth of the B espódico (<code>carater_espodico_profundo()</code>). Before, the caráter espódico, which needs the oxalate, stood in.</li>
+<li>
+<code>carater_hidromorfico(subordem =)</code> is the test of each subordem: an H hístico, an Eg, manganese in the E or B espódico (Humilúvicos), and also mottles or iron oxides (the others).</li>
+<li>The arênicos and espessarênicos read areia or areia franca from the surface to the top of the B espódico (<code>carater_arenico_espodico()</code>).</li>
+</ul></li>
+<li>
+<strong>Gleissolos intergrades</strong> (E9, E19, E20, R27 a).
+<ul><li>The cambissólicos read a B layer inside the glei, 10 cm or more (<code>carater_bi_glei()</code>).</li>
+<li>The luvissólicos read a B textural coincident with the glei, with no abrupt change (<code>carater_bt_glei()</code>).</li>
+<li>The argissólicos read a B textural with no abrupt change, or a B incipiente with the caráter argilúvico (<code>carater_argissolico_glei()</code>).</li>
+<li>The planossólicos read the caráter plânico alone (<code>carater_planossolico(b_planico = FALSE)</code>).</li>
+<li>The neofluvissólicos ask for the caráter flúvico with four layers or more within 100 cm (<code>carater_neofluvissolico_glei()</code>).</li>
+</ul></li>
+<li>
+<strong>Organossolos Fíbricos, Hêmicos and Sápricos</strong> (E14). The class is read in the maior parte of the H and O layers within 100 cm. Before, one layer was enough.</li>
+<li>
+<strong>Unreachable intergrades</strong> (E16, E17). The Quartzarênicos Órticos argissólicos read the lamellae (<code>carater_lamelas_rq()</code>). The latossólicos read an areia franca near the francoarenosa with weak granular structure (<code>carater_latossolico_rq()</code>). The Plintossolos Concrecionários latossólicos and cambissólicos read the B latossólico or the B incipiente within 150 cm.</li>
+<li>
+<strong>Neossolos Litólicos Carbonáticos</strong> (E18). No A chernozêmico is allowed (<code>carater_carbonatico_litolico()</code>).</li>
+<li>
+<strong>Plintossólicos and solódicos</strong> (E22, E23). The plintossólicos of the Gleissolos, Neossolos and Planossolos read <code>carater_plintossolico()</code>. The solódicos of the Planossolos, Plintossolos and Vertissolos read within 150 cm.</li>
+<li>
+<strong>Boundaries</strong> (E24). The espessarênicos, térricos and tiônicos lie beyond 100, 30 and 100 cm. A boundary at exactly the limit no longer counts for both classes.</li>
+<li>
+<strong>H hístico</strong> (E25). The Gleissolos Tiomórficos Hísticos ask for an H (<code>horizonte_H_histico()</code>).</li>
+<li>
+<strong>Planossolos espessos and mésicos</strong> (E26). A layer of francoarenosa or finer texture must lie above the B plânico.</li>
+<li>
+<strong>Regolíticos Psamíticos</strong> (E27). No Cr is allowed within 50 cm.</li>
+<li>
+<strong>Neossolos Quartzarênicos Hidromórficos</strong> (E28; pp. 222-223). This is a test of their own (<code>carater_hidromorfico_rq()</code>). The drainage class of the site must be imperfectly, poorly or very poorly drained. Then either an H hístico, or the colours of item (d) in a layer within 50 cm, is needed. The water-table observations of items (b) and (c) are recorded nowhere and count as absent.</li>
+</ul><p>Measured on the 4,674 complete BDsolos profiles, this part against the six orders above:</p>
+<table class="table"><thead><tr><th></th>
+<th>before</th>
+<th>after</th>
+</tr></thead><tbody><tr><td>Order agreement</td>
+<td>2,956</td>
+<td>2,956</td>
+</tr><tr><td>Subordem agreement</td>
+<td>1,300</td>
+<td>1,300</td>
+</tr><tr><td>Great group agreement (1,513 labels)</td>
+<td>575</td>
+<td>582</td>
+</tr><tr><td>Subgroup agreement (781 labels)</td>
+<td>233</td>
+<td>239</td>
+</tr><tr><td>Grade A</td>
+<td>698</td>
+<td>697</td>
+</tr></tbody></table><ul><li>150 complete names change.</li>
+<li>Gleissolos:
+<ul><li>25 more stop at the subordem (41 to 66), mostly where no clay is measured, so the activity of the section is undecided;</li>
+<li>the Ta, Tb, Eutróficos, Distróficos and Alumínicos move with the section;</li>
+<li>the cambissólicos go from 3 to 10.</li>
+</ul></li>
+<li>Espodossolos: the arênicos rise (188 to 206 complete names across the orders) and the espessarênicos go from 13 to 15.</li>
+<li>Neossolos:
+<ul><li>the Quartzarênicos Hidromórficos go from 20 to 9 names. Four hidromórfico labels are lost: their layers within 50 cm have neither the colours nor the mottles item (d) asks for;</li>
+<li>five Litólicos gain a great group from the horizons within 50 cm.</li>
+</ul></li>
+<li>Great group agreement: 14 gained, 7 lost. Subgroup agreement: 8 gained, 2 lost.</li>
+<li>Two fixtures change: <code><a href="../reference/make_gleissolo_canonical.html">make_gleissolo_canonical()</a></code> and <code><a href="../reference/make_gleysol_canonical.html">make_gleysol_canonical()</a></code> go from Gleissolos Háplicos Ta Eutróficos típicos to cambissólicos, as reading R27 a anticipated.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="families-audit-f1-to-f23-0-9-458">Families (audit F1 to F23)<a class="anchor" aria-label="anchor" href="#families-audit-f1-to-f23-0-9-458"></a></h3>
+<p>Readings R30 a to R34 a and R36 a. The family is not part of the name unless <code>classify_sibcs(include_familia = TRUE)</code> is asked, so no name changes otherwise.</p>
+<ul><li>
+<strong>Texture</strong> (F1 to F4, R33 a, R34 a; Cap 1, pp. 46-47; Cap 18, pp. 282-284).
+<ul><li>The notation is binary, the A and E against the B and C, when the two differ (“textura média/argilosa”).</li>
+<li>The Neossolos Quartzarênicos take the subgrupamento, not the textural group.</li>
+<li>The arênicos and espessarênicos of the Argissolos, Luvissolos, Planossolos and Plintossolos are recognised by their name. Before, the end of the code was read, which missed half of them.</li>
+<li>The subgrupamento classes are the textural classes of the triangle: areia, areia franca, francoarenosa with more than 520 g/kg of sand, franco-argiloarenosa.</li>
+</ul></li>
+<li>
+<strong>Constituição esquelética</strong> (F5, R31 a). It reads the calhaus (<code>cobbles_stones_wt_pct</code>) as an estimate of the volume over 2 cm. The gravel is no longer read.</li>
+<li>
+<strong>A type</strong> (F6 to F8, R30 a).
+<ul><li>The A antrópico comes right after the hístico.</li>
+<li>The A moderado is undecided where the surface horizon has no carbon, V or moist colour.</li>
+<li>The type is left out where the class name already says it (húmicos, hísticos, chernossólicos).</li>
+</ul></li>
+<li>
+<strong>Base saturation and álico</strong> (F9 to F12, R32 a, R36 a).
+<ul><li>Both are left out only where the class name already says them (Eutróficos, Distróficos, Eutroférricos, Distroférricos, Eutrocoesos, Distrocoesos, Alumínicos), and the V also in the Chernossolos and Luvissolos. Before, they were left out by order, against the decision of 0.9.297.</li>
+<li>V is read in the B (or in the C with no B), without the epi-, meso- and endo- prefixes.</li>
+<li>The álico is read in any mineral layer, so the epi- prefix covers the
+<ol style="list-style-type: upper-alpha"><li></li>
+</ol></li>
+</ul></li>
+<li>
+<strong>Activity of the clay</strong> (F13 to F15; p. 287).
+<ul><li>Read in the B (BA in, BC out), or in the C with no B. Before, every horizon within 150 cm was read, the A included.</li>
+<li>Not applied to areia or areia franca.</li>
+<li>Applied also to the Latossolos, Chernossolos, Luvissolos and Vertissolos (“mesmo para”, p. 287).</li>
+</ul></li>
+<li>
+<strong>Iron oxides</strong> (F16 to F19; p. 287).
+<ul><li>The Neossolos Litólicos and Regolíticos take them from their horizons, since they have no B. The other Neossolos do not take them.</li>
+<li>They are left out where the great group already says them (the férricos).</li>
+<li>The Nitossolos are férricos from 150 g/kg.</li>
+</ul></li>
+<li>
+<strong>Ândico</strong> (F20). Only for the Cambissolos Hísticos and the Organossolos Fólicos.</li>
+<li>
+<strong>Organossolos</strong> (F21, R36 a).
+<ul><li>The organic layers are those with 80 g/kg of carbon or more, or designated H or O.</li>
+<li>“espesso” counts the organic material continuous from the surface.</li>
+<li>The lenhosidade has the classes of the stoniness: 3-15, 15-50 and 50-90 %.</li>
+</ul></li>
+<li>
+<strong>Clay mineralogy</strong> (F22). <code><a href="../reference/familia_mineralogia_argila_geral.html">familia_mineralogia_argila_geral()</a></code> gives only the Ki/Kr classes of the text. The “esmectítica” and “mista” are gone.</li>
+<li>
+<strong>Concretions</strong> (F23; pp. 81, 284-285). A new dimension, with the prefix of their depth (“endoconcrecionário”). It is read from a “cn” designation or the site field <code>petroplinthite_present</code>.</li>
+</ul><p>Measured on the 4,744 complete BDsolos records, this part against the great groups and subgroups above:</p>
+<table class="table"><thead><tr><th>Family dimension</th>
+<th>profiles with a value, before</th>
+<th>after</th>
+</tr></thead><tbody><tr><td>Saturação por bases</td>
+<td>160</td>
+<td>1,131</td>
+</tr><tr><td>Álico</td>
+<td>286</td>
+<td>1,950</td>
+</tr><tr><td>Atividade da argila</td>
+<td>2,389</td>
+<td>3,498</td>
+</tr><tr><td>Tipo de horizonte superficial</td>
+<td>3,294</td>
+<td>2,880</td>
+</tr><tr><td>Constituição esquelética</td>
+<td>102</td>
+<td>3</td>
+</tr><tr><td>Concrecionário</td>
+<td>0</td>
+<td>148</td>
+</tr></tbody></table><ul><li>Against the BDsolos’s own fields:
+<ul><li>álico: 125 of its 1,159 álico profiles before, 810 now. soilKey also gives álico to 530 profiles the field calls distrófico or eutrófico, against 83 before;</li>
+<li>Ta and Tb: 682 of 843 compared before (81 %), 985 of 1,064 now (93 %).</li>
+</ul></li>
+<li>The textural group changes in 1,714 profiles, mostly to a binary notation.</li>
+<li>Families of 31 of the 44 fixtures change. Among them:
+<ul><li>
+<code><a href="../reference/make_acrisol_canonical.html">make_acrisol_canonical()</a></code> gains “epiálico”;</li>
+<li>
+<code><a href="../reference/make_arenosol_canonical.html">make_arenosol_canonical()</a></code> goes from “textura arenosa” to “textura muito arenosa”;</li>
+<li>
+<code><a href="../reference/make_cryosol_canonical.html">make_cryosol_canonical()</a></code> and <code><a href="../reference/make_leptosol_canonical.html">make_leptosol_canonical()</a></code> lose “esquelética”;</li>
+<li>
+<code><a href="../reference/make_umbrisol_canonical.html">make_umbrisol_canonical()</a></code> loses “A húmico”;</li>
+<li>
+<code><a href="../reference/make_andosol_canonical.html">make_andosol_canonical()</a></code> loses “ândico”;</li>
+<li>
+<code><a href="../reference/make_latossolo_canonical.html">make_latossolo_canonical()</a></code> and <code><a href="../reference/make_ferralsol_canonical.html">make_ferralsol_canonical()</a></code> gain “Tmob”;</li>
+<li>the Chernossolos and Luvissolos fixtures gain “Tma”.</li>
+</ul></li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.457" id="soilkey-09457">soilKey 0.9.457<a class="anchor" aria-label="anchor" href="#soilkey-09457"></a></h2>
 <p>The KSSL key-ceiling benchmark (<code>inst/benchmarks/kssl_key_ceiling/</code>) gains scenario Z6: Z5 plus the NASIS effervescence with HCl and the KSSL estimated organic carbon where no organic carbon is measured. No package code changes.</p>

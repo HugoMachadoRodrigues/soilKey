@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.457</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.458</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -159,7 +159,7 @@ sedimentos argilosos do Terciario.</p>
 <span><span class="co">#&gt;  $ ph_h2o     : num  5.5 5.3 5 5 5.1</span></span>
 <span><span class="co">#&gt;  $ clay_pct   : num  18 28 45 42 38</span></span>
 <span><span class="co">#&gt;  $ bs_pct     : num  35 25 20 18 20</span></span>
-<span><span class="co">#&gt;  - attr(*, ".internal.selfref")=&lt;pointer: 0x5f74c28d01b0&gt;</span></span></code></pre></div>
+<span><span class="co">#&gt;  - attr(*, ".internal.selfref")=&lt;pointer: 0x647b482751b0&gt;</span></span></code></pre></div>
 <p>Construindo o <code>PedonRecord</code> (R6 com <code>site</code> +
 <code>horizons</code>):</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
@@ -233,8 +233,8 @@ um <code>ClassificationResult</code> por sistema:</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ── <span style="font-weight: bold;">ClassificationResult (SiBCS 5a edicao)</span> ──</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Name: Argissolos Vermelho-Amarelos Distróficos típicos, textura argilosa, A</span></span>
-<span><span class="co">#&gt; moderado, Tmob</span></span>
+<span><span class="co">#&gt; Name: Argissolos Vermelho-Amarelos Distróficos típicos, textura média/argilosa,</span></span>
+<span><span class="co">#&gt; A moderado, Tmob</span></span>
 <span><span class="co">#&gt; RSG/Order: Argissolos</span></span>
 <span><span class="co">#&gt; Evidence grade: C</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -292,13 +292,15 @@ um <code>ClassificationResult</code> por sistema:</p>
 <span><span class="co">#&gt; 34. PVAdLa Argissolos Vermelho-Amarelos Distróficos latossólicos -- failed</span></span>
 <span><span class="co">#&gt; 35. PVAdTp Argissolos Vermelho-Amarelos Distróficos típicos -- PASSED</span></span>
 <span><span class="co">#&gt; 36. PVAdTp Argissolos Vermelho-Amarelos Distróficos típicos -- assigned</span></span>
-<span><span class="co">#&gt; 37. grupamento_textural argilosa -- info</span></span>
+<span><span class="co">#&gt; 37. grupamento_textural média/argilosa -- info</span></span>
 <span><span class="co">#&gt; 38. distribuicao_cascalhos distribuicao_cascalhos -- info</span></span>
 <span><span class="co">#&gt; 39. constituicao_esqueletica constituicao_esqueletica -- info</span></span>
-<span><span class="co">#&gt; 40. tipo_horizonte_superficial moderado -- info</span></span>
-<span><span class="co">#&gt; 41. atividade_argila Tmob -- info</span></span>
-<span><span class="co">#&gt; 42. oxidos_ferro oxidos_ferro -- info</span></span>
-<span><span class="co">#&gt; 43. ??  textura argilosa, A moderado, Tmob -- info</span></span></code></pre></div>
+<span><span class="co">#&gt; 40. concrecionario concrecionario -- info</span></span>
+<span><span class="co">#&gt; 41. tipo_horizonte_superficial moderado -- info</span></span>
+<span><span class="co">#&gt; 42. saturacao_aluminio saturacao_aluminio -- info</span></span>
+<span><span class="co">#&gt; 43. atividade_argila Tmob -- info</span></span>
+<span><span class="co">#&gt; 44. oxidos_ferro oxidos_ferro -- info</span></span>
+<span><span class="co">#&gt; 45. ??  textura média/argilosa, A moderado, Tmob -- info</span></span></code></pre></div>
 <p>A descida vai do nivel da Ordem (<code>Argissolos</code>) ate o
 Subgrupo, passando pelos discriminantes:</p>
 <ul>
@@ -454,10 +456,10 @@ o solum).</p>
 <span><span class="co">#&gt; 1    SiBCS 5a</span></span>
 <span><span class="co">#&gt; 2    WRB 2022</span></span>
 <span><span class="co">#&gt; 3 USDA-ST 13a</span></span>
-<span><span class="co">#&gt;                                                                                   Classe</span></span>
-<span><span class="co">#&gt; 1   Argissolos Vermelho-Amarelos Distróficos típicos, textura argilosa, A moderado, Tmob</span></span>
-<span><span class="co">#&gt; 2 Rhodic Ferralic Lixisol (Clayic, Cutanic, Differentic, Epic, Geric, Ochric, Profondic)</span></span>
-<span><span class="co">#&gt; 3                                                                               Ultisols</span></span>
+<span><span class="co">#&gt;                                                                                       Classe</span></span>
+<span><span class="co">#&gt; 1 Argissolos Vermelho-Amarelos Distróficos típicos, textura média/argilosa, A moderado, Tmob</span></span>
+<span><span class="co">#&gt; 2     Rhodic Ferralic Lixisol (Clayic, Cutanic, Differentic, Epic, Geric, Ochric, Profondic)</span></span>
+<span><span class="co">#&gt; 3                                                                                   Ultisols</span></span>
 <span><span class="co">#&gt;   EvidGrade</span></span>
 <span><span class="co">#&gt; 1         C</span></span>
 <span><span class="co">#&gt; 2         A</span></span>

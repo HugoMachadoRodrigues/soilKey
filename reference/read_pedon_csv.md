@@ -64,8 +64,8 @@ pedon <- read_pedon_csv(f)
 classify_all(pedon)$summary
 #>                                              wrb
 #> 1 Rhodic Ferralsol (Clayic, Epic, Eutric, Humic)
-#>                                                                    sibcs
-#> 1 Latossolos Vermelhos Distróficos típicos, textura argilosa, A moderado
+#>                                                                          sibcs
+#> 1 Latossolos Vermelhos Distróficos típicos, textura argilosa, A moderado, Tmob
 #>             usda
 #> 1 Typic Hapludox
 ```

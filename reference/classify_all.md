@@ -139,8 +139,8 @@ all_three <- classify_all(pr)
 all_three$summary
 #>                                                         wrb
 #> 1 Geric Rhodic Ferralsol (Clayic, Epic, Oligoeutric, Humic)
-#>                                                                    sibcs
-#> 1 Latossolos Vermelhos Distróficos típicos, textura argilosa, A moderado
+#>                                                                          sibcs
+#> 1 Latossolos Vermelhos Distróficos típicos, textura argilosa, A moderado, Tmob
 #>             usda
 #> 1 Typic Hapludox
 

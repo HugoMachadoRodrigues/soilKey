@@ -5,7 +5,7 @@ V \< 50% no horizonte diagnostico subsuperficial.
 ## Usage
 
 ``` r
-distrofico(pedon, max_v = 50)
+distrofico(pedon, max_v = 50, section = NULL)
 ```
 
 ## Arguments
@@ -18,6 +18,12 @@ distrofico(pedon, max_v = 50)
 - max_v:
 
   Numeric threshold or option (see Details).
+
+- section:
+
+  NULL (default), the section of the function; else the name of a
+  section of the great groups, read by `.sibcs_named_section()` (since
+  v0.9.458).
 
 ## Value
 

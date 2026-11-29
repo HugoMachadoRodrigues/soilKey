@@ -6,7 +6,7 @@ diagnostico subsuperficial (B ou C). 65% para A chernozemico.
 ## Usage
 
 ``` r
-eutrofico(pedon, min_v = 50)
+eutrofico(pedon, min_v = 50, section = NULL)
 ```
 
 ## Arguments
@@ -19,6 +19,12 @@ eutrofico(pedon, min_v = 50)
 - min_v:
 
   Numeric threshold or option (see Details).
+
+- section:
+
+  NULL (default), the section of the function; else the name of a
+  section of the great groups, read by `.sibcs_named_section()` (since
+  v0.9.458).
 
 ## Value
 

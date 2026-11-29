@@ -68,7 +68,7 @@ str(horizontes[, .(designation, top_cm, bottom_cm, ph_h2o, clay_pct, bs_pct)])
 #>  $ ph_h2o     : num  5.5 5.3 5 5 5.1
 #>  $ clay_pct   : num  18 28 45 42 38
 #>  $ bs_pct     : num  35 25 20 18 20
-#>  - attr(*, ".internal.selfref")=<pointer: 0x5f74c28d01b0>
+#>  - attr(*, ".internal.selfref")=<pointer: 0x647b482751b0>
 ```
 
 Construindo o `PedonRecord` (R6 com `site` + `horizons`):
@@ -152,8 +152,8 @@ print(res$sibcs)
 #> 
 #> ── ClassificationResult (SiBCS 5a edicao) ──
 #> 
-#> Name: Argissolos Vermelho-Amarelos Distróficos típicos, textura argilosa, A
-#> moderado, Tmob
+#> Name: Argissolos Vermelho-Amarelos Distróficos típicos, textura média/argilosa,
+#> A moderado, Tmob
 #> RSG/Order: Argissolos
 #> Evidence grade: C
 #> 
@@ -211,13 +211,15 @@ print(res$sibcs)
 #> 34. PVAdLa Argissolos Vermelho-Amarelos Distróficos latossólicos -- failed
 #> 35. PVAdTp Argissolos Vermelho-Amarelos Distróficos típicos -- PASSED
 #> 36. PVAdTp Argissolos Vermelho-Amarelos Distróficos típicos -- assigned
-#> 37. grupamento_textural argilosa -- info
+#> 37. grupamento_textural média/argilosa -- info
 #> 38. distribuicao_cascalhos distribuicao_cascalhos -- info
 #> 39. constituicao_esqueletica constituicao_esqueletica -- info
-#> 40. tipo_horizonte_superficial moderado -- info
-#> 41. atividade_argila Tmob -- info
-#> 42. oxidos_ferro oxidos_ferro -- info
-#> 43. ??  textura argilosa, A moderado, Tmob -- info
+#> 40. concrecionario concrecionario -- info
+#> 41. tipo_horizonte_superficial moderado -- info
+#> 42. saturacao_aluminio saturacao_aluminio -- info
+#> 43. atividade_argila Tmob -- info
+#> 44. oxidos_ferro oxidos_ferro -- info
+#> 45. ??  textura média/argilosa, A moderado, Tmob -- info
 ```
 
 A descida vai do nivel da Ordem (`Argissolos`) ate o Subgrupo, passando
@@ -372,10 +374,10 @@ data.frame(
 #> 1    SiBCS 5a
 #> 2    WRB 2022
 #> 3 USDA-ST 13a
-#>                                                                                   Classe
-#> 1   Argissolos Vermelho-Amarelos Distróficos típicos, textura argilosa, A moderado, Tmob
-#> 2 Rhodic Ferralic Lixisol (Clayic, Cutanic, Differentic, Epic, Geric, Ochric, Profondic)
-#> 3                                                                               Ultisols
+#>                                                                                       Classe
+#> 1 Argissolos Vermelho-Amarelos Distróficos típicos, textura média/argilosa, A moderado, Tmob
+#> 2     Rhodic Ferralic Lixisol (Clayic, Cutanic, Differentic, Epic, Geric, Ochric, Profondic)
+#> 3                                                                                   Ultisols
 #>   EvidGrade
 #> 1         C
 #> 2         A
