@@ -1,3 +1,23 @@
+# soilKey 0.9.453
+
+The KSSL key-ceiling benchmark (`inst/benchmarks/kssl_key_ceiling/`) gains
+scenario Z2, Z plus the phosphate retention and the volcanic glass of the
+lab, and a summary by date of the reference classification. No package
+code changes.
+
+* Z2 gets 56.5 % of the orders right on the 26,726 pedons (balanced
+  accuracy 47.4 %), against 56.3 % for Z. The Andisols go from 0 to 22 %
+  (41 % in H, which reaches them through the NASIS diagnostic feature
+  "andic soil properties"); 184 stay undecided, mostly for want of volcanic
+  glass, bulk density and pH in NaF.
+* Half of the 70 pedons keyed as Andisols against another reference order
+  were classified before 1990, when there was no Andisol order.
+* `07_by_classdate.R` scores every scenario on the pedons classified since
+  1990, 1999 and 2014. The SOLUS scenarios do not gain (Z2: 56.5 % on all
+  pedons, 55.3 % since 1999, 53.4 % since 2014), but H does (60.0, 61.3 and
+  64.1 %): the NASIS diagnostic features it falls back on are recorded for
+  38 % of the pedons classified before 1990 and 83 % of those since 2014.
+
 # soilKey 0.9.452
 
 The sixth change of the SiBCS 5th edition (2018) audit: the diagnostic

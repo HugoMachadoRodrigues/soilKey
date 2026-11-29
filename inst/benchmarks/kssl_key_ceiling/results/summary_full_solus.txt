@@ -1,24 +1,25 @@
 
 No-information rate (majority order): 27.6 %
 
-    scenario                                label     n order_acc  order_ci
-      <char>                               <char> <int>     <num>    <char>
- 1:        A                             lab only 26726      35.9 35.3–36.5
- 2:        B                   + NASIS morphology 26726      56.8 56.2–57.4
- 3:        C              + designation inference 26726      56.5 55.9–57.1
- 4:        D            C + recorded STR (oracle) 26726      56.8 56.2–57.4
- 5:        E            C + recorded SMR (oracle) 26726      61.0 60.5–61.6
- 6:        F           C + both recorded (oracle) 26726      61.3 60.7–61.9
- 7:        G     C + PRISM climate (Thornthwaite) 26726      58.5 57.9–59.1
- 8:        H       C + PRISM climate (Hargreaves) 26726      60.0 59.4–60.6
- 9:        S           SOLUS properties + climate 26726       9.9  9.6–10.3
-10:        T              S at SOLUS depth slices 26726       9.9  9.5–10.2
-11:        U                 S + lab designations 26726      31.3 30.7–31.8
-12:        V         S + base saturation + colour 26726      10.5 10.2–10.9
-13:        W          V + structure + consistence 26726      26.7 26.1–27.2
-14:        X                       W + clay films 26726      43.4 42.8–44.0
-15:        Y   X + exchangeable Na + designations 26726      54.0 53.4–54.6
-16:        Z Y + slickensides, oxalate, BS by sum 26726      56.3 55.7–56.9
+    scenario                                    label     n order_acc  order_ci
+      <char>                                   <char> <int>     <num>    <char>
+ 1:        A                                 lab only 26726      35.9 35.3–36.5
+ 2:        B                       + NASIS morphology 26726      56.8 56.2–57.4
+ 3:        C                  + designation inference 26726      56.5 55.9–57.1
+ 4:        D                C + recorded STR (oracle) 26726      56.8 56.2–57.4
+ 5:        E                C + recorded SMR (oracle) 26726      61.0 60.5–61.6
+ 6:        F               C + both recorded (oracle) 26726      61.3 60.7–61.9
+ 7:        G         C + PRISM climate (Thornthwaite) 26726      58.5 57.9–59.1
+ 8:        H           C + PRISM climate (Hargreaves) 26726      60.0 59.4–60.6
+ 9:        S               SOLUS properties + climate 26726       9.9  9.6–10.3
+10:        T                  S at SOLUS depth slices 26726       9.9  9.5–10.2
+11:        U                     S + lab designations 26726      31.3 30.7–31.8
+12:        V             S + base saturation + colour 26726      10.5 10.2–10.9
+13:        W              V + structure + consistence 26726      26.7 26.1–27.2
+14:        X                           W + clay films 26726      43.4 42.8–44.0
+15:        Y       X + exchangeable Na + designations 26726      54.0 53.4–54.6
+16:        Z     Y + slickensides, oxalate, BS by sum 26726      56.3 55.7–56.9
+17:       Z2 Z + phosphate retention + volcanic glass 26726      56.5 55.9–57.1
     order_balacc order_kappa suborder_acc gg_acc
            <num>       <num>        <num>  <num>
  1:         26.4       0.240         16.2    9.2
@@ -37,6 +38,7 @@ No-information rate (majority order): 27.6 %
 14:         28.0       0.322         23.2   14.3
 15:         39.2       0.445         31.9   19.9
 16:         45.5       0.476         33.5   20.9
+17:         47.4       0.479         33.6   20.9
 
 Error anatomy (counts):
 Key: <err_class>
@@ -47,13 +49,13 @@ Key: <err_class>
 3:       preempted by an earlier order  1116  2086  2164  2174  2164  2174
 4:      true order failed its criteria  2389  2949  2950  3002  2950  3002
 5: true order undecided (missing data) 13631  6518  6502  6369  5298  5165
-       G     H     S     T     U     V     W     X     Y     Z
-   <int> <int> <int> <int> <int> <int> <int> <int> <int> <int>
-1: 15633 16038  2650  2641  8358  2811  7129 11598 14445 15047
-2:     0     0     0     1     0     0     0     0     0     0
-3:  2219  2682   360   347   909   363  1679  2021  2277  2525
-4:  3570  2882  1771  1564  1765  3156  3350  3408  3303  2871
-5:  5304  5124 21945 22173 15694 20396 14568  9699  6701  6283
+       G     H     S     T     U     V     W     X     Y     Z    Z2
+   <int> <int> <int> <int> <int> <int> <int> <int> <int> <int> <int>
+1: 15633 16038  2650  2641  8358  2811  7129 11598 14445 15047 15103
+2:     0     0     0     1     0     0     0     0     0     0     0
+3:  2219  2682   360   347   909   363  1679  2021  2277  2525  2588
+4:  3570  2882  1771  1564  1765  3156  3350  3408  3303  2871  2956
+5:  5304  5124 21945 22173 15694 20396 14568  9699  6701  6283  6079
 
 Top pre-empting orders:
     scenario                 err_type     N
@@ -122,110 +124,27 @@ Top pre-empting orders:
 62:        Z    preempted_by_Ultisols   460
 63:        Z    preempted_by_Alfisols   392
 64:        Z preempted_by_Inceptisols   364
+65:       Z2   preempted_by_Aridisols   759
+66:       Z2    preempted_by_Ultisols   456
+67:       Z2    preempted_by_Alfisols   391
+68:       Z2 preempted_by_Inceptisols   361
     scenario                 err_type     N
       <char>                   <char> <int>
 
 Most frequent missing attributes blocking the true order:
-    scenario                      attr     N
-      <char>                    <char> <int>
- 1:        A       munsell_value_moist 11055
- 2:        A      munsell_chroma_moist 11055
- 3:        A            structure_type  9965
- 4:        A         munsell_value_dry  9569
- 5:        A        rupture_resistance  8745
- 6:        A                 caco3_pct  5444
- 7:        B                    bs_pct  2696
- 8:        B                 caco3_pct  1844
- 9:        B         munsell_value_dry  1657
-10:        B site$soil_moisture_regime  1560
-11:        B                    oc_pct  1461
-12:        B      munsell_chroma_moist  1283
-13:        C                    bs_pct  2692
-14:        C                 caco3_pct  1837
-15:        C         munsell_value_dry  1654
-16:        C site$soil_moisture_regime  1563
-17:        C                    oc_pct  1456
-18:        C      munsell_chroma_moist  1275
-19:        D                    bs_pct  2692
-20:        D                 caco3_pct  1820
-21:        D         munsell_value_dry  1640
-22:        D site$soil_moisture_regime  1561
-23:        D                    oc_pct  1455
-24:        D      munsell_chroma_moist  1271
-25:        E                    bs_pct  2692
-26:        E                 caco3_pct  1821
-27:        E         munsell_value_dry  1654
-28:        E                    oc_pct  1456
-29:        E      munsell_chroma_moist  1261
-30:        E       munsell_value_moist  1251
-31:        F                    bs_pct  2692
-32:        F                 caco3_pct  1804
-33:        F         munsell_value_dry  1640
-34:        F                    oc_pct  1455
-35:        F      munsell_chroma_moist  1257
-36:        F       munsell_value_moist  1247
-37:        G                    bs_pct  2686
-38:        G                 caco3_pct  1792
-39:        G         munsell_value_dry  1625
-40:        G                    oc_pct  1442
-41:        G      munsell_chroma_moist  1228
-42:        G       munsell_value_moist  1218
-43:        H                    bs_pct  2685
-44:        H                 caco3_pct  1793
-45:        H         munsell_value_dry  1634
-46:        H                    oc_pct  1452
-47:        H      munsell_chroma_moist  1239
-48:        H       munsell_value_moist  1229
-49:        S                    bs_pct 13418
-50:        S       munsell_value_moist 12199
-51:        S      munsell_chroma_moist 12199
-52:        S         munsell_value_dry 11642
-53:        S            structure_type 11124
-54:        S        rupture_resistance 10488
-55:        T                    bs_pct 13835
-56:        T       munsell_value_moist 12466
-57:        T      munsell_chroma_moist 12466
-58:        T         munsell_value_dry 12060
-59:        T            structure_type 11369
-60:        T        rupture_resistance 10924
-61:        U                    bs_pct 13067
-62:        U       munsell_value_moist 11403
-63:        U      munsell_chroma_moist 11403
-64:        U         munsell_value_dry 10764
-65:        U            structure_type 10440
-66:        U        rupture_resistance 10033
-67:        V            structure_type 10009
-68:        V         clay_films_amount  9008
-69:        V        rupture_resistance  7412
-70:        V                   na_cmol  5839
-71:        V                 caco3_pct  5583
-72:        V      munsell_chroma_moist  4693
-73:        W         clay_films_amount  8805
-74:        W                   na_cmol  5674
-75:        W         munsell_value_dry  3596
-76:        W                    bs_pct  3181
-77:        W                 caco3_pct  2836
-78:        W                    oc_pct  2382
-79:        X         munsell_value_dry  3601
-80:        X         clay_films_amount  3175
-81:        X                    bs_pct  3119
-82:        X                 caco3_pct  2831
-83:        X                    oc_pct  2379
-84:        X                   na_cmol  1659
-85:        Y                    bs_pct  2978
-86:        Y         munsell_value_dry  2872
-87:        Y                 caco3_pct  2795
-88:        Y                    oc_pct  2208
-89:        Y        rupture_resistance  1473
-90:        Y      munsell_chroma_moist  1456
-91:        Z                 caco3_pct  2777
-92:        Z         munsell_value_dry  2738
-93:        Z                    bs_pct  2722
-94:        Z                    oc_pct  2197
-95:        Z        rupture_resistance  1467
-96:        Z      munsell_chroma_moist  1441
-    scenario                      attr     N
-      <char>                    <char> <int>
+     scenario                 attr     N
+       <char>               <char> <int>
+  1:        A  munsell_value_moist 11055
+  2:        A munsell_chroma_moist 11055
+  3:        A       structure_type  9965
+  4:        A    munsell_value_dry  9569
+  5:        A   rupture_resistance  8745
+ ---                                    
+ 98:       Z2    munsell_value_dry  2738
+ 99:       Z2               bs_pct  2722
+100:       Z2               oc_pct  2196
+101:       Z2   rupture_resistance  1467
+102:       Z2 munsell_chroma_moist  1441
 
 Recall per reference order (%):
       ref_order     n     A     B     C     D     E     F     G     H     S
@@ -241,19 +160,19 @@ Recall per reference order (%):
  9:    andisols   476     0    41    41    41    41    41    41    41     0
 10:   histosols   320    56    68    68    68    68    68    68    68    54
 11:    gelisols     3     0     0     0     0     0     0     0     0     0
-        T     U     V     W     X     Y     Z
-    <num> <num> <num> <num> <num> <num> <num>
- 1:     0     0     0    41    40    38    37
- 2:     0    84     0     0    62    80    78
- 3:     7     7     8    77    71    61    60
- 4:     0     0     5     5    33    42    58
- 5:    89    85    89    50    49    69    69
- 6:     0    26     0     0     0    66    66
- 7:     0     0     0     0     0    19    26
- 8:     0     0     0     0     0     0    49
- 9:     0     0     0     0     0     0     0
-10:    53    56    54    54    54    56    56
-11:     0     0     0     0     0     0     0
+        T     U     V     W     X     Y     Z    Z2
+    <num> <num> <num> <num> <num> <num> <num> <num>
+ 1:     0     0     0    41    40    38    37    37
+ 2:     0    84     0     0    62    80    78    78
+ 3:     7     7     8    77    71    61    60    59
+ 4:     0     0     5     5    33    42    58    58
+ 5:    89    85    89    50    49    69    69    69
+ 6:     0    26     0     0     0    66    66    66
+ 7:     0     0     0     0     0    19    26    27
+ 8:     0     0     0     0     0     0    49    49
+ 9:     0     0     0     0     0     0     0    22
+10:    53    56    54    54    54    56    56    57
+11:     0     0     0     0     0     0     0     0
 
 SMR climate vs record (aquic excluded): Thornthwaite 74 % | Hargreaves 80.6 % of  18441 
     record hargreaves     N

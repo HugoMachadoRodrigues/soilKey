@@ -17,6 +17,8 @@
 #   Y  X + exchangeable Na + lab designations (with designation inference)
 #   Z  Y + slickensides, COLE, oxalate Al/Fe/Si and the bases and CEC at
 #      pH 8.2 (base saturation by sum of cations)
+#   Z2 Z + phosphate retention (New Zealand method) and volcanic glass
+#      (grain counts), the measured andic tests
 #
 # "Oracle" regimes are read off the pedologist's own classification, so they
 # bound from above what a perfect climate-derived regime could add. They are
@@ -167,6 +169,23 @@ NA_COLS <- c("na_cmol", "esp_pct")
 Z_COLS <- c("slickensides", "cole_value", "al_ox_pct", "fe_ox_pct", "si_ox_pct",
             "ca_cmol", "mg_cmol", "k_cmol", "cec_ph82_cmol",
             "extractable_acidity_ph82_cmol")
+# Scenario Z2 adds to Z the phosphate retention (New Zealand method) and the
+# volcanic glass of the grain counts (lab), so that the andic tests can be
+# decided from measurements. H reaches the Andisols through the NASIS
+# diagnostic feature "andic soil properties", which no SOLUS scenario keeps.
+ANDIC_COLS <- c("phosphate_retention_pct", "volcanic_glass_pct")
+# Volcanic glass: glass, glass aggregates, glass-coated grains, glassy
+# materials, palagonite and pumice, as % of the grains counted; the mean of
+# the fractions counted (0.02-0.05, 0.05-0.1, 0.1-0.25 mm, ...) per layer.
+# Diatoms, plant opal, sponge spicules and other grains are not glass.
+GLASS_COLS <- c("BG_Basic_Glass_Count", "GA_Glass_Aggregates_Glass_Count",
+                "GS_Glass_Glass_Count", "FG_Glass_Coated_Feldspar_Glass_Count",
+                "GC_Glass_Coated_Grain_Glass_Count",
+                "HG_Glass_Coated_Hornblende_Glass_Count",
+                "OG_Glass_Coated_Opaques_Glass_Count",
+                "QG_Glass_Coated_Quartz_Glass_Count",
+                "GM_Glassy_Materials_Glass_Count", "PA_Palagonite_Glass_Count",
+                "PM_Pumice_Glass_Count")
 
 add_solus_extra <- function(peds) {
   con <- DBI::dbConnect(RSQLite::SQLite(), GPKG); on.exit(DBI::dbDisconnect(con))
@@ -176,6 +195,7 @@ add_solus_extra <- function(peds) {
                        c.sodium_absorption_ratio AS sar,
                        c.sum_of_cations_cec_pH_8_2 AS cec82,
                        c.acidity_bacl2_tea_ph_8_2 AS acid,
+                       c.new_zealand_phosphorus_retent AS pret,
                        f.total_frag_wt_pct_gt_2_mm_ws AS frag
                   FROM lab_layer l
                   LEFT JOIN lab_chemical_properties c USING (layer_key)
@@ -183,6 +203,14 @@ add_solus_extra <- function(peds) {
                  WHERE l.pedon_key IN (%s)", paste(keys, collapse = ","))
   s <- as.data.table(DBI::dbGetQuery(con, q)); s[, pedon_key := as.character(pedon_key)]
   s <- unique(s, by = c("pedon_key", "hzn_top", "hzn_bot"))
+  gl_any <- paste(sprintf("g.%s IS NOT NULL", GLASS_COLS), collapse = " OR ")
+  gl_sum <- paste(sprintf("coalesce(g.%s, 0)", GLASS_COLS), collapse = " + ")
+  qg <- sprintf("SELECT l.pedon_key, l.hzn_top, l.hzn_bot, avg(%s) AS glass
+                   FROM lab_layer l JOIN lab_mineralogy_glass_count g USING (layer_key)
+                  WHERE l.pedon_key IN (%s) AND (%s)
+                  GROUP BY l.pedon_key, l.hzn_top, l.hzn_bot",
+                gl_sum, paste(keys, collapse = ","), gl_any)
+  sg <- as.data.table(DBI::dbGetQuery(con, qg)); sg[, pedon_key := as.character(pedon_key)]
   lapply(peds, function(p) {
     h <- data.table::copy(p$horizons); ss <- s[pedon_key == p$site$id]
     i <- match(paste(h$top_cm, h$bottom_cm), paste(ss$hzn_top, ss$hzn_bot))
@@ -190,6 +218,10 @@ add_solus_extra <- function(peds) {
     h$sar <- as.numeric(ss$sar[i])
     h$cec_ph82_cmol <- as.numeric(ss$cec82[i])
     h$extractable_acidity_ph82_cmol <- as.numeric(ss$acid[i])
+    h$phosphate_retention_pct <- pmin(100, as.numeric(ss$pret[i]))
+    gg <- sg[pedon_key == p$site$id]
+    h$volcanic_glass_pct <- as.numeric(gg$glass[match(paste(h$top_cm, h$bottom_cm),
+                                                      paste(gg$hzn_top, gg$hzn_bot))])
     # SOLUS fragvol is % by volume; the lab gives % by weight of the whole
     # soil (an approximation, larger than the volume for the same fragments).
     h$coarse_fragments_pct <- as.numeric(ss$frag[i])
@@ -299,16 +331,19 @@ if (!is.null(scen$H)) {
   scen$X <- list(src = "solus_bscol_struct_films", morph = FALSE, smr = "clim_hg", str = "clim")
   scen$Y <- list(src = "solus_films_na_desg", morph = TRUE, smr = "clim_hg", str = "clim")
   scen$Z <- list(src = "solus_z", morph = TRUE, smr = "clim_hg", str = "clim")
+  scen$Z2 <- list(src = "solus_z2", morph = TRUE, smr = "clim_hg", str = "clim")
 }
 build_src <- function(name) {
   ex <- add_solus_extra(pan$nasis)
-  Map(function(p, e) to_solus(p, e, keep_desg = name %in% c("solus_desg", "solus_films_na_desg", "solus_z"),
+  Map(function(p, e) to_solus(p, e, keep_desg = name %in% c("solus_desg", "solus_films_na_desg", "solus_z", "solus_z2"),
                               slices = name == "solus_slice",
                               add_cols = switch(name, solus_bscol = BSCOL_COLS,
                                 solus_bscol_struct = c(BSCOL_COLS, STRUCT_COLS),
                                 solus_bscol_struct_films = c(BSCOL_COLS, STRUCT_COLS, FILM_COLS),
                                 solus_films_na_desg = c(BSCOL_COLS, STRUCT_COLS, FILM_COLS, NA_COLS),
-                                solus_z = c(BSCOL_COLS, STRUCT_COLS, FILM_COLS, NA_COLS, Z_COLS))),
+                                solus_z = c(BSCOL_COLS, STRUCT_COLS, FILM_COLS, NA_COLS, Z_COLS),
+                                solus_z2 = c(BSCOL_COLS, STRUCT_COLS, FILM_COLS, NA_COLS, Z_COLS,
+                                             ANDIC_COLS))),
       pan$nasis, ex)
 }
 pick_regime <- function(flag, oracle, climv, i) {
