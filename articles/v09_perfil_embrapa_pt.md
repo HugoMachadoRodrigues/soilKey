@@ -68,7 +68,7 @@ str(horizontes[, .(designation, top_cm, bottom_cm, ph_h2o, clay_pct, bs_pct)])
 #>  $ ph_h2o     : num  5.5 5.3 5 5 5.1
 #>  $ clay_pct   : num  18 28 45 42 38
 #>  $ bs_pct     : num  35 25 20 18 20
-#>  - attr(*, ".internal.selfref")=<pointer: 0x62732ca0a1b0>
+#>  - attr(*, ".internal.selfref")=<pointer: 0x60fb4f4a51b0>
 ```
 
 Construindo o `PedonRecord` (R6 com `site` + `horizons`):
@@ -159,11 +159,11 @@ print(res$sibcs)
 #> 
 #> ── Ambiguities
 #> - E: Indeterminate -- missing 2 attribute(s): al_ox_pct, fe_ox_pct
-#> - F: Indeterminate -- missing 3 attribute(s): plinthite_pct, pan_type,
+#> - F: Indeterminate -- missing 3 attribute(s): pan_type, plinthite_pct,
 #> cementation_class
 #> 
 #> ── Missing data that would refine result
-#> al_ox_pct, fe_ox_pct, plinthite_pct, pan_type, cementation_class,
+#> al_ox_pct, fe_ox_pct, pan_type, plinthite_pct, cementation_class,
 #> clay_films_strength
 #> 
 #> ── Warnings

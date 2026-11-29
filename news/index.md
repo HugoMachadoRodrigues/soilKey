@@ -1,5 +1,84 @@
 # Changelog
 
+## soilKey 0.9.450
+
+The fifth change of the SiBCS 5th edition (2018) audit: the diagnostic
+horizons (audit A1 to A26; readings R6 a, R8 a, R13 a, R14 a, R15 a,
+decided by Hugo Rodrigues on 27 November 2026).
+
+- **A húmico** (A1 to A3, R8 a). The A is the run of its sub-horizons
+  from the surface, AB, AC and AE included (`.sibcs_surface_a()`): the
+  carbon times the thickness of each is summed and the clay is their
+  weighted mean, as Tabela 1 sums A1, A2 and AB (pp. 51-52); only the
+  layers starting within 5 cm were read. Its thickness is that of the A
+  chernozêmico (`.sibcs_a_thickness()`), not a flat 18 cm, and its
+  carbon, the weighted mean of the A, is below the 80 g/kg of the
+  hístico.
+- **A chernozêmico** (A5): with 400 g/kg or more of CaCO3 equivalent the
+  moist value may reach 5, the dry value is not asked, and the carbon is
+  25 g/kg or more in the upper 18 cm (p. 50).
+- **A antrópico** (A6): artefacts recorded in the A, and an A
+  sub-horizon of 20 cm or more with 30 mg/kg or more of Mehlich-1
+  phosphorus (p. 53). It was the WRB hortic horizon (a carbon minimum
+  the text does not have, the layers within 5 cm only, the Mehlich-3
+  phosphorus). The BDsolos loader now puts its “Fósforo assimilável”,
+  extracted with Mehlich-1, in the new `p_mehlich1_mg_kg`, and no longer
+  in `p_mehlich3_mg_kg`.
+- **A fraco and A moderado** (A7): under 5 cm is said of the whole
+  surface horizon; item (a) is three-valued; the A moderado is undecided
+  where another surface horizon is.
+- **B textural thickness** (R6 a): 15 cm where the A and B exceed 150 cm
+  or the A or E right above is areia or areia franca, 7.5 cm otherwise.
+- **B incipiente** (A10, A11): item (c), texture francoarenosa or finer;
+  the exclusions are the horizons of this system (B nítico, B espódico,
+  B plânico, duripã, petrocálcico, fragipã, plíntico), not the WRB
+  tests.
+- **B nítico** (A12): the relação textural of footnote 4 (p. 56), with
+  its control section and BC excluded, in place of the mean clay of the
+  B layers over that of the A.
+- **B espódico** (A14, R13 a): a Bh, Bhs or Bs below any E, with 0.5 %
+  of organic carbon or more.
+- **Fragipã** (A16, R14 a): a horizon designated “x”, of 15 cm, unless
+  its dry consistence is recorded and is not hard; no bulk-density limit
+  (the WRB fragic horizon still counts). Not shown either way, it is
+  absent.
+- **Horizonte concrecionário** (A17, R15 a): coarse fragments of 50 % or
+  more in a layer designated “c”, of 30 cm.
+- **Horizonte cálcico** (A18): 15 cm of adjoining layers, enriched as a
+  whole over the layer right below.
+- **Sulfúrico, duripã, plíntico, E álbico** (A23 to A26) follow the text
+  in place of the WRB thionic, duric, plinthic and albic horizons: the
+  sulfúrico takes jarosite, sulfate or sulfidic materials right below
+  it; the duripã is a silica-cemented pan; the plíntico asks 15 % of
+  plinthite in 15 cm and no iron criteria; the E álbico has the colours
+  of items (a) to (d), p. 66.
+
+Measured on the 4,674 complete BDsolos profiles against 0.9.449:
+
+|                                        | 0.9.449 | 0.9.450 |
+|----------------------------------------|---------|---------|
+| Order agreement                        | 2,956   | 2,959   |
+| Subordem agreement (labels of SiBCS 5) | 1,317   | 1,313   |
+| Grade A                                | 443     | 766     |
+
+- 166 names change; 59 orders, agreement among them 14 to 17.
+- Espodossolos +7, all agreeing with their labels (R13 a). Seven
+  profiles become Plintossolos by the horizonte concrecionário, 3 of
+  them agreeing (2 agreed under their former order). Names with húmicos
+  or espesso-húmicos +64 -11 (A1); fragipânicos +22 (R14 a).
+- The B nítico by the ratio of footnote 4 moves 6 Argissolos to
+  Nitossolos and 3 Nitossolos to Argissolos; agreement among them falls
+  from 7 to 2. The text is clear, and the cost is the one the audit
+  announced.
+- 22 Cambissolos become undecided orders: their B has no texture
+  recorded, or is areia franca (item c of the B incipiente).
+- The grade A rises because the fragipã is absent, not undecided, where
+  no horizon is designated “x”.
+- Fixture `make_andosol_canonical`: Cambissolos Húmicos Distróficos
+  típicos to Cambissolos Háplicos Ta Distróficos típicos; its A has a
+  mean carbon of 80 g/kg, not below the hístico (A3, as the audit
+  foresaw).
+
 ## soilKey 0.9.449
 
 The fourth change of the SiBCS 5th edition (2018) audit: the BDsolos

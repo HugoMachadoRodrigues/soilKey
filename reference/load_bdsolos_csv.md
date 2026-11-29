@@ -118,7 +118,9 @@ Columns read since v0.9.449 (SiBCS audit L1 to L9, B23):
   amount of the mottles reads a range by its lower end.
 
 - The phosphorus keeps its decimal commas, and a value below the limit
-  of detection ("\<1") is read as the limit.
+  of detection ("\<1") is read as the limit. Since v0.9.450 it goes to
+  `p_mehlich1_mg_kg`, the extractant of the Embrapa laboratories (until
+  v0.9.449 to `p_mehlich3_mg_kg`).
 
 - A litter layer measured upward ("O1 3-0") lies above the mineral
   surface, from -3 to 0 cm.

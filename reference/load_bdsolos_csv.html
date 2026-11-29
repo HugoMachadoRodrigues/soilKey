@@ -17,7 +17,7 @@ percent (BDsolos canonical unit)."><meta property="og:image" content="https://hu
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.449</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.450</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -170,7 +170,9 @@ reports the kinds apart.</p>
         ("faint", "distinct", "prominent", one per mottle, separated by
         "; "); the amount of the mottles reads a range by its lower end.</p></li>
 <li><p>The phosphorus keeps its decimal commas, and a value below the
-        limit of detection ("&lt;1") is read as the limit.</p></li>
+        limit of detection ("&lt;1") is read as the limit. Since v0.9.450 it
+        goes to <code>p_mehlich1_mg_kg</code>, the extractant of the Embrapa
+        laboratories (until v0.9.449 to <code>p_mehlich3_mg_kg</code>).</p></li>
 <li><p>A litter layer measured upward ("O1 3-0") lies above the mineral
         surface, from -3 to 0 cm.</p></li>
 </ul><p>Profile-id columns are auto-detected: looks for any column whose
