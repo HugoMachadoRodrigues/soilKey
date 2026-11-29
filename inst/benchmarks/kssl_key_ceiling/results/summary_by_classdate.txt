@@ -32,6 +32,9 @@ Key: <scenario>
 17:       Z2  56.5       57.9       55.3       53.4
 18:       Z3  56.6       58.0       55.4       53.6
 19:       Z4  56.6       58.1       55.5       53.7
+20:       Z5  56.7       58.2       55.6       54.1
+    scenario   all since_1990 since_1999 since_2014
+      <char> <num>      <num>      <num>      <num>
 
 Great-group accuracy (%) by subset:
 Key: <scenario>
@@ -56,6 +59,9 @@ Key: <scenario>
 17:       Z2  20.9       23.7       23.1       25.0
 18:       Z3  20.9       23.7       23.1       25.0
 19:       Z4  20.9       23.7       23.1       25.0
+20:       Z5  20.9       23.7       23.1       25.1
+    scenario   all since_1990 since_1999 since_2014
+      <char> <num>      <num>      <num>      <num>
 
 Recall per reference order (%), all pedons and classified since 1999:
       ref_order n_all n_since_1999 all_H all_Y all_Z all_Z2 all_Z3 all_Z4
@@ -71,32 +77,32 @@ Recall per reference order (%), all pedons and classified since 1999:
  9:    andisols   476          302    41     0     0     22     28     30
 10:   histosols   320          191    68    56    56     57     57     57
 11:    gelisols     3            3     0     0     0      0      0      0
-    since_1999_H since_1999_Y since_1999_Z since_1999_Z2 since_1999_Z3
-           <num>        <num>        <num>         <num>         <num>
- 1:           55           40           40            40            40
- 2:           75           78           75            75            75
- 3:           62           59           58            57            57
- 4:           50           40           50            50            50
- 5:           66           67           67            67            67
- 6:           66           67           66            66            66
- 7:           52           31           43            43            43
- 8:           49            0           49            49            49
- 9:           50            0            0            19            23
-10:           79           66           67            67            67
-11:            0            0            0             0             0
-    since_1999_Z4
-            <num>
- 1:            40
- 2:            75
- 3:            57
- 4:            50
- 5:            67
- 6:            66
- 7:            44
- 8:            49
- 9:            25
-10:            68
-11:             0
+    all_Z5 since_1999_H since_1999_Y since_1999_Z since_1999_Z2 since_1999_Z3
+     <num>        <num>        <num>        <num>         <num>         <num>
+ 1:     38           55           40           40            40            40
+ 2:     78           75           78           75            75            75
+ 3:     58           62           59           58            57            57
+ 4:     58           50           40           50            50            50
+ 5:     69           66           67           67            67            67
+ 6:     66           66           67           66            66            66
+ 7:     27           52           31           43            43            43
+ 8:     49           49            0           49            49            49
+ 9:     30           50            0            0            19            23
+10:     57           79           66           67            67            67
+11:      0            0            0            0             0             0
+    since_1999_Z4 since_1999_Z5
+            <num>         <num>
+ 1:            40            41
+ 2:            75            75
+ 3:            57            57
+ 4:            50            50
+ 5:            67            67
+ 6:            66            66
+ 7:            44            44
+ 8:            49            49
+ 9:            25            25
+10:            68            68
+11:             0             0
 
 Z2: pedons keyed as Andisols against another reference order, by period:
          period   ref_order     N

@@ -22,6 +22,9 @@ No-information rate (majority order): 27.6 %
 17:       Z2 Z + phosphate retention + volcanic glass 26726      56.5 55.9–57.1
 18:       Z3   Z2 + pH NaF + field-moist bulk density 26726      56.6 56.0–57.2
 19:       Z4                  Z3 + 0.02-2 mm fraction 26726      56.6 56.0–57.2
+20:       Z5            Z4 + NASIS rupture resistance 26726      56.7 56.1–57.3
+    scenario                                    label     n order_acc  order_ci
+      <char>                                   <char> <int>     <num>    <char>
     order_balacc order_kappa suborder_acc gg_acc
            <num>       <num>        <num>  <num>
  1:         26.4       0.240         16.2    9.2
@@ -43,6 +46,9 @@ No-information rate (majority order): 27.6 %
 17:         47.4       0.479         33.6   20.9
 18:         47.9       0.481         33.6   20.9
 19:         48.2       0.481         33.6   20.9
+20:         48.2       0.482         33.6   20.9
+    order_balacc order_kappa suborder_acc gg_acc
+           <num>       <num>        <num>  <num>
 
 Error anatomy (counts):
 Key: <err_class>
@@ -60,13 +66,13 @@ Key: <err_class>
 3:  2219  2682   360   347   909   363  1679  2021  2277  2525  2588  2600
 4:  3570  2882  1771  1564  1765  3156  3350  3408  3303  2871  2956  2954
 5:  5304  5124 21945 22173 15694 20396 14568  9699  6701  6283  6079  6049
-      Z4
-   <int>
-1: 15132
-2:     0
-3:  2609
-4:  2957
-5:  6028
+      Z4    Z5
+   <int> <int>
+1: 15132 15166
+2:     0     0
+3:  2609  2625
+4:  2957  2976
+5:  6028  5959
 
 Top pre-empting orders:
     scenario                 err_type     N
@@ -147,6 +153,10 @@ Top pre-empting orders:
 74:       Z4    preempted_by_Ultisols   455
 75:       Z4    preempted_by_Alfisols   390
 76:       Z4 preempted_by_Inceptisols   361
+77:       Z5   preempted_by_Aridisols   761
+78:       Z5    preempted_by_Ultisols   455
+79:       Z5    preempted_by_Alfisols   389
+80:       Z5 preempted_by_Inceptisols   361
     scenario                 err_type     N
       <char>                   <char> <int>
 
@@ -159,11 +169,11 @@ Most frequent missing attributes blocking the true order:
   4:        A    munsell_value_dry  9569
   5:        A   rupture_resistance  8745
  ---                                    
-110:       Z4    munsell_value_dry  2738
-111:       Z4               bs_pct  2722
-112:       Z4               oc_pct  2196
-113:       Z4   rupture_resistance  1467
-114:       Z4 munsell_chroma_moist  1440
+116:       Z5    munsell_value_dry  2728
+117:       Z5               bs_pct  2718
+118:       Z5               oc_pct  2191
+119:       Z5 munsell_chroma_moist  1436
+120:       Z5  munsell_value_moist  1408
 
 Recall per reference order (%):
       ref_order     n     A     B     C     D     E     F     G     H     S
@@ -179,19 +189,19 @@ Recall per reference order (%):
  9:    andisols   476     0    41    41    41    41    41    41    41     0
 10:   histosols   320    56    68    68    68    68    68    68    68    54
 11:    gelisols     3     0     0     0     0     0     0     0     0     0
-        T     U     V     W     X     Y     Z    Z2    Z3    Z4
-    <num> <num> <num> <num> <num> <num> <num> <num> <num> <num>
- 1:     0     0     0    41    40    38    37    37    37    37
- 2:     0    84     0     0    62    80    78    78    78    78
- 3:     7     7     8    77    71    61    60    59    59    59
- 4:     0     0     5     5    33    42    58    58    58    58
- 5:    89    85    89    50    49    69    69    69    69    69
- 6:     0    26     0     0     0    66    66    66    66    66
- 7:     0     0     0     0     0    19    26    27    27    27
- 8:     0     0     0     0     0     0    49    49    49    49
- 9:     0     0     0     0     0     0     0    22    28    30
-10:    53    56    54    54    54    56    56    57    57    57
-11:     0     0     0     0     0     0     0     0     0     0
+        T     U     V     W     X     Y     Z    Z2    Z3    Z4    Z5
+    <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num>
+ 1:     0     0     0    41    40    38    37    37    37    37    38
+ 2:     0    84     0     0    62    80    78    78    78    78    78
+ 3:     7     7     8    77    71    61    60    59    59    59    58
+ 4:     0     0     5     5    33    42    58    58    58    58    58
+ 5:    89    85    89    50    49    69    69    69    69    69    69
+ 6:     0    26     0     0     0    66    66    66    66    66    66
+ 7:     0     0     0     0     0    19    26    27    27    27    27
+ 8:     0     0     0     0     0     0    49    49    49    49    49
+ 9:     0     0     0     0     0     0     0    22    28    30    30
+10:    53    56    54    54    54    56    56    57    57    57    57
+11:     0     0     0     0     0     0     0     0     0     0     0
 
 SMR climate vs record (aquic excluded): Thornthwaite 74 % | Hargreaves 80.6 % of  18441 
     record hargreaves     N
