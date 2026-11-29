@@ -1,5 +1,26 @@
 # Changelog
 
+## soilKey 0.9.451
+
+The KSSL key-ceiling benchmark (`inst/benchmarks/kssl_key_ceiling/`)
+gains scenario Z: Y plus slickensides, COLE, the ammonium oxalate Al, Fe
+and Si, and the bases, CEC and acidity at pH 8.2, so that base
+saturation by sum of cations reaches the key. No package code changes.
+
+- 56.3 % of the orders right on the 26,726 pedons (kappa 0.48, balanced
+  accuracy 45.5 %), against 54.0 % for Y and 60.0 % for the lab +
+  morphology
+  - climate scenario H; 73.6 % where the true order is decidable.
+- The slickensides unlock the Vertisols (0 to 49 %), and base saturation
+  by sum of cations takes the Ultisols from 42 to 58 %, both the values
+  of H. The Spodosols go from 19 to 26 %.
+- What is left to H is the Andisols (0 %; phosphate retention and
+  volcanic glass are not in the panel), the Mollisols (37 % against 46
+  %) and the Histosols.
+- A rebuild of the panel and a rerun of every scenario against a fixed
+  copy of the package gave the same results; the scripts read
+  `SOILKEY_PKG` to choose that copy.
+
 ## soilKey 0.9.450
 
 The fifth change of the SiBCS 5th edition (2018) audit: the diagnostic

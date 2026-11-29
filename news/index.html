@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.450</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.451</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,6 +52,16 @@
       <small>Source: <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.451" id="soilkey-09451">soilKey 0.9.451<a class="anchor" aria-label="anchor" href="#soilkey-09451"></a></h2>
+<p>The KSSL key-ceiling benchmark (<code>inst/benchmarks/kssl_key_ceiling/</code>) gains scenario Z: Y plus slickensides, COLE, the ammonium oxalate Al, Fe and Si, and the bases, CEC and acidity at pH 8.2, so that base saturation by sum of cations reaches the key. No package code changes.</p>
+<ul><li>56.3 % of the orders right on the 26,726 pedons (kappa 0.48, balanced accuracy 45.5 %), against 54.0 % for Y and 60.0 % for the lab + morphology
+<ul><li>climate scenario H; 73.6 % where the true order is decidable.</li>
+</ul></li>
+<li>The slickensides unlock the Vertisols (0 to 49 %), and base saturation by sum of cations takes the Ultisols from 42 to 58 %, both the values of H. The Spodosols go from 19 to 26 %.</li>
+<li>What is left to H is the Andisols (0 %; phosphate retention and volcanic glass are not in the panel), the Mollisols (37 % against 46 %) and the Histosols.</li>
+<li>A rebuild of the panel and a rerun of every scenario against a fixed copy of the package gave the same results; the scripts read <code>SOILKEY_PKG</code> to choose that copy.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.450" id="soilkey-09450">soilKey 0.9.450<a class="anchor" aria-label="anchor" href="#soilkey-09450"></a></h2>
 <p>The fifth change of the SiBCS 5th edition (2018) audit: the diagnostic horizons (audit A1 to A26; readings R6 a, R8 a, R13 a, R14 a, R15 a, decided by Hugo Rodrigues on 27 November 2026).</p>
