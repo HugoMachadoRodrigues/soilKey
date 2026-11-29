@@ -52,8 +52,10 @@ test_that("classified names carry the book's terms and no internal codes", {
   skip_on_cran()
   r <- classify_sibcs(make_ferralsol_canonical(), on_missing = "silent",
                       include_familia = TRUE)
-  expect_match(r$name, ", textura argilosa, A moderado$")
-  expect_identical(r$trace$familia_label, "textura argilosa, A moderado")
+  # v0.9.455 (audit F15): the activity of the clay "mesmo para" the
+  # Latossolos (p. 287)
+  expect_match(r$name, ", textura argilosa, A moderado, Tmob$")
+  expect_identical(r$trace$familia_label, "textura argilosa, A moderado, Tmob")
   # the codes are unchanged
   expect_identical(r$trace$familia$grupamento_textural$value, "argilosa")
   fx <- grep("^make_.*_canonical$", getNamespaceExports("soilKey"), value = TRUE)

@@ -1,3 +1,99 @@
+# soilKey 0.9.456
+
+The tenth and last change of the SiBCS 5th edition (2018) audit: the
+families (audit F1 to F23; readings R30 a, R31 a, R32 a, R33 a, R34 a and
+R36 a, decided by Hugo Rodrigues on 27 November 2026). The family is not
+part of the name unless `classify_sibcs(include_familia = TRUE)` is asked,
+so no name changes otherwise.
+
+* **Texture** (F1 to F4, R33 a, R34 a; Cap 1, pp. 46-47; Cap 18, pp.
+  282-284).
+  * The notation is binary, the A and E against the B and C, when the two
+    differ ("textura média/argilosa").
+  * The Neossolos Quartzarênicos take the subgrupamento, not the textural
+    group.
+  * The arênicos and espessarênicos of the Argissolos, Luvissolos,
+    Planossolos and Plintossolos are recognised by their name. Before, the
+    end of the code was read, which missed half of them.
+  * The subgrupamento classes are the textural classes of the triangle:
+    areia, areia franca, francoarenosa with more than 520 g/kg of sand,
+    franco-argiloarenosa.
+* **Constituição esquelética** (F5, R31 a). It reads the calhaus
+  (`cobbles_stones_wt_pct`) as an estimate of the volume over 2 cm. The
+  gravel is no longer read.
+* **A type** (F6 to F8, R30 a).
+  * The A antrópico comes right after the hístico.
+  * The A moderado is undecided where the surface horizon has no carbon, V
+    or moist colour.
+  * The type is left out where the class name already says it (húmicos,
+    hísticos, chernossólicos).
+* **Base saturation and álico** (F9 to F12, R32 a, R36 a).
+  * Both are left out only where the class name already says them
+    (Eutróficos, Distróficos, Eutroférricos, Distroférricos, Eutrocoesos,
+    Distrocoesos, Alumínicos), and the V also in the Chernossolos and
+    Luvissolos. Before, they were left out by order, against the decision
+    of 0.9.297.
+  * V is read in the B (or in the C with no B), without the epi-, meso-
+    and endo- prefixes.
+  * The álico is read in any mineral layer, so the epi- prefix covers the
+    A.
+* **Activity of the clay** (F13 to F15; p. 287).
+  * Read in the B (BA in, BC out), or in the C with no B. Before, every
+    horizon within 150 cm was read, the A included.
+  * Not applied to areia or areia franca.
+  * Applied also to the Latossolos, Chernossolos, Luvissolos and
+    Vertissolos ("mesmo para", p. 287).
+* **Iron oxides** (F16 to F19; p. 287).
+  * The Neossolos Litólicos and Regolíticos take them from their horizons,
+    since they have no B. The other Neossolos do not take them.
+  * They are left out where the great group already says them (the
+    férricos).
+  * The Nitossolos are férricos from 150 g/kg.
+* **Ândico** (F20). Only for the Cambissolos Hísticos and the Organossolos
+  Fólicos.
+* **Organossolos** (F21, R36 a).
+  * The organic layers are those with 80 g/kg of carbon or more, or
+    designated H or O.
+  * "espesso" counts the organic material continuous from the surface.
+  * The lenhosidade has the classes of the stoniness: 3-15, 15-50 and
+    50-90 %.
+* **Clay mineralogy** (F22). `familia_mineralogia_argila_geral()` gives
+  only the Ki/Kr classes of the text. The "esmectítica" and "mista" are
+  gone.
+* **Concretions** (F23; pp. 81, 284-285). A new dimension, with the prefix
+  of their depth ("endoconcrecionário"). It is read from a "cn" designation
+  or the site field `petroplinthite_present`.
+
+Measured on the 4,744 complete BDsolos profiles against 0.9.455:
+
+| Family dimension | profiles with a value, 0.9.455 | 0.9.456 |
+|---|---|---|
+| Saturação por bases | 160 | 1,131 |
+| Álico | 286 | 1,950 |
+| Atividade da argila | 2,389 | 3,498 |
+| Tipo de horizonte superficial | 3,294 | 2,880 |
+| Constituição esquelética | 102 | 3 |
+| Concrecionário | 0 | 148 |
+
+* Against the BDsolos's own fields:
+  * álico: 125 of its 1,159 álico profiles before, 810 now. soilKey also
+    gives álico to 530 profiles the field calls distrófico or eutrófico,
+    against 83 before;
+  * Ta and Tb: 682 of 843 compared before (81 %), 985 of 1,064 now (93 %).
+* The textural group changes in 1,714 profiles, mostly to a binary
+  notation.
+* Families of 31 of the 44 fixtures change. Among them:
+  * `make_acrisol_canonical()` gains "epiálico";
+  * `make_arenosol_canonical()` goes from "textura arenosa" to "textura
+    muito arenosa";
+  * `make_cryosol_canonical()` and `make_leptosol_canonical()` lose
+    "esquelética";
+  * `make_umbrisol_canonical()` loses "A húmico";
+  * `make_andosol_canonical()` loses "ândico";
+  * `make_latossolo_canonical()` and `make_ferralsol_canonical()` gain
+    "Tmob";
+  * the Chernossolos and Luvissolos fixtures gain "Tma".
+
 # soilKey 0.9.455
 
 The ninth change of the SiBCS 5th edition (2018) audit: the great groups and

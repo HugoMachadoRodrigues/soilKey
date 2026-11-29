@@ -274,7 +274,7 @@ test_that("andico: NULL quando densidade > 0.9", {
 # 6. classify_sibcs_familia integra novas dimensoes (parte C)
 # ------------------------------------------------------------------
 
-test_that("motor: ordem L (Latossolos) inclui mineralogia_argila e oxidos_ferro mas skipa atividade", {
+test_that("motor: ordem L (Latossolos) inclui mineralogia_argila, oxidos_ferro e atividade (v0.9.455, audit F15)", {
   hz <- data.table::data.table(
     top_cm = c(0, 30),
     bottom_cm = c(30, 200),
@@ -292,7 +292,8 @@ test_that("motor: ordem L (Latossolos) inclui mineralogia_argila e oxidos_ferro 
   out <- classify_sibcs_familia(pr, ordem_code = "L")
   expect_true("mineralogia_argila" %in% names(out))
   expect_true("oxidos_ferro" %in% names(out))
-  expect_false("atividade_argila" %in% names(out))
+  # the activity "mesmo para" the Latossolos (p. 287)
+  expect_true("atividade_argila" %in% names(out))
   expect_false("mineralogia_areia" %in% names(out))
 })
 
@@ -308,10 +309,15 @@ test_that("motor: ordem C (Cambissolos) inclui mineralogia_areia e andico (Histi
     site = list(id="t", lat=0, lon=0, country="BR", parent_material="t"),
     horizons = ensure_horizon_schema(hz)
   )
-  out <- classify_sibcs_familia(pr, ordem_code = "C")
+  out <- classify_sibcs_familia(pr, ordem_code = "C",
+                                nome_superior = "Cambissolos H\u00edsticos Distr\u00f3ficos t\u00edpicos")
   expect_true("mineralogia_areia" %in% names(out))
   expect_equal(out$mineralogia_areia$value, "micácea")
   expect_true("andico" %in% names(out))
+  # v0.9.455 (audit F20): the andico for the Cambissolos Histicos only
+  other <- classify_sibcs_familia(pr, ordem_code = "C",
+                                  nome_superior = "Cambissolos Haplicos Tb Distroficos tipicos")
+  expect_false("andico" %in% names(other))
 })
 
 # ------------------------------------------------------------------
