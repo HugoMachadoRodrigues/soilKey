@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.452</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.453</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,6 +52,14 @@
       <small>Source: <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.453" id="soilkey-09453">soilKey 0.9.453<a class="anchor" aria-label="anchor" href="#soilkey-09453"></a></h2>
+<p>The KSSL key-ceiling benchmark (<code>inst/benchmarks/kssl_key_ceiling/</code>) gains scenario Z2, Z plus the phosphate retention and the volcanic glass of the lab, and a summary by date of the reference classification. No package code changes.</p>
+<ul><li>Z2 gets 56.5 % of the orders right on the 26,726 pedons (balanced accuracy 47.4 %), against 56.3 % for Z. The Andisols go from 0 to 22 % (41 % in H, which reaches them through the NASIS diagnostic feature “andic soil properties”); 184 stay undecided, mostly for want of volcanic glass, bulk density and pH in NaF.</li>
+<li>Half of the 70 pedons keyed as Andisols against another reference order were classified before 1990, when there was no Andisol order.</li>
+<li>
+<code>07_by_classdate.R</code> scores every scenario on the pedons classified since 1990, 1999 and 2014. The SOLUS scenarios do not gain (Z2: 56.5 % on all pedons, 55.3 % since 1999, 53.4 % since 2014), but H does (60.0, 61.3 and 64.1 %): the NASIS diagnostic features it falls back on are recorded for 38 % of the pedons classified before 1990 and 83 % of those since 2014.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.452" id="soilkey-09452">soilKey 0.9.452<a class="anchor" aria-label="anchor" href="#soilkey-09452"></a></h2>
 <p>The sixth change of the SiBCS 5th edition (2018) audit: the diagnostic attributes (audit B1 to B25; readings R15 a, R16 a, R17 a, R18 a, R19 a, R20 a, R21 a, decided by Hugo Rodrigues on 27 November 2026). B13, B15, B16, B21 and B23 came with earlier changes, the caráter crômico (B18) with the colour subordens of 0.9.447.</p>
