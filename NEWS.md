@@ -1,3 +1,107 @@
+# soilKey 0.9.455
+
+The ninth change of the SiBCS 5th edition (2018) audit: the great groups and
+subgroups of the Espodossolos, Gleissolos, Neossolos, Organossolos,
+Planossolos, Plintossolos and Vertissolos (audit E3 to E28; readings R26 a,
+R27 a and R28 a, decided by Hugo Rodrigues on 27 November 2026).
+* Already done in earlier changes:
+  * E1 and E8 came with 0.9.444;
+  * E2, E4, E13, E15 and E21 came with 0.9.452.
+
+* **Sections of the great groups** (E3, E10 to E12, R26 a). The clay
+  activity, the V and the caráter alumínico gain an argument
+  `section = "bc_100"`, `"all_50"`, `"c_150"`, `"b_150"` or
+  `"bc_first_100"`. These are the sections the text names for each order:
+  * the Gleissolos read the B and/or C within 100 cm of the surface;
+  * the Litólicos, the horizons within 50 cm;
+  * the Flúvicos and Regolíticos, the C within 150 cm, undecided without a
+    C;
+  * the Planossolos Háplicos, the B within 150 cm, or 200 cm when the B
+    begins deeper;
+  * the Plintossolos, the first 100 cm of the B and/or C.
+
+  Before, these read the first 100 cm of the B, or one C layer at any
+  depth.
+* **Espodossolos** (E5 to E7, R28 a; pp. 166-174).
+  * The Hidromórficos, Hidro-hiperespessos and Hiperespessos read the depth
+    of the B espódico (`carater_espodico_profundo()`). Before, the caráter
+    espódico, which needs the oxalate, stood in.
+  * `carater_hidromorfico(subordem =)` is the test of each subordem: an H
+    hístico, an Eg, manganese in the E or B espódico (Humilúvicos), and
+    also mottles or iron oxides (the others).
+  * The arênicos and espessarênicos read areia or areia franca from the
+    surface to the top of the B espódico (`carater_arenico_espodico()`).
+* **Gleissolos intergrades** (E9, E19, E20, R27 a).
+  * The cambissólicos read a B layer inside the glei, 10 cm or more
+    (`carater_bi_glei()`).
+  * The luvissólicos read a B textural coincident with the glei, with no
+    abrupt change (`carater_bt_glei()`).
+  * The argissólicos read a B textural with no abrupt change, or a B
+    incipiente with the caráter argilúvico (`carater_argissolico_glei()`).
+  * The planossólicos read the caráter plânico alone
+    (`carater_planossolico(b_planico = FALSE)`).
+  * The neofluvissólicos ask for the caráter flúvico with four layers or
+    more within 100 cm (`carater_neofluvissolico_glei()`).
+* **Organossolos Fíbricos, Hêmicos and Sápricos** (E14). The class is read
+  in the maior parte of the H and O layers within 100 cm. Before, one layer
+  was enough.
+* **Unreachable intergrades** (E16, E17). The Quartzarênicos Órticos
+  argissólicos read the lamellae (`carater_lamelas_rq()`). The latossólicos
+  read an areia franca near the francoarenosa with weak granular structure
+  (`carater_latossolico_rq()`). The Plintossolos Concrecionários
+  latossólicos and cambissólicos read the B latossólico or the B incipiente
+  within 150 cm.
+* **Neossolos Litólicos Carbonáticos** (E18). No A chernozêmico is allowed
+  (`carater_carbonatico_litolico()`).
+* **Plintossólicos and solódicos** (E22, E23). The plintossólicos of the
+  Gleissolos, Neossolos and Planossolos read `carater_plintossolico()`. The
+  solódicos of the Planossolos, Plintossolos and Vertissolos read within
+  150 cm.
+* **Boundaries** (E24). The espessarênicos, térricos and tiônicos lie
+  beyond 100, 30 and 100 cm. A boundary at exactly the limit no longer
+  counts for both classes.
+* **H hístico** (E25). The Gleissolos Tiomórficos Hísticos ask for an H
+  (`horizonte_H_histico()`).
+* **Planossolos espessos and mésicos** (E26). A layer of francoarenosa or
+  finer texture must lie above the B plânico.
+* **Regolíticos Psamíticos** (E27). No Cr is allowed within 50 cm.
+* **Neossolos Quartzarênicos Hidromórficos** (E28; pp. 222-223). This is a
+  test of their own (`carater_hidromorfico_rq()`). The drainage class of
+  the site must be imperfectly, poorly or very poorly drained. Then either
+  an H hístico, or the colours of item (d) in a layer within 50 cm, is
+  needed. The water-table observations of items (b) and (c) are recorded
+  nowhere and count as absent.
+
+Measured on the 4,674 complete BDsolos profiles against 0.9.454:
+
+| | 0.9.454 | 0.9.455 |
+|---|---|---|
+| Order agreement | 2,956 | 2,956 |
+| Subordem agreement | 1,300 | 1,300 |
+| Great group agreement (1,513 labels) | 575 | 582 |
+| Subgroup agreement (781 labels) | 233 | 239 |
+| Grade A | 698 | 697 |
+
+* 150 complete names change.
+* Gleissolos:
+  * 25 more stop at the subordem (41 to 66), mostly where no clay is
+    measured, so the activity of the section is undecided;
+  * the Ta, Tb, Eutróficos, Distróficos and Alumínicos move with the
+    section;
+  * the cambissólicos go from 3 to 10.
+* Espodossolos: the arênicos rise (188 to 206 complete names across the
+  orders) and the espessarênicos go from 13 to 15.
+* Neossolos:
+  * the Quartzarênicos Hidromórficos go from 20 to 9 names. Four
+    hidromórfico labels are lost: their layers within 50 cm have neither
+    the colours nor the mottles item (d) asks for;
+  * five Litólicos gain a great group from the horizons within 50 cm.
+* Great group agreement: 14 gained, 7 lost. Subgroup agreement: 8 gained,
+  2 lost.
+* Two fixtures change: `make_gleissolo_canonical()` and
+  `make_gleysol_canonical()` go from Gleissolos Háplicos Ta Eutróficos
+  típicos to cambissólicos, as reading R27 a anticipated.
+
 # soilKey 0.9.454
 
 The eighth change of the SiBCS 5th edition (2018) audit: the great groups

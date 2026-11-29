@@ -104,7 +104,7 @@ subgrupos:
       name: "Planossolos Nátricos Órticos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "SNoTp"
       name: "Planossolos Nátricos Órticos típicos"
       tests:
@@ -116,7 +116,7 @@ subgrupos:
       name: "Planossolos Háplicos Carbonáticos solódicos"
       tests:
         all_of:
-          - carater_solodico: {}
+          - carater_solodico: { max_depth_cm: 150 }
     - code: "SXcaVt"
       name: "Planossolos Háplicos Carbonáticos vertissólicos"
       tests:
@@ -132,7 +132,7 @@ subgrupos:
       name: "Planossolos Háplicos Sálicos solódicos"
       tests:
         all_of:
-          - carater_solodico: {}
+          - carater_solodico: { max_depth_cm: 150 }
     - code: "SXsAr"
       name: "Planossolos Háplicos Sálicos arênicos"
       tests:
@@ -194,7 +194,7 @@ subgrupos:
       name: "Planossolos Háplicos Distróficos solódicos"
       tests:
         all_of:
-          - carater_solodico: {}
+          - carater_solodico: { max_depth_cm: 150 }
     - code: "SXdEa"
       name: "Planossolos Háplicos Distróficos espessarênicos"
       tests:
@@ -230,7 +230,7 @@ subgrupos:
       name: "Planossolos Háplicos Distróficos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "SXdTp"
       name: "Planossolos Háplicos Distróficos típicos"
       tests:
@@ -246,7 +246,7 @@ subgrupos:
       name: "Planossolos Háplicos Eutróficos solódicos"
       tests:
         all_of:
-          - carater_solodico: {}
+          - carater_solodico: { max_depth_cm: 150 }
     - code: "SXeEa"
       name: "Planossolos Háplicos Eutróficos espessarênicos"
       tests:

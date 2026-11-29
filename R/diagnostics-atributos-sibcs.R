@@ -14,6 +14,86 @@
 
 # ---- Atividade da fracao argila (Ta / Tb) ---------------------------------
 
+# ---- v0.9.455: the sections of the great groups (audit E3, E4, E10-E12) ---
+
+#' The section in which a great group of the SiBCS reads the clay activity,
+#' the base saturation or the carater aluminico, as the text names it for
+#' the order (v0.9.455, audit E3, E4, E10 to E12, reading R26 a):
+#' \describe{
+#'   \item{"bc_100"}{"na maior parte dos horizontes B e/ou C (inclusive BA ou
+#'     CA) dentro de 100 cm a partir da superficie" (Gleissolos, pp. 176-178);}
+#'   \item{"all_50"}{"na maior parte dos horizontes dentro de 50 cm a partir
+#'     da sua superficie" (Neossolos Litolicos, p. 221);}
+#'   \item{"c_150"}{"na maior parte do horizonte ou camada C (inclusive CA)
+#'     dentro de 150 cm" (Neossolos Fluvicos and Regoliticos, pp. 221-222);}
+#'   \item{"b_150"}{"na maior parte do horizonte B (inclusive BA ou BE)
+#'     dentro de 150 cm", or within 200 cm when the B begins below 150 cm
+#'     (Planossolos Haplicos, pp. 252-253);}
+#'   \item{"bc_first_100"}{"na maior parte dos primeiros 100 cm do horizonte
+#'     B e/ou C (inclusive BA ou CA)" (Plintossolos, pp. 262-263).}
+#' }
+#' The layers with both depths, R left out, each with the thickness it has
+#' inside the section. NULL when no layer is in it.
+#' @noRd
+.sibcs_named_section <- function(pedon, section) {
+  h <- pedon$horizons
+  dm <- .desg_master(h$designation, site = pedon$site)
+  ok <- !is.na(h$top_cm) & !is.na(h$bottom_cm) & h$bottom_cm > h$top_cm
+  rock <- !is.na(dm) & grepl("^R", dm)
+  bc <- !is.na(dm) & grepl("^(B|C)", dm) & !rock
+  mk <- function(L, lo, hi) {
+    L <- L[order(h$top_cm[L])]
+    if (!length(L)) return(NULL)
+    list(layers = L, top_cm = lo, limit_cm = hi,
+         thickness_cm = pmin(h$bottom_cm[L], hi) - pmax(h$top_cm[L], lo))
+  }
+  switch(section,
+    bc_100 = mk(which(ok & bc & h$top_cm < 100), 0, 100),
+    all_50 = mk(which(ok & !rock & h$top_cm < 50), 0, 50),
+    c_150  = mk(which(ok & !is.na(dm) & grepl("^C", dm) & h$top_cm < 150), 0, 150),
+    b_150  = {
+      b <- which(ok & !is.na(dm) & grepl("^B", dm) & !grepl("^B/?C", dm))
+      hi <- if (length(b) && min(h$top_cm[b]) >= 150) 200 else 150
+      mk(b[h$top_cm[b] < hi], 0, hi)
+    },
+    bc_first_100 = {
+      L <- which(ok & bc)
+      if (!length(L)) return(NULL)
+      top <- min(h$top_cm[L])
+      mk(L[h$top_cm[L] < top + 100], top, top + 100)
+    },
+    rlang::abort(sprintf("Unknown SiBCS section '%s'", section)))
+}
+
+# A per-layer condition read "na maior parte" of a named section: TRUE when
+# the layers that have it make more than half of the thickness where it can
+# be told, NA when no layer of the section says or the section is empty.
+.sibcs_section_result <- function(pedon, section, holds_fun, name, missing,
+                                  reference) {
+  sec <- .sibcs_named_section(pedon, section)
+  if (is.null(sec))
+    return(DiagnosticResult$new(
+      name = name, passed = NA, layers = integer(0),
+      evidence = list(section = section, reason = "no layer in the section"),
+      missing = c("designation", missing), reference = reference))
+  holds <- holds_fun(pedon$horizons, sec$layers)
+  mp <- .sibcs_maior_parte(sec, holds)
+  DiagnosticResult$new(
+    name = name, passed = mp$passed, layers = sec$layers[which(holds)],
+    evidence = list(section_name = section, section = sec, holds = holds,
+                    thickness_holding_cm = mp$holding_cm,
+                    thickness_known_cm = mp$known_cm),
+    missing = if (is.na(mp$passed)) missing else character(0),
+    reference = reference)
+}
+
+.sibcs_ta_holds <- function(h, L, ta_min, high) {
+  cec <- h$cec_cmol[L]; clay <- h$clay_pct[L]
+  ta <- ifelse(!is.na(cec) & !is.na(clay) & clay > 0, cec * 100 / clay, NA_real_)
+  applies <- .francoarenosa_or_finer(h$silt_pct[L], clay)
+  ifelse(!is.na(ta) & applies %in% TRUE, if (high) ta >= ta_min else ta < ta_min, NA)
+}
+
 #' Atividade da fracao argila (SiBCS Cap 1, p 30)
 #'
 #' Calcula a atividade da fracao argila Ta = CEC * 1000 / argila (em
@@ -49,8 +129,15 @@
 #' @references Embrapa (2018), SiBCS 5a ed., Cap 1, "Atividade da fracao
 #'   argila", p. 30.
 #' @param min_ta Numeric threshold or option (see Details).
+#' @param section NULL (default), the section of the function; else the name of a section of the great groups, read by \code{.sibcs_named_section()} (since v0.9.455).
 #' @noRd
-atividade_argila_alta <- function(pedon, min_ta = 27) {
+atividade_argila_alta <- function(pedon, min_ta = 27, section = NULL) {
+  # v0.9.455: the section of a great group (.sibcs_named_section())
+  if (!is.null(section))
+    return(.sibcs_section_result(pedon, section,
+      function(h, L) .sibcs_ta_holds(h, L, min_ta, TRUE),
+      "atividade_argila_alta", c("cec_cmol", "clay_pct"),
+      "Embrapa (2018), SiBCS 5a ed., Cap 1, p. 30"))
   # v0.9.400: memoised within a classification (R/memo.R)
   .memo(pedon, "atividade_argila_alta", list(min_ta),
         .atividade_argila_alta_uncached(pedon = pedon, min_ta = min_ta))
@@ -145,8 +232,14 @@ atividade_argila_alta <- function(pedon, min_ta = 27) {
 #' of the high activity in its C layers.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @param max_ta The activity, cmolc/kg of clay, under which it is low.
+#' @param section NULL (default), the section of the function; else the name of a section of the great groups, read by \code{.sibcs_named_section()} (since v0.9.455).
 #' @noRd
-atividade_argila_baixa <- function(pedon, max_ta = 27) {
+atividade_argila_baixa <- function(pedon, max_ta = 27, section = NULL) {
+  if (!is.null(section))
+    return(.sibcs_section_result(pedon, section,
+      function(h, L) .sibcs_ta_holds(h, L, max_ta, FALSE),
+      "atividade_argila_baixa", c("cec_cmol", "clay_pct"),
+      "Embrapa (2018), SiBCS 5a ed., Cap 1, p. 30"))
   .memo(pedon, "atividade_argila_baixa", list(max_ta),
         .atividade_argila_baixa_uncached(pedon = pedon, max_ta = max_ta))
 }
@@ -233,9 +326,14 @@ atividade_argila_baixa <- function(pedon, max_ta = 27) {
 #'
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @param min_v Numeric threshold or option (see Details).
+#' @param section NULL (default), the section of the function; else the name of a section of the great groups, read by \code{.sibcs_named_section()} (since v0.9.455).
 #' @return A \code{\link{DiagnosticResult}} recording whether the diagnostic is present, the qualifying layers, and the supporting evidence.
 #' @export
-eutrofico <- function(pedon, min_v = 50) {
+eutrofico <- function(pedon, min_v = 50, section = NULL) {
+  if (!is.null(section))
+    return(.sibcs_section_result(pedon, section,
+      function(h, L) ifelse(is.na(h$bs_pct[L]), NA, h$bs_pct[L] >= min_v),
+      "eutrofico", "bs_pct", "Embrapa (2018), SiBCS 5a ed., Cap 1, p. 30"))
   h <- pedon$horizons
   sec <- .sibcs_b_first_100(h, site = pedon$site)
   if (!is.null(sec)) {
@@ -299,9 +397,14 @@ eutrofico <- function(pedon, min_v = 50) {
 #' the negation of \code{\link{eutrofico}}.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @param max_v Numeric threshold or option (see Details).
+#' @param section NULL (default), the section of the function; else the name of a section of the great groups, read by \code{.sibcs_named_section()} (since v0.9.455).
 #' @return A \code{\link{DiagnosticResult}} recording whether the diagnostic is present, the qualifying layers, and the supporting evidence.
 #' @export
-distrofico <- function(pedon, max_v = 50) {
+distrofico <- function(pedon, max_v = 50, section = NULL) {
+  if (!is.null(section))
+    return(.sibcs_section_result(pedon, section,
+      function(h, L) ifelse(is.na(h$bs_pct[L]), NA, h$bs_pct[L] < max_v),
+      "distrofico", "bs_pct", "Embrapa (2018), SiBCS 5a ed., Cap 1, p. 30"))
   h <- pedon$horizons
   sec <- .sibcs_b_first_100(h, site = pedon$site)
   if (!is.null(sec)) {
@@ -362,8 +465,16 @@ distrofico <- function(pedon, max_v = 50) {
 #' @param min_al Numeric threshold or option (see Details).
 #' @param min_al_sat Numeric threshold or option (see Details).
 #' @param max_v Numeric threshold or option (see Details).
+#' @param section NULL (default), the section of the function; else the name of a section of the great groups, read by \code{.sibcs_named_section()} (since v0.9.455).
 #' @noRd
-carater_aluminico <- function(pedon, min_al = 4, min_al_sat = 50, max_v = 50) {
+carater_aluminico <- function(pedon, min_al = 4, min_al_sat = 50, max_v = 50,
+                              section = NULL) {
+  if (!is.null(section))
+    return(.sibcs_section_result(pedon, section,
+      function(h, L) vapply(L, function(i)
+        .sibcs_aluminico_layer(h, i, min_al, min_al_sat, max_v)$holds, NA),
+      "carater_aluminico", c("al_cmol", "bs_pct"),
+      "Embrapa (2018), SiBCS 5a ed., Cap 1, pp. 32-33"))
   # v0.9.400: memoised within a classification (R/memo.R)
   .memo(pedon, "carater_aluminico", list(min_al, min_al_sat, max_v),
         .carater_aluminico_uncached(pedon = pedon, min_al = min_al,
@@ -1161,7 +1272,20 @@ contato_litico_fragmentario <- function(pedon, max_depth_cm = NULL) {
   # be of the class. v0.9.452 (B12): a layer may be of two classes only, when
   # the pyrophosphate index the class needs is not recorded
   could <- vapply(poss, function(x) length(x) > 1L && target %in% x, NA)
-  passed  <- if (length(passing) > 0L) TRUE else if (any(could)) NA else FALSE
+  # v0.9.455 (audit E14): "na maior parte dos horizontes e/ou camadas dentro
+  # de 100 cm a partir da sua superficie" (pp. 244-245): the H and O layers
+  # that begin within 100 cm, by thickness, among those whose class can be
+  # told. Until v0.9.454 one layer of the class was enough.
+  holds <- ifelse(!is.na(cls) & cls == target, TRUE, ifelse(could, NA, FALSE))
+  tp <- h$top_cm[hist_idx]; bt <- h$bottom_cm[hist_idx]
+  in100 <- !is.na(tp) & !is.na(bt) & bt > tp & tp < 100
+  if (any(in100)) {
+    sec <- list(layers = hist_idx[in100], thickness_cm = pmin(bt[in100], 100) - tp[in100])
+    passed <- .sibcs_maior_parte(sec, holds[in100])$passed
+    passing <- passing[passing %in% sec$layers]
+  } else {
+    passed <- if (length(passing) > 0L) TRUE else if (any(could)) NA else FALSE
+  }
   missing <- if (is.na(passed))
                c("fiber_content_rubbed_pct", "pyrophosphate_index",
                  "von_post_index")
@@ -1840,7 +1964,8 @@ carater_terrico <- function(pedon,
   contributing <- mineral_idx[in_range]
   thickness_contrib <- pmax(0, capped_bot[in_range] - capped_top[in_range])
   cumulative <- sum(thickness_contrib, na.rm = TRUE)
-  passed <- cumulative >= min_thickness_cm
+  # v0.9.455 (audit E24): "com espessura (continua ou cumulativa) > 30 cm" (p. 245)
+  passed <- cumulative > min_thickness_cm
   DiagnosticResult$new(
     name = "carater_terrico", passed = passed,
     layers = if (passed) contributing else integer(0),
@@ -2281,7 +2406,8 @@ carater_rubrico <- function(pedon, min_chroma = 4, max_depth_cm = 100,
 #' @noRd
 carater_psamitico <- function(pedon,
                                 max_clay_pct = 20,
-                                max_depth_cm = 150) {
+                                max_depth_cm = 150,
+                                no_cr_within_cm = NULL) {
   # v0.9.454 (audit D19): "conteudo de argila inferior a 200 g/kg na maior
   # parte dos primeiros 150 cm" (p. 203): the clay below 20 % in more than
   # half of the thickness where it is measured; until v0.9.453 the mean clay
@@ -2299,6 +2425,14 @@ carater_psamitico <- function(pedon,
   clay <- h$clay_pct[L]
   holds <- ifelse(is.na(clay), NA, clay < max_clay_pct)
   mp <- .sibcs_maior_parte(sec, holds)
+  # v0.9.455 (audit E27): the Regoliticos Psamiticos ask also the "ausencia
+  # de saprolito (horizonte ou camada Cr e/ou Cr/R) dentro de 50 cm" (p. 222)
+  if (!is.null(no_cr_within_cm) && !isFALSE(mp$passed)) {
+    dm <- .desg_master(h$designation, site = pedon$site)
+    cr <- which(!is.na(dm) & grepl("^Cr", dm) & !is.na(h$top_cm) &
+                  h$top_cm < no_cr_within_cm)
+    if (length(cr)) mp$passed <- FALSE
+  }
   DiagnosticResult$new(
     name = "carater_psamitico", passed = mp$passed,
     layers = L[which(holds)],
@@ -2331,12 +2465,14 @@ carater_psamitico <- function(pedon,
 carater_tionico <- function(pedon,
                               min_depth_cm = 100,
                               max_depth_cm = 150) {
+  # v0.9.455 (audit E24): "a profundidades maiores que 100 cm e menores ou
+  # iguais a 150 cm" (p. 181); until v0.9.454 a top at 100 cm counted
   hs <- horizonte_sulfurico(pedon)
   layers <- hs$layers
   h <- pedon$horizons
   if (length(layers) > 0L) {
     in_window <- !is.na(h$top_cm[layers]) &
-                   h$top_cm[layers] >= min_depth_cm &
+                   h$top_cm[layers] > min_depth_cm &
                    h$top_cm[layers] <= max_depth_cm
     layers <- layers[in_window]
   }
@@ -2344,7 +2480,7 @@ carater_tionico <- function(pedon,
   sulfidic_layers <- which(!is.na(h$sulfidic_s_pct) &
                               h$sulfidic_s_pct >= 0.5 &
                               !is.na(h$top_cm) &
-                              h$top_cm >= min_depth_cm &
+                              h$top_cm > min_depth_cm &
                               h$top_cm <= max_depth_cm)
   passing <- unique(c(layers, sulfidic_layers))
   passed <- length(passing) > 0L
@@ -2389,87 +2525,135 @@ carater_tionico <- function(pedon,
 carater_espodico_profundo <- function(pedon,
                                          min_top_cm = 200,
                                          max_top_cm = 400) {
-  ce <- carater_espodico(pedon)
-  if (!isTRUE(ce$passed) || length(ce$layers) == 0L) {
+  # v0.9.455 (audit E5): the depth of the B espodico itself, its top
+  # "a uma profundidade maior que 200 cm e menor ou igual a 400 cm" (or "menor
+  # ou igual a 200 cm" with min_top_cm = -1), pp. 166-168. Until v0.9.454 the
+  # caracter espodico, which needs the oxalate, stood for it, so the
+  # Hidromorficos and Hiperespessos were never reached.
+  be <- B_espodico(pedon)
+  h <- pedon$horizons
+  if (!isTRUE(be$passed) || length(be$layers) == 0L) {
     return(DiagnosticResult$new(
-      name = "carater_espodico_profundo", passed = FALSE,
+      name = "carater_espodico_profundo", passed = if (is.na(be$passed)) NA else FALSE,
       layers = integer(0),
-      evidence = list(carater_espodico = ce,
-                        reason = "B espodico nao passa"),
-      missing = ce$missing %||% character(0),
-      reference = "Embrapa (2018), SiBCS 5a ed., Cap 8"
+      evidence = list(B_espodico = be, reason = "B espodico nao passa"),
+      missing = be$missing %||% character(0),
+      reference = "Embrapa (2018), SiBCS 5a ed., Cap 8, pp 166-168"
     ))
   }
-  h <- pedon$horizons
-  in_window <- !is.na(h$top_cm[ce$layers]) &
-                 h$top_cm[ce$layers] >= min_top_cm &
-                 h$top_cm[ce$layers] <= max_top_cm
-  passing <- ce$layers[in_window]
-  passed <- length(passing) > 0L
+  top <- min(h$top_cm[be$layers], na.rm = TRUE)
+  passed <- is.finite(top) && top > min_top_cm && top <= max_top_cm
   DiagnosticResult$new(
     name = "carater_espodico_profundo", passed = passed,
-    layers = passing,
-    evidence = list(carater_espodico = ce,
-                      min_top_cm = min_top_cm,
-                      max_top_cm = max_top_cm),
+    layers = if (passed) be$layers else integer(0),
+    evidence = list(B_espodico = be, top_cm = top,
+                    min_top_cm = min_top_cm, max_top_cm = max_top_cm),
     missing = character(0),
-    reference = "Embrapa (2018), SiBCS 5a ed., Cap 8"
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 8, pp 166-168"
   )
 }
 
 
-#' Carater hidromorfico (SiBCS Cap 8)
+#' Carater hidromorfico (SiBCS Cap 8, pp. 166-168)
 #'
-#' Solos saturados com agua em camada(s) dentro de \code{max_depth_cm}
-#' (default 100 cm), evidenciado por horizonte glei
-#' (\code{horizonte_glei}) OU caracter redoxico
-#' (\code{carater_redoxico}) OU horizonte Eg na designation OU
-#' acumulacao de Mn em horizonte E ou B espodico. Discrimina os
-#' Grandes Grupos Hidromorficos / Hidro-hiperespessos de Espodossolos
-#' (Cap 8 1.1, 1.2, 2.1, 2.2, 3.1, 3.2).
+#' The Hidromorficos and Hidro-hiperespessos of the Espodossolos: soils
+#' saturated within 100 cm for some time in most years, with (a) a horizonte
+#' H histico, and/or (b) for the Humiluvicos, an Eg horizon or areas of
+#' manganese accumulation in the E or the B espodico within 100 cm; for the
+#' Ferriluvicos and Ferri-humiluvicos, an Eg horizon or mottles and/or areas
+#' of iron and/or manganese oxides in the E or the B espodico within 100 cm.
 #'
-#' Implementacao v0.7.5 (aproximacao):
-#' \itemize{
-#'   \item \code{horizonte_glei} dentro de max_depth_cm, OR
-#'   \item \code{carater_redoxico} ate max_depth_cm, OR
-#'   \item designation pattern \code{Eg} dentro de max_depth_cm.
-#' }
+#' Since v0.9.455 (audit E6, reading R28 a, decided by Hugo Rodrigues on 27
+#' November 2026) the test is the one of each subordem
+#' (\code{subordem = "humi"} or \code{"ferri"}). The saturation is read
+#' from the features the text lists, which are its record: an H layer of the
+#' horizonte histico; an E designated g; manganese nodules
+#' (\code{manganiferous_nodules_pct}, \code{fe_mn_nodules_pct}) in the E
+#' or the B espodico; for "ferri" also mottles (\code{redoximorphic_features_pct},
+#' \code{mottles_present}) or a g in their designation. Field observations,
+#' absent when not recorded. Until v0.9.454 one test for the three: a glei
+#' horizon or a caracter redoxico anywhere within 100 cm, or an Eg.
 #'
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @param max_depth_cm Default 100 cm.
+#' @param subordem "ferri" (default) or "humi".
 #' @return \code{\link{DiagnosticResult}}.
 #' @references Embrapa (2018), SiBCS 5a ed., Cap 8, pp 165-168.
 #' @noRd
-carater_hidromorfico <- function(pedon, max_depth_cm = 100) {
-  gl <- horizonte_glei(pedon)
-  rx <- carater_redoxico(pedon, max_top_cm = max_depth_cm)
+carater_hidromorfico <- function(pedon, max_depth_cm = 100,
+                                 subordem = c("ferri", "humi")) {
+  subordem <- match.arg(subordem)
   h <- pedon$horizons
-  eg_layers <- which(!is.na(h$designation) &
-                       grepl("^Eg|Eg[0-9]?$", .desg_master(h$designation, site = pedon$site)))
-  if (length(eg_layers) > 0L) {
-    eg_layers <- eg_layers[!is.na(h$top_cm[eg_layers]) &
-                              h$top_cm[eg_layers] < max_depth_cm]
-  }
-  gl_in_depth <- if (!isTRUE(gl$passed) || length(gl$layers) == 0L)
-                   FALSE
-                 else any(!is.na(h$top_cm[gl$layers]) &
-                              h$top_cm[gl$layers] < max_depth_cm)
-  passed <- isTRUE(gl_in_depth) ||
-              isTRUE(rx$passed) ||
-              length(eg_layers) > 0L
+  parts <- .sibcs_desg_parts(h, site = pedon$site)
+  sfx <- ifelse(is.na(parts$suffix), "", parts$suffix)
+  in_d <- !is.na(h$top_cm) & h$top_cm < max_depth_cm
+  hh <- horizonte_histico(pedon)
+  h_layers <- if (isTRUE(hh$passed)) hh$layers[parts$master[hh$layers] %in% "H"] else integer(0)
+  e <- which(in_d & parts$master %in% "E")
+  be <- B_espodico(pedon)
+  esp <- if (isTRUE(be$passed)) be$layers[in_d[be$layers]] else integer(0)
+  eb <- union(e, esp)
+  eg <- e[grepl("g", sfx[e], fixed = TRUE)]
+  num <- function(col) { v <- h[[col]]; if (is.null(v)) rep(NA_real_, nrow(h)) else v }
+  mn <- eb[(num("manganiferous_nodules_pct")[eb] > 0) %in% TRUE |
+             (num("fe_mn_nodules_pct")[eb] > 0) %in% TRUE]
+  mot <- if (subordem == "ferri")
+           eb[(num("redoximorphic_features_pct")[eb] > 0) %in% TRUE |
+                (h$mottles_present %||% rep(NA, nrow(h)))[eb] %in% TRUE |
+                grepl("g", sfx[eb], fixed = TRUE)]
+         else integer(0)
+  layers <- sort(unique(c(h_layers, eg, mn, mot)))
   DiagnosticResult$new(
-    name = "carater_hidromorfico", passed = passed,
-    layers = unique(c(if (isTRUE(gl_in_depth)) gl$layers else integer(0),
-                          rx$layers,
-                          eg_layers)),
-    evidence = list(horizonte_glei = gl,
-                      carater_redoxico = rx,
-                      eg_layers = eg_layers,
-                      max_depth_cm = max_depth_cm),
-    missing = unique(c(gl$missing %||% character(0),
-                          rx$missing %||% character(0))),
-    reference = "Embrapa (2018), SiBCS 5a ed., Cap 8"
+    name = "carater_hidromorfico", passed = length(layers) > 0L,
+    layers = layers,
+    evidence = list(h_histico = h_layers, eg = eg, manganese = mn,
+                    mottles = mot, subordem = subordem,
+                    max_depth_cm = max_depth_cm),
+    missing = character(0),
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 8, pp 166-168"
   )
+}
+
+#' Arenicos and espessarenicos of the Espodossolos (SiBCS Cap 8, pp. 169-174):
+#' "textura arenosa desde a sua superficie ate o inicio do horizonte B
+#' espodico", which begins between 50 and 100 cm (arenicos) or deeper than
+#' 100 cm and within 200 cm (espessarenicos). New in v0.9.455 (audit E7): the
+#' texture is areia or areia franca (finer than francoarenosa nowhere) in
+#' every layer above the B espodico, undecided where a layer has no texture.
+#' Until v0.9.454 the subgroups read the depth of the first layer with 15 \%
+#' of clay, which a sandy B espodico never gives.
+#' @param pedon A \code{\link{PedonRecord}}.
+#' @param min_depth_cm,max_depth_cm The window of the top of the B espodico.
+#' @param lower_inclusive TRUE (arenicos, "no minimo a 50 cm") or FALSE
+#'        (espessarenicos, "maior que 100 cm").
+#' @noRd
+carater_arenico_espodico <- function(pedon, min_depth_cm = 50, max_depth_cm = 100,
+                                     lower_inclusive = TRUE) {
+  ref <- "Embrapa (2018), SiBCS 5a ed., Cap 8, pp 169-174"
+  be <- B_espodico(pedon)
+  h <- pedon$horizons
+  if (!isTRUE(be$passed) || length(be$layers) == 0L)
+    return(DiagnosticResult$new(
+      name = "carater_arenico_espodico", passed = if (is.na(be$passed)) NA else FALSE,
+      layers = integer(0), evidence = list(B_espodico = be),
+      missing = be$missing %||% character(0), reference = ref))
+  top <- min(h$top_cm[be$layers], na.rm = TRUE)
+  in_win <- is.finite(top) &&
+    (if (lower_inclusive) top >= min_depth_cm else top > min_depth_cm) &&
+    top <= max_depth_cm
+  if (!in_win)
+    return(DiagnosticResult$new(
+      name = "carater_arenico_espodico", passed = FALSE, layers = integer(0),
+      evidence = list(top_cm = top), missing = character(0), reference = ref))
+  above <- which(!is.na(h$top_cm) & h$top_cm < top)
+  sandy <- !.francoarenosa_or_finer(h$silt_pct[above], h$clay_pct[above])
+  passed <- if (any(sandy %in% FALSE)) FALSE else if (all(sandy %in% TRUE)) TRUE else NA
+  DiagnosticResult$new(
+    name = "carater_arenico_espodico", passed = passed,
+    layers = if (isTRUE(passed)) above else integer(0),
+    evidence = list(top_cm = top, layers_above = above, sandy = sandy),
+    missing = if (is.na(passed)) c("silt_pct", "clay_pct") else character(0),
+    reference = ref)
 }
 
 
@@ -2655,10 +2839,13 @@ carater_espessarenico <- function(pedon,
                                      max_clay_pct = 15,
                                      min_depth_cm = 100,
                                      max_depth_cm = 200) {
+  # v0.9.455 (audit E24): "ate uma profundidade maior que 100 cm"; until
+  # v0.9.454 a boundary at 100 cm was espessarenico and arenico both
   res <- carater_arenico(pedon,
                             max_clay_pct = max_clay_pct,
                             min_depth_cm = min_depth_cm,
-                            max_depth_cm = max_depth_cm)
+                            max_depth_cm = max_depth_cm,
+                            lower_inclusive = FALSE)
   res$name <- "carater_espessarenico"
   res$reference <- "Embrapa (2018), SiBCS 5a ed., Cap 5, pp 130-131"
   res
@@ -2801,10 +2988,15 @@ carater_petroplintico <- function(pedon, max_depth_cm = 150) {
 #' @references Embrapa (2018), SiBCS 5a ed., Cap 5; Cap 1, p 36;
 #'             Cap 15 (Planossolos).
 #' @noRd
-carater_planossolico <- function(pedon, max_depth_cm = 150) {
+carater_planossolico <- function(pedon, max_depth_cm = 150, b_planico = TRUE) {
   h <- pedon$horizons
   ref <- "Embrapa (2018), SiBCS 5a ed., Cap 5; Cap 1, p 36"
-  bp  <- B_planico(pedon)
+  # v0.9.455 (audit E19): in a Gleissolo a B planico cannot lie within 150 cm
+  # (p. 175), and the planossolicos read the caracter planico alone
+  bp  <- if (isTRUE(b_planico)) B_planico(pedon)
+         else DiagnosticResult$new(name = "B_planico", passed = FALSE,
+                                   layers = integer(0), evidence = list(),
+                                   missing = character(0), reference = ref)
   if (isTRUE(bp$passed)) {
     in_depth <- !is.na(h$top_cm[bp$layers]) &
                   h$top_cm[bp$layers] < max_depth_cm
@@ -3204,7 +3396,8 @@ carater_chernossolico <- function(pedon, min_ta = 20) {
 carater_arenico <- function(pedon,
                               max_clay_pct = 15,
                               min_depth_cm = 50,
-                              max_depth_cm = 100) {
+                              max_depth_cm = 100,
+                              lower_inclusive = TRUE) {
   h <- pedon$horizons
   if (nrow(h) == 0L) {
     return(DiagnosticResult$new(
@@ -3249,7 +3442,8 @@ carater_arenico <- function(pedon,
   }
   boundary_top <- ordered_top[first_idx]
   passed <- !is.na(boundary_top) &&
-              boundary_top >= min_depth_cm &&
+              (if (lower_inclusive) boundary_top >= min_depth_cm
+               else boundary_top > min_depth_cm) &&
               boundary_top <= max_depth_cm
   DiagnosticResult$new(
     name = "carater_arenico", passed = passed,
@@ -3556,6 +3750,265 @@ carater_plintossolico <- function(pedon, max_depth_cm = 150) {
     missing = if (is.na(passed)) hp$missing %||% character(0) else character(0),
     reference = "Embrapa (2018), SiBCS 5a ed., Cap 5, p 121"
   )
+}
+
+
+# ---- v0.9.455: the subgroups of the seven orders of audit E ----------------
+
+# The layers of a passing diagnostic that begin within max_depth_cm; the
+# result TRUE / FALSE / NA as the diagnostic's.
+.sibcs_within <- function(pedon, r, max_depth_cm) {
+  h <- pedon$horizons
+  if (!isTRUE(r$passed)) return(list(passed = r$passed, layers = integer(0)))
+  L <- r$layers[!is.na(h$top_cm[r$layers]) & h$top_cm[r$layers] < max_depth_cm]
+  list(passed = length(L) > 0L, layers = L)
+}
+
+#' Gleissolos cambissolicos (SiBCS Cap 9, pp. 180-194): "horizonte B
+#' incipiente coincidente com horizonte glei dentro de 150 cm". New in
+#' v0.9.455 (audit E9, reading R27 a, decided by Hugo Rodrigues on 27
+#' November 2026): a B layer of the horizonte glei, not of a B textural or a
+#' B espodico (no t, h or s in its suffixes), beginning within 150 cm, 10 cm
+#' thick or more in all. B_incipiente() leaves out the glei layers, the
+#' opposite of "coincidente".
+#' @param pedon A \code{\link{PedonRecord}}.
+#' @param max_depth_cm Default 150.
+#' @noRd
+carater_bi_glei <- function(pedon, max_depth_cm = 150) {
+  h <- pedon$horizons
+  ref <- "Embrapa (2018), SiBCS 5a ed., Cap 9, pp 180-194"
+  gl <- horizonte_glei(pedon)
+  if (!isTRUE(gl$passed))
+    return(DiagnosticResult$new(name = "carater_bi_glei", passed = gl$passed,
+      layers = integer(0), evidence = list(glei = gl),
+      missing = gl$missing %||% character(0), reference = ref))
+  parts <- .sibcs_desg_parts(h, site = pedon$site)
+  sfx <- ifelse(is.na(parts$suffix), "", parts$suffix)
+  bt <- B_textural(pedon)
+  L <- intersect(gl$layers, which(parts$master %in% "B" & !grepl("[ths]", sfx) &
+                                    !is.na(h$top_cm) & h$top_cm < max_depth_cm))
+  L <- setdiff(L, if (isTRUE(bt$passed)) bt$layers else integer(0))
+  th <- sum(h$bottom_cm[L] - h$top_cm[L], na.rm = TRUE)
+  passed <- length(L) > 0L && th >= 10
+  DiagnosticResult$new(name = "carater_bi_glei", passed = passed,
+    layers = if (passed) L else integer(0),
+    evidence = list(glei = gl, b_layers = L, thickness_cm = th),
+    missing = character(0), reference = ref)
+}
+
+#' Gleissolos luvissolicos (SiBCS Cap 9): "horizonte B textural coincidente
+#' com horizonte glei dentro de 150 cm e sem mudanca textural abrupta". New
+#' in v0.9.455 (audit E9); until v0.9.454 a B textural anywhere passed.
+#' @param pedon A \code{\link{PedonRecord}}.
+#' @param max_depth_cm Default 150.
+#' @noRd
+carater_bt_glei <- function(pedon, max_depth_cm = 150) {
+  h <- pedon$horizons
+  bt <- B_textural(pedon); gl <- horizonte_glei(pedon)
+  ab <- mudanca_textural_abrupta(pedon)
+  L <- intersect(if (isTRUE(bt$passed)) bt$layers else integer(0),
+                 if (isTRUE(gl$passed)) gl$layers else integer(0))
+  L <- L[!is.na(h$top_cm[L]) & h$top_cm[L] < max_depth_cm]
+  coinc <- if (length(L)) TRUE else if (is.na(bt$passed) || is.na(gl$passed)) NA else FALSE
+  passed <- .and3(coinc, if (is.na(ab$passed)) NA else !ab$passed)
+  DiagnosticResult$new(name = "carater_bt_glei", passed = passed,
+    layers = if (isTRUE(passed)) L else integer(0),
+    evidence = list(B_textural = bt, glei = gl, mudanca_textural_abrupta = ab),
+    missing = if (is.na(passed)) unique(c(bt$missing, gl$missing, ab$missing)) else character(0),
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 9, pp 180-194")
+}
+
+#' Gleissolos argissolicos (SiBCS Cap 9): "horizonte B textural (sem
+#' mudanca textural abrupta) ou horizonte B incipiente com carater
+#' argiluvico dentro de 150 cm". New in v0.9.455 (audit E9, E21).
+#' @param pedon A \code{\link{PedonRecord}}.
+#' @param max_depth_cm Default 150.
+#' @noRd
+carater_argissolico_glei <- function(pedon, max_depth_cm = 150) {
+  bt <- .sibcs_within(pedon, B_textural(pedon), max_depth_cm)
+  ab <- mudanca_textural_abrupta(pedon)
+  bi <- .sibcs_within(pedon, B_incipiente(pedon), max_depth_cm)
+  ca <- carater_argiluvico(pedon, max_depth_cm = max_depth_cm)
+  p1 <- .and3(bt$passed, if (is.na(ab$passed)) NA else !ab$passed)
+  p2 <- .and3(bi$passed, ca$passed)
+  passed <- .usda_or3(p1, p2)
+  DiagnosticResult$new(name = "carater_argissolico_glei", passed = passed,
+    layers = if (isTRUE(p1)) bt$layers else if (isTRUE(p2)) bi$layers else integer(0),
+    evidence = list(b_textural_path = p1, b_incipiente_path = p2,
+                    mudanca_textural_abrupta = ab, carater_argiluvico = ca),
+    missing = if (is.na(passed)) c("clay_pct", "structure_type") else character(0),
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 9, pp 180-194")
+}
+
+#' Gleissolos neofluvissolicos (SiBCS Cap 9): "carater fluvico expresso pela
+#' presenca de 4 ou mais camadas estratificadas dentro de 100 cm, as quais
+#' se diferenciam, sobretudo, quanto a granulometria". New in v0.9.455
+#' (audit E20): the caracter fluvico within 100 cm with four layers or more
+#' that begin within 100 cm; until v0.9.454 the caracter fluvico within 150
+#' cm, of the other orders.
+#' @param pedon A \code{\link{PedonRecord}}.
+#' @noRd
+carater_neofluvissolico_glei <- function(pedon, max_depth_cm = 100, min_layers = 4) {
+  h <- pedon$horizons
+  cf <- carater_fluvico(pedon, max_depth_cm = max_depth_cm)
+  n <- sum(!is.na(h$top_cm) & h$top_cm < max_depth_cm)
+  passed <- .and3(cf$passed, n >= min_layers)
+  DiagnosticResult$new(name = "carater_neofluvissolico_glei", passed = passed,
+    layers = if (isTRUE(passed)) cf$layers else integer(0),
+    evidence = list(carater_fluvico = cf, n_layers = n),
+    missing = if (is.na(passed)) cf$missing %||% character(0) else character(0),
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 9, pp 181-194")
+}
+
+#' Horizonte H histico (SiBCS Cap 2, p. 49): the horizonte histico in an H
+#' layer, deposited under excess water. The Gleissolos Tiomorficos Histicos
+#' (p. 176) and the Neossolos Quartzarenicos Hidromorficos (p. 223) ask the
+#' H; new in v0.9.455 (audit E25), until v0.9.454 an O passed too.
+#' @param pedon A \code{\link{PedonRecord}}.
+#' @noRd
+horizonte_H_histico <- function(pedon) {
+  hh <- horizonte_histico(pedon)
+  parts <- .sibcs_desg_parts(pedon$horizons, site = pedon$site)
+  hl <- which(parts$master %in% "H")
+  L <- intersect(hh$layers, hl)
+  passed <- if (isTRUE(hh$passed)) length(L) > 0L
+            else if (is.na(hh$passed) && length(hl)) NA else FALSE
+  DiagnosticResult$new(name = "horizonte_H_histico", passed = passed,
+    layers = if (isTRUE(passed)) L else integer(0),
+    evidence = list(histico = hh, h_layers = hl),
+    missing = if (is.na(passed)) hh$missing %||% character(0) else character(0),
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 2, p 49")
+}
+
+#' Neossolos Quartzarenicos Hidromorficos (SiBCS Cap 12, pp. 222-223)
+#'
+#' A high water table for much of the year, "imperfeitamente ou mal
+#' drenados", with (a) a horizonte H histico; and/or (b) permanent
+#' saturation within 50 cm; and/or (c) the water table within 150 cm in the
+#' dry season; and/or (d) the water table within 50 cm for some time in most
+#' years, with the colours of items 1 to 6. New in v0.9.455 (audit E28): the
+#' drainage class of the site (imperfectly, poorly or very poorly drained)
+#' records the water table; with it, (a) or the colours of (d) in a layer
+#' within 50 cm. Items (b) and (c) are observations of the water table that
+#' no field records, absent. Until v0.9.454 the hydromorphic test of the
+#' Espodossolos stood for it.
+#' @param pedon A \code{\link{PedonRecord}}.
+#' @noRd
+carater_hidromorfico_rq <- function(pedon) {
+  h <- pedon$horizons
+  ref <- "Embrapa (2018), SiBCS 5a ed., Cap 12, pp 222-223"
+  d <- tolower(as.character(pedon$site$drainage_class %||% pedon$site$drainage %||% NA))
+  d <- iconv(d, "UTF-8", "ASCII//TRANSLIT")
+  wet <- !is.na(d) && grepl("imperfeit|mal drenad|imperfectly|poorly", d)
+  if (!wet)
+    return(DiagnosticResult$new(name = "carater_hidromorfico_rq", passed = FALSE,
+      layers = integer(0), evidence = list(drainage = d), missing = character(0),
+      reference = ref))
+  hh <- horizonte_H_histico(pedon)
+  L <- which(!is.na(h$top_cm) & h$top_cm < 50)
+  s <- .sibcs_hue_score(h$munsell_hue_moist[L])
+  hue <- toupper(trimws(as.character(h$munsell_hue_moist[L])))
+  v <- h$munsell_value_moist[L]; cc <- h$munsell_chroma_moist[L]
+  mot <- (h$redoximorphic_features_pct[L] > 0) %in% TRUE |
+    (h$mottles_present %||% rep(NA, nrow(h)))[L] %in% TRUE
+  colour <- (cc %in% 0) |
+    (!is.na(s) & s <= 20 & v %in% 4:10 & cc %in% 1) |
+    (!is.na(s) & s <= 20 & !is.na(cc) & cc <= 2 & mot) |
+    (!is.na(s) & s >= 22.5 & s < 30 & !is.na(cc) & cc <= 3 & mot) |
+    (!is.na(s) & s >= 22.5 & s < 30 & !is.na(cc) & cc <= 1) |
+    (!is.na(hue) & grepl("^5(GY|G|BG|B)$", hue))
+  dl <- L[which(colour)]
+  passed <- isTRUE(hh$passed) || length(dl) > 0L
+  DiagnosticResult$new(name = "carater_hidromorfico_rq", passed = passed,
+    layers = unique(c(hh$layers, dl)),
+    evidence = list(drainage = d, h_histico = hh, colour_layers = dl),
+    missing = character(0), reference = ref)
+}
+
+#' Neossolos Quartzarenicos Orticos argissolicos (SiBCS Cap 12, p. 232):
+#' "lamelas de textura francoarenosa ou mais fina cuja espessura total e
+#' menor que 15 cm, nao caracterizando o horizonte B textural, dentro de 150
+#' cm". New in v0.9.455 (audit E16), read from \code{lamellae_cumulative_cm}
+#' (above 0 and under 15 cm), a field observation, absent when not recorded;
+#' until v0.9.454 the subgroup asked for a B textural, which a Neossolo
+#' cannot have.
+#' @param pedon A \code{\link{PedonRecord}}.
+#' @noRd
+carater_lamelas_rq <- function(pedon, max_depth_cm = 150) {
+  h <- pedon$horizons
+  lm <- h$lamellae_cumulative_cm %||% rep(NA_real_, nrow(h))
+  L <- which(!is.na(h$top_cm) & h$top_cm < max_depth_cm & !is.na(lm) & lm > 0)
+  tot <- sum(lm[L])
+  passed <- length(L) > 0L && tot < 15
+  DiagnosticResult$new(name = "carater_lamelas_rq", passed = passed,
+    layers = if (passed) L else integer(0),
+    evidence = list(lamellae_cm = tot), missing = character(0),
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 12, p 232")
+}
+
+#' Neossolos Quartzarenicos Orticos latossolicos (SiBCS Cap 12, p. 232):
+#' "morfologia semelhante a de Latossolos com textura media, que apresentam
+#' textura areia franca no limite para francoarenosa e fraco desenvolvimento
+#' de estrutura (muito pequena granular), ambas dentro de 150 cm". New in
+#' v0.9.455 (audit E16): a layer within 150 cm of areia franca near the
+#' limit (silt plus twice the clay of 25 \% or more, under 30 \%) with weak
+#' granular structure; undecided where the structure of such a layer is not
+#' recorded. Until v0.9.454 the subgroup asked for a B textural.
+#' @param pedon A \code{\link{PedonRecord}}.
+#' @noRd
+carater_latossolico_rq <- function(pedon, max_depth_cm = 150) {
+  h <- pedon$horizons
+  L <- which(!is.na(h$top_cm) & h$top_cm < max_depth_cm)
+  x <- h$silt_pct[L] + 2 * h$clay_pct[L]
+  near <- !is.na(x) & x >= 25 & x < 30
+  st <- .field_term(h$structure_type[L]); gr <- .field_grade_class(h$structure_grade[L])
+  ok <- vapply(seq_along(L), function(k) {
+    if (!near[k]) return(FALSE)
+    if (.field_unrecorded(h$structure_type[L[k]]) || is.na(gr[k])) return(NA)
+    grepl("granul", st[k]) && gr[k] == 1L
+  }, NA)
+  passed <- if (any(ok %in% TRUE)) TRUE else if (anyNA(ok)) NA else FALSE
+  DiagnosticResult$new(name = "carater_latossolico_rq", passed = passed,
+    layers = L[which(ok)], evidence = list(near_limit = L[near]),
+    missing = if (is.na(passed)) c("structure_type", "structure_grade") else character(0),
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 12, p 232")
+}
+
+#' The B latossolico or the B incipiente within 150 cm, coincident or not
+#' with the horizonte concrecionario: the Plintossolos Petricos
+#' Concrecionarios latossolicos and cambissolicos (SiBCS Cap 16, p. 265).
+#' New in v0.9.455 (audit E17); until v0.9.454 the tests of the Argissolos.
+#' @param pedon A \code{\link{PedonRecord}}.
+#' @param horizon "latossolico" or "incipiente".
+#' @noRd
+carater_b_plintossolo_concrecionario <- function(pedon, horizon = c("latossolico", "incipiente"),
+                                                 max_depth_cm = 150) {
+  horizon <- match.arg(horizon)
+  r <- if (horizon == "latossolico") B_latossolico(pedon) else B_incipiente(pedon)
+  w <- .sibcs_within(pedon, r, max_depth_cm)
+  DiagnosticResult$new(name = "carater_b_plintossolo_concrecionario", passed = w$passed,
+    layers = w$layers, evidence = list(horizon = horizon, result = r),
+    missing = if (is.na(w$passed)) r$missing %||% character(0) else character(0),
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 16, p 265")
+}
+
+#' Neossolos Litolicos Carbonaticos (SiBCS Cap 12, p. 220): "carater
+#' carbonatico em um ou mais horizontes ou camadas ou com horizonte calcico,
+#' ambos dentro de 50 cm, sem horizonte A chernozemico". New in v0.9.455
+#' (audit E18).
+#' @param pedon A \code{\link{PedonRecord}}.
+#' @noRd
+carater_carbonatico_litolico <- function(pedon, max_depth_cm = 50) {
+  cb <- carater_carbonatico(pedon, max_depth_cm = max_depth_cm)
+  cal <- .sibcs_within(pedon, horizonte_calcico(pedon), max_depth_cm)
+  ach <- horizonte_A_chernozemico(pedon)
+  passed <- .and3(.usda_or3(cb$passed, cal$passed),
+                  if (is.na(ach$passed)) NA else !ach$passed)
+  DiagnosticResult$new(name = "carater_carbonatico_litolico", passed = passed,
+    layers = if (isTRUE(passed)) unique(c(cb$layers, cal$layers)) else integer(0),
+    evidence = list(carbonatico = cb, calcico = cal, a_chernozemico = ach),
+    missing = if (is.na(passed)) c("caco3_pct", "oc_pct") else character(0),
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 12, p 220")
 }
 
 
@@ -3875,13 +4328,22 @@ subgrupo_planossolo_espessos <- function(pedon,
     ))
   }
   topo_min <- min(bp_tops)
-  passed <- topo_min > min_top_cm && topo_min <= max_top_cm
+  # v0.9.455 (audit E26): "com textura francoarenosa ou mais fina em um ou
+  # mais horizontes desde a sua superficie ate o inicio do horizonte B
+  # planico" (pp. 254-259); until v0.9.454 the texture was left to the order
+  # of the list, which in the Salicos and Aluminicos has no espessarenicos
+  # before the espessos
+  above <- which(!is.na(h$top_cm) & h$top_cm < topo_min)
+  fine <- .francoarenosa_or_finer(h$silt_pct[above], h$clay_pct[above])
+  texture_ok <- if (any(fine %in% TRUE)) TRUE else if (anyNA(fine)) NA else FALSE
+  passed <- .and3(topo_min > min_top_cm && topo_min <= max_top_cm, texture_ok)
   DiagnosticResult$new(
     name = "subgrupo_planossolo_espessos", passed = passed,
-    layers = if (passed) bp_layers else integer(0),
+    layers = if (isTRUE(passed)) bp_layers else integer(0),
     evidence = list(B_planico = bp, topo_min_cm = topo_min,
+                      texture_above = fine, texture_ok = texture_ok,
                       min_top_cm = min_top_cm, max_top_cm = max_top_cm),
-    missing = character(0),
+    missing = if (is.na(passed)) c("silt_pct", "clay_pct") else character(0),
     reference = "Embrapa (2018), SiBCS 5a ed., Cap 15"
   )
 }
@@ -3928,13 +4390,22 @@ subgrupo_planossolo_mesicos <- function(pedon,
     ))
   }
   topo_min <- min(bp_tops)
-  passed <- topo_min >= min_top_cm && topo_min <= max_top_cm
+  # v0.9.455 (audit E26): "com textura francoarenosa ou mais fina em um ou
+  # mais horizontes desde a sua superficie ate o inicio do horizonte B
+  # planico" (pp. 254-259); until v0.9.454 the texture was left to the order
+  # of the list, which in the Salicos and Aluminicos has no espessarenicos
+  # before the espessos
+  above <- which(!is.na(h$top_cm) & h$top_cm < topo_min)
+  fine <- .francoarenosa_or_finer(h$silt_pct[above], h$clay_pct[above])
+  texture_ok <- if (any(fine %in% TRUE)) TRUE else if (anyNA(fine)) NA else FALSE
+  passed <- .and3(topo_min >= min_top_cm && topo_min <= max_top_cm, texture_ok)
   DiagnosticResult$new(
     name = "subgrupo_planossolo_mesicos", passed = passed,
-    layers = if (passed) bp_layers else integer(0),
+    layers = if (isTRUE(passed)) bp_layers else integer(0),
     evidence = list(B_planico = bp, topo_min_cm = topo_min,
+                      texture_above = fine, texture_ok = texture_ok,
                       min_top_cm = min_top_cm, max_top_cm = max_top_cm),
-    missing = character(0),
+    missing = if (is.na(passed)) c("silt_pct", "clay_pct") else character(0),
     reference = "Embrapa (2018), SiBCS 5a ed., Cap 15"
   )
 }

@@ -79,12 +79,12 @@ subgrupos:
       name: "Gleissolos Sálicos Sódicos planossólicos"
       tests:
         all_of:
-          - carater_planossolico: {}
+          - carater_planossolico: { b_planico: false }
     - code: "GZsdAr"
       name: "Gleissolos Sálicos Sódicos argissólicos"
       tests:
         all_of:
-          - carater_argiluvico: {}
+          - carater_argissolico_glei: {}
     - code: "GZsdTp"
       name: "Gleissolos Sálicos Sódicos típicos"
       tests:
@@ -133,12 +133,12 @@ subgrupos:
       name: "Gleissolos Melânicos Carbonáticos cambissólicos"
       tests:
         all_of:
-          - B_incipiente: {}
+          - carater_bi_glei: {}
     - code: "GMcaNf"
       name: "Gleissolos Melânicos Carbonáticos neofluvissólicos"
       tests:
         all_of:
-          - carater_fluvico: {}
+          - carater_neofluvissolico_glei: {}
     - code: "GMcaTp"
       name: "Gleissolos Melânicos Carbonáticos típicos"
       tests:
@@ -155,7 +155,7 @@ subgrupos:
       name: "Gleissolos Melânicos Sódicos neofluvissólicos"
       tests:
         all_of:
-          - carater_fluvico: {}
+          - carater_neofluvissolico_glei: {}
     - code: "GMsdOg"
       name: "Gleissolos Melânicos Sódicos organossólicos"
       tests:
@@ -177,12 +177,12 @@ subgrupos:
       name: "Gleissolos Melânicos Ta Alumínicos cambissólicos"
       tests:
         all_of:
-          - B_incipiente: {}
+          - carater_bi_glei: {}
     - code: "GMtalNf"
       name: "Gleissolos Melânicos Ta Alumínicos neofluvissólicos"
       tests:
         all_of:
-          - carater_fluvico: {}
+          - carater_neofluvissolico_glei: {}
     - code: "GMtalOg"
       name: "Gleissolos Melânicos Ta Alumínicos organossólicos"
       tests:
@@ -219,17 +219,17 @@ subgrupos:
       name: "Gleissolos Melânicos Ta Distróficos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "GMtdCb"
       name: "Gleissolos Melânicos Ta Distróficos cambissólicos"
       tests:
         all_of:
-          - B_incipiente: {}
+          - carater_bi_glei: {}
     - code: "GMtdNf"
       name: "Gleissolos Melânicos Ta Distróficos neofluvissólicos"
       tests:
         all_of:
-          - carater_fluvico: {}
+          - carater_neofluvissolico_glei: {}
     - code: "GMtdOg"
       name: "Gleissolos Melânicos Ta Distróficos organossólicos"
       tests:
@@ -271,17 +271,17 @@ subgrupos:
       name: "Gleissolos Melânicos Ta Eutróficos luvissólicos"
       tests:
         all_of:
-          - B_textural: {}
+          - carater_bt_glei: {}
     - code: "GMteCb"
       name: "Gleissolos Melânicos Ta Eutróficos cambissólicos"
       tests:
         all_of:
-          - B_incipiente: {}
+          - carater_bi_glei: {}
     - code: "GMteNf"
       name: "Gleissolos Melânicos Ta Eutróficos neofluvissólicos"
       tests:
         all_of:
-          - carater_fluvico: {}
+          - carater_neofluvissolico_glei: {}
     - code: "GMteOg"
       name: "Gleissolos Melânicos Ta Eutróficos organossólicos"
       tests:
@@ -308,12 +308,12 @@ subgrupos:
       name: "Gleissolos Melânicos Tb Alumínicos cambissólicos"
       tests:
         all_of:
-          - B_incipiente: {}
+          - carater_bi_glei: {}
     - code: "GMbalNf"
       name: "Gleissolos Melânicos Tb Alumínicos neofluvissólicos"
       tests:
         all_of:
-          - carater_fluvico: {}
+          - carater_neofluvissolico_glei: {}
     - code: "GMbalOg"
       name: "Gleissolos Melânicos Tb Alumínicos organossólicos"
       tests:
@@ -340,22 +340,22 @@ subgrupos:
       name: "Gleissolos Melânicos Tb Distróficos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "GMbdAr"
       name: "Gleissolos Melânicos Tb Distróficos argissólicos"
       tests:
         all_of:
-          - carater_argiluvico: {}
+          - carater_argissolico_glei: {}
     - code: "GMbdCb"
       name: "Gleissolos Melânicos Tb Distróficos cambissólicos"
       tests:
         all_of:
-          - B_incipiente: {}
+          - carater_bi_glei: {}
     - code: "GMbdNf"
       name: "Gleissolos Melânicos Tb Distróficos neofluvissólicos"
       tests:
         all_of:
-          - carater_fluvico: {}
+          - carater_neofluvissolico_glei: {}
     - code: "GMbdOg"
       name: "Gleissolos Melânicos Tb Distróficos organossólicos"
       tests:
@@ -397,22 +397,22 @@ subgrupos:
       name: "Gleissolos Melânicos Tb Eutróficos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "GMbeAr"
       name: "Gleissolos Melânicos Tb Eutróficos argissólicos"
       tests:
         all_of:
-          - carater_argiluvico: {}
+          - carater_argissolico_glei: {}
     - code: "GMbeCb"
       name: "Gleissolos Melânicos Tb Eutróficos cambissólicos"
       tests:
         all_of:
-          - B_incipiente: {}
+          - carater_bi_glei: {}
     - code: "GMbeNf"
       name: "Gleissolos Melânicos Tb Eutróficos neofluvissólicos"
       tests:
         all_of:
-          - carater_fluvico: {}
+          - carater_neofluvissolico_glei: {}
     - code: "GMbeOg"
       name: "Gleissolos Melânicos Tb Eutróficos organossólicos"
       tests:
@@ -448,12 +448,12 @@ subgrupos:
       name: "Gleissolos Háplicos Carbonáticos cambissólicos"
       tests:
         all_of:
-          - B_incipiente: {}
+          - carater_bi_glei: {}
     - code: "GXcaNf"
       name: "Gleissolos Háplicos Carbonáticos neofluvissólicos"
       tests:
         all_of:
-          - carater_fluvico: {}
+          - carater_neofluvissolico_glei: {}
     - code: "GXcaTp"
       name: "Gleissolos Háplicos Carbonáticos típicos"
       tests:
@@ -475,7 +475,7 @@ subgrupos:
       name: "Gleissolos Háplicos Sódicos neofluvissólicos"
       tests:
         all_of:
-          - carater_fluvico: {}
+          - carater_neofluvissolico_glei: {}
     - code: "GXsdTp"
       name: "Gleissolos Háplicos Sódicos típicos"
       tests:
@@ -487,17 +487,17 @@ subgrupos:
       name: "Gleissolos Háplicos Ta Alumínicos argissólicos"
       tests:
         all_of:
-          - carater_argiluvico: {}
+          - carater_argissolico_glei: {}
     - code: "GXtalCb"
       name: "Gleissolos Háplicos Ta Alumínicos cambissólicos"
       tests:
         all_of:
-          - B_incipiente: {}
+          - carater_bi_glei: {}
     - code: "GXtalNf"
       name: "Gleissolos Háplicos Ta Alumínicos neofluvissólicos"
       tests:
         all_of:
-          - carater_fluvico: {}
+          - carater_neofluvissolico_glei: {}
     - code: "GXtalTp"
       name: "Gleissolos Háplicos Ta Alumínicos típicos"
       tests:
@@ -519,17 +519,17 @@ subgrupos:
       name: "Gleissolos Háplicos Ta Distróficos argissólicos"
       tests:
         all_of:
-          - carater_argiluvico: {}
+          - carater_argissolico_glei: {}
     - code: "GXtdCb"
       name: "Gleissolos Háplicos Ta Distróficos cambissólicos"
       tests:
         all_of:
-          - B_incipiente: {}
+          - carater_bi_glei: {}
     - code: "GXtdNf"
       name: "Gleissolos Háplicos Ta Distróficos neofluvissólicos"
       tests:
         all_of:
-          - carater_fluvico: {}
+          - carater_neofluvissolico_glei: {}
     - code: "GXtdTp"
       name: "Gleissolos Háplicos Ta Distróficos típicos"
       tests:
@@ -566,17 +566,17 @@ subgrupos:
       name: "Gleissolos Háplicos Ta Eutróficos luvissólicos"
       tests:
         all_of:
-          - B_textural: {}
+          - carater_bt_glei: {}
     - code: "GXteCb"
       name: "Gleissolos Háplicos Ta Eutróficos cambissólicos"
       tests:
         all_of:
-          - B_incipiente: {}
+          - carater_bi_glei: {}
     - code: "GXteNf"
       name: "Gleissolos Háplicos Ta Eutróficos neofluvissólicos"
       tests:
         all_of:
-          - carater_fluvico: {}
+          - carater_neofluvissolico_glei: {}
     - code: "GXteTp"
       name: "Gleissolos Háplicos Ta Eutróficos típicos"
       tests:
@@ -588,17 +588,17 @@ subgrupos:
       name: "Gleissolos Háplicos Tb Alumínicos argissólicos"
       tests:
         all_of:
-          - carater_argiluvico: {}
+          - carater_argissolico_glei: {}
     - code: "GXbalCb"
       name: "Gleissolos Háplicos Tb Alumínicos cambissólicos"
       tests:
         all_of:
-          - B_incipiente: {}
+          - carater_bi_glei: {}
     - code: "GXbalNf"
       name: "Gleissolos Háplicos Tb Alumínicos neofluvissólicos"
       tests:
         all_of:
-          - carater_fluvico: {}
+          - carater_neofluvissolico_glei: {}
     - code: "GXbalTp"
       name: "Gleissolos Háplicos Tb Alumínicos típicos"
       tests:
@@ -625,27 +625,27 @@ subgrupos:
       name: "Gleissolos Háplicos Tb Distróficos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "GXbdPs"
       name: "Gleissolos Háplicos Tb Distróficos planossólicos"
       tests:
         all_of:
-          - carater_planossolico: {}
+          - carater_planossolico: { b_planico: false }
     - code: "GXbdAr"
       name: "Gleissolos Háplicos Tb Distróficos argissólicos"
       tests:
         all_of:
-          - carater_argiluvico: {}
+          - carater_argissolico_glei: {}
     - code: "GXbdCb"
       name: "Gleissolos Háplicos Tb Distróficos cambissólicos"
       tests:
         all_of:
-          - B_incipiente: {}
+          - carater_bi_glei: {}
     - code: "GXbdNf"
       name: "Gleissolos Háplicos Tb Distróficos neofluvissólicos"
       tests:
         all_of:
-          - carater_fluvico: {}
+          - carater_neofluvissolico_glei: {}
     - code: "GXbdTp"
       name: "Gleissolos Háplicos Tb Distróficos típicos"
       tests:
@@ -677,22 +677,22 @@ subgrupos:
       name: "Gleissolos Háplicos Tb Eutróficos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "GXbeAr"
       name: "Gleissolos Háplicos Tb Eutróficos argissólicos"
       tests:
         all_of:
-          - carater_argiluvico: {}
+          - carater_argissolico_glei: {}
     - code: "GXbeCb"
       name: "Gleissolos Háplicos Tb Eutróficos cambissólicos"
       tests:
         all_of:
-          - B_incipiente: {}
+          - carater_bi_glei: {}
     - code: "GXbeNf"
       name: "Gleissolos Háplicos Tb Eutróficos neofluvissólicos"
       tests:
         all_of:
-          - carater_fluvico: {}
+          - carater_neofluvissolico_glei: {}
     - code: "GXbeTp"
       name: "Gleissolos Háplicos Tb Eutróficos típicos"
       tests:
