@@ -43,7 +43,7 @@ subgrupos:
       tests:
         all_of:
           - mudanca_textural_abrupta: {}
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "TCpAb"
       name: "Luvissolos Crômicos Pálicos abrúpticos"
       tests:
@@ -139,13 +139,13 @@ subgrupos:
       tests:
         all_of:
           - carater_solodico: { max_depth_cm: 150 }
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "TXpAbPl"
       name: "Luvissolos Háplicos Pálicos abrúpticos plintossólicos"
       tests:
         all_of:
           - mudanca_textural_abrupta: {}
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "TXpAb"
       name: "Luvissolos Háplicos Pálicos abrúpticos"
       tests:
@@ -156,7 +156,7 @@ subgrupos:
       tests:
         all_of:
           - fragipa: {}
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "TXpGl"
       name: "Luvissolos Háplicos Pálicos gleissólicos"
       tests:
@@ -166,7 +166,7 @@ subgrupos:
       name: "Luvissolos Háplicos Pálicos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "TXpTp"
       name: "Luvissolos Háplicos Pálicos típicos"
       tests:

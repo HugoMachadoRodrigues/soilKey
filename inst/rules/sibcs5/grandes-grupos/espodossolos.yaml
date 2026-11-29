@@ -29,13 +29,13 @@ grandes_grupos:
       tests:
         all_of:
           - carater_espodico_profundo: {}
-          - carater_hidromorfico: {}
+          - carater_hidromorfico: { subordem: humi }
     - code: "EKhm"
       name: "Espodossolos Humilúvicos Hidromórficos"
       tests:
         all_of:
-          - carater_espodico: {}
-          - carater_hidromorfico: {}
+          - carater_espodico_profundo: { min_top_cm: -1, max_top_cm: 200 }
+          - carater_hidromorfico: { subordem: humi }
     - code: "EKhe"
       name: "Espodossolos Humilúvicos Hiperespessos"
       tests:
@@ -55,13 +55,13 @@ grandes_grupos:
       tests:
         all_of:
           - carater_espodico_profundo: {}
-          - carater_hidromorfico: {}
+          - carater_hidromorfico: { subordem: ferri }
     - code: "EJhm"
       name: "Espodossolos Ferrilúvicos Hidromórficos"
       tests:
         all_of:
-          - carater_espodico: {}
-          - carater_hidromorfico: {}
+          - carater_espodico_profundo: { min_top_cm: -1, max_top_cm: 200 }
+          - carater_hidromorfico: { subordem: ferri }
     - code: "EJhe"
       name: "Espodossolos Ferrilúvicos Hiperespessos"
       tests:
@@ -81,13 +81,13 @@ grandes_grupos:
       tests:
         all_of:
           - carater_espodico_profundo: {}
-          - carater_hidromorfico: {}
+          - carater_hidromorfico: { subordem: ferri }
     - code: "EShm"
       name: "Espodossolos Ferri-humilúvicos Hidromórficos"
       tests:
         all_of:
-          - carater_espodico: {}
-          - carater_hidromorfico: {}
+          - carater_espodico_profundo: { min_top_cm: -1, max_top_cm: 200 }
+          - carater_hidromorfico: { subordem: ferri }
     - code: "EShe"
       name: "Espodossolos Ferri-humilúvicos Hiperespessos"
       tests:

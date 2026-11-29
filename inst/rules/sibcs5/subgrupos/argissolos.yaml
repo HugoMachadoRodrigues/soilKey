@@ -120,7 +120,7 @@ subgrupos:
       name: "Argissolos Acinzentados Distrocoesos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "PACdcLa"
       name: "Argissolos Acinzentados Distrocoesos latossólicos"
       tests:
@@ -170,7 +170,7 @@ subgrupos:
       name: "Argissolos Acinzentados Distróficos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "PACdLa"
       name: "Argissolos Acinzentados Distróficos latossólicos"
       tests:
@@ -192,7 +192,7 @@ subgrupos:
       name: "Argissolos Acinzentados Eutróficos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "PACeTp"
       name: "Argissolos Acinzentados Eutróficos típicos"
       tests:
@@ -224,7 +224,7 @@ subgrupos:
       name: "Argissolos Vermelho-Amarelos Ta Alumínicos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "PVAtalEpRx"
       name: "Argissolos Vermelho-Amarelos Ta Alumínicos epirredóxicos"
       tests:
@@ -251,7 +251,7 @@ subgrupos:
       name: "Argissolos Vermelho-Amarelos Alumínicos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "PVAalEpRx"
       name: "Argissolos Vermelho-Amarelos Alumínicos epirredóxicos"
       tests:
@@ -330,7 +330,7 @@ subgrupos:
       name: "Argissolos Vermelho-Amarelos Distróficos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "PVAdPs"
       name: "Argissolos Vermelho-Amarelos Distróficos planossólicos"
       tests:
@@ -380,7 +380,7 @@ subgrupos:
       tests:
         all_of:
           - mudanca_textural_abrupta: {}
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "PVAeAbPs"
       name: "Argissolos Vermelho-Amarelos Eutróficos abrúpticos planossólicos"
       tests:
@@ -451,7 +451,7 @@ subgrupos:
       name: "Argissolos Amarelos Ta Alumínicos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "PAtalEpRx"
       name: "Argissolos Amarelos Ta Alumínicos epirredóxicos"
       tests:
@@ -478,7 +478,7 @@ subgrupos:
       name: "Argissolos Amarelos Alumínicos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "PAalEpRx"
       name: "Argissolos Amarelos Alumínicos epirredóxicos"
       tests:
@@ -540,7 +540,7 @@ subgrupos:
       tests:
         all_of:
           - mudanca_textural_abrupta: {}
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "PAdcAbEp"
       name: "Argissolos Amarelos Distrocoesos abrúpticos espodossólicos"
       tests:
@@ -563,7 +563,7 @@ subgrupos:
       tests:
         all_of:
           - fragipa: {}
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "PAdcFrEp"
       name: "Argissolos Amarelos Distrocoesos fragipânicos espodossólicos"
       tests:
@@ -585,7 +585,7 @@ subgrupos:
       name: "Argissolos Amarelos Distrocoesos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "PAdcEp"
       name: "Argissolos Amarelos Distrocoesos espodossólicos"
       tests:
@@ -632,13 +632,13 @@ subgrupos:
       name: "Argissolos Amarelos Distróficos plintossólicos antrópicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: {}
           - horizonte_A_antropico: {}
     - code: "PAdPl"
       name: "Argissolos Amarelos Distróficos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "PAdCb"
       name: "Argissolos Amarelos Distróficos cambissólicos"
       tests:
@@ -666,14 +666,14 @@ subgrupos:
       tests:
         all_of:
           - carater_solodico: { max_depth_cm: 150 }
-          - carater_plintico: {}
+          - carater_plintossolico: {}
           - carater_planossolico: {}
     - code: "PAecAbPl"
       name: "Argissolos Amarelos Eutrocoesos abrúpticos plintossólicos"
       tests:
         all_of:
           - mudanca_textural_abrupta: {}
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "PAecAb"
       name: "Argissolos Amarelos Eutrocoesos abrúpticos"
       tests:
@@ -688,7 +688,7 @@ subgrupos:
       name: "Argissolos Amarelos Eutrocoesos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "PAecTp"
       name: "Argissolos Amarelos Eutrocoesos típicos"
       tests:
@@ -706,7 +706,7 @@ subgrupos:
       tests:
         all_of:
           - mudanca_textural_abrupta: {}
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "PAeAb"
       name: "Argissolos Amarelos Eutróficos abrúpticos"
       tests:
@@ -716,7 +716,7 @@ subgrupos:
       name: "Argissolos Amarelos Eutróficos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "PAePs"
       name: "Argissolos Amarelos Eutróficos planossólicos"
       tests:
@@ -747,7 +747,7 @@ subgrupos:
       name: "Argissolos Vermelhos Ta Alumínicos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "PVtalNi"
       name: "Argissolos Vermelhos Ta Alumínicos nitossólicos"
       tests:
@@ -780,7 +780,7 @@ subgrupos:
       name: "Argissolos Vermelhos Alumínicos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "PValNi"
       name: "Argissolos Vermelhos Alumínicos nitossólicos"
       tests:
@@ -845,7 +845,7 @@ subgrupos:
       tests:
         all_of:
           - mudanca_textural_abrupta: {}
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "PVdAb"
       name: "Argissolos Vermelhos Distróficos abrúpticos"
       tests:
@@ -855,7 +855,7 @@ subgrupos:
       name: "Argissolos Vermelhos Distróficos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "PVdPs"
       name: "Argissolos Vermelhos Distróficos planossólicos"
       tests:
@@ -948,7 +948,7 @@ subgrupos:
         all_of:
           - carater_solodico: { max_depth_cm: 150 }
           - mudanca_textural_abrupta: {}
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "PVeSdAb"
       name: "Argissolos Vermelhos Eutróficos solódicos abrúpticos"
       tests:
@@ -960,7 +960,7 @@ subgrupos:
       tests:
         all_of:
           - mudanca_textural_abrupta: {}
-          - carater_plintico: {}
+          - carater_plintossolico: {}
     - code: "PVeAbLaAn"
       name: "Argissolos Vermelhos Eutróficos abrúpticos latossólicos antrópicos"
       tests:

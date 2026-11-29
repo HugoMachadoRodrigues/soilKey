@@ -93,12 +93,12 @@ subgrupos:
       name: "Latossolos Amarelos Ácricos petroplínticos"
       tests:
         all_of:
-          - carater_petroplintico: {}
+          - carater_petroplintico: { max_depth_cm: 200 }
     - code: "LAacPl"
       name: "Latossolos Amarelos Ácricos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: { max_depth_cm: 200 }
     - code: "LAacEh"
       name: "Latossolos Amarelos Ácricos espesso-húmicos"
       tests:
@@ -118,7 +118,7 @@ subgrupos:
       name: "Latossolos Amarelos Alumínicos argissólicos"
       tests:
         all_of:
-          - carater_argiluvico: {}
+          - carater_argissolico_lat: {}
     - code: "LAalTp"
       name: "Latossolos Amarelos Alumínicos típicos"
       tests:
@@ -143,17 +143,17 @@ subgrupos:
       name: "Latossolos Amarelos Distrocoesos petroplínticos"
       tests:
         all_of:
-          - carater_petroplintico: {}
+          - carater_petroplintico: { max_depth_cm: 200 }
     - code: "LAdcPl"
       name: "Latossolos Amarelos Distrocoesos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: { max_depth_cm: 200 }
     - code: "LAdcAr"
       name: "Latossolos Amarelos Distrocoesos argissólicos"
       tests:
         all_of:
-          - carater_argiluvico: {}
+          - carater_argissolico_lat: {}
     - code: "LAdcAn"
       name: "Latossolos Amarelos Distrocoesos antrópicos"
       tests:
@@ -183,23 +183,23 @@ subgrupos:
       name: "Latossolos Amarelos Distróficos petroplínticos plintossólicos"
       tests:
         all_of:
-          - carater_petroplintico: {}
-          - carater_plintico: {}
+          - carater_petroplintico: { max_depth_cm: 200 }
+          - carater_plintossolico: { max_depth_cm: 200 }
     - code: "LAdPp"
       name: "Latossolos Amarelos Distróficos petroplínticos"
       tests:
         all_of:
-          - carater_petroplintico: {}
+          - carater_petroplintico: { max_depth_cm: 200 }
     - code: "LAdPl"
       name: "Latossolos Amarelos Distróficos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: { max_depth_cm: 200 }
     - code: "LAdAr"
       name: "Latossolos Amarelos Distróficos argissólicos"
       tests:
         all_of:
-          - carater_argiluvico: {}
+          - carater_argissolico_lat: {}
     - code: "LAdAn"
       name: "Latossolos Amarelos Distróficos antrópicos"
       tests:
@@ -224,7 +224,7 @@ subgrupos:
       name: "Latossolos Amarelos Eutróficos argissólicos"
       tests:
         all_of:
-          - carater_argiluvico: {}
+          - carater_argissolico_lat: {}
     - code: "LAeTp"
       name: "Latossolos Amarelos Eutróficos típicos"
       tests:
@@ -238,7 +238,7 @@ subgrupos:
       name: "Latossolos Vermelhos Perférricos cambissólicos"
       tests:
         all_of:
-          - carater_cambissolico_arg: {}
+          - carater_cambissolico_arg: { max_depth_cm: 200, any_amount: true }
     - code: "LVpfEh"
       name: "Latossolos Vermelhos Perférricos espesso-húmicos"
       tests:
@@ -258,7 +258,7 @@ subgrupos:
       name: "Latossolos Vermelhos Acriférricos petroplínticos"
       tests:
         all_of:
-          - carater_petroplintico: {}
+          - carater_petroplintico: { max_depth_cm: 200 }
     - code: "LVafEh"
       name: "Latossolos Vermelhos Acriférricos espesso-húmicos"
       tests:
@@ -278,7 +278,7 @@ subgrupos:
       name: "Latossolos Vermelhos Ácricos petroplínticos"
       tests:
         all_of:
-          - carater_petroplintico: {}
+          - carater_petroplintico: { max_depth_cm: 200 }
     - code: "LVacEh"
       name: "Latossolos Vermelhos Ácricos espesso-húmicos"
       tests:
@@ -298,12 +298,12 @@ subgrupos:
       name: "Latossolos Vermelhos Aluminoférricos retráticos"
       tests:
         all_of:
-          - carater_retratil: {}
+          - carater_retratil: { b_first_100: true }
     - code: "LValfCb"
       name: "Latossolos Vermelhos Aluminoférricos cambissólicos"
       tests:
         all_of:
-          - carater_cambissolico_arg: {}
+          - carater_cambissolico_arg: { max_depth_cm: 200, any_amount: true }
     - code: "LValfEh"
       name: "Latossolos Vermelhos Aluminoférricos espesso-húmicos"
       tests:
@@ -323,22 +323,22 @@ subgrupos:
       name: "Latossolos Vermelhos Distroférricos retráticos"
       tests:
         all_of:
-          - carater_retratil: {}
+          - carater_retratil: { b_first_100: true }
     - code: "LVdfPp"
       name: "Latossolos Vermelhos Distroférricos petroplínticos"
       tests:
         all_of:
-          - carater_petroplintico: {}
+          - carater_petroplintico: { max_depth_cm: 200 }
     - code: "LVdfPl"
       name: "Latossolos Vermelhos Distroférricos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: { max_depth_cm: 200 }
     - code: "LVdfCb"
       name: "Latossolos Vermelhos Distroférricos cambissólicos"
       tests:
         all_of:
-          - carater_cambissolico_arg: {}
+          - carater_cambissolico_arg: { max_depth_cm: 200, any_amount: true }
     - code: "LVdfEh"
       name: "Latossolos Vermelhos Distroférricos espesso-húmicos"
       tests:
@@ -358,22 +358,22 @@ subgrupos:
       name: "Latossolos Vermelhos Distróficos retráticos"
       tests:
         all_of:
-          - carater_retratil: {}
+          - carater_retratil: { b_first_100: true }
     - code: "LVdPp"
       name: "Latossolos Vermelhos Distróficos petroplínticos"
       tests:
         all_of:
-          - carater_petroplintico: {}
+          - carater_petroplintico: { max_depth_cm: 200 }
     - code: "LVdAr"
       name: "Latossolos Vermelhos Distróficos argissólicos"
       tests:
         all_of:
-          - carater_argiluvico: {}
+          - carater_argissolico_lat: {}
     - code: "LVdCb"
       name: "Latossolos Vermelhos Distróficos cambissólicos"
       tests:
         all_of:
-          - carater_cambissolico_arg: {}
+          - carater_cambissolico_arg: { max_depth_cm: 200, any_amount: true }
     - code: "LVdEh"
       name: "Latossolos Vermelhos Distróficos espesso-húmicos"
       tests:
@@ -393,7 +393,7 @@ subgrupos:
       name: "Latossolos Vermelhos Eutroférricos cambissólicos"
       tests:
         all_of:
-          - carater_cambissolico_arg: {}
+          - carater_cambissolico_arg: { max_depth_cm: 200, any_amount: true }
     - code: "LVefTp"
       name: "Latossolos Vermelhos Eutroférricos típicos"
       tests:
@@ -403,12 +403,12 @@ subgrupos:
       name: "Latossolos Vermelhos Eutróficos argissólicos"
       tests:
         all_of:
-          - carater_argiluvico: {}
+          - carater_argissolico_lat: {}
     - code: "LVeCb"
       name: "Latossolos Vermelhos Eutróficos cambissólicos"
       tests:
         all_of:
-          - carater_cambissolico_arg: {}
+          - carater_cambissolico_arg: { max_depth_cm: 200, any_amount: true }
     - code: "LVeTp"
       name: "Latossolos Vermelhos Eutróficos típicos"
       tests:
@@ -437,7 +437,7 @@ subgrupos:
       name: "Latossolos Vermelho-Amarelos Ácricos petroplínticos"
       tests:
         all_of:
-          - carater_petroplintico: {}
+          - carater_petroplintico: { max_depth_cm: 200 }
     - code: "LVAacEh"
       name: "Latossolos Vermelho-Amarelos Ácricos espesso-húmicos"
       tests:
@@ -457,7 +457,7 @@ subgrupos:
       name: "Latossolos Vermelho-Amarelos Alumínicos argissólicos"
       tests:
         all_of:
-          - carater_argiluvico: {}
+          - carater_argissolico_lat: {}
     - code: "LVAalTp"
       name: "Latossolos Vermelho-Amarelos Alumínicos típicos"
       tests:
@@ -467,12 +467,12 @@ subgrupos:
       name: "Latossolos Vermelho-Amarelos Distroférricos argissólicos"
       tests:
         all_of:
-          - carater_argiluvico: {}
+          - carater_argissolico_lat: {}
     - code: "LVAdfCb"
       name: "Latossolos Vermelho-Amarelos Distroférricos cambissólicos"
       tests:
         all_of:
-          - carater_cambissolico_arg: {}
+          - carater_cambissolico_arg: { max_depth_cm: 200, any_amount: true }
     - code: "LVAdfTp"
       name: "Latossolos Vermelho-Amarelos Distroférricos típicos"
       tests:
@@ -482,22 +482,22 @@ subgrupos:
       name: "Latossolos Vermelho-Amarelos Distróficos petroplínticos"
       tests:
         all_of:
-          - carater_petroplintico: {}
+          - carater_petroplintico: { max_depth_cm: 200 }
     - code: "LVAdPl"
       name: "Latossolos Vermelho-Amarelos Distróficos plintossólicos"
       tests:
         all_of:
-          - carater_plintico: {}
+          - carater_plintossolico: { max_depth_cm: 200 }
     - code: "LVAdAr"
       name: "Latossolos Vermelho-Amarelos Distróficos argissólicos"
       tests:
         all_of:
-          - carater_argiluvico: {}
+          - carater_argissolico_lat: {}
     - code: "LVAdCb"
       name: "Latossolos Vermelho-Amarelos Distróficos cambissólicos"
       tests:
         all_of:
-          - carater_cambissolico_arg: {}
+          - carater_cambissolico_arg: { max_depth_cm: 200, any_amount: true }
     - code: "LVAdEh"
       name: "Latossolos Vermelho-Amarelos Distróficos espesso-húmicos"
       tests:
@@ -517,12 +517,12 @@ subgrupos:
       name: "Latossolos Vermelho-Amarelos Eutróficos argissólicos"
       tests:
         all_of:
-          - carater_argiluvico: {}
+          - carater_argissolico_lat: {}
     - code: "LVAeCb"
       name: "Latossolos Vermelho-Amarelos Eutróficos cambissólicos"
       tests:
         all_of:
-          - carater_cambissolico_arg: {}
+          - carater_cambissolico_arg: { max_depth_cm: 200, any_amount: true }
     - code: "LVAeTp"
       name: "Latossolos Vermelho-Amarelos Eutróficos típicos"
       tests:

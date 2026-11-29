@@ -1,4 +1,4 @@
-# soilKey -- recognised horizon attribute names (v0.9.452)
+# soilKey -- recognised horizon attribute names (v0.9.455)
 
 This is the authoritative list of the analytical and morphological attribute
 names that soilKey reads from a horizon table (CSV upload in soilKey Pro, or a
@@ -566,6 +566,8 @@ and do not warn.
 | `cobbles_stones_wt_pct` | % | numeric | Coarse fragments of 2 to 20 cm (calhaus), % by weight of the whole sample; the BDsolos loader reads it from Fracoes da Amostra Total - Calhaus (g/kg). Read only when present; meant for the SiBCS constituicao esqueletica, which asks the material over 2 cm (p. 48; audit L9, F5). | - |
 | `p_mehlich1_mg_kg` | mg/kg | numeric | Phosphorus extracted with Mehlich-1 (the P assimilavel of the Embrapa laboratories, Manual de Metodos); the BDsolos loader reads it from Fosforo assimilavel (mg/kg). Read by the SiBCS A antropico, which asks 30 mg/kg or more in an A sub-horizon of 20 cm (p. 53; audit A6). Not the Mehlich-3 phosphorus of p_mehlich3_mg_kg, which the WRB and USDA tests read. | - |
 | `retractile_present` | - | logical | The SiBCS caracter retratil observed in the field (TRUE / FALSE): marked shrinkage of the soil mass after the profile has dried for some weeks, with pronounced vertical cracks and large and very large prisms that break into blocks (Cap 1, p. 38). The text gives the laboratory method as still being validated, so the character is read from the field record alone; not recorded, absent (audit B25, reading R20 a). Read by the Latossolos and Nitossolos Brunos and the retraticos subgroups. | - |
+| `weatherable_minerals_visible_pct` | % | numeric | Weatherable primary minerals visible in the horizon, to the naked eye or with a 10x lens, as the description estimates them (% of the volume). The SiBCS cambissolicos of the Argissolos and Luvissolos ask 4 % or more in the B (exclusive BC), the Latossolos cambissolicos less than the limits of the B incipiente (pp. 126, 204-212, 215; audit D11, reading R23 a). A field observation: not recorded, absent. Not the weatherable minerals of the 20-200 um fraction (weatherable_minerals_pct). | - |
+| `rock_fragments_described_pct` | % | numeric | Fragments of rock the description records in the horizon (% of the volume). The SiBCS cambissolicos ask 5 % or more in the B (exclusive BC) of the Argissolos and Luvissolos, any amount below the limits of the B incipiente in the Latossolos (pp. 126, 204-212, 215; audit D11, reading R23 a). The gravel fraction of the laboratory (coarse_fragments_pct) may be of any material and is not read as rock fragments. A field observation: not recorded, absent. | - |
 
 # Site properties
 
@@ -818,5 +820,5 @@ the last section are stored by the loaders and reports and read by no key.
 
 ---
 
-_Generated from `inst/schemas/horizon-attributes.yaml`, `inst/schemas/site-attributes.yaml`, `horizon_column_spec()` and `.horizon_name_aliases()` in soilKey v0.9.452._
+_Generated from `inst/schemas/horizon-attributes.yaml`, `inst/schemas/site-attributes.yaml`, `horizon_column_spec()` and `.horizon_name_aliases()` in soilKey v0.9.455._
 

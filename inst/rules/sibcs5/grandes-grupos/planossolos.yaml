@@ -41,15 +41,15 @@ grandes_grupos:
       name: "Planossolos Háplicos Alumínicos"
       tests:
         all_of:
-          - carater_aluminico: {}
+          - carater_aluminico: { section: b_150 }
     - code: "SXd"
       name: "Planossolos Háplicos Distróficos"
       tests:
         all_of:
-          - distrofico: {}
+          - distrofico: { section: b_150 }
     - code: "SXe"
       name: "Planossolos Háplicos Eutróficos"
       tests:
         # v0.9.444 (G1): its own criterion, V 50 % or more (p. 253), not a residual
         all_of:
-          - eutrofico: {}
+          - eutrofico: { section: b_150 }

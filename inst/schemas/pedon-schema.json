@@ -1183,6 +1183,12 @@
           },
           "retractile_present": {
             "type": ["boolean", "null"]
+          },
+          "weatherable_minerals_visible_pct": {
+            "type": ["number", "null"]
+          },
+          "rock_fragments_described_pct": {
+            "type": ["number", "null"]
           }
         },
         "additionalProperties": false

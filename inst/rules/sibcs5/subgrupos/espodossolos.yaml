@@ -64,12 +64,12 @@ subgrupos:
       name: "Espodossolos Humilúvicos Hidromórficos espessarênicos"
       tests:
         all_of:
-          - carater_espessarenico: {}
+          - carater_arenico_espodico: { min_depth_cm: 100, max_depth_cm: 200, lower_inclusive: false }
     - code: "EKhmAr"
       name: "Espodossolos Humilúvicos Hidromórficos arênicos"
       tests:
         all_of:
-          - carater_arenico: {}
+          - carater_arenico_espodico: {}
     - code: "EKhmDu"
       name: "Espodossolos Humilúvicos Hidromórficos dúricos"
       tests:
@@ -89,12 +89,12 @@ subgrupos:
       name: "Espodossolos Ferrilúvicos Hidromórficos espessarênicos"
       tests:
         all_of:
-          - carater_espessarenico: {}
+          - carater_arenico_espodico: { min_depth_cm: 100, max_depth_cm: 200, lower_inclusive: false }
     - code: "EJhmAr"
       name: "Espodossolos Ferrilúvicos Hidromórficos arênicos"
       tests:
         all_of:
-          - carater_arenico: {}
+          - carater_arenico_espodico: {}
     - code: "EJhmDu"
       name: "Espodossolos Ferrilúvicos Hidromórficos dúricos"
       tests:
@@ -114,12 +114,12 @@ subgrupos:
       name: "Espodossolos Ferri-humilúvicos Hidromórficos espessarênicos"
       tests:
         all_of:
-          - carater_espessarenico: {}
+          - carater_arenico_espodico: { min_depth_cm: 100, max_depth_cm: 200, lower_inclusive: false }
     - code: "EShmAr"
       name: "Espodossolos Ferri-humilúvicos Hidromórficos arênicos"
       tests:
         all_of:
-          - carater_arenico: {}
+          - carater_arenico_espodico: {}
     - code: "EShmDu"
       name: "Espodossolos Ferri-humilúvicos Hidromórficos dúricos"
       tests:
@@ -162,12 +162,12 @@ subgrupos:
       name: "Espodossolos Humilúvicos Órticos espessarênicos"
       tests:
         all_of:
-          - carater_espessarenico: {}
+          - carater_arenico_espodico: { min_depth_cm: 100, max_depth_cm: 200, lower_inclusive: false }
     - code: "EKoAr"
       name: "Espodossolos Humilúvicos Órticos arênicos"
       tests:
         all_of:
-          - carater_arenico: {}
+          - carater_arenico_espodico: {}
     - code: "EKoDu"
       name: "Espodossolos Humilúvicos Órticos dúricos"
       tests:
@@ -187,12 +187,12 @@ subgrupos:
       name: "Espodossolos Ferrilúvicos Órticos espessarênicos"
       tests:
         all_of:
-          - carater_espessarenico: {}
+          - carater_arenico_espodico: { min_depth_cm: 100, max_depth_cm: 200, lower_inclusive: false }
     - code: "EJoAr"
       name: "Espodossolos Ferrilúvicos Órticos arênicos"
       tests:
         all_of:
-          - carater_arenico: {}
+          - carater_arenico_espodico: {}
     - code: "EJoDu"
       name: "Espodossolos Ferrilúvicos Órticos dúricos"
       tests:
@@ -222,7 +222,7 @@ subgrupos:
       tests:
         all_of:
           - carater_eutrico: {}
-          - carater_arenico: {}
+          - carater_arenico_espodico: {}
     - code: "ESoEu"
       name: "Espodossolos Ferri-humilúvicos Órticos êutricos"
       tests:
@@ -232,12 +232,12 @@ subgrupos:
       name: "Espodossolos Ferri-humilúvicos Órticos espessarênicos"
       tests:
         all_of:
-          - carater_espessarenico: {}
+          - carater_arenico_espodico: { min_depth_cm: 100, max_depth_cm: 200, lower_inclusive: false }
     - code: "ESoAr"
       name: "Espodossolos Ferri-humilúvicos Órticos arênicos"
       tests:
         all_of:
-          - carater_arenico: {}
+          - carater_arenico_espodico: {}
     - code: "ESoDu"
       name: "Espodossolos Ferri-humilúvicos Órticos dúricos"
       tests:

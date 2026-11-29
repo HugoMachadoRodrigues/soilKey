@@ -29,18 +29,18 @@ grandes_grupos:
       name: "Plintossolos Argilúvicos Alumínicos"
       tests:
         all_of:
-          - carater_aluminico: {}
+          - carater_aluminico: { section: bc_first_100 }
     - code: "FTd"
       name: "Plintossolos Argilúvicos Distróficos"
       tests:
         all_of:
-          - distrofico: {}
+          - distrofico: { section: bc_first_100 }
     - code: "FTe"
       name: "Plintossolos Argilúvicos Eutróficos"
       tests:
         # v0.9.444 (G1): its own criterion, V 50 % or more (p. 263)
         all_of:
-          - eutrofico: {}
+          - eutrofico: { section: bc_first_100 }
 
   # -- FX Haplicos -----
   "FX":
@@ -53,15 +53,15 @@ grandes_grupos:
       name: "Plintossolos Háplicos Alumínicos"
       tests:
         all_of:
-          - carater_aluminico: {}
+          - carater_aluminico: { section: bc_first_100 }
     - code: "FXd"
       name: "Plintossolos Háplicos Distróficos"
       tests:
         all_of:
-          - distrofico: {}
+          - distrofico: { section: bc_first_100 }
     - code: "FXe"
       name: "Plintossolos Háplicos Eutróficos"
       tests:
         # v0.9.444 (G1): its own criterion, V 50 % or more (p. 263)
         all_of:
-          - eutrofico: {}
+          - eutrofico: { section: bc_first_100 }

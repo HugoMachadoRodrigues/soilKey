@@ -151,11 +151,13 @@ test_that("OJSso (solodicos) catches profile com PST 6-15% em horizonte sapric",
   expect_equal(res$assigned$code, "OJSso")
 })
 
-test_that("OXFte (terricos) catches profile com horizonte mineral >= 30 cm", {
+test_that("OXFte (terricos) asks more than 30 cm of mineral layers within 100 cm", {
+  # v0.9.455 (audit E24): "> 30 cm, dentro de 100 cm" (p. 245); the Ag of
+  # 70 to 105 cm has exactly 30 cm within 100 cm
   pr <- .make_organossolo_subgrupo("OX", fiber_rubbed = 80,
                                        mineral_thickness = 35)
   res <- run_sibcs_subgrupo(pr, "OXF")
-  expect_equal(res$assigned$code, "OXFte")
+  expect_equal(res$assigned$code, "OXFtp")
 })
 
 test_that("OXFtp (tipicos catch-all) is selected when no other criterion fires", {

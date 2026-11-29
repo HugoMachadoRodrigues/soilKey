@@ -1911,3 +1911,11 @@ attributes:
     section: "SiBCS (BDsolos loader)"
     unit: "-"
     description: "The SiBCS caracter retratil observed in the field (TRUE / FALSE): marked shrinkage of the soil mass after the profile has dried for some weeks, with pronounced vertical cracks and large and very large prisms that break into blocks (Cap 1, p. 38). The text gives the laboratory method as still being validated, so the character is read from the field record alone; not recorded, absent (audit B25, reading R20 a). Read by the Latossolos and Nitossolos Brunos and the retraticos subgroups."
+  - name: weatherable_minerals_visible_pct
+    section: "SiBCS (BDsolos loader)"
+    unit: "%"
+    description: "Weatherable primary minerals visible in the horizon, to the naked eye or with a 10x lens, as the description estimates them (% of the volume). The SiBCS cambissolicos of the Argissolos and Luvissolos ask 4 % or more in the B (exclusive BC), the Latossolos cambissolicos less than the limits of the B incipiente (pp. 126, 204-212, 215; audit D11, reading R23 a). A field observation: not recorded, absent. Not the weatherable minerals of the 20-200 um fraction (weatherable_minerals_pct)."
+  - name: rock_fragments_described_pct
+    section: "SiBCS (BDsolos loader)"
+    unit: "%"
+    description: "Fragments of rock the description records in the horizon (% of the volume). The SiBCS cambissolicos ask 5 % or more in the B (exclusive BC) of the Argissolos and Luvissolos, any amount below the limits of the B incipiente in the Latossolos (pp. 126, 204-212, 215; audit D11, reading R23 a). The gravel fraction of the laboratory (coarse_fragments_pct) may be of any material and is not read as rock fragments. A field observation: not recorded, absent."
