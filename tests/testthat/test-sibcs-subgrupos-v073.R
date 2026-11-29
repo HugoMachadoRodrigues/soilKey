@@ -176,7 +176,7 @@ test_that("OOFfr (fragmentarios): a Cr is no lithic fragmentary contact", {
   pr <- .make_organossolo_subgrupo("OO", fiber_rubbed = 80,
                                        designation_layer2 = "Cr")
   res <- run_sibcs_subgrupo(pr, "OOF")
-  # v0.9.451 (audit B6, reading R19 a): the Cr (brando) is set against the
+  # v0.9.452 (audit B6, reading R19 a): the Cr (brando) is set against the
   # lithic and lithic fragmentary contacts (pp. 40, 122); the contact is
   # read where the survey records it
   expect_identical(res$assigned$code, "OOFtp")

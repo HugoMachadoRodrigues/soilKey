@@ -2,7 +2,7 @@
 # Usage: Rscript 06_split_panel.R <cache_full> <chunk_root> [chunk_size]
 args <- commandArgs(trailingOnly = TRUE)
 src <- args[1]; root <- args[2]; size <- if (length(args) >= 3) as.integer(args[3]) else 3000L
-suppressMessages(pkgload::load_all("/Users/rodrigues.h/Library/CloudStorage/OneDrive-Personal/Packages/soilKey", quiet = TRUE))
+suppressMessages(pkgload::load_all(Sys.getenv("SOILKEY_PKG", "/Users/rodrigues.h/Library/CloudStorage/OneDrive-Personal/Packages/soilKey"), quiet = TRUE))
 pan <- readRDS(file.path(src, "kssl_panel.rds"))
 ids <- vapply(pan$nasis, function(p) p$site$id, "")
 grp <- split(seq_along(ids), ceiling(seq_along(ids) / size))

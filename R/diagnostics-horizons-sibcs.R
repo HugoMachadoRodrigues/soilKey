@@ -1391,7 +1391,7 @@ B_nitico <- function(pedon, min_thickness = 30, min_clay_pct = 35,
   # definition and (2) measured removal is benchmark-neutral (BDsolos RJ
   # confusion and Redape order accuracy both unchanged) -- ferric Nitossolos
   # are oxidic, hence low-activity, and already pass via the low-activity path.
-  # v0.9.451 (audit R21 a, G1): the low activity is tested in the maior parte
+  # v0.9.452 (audit R21 a, G1): the low activity is tested in the maior parte
   # of the B, as the high one is, and the item is three-valued: an activity
   # that cannot be told was read as low.
   ta_alta <- atividade_argila_alta(pedon)

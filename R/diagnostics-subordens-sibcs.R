@@ -380,7 +380,7 @@ chernossolo_rendzico <- function(pedon) {
 }
 
 #' Chernossolos Ebanicos (Cap 7): carater ebanico (Cap 1, p. 35).
-#' Since v0.9.451 (audit B4) the character as \code{carater_ebanico()} tests
+#' Since v0.9.452 (audit B4) the character as \code{carater_ebanico()} tests
 #' it, the colours of the text, moist and dry, in the maior parte of the
 #' subsurface horizon. Until v0.9.450 one B layer with the moist colour was
 #' enough, an unrecorded colour was no, and a profile with no B layer threw

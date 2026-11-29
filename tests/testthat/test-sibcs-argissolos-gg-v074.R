@@ -88,7 +88,7 @@ test_that("carater_coeso FAILS for hard + friable (not hard enough)", {
 })
 
 test_that("carater_coeso EXCLUDES sandy horizons (areia, areia franca)", {
-  # v0.9.451 (B2): the textura media counts, the franco-arenosa with it; with
+  # v0.9.452 (B2): the textura media counts, the franco-arenosa with it; with
   # 20 % of silt, 3 % of clay is areia franca (silt + 2 clay under 30)
   pr <- .make_argissolo_pedon(
     rupture_dry_b = "very hard",
@@ -99,7 +99,7 @@ test_that("carater_coeso EXCLUDES sandy horizons (areia, areia franca)", {
 })
 
 test_that("carater_coeso is absent when the consistence is not recorded", {
-  # v0.9.451 (B2): the consistence is a field observation (G2); until
+  # v0.9.452 (B2): the consistence is a field observation (G2); until
   # v0.9.450 the character was undecided
   pr <- .make_argissolo_pedon()  # rupture_dry e consistence_moist NA
   res <- carater_coeso(pr)

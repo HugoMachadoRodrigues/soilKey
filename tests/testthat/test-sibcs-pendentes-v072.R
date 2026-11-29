@@ -49,7 +49,7 @@
 # ===========================================================================
 
 test_that("saprico passes for low-fiber organic profile (< 17% rubbed)", {
-  # v0.9.451 (B12): with the pyrophosphate index of 3 or less (Cap 1, p. 43);
+  # v0.9.452 (B12): with the pyrophosphate index of 3 or less (Cap 1, p. 43);
   # without it, the layer may be hemico or saprico
   pr <- .make_organic_pedon(fiber_rubbed = 10)
   expect_true(is.na(saprico(pr)$passed))
@@ -74,7 +74,7 @@ test_that("hemico passes for intermediate fiber (17-40%)", {
 
 test_that("fibrico passes for high fiber (>= 40%) and von Post H1-H4", {
   skip_on_cran()
-  # v0.9.451 (B12): 75 % of fibre or more needs no pyrophosphate index
+  # v0.9.452 (B12): 75 % of fibre or more needs no pyrophosphate index
   pr1 <- .make_organic_pedon(fiber_rubbed = 80)
   pr2 <- .make_organic_pedon(von_post = 3L)
   expect_true(isTRUE(fibrico(pr1)$passed))

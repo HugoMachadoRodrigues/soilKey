@@ -394,7 +394,7 @@
   lon_minutos     = "(^longitude_minutos$)",
   lon_segundos    = "(^longitude_segundos$)",
   lon_hemisferio  = "(^longitude_hemisferio$)",
-  # v0.9.451 (audit B6, B22; readings R19 a, R15 a): what the survey records
+  # v0.9.452 (audit B6, B22; readings R19 a, R15 a): what the survey records
   # of the profile as a whole, "Sim" or "Nao"
   lithic_contact_fragmentary = "(^presenca_(de_)?contato_li[a-z]*_fragmentario$)",
   petroplinthite_present     = "(^presenca_(de_)?petroplintita$)",

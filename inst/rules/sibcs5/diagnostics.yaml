@@ -11,7 +11,7 @@ diagnostics:
   # =========================================================================
 
   atividade_argila_alta:        { function: atividade_argila_alta,        status: implemented, file: R/diagnostics-atributos-sibcs.R }
-  atividade_argila_baixa:       { function: atividade_argila_baixa,       status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.9.451 }
+  atividade_argila_baixa:       { function: atividade_argila_baixa,       status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.9.452 }
   eutrofico:                    { function: eutrofico,                    status: implemented, file: R/diagnostics-atributos-sibcs.R }
   distrofico:                   { function: distrofico,                   status: implemented, file: R/diagnostics-atributos-sibcs.R }
   carater_aluminico:            { function: carater_aluminico,            status: implemented, file: R/diagnostics-atributos-sibcs.R }
@@ -60,8 +60,8 @@ diagnostics:
   # ----- v0.7.4.B.3 SiBCS Cap 5 PVA Subgrupos -----
   carater_espessarenico:        { function: carater_espessarenico,        status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.7.4 }
   carater_petroplintico:        { function: carater_petroplintico,        status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.7.4 }
-  carater_concrecionario:       { function: carater_concrecionario,       status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.9.451 }
-  carater_litoplintico:         { function: carater_litoplintico,         status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.9.451 }
+  carater_concrecionario:       { function: carater_concrecionario,       status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.9.452 }
+  carater_litoplintico:         { function: carater_litoplintico,         status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.9.452 }
   carater_planossolico:         { function: carater_planossolico,         status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.7.4 }
   carater_nitossolico:          { function: carater_nitossolico,          status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.7.4 }
   carater_leptico:              { function: carater_leptico,              status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.7.4 }
@@ -79,7 +79,7 @@ diagnostics:
   # ----- v0.7.5.A SiBCS Cap 6 Cambissolos Grandes Grupos + Subgrupos -----
   carater_perferrico:           { function: carater_perferrico,           status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.7.5 }
   carater_vertissolico:         { function: carater_vertissolico,         status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.7.5 }
-  carater_vertico:              { function: carater_vertico,              status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.9.451 }
+  carater_vertico:              { function: carater_vertico,              status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.9.452 }
   carater_argiluvico:           { function: carater_argiluvico,           status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.7.5 }
 
   # ----- v0.7.5.D SiBCS Cap 8 Espodossolos Grandes Grupos -----

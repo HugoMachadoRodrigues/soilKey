@@ -19,7 +19,7 @@ prh <- function(hz) PedonRecord$new(site = list(id = "t"), horizons = hz)
 
 test_that("v0.9.137: B_nitico requires structure GRADE moderate/strong", {
   skip_on_cran()
-  # v0.9.451: the low activity is recorded (an activity that cannot be told
+  # v0.9.452: the low activity is recorded (an activity that cannot be told
   # leaves item d undecided, R21 a)
   base <- data.frame(top_cm = c(0, 20), bottom_cm = c(20, 60),
                      designation = c("A", "Bt"), clay_pct = c(40, 50),
@@ -38,7 +38,7 @@ test_that("v0.9.137: B_nitico requires structure GRADE moderate/strong", {
 
 test_that("v0.9.137: B_nitico requires cerosidade GRADE moderate/strong", {
   skip_on_cran()
-  # v0.9.451: the low activity is recorded (an activity that cannot be told
+  # v0.9.452: the low activity is recorded (an activity that cannot be told
   # leaves item d undecided, R21 a)
   base <- data.frame(top_cm = c(0, 20), bottom_cm = c(20, 60),
                      designation = c("A", "Bt"), clay_pct = c(40, 50),

@@ -2314,7 +2314,7 @@ test_duripan_concentration <- function(h, min_pct = 10,
 #' points across consecutive layers (indicating depositional
 #' alternation), AND (c) OC does not decrease monotonically with depth.
 #'
-#' With \code{either = TRUE} (v0.9.451, the SiBCS carater fluvico, audit
+#' With \code{either = TRUE} (v0.9.452, the SiBCS carater fluvico, audit
 #' B10) the two signs are joined as the text joins them, "camadas
 #' estratificadas [...] e/ou distribuicao irregular [...] do carbono
 #' organico" (Cap 1, pp. 35-36), three-valued: one of them is enough, and a

@@ -104,7 +104,7 @@ test_that("the Brunos need the caracter retratil and an A humico or carbon", {
   expect_false(r$passed)
   expect_true(r$evidence$colour)
   expect_true(r$evidence$carbon_above_10_g_kg)
-  # with the retratil, recorded in the field (v0.9.451, R20 a)
+  # with the retratil, recorded in the field (v0.9.452, R20 a)
   expect_true(latossolo_bruno(lb(retractile_present = c(NA, TRUE, TRUE)))$passed)
   # a red upper B is never brunada
   q <- .c6(c("A", "Bw1", "Bw2"), c(0, 30, 80), c(30, 80, 200),

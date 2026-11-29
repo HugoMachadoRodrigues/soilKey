@@ -136,7 +136,7 @@ atividade_argila_alta <- function(pedon, min_ta = 27) {
 
 #' Argila de atividade baixa, Tb (SiBCS Cap 1, p 30)
 #'
-#' Since v0.9.451 (audit R21 a) the low activity is a test of its own, the
+#' Since v0.9.452 (audit R21 a) the low activity is a test of its own, the
 #' activity under \code{max_ta} in the maior parte of the first 100 cm of the
 #' B (inclusive BA), and no longer the negation of
 #' \code{\link{atividade_argila_alta}}: where the layers of high and of low
@@ -291,7 +291,7 @@ eutrofico <- function(pedon, min_v = 50) {
 #'
 #' V < 50\% no horizonte diagnostico subsuperficial.
 #'
-#' Since v0.9.451 (audit R21 a), in a profile with a B the base saturation
+#' Since v0.9.452 (audit R21 a), in a profile with a B the base saturation
 #' under \code{max_v} is tested in the maior parte of the first 100 cm of the
 #' B (inclusive BA), as \code{\link{eutrofico}} tests the high one, and no
 #' longer as its negation: where the layers of high and of low V are exactly
@@ -344,7 +344,7 @@ distrofico <- function(pedon, max_v = 50) {
 #' [100 x Al / (S + Al)] >= 50\% e/ou saturacao por bases V < 50\%, read in
 #' the B horizon, or in the C where there is no B.
 #'
-#' Since v0.9.451 (audit B1, E4) the character is judged where the classes
+#' Since v0.9.452 (audit B1, E4) the character is judged where the classes
 #' judge it, "na maior parte dos primeiros 100 cm do horizonte B (inclusive
 #' BA)": it holds when the B layers that have it make more than half of the
 #' thickness of that section, among the layers where it can be told
@@ -535,7 +535,7 @@ carater_hipocarbonatico <- function(pedon, max_depth_cm = NULL) {
 #' Distinto de "eutrofico": exige pH(H2O) >= 5.7 conjugado com
 #' S (soma de bases) >= 2.0 cmolc/kg solo dentro da secao de controle.
 #'
-#' Since v0.9.451 (audit B9) the character is judged in the section the
+#' Since v0.9.452 (audit B9) the character is judged in the section the
 #' classes give it, "na maior parte dos horizontes (e/ou camadas) dentro de
 #' 100 cm a partir da superficie" (Espodossolos, Neossolos, Plintossolos,
 #' pp. 173, 225, 231, 264): the layers that have it make more than half of
@@ -586,7 +586,7 @@ carater_eutrico <- function(pedon, min_pH = 5.7, min_s = 2.0,
 #' Carater fluvico (SiBCS Cap 1, p 35-36): camadas estratificadas e/ou
 #' distribuicao irregular de C organico. Reuso de fluvic_material (WRB).
 #'
-#' Since v0.9.451 (audit B10) the two requirements are joined by "e/ou", as
+#' Since v0.9.452 (audit B10) the two requirements are joined by "e/ou", as
 #' the text joins them ("pelo menos um dos seguintes requisitos"), and the
 #' layers are read down to \code{max_depth_cm}, the 150 cm of the classes
 #' (Neossolos Fluvicos, the fluvicos subgroups). Until v0.9.450 both were
@@ -608,7 +608,7 @@ carater_fluvico <- function(pedon, max_depth_cm = 150) {
 #' Carater plintico (SiBCS Cap 1, p 36): plintita >= 5\% em quantidade
 #' insuficiente para horizonte plintico, "ou que apresentam um ou mais
 #' horizontes com quantidade satisfatoria de plintita, porem com espessura
-#' insuficiente para caracterizar horizonte plintico". Since v0.9.451 (audit
+#' insuficiente para caracterizar horizonte plintico". Since v0.9.452 (audit
 #' B24) a layer with 15 \% or more of plinthite that is not part of a
 #' horizonte plintico (\code{horizonte_plintico()}) has the character too;
 #' until v0.9.450 only 5 to under 15 \% counted.
@@ -974,7 +974,7 @@ contato_litico <- function(pedon, max_depth_cm = NULL) {
 #' Contato litico fragmentario (SiBCS Cap 1, p 40): rocha fragmentada.
 #'
 #' A lithic contact whose hard material is fragmented, so that the roots
-#' and the water go through it. Since v0.9.451 (audit B6, reading R19 a) a Cr
+#' and the water go through it. Since v0.9.452 (audit B6, reading R19 a) a Cr
 #' layer is not read as one: the text sets the Cr (brando) of the
 #' saproliticos against the lithic and the lithic fragmentary contacts (pp.
 #' 122, 131, 137), and an R/Cr is a lithic contact (p. 40). The contact is
@@ -1086,7 +1086,7 @@ contato_litico_fragmentario <- function(pedon, max_depth_cm = NULL) {
 #'   Hemico:  nao satisfaz fibrico nem saprico (fibras de 17 a 40\%)
 #'   Saprico: < 17\% fibras esfregadas e indice do pirofosfato <= 3
 #'
-#' Since v0.9.451 (audit B12) the pyrophosphate index is read
+#' Since v0.9.452 (audit B12) the pyrophosphate index is read
 #' (\code{pyrophosphate_index}). Where the fibre content is recorded and the
 #' index that the class needs is not, the layer is undecided between the two
 #' classes it may be. Where the fibre content is not recorded, the von Post
@@ -1156,7 +1156,7 @@ contato_litico_fragmentario <- function(pedon, max_depth_cm = NULL) {
   passing <- hist_idx[!is.na(cls) & cls == target]
   # v0.9.445 (audit G2/E14): a measurement not recorded is undecided; an H
   # or O layer with neither the fibre content nor the von Post index could
-  # be of the class. v0.9.451 (B12): a layer may be of two classes only, when
+  # be of the class. v0.9.452 (B12): a layer may be of two classes only, when
   # the pyrophosphate index the class needs is not recorded
   could <- vapply(poss, function(x) length(x) > 1L && target %in% x, NA)
   passed  <- if (length(passing) > 0L) TRUE else if (any(could)) NA else FALSE
@@ -1239,7 +1239,7 @@ fibrico <- function(pedon) {
 #' "com carater acrico em um ou mais horizontes dentro de 150 cm a partir da
 #' superficie" (pp. 196-199).
 #'
-#' Since v0.9.451 (audit B3, reading R17 a) the sum of bases is read as the
+#' Since v0.9.452 (audit B3, reading R17 a) the sum of bases is read as the
 #' other attributes read it (\code{.sibcs_sum_bases()}: the four cations, or
 #' Ca + Mg determined together with K and Na, or the valor S, or V x T / 100)
 #' and added to the aluminium, and any layer within \code{max_depth_cm} of the
@@ -1314,7 +1314,7 @@ carater_acrico <- function(pedon,
 #' com valor < 5. Discrimina os Chernossolos Ebanicos (Cap 7) e os
 #' Vertissolos Ebanicos (Cap 17).
 #'
-#' Since v0.9.451 (audit B4, reading R18 a) the colours of the text are
+#' Since v0.9.452 (audit B4, reading R18 a) the colours of the text are
 #' tested, moist and dry, in the maior parte of the first 100 cm of the B
 #' (inclusive BA), or of the C within 100 cm of the surface where there is no
 #' B. "Preto ou cinzento muito escuro", the Munsell names, is a moist value
@@ -1388,7 +1388,7 @@ carater_ebanico <- function(pedon, max_depth_cm = 100) {
 #' grandes e muito grandes que se desfazem em blocos (Latossolos e
 #' Nitossolos Brunos e Vermelhos de textura argilosa e muito argilosa).
 #'
-#' Since v0.9.451 (audit B25, reading R20 a) the character is a field
+#' Since v0.9.452 (audit B25, reading R20 a) the character is a field
 #' observation: the text gives the method of its quantitative evaluation as
 #' still being validated, and it is read from \code{retractile_present}, the
 #' record of the character in a layer, within \code{max_depth_cm} when
@@ -1398,7 +1398,7 @@ carater_ebanico <- function(pedon, max_depth_cm = 100) {
 #'
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @param max_depth_cm The depth of the section (default \code{NULL}, any).
-#' @param min_cole,min_crack_width Not used since v0.9.451; kept so that
+#' @param min_cole,min_crack_width Not used since v0.9.452; kept so that
 #'        existing calls still work.
 #' @return \code{\link{DiagnosticResult}}.
 #' @references Embrapa (2018), SiBCS 5a ed., Cap 1, p 38.
@@ -1448,7 +1448,7 @@ carater_espodico <- function(pedon,
                                 min_thickness = 2.5,
                                 min_oc_pct    = 0.5) {
   h <- pedon$horizons
-  # v0.9.451 (audit B7): the illuvial accumulation is read in the layers
+  # v0.9.452 (audit B7): the illuvial accumulation is read in the layers
   # the survey designates h or s; until v0.9.450, with none, any B with 0.5
   # % of carbon and 0.5 % of Fe-DCB, which most B horizons have.
   candidate <- which(!is.na(h$designation) &
@@ -1846,7 +1846,7 @@ carater_terrico <- function(pedon,
 # The iron oxides (Fe2O3 by the sulfuric attack) between lo (inclusive) and
 # hi (exclusive) "na maior parte dos primeiros 100 cm do horizonte B
 # (inclusive BA)", the section of the classes (pp. 118, 140, 196). Since
-# v0.9.451 (audit B17); until v0.9.450 one B layer within 100 cm of the
+# v0.9.452 (audit B17); until v0.9.450 one B layer within 100 cm of the
 # surface was enough. FALSE with no B.
 .sibcs_fe_maior_parte <- function(pedon, lo, hi, name, depth_cm = 100) {
   h <- pedon$horizons
@@ -1899,7 +1899,7 @@ carater_perferrico <- function(pedon,
 #'
 #' Presenca de slickensides (superficies de friccao), fendas ou estruturas
 #' cuneiformes e/ou paralelepipedicas em quantidade e expressao
-#' insuficientes para caracterizar horizonte vertico. New in v0.9.451 (audit
+#' insuficientes para caracterizar horizonte vertico. New in v0.9.452 (audit
 #' B20): slickensides recorded in any amount, cracks of any width, or a
 #' wedge-shaped or parallelepipedic structure (not a "tendencia"), in a
 #' layer whose top lies within \code{max_depth_cm}. These are field
@@ -1938,7 +1938,7 @@ carater_vertico <- function(pedon, max_depth_cm = 150) {
 #' subgrupos vertissolicos (Cambissolos, Argissolos, Luvissolos, Gleissolos
 #' e outros; pp. 146-150, 253-257).
 #'
-#' Since v0.9.451 (audit B20) the character counts with the horizon, as the
+#' Since v0.9.452 (audit B20) the character counts with the horizon, as the
 #' classes read them, and a horizonte vertico left undecided leaves the test
 #' undecided where the character is absent. Until v0.9.450 only the horizon
 #' was read, and an undecided horizon was read as absent. The "posicao nao
@@ -1983,7 +1983,7 @@ carater_vertissolico <- function(pedon, max_depth_cm = 150) {
 #' de grau no minimo moderado. Discrimina os subgrupos argissolicos de
 #' Cambissolos e Gleissolos.
 #'
-#' Since v0.9.451 (audit B8) the two items of the text are tested: the ratio
+#' Since v0.9.452 (audit B8) the two items of the text are tested: the ratio
 #' of the means of item (h) (\code{test_ratio_textural_sibcs()}) of 1.4 or
 #' more, and a B layer (BC not) within \code{max_depth_cm} of the surface
 #' with prismatic structure, or blocky of moderate grade or more. A structure
@@ -2180,7 +2180,7 @@ carater_palico <- function(pedon, min_solum_cm = 80) {
 #' unidade a mais em valor. The subgroups give the section, "dentro dos
 #' primeiros 100 cm do horizonte B (inclusive BA)" (pp. 199-200).
 #'
-#' Since v0.9.451 (audit B5, reading R18 a) the colours of the text are
+#' Since v0.9.452 (audit B5, reading R18 a) the colours of the text are
 #' tested: the moist value of 4 or less, and the dry value at most one unit
 #' above the moist one; a hue redder than 5YR is a score under 15 on the
 #' continuous scale of the colour subordens. A dry colour not recorded leaves
@@ -2188,7 +2188,7 @@ carater_palico <- function(pedon, min_solum_cm = 80) {
 #' counted, and the hues between those of a short list were not read.
 #'
 #' @param pedon A \code{\link{PedonRecord}}.
-#' @param min_chroma Not used since v0.9.451; kept so that existing calls
+#' @param min_chroma Not used since v0.9.452; kept so that existing calls
 #'        still work.
 #' @param max_depth_cm The depth of the first part of the B (default 100).
 #' @param max_value The moist value (default 4).
@@ -2646,7 +2646,7 @@ carater_espessarenico <- function(pedon,
 #'
 #' Petroplintita na forma de nodulos ou concrecoes em um ou mais horizontes
 #' dentro da secao de controle, em quantidade e/ou espessura insuficientes
-#' para horizonte concrecionario; minimo de 5 \% por volume. New in v0.9.451
+#' para horizonte concrecionario; minimo de 5 \% por volume. New in v0.9.452
 #' (audit B22, reading R15 a): no survey records the volume of
 #' petroplinthite, and the character is read from what they do record, a
 #' layer designated "cn" within \code{max_depth_cm}, or the site field
@@ -2680,7 +2680,7 @@ carater_concrecionario <- function(pedon, max_depth_cm = 150) {
 #'
 #' Petroplintita na forma continua e consolidada em um ou mais horizontes
 #' dentro da secao de controle, de espessura insuficiente para horizonte
-#' litoplintico. New in v0.9.451 (audit B22): a layer of the iron-cemented
+#' litoplintico. New in v0.9.452 (audit B22): a layer of the iron-cemented
 #' material that \code{petroplinthic()} reads (an iron pan, or plinthite
 #' strongly cemented), or an F horizon, within \code{max_depth_cm}, in a
 #' profile without the horizonte litoplintico. Not recorded, absent.
@@ -2728,7 +2728,7 @@ carater_litoplintico <- function(pedon, max_depth_cm = 150) {
 carater_petroplintico <- function(pedon, max_depth_cm = 150) {
   conc <- horizonte_concrecionario(pedon)
   lito <- horizonte_litoplintico(pedon)
-  # v0.9.451 (audit B22): "caracteres concrecionario e/ou litoplintico ou
+  # v0.9.452 (audit B22): "caracteres concrecionario e/ou litoplintico ou
   # horizontes concrecionario e/ou litoplintico" (pp. 121-136, 201-207)
   cc <- carater_concrecionario(pedon, max_depth_cm = max_depth_cm)
   cl <- carater_litoplintico(pedon, max_depth_cm = max_depth_cm)
@@ -2767,7 +2767,7 @@ carater_petroplintico <- function(pedon, max_depth_cm = 150) {
 #' The caracter planico (Cap 1, p. 36) is a dense horizon with slow
 #' permeability and greyish or reduction colours that does not meet the B
 #' planico, or "solos com carater redoxico acima do horizonte B conjugado com
-#' mudanca textural abrupta". Since v0.9.451 (audit B11) the second path is
+#' mudanca textural abrupta". Since v0.9.452 (audit B11) the second path is
 #' the text's: the caracter redoxico in a layer above the first B, and the
 #' abrupt textural change, three-valued. Until v0.9.450 it was the abrupt
 #' change with the caracter sodico.
@@ -3250,7 +3250,7 @@ carater_arenico <- function(pedon,
 #' Discrimina os subgrupos duricos (Argissolos Acinzentados, Espodossolos,
 #' Latossolos).
 #'
-#' Since v0.9.451 (audit B14) the character is the strong cementation of the
+#' Since v0.9.452 (audit B14) the character is the strong cementation of the
 #' text: a cementation class strong or indurated, a layer whose designation
 #' carries the "m" of a cemented horizon (Bsm, Bhm, Cqm), a duripa or a
 #' caracter placico, within \code{max_depth_cm}. The "m" of a petrocalcico
@@ -3476,7 +3476,7 @@ carater_humico_espesso <- function(pedon,
 carater_coeso <- function(pedon, max_depth_cm = 150) {
   h <- pedon$horizons
   ref <- "Embrapa (2018), SiBCS 5a ed., Cap 1, pp 33-34"
-  # v0.9.451 (audit B2, reading R16 a): the subsurface pedogenetic horizons
+  # v0.9.452 (audit B2, reading R16 a): the subsurface pedogenetic horizons
   # (the AB, BA and B where the text finds it, the E and C too), not the A,
   # nor an organic layer, R or Cr; textura media, argilosa or muito argilosa
   # (franco-arenosa or finer), a texture not recorded leaving the layer
@@ -3529,7 +3529,7 @@ carater_coeso <- function(pedon, max_depth_cm = 150) {
 #' / Aluminoferricos de Latossolos (Cap 10), Argissolos (Cap 5
 #' Eutroferricos) e Cambissolos (Cap 6 Aluminoferricos).
 #'
-#' Since v0.9.451 (audit B17) the range is tested "na maior parte" of the
+#' Since v0.9.452 (audit B17) the range is tested "na maior parte" of the
 #' first \code{max_depth_cm} of the B (inclusive BA), by thickness, among the
 #' layers where it is recorded; until v0.9.450 one B layer was enough.
 #'

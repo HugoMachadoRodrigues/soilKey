@@ -27,7 +27,7 @@
     clay_ba <- if (abrupt_clay_jump) 38 else 32
   }
   clay_b <- 35
-  # v0.9.451 (B14): the caracter durico is the strong cementation
+  # v0.9.452 (B14): the caracter durico is the strong cementation
   cementation_b <- if (durico_present) "strongly" else NA_character_
   duripan_b <- if (durico_present) 5 else 0
   # B latossolico abaixo do B textural: simulate via deeper Bw with low cec

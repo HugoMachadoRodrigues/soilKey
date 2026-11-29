@@ -77,7 +77,7 @@ test_that("carater_argiluvico passes para B textural < 150 cm", {
     bs_pct = c(40, 30, 30),
     silt_pct = c(30, 25, 22),
     sand_pct = c(55, 50, 40),
-    # v0.9.451 (B8): item (b), prismatic or blocky of moderate grade or more
+    # v0.9.452 (B8): item (b), prismatic or blocky of moderate grade or more
     structure_type = c("granular", "blocos subangulares", "blocos subangulares"),
     structure_grade = c("fraca", "moderada", "moderada")
   )

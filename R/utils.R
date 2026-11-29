@@ -455,7 +455,7 @@ horizon_column_spec <- function() {
     cobbles_stones_wt_pct         = "numeric",   # coarse fragments of 2 to 20 cm (calhaus), % by weight of the whole sample; read only when present
     # ---- v0.9.450: SiBCS horizons (audit A6) ----
     p_mehlich1_mg_kg              = "numeric",   # phosphorus extracted with Mehlich-1, mg/kg (the "P assimilavel" of the Embrapa laboratories); the SiBCS A antropico (>= 30 mg/kg, p. 53)
-    # ---- v0.9.451: SiBCS attributes (audit B25, reading R20 a) ----
+    # ---- v0.9.452: SiBCS attributes (audit B25, reading R20 a) ----
     retractile_present            = "logical"    # the SiBCS caracter retratil observed in the field: marked shrinkage of the soil mass on drying, with pronounced vertical cracks and large prisms (p. 38)
   )
 }

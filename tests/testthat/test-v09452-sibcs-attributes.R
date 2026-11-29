@@ -1,4 +1,4 @@
-# v0.9.451: the sixth change of the SiBCS 2018 audit, the diagnostic
+# v0.9.452: the sixth change of the SiBCS 2018 audit, the diagnostic
 # attributes (B1 to B25; readings R15 a, R16 a, R17 a, R18 a, R19 a, R20 a,
 # R21 a).
 
@@ -148,7 +148,7 @@ test_that("the carater argiluvico is the ratio of 1.4 with the structure, no B t
 
 test_that("the carater fluvico takes stratification or irregular carbon, within 150 cm (B10)", {
   skip_on_cran()
-  # clay regular, carbon erratic at 110 cm: neither sign before v0.9.451
+  # clay regular, carbon erratic at 110 cm: neither sign before v0.9.452
   p <- .h6(c("A", "C1", "C2", "C3", "C4"), c(0, 20, 60, 110, 130),
            c(20, 60, 110, 130, 160), clay_pct = c(20, 22, 24, 26, 28),
            oc_pct = c(1.5, 0.6, 0.3, 1.0, 0.2))

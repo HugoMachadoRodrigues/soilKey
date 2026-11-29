@@ -23,6 +23,7 @@ failed its criteria, or the true order stayed undecided for want of data.
 | W | V + structure (type, grade, size) and consistence (rupture resistance, moist) |
 | X | W + clay films |
 | Y | X + exchangeable Na and ESP (lab) + the lab horizon designations, with designation inference |
+| Z | Y + slickensides (NASIS), COLE, ammonium oxalate Al, Fe and Si, and the bases, CEC and acidity at pH 8.2 (lab; base saturation by sum of cations) |
 
 The SOLUS set is clay, silt, sand, organic C, pH (1:1 H2O), CEC at pH 7,
 ECEC, CaCO3, gypsum, EC, SAR, bulk density and coarse fragments. It is a
@@ -47,6 +48,7 @@ No-information rate (majority order): 27.6 %.
 | W V + structure + consistence | 26.7 % | 0.15 | 11.2 % | 4.6 % |
 | X W + clay films | 43.4 % | 0.32 | 23.2 % | 14.3 % |
 | Y X + exchangeable Na + designations | 54.0 % | 0.45 | 31.9 % | 19.9 % |
+| Z Y + slickensides, oxalate, BS by sum | 56.3 % | 0.48 | 33.5 % | 20.9 % |
 
 With SOLUS properties alone the key falls below the no-information rate:
 82 % of the pedons leave their true order undecided, and the key keys out
@@ -78,10 +80,29 @@ Mollisols left undecided (3,421; dry colour, base saturation, CaCO3 and
 organic C missing) and the Andisols and Spodosols, which need the oxalate
 extracts, phosphate retention and volcanic glass.
 
+Z adds slickensides, COLE, the oxalate extracts and the pH 8.2 CEC and
+acidity (56.3 %; 73.6 % where the true order is decidable; balanced
+accuracy 45.5 %, against 39.2 % for Y). The Vertisols go from 0 to 49 % and
+the Ultisols from 42 to 58 %, both the values of H: with base saturation by
+sum of cations the Ultisols keyed out as Alfisols fall from 1,238 to 769.
+The Spodosols reach 26 % (32 % in H). The pH 8.2 values were lab data in
+every scenario; S to Y blanked them only because SOLUS does not map them.
+The 3.7 points left to H are the Andisols (0 %, against 41 % in H: 378 of
+476 lack phosphate retention and volcanic glass, which the panel does not
+carry), the Mollisols (37 %, against 46 %; 3,395 left undecided for want of
+dry colour, base saturation, CaCO3 and organic C, and 74 now taken by the
+Vertisols), and the Histosols (56 %, against 68 %).
+
+A rebuild of the panel with the current loader and a rerun of all the
+scenarios against a fixed copy of the package (0.9.450) gave the same
+accuracy tables: no pedon changed order in A or S to Z, and one in B to H.
+
 ## Running it
 
 The scripts use the local paths of the package checkout and of the KSSL
-GeoPackage (`soil_data/KSSL/`), as the other benchmarks here do.
+GeoPackage (`soil_data/KSSL/`), as the other benchmarks here do. Set
+`SOILKEY_PKG` to a copy of the package to run against that copy instead of
+the checkout.
 
 ```
 Rscript 01_build_panel.R <cache> [n]           # panel (lab + NASIS)
@@ -93,6 +114,7 @@ Rscript 06_split_panel.R <cache> <chunk_root>  # 3000-pedon chunks
 ./run_struct_chunks.sh                         # scenario W
 ./run_films_chunks.sh                          # scenario X
 ./run_nadesg_chunks.sh                         # scenario Y
+./run_zfull_chunks.sh                          # scenario Z
 Rscript 04_summarise.R <results>               # accuracy, anatomy, recall
 Rscript 05_diagnose.R <results> <scenario>     # per-order bottlenecks
 ```

@@ -18,7 +18,7 @@ A \code{\link{DiagnosticResult}} recording whether the diagnostic is present, th
 V < 50\% no horizonte diagnostico subsuperficial.
 }
 \details{
-Since v0.9.451 (audit R21 a), in a profile with a B the base saturation
+Since v0.9.452 (audit R21 a), in a profile with a B the base saturation
 under \code{max_v} is tested in the maior parte of the first 100 cm of the
 B (inclusive BA), as \code{\link{eutrofico}} tests the high one, and no
 longer as its negation: where the layers of high and of low V are exactly

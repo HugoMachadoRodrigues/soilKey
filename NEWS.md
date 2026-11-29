@@ -1,4 +1,4 @@
-# soilKey 0.9.451
+# soilKey 0.9.452
 
 The sixth change of the SiBCS 5th edition (2018) audit: the diagnostic
 attributes (audit B1 to B25; readings R15 a, R16 a, R17 a, R18 a, R19 a,
@@ -84,7 +84,7 @@ colour subordens of 0.9.447.
 
 Measured on the 4,674 complete BDsolos profiles against 0.9.450:
 
-| | 0.9.450 | 0.9.451 |
+| | 0.9.450 | 0.9.452 |
 |---|---|---|
 | Order agreement | 2,959 | 2,956 |
 | Subordem agreement (labels of SiBCS 5) | 1,313 | 1,304 |
@@ -102,6 +102,26 @@ Measured on the 4,674 complete BDsolos profiles against 0.9.450:
   36 of 129 (64 names); flúvicos 4 to 16 of 81; dúricos 0 to 3 of 3;
   vertissólicos 15 to 34 names; alumínicos 366 to 303 names (labels reached
   63 to 60 of 79); fragmentários 24 to 1.
+
+# soilKey 0.9.451
+
+The KSSL key-ceiling benchmark (`inst/benchmarks/kssl_key_ceiling/`) gains
+scenario Z: Y plus slickensides, COLE, the ammonium oxalate Al, Fe and Si,
+and the bases, CEC and acidity at pH 8.2, so that base saturation by sum of
+cations reaches the key. No package code changes.
+
+* 56.3 % of the orders right on the 26,726 pedons (kappa 0.48, balanced
+  accuracy 45.5 %), against 54.0 % for Y and 60.0 % for the lab + morphology
+  + climate scenario H; 73.6 % where the true order is decidable.
+* The slickensides unlock the Vertisols (0 to 49 %), and base saturation by
+  sum of cations takes the Ultisols from 42 to 58 %, both the values of H.
+  The Spodosols go from 19 to 26 %.
+* What is left to H is the Andisols (0 %; phosphate retention and volcanic
+  glass are not in the panel), the Mollisols (37 % against 46 %) and the
+  Histosols.
+* A rebuild of the panel and a rerun of every scenario against a fixed copy
+  of the package gave the same results; the scripts read `SOILKEY_PKG` to
+  choose that copy.
 
 # soilKey 0.9.450
 
