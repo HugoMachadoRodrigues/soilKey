@@ -128,7 +128,7 @@ Z4 adds the share of the fine earth in 0.02-2.0 mm (coarse silt plus total
 sand), which item 3a of the andic test and the Vitrandic subgroups read;
 without it the test falls back on sand alone. The order accuracy stays at
 56.6 % (balanced accuracy 48.2 %), the Andisols go from 28 to 30 % (145 of
-476), and 30 pedons change order, 21 of them to Andisols. Volcanic glass
+476), and 30 pedons change order, 22 of them to Andisols (12 rightly). Volcanic glass
 is now the one measurement the undecided Andisols lack (137).
 
 ### By date of the reference classification

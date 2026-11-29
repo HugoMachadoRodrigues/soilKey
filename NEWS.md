@@ -7,7 +7,7 @@ subgroups read. No package code changes.
 
 * 56.6 % of the orders right on the 26,726 pedons, as for Z3 (balanced
   accuracy 48.2 %, against 47.9 %). The Andisols go from 28 to 30 %; 30
-  pedons change order, 21 of them to Andisols.
+  pedons change order, 22 of them to Andisols (12 rightly).
 * Volcanic glass is now the one measurement the undecided Andisols lack.
 
 # soilKey 0.9.454
