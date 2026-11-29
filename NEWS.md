@@ -1,3 +1,108 @@
+# soilKey 0.9.451
+
+The sixth change of the SiBCS 5th edition (2018) audit: the diagnostic
+attributes (audit B1 to B25; readings R15 a, R16 a, R17 a, R18 a, R19 a,
+R20 a, R21 a, decided by Hugo Rodrigues on 27 November 2026). B13, B15, B16,
+B21 and B23 came with earlier changes, the caráter crômico (B18) with the
+colour subordens of 0.9.447.
+
+* **Caráter alumínico** (B1, E4). `carater_aluminico()` is the 2018
+  character under its 2018 name (`carater_alitico()` stays as an alias). It
+  is read in the maior parte of the first 100 cm of the B, BA included and
+  BC not, as the classes read it (pp. 116-119, 140, 196); in the C only
+  where there is no B. One layer anywhere, the BC and a C below a B
+  included, was enough. Each layer is three-valued: aluminium under 4
+  cmolc/kg says no, either saturation says yes, so a V not recorded no
+  longer leaves undecided a layer whose aluminium saturation decides.
+* **Tb and Distrófico are tested, not negated** (R21 a). The new
+  `atividade_argila_baixa()` and `distrofico()` test the low activity and
+  the low V in the maior parte of the section, as `atividade_argila_alta()`
+  and `eutrofico()` test the high ones: where the layers are exactly half
+  and half, neither holds and the profile goes on to the next class. The 15
+  Tb great groups of the rules read `atividade_argila_baixa`. Item (d) of
+  the B nítico reads it too, three-valued: an activity that cannot be told
+  was taken for a low one (with the caráter alumínico it does not matter).
+* **Caráter ácrico** (B3, R17 a). The sum of bases, read as the other
+  attributes read it (`.sibcs_sum_bases()`), plus the aluminium, per kg of
+  clay, in any layer within 150 cm of the surface (pp. 196-199). The
+  effective CEC column it read is filled by no BDsolos survey.
+* **Caráter ebânico** (B4, R18 a). The colours of the text, moist and dry,
+  in the maior parte of the first 100 cm of the B (or of the C where there
+  is no B); "preto ou cinzento muito escuro" is value 3 or less with chroma
+  1 or less. The key's `chernossolo_ebanico()` read one B layer and the
+  moist colour only, an unrecorded colour was no, and a profile with no B
+  threw an error; `carater_ebanico()` asked besides Ta and V of 65 %, which
+  the text does not.
+* **Caráter rúbrico** (B5, R18 a). Moist value 4 or less and the dry value
+  at most one unit above it, in a hue redder than 5YR, within the first 100
+  cm of the B, BC not; a chroma of 4 or more decided.
+* **Contato lítico fragmentário** (B6, R19 a). A Cr is no longer one (the
+  text sets the Cr brando against the lithic and fragmentary contacts); the
+  contact is read where the survey records it, a designation with "fragm" or
+  the new site field `lithic_contact_fragmentary` (the BDsolos "Presença
+  contato lítico fragmentário").
+* **Caráter espódico** (B7): no fallback to any B with 0.5 % of carbon and
+  Fe-DCB.
+* **Caráter argilúvico** (B8): the ratio of item (h) of 1.4 or more and a B
+  with prismatic structure, or blocky of moderate grade or more, three-valued;
+  it asked for a whole B textural.
+* **Caráter êutrico** (B9): the maior parte of the layers within 100 cm, as
+  the classes read it (pp. 173, 225, 231, 264); one layer anywhere was
+  enough.
+* **Caráter flúvico** (B10): stratification e/ou irregular carbon, within
+  150 cm (`test_fluvic_stratification(either = TRUE)`); both were required,
+  within 100 cm.
+* **Caráter plânico, second path** (B11): the caráter redóxico above the B
+  with the abrupt textural change (p. 36), not the caráter sódico; a B
+  plânico left undecided leaves it undecided.
+* **Material orgânico fíbrico, hêmico, sáprico** (B12): the pyrophosphate
+  index (`pyrophosphate_index`) is read, fíbrico 40 % of fibre or more with
+  an index of 5 or more (75 % needs none), sáprico under 17 % with an index
+  of 3 or less; where the index the class needs is not recorded the layer is
+  undecided between two classes.
+* **Caráter dúrico** (B14): the strong cementation of the text (a strong or
+  indurated class, the "m" of a cemented designation other than km, cm or
+  fm, a duripã, a caráter plácico). It passed a weak or moderate cementation
+  and excluded a strong one.
+* **Férrico, perférrico** (B17): the maior parte of the first 100 cm of the
+  B, not one B layer.
+* **Caráter vértico** (B20), new: slickensides, cracks or wedge-shaped or
+  parallelepipedic structure, a field observation; the vertissólicos classes
+  read it with the horizonte vértico.
+* **Caráter concrecionário and litoplíntico** (B22, R15 a), new: a "cn"
+  layer or the new site field `petroplinthite_present` (the BDsolos
+  "Presença Petroplintita"), and an F layer or a petroplinthic layer of any
+  thickness; the petroplínticos classes read them with the horizons.
+* **Caráter plíntico** (B24): plinthite of 15 % or more in a layer too thin
+  for the horizonte plíntico counts too.
+* **Caráter retrátil** (B25, R20 a): a field observation only, the new
+  horizon field `retractile_present`; the COLE or slickensides proxy is
+  gone.
+* **Caráter coeso** (B2, R16 a): subsurface horizons only, textura média or
+  finer, the consistence a field observation (absent where not recorded),
+  the ranges read as the other field terms.
+
+Measured on the 4,674 complete BDsolos profiles against 0.9.450:
+
+| | 0.9.450 | 0.9.451 |
+|---|---|---|
+| Order agreement | 2,959 | 2,956 |
+| Subordem agreement (labels of SiBCS 5) | 1,313 | 1,304 |
+| Grade A | 766 | 839 |
+
+* 654 complete names change; no fixture changes.
+* Order: three Nitossolos with no CEC recorded become Argissolos (all three
+  agreed): item (d) of the B nítico is undecided for them, and the key goes
+  on to the next class with grade C.
+* Subordem: 20 Cambissolos Háplicos become Flúvicos (13 of them labelled
+  Háplicos) and 14 Neossolos Regolíticos become Flúvicos (8 gained), by the
+  "e/ou" of the caráter flúvico; 6 Neossolos Litólicos become Regolíticos (5
+  agreed) now that a Cr is no fragmentary contact.
+* Labels reached: ácricos 0 to 37 of 40 (213 names); petroplínticos 3 to
+  36 of 129 (64 names); flúvicos 4 to 16 of 81; dúricos 0 to 3 of 3;
+  vertissólicos 15 to 34 names; alumínicos 366 to 303 names (labels reached
+  63 to 60 of 79); fragmentários 24 to 1.
+
 # soilKey 0.9.450
 
 The fifth change of the SiBCS 5th edition (2018) audit: the diagnostic

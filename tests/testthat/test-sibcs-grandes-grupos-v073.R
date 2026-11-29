@@ -79,13 +79,13 @@ test_that("Organossolos GG codes follow 3-char convention (subordem + F/H/S)", {
 # ---- 2. run_sibcs_grande_grupo dispatcher -------------------------------
 
 test_that("run_sibcs_grande_grupo returns NULL for subordem without GG block", {
-  pr <- .make_organossolo_pedon("OJ", fiber_rubbed = 50)
+  pr <- .make_organossolo_pedon("OJ", fiber_rubbed = 80)
   res <- run_sibcs_grande_grupo(pr, "ZZ")  # nao existe
   expect_null(res$assigned)
 })
 
 test_that("OJF (Tiomorficos Fibricos) catches high-fiber organic profile", {
-  pr <- .make_organossolo_pedon("OJ", fiber_rubbed = 60)
+  pr <- .make_organossolo_pedon("OJ", fiber_rubbed = 80)
   res <- run_sibcs_grande_grupo(pr, "OJ")
   expect_equal(res$assigned$code, "OJF")
 })
@@ -113,7 +113,7 @@ test_that("OXF / OXH / OXS catch via von Post index when fibers NA", {
 })
 
 test_that("Folicos (OO) descem ao GG correto pelo grau de decomposicao", {
-  pr <- .make_organossolo_pedon("OO", fiber_rubbed = 50)
+  pr <- .make_organossolo_pedon("OO", fiber_rubbed = 80)
   res <- run_sibcs_grande_grupo(pr, "OO")
   expect_equal(res$assigned$code, "OOF")
 })
@@ -123,7 +123,7 @@ test_that("Folicos (OO) descem ao GG correto pelo grau de decomposicao", {
 
 test_that("classify_sibcs returns GG name for fiber-rich Organossolo", {
   skip_on_cran()
-  pr <- .make_organossolo_pedon("OX", fiber_rubbed = 60)
+  pr <- .make_organossolo_pedon("OX", fiber_rubbed = 80)
   res <- classify_sibcs(pr, on_missing = "silent")
   # ATENCAO: este pedon precisa cair em ordem O (Organossolos) primeiro
   # para o teste fazer sentido.
@@ -138,7 +138,7 @@ test_that("classify_sibcs returns GG name for fiber-rich Organossolo", {
 })
 
 test_that("classify_sibcs trace exposes grandes_grupos block", {
-  pr <- .make_organossolo_pedon("OX", fiber_rubbed = 50)
+  pr <- .make_organossolo_pedon("OX", fiber_rubbed = 80)
   res <- classify_sibcs(pr, on_missing = "silent")
   expect_true("grandes_grupos" %in% names(res$trace))
   expect_true("grande_grupo_assigned" %in% names(res$trace))

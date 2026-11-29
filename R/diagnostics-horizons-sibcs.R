@@ -1391,9 +1391,17 @@ B_nitico <- function(pedon, min_thickness = 30, min_clay_pct = 35,
   # definition and (2) measured removal is benchmark-neutral (BDsolos RJ
   # confusion and Redape order accuracy both unchanged) -- ferric Nitossolos
   # are oxidic, hence low-activity, and already pass via the low-activity path.
+  # v0.9.451 (audit R21 a, G1): the low activity is tested in the maior parte
+  # of the B, as the high one is, and the item is three-valued: an activity
+  # that cannot be told was read as low.
   ta_alta <- atividade_argila_alta(pedon)
-  ali     <- carater_alitico(pedon)
-  ativ_ok <- !isTRUE(ta_alta$passed) || isTRUE(ali$passed)
+  ta_baixa <- atividade_argila_baixa(pedon)
+  ali     <- carater_aluminico(pedon)
+  # With the caracter aluminico the activity does not matter, unless it is
+  # known to be neither low nor high (exactly half and half).
+  ativ_ok <- if (isTRUE(ali$passed) && is.na(ta_alta$passed) &&
+                 is.na(ta_baixa$passed)) TRUE
+             else .usda_or3(ta_baixa$passed, .and3(ta_alta$passed, ali$passed))
   # v0.9.445 (audit G2/A13): the structure and the cerosidade are
   # three-valued. A structure type not recorded, or a structure of blocks or
   # prisms whose grade is not, leaves the structure undecided (the type gave
@@ -1409,8 +1417,8 @@ B_nitico <- function(pedon, min_thickness = 30, min_clay_pct = 35,
   ceros3 <- if (any(ceros_amount & ceros_grade & ceros_grade_known)) TRUE
             else if (cerosidade_ok) NA
             else FALSE
-  base_ok <- length(clay_ok) > 0L && isTRUE(thk$passed) && ativ_ok
-  passed <- .and3(base_ok, ratio_ok, struct3, ceros3)
+  base_ok <- length(clay_ok) > 0L && isTRUE(thk$passed)
+  passed <- .and3(base_ok, ativ_ok, ratio_ok, struct3, ceros3)
   DiagnosticResult$new(
     name = "B_nitico", passed = passed,
     layers = if (isTRUE(passed)) clay_ok else integer(0),
@@ -1421,10 +1429,12 @@ B_nitico <- function(pedon, min_thickness = 30, min_clay_pct = 35,
       cerosidade_ok = ceros3,
       thickness     = thk,
       ativ_argila_alta = ta_alta,
-      carater_alitico  = ali
+      ativ_argila_baixa = ta_baixa,
+      carater_aluminico = ali
     ),
     missing = if (is.na(passed))
       unique(c(if (is.na(ratio_ok)) "clay_pct",
+               if (is.na(ativ_ok)) c("cec_cmol", "al_cmol"),
                if (is.na(struct3)) c("structure_type", "structure_grade"),
                if (is.na(ceros3)) "clay_films_strength"))
       else thk$missing,

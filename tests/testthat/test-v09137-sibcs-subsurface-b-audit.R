@@ -19,8 +19,11 @@ prh <- function(hz) PedonRecord$new(site = list(id = "t"), horizons = hz)
 
 test_that("v0.9.137: B_nitico requires structure GRADE moderate/strong", {
   skip_on_cran()
+  # v0.9.451: the low activity is recorded (an activity that cannot be told
+  # leaves item d undecided, R21 a)
   base <- data.frame(top_cm = c(0, 20), bottom_cm = c(20, 60),
                      designation = c("A", "Bt"), clay_pct = c(40, 50),
+                     cec_cmol = c(8, 5),
                      structure_type = c("granular", "blocks"),
                      clay_films_amount = c(NA, "common"),
                      clay_films_strength = c(NA, "moderate"))
@@ -35,8 +38,11 @@ test_that("v0.9.137: B_nitico requires structure GRADE moderate/strong", {
 
 test_that("v0.9.137: B_nitico requires cerosidade GRADE moderate/strong", {
   skip_on_cran()
+  # v0.9.451: the low activity is recorded (an activity that cannot be told
+  # leaves item d undecided, R21 a)
   base <- data.frame(top_cm = c(0, 20), bottom_cm = c(20, 60),
                      designation = c("A", "Bt"), clay_pct = c(40, 50),
+                     cec_cmol = c(8, 5),
                      structure_type = c("granular", "blocks"),
                      structure_grade = c(NA, "moderate"),
                      clay_films_amount = c(NA, "common"))
@@ -49,6 +55,7 @@ test_that("v0.9.137: B_nitico requires cerosidade GRADE moderate/strong", {
 test_that("v0.9.137: B_nitico honours the thickness exception (>=15cm over rock <=50cm)", {
   short <- data.frame(top_cm = c(0, 20, 38), bottom_cm = c(20, 38, 60),
                       designation = c("A", "Bt", "R"), clay_pct = c(40, 50, NA),
+                      cec_cmol = c(8, 5, NA),
                       structure_type = c("granular", "blocks", NA),
                       structure_grade = c(NA, "moderate", NA),
                       clay_films_amount = c(NA, "common", NA),

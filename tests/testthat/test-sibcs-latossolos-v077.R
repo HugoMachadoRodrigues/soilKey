@@ -1,12 +1,16 @@
 # v0.7.7 SiBCS Cap 10 (Latossolos) -- 25 GGs + 99 SGs end-to-end.
 # 2 diagnosticos novos: carater_rubrico, carater_psamitico.
 
-test_that("carater_rubrico passes for B com hue 2.5YR + chroma 6", {
+test_that("carater_rubrico passes for B com hue 2.5YR, value 4, dry value 5", {
+  # v0.9.451 (B5, R18 a): the moist value of 4 or less and the dry value at
+  # most one unit above it, not a chroma of 4 or more (Cap 1, p. 38)
   hz <- data.table::data.table(
     top_cm = c(0, 30),
     bottom_cm = c(30, 100),
     designation = c("A", "Bw"),
     munsell_hue_moist = c("5YR", "2.5YR"),
+    munsell_value_moist = c(3, 4),
+    munsell_value_dry = c(4, 5),
     munsell_chroma_moist = c(4, 6)
   )
   pr <- PedonRecord$new(

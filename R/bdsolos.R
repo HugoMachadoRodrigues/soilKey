@@ -394,10 +394,23 @@
   lon_minutos     = "(^longitude_minutos$)",
   lon_segundos    = "(^longitude_segundos$)",
   lon_hemisferio  = "(^longitude_hemisferio$)",
+  # v0.9.451 (audit B6, B22; readings R19 a, R15 a): what the survey records
+  # of the profile as a whole, "Sim" or "Nao"
+  lithic_contact_fragmentary = "(^presenca_(de_)?contato_li[a-z]*_fragmentario$)",
+  petroplinthite_present     = "(^presenca_(de_)?petroplintita$)",
   # Direct decimal lat/lon (legacy / FEBR-style exports)
   lat_decimal     = "(^latitude$|^lat$|^coord_y$|^y$)",
   lon_decimal     = "(^longitude$|^lon$|^lng$|^coord_x$|^x$)"
 )
+
+
+#' A "Sim" or "Nao" of the export as TRUE or FALSE; NA when not recorded.
+#' @noRd
+.bdsolos_yes_no <- function(x) {
+  if (length(x) == 0L || is.na(x)) return(NA)
+  x <- tolower(trimws(x))
+  if (grepl("^s", x)) TRUE else if (grepl("^n", x)) FALSE else NA
+}
 
 
 #' Strip Latin-1 diacritics + lowercase for fuzzy matching
@@ -851,6 +864,10 @@ load_bdsolos_csv <- function(path, sep = NULL, verbose = TRUE) {
       sampling_type   = gsub("\\s+", " ", safe_field(site_cols$sampling_type)),
       parent_material = safe_field(site_cols$parent_material),
       land_cover      = safe_field(site_cols$vegetacao),
+      lithic_contact_fragmentary =
+        .bdsolos_yes_no(safe_field(site_cols$lithic_contact_fragmentary)),
+      petroplinthite_present =
+        .bdsolos_yes_no(safe_field(site_cols$petroplinthite_present)),
       reference_source = "Embrapa BDsolos"
     )
     out[[k]] <- PedonRecord$new(site = site, horizons = hz)

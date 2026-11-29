@@ -17,7 +17,7 @@
 # Discriminantes (todos avaliados na maior parte dos primeiros 100 cm
 # do horizonte B, inclusive BA):
 #
-#   Aluminico       carater_alitico
+#   Aluminico       carater_aluminico
 #   Aluminoferrico  alitico + ferrico (Fe2O3 18-36%)
 #   Distrofico      V% < 50%
 #   Distroferrico   distrofico + ferrico
@@ -43,7 +43,7 @@ grandes_grupos:
       name: "Cambissolos Hísticos Alumínicos"
       tests:
         all_of:
-          - carater_alitico: {}
+          - carater_aluminico: {}
     - code: "CHd"
       name: "Cambissolos Hísticos Distróficos"
       tests:
@@ -58,13 +58,13 @@ grandes_grupos:
       name: "Cambissolos Húmicos Aluminoférricos"
       tests:
         all_of:
-          - carater_alitico: {}
+          - carater_aluminico: {}
           - carater_ferrico: {}
     - code: "CHUal"
       name: "Cambissolos Húmicos Alumínicos"
       tests:
         all_of:
-          - carater_alitico: {}
+          - carater_aluminico: {}
     - code: "CHUdf"
       name: "Cambissolos Húmicos Distroférricos"
       tests:
@@ -100,7 +100,7 @@ grandes_grupos:
       name: "Cambissolos Flúvicos Alumínicos"
       tests:
         all_of:
-          - carater_alitico: {}
+          - carater_aluminico: {}
     - code: "CYtd"
       name: "Cambissolos Flúvicos Ta Distróficos"
       tests:
@@ -117,13 +117,13 @@ grandes_grupos:
       name: "Cambissolos Flúvicos Tb Distróficos"
       tests:
         all_of:
-          - none_of: [ { atividade_argila_alta: {} } ]  # Tb (v0.9.444, G1)
+          - atividade_argila_baixa: {}  # Tb (v0.9.451, R21 a)
           - distrofico: {}
     - code: "CYbe"
       name: "Cambissolos Flúvicos Tb Eutróficos"
       tests:
         all_of:
-          - none_of: [ { atividade_argila_alta: {} } ]  # Tb (v0.9.444, G1)
+          - atividade_argila_baixa: {}  # Tb (v0.9.451, R21 a)
           - eutrofico: {}
 
   # ============================================================
@@ -150,7 +150,7 @@ grandes_grupos:
       tests:
         all_of:
           - atividade_argila_alta: {}
-          - carater_alitico: {}
+          - carater_aluminico: {}
     - code: "CXtd"
       name: "Cambissolos Háplicos Ta Distróficos"
       tests:
@@ -174,31 +174,31 @@ grandes_grupos:
       name: "Cambissolos Háplicos Tb Alumínicos"
       tests:
         all_of:
-          - none_of: [ { atividade_argila_alta: {} } ]  # Tb (v0.9.444, G1)
-          - carater_alitico: {}
+          - atividade_argila_baixa: {}  # Tb (v0.9.451, R21 a)
+          - carater_aluminico: {}
     - code: "CXbdf"
       name: "Cambissolos Háplicos Tb Distroférricos"
       tests:
         all_of:
-          - none_of: [ { atividade_argila_alta: {} } ]  # Tb (v0.9.444, G1)
+          - atividade_argila_baixa: {}  # Tb (v0.9.451, R21 a)
           - distrofico: {}
           - carater_ferrico: {}
     - code: "CXbd"
       name: "Cambissolos Háplicos Tb Distróficos"
       tests:
         all_of:
-          - none_of: [ { atividade_argila_alta: {} } ]  # Tb (v0.9.444, G1)
+          - atividade_argila_baixa: {}  # Tb (v0.9.451, R21 a)
           - distrofico: {}
     - code: "CXbef"
       name: "Cambissolos Háplicos Tb Eutroférricos"
       tests:
         all_of:
-          - none_of: [ { atividade_argila_alta: {} } ]  # Tb (v0.9.444, G1)
+          - atividade_argila_baixa: {}  # Tb (v0.9.451, R21 a)
           - eutrofico: {}
           - carater_ferrico: {}
     - code: "CXbe"
       name: "Cambissolos Háplicos Tb Eutróficos"
       tests:
         all_of:
-          - none_of: [ { atividade_argila_alta: {} } ]  # Tb (v0.9.444, G1)
+          - atividade_argila_baixa: {}  # Tb (v0.9.451, R21 a)
           - eutrofico: {}

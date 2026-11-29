@@ -29,7 +29,7 @@ grandes_grupos:
       name: "Plintossolos Argilúvicos Alumínicos"
       tests:
         all_of:
-          - carater_alitico: {}
+          - carater_aluminico: {}
     - code: "FTd"
       name: "Plintossolos Argilúvicos Distróficos"
       tests:
@@ -53,7 +53,7 @@ grandes_grupos:
       name: "Plintossolos Háplicos Alumínicos"
       tests:
         all_of:
-          - carater_alitico: {}
+          - carater_aluminico: {}
     - code: "FXd"
       name: "Plintossolos Háplicos Distróficos"
       tests:

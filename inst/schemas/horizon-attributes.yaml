@@ -1907,3 +1907,7 @@ attributes:
     section: "SiBCS (BDsolos loader)"
     unit: "mg/kg"
     description: "Phosphorus extracted with Mehlich-1 (the P assimilavel of the Embrapa laboratories, Manual de Metodos); the BDsolos loader reads it from Fosforo assimilavel (mg/kg). Read by the SiBCS A antropico, which asks 30 mg/kg or more in an A sub-horizon of 20 cm (p. 53; audit A6). Not the Mehlich-3 phosphorus of p_mehlich3_mg_kg, which the WRB and USDA tests read."
+  - name: retractile_present
+    section: "SiBCS (BDsolos loader)"
+    unit: "-"
+    description: "The SiBCS caracter retratil observed in the field (TRUE / FALSE): marked shrinkage of the soil mass after the profile has dried for some weeks, with pronounced vertical cracks and large and very large prisms that break into blocks (Cap 1, p. 38). The text gives the laboratory method as still being validated, so the character is read from the field record alone; not recorded, absent (audit B25, reading R20 a). Read by the Latossolos and Nitossolos Brunos and the retraticos subgroups."

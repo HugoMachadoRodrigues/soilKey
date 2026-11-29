@@ -104,19 +104,19 @@ test_that("the Brunos need the caracter retratil and an A humico or carbon", {
   expect_false(r$passed)
   expect_true(r$evidence$colour)
   expect_true(r$evidence$carbon_above_10_g_kg)
-  # with the retratil
-  expect_true(latossolo_bruno(lb(cole_value = c(NA, 0.07, 0.07)))$passed)
+  # with the retratil, recorded in the field (v0.9.451, R20 a)
+  expect_true(latossolo_bruno(lb(retractile_present = c(NA, TRUE, TRUE)))$passed)
   # a red upper B is never brunada
   q <- .c6(c("A", "Bw1", "Bw2"), c(0, 30, 80), c(30, 80, 200),
            munsell_hue_moist = c("10YR", "2.5YR", "2.5YR"),
            munsell_value_moist = c(3, 4, 4), munsell_chroma_moist = c(2, 4, 6),
-           oc_pct = c(3, 1.5, 0.6), cole_value = c(NA, 0.07, 0.07))
+           oc_pct = c(3, 1.5, 0.6), retractile_present = c(NA, TRUE, TRUE))
   expect_false(latossolo_bruno(q)$passed)
   # the Nitossolos read the carbon to 40 cm only
   expect_true(nitossolo_bruno(.c6(c("A", "Bt1", "Bt2"), c(0, 30, 80), c(30, 80, 200),
     munsell_hue_moist = c("10YR", "7.5YR", "7.5YR"), munsell_value_moist = c(3, 4, 4),
     munsell_chroma_moist = c(2, 4, 6), oc_pct = c(3, 1.5, 0.4),
-    cole_value = c(NA, 0.07, 0.07)))$passed)
+    retractile_present = c(NA, TRUE, TRUE)))$passed)
 })
 
 test_that("the caracter cromico of the Luvissolos is read in the maior parte", {

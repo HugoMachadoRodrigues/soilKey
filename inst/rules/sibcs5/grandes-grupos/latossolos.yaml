@@ -16,8 +16,8 @@
 # Discriminantes:
 #   Acrico         carater_acrico
 #   Acriferrico    carater_acrico + carater_ferrico
-#   Aluminoferrico carater_alitico + carater_ferrico
-#   Aluminico      carater_alitico
+#   Aluminoferrico carater_aluminico + carater_ferrico
+#   Aluminico      carater_aluminico
 #   Distrocoeso   distrofico + carater_coeso
 #   Distroferrico  distrofico + carater_ferrico
 #   Distrofico     distrofico
@@ -36,13 +36,13 @@ grandes_grupos:
       name: "Latossolos Brunos Aluminoférricos"
       tests:
         all_of:
-          - carater_alitico: {}
+          - carater_aluminico: {}
           - carater_ferrico: {}
     - code: "LBal"
       name: "Latossolos Brunos Alumínicos"
       tests:
         all_of:
-          - carater_alitico: {}
+          - carater_aluminico: {}
     - code: "LBdf"
       name: "Latossolos Brunos Distroférricos"
       tests:
@@ -74,7 +74,7 @@ grandes_grupos:
       name: "Latossolos Amarelos Alumínicos"
       tests:
         all_of:
-          - carater_alitico: {}
+          - carater_aluminico: {}
     - code: "LAdf"
       name: "Latossolos Amarelos Distroférricos"
       tests:
@@ -122,7 +122,7 @@ grandes_grupos:
       name: "Latossolos Vermelhos Aluminoférricos"
       tests:
         all_of:
-          - carater_alitico: {}
+          - carater_aluminico: {}
           - carater_ferrico: {}
     - code: "LVdf"
       name: "Latossolos Vermelhos Distroférricos"
@@ -166,7 +166,7 @@ grandes_grupos:
       name: "Latossolos Vermelho-Amarelos Alumínicos"
       tests:
         all_of:
-          - carater_alitico: {}
+          - carater_aluminico: {}
     - code: "LVAdf"
       name: "Latossolos Vermelho-Amarelos Distroférricos"
       tests:

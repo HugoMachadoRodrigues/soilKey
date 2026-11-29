@@ -15,6 +15,13 @@ distrofico(pedon, max_v = 50)
 A \code{\link{DiagnosticResult}} recording whether the diagnostic is present, the qualifying layers, and the supporting evidence.
 }
 \description{
-Negacao operacional de \code{\link{eutrofico}}: V < 50\% no
-horizonte diagnostico subsuperficial.
+V < 50\% no horizonte diagnostico subsuperficial.
+}
+\details{
+Since v0.9.451 (audit R21 a), in a profile with a B the base saturation
+under \code{max_v} is tested in the maior parte of the first 100 cm of the
+B (inclusive BA), as \code{\link{eutrofico}} tests the high one, and no
+longer as its negation: where the layers of high and of low V are exactly
+half and half, neither holds. A profile with no B is read as before, as
+the negation of \code{\link{eutrofico}}.
 }

@@ -1,4 +1,4 @@
-# soilKey -- recognised horizon attribute names (v0.9.450)
+# soilKey -- recognised horizon attribute names (v0.9.451)
 
 This is the authoritative list of the analytical and morphological attribute
 names that soilKey reads from a horizon table (CSV upload in soilKey Pro, or a
@@ -565,6 +565,7 @@ and do not warn.
 | `sum_bases_cmol` | cmol(+)/kg | numeric | Sum of exchangeable bases (valor S, Ca + Mg + K + Na) as the laboratory reports it; the BDsolos loader reads it from the column Complexo Sortivo - Valor S. Read by the SiBCS sum of bases where the four cations, or Ca + Mg with K and Na, are not all recorded; last of all S is V x T / 100 (audit L4, reading R17 a). | - |
 | `cobbles_stones_wt_pct` | % | numeric | Coarse fragments of 2 to 20 cm (calhaus), % by weight of the whole sample; the BDsolos loader reads it from Fracoes da Amostra Total - Calhaus (g/kg). Read only when present; meant for the SiBCS constituicao esqueletica, which asks the material over 2 cm (p. 48; audit L9, F5). | - |
 | `p_mehlich1_mg_kg` | mg/kg | numeric | Phosphorus extracted with Mehlich-1 (the P assimilavel of the Embrapa laboratories, Manual de Metodos); the BDsolos loader reads it from Fosforo assimilavel (mg/kg). Read by the SiBCS A antropico, which asks 30 mg/kg or more in an A sub-horizon of 20 cm (p. 53; audit A6). Not the Mehlich-3 phosphorus of p_mehlich3_mg_kg, which the WRB and USDA tests read. | - |
+| `retractile_present` | - | logical | The SiBCS caracter retratil observed in the field (TRUE / FALSE): marked shrinkage of the soil mass after the profile has dried for some weeks, with pronounced vertical cracks and large and very large prisms that break into blocks (Cap 1, p. 38). The text gives the laboratory method as still being validated, so the character is read from the field record alone; not recorded, absent (audit B25, reading R20 a). Read by the Latossolos and Nitossolos Brunos and the retraticos subgroups. | - |
 
 # Site properties
 
@@ -675,6 +676,8 @@ the last section are stored by the loaders and reports and read by no key.
 | `scsj_part_complete` | - | logical | Internal: with scsj_part, whether nothing lies below the part's last horizon (the fill; the soil under it only where the original profile ends on rock). Not for user data. | - | `scsj2017` |
 | `artefacts_organic` | - | logical | TRUE where the artificial material of the soil is mainly organic (household refuse and the like). SCSJ 2017 Organic Artifactual soils, read when no horizon records artefacts_organic. | - | `scsj2017` |
 | `forest_soil_type` | - | character | The soil type of the Japanese forest soil classification (1975) recorded for the site: BA, BB, BC, BD, BD(d), BE, BF, or PDI, PDII, PDIII for the Podzols; the types of the other 1975 groups (BlD, lBlD, RC, YD(d), dRB ...) are read by their moisture letter, and PW (wet podzols) gives no development phase. SCSJ 2017 forest soil phases (chapter V.3), read before the phases soilKey derives from the profile; a recorded type also says forest land when no land use is recorded. | - | `scsj2017` |
+| `lithic_contact_fragmentary` | - | logical | The survey records a lithic fragmentary contact in the profile (TRUE) or none (FALSE); the BDsolos loader reads it from Presenca contato litico fragmentario. Read by the SiBCS contato litico fragmentario, with the contact at the top of the first R or Cr layer, or at the bottom of the profile described; a Cr layer is no fragmentary contact by itself (Cap 1, p. 40; audit B6, reading R19 a). | - | `sibcs5` |
+| `petroplinthite_present` | - | logical | The survey records petroplinthite in the profile (TRUE) or none (FALSE); the BDsolos loader reads it from Presenca Petroplintita. Read by the SiBCS caracter concrecionario, as petroplinthite of 5 % or more, no survey recording its volume (Cap 1, p. 34; audit B22, reading R15 a). | - | `sibcs5` |
 
 ## Soil construction (soilKey Pro)
 
@@ -815,5 +818,5 @@ the last section are stored by the loaders and reports and read by no key.
 
 ---
 
-_Generated from `inst/schemas/horizon-attributes.yaml`, `inst/schemas/site-attributes.yaml`, `horizon_column_spec()` and `.horizon_name_aliases()` in soilKey v0.9.450._
+_Generated from `inst/schemas/horizon-attributes.yaml`, `inst/schemas/site-attributes.yaml`, `horizon_column_spec()` and `.horizon_name_aliases()` in soilKey v0.9.451._
 

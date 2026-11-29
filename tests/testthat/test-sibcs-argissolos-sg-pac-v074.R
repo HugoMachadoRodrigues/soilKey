@@ -27,7 +27,8 @@
     clay_ba <- if (abrupt_clay_jump) 38 else 32
   }
   clay_b <- 35
-  cementation_b <- if (durico_present) "weakly" else NA_character_
+  # v0.9.451 (B14): the caracter durico is the strong cementation
+  cementation_b <- if (durico_present) "strongly" else NA_character_
   duripan_b <- if (durico_present) 5 else 0
   # B latossolico abaixo do B textural: simulate via deeper Bw with low cec
   designation_b <- if (latossolic_below) c("A", "BA", "Bt", "Bw") else c("A", "BA", "Bt", "BC")
@@ -138,13 +139,13 @@ test_that("carater_arenico retorna NA quando clay_pct totalmente missing", {
 # 2. carater_durico
 # ============================================================================
 
-test_that("carater_durico passes via duripan_pct > 0", {
+test_that("carater_durico passes with the strong cementation", {
   pr <- .make_pac_subgrupo(durico_present = TRUE)
   res <- carater_durico(pr)
   expect_true(isTRUE(res$passed))
 })
 
-test_that("carater_durico passes via cementation_class 'weakly'", {
+test_that("carater_durico FAILS for a weak cementation (B14)", {
   hz <- data.table::data.table(
     top_cm = c(0, 30),
     bottom_cm = c(30, 100),
@@ -156,22 +157,22 @@ test_that("carater_durico passes via cementation_class 'weakly'", {
                   parent_material = "test"),
     horizons = ensure_horizon_schema(hz)
   )
-  expect_true(isTRUE(carater_durico(pr)$passed))
+  expect_false(isTRUE(carater_durico(pr)$passed))
 })
 
-test_that("carater_durico FAILS para 'strongly' (eh duripa)", {
+test_that("carater_durico passes for 'strongly' (B14: duripa, ortstein, placico)", {
   hz <- data.table::data.table(
     top_cm = c(0, 30),
     bottom_cm = c(30, 100),
     designation = c("A", "Bw"),
-    cementation_class = c(NA_character_, "strongly")  # ja eh duripa
+    cementation_class = c(NA_character_, "strongly")
   )
   pr <- PedonRecord$new(
     site = list(id = "DUR-STR", lat = 0, lon = 0, country = "TEST",
                   parent_material = "test"),
     horizons = ensure_horizon_schema(hz)
   )
-  expect_false(isTRUE(carater_durico(pr)$passed))
+  expect_true(isTRUE(carater_durico(pr)$passed))
 })
 
 
@@ -261,7 +262,7 @@ test_that("PACdcAb (abrupticos) catches mudanca abrupta + distrofico profile", {
   expect_equal(res$assigned$code, "PACdcAb")
 })
 
-test_that("PACdcDu (duricos) catches profile com cementation 'weakly'", {
+test_that("PACdcDu (duricos) catches profile com cementation 'strongly'", {
   pr <- .make_pac_subgrupo(durico_present = TRUE)
   res <- run_sibcs_subgrupo(pr, "PACdc")
   expect_equal(res$assigned$code, "PACdcDu")
