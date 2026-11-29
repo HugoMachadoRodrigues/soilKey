@@ -24,6 +24,7 @@ failed its criteria, or the true order stayed undecided for want of data.
 | X | W + clay films |
 | Y | X + exchangeable Na and ESP (lab) + the lab horizon designations, with designation inference |
 | Z | Y + slickensides (NASIS), COLE, ammonium oxalate Al, Fe and Si, and the bases, CEC and acidity at pH 8.2 (lab; base saturation by sum of cations) |
+| Z2 | Z + phosphate retention (New Zealand method) and volcanic glass (grain counts) (lab) |
 
 The SOLUS set is clay, silt, sand, organic C, pH (1:1 H2O), CEC at pH 7,
 ECEC, CaCO3, gypsum, EC, SAR, bulk density and coarse fragments. It is a
@@ -49,6 +50,7 @@ No-information rate (majority order): 27.6 %.
 | X W + clay films | 43.4 % | 0.32 | 23.2 % | 14.3 % |
 | Y X + exchangeable Na + designations | 54.0 % | 0.45 | 31.9 % | 19.9 % |
 | Z Y + slickensides, oxalate, BS by sum | 56.3 % | 0.48 | 33.5 % | 20.9 % |
+| Z2 Z + phosphate retention + volcanic glass | 56.5 % | 0.48 | 33.6 % | 20.9 % |
 
 With SOLUS properties alone the key falls below the no-information rate:
 82 % of the pedons leave their true order undecided, and the key keys out
@@ -97,6 +99,43 @@ A rebuild of the panel with the current loader and a rerun of all the
 scenarios against a fixed copy of the package (0.9.450) gave the same
 accuracy tables: no pedon changed order in A or S to Z, and one in B to H.
 
+Z2 adds the phosphate retention and the volcanic glass, so that the andic
+tests can be decided from measurements (56.5 %; balanced accuracy 47.4 %).
+The glass is the sum of glass, glass aggregates, glass-coated grains, glassy
+materials, palagonite and pumice in the grain counts, as % of the grains
+counted, averaged over the fractions counted; diatoms, plant opal and sponge
+spicules are left out. The Andisols go from 0 to 22 % (104 of 476): 182 are
+ruled out by the measured values and 184 stay undecided, mostly for want of
+volcanic glass, bulk density and pH in NaF. H reaches 41 % through the NASIS
+diagnostic feature "andic soil properties", which no SOLUS scenario keeps.
+Of the 70 pedons keyed as Andisols against another reference order, 35 were
+classified before 1990, when there was no Andisol order (Andepts, Andic
+Umbrepts and similar).
+
+### By date of the reference classification
+
+The reference is the classification of the sampled pedon (`samp_taxorder`),
+dated `samp_classdate`. `07_by_classdate.R` scores every scenario again on
+the pedons classified since 1990 (the Andisol order), 1999 (Soil Taxonomy,
+2nd ed.: Gelisols, the new Inceptisol suborders, Cryolls) and 2014 (Keys,
+12th ed.); the key is not rerun. Pedons with no date (2,715) are left out
+of the filtered sets.
+
+| Scenario | All (26,726) | Since 1990 (16,267) | Since 1999 (10,782) | Since 2014 (2,025) |
+|---|---|---|---|---|
+| H | 60.0 % | 62.6 % | 61.3 % | 64.1 % |
+| Z | 56.3 % | 57.5 % | 54.9 % | 53.4 % |
+| Z2 | 56.5 % | 57.9 % | 55.3 % | 53.4 % |
+
+The SOLUS scenarios do not gain from the filter: outdated reference classes
+cost them little. H gains, and the gap from Z2 to H grows from 3.5 points
+on all pedons to 6.0 since 1999 and 10.7 since 2014. The NASIS diagnostic
+features, which H reads where data are missing, are recorded for 38 % of
+the pedons classified before 1990 and for 83 % of those classified since
+2014. Since 1999, the recall of H against Z2 is 55 against 40 % for the
+Mollisols, 52 against 43 % for the Spodosols, 50 against 19 % for the
+Andisols and 79 against 67 % for the Histosols.
+
 ## Running it
 
 The scripts use the local paths of the package checkout and of the KSSL
@@ -115,8 +154,10 @@ Rscript 06_split_panel.R <cache> <chunk_root>  # 3000-pedon chunks
 ./run_films_chunks.sh                          # scenario X
 ./run_nadesg_chunks.sh                         # scenario Y
 ./run_zfull_chunks.sh                          # scenario Z
+./run_z2_chunks.sh                             # scenario Z2
 Rscript 04_summarise.R <results>               # accuracy, anatomy, recall
 Rscript 05_diagnose.R <results> <scenario>     # per-order bottlenecks
+Rscript 07_by_classdate.R <results>            # by date of the reference
 ```
 
 PRISM normals: <https://ftp.prism.oregonstate.edu/normals/us/4km/>.

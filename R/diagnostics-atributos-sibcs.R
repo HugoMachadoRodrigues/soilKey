@@ -1330,7 +1330,7 @@ carater_acrico <- function(pedon,
 #' @param section \code{"b_first_100"} (default), the first 100 cm of the B,
 #'        else the C layers within \code{max_depth_cm}; \code{"b_and_c"}, the
 #'        B and C layers, BA and CA with them, within \code{max_depth_cm}
-#'        (Vertissolos Ebanicos, p. 273; since v0.9.453).
+#'        (Vertissolos Ebanicos, p. 273; since v0.9.454).
 #' @return \code{\link{DiagnosticResult}}.
 #' @references Embrapa (2018), SiBCS 5a ed., Cap 1, p 35; Cap 7; Cap 17.
 #' @noRd
@@ -1342,7 +1342,7 @@ carater_ebanico <- function(pedon, max_depth_cm = 100,
   sec <- if (section == "b_first_100")
            .sibcs_b_first_100(h, depth_cm = max_depth_cm, site = pedon$site)
   if (section == "b_and_c") {
-    # v0.9.453 (audit C20): the Vertissolos Ebanicos read the character "na
+    # v0.9.454 (audit C20): the Vertissolos Ebanicos read the character "na
     # maior parte dos horizontes B e/ou C (inclusive BA ou CA) dentro de 100
     # cm da superficie" (p. 273)
     dm <- .desg_master(h$designation, site = pedon$site)

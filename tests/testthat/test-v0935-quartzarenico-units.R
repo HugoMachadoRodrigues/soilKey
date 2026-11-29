@@ -24,8 +24,8 @@ test_that("neossolo_quartzarenico fires on canonical sandy profile", {
   expect_true(isTRUE(res$passed))
 })
 
-test_that("neossolo_quartzarenico fires on areia franca, not on francoarenosa (v0.9.453, audit C13)", {
-  # Since v0.9.453 the texture is the class of the text: areia or areia
+test_that("neossolo_quartzarenico fires on areia franca, not on francoarenosa (v0.9.454, audit C13)", {
+  # Since v0.9.454 the texture is the class of the text: areia or areia
   # franca, silt plus twice the clay below 30 %. Sand 75 % with clay 18 %
   # is a francoarenosa, which the rule of v0.9.35 (sand >= 70 % and clay
   # < 20 %) admitted.

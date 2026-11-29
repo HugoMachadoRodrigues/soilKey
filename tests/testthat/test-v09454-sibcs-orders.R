@@ -1,4 +1,4 @@
-# v0.9.453: the seventh change of the SiBCS 2018 audit, the definitions of
+# v0.9.454: the seventh change of the SiBCS 2018 audit, the definitions of
 # the orders and the subordens (C10 to C20, E5; readings R1 a, R2 a).
 
 .h7 <- function(designation, top, bottom, ..., site = list()) {
