@@ -16,3 +16,4 @@ X,W + clay films,26726,43.4,42.8–44.0,28,0.322,23.2,14.3
 Y,X + exchangeable Na + designations,26726,54,53.4–54.6,39.2,0.445,31.9,19.9
 Z,"Y + slickensides, oxalate, BS by sum",26726,56.3,55.7–56.9,45.5,0.476,33.5,20.9
 Z2,Z + phosphate retention + volcanic glass,26726,56.5,55.9–57.1,47.4,0.479,33.6,20.9
+Z3,Z2 + pH NaF + field-moist bulk density,26726,56.6,56.0–57.2,47.9,0.481,33.6,20.9
