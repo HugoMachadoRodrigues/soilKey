@@ -1,7 +1,5 @@
 # Solo distrofico (SiBCS Cap 1, p 30)
 
-Negacao operacional de
-[`eutrofico`](https://hugomachadorodrigues.github.io/soilKey/reference/eutrofico.md):
 V \< 50% no horizonte diagnostico subsuperficial.
 
 ## Usage
@@ -27,3 +25,14 @@ A
 [`DiagnosticResult`](https://hugomachadorodrigues.github.io/soilKey/reference/DiagnosticResult.md)
 recording whether the diagnostic is present, the qualifying layers, and
 the supporting evidence.
+
+## Details
+
+Since v0.9.452 (audit R21 a), in a profile with a B the base saturation
+under `max_v` is tested in the maior parte of the first 100 cm of the B
+(inclusive BA), as
+[`eutrofico`](https://hugomachadorodrigues.github.io/soilKey/reference/eutrofico.md)
+tests the high one, and no longer as its negation: where the layers of
+high and of low V are exactly half and half, neither holds. A profile
+with no B is read as before, as the negation of
+[`eutrofico`](https://hugomachadorodrigues.github.io/soilKey/reference/eutrofico.md).

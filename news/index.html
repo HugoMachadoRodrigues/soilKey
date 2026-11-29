@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.451</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.452</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,6 +52,65 @@
       <small>Source: <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.452" id="soilkey-09452">soilKey 0.9.452<a class="anchor" aria-label="anchor" href="#soilkey-09452"></a></h2>
+<p>The sixth change of the SiBCS 5th edition (2018) audit: the diagnostic attributes (audit B1 to B25; readings R15 a, R16 a, R17 a, R18 a, R19 a, R20 a, R21 a, decided by Hugo Rodrigues on 27 November 2026). B13, B15, B16, B21 and B23 came with earlier changes, the caráter crômico (B18) with the colour subordens of 0.9.447.</p>
+<ul><li>
+<strong>Caráter alumínico</strong> (B1, E4). <code>carater_aluminico()</code> is the 2018 character under its 2018 name (<code>carater_alitico()</code> stays as an alias). It is read in the maior parte of the first 100 cm of the B, BA included and BC not, as the classes read it (pp. 116-119, 140, 196); in the C only where there is no B. One layer anywhere, the BC and a C below a B included, was enough. Each layer is three-valued: aluminium under 4 cmolc/kg says no, either saturation says yes, so a V not recorded no longer leaves undecided a layer whose aluminium saturation decides.</li>
+<li>
+<strong>Tb and Distrófico are tested, not negated</strong> (R21 a). The new <code>atividade_argila_baixa()</code> and <code><a href="../reference/distrofico.html">distrofico()</a></code> test the low activity and the low V in the maior parte of the section, as <code>atividade_argila_alta()</code> and <code><a href="../reference/eutrofico.html">eutrofico()</a></code> test the high ones: where the layers are exactly half and half, neither holds and the profile goes on to the next class. The 15 Tb great groups of the rules read <code>atividade_argila_baixa</code>. Item (d) of the B nítico reads it too, three-valued: an activity that cannot be told was taken for a low one (with the caráter alumínico it does not matter).</li>
+<li>
+<strong>Caráter ácrico</strong> (B3, R17 a). The sum of bases, read as the other attributes read it (<code>.sibcs_sum_bases()</code>), plus the aluminium, per kg of clay, in any layer within 150 cm of the surface (pp. 196-199). The effective CEC column it read is filled by no BDsolos survey.</li>
+<li>
+<strong>Caráter ebânico</strong> (B4, R18 a). The colours of the text, moist and dry, in the maior parte of the first 100 cm of the B (or of the C where there is no B); “preto ou cinzento muito escuro” is value 3 or less with chroma 1 or less. The key’s <code>chernossolo_ebanico()</code> read one B layer and the moist colour only, an unrecorded colour was no, and a profile with no B threw an error; <code>carater_ebanico()</code> asked besides Ta and V of 65 %, which the text does not.</li>
+<li>
+<strong>Caráter rúbrico</strong> (B5, R18 a). Moist value 4 or less and the dry value at most one unit above it, in a hue redder than 5YR, within the first 100 cm of the B, BC not; a chroma of 4 or more decided.</li>
+<li>
+<strong>Contato lítico fragmentário</strong> (B6, R19 a). A Cr is no longer one (the text sets the Cr brando against the lithic and fragmentary contacts); the contact is read where the survey records it, a designation with “fragm” or the new site field <code>lithic_contact_fragmentary</code> (the BDsolos “Presença contato lítico fragmentário”).</li>
+<li>
+<strong>Caráter espódico</strong> (B7): no fallback to any B with 0.5 % of carbon and Fe-DCB.</li>
+<li>
+<strong>Caráter argilúvico</strong> (B8): the ratio of item (h) of 1.4 or more and a B with prismatic structure, or blocky of moderate grade or more, three-valued; it asked for a whole B textural.</li>
+<li>
+<strong>Caráter êutrico</strong> (B9): the maior parte of the layers within 100 cm, as the classes read it (pp. 173, 225, 231, 264); one layer anywhere was enough.</li>
+<li>
+<strong>Caráter flúvico</strong> (B10): stratification e/ou irregular carbon, within 150 cm (<code>test_fluvic_stratification(either = TRUE)</code>); both were required, within 100 cm.</li>
+<li>
+<strong>Caráter plânico, second path</strong> (B11): the caráter redóxico above the B with the abrupt textural change (p. 36), not the caráter sódico; a B plânico left undecided leaves it undecided.</li>
+<li>
+<strong>Material orgânico fíbrico, hêmico, sáprico</strong> (B12): the pyrophosphate index (<code>pyrophosphate_index</code>) is read, fíbrico 40 % of fibre or more with an index of 5 or more (75 % needs none), sáprico under 17 % with an index of 3 or less; where the index the class needs is not recorded the layer is undecided between two classes.</li>
+<li>
+<strong>Caráter dúrico</strong> (B14): the strong cementation of the text (a strong or indurated class, the “m” of a cemented designation other than km, cm or fm, a duripã, a caráter plácico). It passed a weak or moderate cementation and excluded a strong one.</li>
+<li>
+<strong>Férrico, perférrico</strong> (B17): the maior parte of the first 100 cm of the B, not one B layer.</li>
+<li>
+<strong>Caráter vértico</strong> (B20), new: slickensides, cracks or wedge-shaped or parallelepipedic structure, a field observation; the vertissólicos classes read it with the horizonte vértico.</li>
+<li>
+<strong>Caráter concrecionário and litoplíntico</strong> (B22, R15 a), new: a “cn” layer or the new site field <code>petroplinthite_present</code> (the BDsolos “Presença Petroplintita”), and an F layer or a petroplinthic layer of any thickness; the petroplínticos classes read them with the horizons.</li>
+<li>
+<strong>Caráter plíntico</strong> (B24): plinthite of 15 % or more in a layer too thin for the horizonte plíntico counts too.</li>
+<li>
+<strong>Caráter retrátil</strong> (B25, R20 a): a field observation only, the new horizon field <code>retractile_present</code>; the COLE or slickensides proxy is gone.</li>
+<li>
+<strong>Caráter coeso</strong> (B2, R16 a): subsurface horizons only, textura média or finer, the consistence a field observation (absent where not recorded), the ranges read as the other field terms.</li>
+</ul><p>Measured on the 4,674 complete BDsolos profiles against 0.9.450:</p>
+<table class="table"><thead><tr><th></th>
+<th>0.9.450</th>
+<th>0.9.452</th>
+</tr></thead><tbody><tr><td>Order agreement</td>
+<td>2,959</td>
+<td>2,956</td>
+</tr><tr><td>Subordem agreement (labels of SiBCS 5)</td>
+<td>1,313</td>
+<td>1,304</td>
+</tr><tr><td>Grade A</td>
+<td>766</td>
+<td>839</td>
+</tr></tbody></table><ul><li>654 complete names change; no fixture changes.</li>
+<li>Order: three Nitossolos with no CEC recorded become Argissolos (all three agreed): item (d) of the B nítico is undecided for them, and the key goes on to the next class with grade C.</li>
+<li>Subordem: 20 Cambissolos Háplicos become Flúvicos (13 of them labelled Háplicos) and 14 Neossolos Regolíticos become Flúvicos (8 gained), by the “e/ou” of the caráter flúvico; 6 Neossolos Litólicos become Regolíticos (5 agreed) now that a Cr is no fragmentary contact.</li>
+<li>Labels reached: ácricos 0 to 37 of 40 (213 names); petroplínticos 3 to 36 of 129 (64 names); flúvicos 4 to 16 of 81; dúricos 0 to 3 of 3; vertissólicos 15 to 34 names; alumínicos 366 to 303 names (labels reached 63 to 60 of 79); fragmentários 24 to 1.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.451" id="soilkey-09451">soilKey 0.9.451<a class="anchor" aria-label="anchor" href="#soilkey-09451"></a></h2>
 <p>The KSSL key-ceiling benchmark (<code>inst/benchmarks/kssl_key_ceiling/</code>) gains scenario Z: Y plus slickensides, COLE, the ammonium oxalate Al, Fe and Si, and the bases, CEC and acidity at pH 8.2, so that base saturation by sum of cations reaches the key. No package code changes.</p>
