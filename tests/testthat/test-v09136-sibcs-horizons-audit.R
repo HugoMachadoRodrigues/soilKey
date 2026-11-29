@@ -95,9 +95,10 @@ test_that("v0.9.136: a thick A (100 cm) over a deep solum still qualifies", {
 
 test_that("v0.9.136: A antropico requires artefacts when they are RECORDED", {
   skip_on_cran()
-  # passes hortic (thick>=20, oc>=0.6, P>=30, surface) -- only artefacts differ.
+  # an A sub-horizon of 20 cm or more with Mehlich-1 P of 30 mg/kg or more
+  # (v0.9.450, audit A6) -- only artefacts differ.
   base <- data.frame(top_cm = 0, bottom_cm = 30, designation = "Ap",
-                     oc_pct = 2, p_mehlich3_mg_kg = 120, munsell_value_moist = 3)
+                     oc_pct = 2, p_mehlich1_mg_kg = 120, munsell_value_moist = 3)
   a0 <- base; a0$artefacts_pct <- 0
   expect_false(isTRUE(horizonte_A_antropico(prh(mkh(a0)))$passed))
   a8 <- base; a8$artefacts_pct <- 8
@@ -106,7 +107,7 @@ test_that("v0.9.136: A antropico requires artefacts when they are RECORDED", {
 
 test_that("v0.9.445: A antropico is absent when artefacts are not recorded", {
   base <- data.frame(top_cm = 0, bottom_cm = 30, designation = "Ap",
-                     oc_pct = 2, p_mehlich3_mg_kg = 120, munsell_value_moist = 3)
+                     oc_pct = 2, p_mehlich1_mg_kg = 120, munsell_value_moist = 3)
   # artefacts_pct not provided: a field observation not recorded is absent
   # (audit G2/A6); up to 0.9.444 the test deferred to hortic
   expect_false(horizonte_A_antropico(prh(mkh(base)))$passed)

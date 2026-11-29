@@ -49,5 +49,6 @@ sobrejacente"; the second keeps out the B whose illuvial material is clay.
 It is a reading by analogy, decided on 2026-10-13, and not the letter of
 the book: the colours alone are those of the B textural of many an
 Argissolo below an E. Items (b) and (c), the cementation and the ortstein,
-are not tested.
+are not tested. Since v0.9.450 (reading R13 a) a Bh, Bhs or Bs below an E,
+with 0.5 \% of organic carbon or more, is a B espodico too.
 }

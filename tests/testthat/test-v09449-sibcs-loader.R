@@ -51,7 +51,8 @@ test_that("the loader reads the columns of L1 to L9 and B23", {
   expect_equal(h$ca_mg_cmol, c(NA, 2.5, NA))
   expect_equal(h$sum_bases_cmol, c(NA, 2.8, 4.1))
   expect_true(all(is.na(h$ca_cmol)))
-  expect_equal(h$p_mehlich3_mg_kg, c(NA, 1, 45.3))
+  expect_equal(h$p_mehlich1_mg_kg, c(NA, 1, 45.3))
+  expect_true(all(is.na(h$p_mehlich3_mg_kg)))
   # L3: the consistence in the classes of the schema, a range by its weaker class
   expect_equal(h$rupture_resistance, c(NA, "hard", "very hard"))
   expect_equal(h$consistence_moist, c(NA, "friable", "friable"))

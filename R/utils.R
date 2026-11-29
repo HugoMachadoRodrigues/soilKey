@@ -452,7 +452,9 @@ horizon_column_spec <- function() {
     # ---- v0.9.449: SiBCS, the BDsolos loader (audit L4, L9) ----
     ca_mg_cmol                    = "numeric",   # exchangeable Ca + Mg determined together, cmolc/kg (where Ca and Mg are not given apart); the SiBCS sum of bases (valor S)
     sum_bases_cmol                = "numeric",   # sum of exchangeable bases (valor S) as the laboratory reports it, cmolc/kg; the SiBCS sum of bases where the cations are not all given
-    cobbles_stones_wt_pct         = "numeric"    # coarse fragments of 2 to 20 cm (calhaus), % by weight of the whole sample; read only when present
+    cobbles_stones_wt_pct         = "numeric",   # coarse fragments of 2 to 20 cm (calhaus), % by weight of the whole sample; read only when present
+    # ---- v0.9.450: SiBCS horizons (audit A6) ----
+    p_mehlich1_mg_kg              = "numeric"    # phosphorus extracted with Mehlich-1, mg/kg (the "P assimilavel" of the Embrapa laboratories); the SiBCS A antropico (>= 30 mg/kg, p. 53)
   )
 }
 

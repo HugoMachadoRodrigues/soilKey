@@ -1903,3 +1903,7 @@ attributes:
     section: "SiBCS (BDsolos loader)"
     unit: "%"
     description: "Coarse fragments of 2 to 20 cm (calhaus), % by weight of the whole sample; the BDsolos loader reads it from Fracoes da Amostra Total - Calhaus (g/kg). Read only when present; meant for the SiBCS constituicao esqueletica, which asks the material over 2 cm (p. 48; audit L9, F5)."
+  - name: p_mehlich1_mg_kg
+    section: "SiBCS (BDsolos loader)"
+    unit: "mg/kg"
+    description: "Phosphorus extracted with Mehlich-1 (the P assimilavel of the Embrapa laboratories, Manual de Metodos); the BDsolos loader reads it from Fosforo assimilavel (mg/kg). Read by the SiBCS A antropico, which asks 30 mg/kg or more in an A sub-horizon of 20 cm (p. 53; audit A6). Not the Mehlich-3 phosphorus of p_mehlich3_mg_kg, which the WRB and USDA tests read."

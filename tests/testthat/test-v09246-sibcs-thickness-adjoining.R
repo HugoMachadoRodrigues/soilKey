@@ -119,17 +119,24 @@ test_that("horizonte sulfurico with sulfidic material: the same, and the WRB thi
     PedonRecord$new(site = list(id = "s", country = "BR"),
                     horizons = ensure_horizon_schema(hz))
   }
-  q <- mk(c("A", "Cj1", "Cj2", "C"), c(0, 20, 28, 36), c(20, 28, 36, 120),
-          c(5, 3.2, 3.3, 5), c(0, 0.5, 0.6, 0))
+  # v0.9.450 (audit A23): the sulfidic materials lie right below the
+  # horizon (p. 72), here the Cg of pH 5 under the two acid layers
+  q <- mk(c("A", "Cj1", "Cj2", "Cg"), c(0, 20, 28, 36), c(20, 28, 36, 120),
+          c(5, 3.2, 3.3, 5), c(0, 0.5, 0.6, 0.8))
   r <- horizonte_sulfurico(q)
   expect_true(isTRUE(r$passed))
   expect_equal(r$layers, 2:3)
   # 8 cm alone
   expect_false(isTRUE(horizonte_sulfurico(
-    mk(c("A", "Cj", "C"), c(0, 20, 28), c(20, 28, 120), c(5, 3.2, 5), c(0, 0.5, 0)))$passed))
+    mk(c("A", "Cj", "Cg"), c(0, 20, 28), c(20, 28, 120), c(5, 3.2, 5), c(0, 0.5, 0.8)))$passed))
+  # sulfidic sulfur in the acid layers themselves is the WRB thionic horizon,
+  # not an item of the book
+  q2 <- mk(c("A", "Cj1", "Cj2", "C"), c(0, 20, 28, 36), c(20, 28, 36, 120),
+           c(5, 3.2, 3.3, 5), c(0, 0.5, 0.6, 0))
+  expect_false(isTRUE(horizonte_sulfurico(q2)$passed))
   # the WRB function asks its thickness of each layer unless told otherwise
-  expect_false(isTRUE(thionic(q)$passed))
-  expect_true(isTRUE(thionic(q, adjoining = TRUE)$passed))
+  expect_false(isTRUE(thionic(q2)$passed))
+  expect_true(isTRUE(thionic(q2, adjoining = TRUE)$passed))
 })
 
 test_that("the canonical profiles keep their horizons", {

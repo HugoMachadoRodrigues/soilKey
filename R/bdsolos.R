@@ -141,8 +141,12 @@
   # v0.9.449: "Fosforo assimilavel (mg/kg)" is read with its decimal comma
   # and a value below the limit of detection ("<1") as the limit; until
   # v0.9.447 a single "<1" in a state file made the whole column text, and
-  # its decimal values were lost (audit L8).
-  p_mehlich3_mg_kg  = "(fosforo_assimilavel|p_assim|^p$|p_mehlich)",
+  # its decimal values were lost (audit L8). v0.9.450: the Embrapa
+  # laboratories extract it with Mehlich-1 (Manual de Metodos), the
+  # extractant the SiBCS A antropico names (p. 53); it goes to
+  # p_mehlich1_mg_kg. Until v0.9.449 it went to p_mehlich3_mg_kg, a
+  # different extractant, which the WRB and USDA tests read (audit A6).
+  p_mehlich1_mg_kg  = "(fosforo_assimilavel|p_assim|^p$|p_mehlich)",
   # v0.9.449: "Condutividade Eletrica" (dS/m), which the caracter salino and
   # salico read; not read until v0.9.447 (audit L2).
   ec_dS_m           = "(^condutividade_eletrica$)",
@@ -722,7 +726,9 @@ inspect_bdsolos_csv <- function(path, sep = NULL) {
 #'         ("faint", "distinct", "prominent", one per mottle, separated by
 #'         "; "); the amount of the mottles reads a range by its lower end.
 #'   \item The phosphorus keeps its decimal commas, and a value below the
-#'         limit of detection ("<1") is read as the limit.
+#'         limit of detection ("<1") is read as the limit. Since v0.9.450 it
+#'         goes to \code{p_mehlich1_mg_kg}, the extractant of the Embrapa
+#'         laboratories (until v0.9.449 to \code{p_mehlich3_mg_kg}).
 #'   \item A litter layer measured upward ("O1 3-0") lies above the mineral
 #'         surface, from -3 to 0 cm.
 #' }
@@ -1012,7 +1018,7 @@ load_bdsolos_csv <- function(path, sep = NULL, verbose = TRUE) {
         val <- val / 10  # g/kg -> %
       }
       # v0.9.449: a negative phosphorus is no determination (audit L8)
-      if (sk == "p_mehlich3_mg_kg") val[!is.na(val) & val < 0] <- NA_real_
+      if (sk == "p_mehlich1_mg_kg") val[!is.na(val) & val < 0] <- NA_real_
     } else if (type_target == "integer") {
       val <- suppressWarnings(as.integer(val))
     } else if (type_target == "character") {
