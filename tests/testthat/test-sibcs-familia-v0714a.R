@@ -195,7 +195,7 @@ test_that("cascalhos: muito_cascalhenta quando cf > 50", {
 # 5. familia_constituicao_esqueletica
 # ------------------------------------------------------------------
 
-test_that("esqueletica: passa para calhaus 35-90% (v0.9.455, audit F5, R31 a)", {
+test_that("esqueletica: passa para calhaus 35-90% (v0.9.457, audit F5, R31 a)", {
   # the material over 2 cm is read from the calhaus; the gravel is not
   hz <- data.table::data.table(
     top_cm = 0, bottom_cm = 200,

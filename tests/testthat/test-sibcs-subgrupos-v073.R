@@ -152,7 +152,7 @@ test_that("OJSso (solodicos) catches profile com PST 6-15% em horizonte sapric",
 })
 
 test_that("OXFte (terricos) asks more than 30 cm of mineral layers within 100 cm", {
-  # v0.9.455 (audit E24): "> 30 cm, dentro de 100 cm" (p. 245); the Ag of
+  # v0.9.457 (audit E24): "> 30 cm, dentro de 100 cm" (p. 245); the Ag of
   # 70 to 105 cm has exactly 30 cm within 100 cm
   pr <- .make_organossolo_subgrupo("OX", fiber_rubbed = 80,
                                        mineral_thickness = 35)

@@ -94,7 +94,7 @@ test_that("espessura_organica: NULL quando soma organico <= 100", {
 # 3. familia_organossolo_lenhosidade
 # ------------------------------------------------------------------
 
-test_that("lenhosidade: 'lenhoso' quando woody 3-15% (v0.9.455, reading R36 a)", {
+test_that("lenhosidade: 'lenhoso' quando woody 3-15% (v0.9.457, reading R36 a)", {
   hz <- data.table::data.table(
     top_cm = c(0, 50),
     bottom_cm = c(50, 100),

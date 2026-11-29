@@ -287,10 +287,10 @@ espodossolo <- function(pedon, max_top_cm = 200) {
   }
   h <- pedon$horizons
   espod_top <- min(h$top_cm[res$layers], na.rm = TRUE)
-  # v0.9.454 (audit E5): "ou de 400 cm, se a soma dos horizontes A e E ou dos
+  # v0.9.457 (audit E5): "ou de 400 cm, se a soma dos horizontes A e E ou dos
   # horizontes histico e E ultrapassar 200 cm" (Cap 3, p. 90; Cap 8, p.
   # 165): with only A, E and histic layers above the B espodico, an E among
-  # them, the limit is 400 cm. Until v0.9.452 the B espodico had to begin
+  # them, the limit is 400 cm. Until v0.9.456 the B espodico had to begin
   # within 200 cm, so the Hiperespessos classes could not be reached.
   limit <- max_top_cm
   if (is.finite(espod_top) && espod_top > max_top_cm) {
@@ -392,7 +392,7 @@ gleissolo <- function(pedon) {
     isTRUE(co$passed) && any(h$top_cm[co$layers] <= 200, na.rm = TRUE),
     isTRUE(li$passed) && any(h$top_cm[li$layers] <= 200, na.rm = TRUE)
   ))
-  # v0.9.454 (audit C19): "ou outro horizonte diagnostico acima do horizonte
+  # v0.9.457 (audit C19): "ou outro horizonte diagnostico acima do horizonte
   # glei" (Cap 4, p. 113). A subsurface diagnostic horizon whose layers lie
   # above the first glei layer, none of them glei, takes the profile out, as
   # the first diagnostic horizon prevails (p. 110 b). Not tested until
@@ -455,10 +455,10 @@ latossolo <- function(pedon, max_top_cm = 200) {
   # thick BC, for instance) makes no Latossolo; a B nitico already excludes
   # the B latossolico.
   bt <- B_textural(pedon)
-  # v0.9.454 (audit C18): only a B textural above the B latossolico takes the
+  # v0.9.457 (audit C18): only a B textural above the B latossolico takes the
   # profile out ("o primeiro horizonte diagnostico de subsuperficie [...]
   # tem prevalencia", p. 110 b); one below it is of no weight at the order.
-  # Until v0.9.452 a B textural anywhere excluded the Latossolos.
+  # Until v0.9.456 a B textural anywhere excluded the Latossolos.
   below_b_textural <- isTRUE(bt$passed) && length(bt$layers) > 0L &&
     min(h$top_cm[bt$layers], na.rm = TRUE) <= lat_top
   # v0.9.249: the same for a B nitico above the B latossolico. Until
@@ -774,7 +774,7 @@ nitossolo <- function(pedon) {
   h <- pedon$horizons
   # Argila >= 35% from surface
   surface_layers <- which(!is.na(h$top_cm) & h$top_cm <= 30)
-  # v0.9.454 (decision G1): a clay not measured in a surface layer leaves the
+  # v0.9.457 (decision G1): a clay not measured in a surface layer leaves the
   # step undecided; it failed. The clay activity of the text ("argila de
   # atividade baixa ou atividade alta desde que conjugada com carater
   # aluminico", p. 114, audit C17) is item (d) of the B nitico since v0.9.452.

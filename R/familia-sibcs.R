@@ -131,7 +131,7 @@ FamilyAttribute <- R6::R6Class("FamilyAttribute",
 }
 
 
-# v0.9.455 (audit F3, F4, reading R33 a): the classes of the texture of a
+# v0.9.457 (audit F3, F4, reading R33 a): the classes of the texture of a
 # part of the profile, and the notation. The silt, when not given, is what
 # the sand and the clay leave.
 .familia_grupo_classe <- function(sand, clay) {
@@ -368,11 +368,11 @@ familia_distribuicao_cascalhos <- function(pedon, max_depth_cm = 200) {
 #'             p 284.
 #' @noRd
 familia_constituicao_esqueletica <- function(pedon, max_depth_cm = 200) {
-  # v0.9.455 (audit F5, reading R31 a, decided by Hugo Rodrigues on 27
+  # v0.9.457 (audit F5, reading R31 a, decided by Hugo Rodrigues on 27
   # November 2026): the material over 2 cm is read from the calhaus of the
   # laboratory (cobbles_stones_wt_pct, a mass, 2 to 20 cm), taken as an
   # estimate of its volume. The gravel (coarse_fragments_pct, 2 mm to 2 cm)
-  # is not material over 2 cm and is not read; until v0.9.455 it was.
+  # is not material over 2 cm and is not read; until v0.9.456 it was.
   h <- .mineral_horizons(pedon$horizons, site = pedon$site)
   if (is.null(h$cobbles_stones_wt_pct))
     h$cobbles_stones_wt_pct <- rep(NA_real_, nrow(h))
@@ -425,7 +425,7 @@ familia_tipo_horizonte_superficial <- function(pedon) {
   pr <- horizonte_A_proeminente(pedon)
   mo <- horizonte_A_moderado(pedon)
   fr <- horizonte_A_fraco(pedon)
-  # v0.9.455 (audit F7, reading R30 a): the A antropico, a surface
+  # v0.9.457 (audit F7, reading R30 a): the A antropico, a surface
   # diagnostic horizon of its own (Cap 2, p. 53), right after the histico
   classe <- if (isTRUE(hi$passed)) "h\u00edstico"
             else if (isTRUE(an$passed)) "antr\u00f3pico"
@@ -441,7 +441,7 @@ familia_tipo_horizonte_superficial <- function(pedon) {
                     pr$missing %||% character(0),
                     mo$missing %||% character(0),
                     fr$missing %||% character(0)))
-  # v0.9.455 (audit F6, decision G2): the A moderado is what is left when the
+  # v0.9.457 (audit F6, decision G2): the A moderado is what is left when the
   # other types fail; where the surface horizon has no carbon, no V or no
   # moist colour they could not be told, and the type is undecided
   if (identical(classe, "moderado")) {
@@ -664,36 +664,36 @@ classify_sibcs_familia <- function(pedon,
                                             andico = FALSE)
 
   nome <- if (is.null(nome_superior)) "" else paste(nome_superior, collapse = " ")
-  # v0.9.455 (audit F9, F11; decision of 0.9.297): the base saturation and
+  # v0.9.457 (audit F9, F11; decision of 0.9.297): the base saturation and
   # the "alico" are left out where the class itself already says them, read
   # on its name (below), and in the Chernossolos and Luvissolos, whose order
-  # asks the high V (Cap 3, pp. 90, 95). Until v0.9.455 they were also left
+  # asks the high V (Cap 3, pp. 90, 95). Until v0.9.456 they were also left
   # out by order, in most orders.
   cfg$skip_sat_bases <- ordem_code %in% c("M", "T")
   cfg$skip_alico <- FALSE
-  # v0.9.455 (audit F2): the subgrupamento of the arenicos and espessarenicos
+  # v0.9.457 (audit F2): the subgrupamento of the arenicos and espessarenicos
   # of the Argissolos, Luvissolos, Planossolos and Plintossolos, read on the
-  # name; until v0.9.455 on the end of the code, which half of them missed
+  # name; until v0.9.456 on the end of the code, which half of them missed
   if (ordem_code %in% c("P", "T", "S", "F") &&
         grepl("ar(\u00ea|e)nicos|espessar(\u00ea|e)nicos", nome, ignore.case = TRUE))
     cfg$use_subgrupamento <- TRUE
   if (!is.null(sg_code) && grepl("(Ar|Ea)$", sg_code)) {
     cfg$use_subgrupamento <- TRUE
   }
-  # v0.9.455 (audit F1, reading R34 a): the textural group is for every class
+  # v0.9.457 (audit F1, reading R34 a): the textural group is for every class
   # "a excecao dos Neossolos Quartzarenicos" (p. 282); they take the
   # subgrupamento
   if (grepl("Quartzar(\u00ea|e)nicos", nome, ignore.case = TRUE))
     cfg$use_subgrupamento <- TRUE
-  # v0.9.455 (audit F16, F17): among the Neossolos only the Litolicos and the
+  # v0.9.457 (audit F16, F17): among the Neossolos only the Litolicos and the
   # Regoliticos take the iron oxides (p. 287)
   if (ordem_code == "R" &&
         !grepl("Lit(\u00f3|o)licos|Regol(\u00ed|i)ticos", nome, ignore.case = TRUE))
     cfg$skip_oxidos_ferro <- TRUE
-  # v0.9.455 (audit F18): nor where the great group already says them
+  # v0.9.457 (audit F18): nor where the great group already says them
   if (grepl("f(\u00e9|e)rricos", nome, ignore.case = TRUE))
     cfg$skip_oxidos_ferro <- TRUE
-  # v0.9.455 (audit F20): the andico for the Cambissolos Histicos and the
+  # v0.9.457 (audit F20): the andico for the Cambissolos Histicos and the
   # Organossolos Folicos only (p. 287)
   if (!grepl("Cambissolos H(\u00ed|i)sticos|Organossolos F(\u00f3|o)licos", nome,
              ignore.case = TRUE))
@@ -723,7 +723,7 @@ classify_sibcs_familia <- function(pedon,
       familia_constituicao_esqueletica(pedon, max_depth_cm = max_depth_cm)
   }
 
-  # v0.9.455 (audit F23): the concretions, with the prefix of their depth
+  # v0.9.457 (audit F23): the concretions, with the prefix of their depth
   # ("endoconcrecionario", p. 81), where the class does not say them
   if (!grepl("concrecion|petroplint|P(\u00e9|e)tricos", nome, ignore.case = TRUE)) {
     out$concrecionario <- familia_concrecionario(pedon)
@@ -733,7 +733,7 @@ classify_sibcs_familia <- function(pedon,
   if (!isTRUE(cfg$skip_tipo_A)) {
     out$tipo_horizonte_superficial <-
       familia_tipo_horizonte_superficial(pedon)
-    # v0.9.455 (audit F8): "exceto para as que ja os consideram em nivel
+    # v0.9.457 (audit F8): "exceto para as que ja os consideram em nivel
     # categorico mais elevado" (p. 284): a type the name already says
     v <- out$tipo_horizonte_superficial$value
     if (!is.null(v) &&
@@ -749,7 +749,7 @@ classify_sibcs_familia <- function(pedon,
   # that already says Aluminicos takes no "alico" (Hugo's decision,
   # 2026-10-28). Until then Gleissolos Haplicos Ta Eutroficos repeated
   # "eutrofico".
-  # v0.9.455: the Eutroferricos, Distroferricos, Eutrocoesos and Distrocoesos
+  # v0.9.457: the Eutroferricos, Distroferricos, Eutrocoesos and Distrocoesos
   # say it too
   if (grepl("(eutr|distr)(\u00f3|o)", nome, ignore.case = TRUE)) {
     cfg$skip_sat_bases <- TRUE
@@ -789,7 +789,7 @@ classify_sibcs_familia <- function(pedon,
 
   # Dimensao 11 (v0.7.14.C): teor de oxidos de ferro
   if (!isTRUE(cfg$skip_oxidos_ferro)) {
-    # v0.9.455 (audit F19): the Nitossolos are ferricos from 150 g/kg (p. 42)
+    # v0.9.457 (audit F19): the Nitossolos are ferricos from 150 g/kg (p. 42)
     out$oxidos_ferro <- familia_oxidos_ferro(
       pedon, min_ferrico_pct = if (ordem_code == "N") 15 else 18)
   }
@@ -816,7 +816,7 @@ classify_sibcs_familia <- function(pedon,
 
 # ---- v0.7.14.B: prefixos epi/meso/endo + saturacoes ----------------------
 
-#' Familia: concrecoes (Cap 18, p 81, 284-285; v0.9.455, audit F23)
+#' Familia: concrecoes (Cap 18, p 81, 284-285; v0.9.457, audit F23)
 #'
 #' The petroplinthite of the caracter or the horizonte concrecionario, with
 #' the prefix of the depth where it begins: "epiconcrecionario",
@@ -907,10 +907,10 @@ familia_prefixo_profundidade <- function(diag, horizons) {
 #' @noRd
 familia_saturacao_bases <- function(pedon, max_depth_cm = 150,
                                        threshold = 50) {
-  # v0.9.455 (audit F10, reading R36 a): V is taken in the subsurface
+  # v0.9.457 (audit F10, reading R36 a): V is taken in the subsurface
   # diagnostic horizon, B or C (Cap 1, p. 31): the B layers (BC out), or the C
   # with no B; no prefix epi-, meso-, endo- until "quando pertinente" has a
-  # reading. Until v0.9.455 every horizon within 150 cm, the A included.
+  # reading. Until v0.9.456 every horizon within 150 cm, the A included.
   h <- pedon$horizons
   dm <- .desg_master(h$designation, site = pedon$site)
   b <- !is.na(dm) & grepl("^B", dm) & !grepl("^B/?C", dm)
@@ -966,8 +966,8 @@ familia_saturacao_aluminio <- function(pedon,
                                           min_al_sat = 50,
                                           min_al_cmol = 0.5) {
   h <- pedon$horizons
-  # v0.9.455 (audit F12, reading R32 a): any mineral layer, the A included,
-  # whose depth gives the prefix ("epialico"); until v0.9.455 the B and C
+  # v0.9.457 (audit F12, reading R32 a): any mineral layer, the A included,
+  # whose depth gives the prefix ("epialico"); until v0.9.456 the B and C
   dm <- .desg_master(h$designation, site = pedon$site)
   layers_b <- which(is.na(dm) | !grepl("^(R|H|O)", dm))
   if (length(layers_b) == 0L) {
@@ -1223,7 +1223,7 @@ familia_mineralogia_argila_geral <- function(pedon,
     ))
   }
 
-  # v0.9.455 (audit F22): the text has only the Ki/Kr classes (p. 286),
+  # v0.9.457 (audit F22): the text has only the Ki/Kr classes (p. 286),
   # for the Latossolos and, with data, the Argissolos, Cambissolos and
   # Plintossolos; the "esmectitica" (T >= 27) and "mista" of v0.7.14 are not
   # in it. The activity is still reported in the evidence.
@@ -1267,12 +1267,12 @@ familia_mineralogia_argila_geral <- function(pedon,
 #' @references Embrapa (2018), SiBCS 5a ed., Cap 18, p 287.
 #' @noRd
 familia_atividade_argila <- function(pedon, max_depth_cm = 200) {
-  # v0.9.455 (audit F13, F14): "na maior parte do horizonte B (inclusive BA)
+  # v0.9.457 (audit F13, F14): "na maior parte do horizonte B (inclusive BA)
   # ou no horizonte C (inclusive CA), quando nao existe B, dentro da secao de
   # controle" and "nao e utilizado para solos de classes de textura areia e
   # areia franca" (p. 287): the B layers (BC out), or the C with no B, the
   # ratio of their thickness-weighted CEC and clay; not applied when their
-  # texture is areia or areia franca. Until v0.9.455 every horizon within
+  # texture is areia or areia franca. Until v0.9.456 every horizon within
   # 150 cm, the A included, and a clay under 1.5 % was the only exclusion.
   h <- pedon$horizons
   dm <- .desg_master(h$designation, site = pedon$site)
@@ -1357,7 +1357,7 @@ familia_atividade_argila <- function(pedon, max_depth_cm = 200) {
 familia_oxidos_ferro <- function(pedon, max_depth_cm = 150, min_ferrico_pct = 18) {
   h <- pedon$horizons
   b_layers <- which(!is.na(h$designation) & grepl("^B", .desg_master(h$designation, site = pedon$site)))
-  # v0.9.455 (audit F16): the Neossolos Litolicos and Regoliticos, which take
+  # v0.9.457 (audit F16): the Neossolos Litolicos and Regoliticos, which take
   # the iron oxides (p. 287), have no B; their horizons are read
   if (length(b_layers) == 0L && any(!is.na(h$fe2o3_sulfuric_pct)))
     b_layers <- which(!is.na(h$fe2o3_sulfuric_pct))
@@ -1456,7 +1456,7 @@ familia_andico <- function(pedon, max_db = 0.9, min_pret = 85,
 # H/O (horizontes organicos no SiBCS Cap 14).
 .organic_layers <- function(h, site = NULL) {
   is_org <- !is.na(h$designation) & grepl("^[HO]", .desg_master(h$designation, site = site))
-  # v0.9.455 (audit F21): organic material is defined by its carbon, 80 g/kg
+  # v0.9.457 (audit F21): organic material is defined by its carbon, 80 g/kg
   # or more (Cap 1); a layer with that carbon is organic whatever its
   # designation
   if (!is.null(h$oc_pct)) is_org <- is_org | (!is.na(h$oc_pct) & h$oc_pct >= 8)
@@ -1574,7 +1574,7 @@ familia_organossolo_espessura <- function(pedon, min_cm = 100) {
       reference = "Embrapa (2018), SiBCS 5a ed., Cap 18, p 287"
     ))
   }
-  # v0.9.455 (audit F21): "mais de 100 cm de material organico a partir da
+  # v0.9.457 (audit F21): "mais de 100 cm de material organico a partir da
   # sua superficie" (p. 288): the organic layers continuous from the top
   oo <- order(h$top_cm); thk <- 0
   for (j in oo) {
@@ -1630,8 +1630,8 @@ familia_organossolo_lenhosidade <- function(pedon) {
     ))
   }
   max_wf <- max(wf, na.rm = TRUE)
-  # v0.9.455 (reading R36 a): the classes of the stoniness (Santos et al.,
-  # 2015), 3-15, 15-50 and 50-90 %; until v0.9.455 10, 30 and 50 %
+  # v0.9.457 (reading R36 a): the classes of the stoniness (Santos et al.,
+  # 2015), 3-15, 15-50 and 50-90 %; until v0.9.456 10, 30 and 50 %
   classe <- if (max_wf >= 50) "extremamente_lenhoso"
             else if (max_wf >= 15) "muito_lenhoso"
             else if (max_wf >= 3) "lenhoso"
@@ -1680,7 +1680,7 @@ familia_organossolo_lenhosidade <- function(pedon) {
 
 # The book's term for one value of one dimension.
 .familia_termo <- function(dimensao, valor) {
-  # v0.9.455: a binary notation ("media/argilosa") is written part by part
+  # v0.9.457: a binary notation ("media/argilosa") is written part by part
   if (grepl("/", valor, fixed = TRUE))
     return(paste(vapply(strsplit(valor, "/", fixed = TRUE)[[1]],
                         function(x) .familia_termo(dimensao, x), ""), collapse = "/"))

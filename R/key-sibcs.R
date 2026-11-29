@@ -191,7 +191,7 @@ run_sibcs_subgrupo <- function(pedon, gg_code, rules = NULL) {
 
 # The classes assigned at each level whose test passed by an inference
 # (a diagnostic result with evidence$inferred TRUE), named by code, each with
-# the inference it made (v0.9.454).
+# the inference it made (v0.9.457).
 .sibcs_inferred_classes <- function(level_traces, level_assigned) {
   out <- list()
   for (lv in names(level_assigned)) {
@@ -259,7 +259,7 @@ run_sibcs_subgrupo <- function(pedon, gg_code, rules = NULL) {
 #' classificado]", grade C at most), or is "[Nao classificado no SiBCS]"
 #' when every order failed; \code{rsg_or_order} is then \code{NA}.
 #'
-#' Since v0.9.454 (audit C12, reading R2 a) a class whose test passed by an
+#' Since v0.9.457 (audit C12, reading R2 a) a class whose test passed by an
 #' inference the text does not make, a diagnostic with
 #' \code{evidence$inferred = TRUE} (the Neossolos Litolicos of a description
 #' that stops at 50 cm or less with no B horizon), also has the grade C at
@@ -444,7 +444,7 @@ classify_sibcs <- function(pedon,
       "residual order (the Argissolos ask for a B textural, p. 114). See ",
       "$trace$ordens for the test that failed in each."))
   }
-  # v0.9.454 (audit C12, reading R2 a): a class whose test passed by an
+  # v0.9.457 (audit C12, reading R2 a): a class whose test passed by an
   # inference the text does not make (the Neossolos Litolicos of a
   # description that stops at 50 cm with no B) holds only as that
   # inference, so the grade falls to C, as past an undecided test.

@@ -308,7 +308,7 @@ argissolo_vermelho_amarelo <- function(pedon) {
 # text: material deposited under free drainage, saturated for less than 30
 # consecutive days in the rainy season (Cap 2, p. 49). TRUE when the histic
 # horizon passes with an O layer, NA when it is undecided and an O layer is
-# there, FALSE otherwise (v0.9.454).
+# there, FALSE otherwise (v0.9.457).
 .sibcs_o_histico <- function(pedon) {
   hh <- horizonte_histico(pedon)
   h <- pedon$horizons
@@ -323,8 +323,8 @@ argissolo_vermelho_amarelo <- function(pedon) {
 }
 
 #' Cambissolos Histicos (Cap 6, p. 139): horizonte O histico sem atender aos
-#' criterios de espessura para Organossolos. Since v0.9.454 (audit C20) the
-#' histic horizon is an O, as the text asks; until v0.9.452 an H passed too.
+#' criterios de espessura para Organossolos. Since v0.9.457 (audit C20) the
+#' histic horizon is an O, as the text asks; until v0.9.456 an H passed too.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 cambissolo_histico <- function(pedon) {
@@ -387,9 +387,9 @@ cambissolo_haplico <- function(pedon) {
 #' carbonatico coinciding with the A chernozemico and/or with the C horizon,
 #' a Bi under 10 cm between the two admitted; or (b) a lithic contact, the A
 #' chernozemico holding 150 g/kg of calcium carbonate equivalent or more.
-#' Since v0.9.454 (audit C20) the carbonate is read where the text places it,
+#' Since v0.9.457 (audit C20) the carbonate is read where the text places it,
 #' in the layers of the A chernozemico or of the C, with no B layer of 10 cm
-#' or more in the profile, and path (b) is tested. Until v0.9.452 a carbonate
+#' or more in the profile, and path (b) is tested. Until v0.9.456 a carbonate
 #' anywhere passed. A CaCO3 not determined is no carbonate (Hugo Rodrigues,
 #' 27 November 2026).
 #' @param pedon A \code{\link{PedonRecord}}.
@@ -479,12 +479,12 @@ chernossolo_haplico <- function(pedon) {
 # 4. ESPODOSSOLOS (Cap 8) -- 3 subordens
 # ============================================================
 
-# Since v0.9.454 (audit C14) the subordens read the suffixes of the B
+# Since v0.9.457 (audit C14) the subordens read the suffixes of the B
 # designations as the text names them: Bh and/or Bhm for the Humiluvicos,
 # Bs and/or Bsm for the Ferriluvicos, "principalmente, de modo isolado ou
 # sobrepostos a outros tipos de horizontes (espodicos ou nao espodicos)"
 # (p. 165), so a Bh over a Bs is a Humiluvico. The number of a sub-horizon
-# and of a discontinuity is left out (Bh1, B2h, B21h, 2Bh). Until v0.9.452
+# and of a discontinuity is left out (Bh1, B2h, B21h, 2Bh). Until v0.9.456
 # the patterns ^Bh\b and ^Bs\b missed Bh1, Bhm, Bsm, B2h and B21h, and the
 # Humiluvicos asked for no Bs anywhere.
 
@@ -692,14 +692,14 @@ luvissolo_haplico <- function(pedon) {
 #' Neossolos Litolicos (Cap 12, p. 219): contato litico ou litico
 #' fragmentario dentro de 50 cm a partir da superficie.
 #'
-#' Since v0.9.454 (audit C11) the contact is the one within 50 cm, as
+#' Since v0.9.457 (audit C11) the contact is the one within 50 cm, as
 #' \code{contato_litico()} and \code{contato_litico_fragmentario()} read it
-#' with \code{max_depth_cm = 50}. Until v0.9.452 any contact passed once a
+#' with \code{max_depth_cm = 50}. Until v0.9.456 any contact passed once a
 #' layer began within 50 cm, which is every profile.
 #'
 #' A profile that ends at 50 cm or less with no B horizon described is taken
 #' to rest on the rock (v0.9.29), as the surveys often stop the description
-#' at the contact without a layer for it. Since v0.9.454 (audit C12, reading
+#' at the contact without a layer for it. Since v0.9.457 (audit C12, reading
 #' R2 a, decided by Hugo Rodrigues on 27 November 2026) this is a documented
 #' inference: the result carries \code{evidence$inferred = TRUE}, and a name
 #' reached through it has the evidence grade C at most, as a name reached
@@ -772,14 +772,14 @@ neossolo_fluvico <- function(pedon) {
 #' or more of the volume of the C or Cr, within 150 cm, made of fragments of
 #' semi-weathered rock, saprolite or pseudomorphs of the rock.
 #'
-#' Since v0.9.454 (audit C10, reading R1 a, decided by Hugo Rodrigues on 27
+#' Since v0.9.457 (audit C10, reading R1 a, decided by Hugo Rodrigues on 27
 #' November 2026) the two requirements are tested. Item (b) is read from the
 #' coarse fragments (\code{coarse_fragments_pct}) of the C and Cr layers that
 #' begin within 150 cm. Item (a) is undecided: the data model has no
 #' weatherable minerals in the total sand (\code{weatherable_minerals_pct}
 #' is the 20-200 um fraction of the Oxisols), so a profile without the
 #' fragments of item (b) is a Regolitico only if those minerals are there,
-#' which the data do not say. Until v0.9.452 the class was the catch-all of
+#' which the data do not say. Until v0.9.456 the class was the catch-all of
 #' the Neossolos and the last of the list.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
@@ -813,11 +813,11 @@ neossolo_regolitico <- function(pedon) {
 #'
 #' "Outros solos" with no lithic contact within 50 cm, an A-C sequence and
 #' the texture areia or areia franca in every horizon down to 150 cm or to a
-#' lithic contact. Since v0.9.454 (audit C13) the texture is the class of
+#' lithic contact. Since v0.9.457 (audit C13) the texture is the class of
 #' the text, finer than francoarenosa (silt plus twice the clay below 30 \%,
 #' \code{.francoarenosa_or_finer()}), in each layer above 150 cm and above
 #' the rock; a layer whose texture is not measured leaves the test
-#' undecided. Until v0.9.452 sand of 70 \% or more with clay below 20 \% was
+#' undecided. Until v0.9.456 sand of 70 \% or more with clay below 20 \% was
 #' enough, which admits the francoarenosa, and a layer with no texture was
 #' left out. The 95 \% of quartz, chalcedony and opal of the sands is not
 #' tested (no mineralogy of the sands in the data model). The class keys
@@ -909,9 +909,9 @@ organossolo_tiomorfico <- function(pedon) {
 #' Organossolos Folicos (Cap 14, p. 243): saturados com agua no maximo por
 #' 30 dias consecutivos por ano e com horizonte O histico. The O histico is
 #' that saturation (Cap 2, p. 49: an O is deposited under free drainage,
-#' saturated for less than 30 consecutive days), so since v0.9.454 (audit
+#' saturated for less than 30 consecutive days), so since v0.9.457 (audit
 #' C20) the class is the horizonte histico read in an O layer, the
-#' designation that records the drainage. Until v0.9.452 any O layer passed,
+#' designation that records the drainage. Until v0.9.456 any O layer passed,
 #' histic or not.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
@@ -949,7 +949,7 @@ organossolo_haplico <- function(pedon) {
 #' Horizonte planico and (a) the carater sodico immediately below an A or E
 #' horizon, within 200 cm; or (b) the carater sodico in one or more horizons
 #' within 150 cm, the upper part of the B having exchangeable Mg + Na above
-#' Ca + H. Since v0.9.454 (audit C20) the two paths are tested: (a) in the
+#' Ca + H. Since v0.9.457 (audit C20) the two paths are tested: (a) in the
 #' first layer of the B planico, the layer below the A or E; (b) in the
 #' layers that begin within 150 cm, with the cations of the first layer of
 #' the B planico, the H+ as the CEC at pH 7 less the bases and the Al. Until
@@ -1031,9 +1031,9 @@ plintossolo_petrico <- function(pedon) {
 }
 
 #' Plintossolos Argiluvicos (Cap 16, p. 261): horizonte plintico e horizonte
-#' B textural ou carater argiluvico. Since v0.9.454 (audit C20) the carater
+#' B textural ou carater argiluvico. Since v0.9.457 (audit C20) the carater
 #' argiluvico is tested with the B textural, and the result is three-valued;
-#' until v0.9.452 only the B textural was read, with isTRUE().
+#' until v0.9.456 only the B textural was read, with isTRUE().
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 plintossolo_argiluvico <- function(pedon) {
@@ -1072,8 +1072,8 @@ plintossolo_haplico <- function(pedon) {
 #'
 #' Horizonte glei within the first 50 cm, or between 50 and 100 cm when the
 #' horizons above it have greyish colours in the greater part. Since
-#' v0.9.454 (audit C20) the depth is tested and the carater redoxico, which
-#' the text does not name, is not read; until v0.9.452 a glei anywhere or a
+#' v0.9.457 (audit C20) the depth is tested and the carater redoxico, which
+#' the text does not name, is not read; until v0.9.456 a glei anywhere or a
 #' redoxico passed. The greyish colours are those the text gives the
 #' Argissolos Acinzentados (p. 116): hue 7.5YR or yellower, value 5 or more
 #' and chroma under 4, moist, in the maior parte of the thickness above the
@@ -1119,8 +1119,8 @@ vertissolo_hidromorfico <- function(pedon) {
 
 #' Vertissolos Ebanicos (Cap 17, p. 273): carater ebanico na maior parte dos
 #' horizontes B e/ou C (inclusive BA ou CA) dentro de 100 cm da superficie.
-#' Since v0.9.454 (audit C20) the section is that of the text,
-#' \code{carater_ebanico(section = "b_and_c")}; until v0.9.452 it was the
+#' Since v0.9.457 (audit C20) the section is that of the text,
+#' \code{carater_ebanico(section = "b_and_c")}; until v0.9.456 it was the
 #' first 100 cm of the B of the Chernossolos Ebanicos.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd

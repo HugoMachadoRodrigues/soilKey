@@ -305,7 +305,7 @@ subordens:
       tests:
         all_of:
           - neossolo_regolitico: {}
-      notes: "v0.9.454 (audit C10, R1 a): the third class of the key, with its requirements (a) or (b); no longer the catch-all."
+      notes: "v0.9.457 (audit C10, R1 a): the third class of the key, with its requirements (a) or (b); no longer the catch-all."
     - code: "RQ"
       name: "Neossolos Quartzarênicos"
       tests:

@@ -208,7 +208,7 @@ test_that("motor: ordem G inclui saturacao_bases e saturacao_aluminio", {
   expect_equal(out$saturacao_bases$value, "distrófico")
 })
 
-test_that("motor: the name, not the order, leaves out V and alico (v0.9.455, audit F9, F11)", {
+test_that("motor: the name, not the order, leaves out V and alico (v0.9.457, audit F9, F11)", {
   hz <- data.table::data.table(
     top_cm = c(0, 30),
     bottom_cm = c(30, 200),
