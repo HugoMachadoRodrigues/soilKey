@@ -1,0 +1,44 @@
+Scenario Z8: overall 59.4% | decidable pedons 73.0% (n=21733) | undecided 4993
+
+== mollisols (n=7368, recall 48%)
+   errors:    correct 3539 | ref_undecided_missing 2496 | ref_failed_criteria 1026 | preempted_by_Aridisols 197 | preempted_by_Vertisols 74 | preempted_by_Ultisols 12 | preempted_by_Andisols 10 | preempted_by_Oxisols 9 | preempted_by_Spodosols 5 
+   predicted: alfisols 1519 | inceptisols 1322 | entisols 681 | aridisols 197 | vertisols 74 | ultisols 12 | andisols 10 | oxisols 9 | spodosols 5 
+   missing:   bs_pct 1863 | oc_pct 1722 | caco3_pct 1678 | rupture_resistance 914 | munsell_chroma_moist 761 | munsell_value_moist 739 
+== alfisols (n=6421, recall 77%)
+   errors:    correct 4923 | preempted_by_Ultisols 357 | ref_failed_criteria 320 | ref_undecided_missing 294 | preempted_by_Aridisols 249 | preempted_by_Mollisols 209 | preempted_by_Spodosols 35 | preempted_by_Vertisols 20 | preempted_by_Oxisols 10 | preempted_by_Andisols 4 
+   predicted: ultisols 357 | inceptisols 323 | entisols 291 | aridisols 249 | mollisols 209 | spodosols 35 | vertisols 20 | oxisols 10 | andisols 4 
+   missing:   clay_films_amount 177 | clay_pct 176 | cec_cmol 55 | sand_pct 23 | silt_pct 23 | boundary_distinctness 4 
+== inceptisols (n=3246, recall 57%)
+   errors:    correct 1854 | ref_undecided_missing 631 | preempted_by_Alfisols 259 | preempted_by_Mollisols 176 | preempted_by_Aridisols 118 | preempted_by_Ultisols 71 | preempted_by_Andisols 62 | preempted_by_Spodosols 31 | preempted_by_Vertisols 16 | ref_failed_criteria 11 | preempted_by_Histosols 9 | preempted_by_Oxisols 8 
+   predicted: entisols 642 | alfisols 259 | mollisols 176 | aridisols 118 | ultisols 71 | andisols 62 | spodosols 31 | vertisols 16 | histosols 9 | oxisols 8 
+   missing:   ec_dS_m 584 | caco3_pct 575 | munsell_chroma_moist 256 | munsell_value_moist 254 | munsell_hue_moist 232 | clay_pct 190 
+== ultisols (n=3007, recall 58%)
+   errors:    correct 1732 | ref_failed_criteria 750 | ref_undecided_missing 487 | preempted_by_Oxisols 28 | preempted_by_Andisols 4 | preempted_by_Spodosols 3 | preempted_by_Vertisols 2 | preempted_by_Histosols 1 
+   predicted: alfisols 761 | entisols 267 | inceptisols 186 | oxisols 28 | mollisols 23 | andisols 4 | spodosols 3 | vertisols 2 | histosols 1 
+   missing:   bs_pct 443 | clay_pct 146 | clay_films_amount 43 | cec_cmol 12 | sand_pct 5 | silt_pct 5 
+== entisols (n=2498, recall 68%)
+   errors:    correct 1706 | preempted_by_Inceptisols 359 | preempted_by_Aridisols 202 | preempted_by_Alfisols 120 | preempted_by_Mollisols 70 | preempted_by_Ultisols 14 | preempted_by_Histosols 11 | preempted_by_Oxisols 6 | preempted_by_Spodosols 5 | preempted_by_Vertisols 2 | preempted_by_Andisols 2 | preempted_by_Gelisols 1 
+   predicted: inceptisols 359 | aridisols 202 | alfisols 120 | mollisols 70 | ultisols 14 | histosols 11 | oxisols 6 | spodosols 5 | vertisols 2 | andisols 2 | gelisols 1 
+== aridisols (n=1683, recall 66%)
+   errors:    correct 1119 | ref_undecided_missing 368 | ref_failed_criteria 180 | preempted_by_Oxisols 12 | preempted_by_Vertisols 4 
+   predicted: alfisols 218 | entisols 168 | inceptisols 123 | mollisols 39 | oxisols 12 | vertisols 4 
+   missing:   water_saturation_days 330 | ec_dS_m 290 | ph_h2o 206 | caco3_pct 203 | clay_films_amount 150 | oc_pct 149 
+== spodosols (n=1197, recall 35%)
+   errors:    ref_undecided_missing 468 | correct 413 | ref_failed_criteria 312 | preempted_by_Histosols 4 
+   predicted: entisols 341 | inceptisols 215 | alfisols 133 | ultisols 76 | mollisols 8 | andisols 7 | histosols 4 
+   missing:   odoe 403 | al_ox_pct 387 | fe_ox_pct 387 | phosphate_retention_pct 364 | bulk_density_g_cm3 364 | munsell_chroma_moist 254 
+== vertisols (n=507, recall 49%)
+   errors:    correct 248 | ref_failed_criteria 244 | ref_undecided_missing 13 | preempted_by_Oxisols 2 
+   predicted: mollisols 85 | inceptisols 80 | alfisols 34 | entisols 32 | aridisols 26 | oxisols 2 
+   missing:   clay_pct 11 | structure_type 2 
+== andisols (n=476, recall 30%)
+   errors:    ref_failed_criteria 183 | correct 145 | ref_undecided_missing 142 | preempted_by_Spodosols 6 
+   predicted: inceptisols 191 | alfisols 45 | entisols 43 | mollisols 33 | ultisols 10 | spodosols 6 | aridisols 3 
+   missing:   volcanic_glass_pct 137 | bulk_density_g_cm3 52 | phosphate_retention_pct 28 | ph_naf 22 | al_ox_pct 17 | fe_ox_pct 17 
+== histosols (n=320, recall 57%)
+   errors:    correct 183 | ref_undecided_missing 94 | ref_failed_criteria 43 
+   predicted: entisols 100 | inceptisols 20 | alfisols 10 | mollisols 5 | spodosols 2 
+   missing:   water_saturation_days 93 | volcanic_glass_pct 90 | phosphate_retention_pct 88 | al_ox_pct 88 | fe_ox_pct 88 | particles_002_2mm_pct 74 
+== gelisols (n=3, recall 0%)
+   errors:    ref_failed_criteria 3 
+   predicted: entisols 3 
