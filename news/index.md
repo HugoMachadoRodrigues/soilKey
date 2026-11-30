@@ -1,5 +1,15 @@
 # Changelog
 
+## soilKey 0.9.462
+
+The KSSL key-ceiling benchmark (`inst/benchmarks/kssl_key_ceiling/`)
+gains scenario Z10: Z9 plus the dry Munsell hue taken as the moist one
+where it is not recorded. No package code changes.
+
+- No test of the USDA key reads the dry hue: Z10 gives the same result
+  as Z9 for every pedon (59.4 % of the orders, 20.8 % of the great
+  groups).
+
 ## soilKey 0.9.461
 
 The KSSL key-ceiling benchmark (`inst/benchmarks/kssl_key_ceiling/`)
