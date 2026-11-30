@@ -49,28 +49,28 @@ No-information rate (majority order): 27.6 %.
 | Scenario | Order accuracy | Kappa | Suborder | Great group |
 |---|---|---|---|---|
 | A lab only | 35.9 % | 0.24 | 16.2 % | 9.2 % |
-| C + morphology | 56.5 % | 0.47 | 22.9 % | 14.6 % |
-| F + recorded regimes (oracle) | 61.3 % | 0.53 | 43.3 % | 28.9 % |
-| H + PRISM regimes (Hargreaves) | 60.0 % | 0.52 | 35.6 % | 23.0 % |
+| C + morphology | 56.5 % | 0.47 | 22.9 % | 15.2 % |
+| F + recorded regimes (oracle) | 61.3 % | 0.53 | 43.3 % | 29.4 % |
+| H + PRISM regimes (Hargreaves) | 60.0 % | 0.52 | 35.6 % | 23.5 % |
 | S SOLUS properties | 9.9 % | 0.00 | 5.2 % | 2.4 % |
 | T S at SOLUS slices | 9.9 % | 0.00 | 5.1 % | 2.3 % |
 | U S + designations | 31.3 % | 0.18 | 19.8 % | 12.6 % |
 | V S + base saturation + colour | 10.5 % | 0.01 | 5.7 % | 2.5 % |
 | W V + structure (consistence empty) | 26.7 % | 0.15 | 11.2 % | 4.6 % |
-| X W + clay films | 43.4 % | 0.32 | 23.2 % | 14.3 % |
-| Y X + exchangeable Na + designations | 54.0 % | 0.45 | 31.9 % | 19.9 % |
-| Z Y + slickensides, oxalate, BS by sum | 56.3 % | 0.48 | 33.5 % | 20.9 % |
-| Z2 Z + phosphate retention + volcanic glass | 56.5 % | 0.48 | 33.6 % | 20.9 % |
-| Z3 Z2 + pH NaF + field-moist bulk density | 56.6 % | 0.48 | 33.6 % | 20.9 % |
-| Z4 Z3 + 0.02-2 mm fraction | 56.6 % | 0.48 | 33.6 % | 20.9 % |
-| Z5 Z4 + NASIS rupture resistance | 56.7 % | 0.48 | 33.6 % | 20.9 % |
-| Z6 Z5 + NASIS effervescence + estimated OC | 56.8 % | 0.48 | 33.7 % | 20.9 % |
-| Z7 Z6 + BS by sum as lower bound | 57.0 % | 0.48 | 33.7 % | 21.0 % |
-| Z8 Z7 + dry value estimated from moist | 59.4 % | 0.51 | 35.1 % | 21.9 % |
-| Z9 Z8 + dry chroma estimated from moist | 59.4 % | 0.51 | 35.2 % | 20.8 % |
-| Z10 Z9 + dry hue taken as moist | 59.4 % | 0.51 | 35.2 % | 20.8 % |
-| Z11 Z10 + NASIS field texture class | 59.8 % | 0.52 | 35.5 % | 21.1 % |
-| Z12 Z11 + NASIS field clay estimate | 59.9 % | 0.52 | 35.6 % | 21.1 % |
+| X W + clay films | 43.4 % | 0.32 | 23.2 % | 14.7 % |
+| Y X + exchangeable Na + designations | 54.0 % | 0.45 | 31.9 % | 20.4 % |
+| Z Y + slickensides, oxalate, BS by sum | 56.3 % | 0.48 | 33.5 % | 21.3 % |
+| Z2 Z + phosphate retention + volcanic glass | 56.5 % | 0.48 | 33.6 % | 21.4 % |
+| Z3 Z2 + pH NaF + field-moist bulk density | 56.6 % | 0.48 | 33.6 % | 21.4 % |
+| Z4 Z3 + 0.02-2 mm fraction | 56.6 % | 0.48 | 33.6 % | 21.4 % |
+| Z5 Z4 + NASIS rupture resistance | 56.7 % | 0.48 | 33.6 % | 21.4 % |
+| Z6 Z5 + NASIS effervescence + estimated OC | 56.8 % | 0.48 | 33.7 % | 21.4 % |
+| Z7 Z6 + BS by sum as lower bound | 57.0 % | 0.48 | 33.7 % | 21.5 % |
+| Z8 Z7 + dry value estimated from moist | 59.4 % | 0.51 | 35.1 % | 22.4 % |
+| Z9 Z8 + dry chroma estimated from moist | 59.4 % | 0.51 | 35.2 % | 22.4 % |
+| Z10 Z9 + dry hue taken as moist | 59.4 % | 0.51 | 35.2 % | 22.4 % |
+| Z11 Z10 + NASIS field texture class | 59.8 % | 0.52 | 35.5 % | 22.7 % |
+| Z12 Z11 + NASIS field clay estimate | 59.9 % | 0.52 | 35.6 % | 22.7 % |
 
 With SOLUS properties alone the key falls below the no-information rate:
 82 % of the pedons leave their true order undecided, and the key keys out
@@ -197,17 +197,17 @@ base saturation (1,863), organic carbon (1,722) and CaCO3 (1,678) do.
 Z9 estimates the dry Munsell chroma from the moist one (equal to it; 1
 where the moist chroma is 0). The order key barely reads it: the USDA albic
 materials read the dry chroma only where the moist one is missing. Four
-pedons change order, three to the right one. The great groups lose: 1,270
-pedons change great group, 44 to the right one and 352 away from it (21.9
-to 20.8 %). 820 Hapludalfs become Glossudalfs, and Epiaqualfs and
-Endoaqualfs become Albaqualfs and Glossaqualfs (350). The cause is in the
-package, not in the estimate: the soilKey glossic test
-(`glossic_subgroup_usda()`, for Glossudalfs, Glossaqualfs and
-Glossocryalfs) is a proxy that takes the WRB albic horizon (claric colours,
-dry and moist) at or above the top of the argillic horizon. Any pale E over
-a Bt passes it once the dry chroma is known, while the glossic horizon of
-Soil Taxonomy needs albic materials that tongue into the argillic. In Z8
-the missing dry chroma made that test fail, which hid the problem.
+pedons change order, three to the right one. 235 pedons change great group, 28 to
+the right one and 38 away from it, nearly all of them to Albaqualfs and
+Albaquults (Epiaqualfs 98, Endoaqualfs 82).
+
+The great groups of Z9 once fell from 21.9 to 20.8 % (820 Hapludalfs became
+Glossudalfs). The cause was in the package: up to soilKey 0.9.464 the
+glossic test took the WRB albic horizon (claric colours) above the argillic
+one, which any pale E passes once its dry chroma is known. Since 0.9.465 it
+reads the glossic horizon of the KST (albic materials that tongue into the
+argillic, kandic or natric horizon). The great groups above are those of the
+corrected test; see "The glossic horizon".
 
 Z10 takes the dry hue as the moist one where only that is recorded (the two
 agree in 92 % of the horizons that record both). No test of the USDA key
@@ -241,6 +241,34 @@ NASIS property and the NASIS diagnostic features where data are missing.
 The gap stays larger on the recent classifications: 1.1 points since 1999
 and 2.3 since 2014, where the NASIS diagnostic features are recorded more
 often.
+
+### The glossic horizon
+
+The glossic test acts at the great group and below. So the scenarios were
+not run again in full: for each one `08_glossic_candidates.R` takes the
+pedons the test can reach (Alfisols and Ultisols keyed as a glossic great
+group, as a Pale- great group with a deep or no Bt, or with E/B or B/E
+layers), `run_glossic_full.sh` reruns them (40,941 runs, 3,239 pedons) and
+`09_glossic_merge.R` puts them back in the results. The package is the
+copy of the other runs (0.9.450) with only the R code of the 0.9.465 fix
+applied, so the differences are those of the fix.
+
+No order changes in any scenario. A, S, T, U, V and W do not change at all.
+
+| Scenario | Rerun | Great group changed | To the right one | Away from it | Great group accuracy |
+|---|---|---|---|---|---|
+| C | 1,720 | 664 | 158 | 18 | 14.6 to 15.2 % |
+| F | 1,696 | 489 | 160 | 19 | 28.9 to 29.4 % |
+| H | 1,690 | 453 | 149 | 14 | 23.0 to 23.5 % |
+| Z | 1,708 | 453 | 142 | 15 | 20.9 to 21.3 % |
+| Z8 | 1,651 | 476 | 144 | 17 | 21.9 to 22.4 % |
+| Z9 | 2,561 | 1,396 | 443 | 18 | 20.8 to 22.4 % |
+| Z12 | 2,569 | 1,402 | 442 | 18 | 21.1 to 22.7 % |
+
+The counts of every scenario are in `results/glossic_changes.txt`. On the
+pedons classified since 1999 the great groups go from 26.8 to 27.1 % in H
+and from 24.6 to 25.9 % in Z12. The per-scenario diagnoses (order level)
+do not change.
 
 ### By date of the reference classification
 
@@ -308,6 +336,10 @@ Rscript 06_split_panel.R <cache> <chunk_root>  # 3000-pedon chunks
 Rscript 04_summarise.R <results>               # accuracy, anatomy, recall
 Rscript 05_diagnose.R <results> <scenario>     # per-order bottlenecks
 Rscript 07_by_classdate.R <results>            # by date of the reference
+Rscript 08_glossic_candidates.R <results>      # pedons the glossic test can reach
+Rscript 08b_glossic_panel.R                    # their panel and key files
+./run_glossic_full.sh                          # rerun them with the fixed test
+Rscript 09_glossic_merge.R <results> <rerun> <out>
 ```
 
 PRISM normals: <https://ftp.prism.oregonstate.edu/normals/us/4km/>.
