@@ -1,5 +1,17 @@
 # Changelog
 
+## soilKey 0.9.459
+
+The KSSL key-ceiling benchmark (`inst/benchmarks/kssl_key_ceiling/`)
+gains scenario Z7: Z6 plus the base saturation by sum of cations as a
+lower bound of the NH4OAc one, where that is missing and the sum gives
+50 % or more. No package code changes.
+
+- 57.0 % of the orders right on the 26,726 pedons (Z6: 56.8 %); 62
+  pedons change order, all of them to Mollisols, 56 to the right one.
+- Base saturation still blocks 1,868 Mollisols: the upper layers that
+  lack the NH4OAc saturation mostly lack the sum of cations too.
+
 ## soilKey 0.9.458
 
 The seventh to tenth changes of the SiBCS 5th edition (2018) audit, in
