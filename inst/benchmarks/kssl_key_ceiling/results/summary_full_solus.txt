@@ -24,6 +24,7 @@ No-information rate (majority order): 27.6 %
 19:       Z4                  Z3 + 0.02-2 mm fraction 26726      56.6 56.0–57.2
 20:       Z5            Z4 + NASIS rupture resistance 26726      56.7 56.1–57.3
 21:       Z6  Z5 + NASIS effervescence + estimated OC 26726      56.8 56.2–57.4
+22:       Z7            Z6 + BS by sum as lower bound 26726      57.0 56.4–57.6
     scenario                                    label     n order_acc  order_ci
       <char>                                   <char> <int>     <num>    <char>
     order_balacc order_kappa suborder_acc gg_acc
@@ -49,6 +50,7 @@ No-information rate (majority order): 27.6 %
 19:         48.2       0.481         33.6   20.9
 20:         48.2       0.482         33.6   20.9
 21:         48.3       0.483         33.7   20.9
+22:         48.3       0.485         33.7   21.0
     order_balacc order_kappa suborder_acc gg_acc
            <num>       <num>        <num>  <num>
 
@@ -68,13 +70,13 @@ Key: <err_class>
 3:  2219  2682   360   347   909   363  1679  2021  2277  2525  2588  2600
 4:  3570  2882  1771  1564  1765  3156  3350  3408  3303  2871  2956  2954
 5:  5304  5124 21945 22173 15694 20396 14568  9699  6701  6283  6079  6049
-      Z4    Z5    Z6
-   <int> <int> <int>
-1: 15132 15166 15174
-2:     0     0     0
-3:  2609  2625  2630
-4:  2957  2976  2988
-5:  6028  5959  5934
+      Z4    Z5    Z6    Z7
+   <int> <int> <int> <int>
+1: 15132 15166 15174 15228
+2:     0     0     0     0
+3:  2609  2625  2630  2633
+4:  2957  2976  2988  3013
+5:  6028  5959  5934  5852
 
 Top pre-empting orders:
     scenario                 err_type     N
@@ -163,6 +165,10 @@ Top pre-empting orders:
 82:       Z6    preempted_by_Ultisols   455
 83:       Z6    preempted_by_Alfisols   389
 84:       Z6 preempted_by_Inceptisols   360
+85:       Z7   preempted_by_Aridisols   766
+86:       Z7    preempted_by_Ultisols   455
+87:       Z7    preempted_by_Alfisols   389
+88:       Z7 preempted_by_Inceptisols   360
     scenario                 err_type     N
       <char>                   <char> <int>
 
@@ -175,11 +181,11 @@ Most frequent missing attributes blocking the true order:
   4:        A    munsell_value_dry  9569
   5:        A   rupture_resistance  8745
  ---                                    
-122:       Z6               bs_pct  2691
-123:       Z6            caco3_pct  2604
-124:       Z6               oc_pct  2141
-125:       Z6 munsell_chroma_moist  1433
-126:       Z6  munsell_value_moist  1405
+128:       Z7            caco3_pct  2572
+129:       Z7               bs_pct  2567
+130:       Z7               oc_pct  2140
+131:       Z7 munsell_chroma_moist  1429
+132:       Z7  munsell_value_moist  1401
 
 Recall per reference order (%):
       ref_order     n     A     B     C     D     E     F     G     H     S
@@ -208,6 +214,19 @@ Recall per reference order (%):
  9:     0     0     0     0     0     0     0    22    28    30    30    30
 10:    53    56    54    54    54    56    56    57    57    57    57    57
 11:     0     0     0     0     0     0     0     0     0     0     0     0
+       Z7
+    <num>
+ 1:    39
+ 2:    78
+ 3:    58
+ 4:    58
+ 5:    69
+ 6:    66
+ 7:    27
+ 8:    49
+ 9:    30
+10:    57
+11:     0
 
 SMR climate vs record (aquic excluded): Thornthwaite 74 % | Hargreaves 80.6 % of  18441 
     record hargreaves     N
