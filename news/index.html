@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.465</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.466</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,6 +52,34 @@
       <small>Source: <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.466" id="soilkey-09466">soilKey 0.9.466<a class="anchor" aria-label="anchor" href="#soilkey-09466"></a></h2>
+<div class="section level3">
+<h3 id="a-neutral-munsell-hue-has-chroma-0-9-466">A neutral Munsell hue has chroma 0<a class="anchor" aria-label="anchor" href="#a-neutral-munsell-hue-has-chroma-0-9-466"></a></h3>
+<p>A neutral hue (N) has no chroma: its chroma is 0 by definition. Surveys often leave it out (“N 2/”) or write the value with the hue (“N2/”, “N3,5”); in the national BDsolos export, 152 of the 209 moist neutral hues have no chroma. <code><a href="../reference/ensure_horizon_schema.html">ensure_horizon_schema()</a></code>, which every <code>PedonRecord</code> passes through, now fills the chroma of a neutral hue with 0 where its chroma column is empty, and the value from the hue where the value column is empty and the hue carries one from 0 to 10. A chroma or value already recorded is kept, and words that begin with N (“NA”, “ND”, “N/D”) are not hues. This holds for the moist, dry and rubbed colours and the colours of the coatings. Until v0.9.465 such a chroma stayed missing, so a test of chroma 0 or of a low chroma left the horizon undecided or failed it.</p>
+<p>Found while reviewing the reading of the Neossolos Quartzarenicos Hidromorficos (SiBCS 2018, pp. 222-223), which stays as decided in 0.9.458: the drainage class of the site, with a horizonte H histico or the colours of item (d) within 50 cm. A profile imperfectly drained with an A of N 2/ now meets item (d) 1, chroma zero.</p>
+<p>On the complete BDsolos profiles (0.9.465 to 0.9.466; the SiBCS key is the same in 0.9.464 and 0.9.465):</p>
+<table class="table"><thead><tr><th></th>
+<th>0.9.465</th>
+<th>0.9.466</th>
+</tr></thead><tbody><tr><td>Order agreement</td>
+<td>2,956</td>
+<td>2,956</td>
+</tr><tr><td>Subordem agreement</td>
+<td>1,300</td>
+<td>1,301</td>
+</tr><tr><td>Great group agreement (1,513 labels)</td>
+<td>582</td>
+<td>584</td>
+</tr><tr><td>Subgroup agreement (781 labels)</td>
+<td>239</td>
+<td>241</td>
+</tr><tr><td>Grade A</td>
+<td>697</td>
+<td>698</td>
+</tr></tbody></table><p>Six profiles change name, none away from its label: a Neossolo Quartzarenico Hidromorfico, a Cambissolo Humico, two Gleissolos Melanicos, a Latossolo espesso-humico and a Neossolo Regolitico Humico.</p>
+</div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.465" id="soilkey-09465">soilKey 0.9.465<a class="anchor" aria-label="anchor" href="#soilkey-09465"></a></h2>
 <p><code>glossic_subgroup_usda()</code> (Glossudalfs, Glossaqualfs, Glossocryalfs, Fraglossudalfs, Ferrudalfs, the glossic route of Palecryalfs, Paleudalfs and the Pale- Ultisols, Glossic fragipan Ultisols) now reads the glossic horizon of the KST (13th ed., Ch. 3): albic materials, 15 to 85 % of the layer, that tongue into an argillic, kandic or natric horizon, recorded as E/B or B/E layers (or a share of albic materials) 5 cm or more thick at the top of or within that horizon. Until v0.9.464 it passed on the WRB albic horizon (claric colours) in any layer above the argillic horizon, so a pale E over a Bt with no tongues made a Glossudalf once its dry colour was known.</p>

@@ -1,5 +1,44 @@
 # Changelog
 
+## soilKey 0.9.466
+
+### A neutral Munsell hue has chroma 0
+
+A neutral hue (N) has no chroma: its chroma is 0 by definition. Surveys
+often leave it out (“N 2/”) or write the value with the hue (“N2/”,
+“N3,5”); in the national BDsolos export, 152 of the 209 moist neutral
+hues have no chroma.
+[`ensure_horizon_schema()`](https://hugomachadorodrigues.github.io/soilKey/reference/ensure_horizon_schema.md),
+which every `PedonRecord` passes through, now fills the chroma of a
+neutral hue with 0 where its chroma column is empty, and the value from
+the hue where the value column is empty and the hue carries one from 0
+to 10. A chroma or value already recorded is kept, and words that begin
+with N (“NA”, “ND”, “N/D”) are not hues. This holds for the moist, dry
+and rubbed colours and the colours of the coatings. Until v0.9.465 such
+a chroma stayed missing, so a test of chroma 0 or of a low chroma left
+the horizon undecided or failed it.
+
+Found while reviewing the reading of the Neossolos Quartzarenicos
+Hidromorficos (SiBCS 2018, pp. 222-223), which stays as decided in
+0.9.458: the drainage class of the site, with a horizonte H histico or
+the colours of item (d) within 50 cm. A profile imperfectly drained with
+an A of N 2/ now meets item (d) 1, chroma zero.
+
+On the complete BDsolos profiles (0.9.465 to 0.9.466; the SiBCS key is
+the same in 0.9.464 and 0.9.465):
+
+|                                      | 0.9.465 | 0.9.466 |
+|--------------------------------------|---------|---------|
+| Order agreement                      | 2,956   | 2,956   |
+| Subordem agreement                   | 1,300   | 1,301   |
+| Great group agreement (1,513 labels) | 582     | 584     |
+| Subgroup agreement (781 labels)      | 239     | 241     |
+| Grade A                              | 697     | 698     |
+
+Six profiles change name, none away from its label: a Neossolo
+Quartzarenico Hidromorfico, a Cambissolo Humico, two Gleissolos
+Melanicos, a Latossolo espesso-humico and a Neossolo Regolitico Humico.
+
 ## soilKey 0.9.465
 
 `glossic_subgroup_usda()` (Glossudalfs, Glossaqualfs, Glossocryalfs,
