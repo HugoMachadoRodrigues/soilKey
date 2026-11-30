@@ -1,3 +1,29 @@
+# soilKey 0.9.465
+
+`glossic_subgroup_usda()` (Glossudalfs, Glossaqualfs, Glossocryalfs,
+Fraglossudalfs, Ferrudalfs, the glossic route of Palecryalfs, Paleudalfs and
+the Pale- Ultisols, Glossic fragipan Ultisols) now reads the glossic horizon
+of the KST (13th ed., Ch. 3): albic materials, 15 to 85 % of the layer, that
+tongue into an argillic, kandic or natric horizon, recorded as E/B or B/E
+layers (or a share of albic materials) 5 cm or more thick at the top of or
+within that horizon. Until v0.9.464 it passed on the WRB albic horizon
+(claric colours) in any layer above the argillic horizon, so a pale E over a
+Bt with no tongues made a Glossudalf once its dry colour was known.
+
+* Albic materials are read with the colours of `.usda_albic_status()`
+  (which now also returns the colour reading alone): the colour of an E/B
+  layer or of the E above it, that of the E above for a B/E layer.
+* Three-valued: `NA` when no designation is recorded or the colour of the
+  eluvial part is undecided; a profile whose designations show no glossic
+  layer has none.
+* KSSL key-ceiling benchmark, 2,081 pedons (every one keyed or referenced as
+  a glossic great group, plus 400 Alfisols and Ultisols at random), against
+  0.9.464: in Z12, 1,368 pedons change great group, 441 to the right one
+  and 17 away from it (great groups right 167 -> 591); in H, 424 change,
+  148 to the right one and 13 away (484 -> 619). No order changes, and none
+  of the 400 random pedons changes. Pedons keyed as a glossic great group
+  fall from 1,526 to 171 (Z12) and from 504 to 149 (H).
+
 # soilKey 0.9.464
 
 The KSSL key-ceiling benchmark (`inst/benchmarks/kssl_key_ceiling/`) gains

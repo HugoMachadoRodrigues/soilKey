@@ -172,13 +172,16 @@ spodic_horizon_usda <- function(pedon) {
   # L8: the moist value is at most the dry value; a dry value under 5 rules
   # albic materials out when the moist value is not recorded
   mat[is.na(mat) & is.na(mv) & !is.na(dv) & dv < 5] <- FALSE
+  colour <- mat
   pct <- suppressWarnings(as.numeric(h$albic_materials_pct %||% rep(NA, nrow(h))))
   mat[!is.na(pct) & pct < 85] <- FALSE
   d <- .desg_master(h$designation, site = pedon$site)
   eluv <- ifelse(is.na(d) | !nzchar(trimws(d)), NA, grepl("^E", d))
   hz <- mat & eluv & !(org %in% TRUE)
   hz[org %in% TRUE] <- FALSE
-  list(materials = mat, horizon = hz)
+  # colour: the reading of the colours alone (the glossic horizon, whose
+  # albic materials are 15 to 85 % of the layer)
+  list(materials = mat, horizon = hz, colour = colour)
 }
 
 .spodic_horizon_usda_uncached <- function(pedon) {

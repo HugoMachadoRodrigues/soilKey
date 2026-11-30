@@ -49,30 +49,100 @@ aqualf_qualifying_usda <- function(pedon) {
 }
 
 
-#' Glossic Subgroup helper (Glossaqualfs, Glossocryalfs, Glossudalfs)
-#' Pass when interfingering of albic materials into argillic horizon
-#' is detected. v0.8 proxy: albic + argillic + lateral chroma <= 2
-#' on argillic boundary.
+#' Glossic horizon (Glossaqualfs, Glossocryalfs, Glossudalfs, Fraglossudalfs)
+#'
+#' v0.9.465: the glossic horizon of the KST (13th ed., Ch. 3, p. 25), a
+#' horizon 5 cm or more thick, formed by the degradation of an argillic,
+#' kandic or natric horizon, made of an eluvial part of albic materials (15 to
+#' 85\% of its volume) and an illuvial part, remnants of the argillic, kandic
+#' or natric horizon. Read as
+#' \itemize{
+#'   \item layers recorded as the glossic horizon: designations E/B or B/E
+#'     (with suffixes and discontinuities, e.g. E/Bt, 2Bt/E; A2/B, B/A2 in the
+#'     older notation) or the word "glossic", or an \code{albic_materials_pct}
+#'     (else \code{tongue_vol_pct}) of 15 to 85\%; a share recorded outside
+#'     that range rules the layer out;
+#'   \item whose eluvial part is albic materials (KST p. 32, read with the
+#'     colour of \code{.usda_albic_status()}): the colour of an E/B layer or
+#'     of the E horizon above it, the colour of that E horizon for a B/E layer
+#'     (whose recorded colour is that of the B part); a recorded
+#'     \code{albic_materials_pct} of 15 to 85\% is albic materials as such;
+#'   \item 5 cm or more thick (contiguous layers), at the top of or within an
+#'     argillic, kandic or natric horizon.
+#' }
+#' Tongues are a field observation: a profile whose designations are recorded
+#' and show no glossic layer has none (\code{FALSE}). The result is \code{NA}
+#' when no designation is recorded, or when the colour of the eluvial part or
+#' the argillic, kandic or natric horizon is undecided. Until v0.9.464 it
+#' passed on the WRB albic horizon (claric colours) in any layer above the top
+#' of the argillic horizon, so a pale E over a Bt with no tongues made a
+#' Glossudalf once its dry colour was known.
 #' @param pedon A \code{\link{PedonRecord}}.
+#' @return A \code{\link{DiagnosticResult}}: \code{layers} the layers of the
+#'   glossic horizon; \code{evidence} the candidate layers, the reading of
+#'   their eluvial part, the thickness and the argillic, kandic or natric
+#'   horizon.
 #' @noRd
 glossic_subgroup_usda <- function(pedon) {
-  al <- albic(pedon)
-  arg <- argillic_within_usda(pedon, max_top_cm = 200)
-  passed <- isTRUE(al$passed) && isTRUE(arg$passed)
-  if (passed) {
-    h <- pedon$horizons
-    al_top <- min(h$top_cm[al$layers], na.rm = TRUE)
-    arg_top <- min(h$top_cm[arg$layers], na.rm = TRUE)
-    passed <- al_top <= arg_top
+  ref <- "Soil Survey Staff (2022), KST 13th ed., Ch. 3, glossic horizon (p. 25)"
+  h <- pedon$horizons
+  n <- nrow(h)
+  out <- function(passed, layers = integer(0), ev = list(), miss = character(0))
+    DiagnosticResult$new(name = "glossic_subgroup_usda", passed = passed,
+                         layers = layers, evidence = ev,
+                         missing = if (isTRUE(passed) || isFALSE(passed)) character(0) else unique(miss),
+                         reference = ref)
+  if (!n) return(out(FALSE, ev = list(reason = "no horizons")))
+  hz <- .sga_hz(pedon, "akn")
+  if (isFALSE(hz$passed))
+    return(out(FALSE, ev = list(reason = "no argillic, kandic or natric horizon")))
+
+  # candidate layers: designations and recorded shares of albic materials
+  raw <- .sga_chr(h, "designation")
+  d <- .desg_master(raw, site = pedon$site)
+  core <- sub("^\\^?[0-9]*", "", d)
+  no_desg <- is.na(core) | !nzchar(trimws(core))
+  eb <- !no_desg & grepl("^(E[a-z0-9']*/B|B[a-z0-9']*/(E|A2))", core)
+  word <- !is.na(raw) & grepl("glossic", tolower(raw))
+  amp <- .sga_num(h, "albic_materials_pct")
+  share <- ifelse(is.na(amp), .sga_num(h, "tongue_vol_pct"), amp)
+  share_ok <- !is.na(share) & .kst_round(share) >= 15 & .kst_round(share) <= 85
+  cand <- (eb | word | share_ok) & !is.na(h$top_cm)
+  cand[!is.na(share) & !share_ok] <- FALSE
+
+  # the eluvial part: albic materials
+  col <- .usda_albic_status(pedon)$colour
+  is_e <- !no_desg & grepl("^E", core)
+  el <- rep(NA, n)
+  for (i in which(cand)) {
+    if (!is.na(amp[i]) && share_ok[i]) { el[i] <- TRUE; next }
+    up <- which(is_e & !is.na(h$top_cm) & h$top_cm < h$top_cm[i])
+    e_up <- if (length(up)) col[up[which.max(h$top_cm[up])]] else NA
+    e_dom <- (eb[i] && grepl("^E", core[i])) || (word[i] && is_e[i]) || (!eb[i] && !word[i])
+    el[i] <- if (e_dom) .usda_or3(col[i], e_up) else e_up
   }
-  DiagnosticResult$new(
-    name = "glossic_subgroup_usda", passed = passed,
-    layers = c(al$layers, arg$layers),
-    evidence = list(albic = al, argillic = arg),
-    missing = unique(c(al$missing %||% character(0),
-                          arg$missing %||% character(0))),
-    reference = "Soil Survey Staff (2022), KST 13ed, Ch. 5"
-  )
+
+  # at the top of or within the argillic, kandic or natric horizon
+  bot <- ifelse(is.na(h$bottom_cm), h$top_cm + 1, h$bottom_cm)
+  near <- if (isTRUE(hz$passed)) cand & h$top_cm < hz$bottom & bot >= hz$top - 1e-6
+          else cand
+  G <- which(near & el %in% TRUE)
+  M <- which(near & is.na(el))
+  thk <- .sga_run_thickness(h, G)
+  thk_max <- .sga_run_thickness(h, sort(c(G, M)))
+  ev <- list(candidate_layers = which(cand), eluvial_albic = el[cand],
+             glossic_thickness_cm = thk, horizon = hz$kind)
+  colours <- c("munsell_value_moist", "munsell_value_dry",
+               "munsell_chroma_moist", "munsell_chroma_dry")
+  if (isTRUE(hz$passed) && thk >= 5 - 1e-6) return(out(TRUE, G, ev))
+  if (thk_max >= 5 - 1e-6)
+    return(out(NA, ev = ev, miss = c(if (length(M)) colours, hz$missing)))
+  # no glossic layer: decided when the designations are recorded
+  zone <- if (isTRUE(hz$passed)) which(!is.na(h$top_cm) & h$top_cm < hz$bottom)
+          else which(!is.na(h$top_cm))
+  if (any(no_desg[zone] & is.na(share[zone])))
+    return(out(NA, ev = ev, miss = c("designation", "albic_materials_pct")))
+  out(FALSE, ev = ev)
 }
 
 

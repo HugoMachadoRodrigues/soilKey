@@ -1013,7 +1013,7 @@ sg_ultisol_glossic_usda <- function(pedon, aquic = FALSE) {
   ftop <- min(h$top_cm[fp$layers])
   gl <- glossic_subgroup_usda(pedon)
   c1 <- if (isTRUE(gl$passed)) {
-    al <- gl$evidence$albic$layers
+    al <- gl$layers
     length(al) > 0L && min(h$top_cm[al]) < ftop
   } else gl$passed
   hz <- .sgux_horizon(pedon, "either")
