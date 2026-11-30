@@ -1,5 +1,13 @@
 # Changelog
 
+## soilKey 0.9.469
+
+The GitHub workflows use actions that run on Node.js 24 (checkout v7,
+upload-artifact v7, codecov-action v7, setup-buildx-action v4,
+login-action v4, build-push-action v7, github-pages-deploy-action
+v4.9.0); the previous ones target Node.js 20, which is deprecated.
+Workflows only; no package code changes.
+
 ## soilKey 0.9.468
 
 The five KA5 tests that check that the sources are ASCII are skipped
