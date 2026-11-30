@@ -648,7 +648,51 @@ ensure_horizon_schema <- function(h) {
       }
     }
   }
+  h <- .fill_neutral_munsell(h)
   data.table::setcolorder(h, intersect(c(names(spec), names(h)), names(h)))
+  h
+}
+
+#' A neutral Munsell hue (N) has chroma 0 by definition, and the notation
+#' often leaves it out ("N 2/") or writes the value with the hue ("N2/",
+#' "N3,5"). Since v0.9.466, where a hue column holds a neutral hue and its
+#' chroma column is empty, the chroma is 0; where its value column is empty
+#' and the hue carries a value from 0 to 10, the value is read from it. A
+#' chroma or value already recorded is kept. "NA", "ND", "N/D" and other words
+#' that begin with N are not hues. Until v0.9.465 such a chroma stayed missing, so
+#' a test of chroma 0 or of a low chroma (the glei colours, the colours of
+#' the Neossolos Quartzarenicos Hidromorficos) left the horizon undecided or
+#' failed it.
+#' @param h A horizons \code{data.table}.
+#' @noRd
+.fill_neutral_munsell <- function(h) {
+  sets <- list(
+    c("munsell_hue_moist",       "munsell_value_moist",  "munsell_chroma_moist"),
+    c("munsell_hue_dry",         "munsell_value_dry",    "munsell_chroma_dry"),
+    c("munsell_hue_rubbed",      "munsell_value_rubbed", "munsell_chroma_rubbed"),
+    c("pore_coatings_hue_moist", "pore_coatings_value_moist", "pore_coatings_chroma_moist"),
+    c("coatings_hue_moist",      "coatings_value_moist", "coatings_chroma_moist"))
+  for (s in sets) {
+    if (!s[1] %in% names(h) || nrow(h) == 0L) next
+    hue <- toupper(gsub("[[:space:]]+", "", as.character(h[[s[1]]])))
+    neutral <- !is.na(hue) &
+      grepl("^N([0-9]+([.,][0-9]+)?)?(/[0-9.,]*)?$", hue)
+    if (!any(neutral)) next
+    if (s[3] %in% names(h)) {
+      ch <- h[[s[3]]]
+      fill <- neutral & is.na(ch)
+      if (any(fill)) { ch[fill] <- 0; h[[s[3]]] <- ch }
+    }
+    if (s[2] %in% names(h)) {
+      v <- h[[s[2]]]
+      num <- suppressWarnings(as.numeric(sub(",", ".",
+               sub("^N([0-9]+(?:[.,][0-9]+)?)/?0?$", "\\1", hue, perl = TRUE),
+               fixed = TRUE)))
+      num[!grepl("^N[0-9]+(?:[.,][0-9]+)?/?0?$", hue, perl = TRUE)] <- NA_real_
+      fill <- neutral & is.na(v) & !is.na(num) & num >= 0 & num <= 10
+      if (any(fill)) { v[fill] <- num[fill]; h[[s[2]]] <- v }
+    }
+  }
   h
 }
 
