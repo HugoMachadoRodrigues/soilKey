@@ -36,6 +36,7 @@ Key: <scenario>
 21:       Z6  56.8       58.3       55.6       54.5
 22:       Z7  57.0       58.3       55.7       54.5
 23:       Z8  59.4       61.5       59.3       60.6
+24:       Z9  59.4       61.5       59.4       60.6
     scenario   all since_1990 since_1999 since_2014
       <char> <num>      <num>      <num>      <num>
 
@@ -66,6 +67,7 @@ Key: <scenario>
 21:       Z6  20.9       23.7       23.2       25.2
 22:       Z7  21.0       23.8       23.2       25.3
 23:       Z8  21.9       25.1       24.9       28.6
+24:       Z9  20.8       23.9       23.8       28.2
     scenario   all since_1990 since_1999 since_2014
       <char> <num>      <num>      <num>      <num>
 
@@ -83,19 +85,19 @@ Recall per reference order (%), all pedons and classified since 1999:
  9:    andisols   476          302    41     0     0     22     28     30
 10:   histosols   320          191    68    56    56     57     57     57
 11:    gelisols     3            3     0     0     0      0      0      0
-    all_Z5 all_Z6 all_Z7 all_Z8 since_1999_H since_1999_Y since_1999_Z
-     <num>  <num>  <num>  <num>        <num>        <num>        <num>
- 1:     38     38     39     48           55           40           40
- 2:     78     78     78     77           75           78           75
- 3:     58     58     58     57           62           59           58
- 4:     58     58     58     58           50           40           50
- 5:     69     69     69     68           66           67           67
- 6:     66     66     66     66           66           67           66
- 7:     27     27     27     35           52           31           43
- 8:     49     49     49     49           49            0           49
- 9:     30     30     30     30           50            0            0
-10:     57     57     57     57           79           66           67
-11:      0      0      0      0            0            0            0
+    all_Z5 all_Z6 all_Z7 all_Z8 all_Z9 since_1999_H since_1999_Y since_1999_Z
+     <num>  <num>  <num>  <num>  <num>        <num>        <num>        <num>
+ 1:     38     38     39     48     48           55           40           40
+ 2:     78     78     78     77     77           75           78           75
+ 3:     58     58     58     57     57           62           59           58
+ 4:     58     58     58     58     58           50           40           50
+ 5:     69     69     69     68     68           66           67           67
+ 6:     66     66     66     66     66           66           67           66
+ 7:     27     27     27     35     35           52           31           43
+ 8:     49     49     49     49     49           49            0           49
+ 9:     30     30     30     30     30           50            0            0
+10:     57     57     57     57     57           79           66           67
+11:      0      0      0      0      0            0            0            0
     since_1999_Z2 since_1999_Z3 since_1999_Z4 since_1999_Z5 since_1999_Z6
             <num>         <num>         <num>         <num>         <num>
  1:            40            40            40            41            41
@@ -109,19 +111,19 @@ Recall per reference order (%), all pedons and classified since 1999:
  9:            19            23            25            25            25
 10:            67            67            68            68            68
 11:             0             0             0             0             0
-    since_1999_Z7 since_1999_Z8
-            <num>         <num>
- 1:            41            56
- 2:            75            73
- 3:            56            55
- 4:            50            50
- 5:            67            66
- 6:            67            67
- 7:            44            55
- 8:            49            49
- 9:            25            25
-10:            68            68
-11:             0             0
+    since_1999_Z7 since_1999_Z8 since_1999_Z9
+            <num>         <num>         <num>
+ 1:            41            56            56
+ 2:            75            73            73
+ 3:            56            55            55
+ 4:            50            50            50
+ 5:            67            66            66
+ 6:            67            67            67
+ 7:            44            55            55
+ 8:            49            49            49
+ 9:            25            25            25
+10:            68            68            68
+11:             0             0             0
 
 Z2: pedons keyed as Andisols against another reference order, by period:
          period   ref_order     N
