@@ -1,0 +1,16 @@
+#!/bin/zsh
+cd "${0:A:h}"
+# Scenario Z12 (Z11 + NASIS field clay estimate) on every chunk, resumable;
+# then merge and summarise.
+export SOILKEY_PKG=${SOILKEY_PKG:-../pkg/soilKey-main}
+CH=../cache/full_chunks; RF=../results_full
+for c in $CH/c*; do
+  n=${c:t}; out=$RF/chunks/$n
+  [ -f $out/kssl_scenarios_part_Z12.csv ] && continue
+  Rscript 02_classify_scenarios.R $c $out 4 Z12 > z12_classify_$n.log 2>&1 || echo "chunk $n failed" >> z12_errors.log
+  echo "chunk $n done $(date)" >> z12_progress.log
+done
+Rscript -e 'library(data.table); for (s in c("Z12")) { f <- Sys.glob(sprintf("../results_full/chunks/c*/kssl_scenarios_part_%s.csv", s)); if (length(f)) fwrite(rbindlist(lapply(f, fread, colClasses=list(character="pedon_key"))), sprintf("../results_full/kssl_scenarios_part_%s.csv", s)) }' > z12_merge.log 2>&1
+Rscript 04_summarise.R $RF > $RF/summary_full_z12.txt 2>&1
+Rscript 05_diagnose.R $RF Z12 > $RF/diagnosis_Z12.txt 2>&1
+echo "exit $? $(date)" > z12_done.flag
