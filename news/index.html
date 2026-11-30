@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.464</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.465</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,6 +52,13 @@
       <small>Source: <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.465" id="soilkey-09465">soilKey 0.9.465<a class="anchor" aria-label="anchor" href="#soilkey-09465"></a></h2>
+<p><code>glossic_subgroup_usda()</code> (Glossudalfs, Glossaqualfs, Glossocryalfs, Fraglossudalfs, Ferrudalfs, the glossic route of Palecryalfs, Paleudalfs and the Pale- Ultisols, Glossic fragipan Ultisols) now reads the glossic horizon of the KST (13th ed., Ch. 3): albic materials, 15 to 85 % of the layer, that tongue into an argillic, kandic or natric horizon, recorded as E/B or B/E layers (or a share of albic materials) 5 cm or more thick at the top of or within that horizon. Until v0.9.464 it passed on the WRB albic horizon (claric colours) in any layer above the argillic horizon, so a pale E over a Bt with no tongues made a Glossudalf once its dry colour was known.</p>
+<ul><li>Albic materials are read with the colours of <code>.usda_albic_status()</code> (which now also returns the colour reading alone): the colour of an E/B layer or of the E above it, that of the E above for a B/E layer.</li>
+<li>Three-valued: <code>NA</code> when no designation is recorded or the colour of the eluvial part is undecided; a profile whose designations show no glossic layer has none.</li>
+<li>KSSL key-ceiling benchmark, 2,081 pedons (every one keyed or referenced as a glossic great group, plus 400 Alfisols and Ultisols at random), against 0.9.464: in Z12, 1,368 pedons change great group, 441 to the right one and 17 away from it (great groups right 167 -&gt; 591); in H, 424 change, 148 to the right one and 13 away (484 -&gt; 619). No order changes, and none of the 400 random pedons changes. Pedons keyed as a glossic great group fall from 1,526 to 171 (Z12) and from 504 to 149 (H).</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.464" id="soilkey-09464">soilKey 0.9.464<a class="anchor" aria-label="anchor" href="#soilkey-09464"></a></h2>
 <p>The KSSL key-ceiling benchmark (<code>inst/benchmarks/kssl_key_ceiling/</code>) gains scenario Z12, the last of the SOLUS ladder: Z11 plus the NASIS field estimate of clay where the lab clay is missing. No package code changes.</p>
