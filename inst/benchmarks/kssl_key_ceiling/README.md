@@ -32,6 +32,7 @@ failed its criteria, or the true order stayed undecided for want of data.
 | Z7 | Z6 + the base saturation by sum of cations as a lower bound of the NH4OAc one, where that is missing and the sum gives 50 % or more |
 | Z8 | Z7 + the dry Munsell value estimated from the moist one where it is not recorded (moist + 2 below a moist value of 4, moist + 1 above) |
 | Z9 | Z8 + the dry Munsell chroma estimated from the moist one where it is not recorded (equal to it; 1 where the moist chroma is 0) |
+| Z10 | Z9 + the dry Munsell hue taken as the moist one where it is not recorded |
 
 The SOLUS set is clay, silt, sand, organic C, pH (1:1 H2O), CEC at pH 7,
 ECEC, CaCO3, gypsum, EC, SAR, bulk density and coarse fragments. It is a
@@ -65,6 +66,7 @@ No-information rate (majority order): 27.6 %.
 | Z7 Z6 + BS by sum as lower bound | 57.0 % | 0.48 | 33.7 % | 21.0 % |
 | Z8 Z7 + dry value estimated from moist | 59.4 % | 0.51 | 35.1 % | 21.9 % |
 | Z9 Z8 + dry chroma estimated from moist | 59.4 % | 0.51 | 35.2 % | 20.8 % |
+| Z10 Z9 + dry hue taken as moist | 59.4 % | 0.51 | 35.2 % | 20.8 % |
 
 With SOLUS properties alone the key falls below the no-information rate:
 82 % of the pedons leave their true order undecided, and the key keys out
@@ -203,6 +205,11 @@ a Bt passes it once the dry chroma is known, while the glossic horizon of
 Soil Taxonomy needs albic materials that tongue into the argillic. In Z8
 the missing dry chroma made that test fail, which hid the problem.
 
+Z10 takes the dry hue as the moist one where only that is recorded (the two
+agree in 92 % of the horizons that record both). No test of the USDA key
+reads the dry hue, so Z10 is Z9 again, pedon by pedon and in every column of
+the results. It is kept as a check of the ladder.
+
 ### By date of the reference classification
 
 The reference is the classification of the sampled pedon (`samp_taxorder`),
@@ -224,6 +231,7 @@ of the filtered sets.
 | Z7 | 57.0 % | 58.3 % | 55.7 % | 54.5 % |
 | Z8 | 59.4 % | 61.5 % | 59.3 % | 60.6 % |
 | Z9 | 59.4 % | 61.5 % | 59.4 % | 60.6 % |
+| Z10 | 59.4 % | 61.5 % | 59.4 % | 60.6 % |
 
 The SOLUS scenarios do not gain from the filter: outdated reference classes
 cost them little. H gains, and the gap from Z2 to H grows from 3.5 points
@@ -239,8 +247,8 @@ Andisols and 79 against 67 % for the Histosols.
 The scripts use the local paths of the package checkout and of the KSSL
 GeoPackage (`soil_data/KSSL/`), as the other benchmarks here do. Set
 `SOILKEY_PKG` to a copy of the package to run against that copy instead of
-the checkout. `02_classify_scenarios.R` also defines the scenarios after Z9
-(Z10 to Z12); their results are added as their runs finish.
+the checkout. `02_classify_scenarios.R` also defines the scenarios after Z10
+(Z11 and Z12); their results are added as their runs finish.
 
 ```
 Rscript 01_build_panel.R <cache> [n]           # panel (lab + NASIS)
@@ -261,6 +269,7 @@ Rscript 06_split_panel.R <cache> <chunk_root>  # 3000-pedon chunks
 ./run_z7_chunks.sh                             # scenario Z7
 ./run_z8_chunks.sh                             # scenario Z8
 ./run_z9_chunks.sh                             # scenario Z9
+./run_z10_chunks.sh                            # scenario Z10
 Rscript 04_summarise.R <results>               # accuracy, anatomy, recall
 Rscript 05_diagnose.R <results> <scenario>     # per-order bottlenecks
 Rscript 07_by_classdate.R <results>            # by date of the reference
