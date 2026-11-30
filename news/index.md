@@ -1,5 +1,18 @@
 # Changelog
 
+## soilKey 0.9.467
+
+The KSSL key-ceiling benchmark (`inst/benchmarks/kssl_key_ceiling/`) is
+updated for the glossic horizon of 0.9.465: in every scenario the pedons
+whose great group the test can reach (40,941 runs, 3,239 pedons) are
+rerun with the fix. No package code changes.
+
+- No order changes. The great groups go from 23.0 to 23.5 % in H, from
+  21.9 to 22.4 % in Z8 and from 21.1 to 22.7 % in Z12 (1,402 pedons
+  change, 442 to the right great group and 18 away from it).
+- Estimating the dry chroma (Z9) no longer costs the great groups: 22.4
+  % in Z8 and Z9, where Z9 was at 20.8 %.
+
 ## soilKey 0.9.466
 
 ### A neutral Munsell hue has chroma 0
