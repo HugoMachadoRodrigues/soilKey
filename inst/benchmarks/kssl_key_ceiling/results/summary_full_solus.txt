@@ -21,14 +21,15 @@ No-information rate (majority order): 27.6 %
 16:        Z     Y + slickensides, oxalate, BS by sum 26726      56.3 55.7–56.9
 17:      Z10              Z9 + dry hue taken as moist 26726      59.4 58.8–59.9
 18:      Z11          Z10 + NASIS field texture class 26726      59.8 59.2–60.4
-19:       Z2 Z + phosphate retention + volcanic glass 26726      56.5 55.9–57.1
-20:       Z3   Z2 + pH NaF + field-moist bulk density 26726      56.6 56.0–57.2
-21:       Z4                  Z3 + 0.02-2 mm fraction 26726      56.6 56.0–57.2
-22:       Z5            Z4 + NASIS rupture resistance 26726      56.7 56.1–57.3
-23:       Z6  Z5 + NASIS effervescence + estimated OC 26726      56.8 56.2–57.4
-24:       Z7            Z6 + BS by sum as lower bound 26726      57.0 56.4–57.6
-25:       Z8      Z7 + dry value estimated from moist 26726      59.4 58.8–59.9
-26:       Z9     Z8 + dry chroma estimated from moist 26726      59.4 58.8–59.9
+19:      Z12          Z11 + NASIS field clay estimate 26726      59.9 59.3–60.5
+20:       Z2 Z + phosphate retention + volcanic glass 26726      56.5 55.9–57.1
+21:       Z3   Z2 + pH NaF + field-moist bulk density 26726      56.6 56.0–57.2
+22:       Z4                  Z3 + 0.02-2 mm fraction 26726      56.6 56.0–57.2
+23:       Z5            Z4 + NASIS rupture resistance 26726      56.7 56.1–57.3
+24:       Z6  Z5 + NASIS effervescence + estimated OC 26726      56.8 56.2–57.4
+25:       Z7            Z6 + BS by sum as lower bound 26726      57.0 56.4–57.6
+26:       Z8      Z7 + dry value estimated from moist 26726      59.4 58.8–59.9
+27:       Z9     Z8 + dry chroma estimated from moist 26726      59.4 58.8–59.9
     scenario                                    label     n order_acc  order_ci
       <char>                                   <char> <int>     <num>    <char>
     order_balacc order_kappa suborder_acc gg_acc
@@ -51,14 +52,15 @@ No-information rate (majority order): 27.6 %
 16:         45.5       0.476         33.5   20.9
 17:         49.6       0.512         35.2   20.8
 18:         50.1       0.517         35.5   21.1
-19:         47.4       0.479         33.6   20.9
-20:         47.9       0.481         33.6   20.9
-21:         48.2       0.481         33.6   20.9
-22:         48.2       0.482         33.6   20.9
-23:         48.3       0.483         33.7   20.9
-24:         48.3       0.485         33.7   21.0
-25:         49.6       0.512         35.1   21.9
-26:         49.6       0.512         35.2   20.8
+19:         50.1       0.518         35.6   21.1
+20:         47.4       0.479         33.6   20.9
+21:         47.9       0.481         33.6   20.9
+22:         48.2       0.481         33.6   20.9
+23:         48.2       0.482         33.6   20.9
+24:         48.3       0.483         33.7   20.9
+25:         48.3       0.485         33.7   21.0
+26:         49.6       0.512         35.1   21.9
+27:         49.6       0.512         35.2   20.8
     order_balacc order_kappa suborder_acc gg_acc
            <num>       <num>        <num>  <num>
 
@@ -78,13 +80,13 @@ Key: <err_class>
 3:  2219  2682   360   347   909   363  1679  2021  2277  2525  2797  2821
 4:  3570  2882  1771  1564  1765  3156  3350  3408  3303  2871  3070  3068
 5:  5304  5124 21945 22173 15694 20396 14568  9699  6701  6283  4995  4855
-      Z2    Z3    Z4    Z5    Z6    Z7    Z8    Z9
-   <int> <int> <int> <int> <int> <int> <int> <int>
-1: 15103 15123 15132 15166 15174 15228 15862 15864
-2:     0     0     0     0     0     0     0     0
-3:  2588  2600  2609  2625  2630  2633  2799  2797
-4:  2956  2954  2957  2976  2988  3013  3072  3070
-5:  6079  6049  6028  5959  5934  5852  4993  4995
+     Z12    Z2    Z3    Z4    Z5    Z6    Z7    Z8    Z9
+   <int> <int> <int> <int> <int> <int> <int> <int> <int>
+1: 16005 15103 15123 15132 15166 15174 15228 15862 15864
+2:     0     0     0     0     0     0     0     0     0
+3:  2828  2588  2600  2609  2625  2630  2633  2799  2797
+4:  3073  2956  2954  2957  2976  2988  3013  3072  3070
+5:  4820  6079  6049  6028  5959  5934  5852  4993  4995
 
 Top pre-empting orders:
      scenario                 err_type     N
@@ -95,11 +97,11 @@ Top pre-empting orders:
   4:        A     preempted_by_Oxisols    76
   5:        B preempted_by_Inceptisols   487
  ---                                        
-100:       Z8    preempted_by_Alfisols   379
-101:       Z9   preempted_by_Aridisols   766
-102:       Z9    preempted_by_Ultisols   454
-103:       Z9   preempted_by_Mollisols   453
-104:       Z9    preempted_by_Alfisols   379
+104:       Z8    preempted_by_Alfisols   379
+105:       Z9   preempted_by_Aridisols   766
+106:       Z9    preempted_by_Ultisols   454
+107:       Z9   preempted_by_Mollisols   453
+108:       Z9    preempted_by_Alfisols   379
 
 Most frequent missing attributes blocking the true order:
      scenario                 attr     N
@@ -110,11 +112,11 @@ Most frequent missing attributes blocking the true order:
   4:        A    munsell_value_dry  9569
   5:        A   rupture_resistance  8745
  ---                                    
-152:       Z9            caco3_pct  2456
-153:       Z9               oc_pct  2133
-154:       Z9 munsell_chroma_moist  1417
-155:       Z9  munsell_value_moist  1390
-156:       Z9   rupture_resistance  1076
+158:       Z9            caco3_pct  2456
+159:       Z9               oc_pct  2133
+160:       Z9 munsell_chroma_moist  1417
+161:       Z9  munsell_value_moist  1390
+162:       Z9   rupture_resistance  1076
 
 Recall per reference order (%):
       ref_order     n     A     B     C     D     E     F     G     H     S
@@ -130,32 +132,32 @@ Recall per reference order (%):
  9:    andisols   476     0    41    41    41    41    41    41    41     0
 10:   histosols   320    56    68    68    68    68    68    68    68    54
 11:    gelisols     3     0     0     0     0     0     0     0     0     0
-        T     U     V     W     X     Y     Z   Z10   Z11    Z2    Z3    Z4
+        T     U     V     W     X     Y     Z   Z10   Z11   Z12    Z2    Z3
     <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num>
- 1:     0     0     0    41    40    38    37    48    48    37    37    37
- 2:     0    84     0     0    62    80    78    77    77    78    78    78
- 3:     7     7     8    77    71    61    60    57    60    59    59    59
+ 1:     0     0     0    41    40    38    37    48    48    48    37    37
+ 2:     0    84     0     0    62    80    78    77    77    77    78    78
+ 3:     7     7     8    77    71    61    60    57    60    60    59    59
  4:     0     0     5     5    33    42    58    58    58    58    58    58
- 5:    89    85    89    50    49    69    69    68    68    69    69    69
- 6:     0    26     0     0     0    66    66    66    68    66    66    66
- 7:     0     0     0     0     0    19    26    35    35    27    27    27
- 8:     0     0     0     0     0     0    49    49    50    49    49    49
- 9:     0     0     0     0     0     0     0    30    30    22    28    30
+ 5:    89    85    89    50    49    69    69    68    68    68    69    69
+ 6:     0    26     0     0     0    66    66    66    68    68    66    66
+ 7:     0     0     0     0     0    19    26    35    35    35    27    27
+ 8:     0     0     0     0     0     0    49    49    50    50    49    49
+ 9:     0     0     0     0     0     0     0    30    30    30    22    28
 10:    53    56    54    54    54    56    56    57    57    57    57    57
 11:     0     0     0     0     0     0     0     0     0     0     0     0
-       Z5    Z6    Z7    Z8    Z9
-    <num> <num> <num> <num> <num>
- 1:    38    38    39    48    48
- 2:    78    78    78    77    77
- 3:    58    58    58    57    57
- 4:    58    58    58    58    58
- 5:    69    69    69    68    68
- 6:    66    66    66    66    66
- 7:    27    27    27    35    35
- 8:    49    49    49    49    49
- 9:    30    30    30    30    30
-10:    57    57    57    57    57
-11:     0     0     0     0     0
+       Z4    Z5    Z6    Z7    Z8    Z9
+    <num> <num> <num> <num> <num> <num>
+ 1:    37    38    38    39    48    48
+ 2:    78    78    78    78    77    77
+ 3:    59    58    58    58    57    57
+ 4:    58    58    58    58    58    58
+ 5:    69    69    69    69    68    68
+ 6:    66    66    66    66    66    66
+ 7:    27    27    27    27    35    35
+ 8:    49    49    49    49    49    49
+ 9:    30    30    30    30    30    30
+10:    57    57    57    57    57    57
+11:     0     0     0     0     0     0
 
 SMR climate vs record (aquic excluded): Thornthwaite 74 % | Hargreaves 80.6 % of  18441 
     record hargreaves     N

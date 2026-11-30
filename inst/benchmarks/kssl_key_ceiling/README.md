@@ -34,6 +34,7 @@ failed its criteria, or the true order stayed undecided for want of data.
 | Z9 | Z8 + the dry Munsell chroma estimated from the moist one where it is not recorded (equal to it; 1 where the moist chroma is 0) |
 | Z10 | Z9 + the dry Munsell hue taken as the moist one where it is not recorded |
 | Z11 | Z10 + the NASIS field texture class, which the key reads where clay and sand are not measured |
+| Z12 | Z11 + the NASIS field estimate of clay (%) where the lab clay is missing |
 
 The SOLUS set is clay, silt, sand, organic C, pH (1:1 H2O), CEC at pH 7,
 ECEC, CaCO3, gypsum, EC, SAR, bulk density and coarse fragments. It is a
@@ -69,6 +70,7 @@ No-information rate (majority order): 27.6 %.
 | Z9 Z8 + dry chroma estimated from moist | 59.4 % | 0.51 | 35.2 % | 20.8 % |
 | Z10 Z9 + dry hue taken as moist | 59.4 % | 0.51 | 35.2 % | 20.8 % |
 | Z11 Z10 + NASIS field texture class | 59.8 % | 0.52 | 35.5 % | 21.1 % |
+| Z12 Z11 + NASIS field clay estimate | 59.9 % | 0.52 | 35.6 % | 21.1 % |
 
 With SOLUS properties alone the key falls below the no-information rate:
 82 % of the pedons leave their true order undecided, and the key keys out
@@ -223,6 +225,23 @@ recall from 66 to 68 %. Clay blocks 489 true orders instead of 845, sand
 85 instead of 501. The field estimates of clay and sand in % are not used
 here (see Z12).
 
+Z12 adds the field estimate of clay in % (NASIS `claytotest`) where the lab
+clay is missing: 1,685 horizons of 478 pedons. Where both exist (35,539
+horizons) the field estimate is off the lab value by 4.7 points on average,
+with no bias (+0.3) and r = 0.86. Mixed with lab values in one profile, it
+could fake a clay increase. Z12 gets 59.9 % (balanced accuracy 50.1 %), 0.1
+points below H; 61 pedons change order, 26 to the right one (17 Alfisols
+that were Inceptisols) and 3 away from it. Seven reference Aridisols go from
+Inceptisols to Alfisols, wrong both times. Clay now blocks 430 true orders
+instead of 489.
+
+Z12 is the end of the ladder. From S (SOLUS alone) it goes from 9.9 % to
+59.9 % of the orders, against 60.0 % for H, which reads every lab and
+NASIS property and the NASIS diagnostic features where data are missing.
+The gap stays larger on the recent classifications: 1.1 points since 1999
+and 2.3 since 2014, where the NASIS diagnostic features are recorded more
+often.
+
 ### By date of the reference classification
 
 The reference is the classification of the sampled pedon (`samp_taxorder`),
@@ -246,6 +265,7 @@ of the filtered sets.
 | Z9 | 59.4 % | 61.5 % | 59.4 % | 60.6 % |
 | Z10 | 59.4 % | 61.5 % | 59.4 % | 60.6 % |
 | Z11 | 59.8 % | 62.0 % | 60.1 % | 61.7 % |
+| Z12 | 59.9 % | 62.1 % | 60.2 % | 61.8 % |
 
 The SOLUS scenarios do not gain from the filter: outdated reference classes
 cost them little. H gains, and the gap from Z2 to H grows from 3.5 points
@@ -261,9 +281,7 @@ Andisols and 79 against 67 % for the Histosols.
 The scripts use the local paths of the package checkout and of the KSSL
 GeoPackage (`soil_data/KSSL/`), as the other benchmarks here do. Set
 `SOILKEY_PKG` to a copy of the package to run against that copy instead of
-the checkout. `02_classify_scenarios.R` also defines scenario Z12 (Z11 + the NASIS field
-clay estimate where the lab clay is missing); its results are added when
-its run finishes.
+the checkout.
 
 ```
 Rscript 01_build_panel.R <cache> [n]           # panel (lab + NASIS)
@@ -286,6 +304,7 @@ Rscript 06_split_panel.R <cache> <chunk_root>  # 3000-pedon chunks
 ./run_z9_chunks.sh                             # scenario Z9
 ./run_z10_chunks.sh                            # scenario Z10
 ./run_z11_chunks.sh                            # scenario Z11
+./run_z12_chunks.sh                            # scenario Z12
 Rscript 04_summarise.R <results>               # accuracy, anatomy, recall
 Rscript 05_diagnose.R <results> <scenario>     # per-order bottlenecks
 Rscript 07_by_classdate.R <results>            # by date of the reference

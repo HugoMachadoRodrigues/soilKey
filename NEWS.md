@@ -1,3 +1,14 @@
+# soilKey 0.9.464
+
+The KSSL key-ceiling benchmark (`inst/benchmarks/kssl_key_ceiling/`) gains
+scenario Z12, the last of the SOLUS ladder: Z11 plus the NASIS field estimate
+of clay where the lab clay is missing. No package code changes.
+
+* 59.9 % of the orders right on the 26,726 pedons (Z11: 59.8 %; H: 60.0 %);
+  61 pedons change order, 26 to the right one and 3 away from it.
+* From SOLUS alone (S, 9.9 %) to Z12 the ladder gains 50 points; the gap
+  to H is 0.1 points on all pedons, 1.1 since 1999 and 2.3 since 2014.
+
 # soilKey 0.9.463
 
 The KSSL key-ceiling benchmark (`inst/benchmarks/kssl_key_ceiling/`) gains
