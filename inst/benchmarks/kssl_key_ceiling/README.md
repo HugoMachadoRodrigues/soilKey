@@ -29,6 +29,7 @@ failed its criteria, or the true order stayed undecided for want of data.
 | Z4 | Z3 + the share of the fine earth in 0.02-2.0 mm (coarse silt + total sand, lab) |
 | Z5 | Z4 + the dry and moist rupture resistance recorded in NASIS (consistence) |
 | Z6 | Z5 + the NASIS effervescence with HCl and the KSSL estimated organic carbon where none is measured |
+| Z7 | Z6 + the base saturation by sum of cations as a lower bound of the NH4OAc one, where that is missing and the sum gives 50 % or more |
 
 The SOLUS set is clay, silt, sand, organic C, pH (1:1 H2O), CEC at pH 7,
 ECEC, CaCO3, gypsum, EC, SAR, bulk density and coarse fragments. It is a
@@ -59,6 +60,7 @@ No-information rate (majority order): 27.6 %.
 | Z4 Z3 + 0.02-2 mm fraction | 56.6 % | 0.48 | 33.6 % | 20.9 % |
 | Z5 Z4 + NASIS rupture resistance | 56.7 % | 0.48 | 33.6 % | 20.9 % |
 | Z6 Z5 + NASIS effervescence + estimated OC | 56.8 % | 0.48 | 33.7 % | 20.9 % |
+| Z7 Z6 + BS by sum as lower bound | 57.0 % | 0.48 | 33.7 % | 21.0 % |
 
 With SOLUS properties alone the key falls below the no-information rate:
 82 % of the pedons leave their true order undecided, and the key keys out
@@ -159,6 +161,16 @@ pedons change order, 12 to the right one and 4 away from it, mostly
 Alfisols that become Aridisols as in the reference. CaCO3 now blocks 1,817
 Mollisols instead of 1,957.
 
+Z7 takes the base saturation by sum of cations (pH 8.2) as a lower bound of
+the NH4OAc one where that is missing: the sum-of-cations CEC is the larger,
+so a sum of 50 % or more means an NH4OAc saturation of 50 % or more. Below
+50 % the sum says nothing about the mollic test, and it is not used. Z7
+gets 57.0 % (balanced accuracy 48.3 %); 62 pedons change order, all of them
+to Mollisols, 56 to the right one and 2 away from it (Mollisol recall 38 to
+39 %). Base saturation now blocks 1,868 Mollisols instead of 1,968: the
+upper layers that lack the NH4OAc saturation mostly lack all chemistry, the
+sum of cations too.
+
 ### By date of the reference classification
 
 The reference is the classification of the sampled pedon (`samp_taxorder`),
@@ -177,6 +189,7 @@ of the filtered sets.
 | Z4 | 56.6 % | 58.1 % | 55.5 % | 53.7 % |
 | Z5 | 56.7 % | 58.2 % | 55.6 % | 54.1 % |
 | Z6 | 56.8 % | 58.3 % | 55.6 % | 54.5 % |
+| Z7 | 57.0 % | 58.3 % | 55.7 % | 54.5 % |
 
 The SOLUS scenarios do not gain from the filter: outdated reference classes
 cost them little. H gains, and the gap from Z2 to H grows from 3.5 points
@@ -192,8 +205,8 @@ Andisols and 79 against 67 % for the Histosols.
 The scripts use the local paths of the package checkout and of the KSSL
 GeoPackage (`soil_data/KSSL/`), as the other benchmarks here do. Set
 `SOILKEY_PKG` to a copy of the package to run against that copy instead of
-the checkout. `02_classify_scenarios.R` also defines the scenarios after Z6
-(Z7 to Z11); their results are added as their runs finish.
+the checkout. `02_classify_scenarios.R` also defines the scenarios after Z7
+(Z8 to Z12); their results are added as their runs finish.
 
 ```
 Rscript 01_build_panel.R <cache> [n]           # panel (lab + NASIS)
@@ -211,6 +224,7 @@ Rscript 06_split_panel.R <cache> <chunk_root>  # 3000-pedon chunks
 ./run_z4_chunks.sh                             # scenario Z4
 ./run_z5_chunks.sh                             # scenario Z5
 ./run_z6_chunks.sh                             # scenario Z6
+./run_z7_chunks.sh                             # scenario Z7
 Rscript 04_summarise.R <results>               # accuracy, anatomy, recall
 Rscript 05_diagnose.R <results> <scenario>     # per-order bottlenecks
 Rscript 07_by_classdate.R <results>            # by date of the reference

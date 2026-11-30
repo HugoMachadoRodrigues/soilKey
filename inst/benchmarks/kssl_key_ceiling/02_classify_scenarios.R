@@ -35,6 +35,8 @@
 #      recorded
 #   Z11 Z10 + the field texture class of NASIS, which the key reads where
 #      clay and sand are not measured
+#   Z12 Z11 + the field estimate of clay (% of NASIS) where lab clay is
+#      missing
 #
 # "Oracle" regimes are read off the pedologist's own classification, so they
 # bound from above what a perfect climate-derived regime could add. They are
@@ -248,8 +250,12 @@ dry_chroma_from_moist <- function(cm) as.numeric(ifelse(cm == 0, 1, cm))
 # record both (10YR 97 %, 2.5Y 92 %, 7.5YR 82 %, 5YR 81 %).
 # Scenario Z11 adds the field texture class of NASIS (phtexture.texcl, the
 # first listed for the horizon), which the key reads only where clay and
-# sand are not measured. The field estimates of clay and sand in % are not
-# used: mixed with lab values in one profile they could fake clay increases.
+# sand are not measured. It does not use the field estimates of clay and sand
+# in %, which, mixed with lab values in one profile, could fake clay increases.
+# Scenario Z12 adds the field clay estimate (phorizon.claytotest) where the
+# lab clay is missing: 1,685 horizons of 478 pedons. Where both exist (35,539
+# horizons) the field estimate is off the lab value by 4.7 points on average,
+# with no bias (+0.3) and r = 0.86.
 TEX_COLS <- c("texture_class_usda")
 EFF_MAP <- c("noneffervescent" = "none", "very slightly effervescent" = "very slight",
              "slightly effervescent" = "slight", "strongly effervescent" = "strong",
@@ -261,7 +267,7 @@ add_nasis_consistence <- function(ex) {
   pk[, peiid := meta$peiid[match(pedon_key, as.character(meta$pedon_key))]]
   ph <- as.data.table(DBI::dbGetQuery(con, sprintf(
     "SELECT peiidref, hzdept, hzdepb, rupresblkdry AS dry, rupresblkmst AS mst,
-            effclass AS eff,
+            effclass AS eff, claytotest AS fclay,
             (SELECT t.texcl FROM phtexture t WHERE t.phiidref = phorizon.phiid
               ORDER BY t.seqnum LIMIT 1) AS tex
        FROM phorizon WHERE peiidref IN (%s)",
@@ -275,6 +281,7 @@ add_nasis_consistence <- function(ex) {
     h <- e$h; n <- nrow(h)
     h$rupture_resistance <- NA_character_; h$consistence_moist <- NA_character_
     h$effervescence_class <- NA_character_; h$texture_class_usda <- NA_character_
+    h$clay_field_pct <- NA_real_
     if (is.na(pe)) { e$h <- h; return(e) }
     q <- ph[.(pe), nomatch = 0L]
     if (!nrow(q)) { e$h <- h; return(e) }
@@ -287,6 +294,7 @@ add_nasis_consistence <- function(ex) {
         h$rupture_resistance[j] <- q$dry[b]; h$consistence_moist[j] <- q$mst[b]
         h$effervescence_class[j] <- q$eff[b]
         h$texture_class_usda[j] <- if (is.na(q$tex[b]) || !nzchar(q$tex[b])) NA_character_ else q$tex[b]
+        h$clay_field_pct[j] <- as.numeric(q$fclay[b])
       }
     }
     e$h <- h; e
@@ -458,51 +466,58 @@ if (!is.null(scen$H)) {
   scen$Z9 <- list(src = "solus_z9", morph = TRUE, smr = "clim_hg", str = "clim")
   scen$Z10 <- list(src = "solus_z10", morph = TRUE, smr = "clim_hg", str = "clim")
   scen$Z11 <- list(src = "solus_z11", morph = TRUE, smr = "clim_hg", str = "clim")
+  scen$Z12 <- list(src = "solus_z12", morph = TRUE, smr = "clim_hg", str = "clim")
 }
 build_src <- function(name) {
   ex <- add_solus_extra(pan$nasis)
+  if (name == "solus_z12")
+    ex <- lapply(add_nasis_consistence(ex), function(e) {
+      cl <- e$h$clay_pct %||% rep(NA_real_, nrow(e$h))
+      e$h$clay_pct <- fifelse(is.na(cl), e$h$clay_field_pct, cl)
+      e
+    })
   if (name %in% c("solus_z5", "solus_z6", "solus_z7", "solus_z8", "solus_z9", "solus_z10", "solus_z11")) ex <- add_nasis_consistence(ex)
-  if (name %in% c("solus_z10", "solus_z11"))
+  if (name %in% c("solus_z10", "solus_z11", "solus_z12"))
     ex <- lapply(ex, function(e) {
       hm <- as.character(e$h$munsell_hue_moist %||% rep(NA_character_, nrow(e$h)))
       hd <- as.character(e$h$munsell_hue_dry %||% rep(NA_character_, nrow(e$h)))
       e$h$munsell_hue_dry <- fifelse((is.na(hd) | !nzchar(hd)) & !is.na(hm) & nzchar(hm), hm, hd)
       e
     })
-  if (name %in% c("solus_z9", "solus_z10", "solus_z11"))
+  if (name %in% c("solus_z9", "solus_z10", "solus_z11", "solus_z12"))
     ex <- lapply(ex, function(e) {
       cm <- as.numeric(e$h$munsell_chroma_moist %||% rep(NA_real_, nrow(e$h)))
       cd <- as.numeric(e$h$munsell_chroma_dry %||% rep(NA_real_, nrow(e$h)))
       e$h$munsell_chroma_dry <- fifelse(is.na(cd) & !is.na(cm), dry_chroma_from_moist(cm), cd)
       e
     })
-  if (name %in% c("solus_z8", "solus_z9", "solus_z10", "solus_z11"))
+  if (name %in% c("solus_z8", "solus_z9", "solus_z10", "solus_z11", "solus_z12"))
     ex <- lapply(ex, function(e) {
       vm <- as.numeric(e$h$munsell_value_moist %||% rep(NA_real_, nrow(e$h)))
       vd <- as.numeric(e$h$munsell_value_dry %||% rep(NA_real_, nrow(e$h)))
       e$h$munsell_value_dry <- fifelse(is.na(vd) & !is.na(vm), pmin(10, dry_from_moist(vm)), vd)
       e
     })
-  if (name %in% c("solus_z7", "solus_z8", "solus_z9", "solus_z10", "solus_z11"))
+  if (name %in% c("solus_z7", "solus_z8", "solus_z9", "solus_z10", "solus_z11", "solus_z12"))
     ex <- lapply(ex, function(e) {
       bs <- e$h$bs_pct %||% rep(NA_real_, nrow(e$h)); b82 <- e$h$bs_sum_cations
       e$h$bs_pct <- fifelse(is.na(bs) & !is.na(b82) & b82 >= 50, pmin(100, b82), bs)
       e
     })
-  if (name %in% c("solus_z6", "solus_z7", "solus_z8", "solus_z9", "solus_z10", "solus_z11"))
+  if (name %in% c("solus_z6", "solus_z7", "solus_z8", "solus_z9", "solus_z10", "solus_z11", "solus_z12"))
     ex <- lapply(ex, function(e) {
       oc <- e$h$oc_pct %||% rep(NA_real_, nrow(e$h))
       e$h$oc_pct <- fifelse(is.na(oc), e$h$oc_estimated, oc)
       e
     })
-  if (name %in% c("solus_z3", "solus_z4", "solus_z5", "solus_z6", "solus_z7", "solus_z8", "solus_z9", "solus_z10", "solus_z11"))
+  if (name %in% c("solus_z3", "solus_z4", "solus_z5", "solus_z6", "solus_z7", "solus_z8", "solus_z9", "solus_z10", "solus_z11", "solus_z12"))
     ex <- lapply(ex, function(e) {
       bd <- e$h$bulk_density_g_cm3 %||% rep(NA_real_, nrow(e$h))
       e$h$bulk_density_g_cm3 <- fifelse(is.na(bd), e$h$bd_field_moist, bd)
       e
     })
   # to_solus() is the slow step (~90 ms a pedon); run it on the cores too
-  parallel::mcmapply(function(p, e) to_solus(p, e, keep_desg = name %in% c("solus_desg", "solus_films_na_desg", "solus_z", "solus_z2", "solus_z3", "solus_z4", "solus_z5", "solus_z6", "solus_z7", "solus_z8", "solus_z9", "solus_z10", "solus_z11"),
+  parallel::mcmapply(function(p, e) to_solus(p, e, keep_desg = name %in% c("solus_desg", "solus_films_na_desg", "solus_z", "solus_z2", "solus_z3", "solus_z4", "solus_z5", "solus_z6", "solus_z7", "solus_z8", "solus_z9", "solus_z10", "solus_z11", "solus_z12"),
                               slices = name == "solus_slice",
                               add_cols = switch(name, solus_bscol = BSCOL_COLS,
                                 solus_bscol_struct = c(BSCOL_COLS, STRUCT_COLS),
@@ -533,6 +548,9 @@ build_src <- function(name) {
                                               ANDIC_COLS, NAF_COLS, P002_COLS, CONS_COLS,
                                               EFF_COLS),
                                 solus_z11 = c(BSCOL_COLS, STRUCT_COLS, FILM_COLS, NA_COLS, Z_COLS,
+                                              ANDIC_COLS, NAF_COLS, P002_COLS, CONS_COLS,
+                                              EFF_COLS, TEX_COLS),
+                                solus_z12 = c(BSCOL_COLS, STRUCT_COLS, FILM_COLS, NA_COLS, Z_COLS,
                                               ANDIC_COLS, NAF_COLS, P002_COLS, CONS_COLS,
                                               EFF_COLS, TEX_COLS))),
       pan$nasis, ex, SIMPLIFY = FALSE, mc.cores = cores)

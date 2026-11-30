@@ -63,7 +63,7 @@ print(dcast(acc, scenario ~ subset, value.var = "gg_acc")[, .(scenario, all, sin
 fwrite(acc[order(scenario, match(subset, names(cuts)))], file.path(res, "summary_by_classdate.csv"))
 
 rec <- rbindlist(lapply(c("all", "since_1999"), function(k) {
-  x <- d[cuts[[k]](year) & scenario %in% c("H", "Y", "Z", "Z2", "Z3", "Z4", "Z5", "Z6", "Z7", "Z8", "Z9", "Z10", "Z11")]
+  x <- d[cuts[[k]](year) & scenario %in% c("H", "Y", "Z", "Z2", "Z3", "Z4", "Z5", "Z6", "Z7", "Z8", "Z9", "Z10", "Z11", "Z12")]
   x[, .(subset = k, n = .N, recall = round(100 * mean(pred_order == ref_order, na.rm = TRUE), 0)),
     by = .(scenario, ref_order)]
 }))

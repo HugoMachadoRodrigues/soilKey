@@ -41,7 +41,8 @@ lab <- c(A = "lab only", B = "+ NASIS morphology", C = "+ designation inference"
          Z8 = "Z7 + dry value estimated from moist",
          Z9 = "Z8 + dry chroma estimated from moist",
          Z10 = "Z9 + dry hue taken as moist",
-         Z11 = "Z10 + NASIS field texture class")
+         Z11 = "Z10 + NASIS field texture class",
+         Z12 = "Z11 + NASIS field clay estimate")
 
 acc <- d[, {
   ok <- ref_order == pred_order
@@ -86,7 +87,7 @@ rec <- merge(d[scenario == "A", .(n = .N), by = ref_order], rec, by = "ref_order
 cat("\nRecall per reference order (%):\n"); print(rec[order(-n)])
 fwrite(rec, file.path(res, "summary_recall_by_order.csv"))
 
-conf <- d[scenario %in% c("C", "G", "H", "S", "T", "U", "V", "W", "X", "Y", "Z", "Z2", "Z3", "Z4", "Z5", "Z6", "Z7", "Z8", "Z9", "Z10", "Z11"), .N, by = .(scenario, ref_order, pred_order)]
+conf <- d[scenario %in% c("C", "G", "H", "S", "T", "U", "V", "W", "X", "Y", "Z", "Z2", "Z3", "Z4", "Z5", "Z6", "Z7", "Z8", "Z9", "Z10", "Z11", "Z12"), .N, by = .(scenario, ref_order, pred_order)]
 fwrite(conf, file.path(res, "confusion_C_G.csv"))
 
 # climate vs recorded regimes
