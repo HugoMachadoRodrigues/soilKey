@@ -30,6 +30,7 @@ failed its criteria, or the true order stayed undecided for want of data.
 | Z5 | Z4 + the dry and moist rupture resistance recorded in NASIS (consistence) |
 | Z6 | Z5 + the NASIS effervescence with HCl and the KSSL estimated organic carbon where none is measured |
 | Z7 | Z6 + the base saturation by sum of cations as a lower bound of the NH4OAc one, where that is missing and the sum gives 50 % or more |
+| Z8 | Z7 + the dry Munsell value estimated from the moist one where it is not recorded (moist + 2 below a moist value of 4, moist + 1 above) |
 
 The SOLUS set is clay, silt, sand, organic C, pH (1:1 H2O), CEC at pH 7,
 ECEC, CaCO3, gypsum, EC, SAR, bulk density and coarse fragments. It is a
@@ -61,6 +62,7 @@ No-information rate (majority order): 27.6 %.
 | Z5 Z4 + NASIS rupture resistance | 56.7 % | 0.48 | 33.6 % | 20.9 % |
 | Z6 Z5 + NASIS effervescence + estimated OC | 56.8 % | 0.48 | 33.7 % | 20.9 % |
 | Z7 Z6 + BS by sum as lower bound | 57.0 % | 0.48 | 33.7 % | 21.0 % |
+| Z8 Z7 + dry value estimated from moist | 59.4 % | 0.51 | 35.1 % | 21.9 % |
 
 With SOLUS properties alone the key falls below the no-information rate:
 82 % of the pedons leave their true order undecided, and the key keys out
@@ -171,6 +173,19 @@ to Mollisols, 56 to the right one and 2 away from it (Mollisol recall 38 to
 upper layers that lack the NH4OAc saturation mostly lack all chemistry, the
 sum of cations too.
 
+Z8 estimates the dry Munsell value from the moist one where only that is
+recorded: moist + 2 below a moist value of 4, moist + 1 above. In the
+horizons that record both, a moist value of 3 goes with a dry value of 5 or
+less in 90 % of the cases. It is the largest step of the SOLUS ladder: Z8
+gets 59.4 % (balanced accuracy 49.6 %, kappa 0.51); 1,017 pedons change
+order, 781 to the right one and 147 away from it. The mollic test reads the
+dry value, and the Mollisol recall goes from 39 to 48 % (since 1999, from 41
+to 56 %, one point above H). The albic test reads it too, and an albic
+horizon lets the spodic test pass without oxalate: the Spodosol recall goes
+from 27 to 35 %. Most of the pedons that turn wrong become Mollisols: 88
+Alfisols and 35 Inceptisols. Dry colour no longer blocks the Mollisols;
+base saturation (1,863), organic carbon (1,722) and CaCO3 (1,678) do.
+
 ### By date of the reference classification
 
 The reference is the classification of the sampled pedon (`samp_taxorder`),
@@ -190,6 +205,7 @@ of the filtered sets.
 | Z5 | 56.7 % | 58.2 % | 55.6 % | 54.1 % |
 | Z6 | 56.8 % | 58.3 % | 55.6 % | 54.5 % |
 | Z7 | 57.0 % | 58.3 % | 55.7 % | 54.5 % |
+| Z8 | 59.4 % | 61.5 % | 59.3 % | 60.6 % |
 
 The SOLUS scenarios do not gain from the filter: outdated reference classes
 cost them little. H gains, and the gap from Z2 to H grows from 3.5 points
@@ -205,8 +221,8 @@ Andisols and 79 against 67 % for the Histosols.
 The scripts use the local paths of the package checkout and of the KSSL
 GeoPackage (`soil_data/KSSL/`), as the other benchmarks here do. Set
 `SOILKEY_PKG` to a copy of the package to run against that copy instead of
-the checkout. `02_classify_scenarios.R` also defines the scenarios after Z7
-(Z8 to Z12); their results are added as their runs finish.
+the checkout. `02_classify_scenarios.R` also defines the scenarios after Z8
+(Z9 to Z12); their results are added as their runs finish.
 
 ```
 Rscript 01_build_panel.R <cache> [n]           # panel (lab + NASIS)
@@ -225,6 +241,7 @@ Rscript 06_split_panel.R <cache> <chunk_root>  # 3000-pedon chunks
 ./run_z5_chunks.sh                             # scenario Z5
 ./run_z6_chunks.sh                             # scenario Z6
 ./run_z7_chunks.sh                             # scenario Z7
+./run_z8_chunks.sh                             # scenario Z8
 Rscript 04_summarise.R <results>               # accuracy, anatomy, recall
 Rscript 05_diagnose.R <results> <scenario>     # per-order bottlenecks
 Rscript 07_by_classdate.R <results>            # by date of the reference
