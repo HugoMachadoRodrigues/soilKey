@@ -1,3 +1,14 @@
+# soilKey 0.9.463
+
+The KSSL key-ceiling benchmark (`inst/benchmarks/kssl_key_ceiling/`) gains
+scenario Z11: Z10 plus the NASIS field texture class, which the key reads
+where clay and sand are not measured. No package code changes.
+
+* 59.8 % of the orders right on the 26,726 pedons (Z10: 59.4 %), 0.2 points
+  below H; 349 pedons change order, 137 to the right one and 19 away.
+* Most changes are Entisols that become Inceptisols: the texture class
+  settles the texture test of the cambic horizon.
+
 # soilKey 0.9.462
 
 The KSSL key-ceiling benchmark (`inst/benchmarks/kssl_key_ceiling/`) gains
