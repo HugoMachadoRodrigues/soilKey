@@ -1,5 +1,18 @@
 # Changelog
 
+## soilKey 0.9.460
+
+The KSSL key-ceiling benchmark (`inst/benchmarks/kssl_key_ceiling/`)
+gains scenario Z8: Z7 plus the dry Munsell value estimated from the
+moist one where it is not recorded (moist + 2 below a moist value of 4,
+moist + 1 above). No package code changes.
+
+- 59.4 % of the orders right on the 26,726 pedons (Z7: 57.0 %), the
+  largest step of the SOLUS ladder; 1,017 pedons change order, 781 to
+  the right one and 147 away from it.
+- The mollic and albic tests read the dry value: the Mollisol recall
+  goes from 39 to 48 % and the Spodosol recall from 27 to 35 %.
+
 ## soilKey 0.9.459
 
 The KSSL key-ceiling benchmark (`inst/benchmarks/kssl_key_ceiling/`)
