@@ -1,5 +1,19 @@
 # Changelog
 
+## soilKey 0.9.461
+
+The KSSL key-ceiling benchmark (`inst/benchmarks/kssl_key_ceiling/`)
+gains scenario Z9: Z8 plus the dry Munsell chroma estimated from the
+moist one where it is not recorded. No package code changes.
+
+- The orders do not change (59.4 %; 4 pedons move). The great groups
+  lose (21.9 to 20.8 %): 820 Hapludalfs become Glossudalfs.
+- The cause is the glossic test of soilKey (`glossic_subgroup_usda()`),
+  a proxy that takes the WRB albic horizon at or above the top of the
+  argillic one. Soil Taxonomy’s glossic horizon needs albic materials
+  that tongue into the argillic. The missing dry chroma used to hide
+  this.
+
 ## soilKey 0.9.460
 
 The KSSL key-ceiling benchmark (`inst/benchmarks/kssl_key_ceiling/`)

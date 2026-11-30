@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.460</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.461</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,6 +52,12 @@
       <small>Source: <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.461" id="soilkey-09461">soilKey 0.9.461<a class="anchor" aria-label="anchor" href="#soilkey-09461"></a></h2>
+<p>The KSSL key-ceiling benchmark (<code>inst/benchmarks/kssl_key_ceiling/</code>) gains scenario Z9: Z8 plus the dry Munsell chroma estimated from the moist one where it is not recorded. No package code changes.</p>
+<ul><li>The orders do not change (59.4 %; 4 pedons move). The great groups lose (21.9 to 20.8 %): 820 Hapludalfs become Glossudalfs.</li>
+<li>The cause is the glossic test of soilKey (<code>glossic_subgroup_usda()</code>), a proxy that takes the WRB albic horizon at or above the top of the argillic one. Soil Taxonomy’s glossic horizon needs albic materials that tongue into the argillic. The missing dry chroma used to hide this.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.460" id="soilkey-09460">soilKey 0.9.460<a class="anchor" aria-label="anchor" href="#soilkey-09460"></a></h2>
 <p>The KSSL key-ceiling benchmark (<code>inst/benchmarks/kssl_key_ceiling/</code>) gains scenario Z8: Z7 plus the dry Munsell value estimated from the moist one where it is not recorded (moist + 2 below a moist value of 4, moist + 1 above). No package code changes.</p>
