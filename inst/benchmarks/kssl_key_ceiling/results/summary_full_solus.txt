@@ -19,14 +19,15 @@ No-information rate (majority order): 27.6 %
 14:        X                           W + clay films 26726      43.4 42.8–44.0
 15:        Y       X + exchangeable Na + designations 26726      54.0 53.4–54.6
 16:        Z     Y + slickensides, oxalate, BS by sum 26726      56.3 55.7–56.9
-17:       Z2 Z + phosphate retention + volcanic glass 26726      56.5 55.9–57.1
-18:       Z3   Z2 + pH NaF + field-moist bulk density 26726      56.6 56.0–57.2
-19:       Z4                  Z3 + 0.02-2 mm fraction 26726      56.6 56.0–57.2
-20:       Z5            Z4 + NASIS rupture resistance 26726      56.7 56.1–57.3
-21:       Z6  Z5 + NASIS effervescence + estimated OC 26726      56.8 56.2–57.4
-22:       Z7            Z6 + BS by sum as lower bound 26726      57.0 56.4–57.6
-23:       Z8      Z7 + dry value estimated from moist 26726      59.4 58.8–59.9
-24:       Z9     Z8 + dry chroma estimated from moist 26726      59.4 58.8–59.9
+17:      Z10              Z9 + dry hue taken as moist 26726      59.4 58.8–59.9
+18:       Z2 Z + phosphate retention + volcanic glass 26726      56.5 55.9–57.1
+19:       Z3   Z2 + pH NaF + field-moist bulk density 26726      56.6 56.0–57.2
+20:       Z4                  Z3 + 0.02-2 mm fraction 26726      56.6 56.0–57.2
+21:       Z5            Z4 + NASIS rupture resistance 26726      56.7 56.1–57.3
+22:       Z6  Z5 + NASIS effervescence + estimated OC 26726      56.8 56.2–57.4
+23:       Z7            Z6 + BS by sum as lower bound 26726      57.0 56.4–57.6
+24:       Z8      Z7 + dry value estimated from moist 26726      59.4 58.8–59.9
+25:       Z9     Z8 + dry chroma estimated from moist 26726      59.4 58.8–59.9
     scenario                                    label     n order_acc  order_ci
       <char>                                   <char> <int>     <num>    <char>
     order_balacc order_kappa suborder_acc gg_acc
@@ -47,14 +48,15 @@ No-information rate (majority order): 27.6 %
 14:         28.0       0.322         23.2   14.3
 15:         39.2       0.445         31.9   19.9
 16:         45.5       0.476         33.5   20.9
-17:         47.4       0.479         33.6   20.9
-18:         47.9       0.481         33.6   20.9
-19:         48.2       0.481         33.6   20.9
-20:         48.2       0.482         33.6   20.9
-21:         48.3       0.483         33.7   20.9
-22:         48.3       0.485         33.7   21.0
-23:         49.6       0.512         35.1   21.9
-24:         49.6       0.512         35.2   20.8
+17:         49.6       0.512         35.2   20.8
+18:         47.4       0.479         33.6   20.9
+19:         47.9       0.481         33.6   20.9
+20:         48.2       0.481         33.6   20.9
+21:         48.2       0.482         33.6   20.9
+22:         48.3       0.483         33.7   20.9
+23:         48.3       0.485         33.7   21.0
+24:         49.6       0.512         35.1   21.9
+25:         49.6       0.512         35.2   20.8
     order_balacc order_kappa suborder_acc gg_acc
            <num>       <num>        <num>  <num>
 
@@ -67,122 +69,126 @@ Key: <err_class>
 3:       preempted by an earlier order  1116  2086  2164  2174  2164  2174
 4:      true order failed its criteria  2389  2949  2950  3002  2950  3002
 5: true order undecided (missing data) 13631  6518  6502  6369  5298  5165
-       G     H     S     T     U     V     W     X     Y     Z    Z2    Z3
+       G     H     S     T     U     V     W     X     Y     Z   Z10    Z2
    <int> <int> <int> <int> <int> <int> <int> <int> <int> <int> <int> <int>
-1: 15633 16038  2650  2641  8358  2811  7129 11598 14445 15047 15103 15123
+1: 15633 16038  2650  2641  8358  2811  7129 11598 14445 15047 15864 15103
 2:     0     0     0     1     0     0     0     0     0     0     0     0
-3:  2219  2682   360   347   909   363  1679  2021  2277  2525  2588  2600
-4:  3570  2882  1771  1564  1765  3156  3350  3408  3303  2871  2956  2954
-5:  5304  5124 21945 22173 15694 20396 14568  9699  6701  6283  6079  6049
-      Z4    Z5    Z6    Z7    Z8    Z9
-   <int> <int> <int> <int> <int> <int>
-1: 15132 15166 15174 15228 15862 15864
-2:     0     0     0     0     0     0
-3:  2609  2625  2630  2633  2799  2797
-4:  2957  2976  2988  3013  3072  3070
-5:  6028  5959  5934  5852  4993  4995
+3:  2219  2682   360   347   909   363  1679  2021  2277  2525  2797  2588
+4:  3570  2882  1771  1564  1765  3156  3350  3408  3303  2871  3070  2956
+5:  5304  5124 21945 22173 15694 20396 14568  9699  6701  6283  4995  6079
+      Z3    Z4    Z5    Z6    Z7    Z8    Z9
+   <int> <int> <int> <int> <int> <int> <int>
+1: 15123 15132 15166 15174 15228 15862 15864
+2:     0     0     0     0     0     0     0
+3:  2600  2609  2625  2630  2633  2799  2797
+4:  2954  2957  2976  2988  3013  3072  3070
+5:  6049  6028  5959  5934  5852  4993  4995
 
 Top pre-empting orders:
-    scenario                 err_type     N
-      <char>                   <char> <int>
- 1:        A    preempted_by_Ultisols   420
- 2:        A    preempted_by_Alfisols   368
- 3:        A preempted_by_Inceptisols   230
- 4:        A     preempted_by_Oxisols    76
- 5:        B preempted_by_Inceptisols   487
- 6:        B    preempted_by_Ultisols   455
- 7:        B    preempted_by_Alfisols   450
- 8:        B   preempted_by_Mollisols   313
- 9:        C    preempted_by_Alfisols   568
-10:        C    preempted_by_Ultisols   455
-11:        C preempted_by_Inceptisols   447
-12:        C   preempted_by_Mollisols   313
-13:        D    preempted_by_Alfisols   568
-14:        D    preempted_by_Ultisols   455
-15:        D preempted_by_Inceptisols   452
-16:        D   preempted_by_Mollisols   313
-17:        E    preempted_by_Alfisols   456
-18:        E    preempted_by_Ultisols   454
-19:        E preempted_by_Inceptisols   354
-20:        E   preempted_by_Mollisols   313
-21:        F    preempted_by_Alfisols   456
-22:        F    preempted_by_Ultisols   454
-23:        F preempted_by_Inceptisols   359
-24:        F   preempted_by_Mollisols   313
-25:        G    preempted_by_Alfisols   499
-26:        G    preempted_by_Ultisols   455
-27:        G preempted_by_Inceptisols   417
-28:        G   preempted_by_Mollisols   313
-29:        H   preempted_by_Aridisols   761
-30:        H    preempted_by_Ultisols   455
-31:        H    preempted_by_Alfisols   395
-32:        H preempted_by_Inceptisols   366
-33:        S preempted_by_Inceptisols   266
-34:        S     preempted_by_Oxisols    73
-35:        S   preempted_by_Histosols    14
-36:        S    preempted_by_Alfisols     7
-37:        T preempted_by_Inceptisols   249
-38:        T     preempted_by_Oxisols    71
-39:        T   preempted_by_Histosols    16
-40:        T    preempted_by_Alfisols    11
-41:        U   preempted_by_Aridisols   303
-42:        U    preempted_by_Alfisols   286
-43:        U preempted_by_Inceptisols   226
-44:        U     preempted_by_Oxisols    76
-45:        V preempted_by_Inceptisols   266
-46:        V     preempted_by_Oxisols    73
-47:        V   preempted_by_Histosols    14
-48:        V    preempted_by_Ultisols     6
-49:        W preempted_by_Inceptisols  1176
-50:        W   preempted_by_Mollisols   406
-51:        W     preempted_by_Oxisols    73
-52:        W   preempted_by_Histosols    14
-53:        X preempted_by_Inceptisols  1125
-54:        X   preempted_by_Mollisols   325
-55:        X    preempted_by_Ultisols   251
-56:        X    preempted_by_Alfisols   233
-57:        Y   preempted_by_Aridisols   761
-58:        Y    preempted_by_Alfisols   417
-59:        Y preempted_by_Inceptisols   370
-60:        Y    preempted_by_Ultisols   320
-61:        Z   preempted_by_Aridisols   760
-62:        Z    preempted_by_Ultisols   460
-63:        Z    preempted_by_Alfisols   392
-64:        Z preempted_by_Inceptisols   364
-65:       Z2   preempted_by_Aridisols   759
-66:       Z2    preempted_by_Ultisols   456
-67:       Z2    preempted_by_Alfisols   391
-68:       Z2 preempted_by_Inceptisols   361
-69:       Z3   preempted_by_Aridisols   759
-70:       Z3    preempted_by_Ultisols   455
-71:       Z3    preempted_by_Alfisols   390
-72:       Z3 preempted_by_Inceptisols   361
-73:       Z4   preempted_by_Aridisols   759
-74:       Z4    preempted_by_Ultisols   455
-75:       Z4    preempted_by_Alfisols   390
-76:       Z4 preempted_by_Inceptisols   361
-77:       Z5   preempted_by_Aridisols   761
-78:       Z5    preempted_by_Ultisols   455
-79:       Z5    preempted_by_Alfisols   389
-80:       Z5 preempted_by_Inceptisols   361
-81:       Z6   preempted_by_Aridisols   766
-82:       Z6    preempted_by_Ultisols   455
-83:       Z6    preempted_by_Alfisols   389
-84:       Z6 preempted_by_Inceptisols   360
-85:       Z7   preempted_by_Aridisols   766
-86:       Z7    preempted_by_Ultisols   455
-87:       Z7    preempted_by_Alfisols   389
-88:       Z7 preempted_by_Inceptisols   360
-89:       Z8   preempted_by_Aridisols   766
-90:       Z8   preempted_by_Mollisols   455
-91:       Z8    preempted_by_Ultisols   454
-92:       Z8    preempted_by_Alfisols   379
-93:       Z9   preempted_by_Aridisols   766
-94:       Z9    preempted_by_Ultisols   454
-95:       Z9   preempted_by_Mollisols   453
-96:       Z9    preempted_by_Alfisols   379
-    scenario                 err_type     N
-      <char>                   <char> <int>
+     scenario                 err_type     N
+       <char>                   <char> <int>
+  1:        A    preempted_by_Ultisols   420
+  2:        A    preempted_by_Alfisols   368
+  3:        A preempted_by_Inceptisols   230
+  4:        A     preempted_by_Oxisols    76
+  5:        B preempted_by_Inceptisols   487
+  6:        B    preempted_by_Ultisols   455
+  7:        B    preempted_by_Alfisols   450
+  8:        B   preempted_by_Mollisols   313
+  9:        C    preempted_by_Alfisols   568
+ 10:        C    preempted_by_Ultisols   455
+ 11:        C preempted_by_Inceptisols   447
+ 12:        C   preempted_by_Mollisols   313
+ 13:        D    preempted_by_Alfisols   568
+ 14:        D    preempted_by_Ultisols   455
+ 15:        D preempted_by_Inceptisols   452
+ 16:        D   preempted_by_Mollisols   313
+ 17:        E    preempted_by_Alfisols   456
+ 18:        E    preempted_by_Ultisols   454
+ 19:        E preempted_by_Inceptisols   354
+ 20:        E   preempted_by_Mollisols   313
+ 21:        F    preempted_by_Alfisols   456
+ 22:        F    preempted_by_Ultisols   454
+ 23:        F preempted_by_Inceptisols   359
+ 24:        F   preempted_by_Mollisols   313
+ 25:        G    preempted_by_Alfisols   499
+ 26:        G    preempted_by_Ultisols   455
+ 27:        G preempted_by_Inceptisols   417
+ 28:        G   preempted_by_Mollisols   313
+ 29:        H   preempted_by_Aridisols   761
+ 30:        H    preempted_by_Ultisols   455
+ 31:        H    preempted_by_Alfisols   395
+ 32:        H preempted_by_Inceptisols   366
+ 33:        S preempted_by_Inceptisols   266
+ 34:        S     preempted_by_Oxisols    73
+ 35:        S   preempted_by_Histosols    14
+ 36:        S    preempted_by_Alfisols     7
+ 37:        T preempted_by_Inceptisols   249
+ 38:        T     preempted_by_Oxisols    71
+ 39:        T   preempted_by_Histosols    16
+ 40:        T    preempted_by_Alfisols    11
+ 41:        U   preempted_by_Aridisols   303
+ 42:        U    preempted_by_Alfisols   286
+ 43:        U preempted_by_Inceptisols   226
+ 44:        U     preempted_by_Oxisols    76
+ 45:        V preempted_by_Inceptisols   266
+ 46:        V     preempted_by_Oxisols    73
+ 47:        V   preempted_by_Histosols    14
+ 48:        V    preempted_by_Ultisols     6
+ 49:        W preempted_by_Inceptisols  1176
+ 50:        W   preempted_by_Mollisols   406
+ 51:        W     preempted_by_Oxisols    73
+ 52:        W   preempted_by_Histosols    14
+ 53:        X preempted_by_Inceptisols  1125
+ 54:        X   preempted_by_Mollisols   325
+ 55:        X    preempted_by_Ultisols   251
+ 56:        X    preempted_by_Alfisols   233
+ 57:        Y   preempted_by_Aridisols   761
+ 58:        Y    preempted_by_Alfisols   417
+ 59:        Y preempted_by_Inceptisols   370
+ 60:        Y    preempted_by_Ultisols   320
+ 61:        Z   preempted_by_Aridisols   760
+ 62:        Z    preempted_by_Ultisols   460
+ 63:        Z    preempted_by_Alfisols   392
+ 64:        Z preempted_by_Inceptisols   364
+ 65:      Z10   preempted_by_Aridisols   766
+ 66:      Z10    preempted_by_Ultisols   454
+ 67:      Z10   preempted_by_Mollisols   453
+ 68:      Z10    preempted_by_Alfisols   379
+ 69:       Z2   preempted_by_Aridisols   759
+ 70:       Z2    preempted_by_Ultisols   456
+ 71:       Z2    preempted_by_Alfisols   391
+ 72:       Z2 preempted_by_Inceptisols   361
+ 73:       Z3   preempted_by_Aridisols   759
+ 74:       Z3    preempted_by_Ultisols   455
+ 75:       Z3    preempted_by_Alfisols   390
+ 76:       Z3 preempted_by_Inceptisols   361
+ 77:       Z4   preempted_by_Aridisols   759
+ 78:       Z4    preempted_by_Ultisols   455
+ 79:       Z4    preempted_by_Alfisols   390
+ 80:       Z4 preempted_by_Inceptisols   361
+ 81:       Z5   preempted_by_Aridisols   761
+ 82:       Z5    preempted_by_Ultisols   455
+ 83:       Z5    preempted_by_Alfisols   389
+ 84:       Z5 preempted_by_Inceptisols   361
+ 85:       Z6   preempted_by_Aridisols   766
+ 86:       Z6    preempted_by_Ultisols   455
+ 87:       Z6    preempted_by_Alfisols   389
+ 88:       Z6 preempted_by_Inceptisols   360
+ 89:       Z7   preempted_by_Aridisols   766
+ 90:       Z7    preempted_by_Ultisols   455
+ 91:       Z7    preempted_by_Alfisols   389
+ 92:       Z7 preempted_by_Inceptisols   360
+ 93:       Z8   preempted_by_Aridisols   766
+ 94:       Z8   preempted_by_Mollisols   455
+ 95:       Z8    preempted_by_Ultisols   454
+ 96:       Z8    preempted_by_Alfisols   379
+ 97:       Z9   preempted_by_Aridisols   766
+ 98:       Z9    preempted_by_Ultisols   454
+ 99:       Z9   preempted_by_Mollisols   453
+100:       Z9    preempted_by_Alfisols   379
+     scenario                 err_type     N
+       <char>                   <char> <int>
 
 Most frequent missing attributes blocking the true order:
      scenario                 attr     N
@@ -193,11 +199,11 @@ Most frequent missing attributes blocking the true order:
   4:        A    munsell_value_dry  9569
   5:        A   rupture_resistance  8745
  ---                                    
-140:       Z9            caco3_pct  2456
-141:       Z9               oc_pct  2133
-142:       Z9 munsell_chroma_moist  1417
-143:       Z9  munsell_value_moist  1390
-144:       Z9   rupture_resistance  1076
+146:       Z9            caco3_pct  2456
+147:       Z9               oc_pct  2133
+148:       Z9 munsell_chroma_moist  1417
+149:       Z9  munsell_value_moist  1390
+150:       Z9   rupture_resistance  1076
 
 Recall per reference order (%):
       ref_order     n     A     B     C     D     E     F     G     H     S
@@ -213,32 +219,32 @@ Recall per reference order (%):
  9:    andisols   476     0    41    41    41    41    41    41    41     0
 10:   histosols   320    56    68    68    68    68    68    68    68    54
 11:    gelisols     3     0     0     0     0     0     0     0     0     0
-        T     U     V     W     X     Y     Z    Z2    Z3    Z4    Z5    Z6
+        T     U     V     W     X     Y     Z   Z10    Z2    Z3    Z4    Z5
     <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num>
- 1:     0     0     0    41    40    38    37    37    37    37    38    38
- 2:     0    84     0     0    62    80    78    78    78    78    78    78
- 3:     7     7     8    77    71    61    60    59    59    59    58    58
+ 1:     0     0     0    41    40    38    37    48    37    37    37    38
+ 2:     0    84     0     0    62    80    78    77    78    78    78    78
+ 3:     7     7     8    77    71    61    60    57    59    59    59    58
  4:     0     0     5     5    33    42    58    58    58    58    58    58
- 5:    89    85    89    50    49    69    69    69    69    69    69    69
+ 5:    89    85    89    50    49    69    69    68    69    69    69    69
  6:     0    26     0     0     0    66    66    66    66    66    66    66
- 7:     0     0     0     0     0    19    26    27    27    27    27    27
+ 7:     0     0     0     0     0    19    26    35    27    27    27    27
  8:     0     0     0     0     0     0    49    49    49    49    49    49
- 9:     0     0     0     0     0     0     0    22    28    30    30    30
+ 9:     0     0     0     0     0     0     0    30    22    28    30    30
 10:    53    56    54    54    54    56    56    57    57    57    57    57
 11:     0     0     0     0     0     0     0     0     0     0     0     0
-       Z7    Z8    Z9
-    <num> <num> <num>
- 1:    39    48    48
- 2:    78    77    77
- 3:    58    57    57
- 4:    58    58    58
- 5:    69    68    68
- 6:    66    66    66
- 7:    27    35    35
- 8:    49    49    49
- 9:    30    30    30
-10:    57    57    57
-11:     0     0     0
+       Z6    Z7    Z8    Z9
+    <num> <num> <num> <num>
+ 1:    38    39    48    48
+ 2:    78    78    77    77
+ 3:    58    58    57    57
+ 4:    58    58    58    58
+ 5:    69    69    68    68
+ 6:    66    66    66    66
+ 7:    27    27    35    35
+ 8:    49    49    49    49
+ 9:    30    30    30    30
+10:    57    57    57    57
+11:     0     0     0     0
 
 SMR climate vs record (aquic excluded): Thornthwaite 74 % | Hargreaves 80.6 % of  18441 
     record hargreaves     N
