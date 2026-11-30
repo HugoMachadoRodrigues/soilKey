@@ -466,8 +466,10 @@ test_that("the new attributes are documented in the schemas, naming the KA5", {
 test_that("the KA5 sources are ASCII", {
   skip_on_cran()
   src <- testthat::test_path("..", "..", "R")
-  skip_if_not(dir.exists(src), "package sources not available")
-  for (f in c("designation-ka5.R", "ka5-field-codes.R")) {
+  fns <- c("designation-ka5.R", "ka5-field-codes.R")
+  # covr runs the tests beside an installed R/, which holds no source files
+  skip_if_not(all(file.exists(file.path(src, fns))), "package sources not available")
+  for (f in fns) {
     x <- readLines(file.path(src, f), warn = FALSE, encoding = "UTF-8")
     expect_false(any(grepl("[^\\x01-\\x7F]", x, perl = TRUE)), info = f)
   }

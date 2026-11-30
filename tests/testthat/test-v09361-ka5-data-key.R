@@ -351,8 +351,10 @@ test_that("the horizon panel and the ASCII sources", {
   expect_identical(pn$depth, c("0-15", "15-50", "50-90"))
   expect_identical(pn$horizon, c("Ah", "Bv", "ilCv"))
   src <- testthat::test_path("..", "..", "R")
-  skip_if_not(dir.exists(src), "package sources not available")
-  for (fn in c("ka5-readers.R", "diagnostics-ka5-horizons.R")) {
+  fns <- c("ka5-readers.R", "diagnostics-ka5-horizons.R")
+  # covr runs the tests beside an installed R/, which holds no source files
+  skip_if_not(all(file.exists(file.path(src, fns))), "package sources not available")
+  for (fn in fns) {
     txt <- readLines(file.path(src, fn), warn = FALSE)
     expect_false(any(grepl("[^\\x01-\\x7F]", txt, perl = TRUE)), info = fn)
   }

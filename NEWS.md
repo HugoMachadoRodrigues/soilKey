@@ -1,3 +1,10 @@
+# soilKey 0.9.468
+
+The five KA5 tests that check that the sources are ASCII are skipped where
+the source files are not there, as under covr, which runs the tests beside
+an installed `R/` directory. They made the test-coverage job fail. Tests
+only; no package code changes.
+
 # soilKey 0.9.467
 
 The KSSL key-ceiling benchmark (`inst/benchmarks/kssl_key_ceiling/`) is

@@ -436,8 +436,10 @@ test_that("the data-route twins key to their subtype where the data route reache
 test_that("the KA5 wet subtype and overlay sources are ASCII", {
   skip_on_cran()
   src <- testthat::test_path("..", "..", "R")
-  skip_if_not(dir.exists(src), "package sources not available")
-  for (fn in c("subtypes-ka5.R", "examples-ka5-subtypes.R", "overlays-ka5.R")) {
+  fns <- c("subtypes-ka5.R", "examples-ka5-subtypes.R", "overlays-ka5.R")
+  # covr runs the tests beside an installed R/, which holds no source files
+  skip_if_not(all(file.exists(file.path(src, fns))), "package sources not available")
+  for (fn in fns) {
     txt <- readLines(file.path(src, fn), warn = FALSE)
     expect_false(any(grepl("[^\\x01-\\x7F]", txt, perl = TRUE)), info = fn)
   }
