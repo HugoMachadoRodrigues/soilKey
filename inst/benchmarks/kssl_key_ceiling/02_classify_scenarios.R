@@ -44,6 +44,7 @@
 # as an upper bound.
 #
 # Usage: Rscript 02_classify_scenarios.R <cache_dir> <out_dir> [cores] [scenarios, e.g. S,U,T]
+# (environment: SOILKEY_PKG, a package copy; PEDON_KEYS, a file of pedon keys)
 
 args  <- commandArgs(trailingOnly = TRUE)
 cache <- args[1]; out <- args[2]
@@ -56,6 +57,13 @@ suppressMessages(pkgload::load_all(Sys.getenv("SOILKEY_PKG", SK), quiet = TRUE))
 library(data.table)
 
 pan  <- readRDS(file.path(cache, "kssl_panel.rds"))
+# PEDON_KEYS: a file of pedon keys (one per line) restricting the run to them
+if (nzchar(Sys.getenv("PEDON_KEYS"))) {
+  keep <- readLines(Sys.getenv("PEDON_KEYS"))
+  k <- which(vapply(pan$nasis, function(p) p$site$id, "") %in% keep)
+  pan$lab <- pan$lab[k]; pan$nasis <- pan$nasis[k]
+  pan$meta <- pan$meta[as.character(pedon_key) %in% keep]
+}
 meta <- pan$meta
 
 # ---- oracle regimes from the reference classification -----------------------
