@@ -50,3 +50,28 @@ test_that("plot_profile() draws a profile, colours recorded or not, and restores
   expect_null(plot_profile(p))
   expect_error(plot_profile(1), "PedonRecord")
 })
+
+test_that("a recorded colour with no RGB value is grey and the others keep theirs", {
+  skip_on_cran()
+  skip_if_not_installed("aqp")
+  p <- make_ferralsol_canonical()
+  p$horizons$munsell_hue_moist[2] <- "99ZZ"
+  h <- p$horizons
+  expect_true(is.na(suppressWarnings(
+    aqp::munsell2rgb(h$munsell_hue_moist[2], h$munsell_value_moist[2],
+                     h$munsell_chroma_moist[2]))))
+  drawn <- NULL
+  testthat::local_mocked_bindings(
+    plotSPC = function(x, ...) { drawn <<- aqp::horizons(x); invisible(NULL) },
+    .package = "aqp")
+  f <- tempfile(fileext = ".pdf")
+  grDevices::pdf(f)
+  on.exit({grDevices::dev.off(); unlink(f)})
+  suppressWarnings(plot_profile(p))
+  ord <- order(drawn$top_cm)
+  expect_equal(drawn$soil_colour[ord][2], "#bdbdbd")
+  valid <- aqp::munsell2rgb(h$munsell_hue_moist[-2], h$munsell_value_moist[-2],
+                            h$munsell_chroma_moist[-2])
+  expect_equal(drawn$soil_colour[ord][-2], valid)
+  expect_false("#bdbdbd" %in% valid)
+})
