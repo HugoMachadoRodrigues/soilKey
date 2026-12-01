@@ -1,3 +1,9 @@
+# soilKey 0.9.470
+
+The test-coverage workflow authenticates its Codecov upload by OIDC instead
+of a `CODECOV_TOKEN` secret, which was never set, so Codecov rejected the
+reports. Workflow only; no package code changes.
+
 # soilKey 0.9.469
 
 The GitHub workflows use actions that run on Node.js 24 (checkout v7,
