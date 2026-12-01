@@ -20,8 +20,9 @@ Second of the corrections of the audit of the Canadian key. No key changes.
   the suffix column is litter. 50 pedons, 5 names.
 * Columns that hold something else are not read for the dataset as a whole:
   base saturation that disagrees with the bases and the CEC (datasets 2 and 4,
-  982 horizons) and N that does not follow the organic C (datasets 15, 28 and
-  73, 79 values). Cations in percent of the CEC (dataset 21) become cmol/kg.
+  982 horizons) and N that does not follow the organic C (datasets 15 and 28,
+  75 values). Cations in percent of the CEC (dataset 21) become cmol/kg. These
+  checks read the whole database, so a sample (`max_n`) has the same values.
   The hue "010yr" is 10YR.
 * `npdb_soil_climate()`: a month with no temperature leaves the Hargreaves
   index undecided, as it did Thornthwaite's.

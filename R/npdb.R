@@ -127,9 +127,12 @@ load_npdb_pedons <- function(dir, max_n = NULL, seed = NULL, verbose = TRUE) {
     if (!is.null(seed)) set.seed(seed)
     ids <- sample(ids, max_n)
   }
-  hz <- hz[hz$PEDON_ID %in% ids, , drop = FALSE]
+  # the dataset checks below (units, columns that hold something else) read
+  # every horizon, so that a sample gets the values of the whole database
+  hz <- hz[hz$PEDON_ID %in% info$PEDON_ID, , drop = FALSE]
   hz <- hz[order(hz$PEDON_ID, hz$LAYER_ID), , drop = FALSE]
-  if (isTRUE(verbose)) cat(sprintf("[npdb] %d pedons, %d horizons\n", length(ids), nrow(hz)))
+  if (isTRUE(verbose)) cat(sprintf("[npdb] %d pedons, %d horizons\n", length(ids),
+                                   sum(hz$PEDON_ID %in% ids)))
 
   key <- function(d) paste(d$PEDON_ID, d$LAYER_ID)
   pick <- function(d, col) {
@@ -148,10 +151,10 @@ load_npdb_pedons <- function(dir, max_n = NULL, seed = NULL, verbose = TRUE) {
   cec <- num(pick(ch, "CEC"), 0, 300)
   # a dataset whose cations are percent of the CEC (they add to 100)
   in_pct <- .npdb_cations_in_pct(cat_, num(pick(ch, "EXCH_H"), 0, 200), ds)
-  bs_pct <- ifelse(in_pct, cat_$ca + cat_$mg + cat_$k + cat_$na, NA_real_)
+  # (their sum is the base saturation, CEC or not)
+  bs <- .npdb_base_saturation(num(pick(ch, "BASE_SATN"), 0, 100), cat_,
+                              ifelse(in_pct, 100, cec), ds)
   cat_ <- lapply(cat_, function(v) ifelse(in_pct, v * cec / 100, v))
-  bs <- .npdb_base_saturation(num(pick(ch, "BASE_SATN"), 0, 100), cat_, cec, ds)
-  bs <- ifelse(is.na(bs), pmin(bs_pct, 100), bs)
   phs <- .npdb_ph(num(pick(ch, "PH_H2O"), 2, 11), num(pick(ch, "PH_CACL2"), 2, 11), ds)
 
   # colours: moist and dry
@@ -199,6 +202,7 @@ load_npdb_pedons <- function(dir, max_n = NULL, seed = NULL, verbose = TRUE) {
                   rupture_resistance = cons, stringsAsFactors = FALSE)
   rules <- load_rules("cssc3")
   drain <- if (!is.null(pr)) pr$DRAINAGE[match(ids, pr$PEDON_ID)] else rep(NA, length(ids))
+  H <- H[H$pid %in% ids, , drop = FALSE]
   by_id <- split(H, H$pid)
   out <- lapply(seq_along(ids), function(k) {
     id <- ids[k]; h <- by_id[[as.character(id)]]
@@ -258,18 +262,23 @@ load_npdb_pedons <- function(dir, max_n = NULL, seed = NULL, verbose = TRUE) {
 # read.
 .npdb_clean_n <- function(n, oc, pid, ds) {
   n[!is.na(n) & n == 9] <- NA_real_
-  # the dataset check reads every value, before the copied ones are dropped
+  fac <- function(m) ifelse(is.na(m), NA_real_, ifelse(m >= 5 & m <= 40, 1, ifelse(m >= 0.5 & m < 4, 0.1, NA_real_)))
+  pedon_median <- function(r) tapply(r, pid, function(v)
+    if (sum(!is.na(v)) >= 2L) stats::median(v, na.rm = TRUE) else NA_real_)
+  # the dataset check reads every value, before the copied ones are dropped,
+  # in the unit of its pedon where that is known
   ok <- !is.na(n) & n > 0 & !is.na(oc) & oc > 0.3 & oc < 15
+  f0 <- fac(pedon_median(ifelse(ok, oc / n, NA_real_))[as.character(pid)])
+  n0 <- n * ifelse(is.na(f0), 1, f0)
   other <- vapply(split(which(ok), ds[ok]), function(i) length(i) >= 100L &&
-    isTRUE(stats::cor(n[i], oc[i], method = "spearman") < 0.3), NA)
+    isTRUE(stats::cor(n0[i], oc[i], method = "spearman") < 0.3), NA)
   no_n <- as.character(ds) %in% names(other)[other]
   n[no_n] <- NA_real_
   copied <- tapply(n, pid, function(v) { v <- v[!is.na(v)]; length(v) >= 3L && length(unique(v)) == 1L })
   n[as.character(pid) %in% names(copied)[copied %in% TRUE]] <- NA_real_
   usable <- !is.na(n) & n > 0 & !is.na(oc) & oc > 0.3 & oc < 15
   r <- ifelse(usable, oc / n, NA_real_)
-  fac <- function(m) ifelse(is.na(m), NA_real_, ifelse(m >= 5 & m <= 40, 1, ifelse(m >= 0.5 & m < 4, 0.1, NA_real_)))
-  by_p <- tapply(r, pid, function(v) if (sum(!is.na(v)) >= 2L) stats::median(v, na.rm = TRUE) else NA_real_)
+  by_p <- pedon_median(r)
   by_d <- tapply(r, ds, function(v) if (any(!is.na(v))) stats::median(v, na.rm = TRUE) else NA_real_)
   fp <- fac(by_p[as.character(pid)]); fd <- fac(by_d[as.character(ds)])
   f <- ifelse(!is.na(fp), fp, fd)

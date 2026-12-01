@@ -53,6 +53,10 @@ test_that("a dataset with something else in a column is not read", {
   expect_equal(ok, oc / 12)
   off <- soilKey:::.npdb_clean_n(sample(oc) / 12, oc, 1:200, rep(2L, 200))
   expect_true(all(is.na(off)))
+  # pedons in g/kg and in percent in one dataset are valid
+  oc <- c(seq(0.5, 0.99, 0.01), seq(1, 1.49, 0.01))
+  mixed <- c(10 * oc[1:50], oc[51:100]) / 12
+  expect_equal(soilKey:::.npdb_clean_n(mixed, oc, rep(1:2, each = 50), rep(3L, 100)), oc / 12)
 })
 
 test_that("hue 010 is 10", {
@@ -107,4 +111,27 @@ test_that("load_npdb_pedons reads TX_PHASE_1 where CSSC_SBGRP is empty", {
   expect_identical(p[["1"]]$site$reference_cssc_subgroup, "Orthic Gray Luvisol")
   expect_identical(p[["1"]]$site$reference_cssc_subgroup_source, "TX_PHASE_1")
   expect_identical(p[["2"]]$site$reference_cssc_subgroup_source, "CSSC_SBGRP")
+})
+
+test_that("a dataset in percent of the CEC: base saturation without CEC, and samples", {
+  skip_on_cran()
+  d <- file.path(tempdir(), "npdb-pct"); dir.create(d, showWarnings = FALSE)
+  w <- function(f, x) writeBin(charToRaw(paste0(paste(x, collapse = "\r\n"), "\r\n")), file.path(d, f))
+  k <- 1:25
+  w("Info.csv", c("OID_,PROVINCE,DATASET_ID,PEDON_ID,CSSC_ORDER,CSSC_GTGRP,CSSC_SBGRP,DD_LAT_N,DD_LONG_N",
+                  sprintf("%d,pei,21,%d,podzol,humo-ferric,orthic,46,-63", k, k)))
+  w("Horizons.csv", c("OID_,PEDON_ID,LAYER_ID,U_DEPTH,L_DEPTH,HZN_MAS,HZN_SUF,HZN_MOD,HZN_LIT",
+                      sprintf("%d,%d,1,0,20,A,p, , ", k, k)))
+  w("Chemical.csv", c("OID_,PEDON_ID,LAYER_ID,EXCH_CA,EXCH_MG,EXCH_K,EXCH_NA,EXCH_H,CEC,BASE_SATN",
+                      sprintf("%d,%d,1,60,20,4,1,15,%s,%s", k, k, ifelse(k == 1, " ", "15"),
+                              ifelse(k <= 2, "30", "85"))))
+  p <- load_npdb_pedons(d, verbose = FALSE)
+  expect_equal(p[["2"]]$horizons$ca_cmol, 9)
+  expect_equal(p[["2"]]$horizons$bs_pct, 85)
+  expect_true(is.na(p[["1"]]$horizons$ca_cmol))
+  expect_equal(p[["1"]]$horizons$bs_pct, 85)
+  # a sample reads the same values as the whole
+  q <- load_npdb_pedons(d, max_n = 5, seed = 1, verbose = FALSE)
+  expect_length(q, 5L)
+  for (i in names(q)) expect_equal(q[[i]]$horizons$ca_cmol, p[[i]]$horizons$ca_cmol)
 })
