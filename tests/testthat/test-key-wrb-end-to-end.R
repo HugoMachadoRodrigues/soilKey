@@ -232,7 +232,9 @@ test_that("Evidence grade is A for all canonical fixtures (no provenance log)", 
   )
   for (f in fixtures) {
     res <- classify_wrb2022(f, on_missing = "silent")
-    expect_equal(res$evidence_grade, "A")
+    # measured throughout; C when a group before the one assigned is undecided
+    past <- vapply(res$trace[!vapply(res$trace, function(e) isTRUE(e$passed), NA)], function(e) is.na(e$passed), NA)
+    expect_equal(res$evidence_grade, if (any(past)) "C" else "A")
   }
 })
 

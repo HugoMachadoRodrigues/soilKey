@@ -4,7 +4,8 @@ test_that("classify_wrb2022 assigns Ferralsols to canonical Ferralsol fixture", 
   res <- classify_wrb2022(pr)
   expect_s3_class(res, "ClassificationResult")
   expect_equal(res$rsg_or_order, "Ferralsols")
-  expect_equal(res$evidence_grade, "A")
+  # groups before the Ferralsols are undecided: at most C (v0.9.474)
+  expect_equal(res$evidence_grade, if (length(res$ambiguities)) "C" else "A")
 })
 
 test_that("trace evaluates RSGs before Ferralsols without short-circuiting", {

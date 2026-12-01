@@ -141,6 +141,18 @@ classify_wrb2022 <- function(pedon,
 
   warnings <- character(0)
   if (is.na(grade)) warnings <- c(warnings, .NO_PROPERTIES_WARNING)
+  # v0.9.474: a reference soil group reached past an undecided one holds only if
+  # that one fails, so the grade is C at most, as in the USDA, FAO, SiBCS and
+  # Canadian keys. Up to 0.9.473 the grade came from the provenance alone.
+  past <- .wrb_undecided_before(key_result$trace, rsg$code)
+  if (length(past) > 0L) {
+    if (!is.na(grade) && grade %in% c("A", "B")) grade <- "C"
+    warnings <- c(warnings, sprintf(paste0(
+      "The name was reached past %d undecided test(s) (%s): it holds only if ",
+      "they fail, so it is inferred by elimination and the evidence grade ",
+      "is at most C. See $ambiguities and $missing_data."),
+      length(past), paste(past, collapse = ", ")))
+  }
   if (is_default) {
     passed_diag_names <- names(diags)[vapply(diags, function(d) {
       !is.null(d) && isTRUE(d$passed)
@@ -233,6 +245,17 @@ classify_wrb2022 <- function(pedon,
 
 
 # --------------------------------------------------------- helpers ----
+
+# The codes of the reference soil groups tested before the one assigned whose
+# test is undecided.
+.wrb_undecided_before <- function(trace, assigned) {
+  out <- character(0)
+  for (e in trace) {
+    if (identical(e$code, assigned)) break
+    if (is.list(e) && length(e$passed) == 1L && is.na(e$passed)) out <- c(out, e$code)
+  }
+  out
+}
 
 #' Compose the v0.1 classification name with disambiguation hints
 #'
