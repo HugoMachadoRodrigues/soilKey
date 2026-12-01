@@ -109,6 +109,10 @@ classify_wrb2022 <- function(pedon,
   # "inferred_prior" provenance and drop the evidence grade to "C".
   pedon <- .classify_apply_gapfill(pedon, gapfill)
 
+  # v0.9.474: the key reads the horizons in depth order, whatever the order in
+  # which they were entered (a name changed with the order of the rows)
+  pedon <- .wrb_depth_order(pedon)
+
   # Tier-3 strict mode: when the caller passes an explicit value, force
   # the package option for the duration of this call so the YAML-
   # dispatched RSG gates pick it up, then restore it on exit.
@@ -245,6 +249,25 @@ classify_wrb2022 <- function(pedon,
 
 
 # --------------------------------------------------------- helpers ----
+
+# The pedon with its horizons in depth order (by top, a stable sort; a missing
+# top last), on a copy made only when the rows are not in it. The provenance
+# follows the rows, so the layer numbers of the trace are in depth order.
+.wrb_depth_order <- function(pedon) {
+  h <- pedon$horizons
+  if (is.null(h) || nrow(h) < 2L) return(pedon)
+  ord <- order(h$top_cm, na.last = TRUE, method = "radix")
+  if (identical(ord, seq_len(nrow(h)))) return(pedon)
+  p <- pedon$clone(deep = TRUE)
+  p$horizons <- data.table::as.data.table(as.data.frame(h)[ord, , drop = FALSE])
+  pr <- p$provenance
+  if (!is.null(pr) && nrow(pr) > 0L) {
+    pr <- data.table::copy(pr)
+    data.table::set(pr, j = "horizon_idx", value = match(pr$horizon_idx, ord))
+    p$provenance <- pr
+  }
+  p
+}
 
 # The codes of the reference soil groups tested before the one assigned whose
 # test is undecided.
