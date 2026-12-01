@@ -273,7 +273,10 @@ test_that("weak solonetzic B and carbonates in other notations", {
   expect_true(is.na(soilKey:::calcareous_b_cssc(p)$passed))
   # Canadian notation: a Btn is strong, a Btnj is weak
   p3 <- .sf_pedon(utils::modifyList(h, list(designation = c("Ah", "Btn", "Ck"))), chern_site)
-  expect_false(soilKey:::weak_solonetzic_b_cssc(p3)$passed)
+  # (one that its Ca/Na refuses is the weak form: audit G3, v0.9.474)
+  expect_true(soilKey:::weak_solonetzic_b_cssc(p3)$passed)
+  p3b <- p3$clone(deep = TRUE); p3b$horizons$na_cmol <- NA_real_; p3b$horizons$structure_type <- NA_character_
+  expect_false(soilKey:::weak_solonetzic_b_cssc(p3b)$passed)
   p4 <- .sf_pedon(utils::modifyList(h, list(designation = c("Ah", "Btnj", "Ck"))), chern_site)
   expect_true(soilKey:::weak_solonetzic_b_cssc(p4, t = TRUE)$passed)
   p5 <- .sf_pedon(utils::modifyList(h, list(designation = c("Ah", "Bnj", "Ck"))), chern_site)

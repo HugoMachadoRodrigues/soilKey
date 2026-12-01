@@ -161,5 +161,6 @@ test_that("the designations are kept and the evidence lists their translation", 
   x <- soilKey:::.cssc_horizons(q)
   expect_false(x$notation$ok)
   expect_null(x$notation$translated)
-  expect_true(is.na(soilKey:::brunisolic_b_cssc(q)$passed))
+  # (a Bw is a Bm, v0.9.474)
+  expect_true(soilKey:::brunisolic_b_cssc(q)$passed)
 })

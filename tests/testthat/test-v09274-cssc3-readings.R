@@ -23,8 +23,9 @@ test_that("chroma 1 or less counts where the material brightens when oxidised", 
   expect_false(.gley(c(list(designation = c("Ah", "Ck", "C")), grey)))
   expect_true(.gley(c(list(designation = c("Ah", "Ckg", "C")), grey)))
   expect_false(.gley(c(list(designation = c("Ah", "Ckgj", "C")), grey)))
-  # another notation is read the same way
-  expect_false(.gley(c(list(designation = c("A", "Ck", "C")), grey)))
+  # another notation is read the same way (a bare A is one, v0.9.474): with
+  # no g and mottles unknown its colours stay open
+  expect_true(is.na(.gley(c(list(designation = c("A", "Ck", "C")), grey))))
   expect_true(.gley(c(list(designation = c("A", "Cg", "C")), grey)))
   # without designations: gleyed, unless the horizon holds carbonates (the
   # clay rules out a Bt)

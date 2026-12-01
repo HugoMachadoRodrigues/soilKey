@@ -446,6 +446,12 @@ bt_horizon_cssc <- function(pedon, max_top_cm = NULL) {
   }
   chem_any <- ifelse(bh %in% TRUE | bf %in% TRUE, TRUE,
                      ifelse(is.na(bh) | is.na(bf), NA, FALSE))
+  # the chemistry a designated horizon is put to is that of its letter, so a
+  # pyrophosphate value that fails decides a Bf, Bhf or Bh
+  is_f <- .cssc_or3v(.cssc_is(x$parsed, "B", "f", "no"), .cssc_is(x$parsed, "B", "hf", "no"))
+  is_h <- .cssc_is(x$parsed, "B", "h", "no")
+  chem_any[is_f %in% TRUE & bf %in% FALSE & !(bh %in% TRUE)] <- FALSE
+  chem_any[is_h %in% TRUE & bh %in% FALSE & !(bf %in% TRUE)] <- FALSE
   bhf_chem <- ifelse(bf %in% TRUE, ifelse(is.na(oc), NA, oc > 5), bf)
   diag <- function(d) { d[buried] <- FALSE; d }
   list(any = layer(chem_any), bh = layer(bh), bhf = layer(bhf_chem),
