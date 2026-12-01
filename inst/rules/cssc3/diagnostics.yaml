@@ -15,11 +15,13 @@ diagnostics:
   # great groups (Ch 3, pp. 35-36): R/diagnostics-cssc-great-groups.R
   - {function: organic_cryosol_cssc,      file: R/diagnostics-cssc-great-groups.R, reference: "Ch 3, p. 35; Ch 6, p. 79"}
   - {function: turbic_cryosol_cssc,       file: R/diagnostics-cssc-great-groups.R, reference: "Ch 3, p. 35; Ch 6, p. 74"}
+  - {function: static_cryosol_cssc,       file: R/diagnostics-cssc-great-groups.R, reference: "Ch 3, p. 35; Ch 6, p. 77"}
   - {function: folisol_cssc,              file: R/diagnostics-cssc-great-groups.R, reference: "Ch 3, p. 35; Ch 9, pp. 98-99 and 104"}
   - {function: fibrisol_cssc,             file: R/diagnostics-cssc-great-groups.R, reference: "Ch 3, p. 35; Ch 9, pp. 99-100"}
   - {function: mesisol_cssc,              file: R/diagnostics-cssc-great-groups.R, reference: "Ch 3, p. 35; Ch 9, p. 101"}
   - {function: humisol_cssc,              file: R/diagnostics-cssc-great-groups.R, reference: "Ch 3, p. 35; Ch 9, p. 102"}
   - {function: vertisol_cssc,             file: R/diagnostics-cssc-great-groups.R, reference: "Ch 3, p. 35; Ch 13, pp. 132-133"}
+  - {function: humic_vertisol_cssc,       file: R/diagnostics-cssc-great-groups.R, reference: "Ch 3, p. 35; Ch 13, pp. 133-134"}
   - {function: humic_podzol_cssc,         file: R/diagnostics-cssc-great-groups.R, reference: "Ch 3, p. 35; Ch 10, p. 110"}
   - {function: ferro_humic_podzol_cssc,   file: R/diagnostics-cssc-great-groups.R, reference: "Ch 3, p. 35; Ch 10, p. 112"}
   - {function: luvic_gleysol_cssc,        file: R/diagnostics-cssc-great-groups.R, reference: "Ch 3, p. 35; Ch 7, p. 84"}
@@ -35,6 +37,7 @@ diagnostics:
   - {function: melanic_brunisol_cssc,     file: R/diagnostics-cssc-great-groups.R, reference: "Ch 3, p. 36; Ch 4, p. 55"}
   - {function: eutric_brunisol_cssc,      file: R/diagnostics-cssc-great-groups.R, reference: "Ch 3, p. 36; Ch 4, p. 56"}
   - {function: sombric_brunisol_cssc,     file: R/diagnostics-cssc-great-groups.R, reference: "Ch 3, p. 36; Ch 4, p. 57"}
+  - {function: dystric_brunisol_cssc,     file: R/diagnostics-cssc-great-groups.R, reference: "Ch 3, p. 36; Ch 4, p. 58"}
   - {function: humic_regosol_cssc,        file: R/diagnostics-cssc-great-groups.R, reference: "Ch 3, p. 36; Ch 11, p. 119"}
   # subgroups (Ch 3, pp. 37-40): R/diagnostics-cssc-subgroups.R
   - {function: glacic_layer_cssc,           file: R/diagnostics-cssc-subgroups.R, reference: "Ch 3, p. 37; Ch 6, p. 79"}
@@ -44,6 +47,7 @@ diagnostics:
   - {function: histic_cryosol_cssc,         file: R/diagnostics-cssc-subgroups.R, reference: "Ch 3, pp. 37-38; Ch 6, pp. 76-78"}
   - {function: b_ph_cssc,                   file: R/diagnostics-cssc-subgroups.R, reference: "Ch 3, pp. 37-38; Ch 6, pp. 74-78"}
   - {function: no_b_horizon_cssc,           file: R/diagnostics-cssc-subgroups.R, reference: "Ch 3, pp. 37-38"}
+  - {function: regosolic_cryosol_cssc,      file: R/diagnostics-cssc-subgroups.R, reference: "Ch 3, pp. 37-38; Ch 6, pp. 76 and 78"}
   - {function: bm_horizon_cssc,             file: R/diagnostics-cssc-subgroups.R, reference: "Ch 3, pp. 37-38; Ch 6, pp. 74-77"}
   - {function: luvisolic_cryosol_cssc,      file: R/diagnostics-cssc-subgroups.R, reference: "Ch 3, p. 38; Ch 6, pp. 77-78"}
   - {function: histic_folisol_cssc,         file: R/diagnostics-cssc-subgroups.R, reference: "Ch 3, p. 38; Ch 9, p. 105"}

@@ -14,5 +14,6 @@ great_groups:
     - code: "CB"
       name: Humic Vertisol
       tests:
-        default: true
-      notes: "Other Vertisolic soils (p. 35)."
+        all_of:
+          - humic_vertisol_cssc: {}
+      notes: "Surface dry value < 3.5 if well to imperfectly drained; Ah >= 10 cm if poorly drained (p. 35)."

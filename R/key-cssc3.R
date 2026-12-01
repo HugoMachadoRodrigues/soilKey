@@ -94,7 +94,9 @@
 #' from \code{site$mean_annual_soil_temp_C} and
 #' \code{site$soil_moisture_subclass}, or approximated from the USDA regimes.
 #' Without it the Chernozemic order is undecided and any order keyed after it
-#' is reported as provisional (\code{$provisional_because}). The Gray and
+#' is reported as provisional (\code{$provisional_because}). A name reached past
+#' an undecided test, at any level, has evidence grade C at most; the undecided
+#' classes are in \code{$ambiguities}, with their level. The Gray and
 #' Dark Gray subgroups of the Solods and Solodized Solonetz also ask for a
 #' subhumid climate (\code{site$soil_moisture_subclass}).
 #'
@@ -122,7 +124,7 @@ classify_cssc3 <- function(pedon, rules = NULL,
   on_missing <- match.arg(on_missing)
   if (inherits(pedon, "PedonRecord")) pedon <- .cssc_prepare_pedon(pedon)
   res <- classify_hierarchical("cssc3", pedon, rules = rules,
-                               on_missing = on_missing, gapfill = gapfill)
+                               on_missing = "silent", gapfill = gapfill)
   if (nrow(res$levels) > 0L) {
     entry <- res$trace$orders[[res$levels$code[1L]]]
     routes <- .passing_routes(entry)
@@ -132,6 +134,76 @@ classify_cssc3 <- function(pedon, rules = NULL,
         "measured properties; see $trace."))
     }
   }
+  .cssc_grade(res, pedon, on_missing)
+}
+
+
+# v0.9.472 (audit of the Canadian key, G1): the undecided tests of every level
+# in $ambiguities, the grade C at most of a name reached past one, the classes
+# left undecided where a level stops, and $missing_data limited to what the
+# undecided tests lack. classify_hierarchical() reads the order level only and
+# grades by provenance; twelve other systems share it, so this is done here.
+.CSSC_LEVEL_LABEL <- c(orders = "Order", great_groups = "Great group",
+                       subgroups = "Subgroup")
+
+.cssc_grade <- function(res, pedon, on_missing) {
+  lv <- res$levels
+  traces <- res$trace[intersect(names(.CSSC_LEVEL_LABEL), names(res$trace))]
+  assigned <- as.list(stats::setNames(lv$code, lv$level))
+  und <- .usda_undecided_by_level(traces, assigned)
+  res$ambiguities <- und$ambiguities
+  grade <- res$evidence_grade
+  w <- res$warnings
+  # the engine's own sentence counts the classes of a level where none was
+  # assigned as tested "before the assigned one"; both are said below
+  w <- w[!grepl("^Provisional: [0-9]+ class", w)]
+  # a profile of depths and designations: the Canadian key is written in
+  # designations, so a class may have passed on them
+  np <- w == .NO_PROPERTIES_WARNING
+  if (any(np)) w[np] <- paste(
+    "No horizon carries a soil property, only depths and designations: the",
+    "class rests on the surveyor's designations, or on none of the classes",
+    "keyed before it, so it has no evidence grade. Add measured or described",
+    "properties (texture, colour, pH, organic carbon, ...) to verify it.")
+  if (length(und$before_assigned)) {
+    if (!is.na(grade) && grade %in% c("A", "B")) grade <- "C"
+    w <- c(w, sprintf(paste0(
+      "The name was reached past %d undecided test(s) (%s): it holds only if ",
+      "they fail, so it is inferred by elimination and the evidence grade ",
+      "is at most C. See $ambiguities and $missing_data."),
+      length(und$before_assigned), paste(und$before_assigned, collapse = ", ")))
+  }
+  for (l in und$undecided_levels) {
+    cand <- vapply(Filter(function(a) identical(a$level, l), und$ambiguities),
+                   function(a) sprintf("%s (%s)", a$rsg_name, a$rsg_code), "")
+    w <- c(w, sprintf(paste0(
+      "%s undecided: no class passed and %s could not be decided, so the ",
+      "name stops at the level above. See $ambiguities and $missing_data."),
+      .CSSC_LEVEL_LABEL[[l]], paste(cand, collapse = ", ")))
+  }
+  # "other soils" at the end of the key to orders are mineral soils: a record
+  # of organic layers only reaches them by elimination
+  if ("J" %in% assigned$orders && !any(.cssc_horizons(pedon)$mineral %in% TRUE))
+    w <- c(w, paste(
+      "No mineral horizon is recorded, and the Regosolic soils are mineral",
+      "soils: the order was reached by elimination. See $trace."))
+  res$evidence_grade <- grade
+  # what would decide the undecided tests, and the permafrost reading
+  # (readings.yaml, "Permafrost unknown")
+  miss <- unlist(lapply(names(traces), function(l) {
+    tr <- traces[[l]]
+    keep <- names(tr) %in% und$by_level[[l]]
+    collect_missing_attributes(tr[keep])
+  }), use.names = FALSE)
+  pf <- intersect("permafrost_temp_C", collect_missing_attributes(traces$orders["A"]))
+  res$missing_data <- unique(c(pf, miss)) %||% character(0)
+  if (length(res$missing_data)) {
+    msg <- sprintf("%d attribute(s) missing from the undecided tests -- see $missing_data",
+                   length(res$missing_data))
+    if (on_missing == "error") rlang::abort(msg)
+    if (on_missing == "warn") w <- c(w, msg)
+  }
+  res$warnings <- w
   res
 }
 

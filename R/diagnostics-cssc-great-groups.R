@@ -288,6 +288,26 @@ turbic_cryosol_cssc <- function(pedon) {
                "Ch 3, p. 35; Ch 6, p. 74")
 }
 
+#' Static Cryosol (CSSC great group AC)
+#'
+#' Formed in mineral materials (not primarily organic, as for the Organic
+#' Cryosol), with no marked cryoturbation and permafrost within 1 m of the
+#' surface.
+#' @noRd
+static_cryosol_cssc <- function(pedon) {
+  o <- organic_cryosol_cssc(pedon); t <- turbic_cryosol_cssc(pedon)
+  pf_1m <- o$evidence$permafrost_within_1m
+  cryo <- t$evidence$cryoturbated
+  # with permafrost within 1 m the Organic Cryosol test is the organic one
+  passed <- if (!pf_1m) FALSE else .and3(!o$passed, !cryo)
+  .cssc_result("static_cryosol_cssc", passed, integer(0),
+               list(route = o$evidence$route, organic_cm = o$evidence$organic_cm,
+                    organic_cm_max = o$evidence$organic_cm_max,
+                    cryoturbated = cryo, permafrost_within_1m = pf_1m),
+               if (is.na(passed)) unique(c(o$missing, t$missing)) else character(0),
+               "Ch 3, p. 35; Ch 6, p. 77")
+}
+
 
 # ---- B. Organic order (p. 35; Ch 9) -----------------------------------------
 
@@ -598,6 +618,19 @@ vertisol_cssc <- function(pedon) {
                     ah_cm = a$ah_cm, ap_cm = a$ap_cm),
                if (is.na(passed)) c("munsell_value_dry", "site$drainage_class") else character(0),
                "Ch 3, p. 35; Ch 13, pp. 132-133")
+}
+
+#' Humic Vertisol (CSSC great group CB)
+#'
+#' Well to imperfectly drained: a surface dry colour value below 3.5. Poorly
+#' drained: an Ah of 10 cm or more (or an Ap with none of the properties of
+#' .cssc_ap_light()). The key words it as the opposite of the Vertisol on each
+#' branch (p. 35), so it is undecided when the Vertisol is.
+#' @noRd
+humic_vertisol_cssc <- function(pedon) {
+  v <- vertisol_cssc(pedon)
+  .cssc_result("humic_vertisol_cssc", if (is.na(v$passed)) NA else !v$passed,
+               v$layers, v$evidence, v$missing, "Ch 3, p. 35; Ch 13, pp. 133-134")
 }
 
 
@@ -924,32 +957,50 @@ gray_brown_luvisol_cssc <- function(pedon) {
 
 .cssc_bruni_gate <- function(pedon, name, need_thick_a, need_high, where) {
   x <- .cssc_horizons(pedon)
-  ta <- if (is.na(need_thick_a)) TRUE else {
-    t <- .cssc_thick_dark_a(x); if (is.na(t)) NA else t == need_thick_a
-  }
+  t <- .cssc_thick_dark_a(x)
+  ta <- if (is.na(t)) NA else t == need_thick_a
   p <- .cssc_b_ph(x)
   ph_ok <- if (need_high) p$high else p$low
   passed <- if (identical(ta, FALSE) || identical(ph_ok, FALSE)) FALSE
             else if (isTRUE(ta) && isTRUE(ph_ok)) TRUE else NA
   .cssc_result(name, passed, integer(0),
                list(route = "properties+designations", thick_dark_a = ta, ph = p),
-               if (is.na(passed)) c("ph_cacl2", "designation") else character(0), where)
+               if (is.na(passed))
+                 c(if (is.na(ta)) .cssc_thick_a_missing(x),
+                   if (is.na(ph_ok)) c("ph_cacl2", "designation"))
+               else character(0), where)
 }
 
-#' Melanic, Eutric and Sombric Brunisol (CSSC great groups IA, IB, IC)
+# What an undecided thick A lacks: the value of an Ap, a bottom depth, or what
+# tells an Ah from the horizon under it where no designation does.
+.cssc_thick_a_missing <- function(x) {
+  a <- .cssc_surface_a(x); h <- x$h
+  if (isTRUE(a$undecidable)) return(c("top_cm", "bottom_cm"))
+  if (is.na(a$known)) return(c("designation", "munsell_value_moist", "oc_pct"))
+  c(if (length(a$prefixes[[1L]]$ap_rows) && anyNA(h$munsell_value_moist[a$rows])) "munsell_value_moist",
+    if (anyNA(h$bottom_cm[a$rows])) "bottom_cm")
+}
+
+#' The Brunisolic great groups (CSSC IA to ID)
 #'
 #' Melanic: an Ah or Ap at least 10 cm thick and pH (CaCl2) of 5.5 or more in
-#' the upper B. Eutric: other soils with that pH. Sombric: an Ah or Ap at
-#' least 10 cm thick and pH below 5.5. Dystric (ID) is the default.
+#' the upper B. Eutric: no such A and that pH. Sombric: an Ah or Ap at least
+#' 10 cm thick and pH below 5.5. Dystric: no such A and pH below 5.5. Each is
+#' tested by its own words (p. 36; v0.9.472): up to 0.9.471 Eutric read only
+#' the pH and Dystric was the default, so both were reached past an undecided
+#' A or pH.
 #' @noRd
 melanic_brunisol_cssc <- function(pedon) .cssc_bruni_gate(pedon, "melanic_brunisol_cssc",
   TRUE, TRUE, "Ch 3, p. 36; Ch 4, p. 55")
 #' @noRd
 eutric_brunisol_cssc <- function(pedon) .cssc_bruni_gate(pedon, "eutric_brunisol_cssc",
-  NA, TRUE, "Ch 3, p. 36; Ch 4, p. 56")
+  FALSE, TRUE, "Ch 3, p. 36; Ch 4, p. 56")
 #' @noRd
 sombric_brunisol_cssc <- function(pedon) .cssc_bruni_gate(pedon, "sombric_brunisol_cssc",
   TRUE, FALSE, "Ch 3, p. 36; Ch 4, p. 57")
+#' @noRd
+dystric_brunisol_cssc <- function(pedon) .cssc_bruni_gate(pedon, "dystric_brunisol_cssc",
+  FALSE, FALSE, "Ch 3, p. 36; Ch 4, p. 58")
 
 
 # ---- J. Regosolic order (p. 36; Ch 11) --------------------------------------

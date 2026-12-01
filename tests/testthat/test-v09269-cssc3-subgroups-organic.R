@@ -270,14 +270,22 @@ test_that("second review fixes: thick A, open bottoms, other notations", {
   r <- .sg(list(designation = c("Om", "C", NA), top_cm = c(0, 60, 70), bottom_cm = c(60, 70, 75),
                 oc_pct = c(42, 2, NA), fiber_content_rubbed_pct = c(25, NA, NA)))
   expect_true(is.na(r$trace$subgroups$BCF$passed))
-  # USDA notation: the Bg under the organic surface is the uppermost B
-  expect_identical(.sg(list(designation = c("Oe", "Bg", "Cf"), top_cm = c(0, 25, 50),
-                            bottom_cm = c(25, 50, 100), oc_pct = c(40, 1, 0.5),
-                            munsell_hue_moist = c(NA, "2.5Y", "10YR"),
-                            munsell_value_moist = c(NA, 5, 4), munsell_chroma_moist = c(NA, 1, 3),
-                            redoximorphic_features_pct = c(NA, NA, 0),
-                            permafrost_temp_C = c(NA, NA, -1)),
-                       list(designation_system = "usda"))$name, "Gleysolic Static Cryosol")
+  # USDA notation: the Bg under the organic surface is the uppermost B. The y
+  # of cryoturbation is not read in that notation, so since 0.9.472 the great
+  # group is undecided between Turbic and Static; the gleyed layer is read.
+  p <- PedonRecord$new(
+    site = list(id = "x", country = "CA", designation_system = "usda"),
+    horizons = ensure_horizon_schema(data.table::data.table(
+      designation = c("Oe", "Bg", "Cf"), top_cm = c(0, 25, 50),
+      bottom_cm = c(25, 50, 100), oc_pct = c(40, 1, 0.5),
+      munsell_hue_moist = c(NA, "2.5Y", "10YR"),
+      munsell_value_moist = c(NA, 5, 4), munsell_chroma_moist = c(NA, 1, 3),
+      redoximorphic_features_pct = c(NA, NA, 0),
+      permafrost_temp_C = c(NA, NA, -1))))
+  expect_true(soilKey:::gleysolic_cryosol_cssc(p)$passed)
+  r <- classify_cssc3(p, on_missing = "silent")
+  expect_identical(r$name, "Cryosolic")
+  expect_true("great_groups:AB" %in% r$provisional_because)
 })
 
 test_that("third review fixes: buried A, deep E, open layers, row order", {

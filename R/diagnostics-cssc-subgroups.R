@@ -266,6 +266,20 @@ no_b_horizon_cssc <- function(pedon) {
                "Ch 3, pp. 37-38")
 }
 
+#' Regosolic Turbic and Static Cryosol (CSSC subgroups ABI, ACJ)
+#'
+#' The key's "other" soils, which Ch 6 describes as lacking a B (pp. 76 and
+#' 78): with a B, one of the Eutric and Dystric subgroups keyed before must
+#' hold, so a certain B fails the test and an undecided pH leaves the pair.
+#' @noRd
+regosolic_cryosol_cssc <- function(pedon) {
+  x <- .cssc_horizons(pedon)
+  b <- .cssc_b_rows(x) & x$mineral
+  .cssc_result("regosolic_cryosol_cssc", !any(b %in% TRUE), which(b %in% TRUE),
+               list(route = "designations"), character(0),
+               "Ch 3, pp. 37-38; Ch 6, pp. 76 and 78")
+}
+
 #' Bm horizon thickness (CSSC Brunisolic and Orthic Cryosols)
 #'
 #' thick = TRUE: Bm horizons (Bm, Bmy, Bmk...) 10 cm thick or more in all

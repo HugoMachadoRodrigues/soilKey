@@ -120,8 +120,9 @@ subgroups:
     - code: "ABI"
       name: Regosolic Turbic Cryosol
       tests:
-        default: true
-      notes: "Other Turbic Cryosols (p. 37)."
+        all_of:
+          - regosolic_cryosol_cssc: {}
+      notes: "Other Turbic Cryosols (p. 37); none with a B horizon (Ch 6)."
 
   "AC":
     - code: "ACA"
@@ -197,5 +198,6 @@ subgroups:
     - code: "ACJ"
       name: Regosolic Static Cryosol
       tests:
-        default: true
-      notes: "Other Static Cryosols (p. 38)."
+        all_of:
+          - regosolic_cryosol_cssc: {}
+      notes: "Other Static Cryosols (p. 38); none with a B horizon (Ch 6)."
