@@ -1214,6 +1214,8 @@ chernozemic_a_cssc <- function(pedon) {
                                        missing = c("designation", "oc_pct"),
                                        where = "Ch 2, p. 16"))
   ahp <- .cssc_is(x$parsed, "A", "h", "any") | .cssc_is(x$parsed, "A", "p", "any")
+  # a buried A (b) is not part of it, as for the surface A (audit A17)
+  ahp[.cssc_buried_rows(x)] <- FALSE
   ord <- order(h$top_cm)
   rows <- integer(0); depth <- x$ms
   for (i in ord) {
@@ -1256,14 +1258,17 @@ chernozemic_a_cssc <- function(pedon) {
     bs_lo <- wmean(bsn$lo); bs_hi <- wmean(bsn$hi); ca <- wmean(ex$ca)
     others <- c(mg = wmean(ex$mg), k = wmean(ex$k), na = wmean(ex$na), al = wmean(ex$al))
     pv <- if (is.na(ic)) NA_real_ else h$munsell_value_moist[ic]
-    c(list(vd = lt(val_dry, 5.5), vm = lt(val_moist, 3.5), cm = lt(chr_moist, 3.5),
-           darker = if (is.na(pv) || is.na(val_moist)) TRUE else val_moist <= pv - 1,
+    # part of the A with no dry value may hold any: a range (audit R30)
+    c(list(vd = if (anyNA(h$munsell_value_dry[rows])) NA else lt(val_dry, 5.5), vm = lt(val_moist, 3.5), cm = lt(chr_moist, 3.5),
+           darker = if (is.na(pv) || is.na(val_moist)) NA else val_moist <= pv - 1,
            oc_lo = if (is.na(oc)) NA else oc >= 1, oc_hi = if (is.na(oc)) NA else oc <= 17,
            cn = if (is.na(oc) || is.na(n) || n <= 0) NA else oc / n < 17,
            bs = if (is.na(bs_lo)) NA else if (bs_lo > 80) TRUE
                 else if (bs_hi <= 80) FALSE else NA),
-      # Ca the dominant cation: each other cation recorded is not above it
-      lapply(others, function(o) if (is.na(ca) || is.na(o)) TRUE else ca >= o))
+      # Ca the dominant cation: undecided without Ca or Mg (audit R29); K, Na
+      # and Al not recorded are read as not above it
+      Map(function(o, nm) if (is.na(ca) || (is.na(o) && nm == "mg")) NA
+                          else if (is.na(o)) TRUE else ca >= o, others, names(others)))
   }
   at <- if (!open_a) atoms(w0) else {
     light <- ifelse(is.na(w0), 0, w0); heavy <- ifelse(is.na(w0), 1e6, w0)
@@ -1324,8 +1329,9 @@ chernozemic_ae_cssc <- function(pedon) {
     ae_rows <- which(raw %in% "E" & !buried)
     each <- vapply(ae_rows, function(i) {
       a_above <- above_of(i)[a_rows_o[above_of(i)]]
-      if (length(a_above) > 0L && !is.na(thick[i]) &&
-          thick[i] < sum(thick[a_above], na.rm = TRUE)) return(TRUE)
+      if (length(a_above) > 0L && !is.na(thick[i]) && !anyNA(thick[a_above]) &&
+          thick[i] < sum(thick[a_above])) return(TRUE)
+      if (length(a_above) > 0L && (is.na(thick[i]) || anyNA(thick[a_above]))) return(NA)
       dv <- h$munsell_value_dry[i]
       if (!is.na(dv) && dv >= 5) FALSE else NA
     }, logical(1))
@@ -1339,19 +1345,22 @@ chernozemic_ae_cssc <- function(pedon) {
     # an FAO A translated with its h open may be the Ah of G.3
     a_open <- .cssc_a_h_open(x$parsed)
     ae_rows <- which(ae_any)
-    thinner <- function(i, rows) length(rows) > 0L && !is.na(thick[i]) &&
-                                 thick[i] < sum(thick[rows], na.rm = TRUE)
+    # thinner than the A above it, NA where a thickness is not known (audit A18)
+    thinner <- function(i, rows) {
+      if (length(rows) == 0L) return(FALSE)
+      if (is.na(thick[i]) || anyNA(thick[rows])) NA else thick[i] < sum(thick[rows])
+    }
     each <- vapply(ae_rows, function(i) {
       above <- above_of(i)
       g3 <- thinner(i, above[ahp_plain[above]])
       g3_maybe <- thinner(i, above[(ahp_plain | a_open)[above]])
-      g4 <- any(ahe[above]) && !is.na(thick[i]) && thick[i] <= 5
-      if (g3 || g4) return(TRUE)
+      g4 <- if (!any(ahe[above])) FALSE else if (is.na(thick[i])) NA else thick[i] <= 5
+      if (isTRUE(g3) || isTRUE(g4)) return(TRUE)
       dv <- h$munsell_value_dry[i]
       res <- if (isTRUE(ae_weak[i])) { if (is.na(dv)) NA else dv < 5 }
              else if (is.na(ae_weak[i])) { if (!is.na(dv) && dv >= 5) FALSE else NA }
              else FALSE
-      if (identical(res, FALSE) && g3_maybe) NA else res
+      if (identical(res, FALSE) && (isTRUE(g3_maybe) || is.na(g3_maybe) || is.na(g3) || is.na(g4))) NA else res
     }, logical(1))
   }
   passed <- if (length(ae_rows) == 0L) TRUE

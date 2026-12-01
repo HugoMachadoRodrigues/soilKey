@@ -1104,20 +1104,29 @@ cumulic_regosol_cssc <- function(pedon, min_value_diff = 1, min_oc_rise = 0.2) {
     n_all <- length(rows) + length(lost)
     v <- h$munsell_value_moist[rows]
     oc <- h$oc_pct[rows]
-    rises <- if (length(rows) >= 2L) diff(oc) else numeric(0)
+    # organic C compared over a gap in the record (E6)
+    ok <- which(!is.na(oc))
+    rises <- if (length(ok) >= 2L) diff(oc[ok]) else numeric(0)
     complete <- length(lost) == 0L && all(cs_in[rows] %in% TRUE)
-    colour <- if (sum(!is.na(v)) >= 2L && diff(range(v, na.rm = TRUE)) >= min_value_diff) TRUE
+    # a layer one unit or more darker than the one above, not a gradual change
+    # (audit R37)
+    dv <- which(!is.na(v))
+    darker <- length(dv) >= 2L && any(diff(v[dv]) <= -min_value_diff)
+    colour <- if (darker) TRUE
               else if (n_all < 2L || (complete && !anyNA(v))) FALSE else NA
     irregular <- if (any(rises >= min_oc_rise, na.rm = TRUE)) TRUE
                  else if (n_all < 2L || (complete && !anyNA(oc))) FALSE else NA
     by_props <- .any3(c(colour, irregular))
     b_rows <- c(rows, lost)
-    by_desig <- if (any(buried[b_rows] %in% TRUE)) TRUE
+    # a buried organic layer is one too (E5)
+    organic_below <- !x$mineral & !is.na(x$top_ms) & x$top_ms >= base - 0.01 & x$top_ms > 0
+    by_desig <- if (any(buried[b_rows] %in% TRUE) || any(organic_below)) TRUE
                 else if (length(b_rows) == 0L || all(!is.na(buried[b_rows]))) FALSE else NA
     # with fewer than two layers nothing varies: only a buried A designated as
     # such makes the soil cumulic
     if (n_all < 2L) return(isTRUE(by_desig))
-    .cssc_route(by_props, by_desig)$passed
+    # a b stands for layering and its absence does not disprove it (E4)
+    if (isTRUE(by_props) || isTRUE(by_desig)) TRUE else by_props
   }
   res <- if (isTRUE(a$undecidable)) list(NA) else lapply(a$prefixes, function(pf) at(pf$rows))
   passed <- if (all(vapply(res, identical, logical(1), res[[1L]]))) res[[1L]] else NA
@@ -1280,7 +1289,9 @@ solonetzic_a_colour_cssc <- function(pedon, colour = c("brown", "dark_brown", "b
 alkaline_a_cssc <- function(pedon, min_ph = 8.5) {
   x <- .cssc_horizons(pedon); h <- x$h
   is_a <- .cssc_a_rows(x, pedon)
-  pass <- ifelse(is.na(h$ph_h2o), NA, h$ph_h2o > min_ph)
+  # pH in CaCl2 below 7.5 rules it out where none in water is recorded (R40)
+  pass <- ifelse(!is.na(h$ph_h2o), h$ph_h2o > min_ph,
+                 ifelse(!is.na(h$ph_cacl2) & h$ph_cacl2 < 7.5, FALSE, NA))
   passed <- .cssc_some(pass, which(is_a %in% TRUE), which(is.na(is_a)))
   .cssc_result("alkaline_a_cssc", passed, which(is_a %in% TRUE & pass %in% TRUE),
                list(route = "properties"),
@@ -1339,7 +1350,8 @@ weak_solonetzic_b_cssc <- function(pedon, t = FALSE) {
 #' @noRd
 eluvial_horizon_cssc <- function(pedon, min_cm = 2) {
   x <- .cssc_horizons(pedon)
-  can_e <- .cssc_is(x$parsed, "A", "e", "any") %in% TRUE
+  # an ABe is eluvial too, for the Chernozems (audit R35)
+  can_e <- .cssc_is(x$parsed, c("A", "AB"), "e", "any") %in% TRUE
   raw <- .cssc_raw_master(x)
   e <- ifelse(x$desig_known, can_e, ifelse(!is.na(raw), raw == "E", NA))
   e[!x$mineral | .cssc_buried_rows(x)] <- FALSE
@@ -1370,9 +1382,16 @@ calcareous_b_cssc <- function(pedon, min_cm = 5, min_caco3_pct = 0.5) {
                  ifelse(h$caco3_pct >= min_caco3_pct, TRUE,
                         ifelse(h$caco3_pct <= 0, FALSE, NA)))
   k <- .cssc_has_suffix(x$parsed, "k", weak = "any")
-  carb <- ifelse(!is.na(prop), prop, k)
+  # the Canadian letter first, the CaCO3 where no letter is read (audit R34)
+  carb <- ifelse(!is.na(k), k, prop)
   r <- .cssc_run_lo_hi(x, .cssc_and3v(cand, carb))
   passed <- .cssc_thick_test(r$lo, r$hi, min_cm, strict = FALSE)
+  # not under a carbonate-free B of 5 cm (Ch 5, pp. 64-70; audit R33, the one
+  # place where the chapter is followed: the key says nothing of the B above)
+  if (!identical(passed, FALSE) && length(r$rows)) {
+    above <- b %in% TRUE & carb %in% FALSE & (h$top_cm < min(h$top_cm[r$rows])) %in% TRUE
+    if (.cssc_cover(x, which(above))$cm >= 5) passed <- FALSE
+  }
   .cssc_result("calcareous_b_cssc", passed, r$rows,
                list(route = "properties+designations", bmk_cm = r$lo),
                if (is.na(passed)) c("caco3_pct", "designation") else character(0),

@@ -200,6 +200,15 @@ classify_cssc3 <- function(pedon, rules = NULL,
         "the key to orders (Bm, Btj, Bfj, thin Bf), and the Regosolic soils have none",
         "(Ch 11, p. 117): check its designation. See $trace."))
   }
+  # a Chernozem great group read on the surface horizon alone (audit R30)
+  gg <- assigned$great_groups
+  if (length(gg) && gg %in% c("GA", "GB", "GC", "GD") &&
+        isTRUE(.cssc_chernozemic_colour(pedon)$partial)) {
+    if (!is.na(grade) && grade %in% c("A", "B")) grade <- "C"
+    w <- c(w, paste(
+      "Part of the A horizon has no dry colour: the great group is read on the",
+      "surface horizon alone, so the evidence grade is at most C."))
+  }
   res$evidence_grade <- grade
   # what would decide the undecided tests, and the permafrost reading
   # (readings.yaml, "Permafrost unknown")

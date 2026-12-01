@@ -184,13 +184,18 @@
 # in another notation; not a buried one).
 .cssc_ae_cm <- function(x) {
   raw <- .cssc_raw_master(x)
-  if (!any(x$desig_known) && all(is.na(raw))) return(NA_real_)
+  if (!any(x$desig_known) && all(is.na(raw))) return(c(lo = NA_real_, hi = NA_real_))
   ae <- if (any(x$desig_known))
-          (.cssc_is(x$parsed, "A", "e", "any") %in% TRUE) &
-            !(.cssc_is(x$parsed, "A", "h", "any") %in% TRUE)
-        else raw %in% "E"
-  ae <- ae & !.cssc_buried_rows(x)
-  sum(x$thick[ae], na.rm = TRUE)
+          ifelse(x$desig_known, (.cssc_is(x$parsed, "A", "e", "any") %in% TRUE) &
+                   !(.cssc_is(x$parsed, "A", "h", "any") %in% TRUE), NA)
+        else ifelse(is.na(raw), NA, raw %in% "E")
+  ae[.cssc_buried_rows(x) | !x$mineral] <- FALSE
+  # the surface A is not an Ae; an undesignated horizon below it may be one
+  ae[.cssc_surface_a(x)$rows] <- FALSE
+  # adjacent Ae are added up, not any two (audit R39); one of no thickness or
+  # an undesignated one leaves the thickness open (E12)
+  r <- .cssc_run_lo_hi(x, ae)
+  c(lo = r$lo, hi = if (is.finite(r$hi)) r$hi else Inf)
 }
 
 
@@ -777,6 +782,13 @@ vertic_solonetz_cssc <- function(pedon) {
 #' horizon, the upper part of the solonetzic B breaking down. Read from the
 #' designations.
 #' @noRd
+.cssc_below_ae <- function(x) {
+  ae <- (.cssc_is(x$parsed, "A", "e", "any") %in% TRUE) & !(.cssc_is(x$parsed, "A", "h", "any") %in% TRUE)
+  raw <- .cssc_raw_master(x); ae <- ae | raw %in% "E"
+  top <- suppressWarnings(min(x$h$top_cm[ae], na.rm = TRUE))
+  if (!is.finite(top)) rep(FALSE, nrow(x$h)) else (x$h$top_cm >= top) %in% TRUE
+}
+
 solod_cssc <- function(pedon) {
   x <- .cssc_horizons(pedon)
   ae <- .cssc_ae_cm(x)
@@ -784,9 +796,13 @@ solod_cssc <- function(pedon) {
   # in another notation the transition between the E and the B (EB, BE) is
   # the Canadian AB or BA
   ab <- ifelse(!is.na(ab), ab, .cssc_raw_master(x) %in% c("AB", "BA", "EB", "BE"))
-  passed <- if (is.na(ae)) NA else ae >= 2 && any(ab %in% TRUE)
+  # the AB or BA of the disintegrating Bnt lies below the Ae and is not buried
+  below_ae <- .cssc_below_ae(x)
+  ab <- ab & below_ae & !.cssc_buried_rows(x)
+  ae2 <- .cssc_thick_test(ae[["lo"]], ae[["hi"]], 2, strict = FALSE)
+  passed <- .and3(ae2, any(ab %in% TRUE))
   .cssc_result("solod_cssc", passed, which(ab %in% TRUE),
-               list(route = "designations", ae_cm = ae),
+               list(route = "designations", ae_cm = unname(ae[["lo"]])),
                if (is.na(passed)) "designation" else character(0),
                "Ch 3, p. 36; Ch 12, p. 126")
 }
@@ -795,9 +811,9 @@ solod_cssc <- function(pedon) {
 solodized_solonetz_cssc <- function(pedon) {
   x <- .cssc_horizons(pedon)
   ae <- .cssc_ae_cm(x)
-  passed <- if (is.na(ae)) NA else ae >= 2
+  passed <- if (is.na(ae[["lo"]])) NA else .cssc_thick_test(ae[["lo"]], ae[["hi"]], 2, strict = FALSE)
   .cssc_result("solodized_solonetz_cssc", passed, integer(0),
-               list(route = "designations", ae_cm = ae),
+               list(route = "designations", ae_cm = unname(ae[["lo"]])),
                if (is.na(passed)) "designation" else character(0),
                "Ch 3, p. 36; Ch 12, p. 124")
 }
@@ -818,6 +834,12 @@ solodized_solonetz_cssc <- function(pedon) {
   is_ap <- .cssc_is(x$parsed[rows], "A", "p", "any") %in% TRUE
   ap <- length(rows) > 0L && any(is_ap)
   r6 <- function(v) if (is.na(v)) v else round(v, 6)
+  # part of the A with no dry value: the surface horizon decides when it has
+  # one ("surface color", p. 36; audit R30), and the name is graded lower
+  dry <- x$h$munsell_value_dry[rows]
+  partial <- length(rows) > 1L && anyNA(dry) && !is.na(dry[1L])
+  if (partial) rows <- rows[1L]
+  is_ap <- .cssc_is(x$parsed[rows], "A", "p", "any") %in% TRUE
   chroma <- r6(.cssc_wmean(x, "munsell_chroma_dry", rows))
   buried <- .cssc_has_suffix(x$parsed, "b", weak = "any") %in% TRUE
   elu_desig <- if (!any(x$desig_known)) NA
@@ -829,7 +851,8 @@ solodized_solonetz_cssc <- function(pedon) {
     if (isTRUE(elu)) source <- "Ap chroma"
   }
   list(value = r6(.cssc_wmean(x, "munsell_value_dry", rows)), chroma = chroma, ap = ap,
-       eluviated = elu, eluviated_by_designation = elu_desig, eluviation_from = source)
+       eluviated = elu, eluviated_by_designation = elu_desig, eluviation_from = source,
+       partial = partial)
 }
 
 # The dry value 3.5 is the limit of both the Black ("darker than 3.5") and
@@ -868,8 +891,20 @@ solodized_solonetz_cssc <- function(pedon) {
 #' 3.5 (an Ahe, Aej or Ae keeps 3.5 for the Dark Gray).
 #' @noRd
 brown_chernozem_cssc <- function(pedon) .cssc_chern_gate(pedon, "brown_chernozem_cssc",
-  function(cc) if (is.na(cc$value)) NA else cc$value >= 4.5 && cc$value <= 5.5,
-  "Ch 3, p. 36; Ch 5, p. 63")
+  function(cc) {
+    if (is.na(cc$value)) return(NA)
+    if (!(cc$value >= 4.5 && cc$value <= 5.5)) return(FALSE)
+    # the upper part of Dark Gray (4.5 itself; an Ap to 5.0): a chroma of 1.5 or
+    # less and eluviation make it one (p. 70; audit R31)
+    if (cc$value <= (if (cc$ap) 5.0 else 4.5)) {
+      low <- if (is.na(cc$chroma)) NA else cc$chroma <= 1.5
+      dg <- if (identical(low, FALSE) || identical(cc$eluviated, FALSE)) FALSE
+            else if (isTRUE(low) && isTRUE(cc$eluviated)) TRUE else NA
+      if (isTRUE(dg)) return(FALSE)
+      if (is.na(dg)) return(NA)
+    }
+    TRUE
+  }, "Ch 3, p. 36; Ch 5, p. 63")
 
 #' @noRd
 dark_brown_chernozem_cssc <- function(pedon) .cssc_chern_gate(pedon, "dark_brown_chernozem_cssc",
