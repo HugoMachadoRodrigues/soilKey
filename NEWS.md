@@ -32,6 +32,12 @@ label), so the great group goes from 5,220 to 4,871 of 8,509 and the subgroup
 from 2,286 to 2,060 of 4,743. Grade A goes from 8,864 to 6,148 pedons, and
 2,716 are C.
 
+# soilKey 0.9.471
+
+The test-coverage workflow authenticates its Codecov upload by OIDC instead
+of a `CODECOV_TOKEN` secret, which was never set, so Codecov rejected the
+reports. Workflow only; no package code changes.
+
 # soilKey 0.9.470
 
 ## Two figures of a classification

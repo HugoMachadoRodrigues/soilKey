@@ -18,6 +18,9 @@ concurrency:
 jobs:
   test-coverage:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
 
@@ -58,18 +61,15 @@ jobs:
 
       - uses: codecov/codecov-action@v7
         with:
-          # Don't fail CI when Codecov rejects the upload -- this is
-          # tolerable: coverage is for the badge, not a hard gate.
-          # Codecov requires CODECOV_TOKEN as a repo secret to accept
-          # uploads on protected branches; until that is set, the
-          # action errors out and CI would otherwise go red. Set the
-          # token under Settings -> Secrets and variables -> Actions
-          # to enable real uploads.
+          # Coverage is for information, not a gate: a rejected upload does
+          # not fail the job. The upload authenticates by OIDC (the id-token
+          # permission above), so no CODECOV_TOKEN secret is needed; the
+          # repository must be active on codecov.io.
           fail_ci_if_error: false
           files: ./cobertura.xml
           plugins: noop
           disable_search: true
-          token: ${{ secrets.CODECOV_TOKEN }}
+          use_oidc: true
 
       - name: Show testthat output
         if: always()
