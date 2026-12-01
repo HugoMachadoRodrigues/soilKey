@@ -11,7 +11,8 @@ assigned: the subgroup (e.g. "Terric Mesisol"), or the great group (e.g.
 "Solonetz") when no subgroup can be given: the Solonetzic subgroups are
 named by the colour of the A, and the key has no other subgroup for a
 Solonetzic soil without an A (one eroded down to its solonetzic B); the
-order is in `rsg_or_order` and every level in `levels`.
+order is in `rsg_or_order` and every level in `levels`. The families and
+series (Ch 14, pp. 135-147) are not implemented.
 
 ## Usage
 

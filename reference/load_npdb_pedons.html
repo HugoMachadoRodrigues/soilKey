@@ -13,7 +13,7 @@ the Canadian System of Soil Classification as the reference."><meta property="og
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.472</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.473</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -111,27 +111,34 @@ required; <code>Morphology.csv</code>, <code>Physical.csv</code>,
     the site declares <code>designation_system = "cssc"</code>;</p></li>
 <li><p>depths: organic and water horizons recorded upward from the
     mineral surface (top above bottom) become negative depths; a mineral
-    horizon with its depths reversed or negative keeps |top| with no bottom
-    when it is the deepest layer, and no depths otherwise; a missing top is
-    taken from the layer above; every profile is shifted to begin at 0
-    cm, and <code>site$npdb_depth_order_mismatch</code> flags profiles whose
+    horizon whose depths are reversed takes its bottom from the layer below
+    (a typing error), has them exchanged when that fits the layer above, and
+    otherwise has no bottom; a missing top is taken from the layer above
+    when its own bottom is deeper; a layer of no thickness ends where the
+    next one begins; every profile is shifted to begin at 0 cm, and <code>site$npdb_depth_order_mismatch</code> flags profiles whose
     depth order differs from the order of their layers;</p></li>
 <li><p>colours: the codes ("100yr4030", "10yr2010", "025y 4020",
     "10.0yr4.0/3.0", "n 50") are read with hue numbers above 0 and up to
     10; of the two matrix colours, the one that is never darker within a
     profile (and lighter at least once) is read as the dry colour and the
     other as the moist one; when they do not separate, <code>COLOUR_1</code> is
-    read as the moist colour and no dry colour is read;</p></li>
+    read as the moist colour and no dry colour is read (about 1,800 pedons
+    have one colour only; some of these are dry colours, and no column says
+    which);</p></li>
 <li><p>total N: the value 9 (a no-data code) and a value repeated over
     three or more horizons are not read; the units are told apart by the
     median C:N of each pedon (of its dataset when the pedon has too few
     values): 5 to 40 is read as percent, 0.5 to 4 as g/kg (divided by
     10), anything else is not read; a horizon whose C:N then lies outside
-    3 to 60 is not read either;</p></li>
+    3 to 60 is not read either; a dataset of 100 values or more in which N
+    does not follow the organic C (rank correlation below 0.3) is not read;</p></li>
+<li><p>exchangeable cations: a dataset whose cations add to 100 is in
+    percent of the CEC, and is turned into cmol/kg;</p></li>
 <li><p>base saturation: computed from the exchangeable bases and the CEC
     (at most 100 %) when they are recorded, the recorded value being kept
-    when it agrees with it (one dataset records something else in that
-    column);</p></li>
+    when it agrees with it; a dataset in which the two agree on fewer than
+    half of 20 horizons or more holds something else in that column (a water
+    saturation percentage, it seems) and is not read;</p></li>
 <li><p>pH: a dataset whose pH in CaCl2 is mostly above its pH in water
     has the two columns swapped back;</p></li>
 <li><p>values outside their possible range are not read;</p></li>
@@ -141,8 +148,20 @@ required; <code>Morphology.csv</code>, <code>Physical.csv</code>,
     <code>reference_cssc_subgroup</code>), including the subgroups the 1998
     edition merged (Solodic into Solonetzic); names of earlier editions
     with no 1998 equivalent are left out, and the raw words are kept in
-    <code>reference_cssc_raw</code>.</p></li>
-</ul><p>The NPDB records no soil climate (mean annual soil temperature, moisture
+    <code>reference_cssc_raw</code>. The provincial historical files write the
+    subgroup word in <code>TX_PHASE_1</code>: it is read when
+    <code>CSSC_SBGRP</code> is empty, and <code>reference_cssc_subgroup_source</code>
+    says which column the word came from. An "orthic", "brunisolic" or
+    "histic" Turbic or Static Cryosol of an earlier edition is Eutric or
+    Dystric in 1998, by its pH: no subgroup is given, and both names are
+    kept in <code>reference_cssc_subgroup_either</code>. A great group of another
+    order ("brunisol", "humo-ferric") leaves no label.</p></li>
+</ul><p>The fibre classes of the organic horizons (<code>FIBRE</code>) are not read: they
+do not follow the designations, which do agree with the survey's great
+groups. Nor are <code>CALCITE</code>, <code>DOLOMITE</code>, <code>EFFERVESC</code>,
+<code>MOTTLE_FRQ</code> and the sand fractions (<code>VC_SAND</code> holds the total
+sand in some datasets).</p>
+<p>The NPDB records no soil climate (mean annual soil temperature, moisture
 subclass), the chemistry of the podzolic B (pyrophosphate-extractable Fe
 and Al) or the contrast of mottles. The Chernozemic order and the Gray
 Brown Luvisols, which ask for the climate, are undecided on these records

@@ -14,15 +14,19 @@ the map Soil Climates of Canada, Clayton et al. 1977):
 
 - the climatic moisture index (CMI) of Table 4, the growing-season
   precipitation as a percentage of the water crops would use: here the
-  precipitation over the potential evapotranspiration (PET) of the
-  months of the growing season (April to October) whose mean temperature
-  is above 5 degrees. The PET is computed in two ways: by Thornthwaite
-  (monthly mean temperatures and day length), the central estimate,
-  which matches the zones the book gives the Chernozem great groups on
-  the NPDB (Brown subarid to semiarid, Dark Brown semiarid, Black and
-  Dark Gray subhumid); and by Hargreaves and Samani (monthly minimum and
-  maximum temperatures and extraterrestrial radiation), the other end of
-  the range (on the NPDB mostly drier, sometimes wetter);
+  precipitation over the potential evapotranspiration (PET, in place of
+  the book's precipitation plus soil moisture plus irrigation need,
+  which is the same where there is a deficit; with none, a moist zone,
+  the index here comes out wetter, up to crossing from subhumid to
+  humid) of the months of the growing season (April to October) whose
+  mean temperature is above 5 degrees. The PET is computed in two ways:
+  by Thornthwaite (monthly mean temperatures and day length), the
+  central estimate, which matches the zones the book gives the Chernozem
+  great groups on the NPDB (Brown subarid to semiarid, Dark Brown
+  semiarid, Black and Dark Gray subhumid); and by Hargreaves and Samani
+  (monthly minimum and maximum temperatures and extraterrestrial
+  radiation), the other end of the range (on the NPDB mostly drier,
+  sometimes wetter);
 
 - the moisture subclass from each index (Table 4): perhumid above 84,
   humid 74-84, subhumid 59-73, semiarid 46-58, subarid 25-45, arid below

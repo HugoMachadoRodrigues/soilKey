@@ -75,3 +75,7 @@ subclasses between its two estimates), and a class counts as decided
 only where every version gives it and none is provisional (otherwise the
 central class is reported as provisional). Run such pedons with
 `set_aside = character(0)` to include the Chernozems.
+
+At the subgroup level, a Cryosol whose word of an earlier edition names
+two subgroups of 1998 (`reference_cssc_subgroup_either`, the Eutric and
+the Dystric) agrees with either; its reference reads "A or B".
