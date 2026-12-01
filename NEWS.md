@@ -1,3 +1,40 @@
+# soilKey 0.9.473
+
+## The National Pedon Database of Canada: reader and labels
+
+Second of the corrections of the audit of the Canadian key. No key changes.
+
+* `load_npdb_pedons()` reads the subgroup word of `TX_PHASE_1` where
+  `CSSC_SBGRP` is empty, as in the provincial historical files:
+  4,743 subgroup labels become 8,410. `site$reference_cssc_subgroup_source`
+  says which column the word came from. Two typing errors are read. A great
+  group of another order leaves no label (4 pedons).
+* An "orthic", "brunisolic" or "histic" Turbic or Static Cryosol of an earlier
+  edition is Eutric or Dystric in 1998: both names are kept in
+  `site$reference_cssc_subgroup_either` (59 pedons) and `benchmark_npdb()`
+  accepts either.
+* Depths: an organic layer recorded upward is read so only at the top of the
+  profile; reversed depths below it are typing errors; a missing top is not
+  taken from a layer above that is deeper; layers of no thickness end where
+  the next begins; a mineral layer above the datum keeps its depths; "LH" in
+  the suffix column is litter. 50 pedons, 5 names.
+* Columns that hold something else are not read for the dataset as a whole:
+  base saturation that disagrees with the bases and the CEC (datasets 2 and 4,
+  982 horizons) and N that does not follow the organic C (datasets 15, 28 and
+  73, 79 values). Cations in percent of the CEC (dataset 21) become cmol/kg.
+  The hue "010yr" is 10YR.
+* `npdb_soil_climate()`: a month with no temperature leaves the Hargreaves
+  index undecided, as it did Thornthwaite's.
+* The help says what is not read (`FIBRE`, `CALCITE`, `DOLOMITE`, `EFFERVESC`,
+  `MOTTLE_FRQ`, sand fractions), that a single colour is read as moist, how the
+  moisture index differs from the book's, and that families and series are not
+  implemented.
+
+Agreement on the 9,017 pedons: order 6,611 of 8,533, great group 4,873 of 8,509,
+subgroup 3,752 of 8,410 (outside the Chernozemic labels 6,611 of 7,294, 4,873 of
+7,272 and 3,752 of 7,174); 17 of the 59 Cryosols agree with one of their two
+names.
+
 # soilKey 0.9.472
 
 ## The Canadian key: undecided tests, grade and candidates
