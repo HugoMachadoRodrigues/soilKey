@@ -1,8 +1,19 @@
-# soilKey 0.9.470
+# soilKey 0.9.471
 
 The test-coverage workflow authenticates its Codecov upload by OIDC instead
 of a `CODECOV_TOKEN` secret, which was never set, so Codecov rejected the
 reports. Workflow only; no package code changes.
+
+# soilKey 0.9.470
+
+## Two figures of a classification
+
+`plot_key_path()` draws the path a key took through a profile: every class it
+tested, coloured by what it decided, with the missing attributes beside the
+classes it could not rule out. `plot_profile()` draws a profile to depth in
+its moist Munsell colours. They come from the book "Keying Soils with R", so
+the code on its pages runs with the package alone. They need the suggested
+packages ggplot2 and aqp. No classification changes.
 
 # soilKey 0.9.469
 

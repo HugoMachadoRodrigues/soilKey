@@ -466,6 +466,8 @@ reference:
       - report_pdf
       - report_to_qgis
       - key_trace_table
+      - plot_key_path
+      - plot_profile
 
   - title: "Layperson on-ramp"
     desc: >
