@@ -965,7 +965,20 @@ gray_brown_luvisol_cssc <- function(pedon) {
             else if (isTRUE(ta) && isTRUE(ph_ok)) TRUE else NA
   .cssc_result(name, passed, integer(0),
                list(route = "properties+designations", thick_dark_a = ta, ph = p),
-               if (is.na(passed)) c("ph_cacl2", "designation") else character(0), where)
+               if (is.na(passed))
+                 c(if (is.na(ta)) .cssc_thick_a_missing(x),
+                   if (is.na(ph_ok)) c("ph_cacl2", "designation"))
+               else character(0), where)
+}
+
+# What an undecided thick A lacks: the value of an Ap, a bottom depth, or what
+# tells an Ah from the horizon under it where no designation does.
+.cssc_thick_a_missing <- function(x) {
+  a <- .cssc_surface_a(x); h <- x$h
+  if (isTRUE(a$undecidable)) return(c("top_cm", "bottom_cm"))
+  if (is.na(a$known)) return(c("designation", "munsell_value_moist", "oc_pct"))
+  c(if (length(a$prefixes[[1L]]$ap_rows) && anyNA(h$munsell_value_moist[a$rows])) "munsell_value_moist",
+    if (anyNA(h$bottom_cm[a$rows])) "bottom_cm")
 }
 
 #' The Brunisolic great groups (CSSC IA to ID)

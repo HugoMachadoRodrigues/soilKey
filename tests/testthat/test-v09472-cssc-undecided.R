@@ -41,6 +41,10 @@ test_that("an A that may be thick leaves Melanic and Eutric as candidates", {
   r <- .bru(15, 6, des = "Ap", value = NA_real_)
   expect_identical(r$name, "Brunisolic")
   expect_identical(.amb(r, "great_groups"), c("IA", "IB"))
+  # the pH is recorded: the moist value of the Ap is what decides
+  expect_true("munsell_value_moist" %in% r$missing_data)
+  expect_false("ph_cacl2" %in% r$missing_data)
+  expect_false("munsell_value_moist" %in% .bru(5, NA_real_)$missing_data)
 })
 
 test_that("the Humic Vertisol is undecided when the Vertisol is", {
