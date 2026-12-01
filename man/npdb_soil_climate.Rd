@@ -34,7 +34,10 @@ Tables 3 and 4, after the map Soil Climates of Canada, Clayton et al.
     Canada the soil under snow is warmer than the air;
   \item the climatic moisture index (CMI) of Table 4, the growing-season
     precipitation as a percentage of the water crops would use: here the
-    precipitation over the potential evapotranspiration (PET) of the
+    precipitation over the potential evapotranspiration (PET, in place of
+    the book's precipitation plus soil moisture plus irrigation need, which
+    is the same where there is a deficit; with none, a moist zone, the index
+    here comes out wetter, up to crossing from subhumid to humid) of the
     months of the growing season (April to October) whose mean
     temperature is above 5 degrees. The PET is computed in two ways: by
     Thornthwaite (monthly mean temperatures and day length), the central

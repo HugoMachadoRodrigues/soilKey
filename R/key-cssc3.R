@@ -70,7 +70,8 @@
 #' given: the Solonetzic subgroups are named by the colour of the A, and the
 #' key has no other subgroup for a Solonetzic soil without an A (one eroded
 #' down to its solonetzic B); the order is in \code{rsg_or_order} and every
-#' level in \code{levels}.
+#' level in \code{levels}. The families and series (Ch 14, pp. 135-147) are not
+#' implemented.
 #'
 #' The Canadian keys are written largely in terms of horizon designations,
 #' which the book defines partly by measurable properties. Each diagnostic

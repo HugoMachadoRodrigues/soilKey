@@ -31,27 +31,34 @@
 #'     the site declares \code{designation_system = "cssc"};
 #'   \item depths: organic and water horizons recorded upward from the
 #'     mineral surface (top above bottom) become negative depths; a mineral
-#'     horizon with its depths reversed or negative keeps |top| with no bottom
-#'     when it is the deepest layer, and no depths otherwise; a missing top is
-#'     taken from the layer above; every profile is shifted to begin at 0
-#'     cm, and \code{site$npdb_depth_order_mismatch} flags profiles whose
+#'     horizon whose depths are reversed takes its bottom from the layer below
+#'     (a typing error), has them exchanged when that fits the layer above, and
+#'     otherwise has no bottom; a missing top is taken from the layer above
+#'     when its own bottom is deeper; a layer of no thickness ends where the
+#'     next one begins; every profile is shifted to begin at 0 cm, and \code{site$npdb_depth_order_mismatch} flags profiles whose
 #'     depth order differs from the order of their layers;
 #'   \item colours: the codes ("100yr4030", "10yr2010", "025y 4020",
 #'     "10.0yr4.0/3.0", "n 50") are read with hue numbers above 0 and up to
 #'     10; of the two matrix colours, the one that is never darker within a
 #'     profile (and lighter at least once) is read as the dry colour and the
 #'     other as the moist one; when they do not separate, \code{COLOUR_1} is
-#'     read as the moist colour and no dry colour is read;
+#'     read as the moist colour and no dry colour is read (about 1,800 pedons
+#'     have one colour only; some of these are dry colours, and no column says
+#'     which);
 #'   \item total N: the value 9 (a no-data code) and a value repeated over
 #'     three or more horizons are not read; the units are told apart by the
 #'     median C:N of each pedon (of its dataset when the pedon has too few
 #'     values): 5 to 40 is read as percent, 0.5 to 4 as g/kg (divided by
 #'     10), anything else is not read; a horizon whose C:N then lies outside
-#'     3 to 60 is not read either;
+#'     3 to 60 is not read either; a dataset of 100 values or more in which N
+#'     does not follow the organic C (rank correlation below 0.3) is not read;
+#'   \item exchangeable cations: a dataset whose cations add to 100 is in
+#'     percent of the CEC, and is turned into cmol/kg;
 #'   \item base saturation: computed from the exchangeable bases and the CEC
 #'     (at most 100 \%) when they are recorded, the recorded value being kept
-#'     when it agrees with it (one dataset records something else in that
-#'     column);
+#'     when it agrees with it; a dataset in which the two agree on fewer than
+#'     half of 20 horizons or more holds something else in that column (a water
+#'     saturation percentage, it seems) and is not read;
 #'   \item pH: a dataset whose pH in CaCl2 is mostly above its pH in water
 #'     has the two columns swapped back;
 #'   \item values outside their possible range are not read;
@@ -61,8 +68,21 @@
 #'     \code{reference_cssc_subgroup}), including the subgroups the 1998
 #'     edition merged (Solodic into Solonetzic); names of earlier editions
 #'     with no 1998 equivalent are left out, and the raw words are kept in
-#'     \code{reference_cssc_raw}.
+#'     \code{reference_cssc_raw}. The provincial historical files write the
+#'     subgroup word in \code{TX_PHASE_1}: it is read when
+#'     \code{CSSC_SBGRP} is empty, and \code{reference_cssc_subgroup_source}
+#'     says which column the word came from. An "orthic", "brunisolic" or
+#'     "histic" Turbic or Static Cryosol of an earlier edition is Eutric or
+#'     Dystric in 1998, by its pH: no subgroup is given, and both names are
+#'     kept in \code{reference_cssc_subgroup_either}. A great group of another
+#'     order ("brunisol", "humo-ferric") leaves no label.
 #' }
+#' The fibre classes of the organic horizons (\code{FIBRE}) are not read: they
+#' do not follow the designations, which do agree with the survey's great
+#' groups. Nor are \code{CALCITE}, \code{DOLOMITE}, \code{EFFERVESC},
+#' \code{MOTTLE_FRQ} and the sand fractions (\code{VC_SAND} holds the total
+#' sand in some datasets).
+#'
 #' The NPDB records no soil climate (mean annual soil temperature, moisture
 #' subclass), the chemistry of the podzolic B (pyrophosphate-extractable Fe
 #' and Al) or the contrast of mottles. The Chernozemic order and the Gray
@@ -107,9 +127,12 @@ load_npdb_pedons <- function(dir, max_n = NULL, seed = NULL, verbose = TRUE) {
     if (!is.null(seed)) set.seed(seed)
     ids <- sample(ids, max_n)
   }
-  hz <- hz[hz$PEDON_ID %in% ids, , drop = FALSE]
+  # the dataset checks below (units, columns that hold something else) read
+  # every horizon, so that a sample gets the values of the whole database
+  hz <- hz[hz$PEDON_ID %in% info$PEDON_ID, , drop = FALSE]
   hz <- hz[order(hz$PEDON_ID, hz$LAYER_ID), , drop = FALSE]
-  if (isTRUE(verbose)) cat(sprintf("[npdb] %d pedons, %d horizons\n", length(ids), nrow(hz)))
+  if (isTRUE(verbose)) cat(sprintf("[npdb] %d pedons, %d horizons\n", length(ids),
+                                   sum(hz$PEDON_ID %in% ids)))
 
   key <- function(d) paste(d$PEDON_ID, d$LAYER_ID)
   pick <- function(d, col) {
@@ -126,7 +149,12 @@ load_npdb_pedons <- function(dir, max_n = NULL, seed = NULL, verbose = TRUE) {
   cat_ <- lapply(c(ca = "EXCH_CA", mg = "EXCH_MG", k = "EXCH_K", na = "EXCH_NA"),
                  function(cn) num(pick(ch, cn), 0, 200))
   cec <- num(pick(ch, "CEC"), 0, 300)
-  bs <- .npdb_base_saturation(num(pick(ch, "BASE_SATN"), 0, 100), cat_, cec)
+  # a dataset whose cations are percent of the CEC (they add to 100)
+  in_pct <- .npdb_cations_in_pct(cat_, num(pick(ch, "EXCH_H"), 0, 200), ds)
+  # (their sum is the base saturation, CEC or not)
+  bs <- .npdb_base_saturation(num(pick(ch, "BASE_SATN"), 0, 100), cat_,
+                              ifelse(in_pct, 100, cec), ds)
+  cat_ <- lapply(cat_, function(v) ifelse(in_pct, v * cec / 100, v))
   phs <- .npdb_ph(num(pick(ch, "PH_H2O"), 2, 11), num(pick(ch, "PH_CACL2"), 2, 11), ds)
 
   # colours: moist and dry
@@ -149,7 +177,8 @@ load_npdb_pedons <- function(dir, max_n = NULL, seed = NULL, verbose = TRUE) {
   desig <- paste0(ifelse(!is.na(lit) & lit > 1, roman[pmin(lit, 9L)], ""),
                   part(hz$HZN_MAS), part(hz$HZN_SUF), part(hz$HZN_MOD))
   desig[!nzchar(desig)] <- NA_character_
-  dep <- .npdb_depths(numv(hz$U_DEPTH), numv(hz$L_DEPTH), hz$HZN_MAS, hz$PEDON_ID, hz$LAYER_ID)
+  dep <- .npdb_depths(numv(hz$U_DEPTH), numv(hz$L_DEPTH), hz$HZN_MAS, hz$PEDON_ID, hz$LAYER_ID,
+                      hz$HZN_SUF)
 
   cons <- tolower(as.character(pick(mo, "CONSIS_DRY")))
   cons[cons %in% "rigid"] <- "extremely hard"
@@ -173,6 +202,7 @@ load_npdb_pedons <- function(dir, max_n = NULL, seed = NULL, verbose = TRUE) {
                   rupture_resistance = cons, stringsAsFactors = FALSE)
   rules <- load_rules("cssc3")
   drain <- if (!is.null(pr)) pr$DRAINAGE[match(ids, pr$PEDON_ID)] else rep(NA, length(ids))
+  H <- H[H$pid %in% ids, , drop = FALSE]
   by_id <- split(H, H$pid)
   out <- lapply(seq_along(ids), function(k) {
     id <- ids[k]; h <- by_id[[as.character(id)]]
@@ -184,7 +214,10 @@ load_npdb_pedons <- function(dir, max_n = NULL, seed = NULL, verbose = TRUE) {
     if (is.finite(shift)) { h$top_cm <- h$top_cm + shift; h$bottom_cm <- h$bottom_cm + shift }
     h$pid <- NULL; h$layer <- NULL
     s <- info[match(id, info$PEDON_ID), , drop = FALSE]
-    ref <- .npdb_reference(s$CSSC_ORDER, s$CSSC_GTGRP, s$CSSC_SBGRP, rules)
+    # the provincial historical files write the subgroup in TX_PHASE_1
+    from_tx <- is.na(s$CSSC_SBGRP) && length(s$TX_PHASE_1) == 1L && !is.na(s$TX_PHASE_1)
+    sbgrp <- if (from_tx) s$TX_PHASE_1 else s$CSSC_SBGRP
+    ref <- .npdb_reference(s$CSSC_ORDER, s$CSSC_GTGRP, sbgrp, rules)
     site <- list(id = as.character(id), country = "CA",
                  lat = numv(s$DD_LAT_N), lon = numv(s$DD_LONG_N),
                  province = s$PROVINCE, dataset_id = s$DATASET_ID,
@@ -192,7 +225,10 @@ load_npdb_pedons <- function(dir, max_n = NULL, seed = NULL, verbose = TRUE) {
                  npdb_depth_order_mismatch = mismatch,
                  reference_cssc_order = ref$order, reference_cssc_great_group = ref$great_group,
                  reference_cssc_subgroup = ref$subgroup,
-                 reference_cssc_raw = paste(s$CSSC_ORDER, s$CSSC_GTGRP, s$CSSC_SBGRP, sep = " | "))
+                 reference_cssc_subgroup_source =
+                   if (is.na(sbgrp)) NA_character_ else if (from_tx) "TX_PHASE_1" else "CSSC_SBGRP",
+                 reference_cssc_raw = paste(s$CSSC_ORDER, s$CSSC_GTGRP, sbgrp, sep = " | "))
+    if (length(ref$subgroup_either)) site$reference_cssc_subgroup_either <- ref$subgroup_either
     tryCatch(PedonRecord$new(site = site,
                              horizons = ensure_horizon_schema(data.table::as.data.table(h))),
              error = function(e) NULL)
@@ -221,15 +257,28 @@ load_npdb_pedons <- function(dir, max_n = NULL, seed = NULL, verbose = TRUE) {
 # more horizons are dropped; the units come from the median C:N of the pedon
 # (of the dataset when the pedon has fewer than two usable values): 5 to 40
 # percent, 0.5 to 4 g/kg; a horizon whose C:N is then outside 3 to 60 is
-# dropped.
+# dropped. A dataset of 100 usable values or more in which N does not follow
+# the organic C (rank correlation below 0.3) holds something else and is not
+# read.
 .npdb_clean_n <- function(n, oc, pid, ds) {
   n[!is.na(n) & n == 9] <- NA_real_
+  fac <- function(m) ifelse(is.na(m), NA_real_, ifelse(m >= 5 & m <= 40, 1, ifelse(m >= 0.5 & m < 4, 0.1, NA_real_)))
+  pedon_median <- function(r) tapply(r, pid, function(v)
+    if (sum(!is.na(v)) >= 2L) stats::median(v, na.rm = TRUE) else NA_real_)
+  # the dataset check reads every value, before the copied ones are dropped,
+  # in the unit of its pedon where that is known
+  ok <- !is.na(n) & n > 0 & !is.na(oc) & oc > 0.3 & oc < 15
+  f0 <- fac(pedon_median(ifelse(ok, oc / n, NA_real_))[as.character(pid)])
+  n0 <- n * ifelse(is.na(f0), 1, f0)
+  other <- vapply(split(which(ok), ds[ok]), function(i) length(i) >= 100L &&
+    isTRUE(stats::cor(n0[i], oc[i], method = "spearman") < 0.3), NA)
+  no_n <- as.character(ds) %in% names(other)[other]
+  n[no_n] <- NA_real_
   copied <- tapply(n, pid, function(v) { v <- v[!is.na(v)]; length(v) >= 3L && length(unique(v)) == 1L })
   n[as.character(pid) %in% names(copied)[copied %in% TRUE]] <- NA_real_
   usable <- !is.na(n) & n > 0 & !is.na(oc) & oc > 0.3 & oc < 15
   r <- ifelse(usable, oc / n, NA_real_)
-  fac <- function(m) ifelse(is.na(m), NA_real_, ifelse(m >= 5 & m <= 40, 1, ifelse(m >= 0.5 & m < 4, 0.1, NA_real_)))
-  by_p <- tapply(r, pid, function(v) if (sum(!is.na(v)) >= 2L) stats::median(v, na.rm = TRUE) else NA_real_)
+  by_p <- pedon_median(r)
   by_d <- tapply(r, ds, function(v) if (any(!is.na(v))) stats::median(v, na.rm = TRUE) else NA_real_)
   fp <- fac(by_p[as.character(pid)]); fd <- fac(by_d[as.character(ds)])
   f <- ifelse(!is.na(fp), fp, fd)
@@ -242,12 +291,27 @@ load_npdb_pedons <- function(dir, max_n = NULL, seed = NULL, verbose = TRUE) {
 
 # Base saturation (%): from the exchangeable bases and the CEC when they are
 # recorded (at most 100 %), the recorded value kept when it agrees with it
-# within a ratio of 0.8 to 1.25.
-.npdb_base_saturation <- function(recorded, bases, cec) {
+# within a ratio of 0.8 to 1.25. A dataset in which the two agree on fewer than
+# half of 20 horizons or more records something else: its column is not read.
+.npdb_base_saturation <- function(recorded, bases, cec, ds = rep(1L, length(recorded))) {
   sb <- bases$ca + bases$mg + bases$k + bases$na
   calc <- ifelse(!is.na(sb) & !is.na(cec) & cec > 0, pmin(100, 100 * sb / cec), NA_real_)
-  agree <- !is.na(recorded) & !is.na(calc) & calc > 0 & recorded / calc >= 0.8 & recorded / calc <= 1.25
-  ifelse(is.na(calc), recorded, ifelse(agree, recorded, calc))
+  both <- !is.na(recorded) & !is.na(calc) & calc > 0
+  agree <- both & recorded / calc >= 0.8 & recorded / calc <= 1.25
+  other <- vapply(split(agree[both], ds[both]),
+                  function(a) length(a) >= 20L && mean(a) < 0.5, NA)
+  recorded[as.character(ds) %in% names(other)[other]] <- NA_real_
+  ifelse(is.na(calc), recorded, ifelse(agree & !is.na(recorded), recorded, calc))
+}
+
+# Datasets whose exchangeable cations (with H) add to 100, within 1.5, on 90 %
+# or more of 20 horizons or more: percent of the CEC. TRUE on their rows.
+.npdb_cations_in_pct <- function(bases, h, ds) {
+  sum5 <- bases$ca + bases$mg + bases$k + bases$na + h
+  k <- !is.na(sum5)
+  pct <- vapply(split(sum5[k], ds[k]),
+                function(v) length(v) >= 20L && mean(abs(v - 100) <= 1.5) >= 0.9, NA)
+  as.character(ds) %in% names(pct)[pct]
 }
 
 # pH in water and in CaCl2; a dataset whose pH in CaCl2 is above its pH in
@@ -273,26 +337,66 @@ load_npdb_pedons <- function(dir, max_n = NULL, seed = NULL, verbose = TRUE) {
   as.logical(verdict[as.character(pid)])
 }
 
-# Depths below the surface: organic and water horizons recorded upward (top
-# above bottom) become negative; a mineral horizon with reversed or negative
-# depths keeps |top| with no bottom when it is the deepest layer, and no
-# depths otherwise; a missing top is the bottom of the layer above.
-.npdb_depths <- function(u, l, master, pid, layer) {
-  m <- toupper(gsub("[^A-Za-z]", "", as.character(master)))
-  organic <- !is.na(m) & grepl("^[LFHOW]+$", m)
-  up <- !is.na(u) & !is.na(l) & u > l
-  top <- ifelse(up & organic, -u, u); bot <- ifelse(up & organic, -l, l)
-  bad <- !organic & ((up) | (!is.na(u) & u < 0))
-  if (any(bad)) {
-    last <- stats::ave(layer, pid, FUN = max)
-    deepest <- bad & layer == last
-    top[deepest] <- abs(u[deepest]); bot[deepest] <- NA_real_
-    top[bad & !deepest] <- NA_real_; bot[bad & !deepest] <- NA_real_
+# Depths below the surface. The rows of a pedon are in layer order.
+#  * organic and water layers recorded upward from the mineral surface (top
+#    above bottom), in the run at the top of the profile, become negative; a
+#    deeper organic layer so recorded is a typing error, treated as a mineral
+#    one. The letters are the master's, or the suffix's when it has none;
+#  * a layer with its depths reversed takes as bottom the top of the next one
+#    when that is deeper (95-10 over 105-: 95-105); has them exchanged when
+#    that begins at, or below, the bottom of the layer above; else no bottom;
+#  * a negative depth on a layer below the mineral surface is a typed sign;
+#    above any other depth it is a mineral layer over the datum, and is kept;
+#  * a missing top is the bottom of the layer above, unless its own bottom is
+#    no deeper than that;
+#  * a layer of no thickness (rock and water apart), or one with no bottom
+#    above others, ends where the next one begins.
+.npdb_depths <- function(u, l, master, pid, layer, suffix = NA) {
+  letters_of <- function(v) toupper(gsub("[^A-Za-z]", "", as.character(v)))
+  m <- letters_of(master); sx <- letters_of(rep_len(suffix, length(u)))
+  m <- ifelse(is.na(m) | !nzchar(m), ifelse(is.na(sx), "", sx), m)
+  org <- grepl("^[LFHOW]+$", m)
+  top <- u; bot <- l
+  for (i in split(seq_along(u), pid)) {
+    i <- i[order(layer[i])]
+    r <- .npdb_depths_one(u[i], l[i], m[i], org[i])
+    top[i] <- r$top; bot[i] <- r$bottom
   }
-  # a missing top: the bottom of the layer above (rows are in layer order)
-  prev_bot <- stats::ave(bot, pid, FUN = function(b) c(NA_real_, b[-length(b)]))
-  fill <- is.na(top) & !is.na(prev_bot) & !bad
-  top[fill] <- prev_bot[fill]
+  list(top = top, bottom = bot)
+}
+
+.npdb_depths_one <- function(u, l, m, org) {
+  n <- length(u); k <- seq_len(n)
+  is_up <- !is.na(u) & !is.na(l) & u > l & (org | (!nzchar(m) & k == 1L))
+  flat  <- org & !is.na(u) & !is.na(l) & u == l
+  run <- cumsum(!(is_up | flat)) == 0L          # the run at the top
+  up <- is_up & run
+  top <- ifelse(up, -u, u); bot <- ifelse(up, -l, l)
+  if (any(up)) { z <- flat & run; top[z] <- -u[z]; bot[z] <- -l[z] }
+  for (i in which(!is.na(top) & !is.na(bot) & top > bot)) {
+    nt <- if (i < n) top[i + 1L] else NA_real_
+    pb <- if (i > 1L) bot[i - 1L] else NA_real_
+    if (!is.na(nt) && nt > top[i]) bot[i] <- nt
+    else if (!is.na(pb) && (abs(bot[i] - pb) < 0.01 ||
+                              (top[i] > 0 && bot[i] > 0 && bot[i] >= pb))) {
+      a <- top[i]; top[i] <- bot[i]; bot[i] <- a
+    } else bot[i] <- NA_real_
+  }
+  for (i in which(!org & !is.na(top) & top < 0)) {
+    above <- k < i
+    if (any(!is.na(bot[above])) && any(!is.na(top[above])) &&
+          max(bot[above], na.rm = TRUE) >= 0 &&
+          abs(top[i]) >= max(top[above], na.rm = TRUE)) top[i] <- abs(top[i])
+  }
+  for (i in k[-1L]) if (is.na(top[i]) && !is.na(bot[i - 1L]) &&
+                          (is.na(bot[i]) || bot[i] > bot[i - 1L])) top[i] <- bot[i - 1L]
+  for (i in which(!is.na(top) & ((!is.na(bot) & top == bot & !m %in% c("R", "W")) |
+                                   (is.na(bot) & k < n)))) {
+    nt <- if (i < n) top[i + 1L] else NA_real_
+    bot[i] <- if (!is.na(nt) && nt > top[i]) nt else NA_real_
+  }
+  # a negative bottom under a top made positive
+  bot[!is.na(top) & !is.na(bot) & bot < top] <- NA_real_
   list(top = top, bottom = bot)
 }
 
@@ -318,7 +422,8 @@ load_npdb_pedons <- function(dir, max_n = NULL, seed = NULL, verbose = TRUE) {
   m3 <- regmatches(s, regexec("^n([0-9]{2})([0-9]{2})?$", s))
   hnum <- function(txt) {
     d <- nchar(txt); v <- as.numeric(txt)
-    if (d == 3L) v / 10 else if (d == 2L) { if (v == 10) 10 else v / 10 } else v
+    # "100" and "010" are 10 (1YR is no hue of the Munsell soil charts)
+    if (d == 3L && v == 10) 10 else if (d == 3L) v / 10 else if (d == 2L) { if (v == 10) 10 else v / 10 } else v
   }
   fmt <- function(h, fam) {
     if (is.na(h) || h <= 0 || h > 10) return(NA_character_)
@@ -364,10 +469,17 @@ load_npdb_pedons <- function(dir, max_n = NULL, seed = NULL, verbose = TRUE) {
     cand <- unique(c(title(g), trimws(paste(title(g), noun[[o]]))))
     hit <- cand[cand %in% gg_names]
     if (length(hit)) gname <- hit[1]
+    else if (any(paste(title(g), noun[names(noun) != o]) %in% gg_names)) {
+      # the great group of another order ("brunisol", "humo-ferric"): the two
+      # words disagree and neither is a label
+      ord <- NA_character_
+    }
   }
-  sname <- NA_character_
+  sname <- NA_character_; either <- NULL
   if (!is.na(gname) && !is.na(s) && nzchar(s)) {
+    s <- gsub("\\borstein\\b", "ortstein", s)
     alias <- c("gleyed cumulous" = "gleyed cumulic")
+    if (o == "solonetz") alias <- c(alias, "gray gleyed" = "gleyed gray")
     # the subgroups merged or renamed in 1998, by great group
     if (gname == "Gray Luvisol")
       alias <- c(alias, "dark" = "dark gray", "gleyed dark" = "gleyed dark gray")
@@ -381,8 +493,12 @@ load_npdb_pedons <- function(dir, max_n = NULL, seed = NULL, verbose = TRUE) {
       cand <- c(cand, sub("Gray Gray Luvisol", "Gray Luvisol", cand))
     hit <- cand[cand %in% sg_names]
     if (length(hit)) sname <- hit[1]
+    # an earlier edition's Cryosol: Eutric or Dystric by its pH in 1998
+    else if (gname %in% c("Turbic Cryosol", "Static Cryosol") &&
+               s %in% c("orthic", "brunisolic", "histic"))
+      either <- paste(title(s), c("Eutric", "Dystric"), gname)
   }
-  list(order = ord, great_group = gname, subgroup = sname)
+  list(order = ord, great_group = gname, subgroup = sname, subgroup_either = either)
 }
 
 #' Benchmark the Canadian key against the National Pedon Database
@@ -407,6 +523,10 @@ load_npdb_pedons <- function(dir, max_n = NULL, seed = NULL, verbose = TRUE) {
 #' version gives it and none is provisional (otherwise the central class is
 #' reported as provisional). Run such pedons with
 #' \code{set_aside = character(0)} to include the Chernozems.
+#'
+#' At the subgroup level, a Cryosol whose word of an earlier edition names two
+#' subgroups of 1998 (\code{reference_cssc_subgroup_either}, the Eutric and the
+#' Dystric) agrees with either; its reference reads "A or B".
 #'
 #' @param pedons A list of \code{\link{PedonRecord}} from
 #'   \code{\link{load_npdb_pedons}}.
@@ -450,10 +570,13 @@ benchmark_npdb <- function(pedons, level = c("order", "great_group", "subgroup")
     prov <- vapply(rs, function(r) !is.null(r) && any(grepl(above, r$provisional_because)),
                    logical(1))
     split <- length(unique(preds)) > 1L
+    ref <- p$site[[ref_field]] %||% NA_character_
+    either <- if (level == "subgroup" && is.na(ref)) p$site$reference_cssc_subgroup_either
     data.frame(id = p$site$id %||% NA_character_,
                reference_order = p$site$reference_cssc_order %||% NA_character_,
-               reference = p$site[[ref_field]] %||% NA_character_,
+               reference = if (length(either)) paste(either, collapse = " or ") else ref,
                predicted = preds[1],
+               either_agrees = preds[1] %in% either,
                provisional = any(prov) || split,
                error = is.null(rs[[1]]),
                scenario = length(vs) > 1L, scenario_split = split,
@@ -463,7 +586,9 @@ benchmark_npdb <- function(pedons, level = c("order", "great_group", "subgroup")
            else max(1L, as.integer(cores))
   rows <- if (cores > 1L) parallel::mclapply(pedons, one, mc.cores = cores) else lapply(pedons, one)
   pred <- do.call(rbind, rows); rownames(pred) <- NULL
-  agree <- !is.na(pred$reference) & !is.na(pred$predicted) & pred$reference == pred$predicted
+  agree <- !is.na(pred$reference) & !is.na(pred$predicted) &
+    (pred$reference == pred$predicted | pred$either_agrees)
+  pred$either_agrees <- NULL
   has_ref <- !is.na(pred$reference)
   aside <- has_ref & pred$reference_order %in% set_aside
   k <- has_ref & !aside
