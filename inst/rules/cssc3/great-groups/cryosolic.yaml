@@ -21,5 +21,6 @@ great_groups:
     - code: "AC"
       name: Static Cryosol
       tests:
-        default: true
-      notes: "Other Cryosolic soils: mineral, no marked cryoturbation, permafrost within 1 m (p. 35)."
+        all_of:
+          - static_cryosol_cssc: {}
+      notes: "Mineral, no marked cryoturbation, permafrost within 1 m (p. 35)."

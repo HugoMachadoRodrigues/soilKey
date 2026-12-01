@@ -16,7 +16,7 @@ great_groups:
       tests:
         all_of:
           - eutric_brunisol_cssc: {}
-      notes: "Other Brunisolic soils with pH (CaCl2) >= 5.5 (p. 36)."
+      notes: "No Ah, or an Ah or Ap < 10 cm, and pH (CaCl2) >= 5.5 (p. 36)."
 
     - code: "IC"
       name: Sombric Brunisol
@@ -28,5 +28,6 @@ great_groups:
     - code: "ID"
       name: Dystric Brunisol
       tests:
-        default: true
-      notes: "Other Brunisolic soils (p. 36)."
+        all_of:
+          - dystric_brunisol_cssc: {}
+      notes: "No Ah, or an Ah or Ap < 10 cm, and pH (CaCl2) < 5.5 (p. 36)."
