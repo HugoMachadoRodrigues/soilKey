@@ -1,5 +1,11 @@
 # Changelog
 
+## soilKey 0.9.471
+
+The test-coverage workflow authenticates its Codecov upload by OIDC
+instead of a `CODECOV_TOKEN` secret, which was never set, so Codecov
+rejected the reports. Workflow only; no package code changes.
+
 ## soilKey 0.9.470
 
 ### Two figures of a classification
