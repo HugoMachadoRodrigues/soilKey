@@ -766,6 +766,10 @@ Render a complete pedologist-facing report from one or more
   : Export a classification result + pedon to a QGIS GeoPackage
 - [`key_trace_table()`](https://hugomachadorodrigues.github.io/soilKey/reference/key_trace_table.md)
   : Flatten a classification key trace into a tabular form
+- [`plot_key_path()`](https://hugomachadorodrigues.github.io/soilKey/reference/plot_key_path.md)
+  : Draw the path a key took through a profile
+- [`plot_profile()`](https://hugomachadorodrigues.github.io/soilKey/reference/plot_profile.md)
+  : Draw a profile to depth in its Munsell colours
 
 ## Layperson on-ramp
 

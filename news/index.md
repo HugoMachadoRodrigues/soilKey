@@ -1,5 +1,19 @@
 # Changelog
 
+## soilKey 0.9.470
+
+### Two figures of a classification
+
+[`plot_key_path()`](https://hugomachadorodrigues.github.io/soilKey/reference/plot_key_path.md)
+draws the path a key took through a profile: every class it tested,
+coloured by what it decided, with the missing attributes beside the
+classes it could not rule out.
+[`plot_profile()`](https://hugomachadorodrigues.github.io/soilKey/reference/plot_profile.md)
+draws a profile to depth in its moist Munsell colours. They come from
+the book “Keying Soils with R”, so the code on its pages runs with the
+package alone. They need the suggested packages ggplot2 and aqp. No
+classification changes.
+
 ## soilKey 0.9.469
 
 The GitHub workflows use actions that run on Node.js 24 (checkout v7,
