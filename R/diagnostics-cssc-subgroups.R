@@ -43,6 +43,7 @@
   bm <- .cssc_is(x$parsed, "B", "m", "any")
   raw <- .cssc_raw_master(x)
   bm <- ifelse(!is.na(bm), bm, ifelse(!is.na(raw), ifelse(raw == "B", NA, FALSE), NA))
+  bm <- .cssc_foreign_bw(x, bm)
   bm[!x$mineral] <- FALSE
   lo <- sum(x$thick[bm %in% TRUE])
   list(lo = lo, hi = lo + sum(x$thick[is.na(bm)]), rows = which(bm %in% TRUE))
@@ -588,9 +589,11 @@ organic_layer_cssc <- function(pedon, material = c("fibric", "mesic", "humic"),
 # Mottles of the given contrasts in the mineral horizons of a depth window
 # below the mineral surface, horizon by horizon: by mottle_contrast (mottles
 # recorded as absent, by redoximorphic_features_pct of 0, rule a horizon
-# out); otherwise by the horizon's own Canadian designation, a strong g
-# standing for prominent mottles and a weak g (gj) for faint to distinct
-# ones (Ch 2, p. 14; the 2016 key reads the Gleyed Podzols as a gj horizon);
+# out); otherwise by the horizon's own Canadian designation, a weak g (gj)
+# standing for faint to distinct mottles and a strong g for mottles of any
+# contrast: the soils tested here are not Gleysolic, or are tested for
+# prominent mottles first, so a strong g is gleying all the same (audit R38;
+# Ch 2, p. 14; the 2016 key reads the Gleyed Podzols as a gj horizon);
 # otherwise undecided. The window holds the horizons whose top lies from
 # `from` to `to` cm (both included) or, with overlap = TRUE, the horizons
 # that reach into it.
@@ -600,13 +603,14 @@ organic_layer_cssc <- function(pedon, material = c("fibric", "mesic", "humic"),
                       !((x$bottom_ms <= from) %in% TRUE)
          else x$mineral & !is.na(x$top_ms) & x$top_ms >= from - 0.01 & x$top_ms <= to
   ct <- tolower(trimws(as.character(h$mottle_contrast)))
-  absent <- !is.na(h$redoximorphic_features_pct) & h$redoximorphic_features_pct == 0
+  absent <- (!is.na(h$redoximorphic_features_pct) & h$redoximorphic_features_pct == 0) |
+            ct %in% c("none", "absent")
   other <- setdiff(c("faint", "distinct", "prominent"), contrast)
   prop <- ifelse(ct %in% contrast, TRUE, ifelse(ct %in% other | absent, FALSE, NA))
   g_strong <- .cssc_has_suffix(x$parsed, "g", weak = "no") %in% TRUE
   g_weak <- .cssc_has_suffix(x$parsed, "g", weak = "yes")
   # a g translated from the FAO notation may be a gj (g_weak NA)
-  des <- .cssc_or3v(g_strong & "prominent" %in% contrast,
+  des <- .cssc_or3v(g_strong,
                     if (any(c("faint", "distinct") %in% contrast)) g_weak else FALSE)
   row <- ifelse(!is.na(prop), prop, ifelse(x$desig_known, des, NA))
   passed <- if (any(win)) .any3(row[win]) else FALSE
@@ -732,10 +736,11 @@ vertisolic_mottles_cssc <- function(pedon, contrast = c("prominent", "faint_dist
 .cssc_or3v <- function(a, b) ifelse(a %in% TRUE | b %in% TRUE, TRUE,
                                ifelse(a %in% FALSE & b %in% FALSE, FALSE, NA))
 
-# Horizons of fragipan character: an x in a designation (Canadian or other
-# notation), NA where a horizon has no designation read.
+# Horizons of fragipan character: a strong x in a designation (Canadian or
+# other notation; j marks failure to meet the limits, so xj is not one, as cj
+# is not cemented), NA where a horizon has no designation read.
 .cssc_fragic_rows <- function(x) {
-  can <- .cssc_has_suffix(x$parsed, "x", weak = "any")
+  can <- .cssc_has_suffix(x$parsed, "x", weak = "no")
   osfx <- .cssc_other_suffix(x)
   ifelse(!is.na(can), can, ifelse(!is.na(osfx), grepl("x", osfx), NA))
 }
@@ -804,8 +809,8 @@ placic_cssc <- function(pedon) {
 #' Duric horizon within the control section (CSSC subgroups DAC, DBD, DCD,
 #' ICA, IDA)
 #'
-#' A strongly cemented B, BC or C horizon that is not a podzolic B (Ch 2,
-#' p. 16), beginning within the control section. A horizon whose podzolic
+#' A strongly cemented acidic B, BC or C horizon (one with a k or ca is not)
+#' that is not a podzolic B (Ch 2, p. 16; Ch 4, p. 58), beginning within the control section. A horizon whose podzolic
 #' status is undecided may be an ortstein or placic layer instead, and leaves
 #' the test undecided when it is cemented.
 #' @noRd
@@ -819,6 +824,10 @@ duric_cssc <- function(pedon) {
   not_a <- x$mineral & !can_a & !(raw %in% c("A", "E"))
   kind <- .cssc_and3v(.cssc_and3v(!pod, not_a), cs)
   kind[(x$thick <= 0) %in% TRUE] <- FALSE   # a layer of no thickness
+  # an acidic horizon (Ch 4, p. 58): one with a k or ca is not duric
+  limy <- .cssc_has_suffix(x$parsed, "k", weak = "any") %in% TRUE |
+          .cssc_has_suffix(x$parsed, "ca", weak = "any") %in% TRUE
+  kind[limy] <- FALSE
   passed <- .cssc_some(cem, which(kind %in% TRUE), which(is.na(kind)))
   .cssc_result("duric_cssc", passed, which(kind %in% TRUE & cem %in% TRUE),
                list(route = "properties+designations"),
@@ -974,8 +983,8 @@ fragic_luvic_cssc <- function(pedon) {
 # Bgf horizons, horizon by horizon: by dithionite-extractable Fe at least 1
 # percentage point above that of the parent material (the lowest C of the
 # first material, IC; Ch 2, pp. 13-14) on a B horizon (or an undesignated
-# mineral horizon) when both are measured; otherwise by a gf in a Canadian
-# designation (Bgf, Btgf); otherwise NA.
+# mineral horizon) when both are measured; otherwise by a strong gf in a
+# Canadian designation (Bgf, Btgf; not Bgfj); otherwise NA.
 .cssc_bgf_rows <- function(x) {
   h <- x$h
   ord <- order(h$top_cm)
@@ -988,7 +997,7 @@ fragic_luvic_cssc <- function(pedon) {
   b <- .cssc_b_rows(x) & x$mineral
   cand <- b %in% TRUE | (is.na(b) & x$mineral)
   prop <- ifelse(cand & !is.na(h$fe_dcb_pct) & !is.na(fe_ic), h$fe_dcb_pct >= fe_ic + 1, NA)
-  gf <- .cssc_is(x$parsed, "B", "gf", "any")
+  gf <- .cssc_is(x$parsed, "B", "gf", "no")
   ifelse(!is.na(prop), prop, ifelse(!is.na(gf), gf, ifelse(b %in% FALSE, FALSE, NA)))
 }
 
@@ -1005,7 +1014,7 @@ fera_gleysol_cssc <- function(pedon, btgf = FALSE, min_cm = 10) {
   thick <- .cssc_thick_test(r$lo, r$hi, min_cm, strict = FALSE)
   passed <- if (btgf) {
     # a Btgf counts when its own Bgf reading holds (measured Fe first)
-    btgf_row <- .cssc_is(x$parsed, "B", c("t", "gf"), "any") %in% TRUE
+    btgf_row <- .cssc_is(x$parsed, "B", c("t", "gf"), "no") %in% TRUE
     .any3(c(thick, if (any(btgf_row)) .any3(bgf[btgf_row]) else FALSE))
   } else thick
   .cssc_result("fera_gleysol_cssc", passed, r$rows,
@@ -1022,7 +1031,7 @@ fera_gleysol_cssc <- function(pedon, btgf = FALSE, min_cm = 10) {
 #' @noRd
 no_thick_b_cssc <- function(pedon, min_cm = 10) {
   x <- .cssc_horizons(pedon)
-  b <- .cssc_b_rows(x) & x$mineral
+  b <- .cssc_b_rows(x) & x$mineral & !.cssc_not_diagnostic(x)
   a <- .cssc_surface_a(x)
   b[a$rows] <- ifelse(is.na(b[a$rows]), FALSE, b[a$rows])
   r <- .cssc_run_lo_hi(x, b)
@@ -1288,13 +1297,16 @@ alkaline_a_cssc <- function(pedon, min_ph = 8.5) {
 #' @noRd
 weak_solonetzic_b_cssc <- function(pedon, t = FALSE) {
   x <- .cssc_horizons(pedon)
-  n_weak <- vapply(x$parsed, function(comps) {
+  # a strong n that Ca/Na, structure or consistence refuses is an nj (G3)
+  refused <- solonetzic_b_cssc(pedon)$evidence$rows_status %in% FALSE
+  n_weak <- vapply(seq_along(x$parsed), function(i) {
+    comps <- x$parsed[[i]]
     if (length(comps) == 0L) return(NA)
     any(vapply(comps, function(cmp) {
       sx <- .cssc_suffix_set(cmp)
       if (cmp$master != "B" || !"n" %in% sx) return(FALSE)
       t_ok <- !t || ("t" %in% sx && !"t" %in% cmp$weak)
-      if ("n" %in% cmp$weak) return(t_ok)
+      if ("n" %in% cmp$weak || refused[i]) return(t_ok)
       # an n translated from the FAO notation, whose weak form it cannot write
       if ("n" %in% cmp$weak_open && t_ok) NA else FALSE
     }, logical(1)))

@@ -188,6 +188,18 @@ classify_cssc3 <- function(pedon, rules = NULL,
     w <- c(w, paste(
       "No mineral horizon is recorded, and the Regosolic soils are mineral",
       "soils: the order was reached by elimination. See $trace."))
+  # a B of 5 cm or more that is none of those of key I (a plain B, Bk, Bs) is
+  # left in the Regosolic order, whose chapter asks for no such B
+  if ("J" %in% assigned$orders) {
+    x <- .cssc_horizons(pedon)
+    b <- which(.cssc_is(x$parsed, "B", weak = "any") %in% TRUE & x$mineral &
+                 !.cssc_not_diagnostic(x))
+    if (length(b) && .cssc_cover(x, b)$cm >= 5)
+      w <- c(w, paste(
+        "A B horizon of 5 cm or more is recorded that is none of the B horizons of",
+        "the key to orders (Bm, Btj, Bfj, thin Bf), and the Regosolic soils have none",
+        "(Ch 11, p. 117): check its designation. See $trace."))
+  }
   res$evidence_grade <- grade
   # what would decide the undecided tests, and the permafrost reading
   # (readings.yaml, "Permafrost unknown")

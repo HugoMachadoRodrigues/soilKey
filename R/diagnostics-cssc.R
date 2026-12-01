@@ -177,6 +177,24 @@
        rows = sort(unlist(sure[pass])), maybe_rows = sort(unlist(maybe[could])))
 }
 
+# Buried horizons (b) that are not diagnostic of the soil at the surface (audit
+# R8): all of them, unless the profile is truncated and the shallowest mineral
+# horizon is itself a buried one.
+.cssc_not_diagnostic <- function(x) {
+  b <- .cssc_buried_rows(x) %in% TRUE
+  first <- which(x$mineral & !is.na(x$h$top_cm) & x$h$top_cm <= x$ms + 0.01)
+  if (length(first) && all(b[first])) rep(FALSE, length(b)) else b
+}
+
+# The Bm status of rows in another notation: a Bw is one (Table 6), any other
+# row keeps the status given (NA where it cannot be read).
+.cssc_foreign_bw <- function(x, bm) {
+  raw <- .cssc_raw_master(x)
+  w <- !is.na(raw) & raw == "B" & grepl("w", .cssc_other_suffix(x)) & x$mineral
+  bm[w] <- TRUE
+  bm
+}
+
 # Depth covered by a set of rows, overlapping rows counted once: $cm over the
 # rows with both depths, $open when a row lacks one (it may add more).
 .cssc_cover <- function(x, rows) {
@@ -243,7 +261,11 @@
 #' mineral horizons above it; it fails when its clay and the clay of every
 #' mineral horizon above are recorded and show no increase, or when its clay
 #' films are recorded as absent, and is undecided otherwise. The first
-#' mineral horizon has nothing to be compared with.
+#' mineral horizon has nothing to be compared with. A buried Bt is not one,
+#' except in a truncated profile (.cssc_not_diagnostic). In sandy soils (loamy
+#' sand or coarser between the Bt layers, within 150 cm) lamellae thinner than
+#' 5 cm make a Bt when they add to more than 10 cm in the upper 150 cm
+#' (criterion 2).
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @param max_top_cm Upper boundary within this depth below the mineral
 #'   surface, or \code{NULL} for any depth.
@@ -255,7 +277,7 @@ bt_horizon_cssc <- function(pedon, max_top_cm = NULL) {
   # horizon with no designation; organic layers are not
   is_b <- .cssc_is(x$parsed, "B")
   is_b <- ifelse(!is.na(is_b), is_b, ifelse(!is.na(raw), raw == "B", NA))
-  b_or_unknown <- (is.na(is_b) | is_b) & x$mineral
+  b_or_unknown <- (is.na(is_b) | is_b) & x$mineral & !.cssc_not_diagnostic(x)
   films <- tolower(trimws(as.character(h$clay_films_amount)))
   has_films <- ifelse(is.na(films) | !nzchar(films), NA,
                       !films %in% c("none", "absent", "0", "no"))
@@ -293,7 +315,7 @@ bt_horizon_cssc <- function(pedon, max_top_cm = NULL) {
   # with no designation may be one
   bt <- .cssc_is(x$parsed, "B", "t", weak = "no")
   bt <- ifelse(!is.na(bt), bt, ifelse(!is.na(raw), raw == "B" & grepl("t", osfx), NA))
-  bt[!x$mineral] <- FALSE
+  bt[!x$mineral | .cssc_not_diagnostic(x)] <- FALSE
   known <- x$desig_known | !is.na(raw)
   # criterion 5: a designated Bt with no eluvial horizon above it, or across
   # a discontinuity, is not put to the clay-increase test; the clay skins it
@@ -312,6 +334,11 @@ bt_horizon_cssc <- function(pedon, max_top_cm = NULL) {
   # each horizon by its properties when they decide, otherwise by its designation
   row <- ifelse(!is.na(props), props, bt)
   rt <- .cssc_run_test(x, row, 5, max_top_cm)
+  lam <- if (isTRUE(rt$passed)) NULL else .cssc_lamellae(x, row, max_top_cm)
+  if (!is.null(lam)) {
+    if (isTRUE(lam$passed)) { rt$passed <- TRUE; rt$rows <- lam$rows }
+    else rt$passed <- NA
+  }
   by_props <- .cssc_run_test(x, props, 5, max_top_cm)$passed
   by_desig <- if (!any(known)) NA else .cssc_run_test(x, bt, 5, max_top_cm)$passed
   label <- function(src) if (!length(src) || all(src)) "properties"
@@ -325,8 +352,31 @@ bt_horizon_cssc <- function(pedon, max_top_cm = NULL) {
                list(route = route, by_properties = by_props,
                     by_designations = by_desig, notation = x$notation$why,
                     maybe_rows = setdiff(rt$maybe_rows, rt$rows),
-                    by_properties_rows = props, rows_status = row),
+                    by_properties_rows = props, rows_status = row,
+                    lamellae = isTRUE(lam$passed)),
                miss, "Ch 2, p. 15 (suffix t); Ch 3 key, p. 34")
+}
+
+# Clay lamellae (Ch 2, p. 15, criterion 2): two or more separate runs of
+# certain Bt rows that add to more than 10 cm in the upper 150 cm of the
+# mineral soil, the first within max_top_cm when there is one, in a sandy
+# soil: the other mineral horizons down to 150 cm are loamy sand or coarser
+# (silt + 2 x clay of 30 % or less). NULL when there are no such lamellae;
+# $passed TRUE, or NA when no texture is recorded.
+.cssc_lamellae <- function(x, row, max_top_cm = NULL) {
+  in150 <- x$mineral & !is.na(x$top_ms) & x$top_ms < 150
+  r <- which(row %in% TRUE & in150 & !is.na(x$bottom_ms))
+  if (length(r) < 2L) return(NULL)
+  if (!is.null(max_top_cm) && min(x$top_ms[r]) > max_top_cm) return(NULL)
+  runs <- Filter(length, .cssc_run_groups(x, seq_along(row) %in% r))
+  cm <- sum(pmin(x$bottom_ms[r], 150) - x$top_ms[r])
+  if (length(runs) < 2L || cm <= 10) return(NULL)
+  other <- which(in150 & !(row %in% TRUE))
+  sand <- x$h$sand_pct[other]; clay <- x$h$clay_pct[other]
+  coarse <- 100 - sand + clay <= 30          # silt + 2 x clay
+  coarse <- coarse[!is.na(coarse)]
+  if (!length(coarse)) return(list(passed = NA, rows = r))
+  if (all(coarse)) list(passed = TRUE, rows = r) else NULL
 }
 
 
@@ -346,43 +396,62 @@ bt_horizon_cssc <- function(pedon, max_top_cm = NULL) {
   # organic layers are never podzolic B material
   raw <- .cssc_raw_master(x)
   is_b <- ifelse(!is.na(is_b), is_b, ifelse(!is.na(raw), raw == "B", NA))
-  b_or_unknown <- (is.na(is_b) | is_b) & x$mineral
+  buried <- .cssc_not_diagnostic(x)
+  b_or_unknown <- (is.na(is_b) | is_b) & x$mineral & !buried
   oc <- h$oc_pct; fe <- h$fe_pyro_pct; al <- h$al_pyro_pct; clay <- h$clay_pct
   val <- h$munsell_value_moist; chr <- h$munsell_chroma_moist
   pos <- .cssc_hue_pos(h$munsell_hue_moist)
-  sands <- !is.na(h$sand_pct) & h$sand_pct >= 85
+  # sands: 85 % sand or more; with no sand recorded, clay above 15 % rules them
+  # out and the limit (0.4 or 0.6 % Al + Fe) is otherwise open
+  sands <- ifelse(!is.na(h$sand_pct), h$sand_pct >= 85,
+                  ifelse(!is.na(clay) & clay > 15, FALSE, NA))
   # colour: black, or 10YR or redder with chroma > 3 or value <= 3
   black <- !is.na(val) & !is.na(chr) & val <= 2.5 & chr <= 2
   colour <- ifelse(black, TRUE,
             ifelse(is.na(pos) | is.na(val) | is.na(chr), NA,
                    pos <= 20 & (chr > 3 | val <= 3)))
+  # A chemistry is decided when all its values are recorded; before that only
+  # a pyrophosphate value that fails decides it (audit R3: a low or high
+  # organic C alone leaves the designation to decide).
   # Bh chemistry (three-valued), with moist value and chroma <= 3 (Ch 10)
-  bh <- ifelse(is.na(oc) | is.na(fe), NA,
-               oc > 1 & fe < 0.3 & (fe == 0 | oc / fe >= 20))
+  bh <- ifelse(!is.na(fe) & fe >= 0.3, FALSE, ifelse(is.na(oc) | is.na(fe), NA,
+               oc > 1 & fe < 0.3 & (fe == 0 | oc / fe >= 20)))
   bh <- ifelse(bh %in% TRUE & !is.na(val) & !is.na(chr), val <= 3 & chr <= 3,
                ifelse(bh %in% TRUE, NA, bh))
-  # Bf/Bhf chemistry (three-valued)
+  # Bf/Bhf chemistry (three-valued); the last limit has three choices in Ch 10
+  # (p. 108): Fe of 0.3 % or more, C / Fe below 20, or value or chroma above 3
+  # (read here, else a B could be neither a Bh nor a Bf)
   alfe <- al + fe
-  bf <- ifelse(is.na(oc) | is.na(fe) | is.na(al) | is.na(clay), NA,
-               oc > 0.5 & alfe >= ifelse(sands, 0.4, 0.6) &
-                 (clay == 0 | alfe / clay > 0.05) &
-                 (fe >= 0.3 | (fe > 0 & oc / fe < 20)))
-  layer <- function(chem) ifelse(!b_or_unknown, FALSE,
-                         ifelse(chem %in% FALSE | colour %in% FALSE, FALSE,
-                                ifelse(chem %in% TRUE & colour %in% TRUE, TRUE, NA)))
-  chem_any <- ifelse(bh %in% TRUE | bf %in% TRUE, TRUE,
-                     ifelse(is.na(bh) | is.na(bf), NA, FALSE))
-  bhf_chem <- ifelse(bf %in% TRUE, ifelse(is.na(oc), NA, oc > 5), bf)
+  alfe_ok <- ifelse(alfe >= 0.6, TRUE, ifelse(alfe < 0.4, FALSE, sands))
+  light <- .cssc_or3v(val > 3, chr > 3)
+  fe_ok <- .cssc_or3v(fe >= 0.3 | (fe > 0 & oc / fe < 20), light)
+  bf <- ifelse(alfe_ok %in% FALSE, FALSE,
+        ifelse(is.na(oc) | is.na(fe) | is.na(al) | is.na(clay), NA,
+               .cssc_and3v(.cssc_and3v(oc > 0.5 & (clay == 0 | alfe / clay > 0.05), alfe_ok),
+                           fe_ok)))
   # by designation: strong h, hf or f on a B; in another notation a Bs or Bh
   # (any podzolic kind, but not the Bh or Bhf of the great groups)
   osfx <- .cssc_other_suffix(x)
   oth <- ifelse(!is.na(raw), raw == "B" & !is.na(osfx) & grepl("[sh]", gsub("ss|se", "", osfx)), NA)
   d_any <- .cssc_is(x$parsed, "B", "h", "no") | .cssc_is(x$parsed, "B", "hf", "no") |
            .cssc_is(x$parsed, "B", "f", "no")
+  d_any <- ifelse(!is.na(d_any), d_any, oth)
+  # the colour rules a designated Bh, Bhf or Bf out only once its chemistry is
+  # known (audit R2: Ch 10 waives it for B that meet the chemical limits)
+  layer <- function(chem) {
+    off <- colour %in% FALSE & !(is.na(chem) & d_any %in% TRUE)
+    ifelse(!b_or_unknown, FALSE,
+           ifelse(chem %in% FALSE | off, FALSE,
+                  ifelse(chem %in% TRUE & colour %in% TRUE, TRUE, NA)))
+  }
+  chem_any <- ifelse(bh %in% TRUE | bf %in% TRUE, TRUE,
+                     ifelse(is.na(bh) | is.na(bf), NA, FALSE))
+  bhf_chem <- ifelse(bf %in% TRUE, ifelse(is.na(oc), NA, oc > 5), bf)
+  diag <- function(d) { d[buried] <- FALSE; d }
   list(any = layer(chem_any), bh = layer(bh), bhf = layer(bhf_chem),
-       d_any = ifelse(!is.na(d_any), d_any, oth),
-       d_bh = .cssc_is(x$parsed, "B", "h", "no"),
-       d_bhf = .cssc_is(x$parsed, "B", "hf", "no"))
+       d_any = diag(d_any),
+       d_bh = diag(.cssc_is(x$parsed, "B", "h", "no")),
+       d_bhf = diag(.cssc_is(x$parsed, "B", "hf", "no")))
 }
 
 # At least `min_cm` of one kind of podzolic material (props_kind and
@@ -443,34 +512,47 @@ podzolic_b_cssc <- function(pedon) {
 #'
 #' A B horizon with exchangeable Ca / Na <= 10, prismatic or columnar
 #' structure and a hard to extremely hard dry consistence; otherwise a strong
-#' n in a B designation (Bn, Bnt).
+#' n in a B designation (Bn, Bnt). Each mineral B horizon (or horizon with no
+#' designation) is decided on its own, by its properties when they decide and
+#' otherwise by its designation; a moist consistence says nothing of the dry
+#' one, and a buried B is not one (.cssc_not_diagnostic).
 #' @noRd
 solonetzic_b_cssc <- function(pedon) {
   x <- .cssc_horizons(pedon); h <- x$h
+  raw <- .cssc_raw_master(x)
   is_b <- .cssc_is(x$parsed, "B")
-  b_or_unknown <- is.na(is_b) | is_b
+  is_b <- ifelse(!is.na(is_b), is_b, ifelse(!is.na(raw), raw == "B", NA))
+  # the first mineral horizon with no designation stands for the A
+  surface <- !x$desig_known & is.na(raw) & !is.na(x$top_ms) & abs(x$top_ms) < 0.01
+  can_be <- !(is_b %in% FALSE) & x$mineral & !.cssc_not_diagnostic(x) & !surface
   ratio <- ifelse(!is.na(h$na_cmol) & h$na_cmol > 0 & !is.na(h$ca_cmol),
                   h$ca_cmol / h$na_cmol,
                   ifelse(!is.na(h$na_cmol) & h$na_cmol == 0, Inf, NA_real_))
   st <- tolower(as.character(h$structure_type))
   prism <- ifelse(is.na(h$structure_type), NA, grepl("prism|column", st))
-  rr <- tolower(as.character(h$rupture_resistance))
-  hard <- ifelse(is.na(h$rupture_resistance), NA,
-                 rr %in% c("hard", "very hard", "extremely hard"))
-  ok <- ifelse(!b_or_unknown, FALSE,
+  # the dry classes only (a moist "firm" leaves the dry consistence open)
+  rr <- tolower(trimws(as.character(h$rupture_resistance)))
+  hard <- ifelse(rr %in% c("hard", "very hard", "extremely hard", "rigid", "very rigid"), TRUE,
+          ifelse(rr %in% c("loose", "soft", "slightly hard", "moderately hard"), FALSE, NA))
+  ok <- ifelse(!can_be, FALSE,
         ifelse((!is.na(ratio) & ratio > 10) | prism %in% FALSE | hard %in% FALSE, FALSE,
         ifelse(!is.na(ratio) & prism %in% TRUE & hard %in% TRUE, TRUE, NA)))
-  by_props <- .any3(ok)
   bn <- .cssc_is(x$parsed, "B", "n", weak = "no")
-  by_desig <- if (any(bn %in% TRUE)) TRUE else if (!any(x$desig_known)) NA else FALSE
-  r <- .cssc_route(by_props, by_desig)
-  .cssc_result("solonetzic_b_cssc", r$passed,
-               if (r$route == "properties") which(ok %in% TRUE) else which(bn %in% TRUE),
-               list(route = r$route, by_properties = by_props,
-                    by_designations = by_desig, notation = x$notation$why,
-                    ca_na_ratio = ratio),
-               if (is.na(r$passed)) c("ca_cmol", "na_cmol", "structure_type",
-                                      "rupture_resistance", "designation")
+  # in another notation n on a B means the same (Table 6: Bn = Bn)
+  bn <- ifelse(!is.na(bn), bn, ifelse(!is.na(raw) & raw == "B",
+                                      grepl("n", .cssc_other_suffix(x)), bn))
+  bn[!can_be] <- FALSE
+  row <- ifelse(!is.na(ok), ok, bn)
+  passed <- .any3(row)
+  src <- !is.na(ok[if (isTRUE(passed)) which(row %in% TRUE) else which(can_be)])
+  route <- if (is.na(passed)) "none" else if (!length(src) || any(src) && all(src)) "properties"
+           else if (!any(src)) "designations" else "properties+designations"
+  .cssc_result("solonetzic_b_cssc", passed, which(row %in% TRUE),
+               list(route = route, by_properties = .any3(ok),
+                    by_designations = if (!any(x$desig_known)) NA else any(bn %in% TRUE),
+                    notation = x$notation$why, ca_na_ratio = ratio, rows_status = row),
+               if (is.na(passed)) c("ca_cmol", "na_cmol", "structure_type",
+                                    "rupture_resistance", "designation")
                else character(0),
                "Ch 2, p. 17; Ch 12, p. 122")
 }
@@ -525,7 +607,7 @@ vertisolic_cssc <- function(pedon, max_top_cm = 100) {
   value <- h$munsell_value_moist
   contrast <- tolower(trimws(as.character(h$mottle_contrast)))
   redox <- h$redoximorphic_features_pct
-  mottles_known_absent <- (!is.na(redox) & redox == 0)
+  mottles_known_absent <- (!is.na(redox) & redox == 0) | contrast %in% c("none", "absent")
   prominent <- ifelse(contrast %in% "prominent", TRUE,
                ifelse(contrast %in% c("faint", "distinct") | mottles_known_absent, FALSE, NA))
   dist_prom <- ifelse(contrast %in% c("distinct", "prominent"), TRUE,
@@ -762,6 +844,10 @@ gleying_cssc <- function(pedon, max_top_cm = 50) {
   }
   gley <- .cssc_gley_by_colour(x)
   g <- .cssc_has_suffix(x$parsed, "g", weak = "no")
+  # the key reads the colours of ped surfaces, and of the matrix only where
+  # peds are lacking (p. 34); a record does not say which it holds, so a
+  # colour that fails leaves a strong g open and the g decides (audit R1)
+  gley[g %in% TRUE & gley %in% FALSE] <- NA
   row <- ifelse(!is.na(gley), gley, ifelse(x$desig_known, g %in% TRUE, NA))
   list(x = x, cand = cand, eligible = eligible, thick_a = a_cm > 50, below = below,
        gley = gley, g = g, row = row)
@@ -784,6 +870,9 @@ gleying_cssc <- function(pedon, max_top_cm = 50) {
   caps <- !is.na(d) & nchar(core) > 1L & !grepl("[a-z]", core)
   d[caps] <- vapply(d[caps], function(s) {
     i <- regexpr("[A-Z]", s)
+    # a Roman numeral before a master (IIC, IIIBT) is a discontinuity
+    i <- i + attr(regexpr("^(IX|IV|V?I{0,3})(?=[ABCEHORLFW])", substring(s, i), perl = TRUE),
+                  "match.length") * grepl("^(IX|IV|V?I{1,3}|V)(?=[ABCEHORLFW])", substring(s, i), perl = TRUE)
     k <- if (grepl("^[ABCE][ABCE]", substring(s, i))) i + 1L else i
     paste0(substr(s, 1L, k), tolower(substring(s, k + 1L)))
   }, character(1))
@@ -796,6 +885,8 @@ gleying_cssc <- function(pedon, max_top_cm = 50) {
   if (!any(raw)) return(rep(NA_character_, n))
   d <- .cssc_other_case(trimws(as.character(designation)))
   d <- sub("^[0-9]+", "", sub("/.*$", "", d))
+  # a Roman numeral before the master (IIC)
+  d <- sub("^(IX|IV|V?I{1,3}|V)(?=[ABCEHORLFW])", "", d, perl = TRUE)
   m <- regmatches(d, regexec("^([A-Z]+)", d))
   vapply(seq_len(n), function(i) {
     if (!raw[i] || is.na(d[i]) || length(m[[i]]) < 2L) NA_character_ else m[[i]][2L]
@@ -1270,13 +1361,26 @@ chernozemic_ae_cssc <- function(pedon) {
 #' @noRd
 brunisolic_b_cssc <- function(pedon) {
   x <- .cssc_horizons(pedon)
-  bm  <- .cssc_is(x$parsed, "B", "m", "any")
-  btj <- .cssc_is(x$parsed, "B", "t", "yes")
-  bfj <- .cssc_is(x$parsed, "B", "f", "yes")
-  bf  <- .cssc_is(x$parsed, "B", "f", "no")
+  off <- .cssc_not_diagnostic(x)
+  is_b <- function(...) { v <- .cssc_is(x$parsed, "B", ...); v[off] <- FALSE; v }
+  bm  <- is_b("m", "any")
+  # a Bw in another notation is a Bm (Table 6)
+  bm <- .cssc_foreign_bw(x, bm); bm[off] <- FALSE
+  btj <- is_b("t", "yes")
+  bfj <- .cssc_or3v(is_b("f", "yes"), is_b("hf", "yes"))
+  bf  <- .cssc_or3v(is_b("f", "no"), is_b("hf", "no"))
+  # a strong suffix its limits refuse is its weak form (Ch 2, pp. 13-14; pedon
+  # X, p. 22; audit G3): a Bt that misses the clay increase is a Btj, a Bf or
+  # Bhf refused by its chemistry or colour a Bfj, a Bg that did not make the
+  # soil Gleysolic a Bmgj
+  bt_row <- bt_horizon_cssc(pedon)$evidence$rows_status
+  btj[(is_b("t", "no") %in% TRUE) & (bt_row %in% FALSE)] <- TRUE
+  refused <- (bf %in% TRUE) & (.cssc_podzolic_layers(x)$any %in% FALSE)
+  bfj[refused] <- TRUE; bf[refused] <- FALSE
+  bm[is_b("g", "any") %in% TRUE] <- TRUE
   weak_b <- (bm %in% TRUE) | (btj %in% TRUE) | (bfj %in% TRUE)
   # a designated B that may be a Bm: an FAO B translated with its m open
-  maybe_b <- x$desig_known & x$mineral & !weak_b & (is.na(bm) | is.na(btj) | is.na(bfj))
+  maybe_b <- x$desig_known & x$mineral & !off & !weak_b & (is.na(bm) | is.na(btj) | is.na(bfj))
   # depth covered (overlapping rows once); the deepest horizon with no bottom
   # may go on
   cw <- .cssc_cover(x, which(weak_b)); cb <- .cssc_cover(x, which(bf %in% TRUE))

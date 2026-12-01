@@ -46,7 +46,10 @@
   i <- 1L
   while (i <= nchar(rest)) {
     two <- substr(rest, i, i + 1L)
-    if (nchar(two) == 2L && two %in% .CSSC_PAIRED) {
+    # "cca" is a cemented (c) horizon with a ca, not a cc with a stray a
+    if (substr(rest, i, i + 2L) == "cca") {
+      tokens <- c(tokens, "c", "ca"); i <- i + 3L
+    } else if (nchar(two) == 2L && two %in% .CSSC_PAIRED) {
       tokens <- c(tokens, two); i <- i + 2L
     } else {
       one <- substr(rest, i, i)
@@ -65,7 +68,7 @@
     }
   }
   # Bfh (2016 key) is the 1998 Bhf
-  if (all(c("f", "h") %in% keep) && !"hf" %in% keep) {
+  if (grepl("B", master) && all(c("f", "h") %in% keep) && !"hf" %in% keep) {
     keep <- c(setdiff(keep, c("f", "h")), "hf")
   }
   list(roman = roman, master = master, suffixes = keep, weak = unique(weak))
@@ -75,13 +78,13 @@
 #'
 #' @param x Character vector of designations.
 #' @return A list with one element per designation, each a list of
-#'   components (one, or several for "Ae and Bt" / "Ae/Bt"), each with
+#'   components (one, or several for "Ae and Bt" / "Ae & Bt" / "Ae/Bt"), each with
 #'   \code{roman}, \code{master}, \code{suffixes} and \code{weak}.
 #' @noRd
 .parse_designation_cssc <- function(x) {
   lapply(as.character(x), function(s) {
     if (is.na(s) || !nzchar(trimws(s))) return(list())
-    parts <- trimws(strsplit(s, "\\s+and\\s+|/", perl = TRUE)[[1]])
+    parts <- trimws(strsplit(s, "\\s+and\\s+|\\s*&\\s*|/", perl = TRUE)[[1]])
     comps <- lapply(parts[nzchar(parts)], .parse_cssc_component)
     comps[!vapply(comps, function(cmp) is.na(cmp$master), logical(1))]
   })
@@ -170,8 +173,9 @@
 #   2. signs of the FAO/USDA notation turn the reading off, whatever the
 #      country (pedons described in Canada by the USDA survey use it): an E
 #      master; O horizons written Oi, Oe or Oa; the letters a, d, i, l, o, q,
-#      r or w; or an Arabic number in front of the master (2Bt), where the
-#      Canadian notation uses Roman numerals;
+#      r or w; an Arabic number in front of the master (2Bt), where the
+#      Canadian notation uses Roman numerals; or an A, B or O with no suffix,
+#      which the Canadian notation never uses singly (rule 1, p. 21);
 #   3. otherwise a Canadian site, or a site with no country, is read as
 #      Canadian, and a site of another country is not (only its measured
 #      properties are read).
@@ -189,7 +193,8 @@
   lower <- gsub("ca|cc|co|sa|ss|hf|gf", "",
                 gsub("[^a-z]", "", gsub("\\s+and\\s+", "/", d, perl = TRUE)))
   foreign <- grepl("^[0-9]+[A-Z]", d) | grepl("^E|[^A-Z]E", d) |
-             grepl("^O[iea]", d) | grepl("[adilorqw]", lower)
+             grepl("^O[iea]", d) | grepl("[adilorqw]", lower) |
+             grepl("^(II|III|IV|V|VI|VII|VIII|IX)?[ABO][0-9-]*$", d)
   if (any(foreign)) {
     return(list(ok = FALSE, why = sprintf("FAO/USDA notation (%s)",
                                           paste(unique(d[foreign]), collapse = ", "))))
@@ -224,8 +229,9 @@
 #     FAO organic layer seldom saturated with water, = the folic L, F and H
 #     (the L-F, L-H and F-H rows) by its i, e and a, and LFH (of unknown
 #     kind) without one; I (ice) = Wz (segregated ice is a W layer, p. 12,
-#     and z a frozen one); an Arabic number before the master = a Roman
-#     numeral (2Bt = IIBt; the U.S. 2C against the Canadian IIC).
+#     and z a frozen one); an Arabic number, or a Roman numeral as older FAO
+#     descriptions have it, before the master = a Roman numeral (2Bt = IIBt;
+#     the U.S. 2C against the Canadian and FAO IIC); A/C = AC and Bgs = Bgf.
 #   suffixes: b = b (buried); f (permafrost) = z ("A frozen layer", p. 16);
 #     g, l (capillary fringe mottling) and r (strong reduction) = g (Table 6
 #     pairs the Canadian g with the FAO g and r; all three mark reduction or
@@ -300,6 +306,13 @@
 # written in the Canadian notation; $not_read, the FAO letters left aside.
 .cssc_fao_component <- function(s) {
   fail <- list(cmp = NULL, canadian = NA_character_, not_read = character(0))
+  # a Roman numeral before the master, as the older FAO notation wrote a
+  # lithologic discontinuity (IIC; Table 6), is an Arabic number
+  rom <- regmatches(s, regexec("^(IX|IV|V?I{0,3})(?=[ABCEHOR])", s, perl = TRUE))[[1]]
+  if (length(rom) == 2L && nzchar(rom[2L])) {
+    k <- as.integer(utils::as.roman(rom[2L]))
+    s <- paste0(if (k > 1L) k else "", substring(s, nchar(rom[2L]) + 1L))
+  }
   m <- regmatches(s, regexec("^([0-9]*)([AEBC][AEBC]|[HOAEBCRIWL])(.*)$", s))[[1]]
   if (length(m) < 4L || m[3L] == "L") return(fail)   # L: limnic, no Canadian master
   num <- m[2L]; fm <- m[3L]; rest <- m[4L]
@@ -361,6 +374,8 @@
       if (is.na(can)) skip(l) else out <- c(out, can)
     }
     if (on_b && all(c("h", "f") %in% out)) out <- c(setdiff(out, c("h", "f")), "hf")
+    # Table 6 pairs Bgs with Bgf: iron segregation with reduction, not a Bf
+    if (on_b && all(c("g", "s") %in% ch)) out <- c(setdiff(out, c("f", "g")), "gf")
     # w with t, g or s writes them weakly expressed (rule 5); the Canadian
     # notation has no weak h
     if (on_b && "w" %in% ch) weak_can <- intersect(out, c("t", "g", "f", "hf"))
@@ -419,6 +434,8 @@
       return(list(comps = list(), canadian = NA_character_, not_read = "", open = ""))
     s1 <- sub("\\?+$", "", sub("[[:space:]].*$", "", trimws(enc2utf8(s))))
     s1 <- .cssc_other_case(s1)
+    # Table 6: the FAO A/C is the transition AC (an A/B stays an A and a B)
+    if (grepl("^[0-9]*A/C[0-9]*$", s1)) s1 <- sub("A/C", "AC", s1, fixed = TRUE)
     tr <- lapply(strsplit(s1, "/", fixed = TRUE)[[1]], .cssc_fao_component)
     ok <- !vapply(tr, function(t) is.null(t$cmp), logical(1))
     if (!any(ok))

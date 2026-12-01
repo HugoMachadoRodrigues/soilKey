@@ -887,12 +887,17 @@ dark_gray_chernozem_cssc <- function(pedon) .cssc_chern_gate(pedon, "dark_gray_c
 #' Gray Brown Luvisol (CSSC great group HA)
 #'
 #' A forest mull Ah (an Ah or Ap at the mineral surface; the chapter asks for
-#' more than 5 cm) and a mean annual soil temperature of at least 8 C.
+#' more than 5 cm; none under a distinct F or H layer) and a mean annual soil temperature of at least 8 C.
 #' @noRd
 gray_brown_luvisol_cssc <- function(pedon) {
   x <- .cssc_horizons(pedon)
   a <- .cssc_surface_a(x)
   mull <- .cssc_over_a(a, function(s) (s$ah_cm + s$ap_cm) > 5)
+  # no distinct F or H layer accumulates over a mull (Ch 2, p. 17); a combined
+  # LF or LFH does not say which it holds (audit R41)
+  litter <- vapply(x$parsed, function(cs) any(vapply(cs, function(c) c$master %in% c("F", "H"),
+                                                     logical(1))), logical(1))
+  if (any(litter & !x$mineral)) mull <- FALSE
   warm <- .cssc_mast_at_least_8(pedon$site)
   passed <- if (identical(mull, FALSE) || identical(warm, FALSE)) FALSE
             else if (isTRUE(mull) && isTRUE(warm)) TRUE else NA
@@ -925,9 +930,16 @@ gray_brown_luvisol_cssc <- function(pedon) {
   none <- list(high = NA, low = NA)
   at <- function(b_top) {
     if (is.na(b_top)) return(none)
-    win <- !is.na(h$top_cm) & h$top_cm < b_top + 25 & !(h$bottom_cm %in% NA) &
-           h$bottom_cm > b_top
-    high <- .cssc_ph_high(h, which(win))
+    # mineral horizons only (rock has no pH); the deepest one may have no bottom
+    win <- which(x$mineral & !is.na(h$top_cm) & h$top_cm < b_top + 25 &
+                   (is.na(h$bottom_cm) | h$bottom_cm > b_top))
+    high <- .cssc_ph_high(h, win)
+    # effervescence (k, p. 14) or CaCO3 of 0.5 % or more is a pH of 5.5 or more
+    # where no pH is recorded (audit R5)
+    limy <- (.cssc_has_suffix(x$parsed, "k", weak = "any") %in% TRUE) |
+            (.cssc_has_suffix(x$parsed, "ca", weak = "any") %in% TRUE) |
+            (!is.na(h$caco3_pct) & h$caco3_pct >= 0.5)
+    high[is.na(high) & limy[win]] <- TRUE
     if (length(high) == 0L) return(none)
     some_high <- .any3(high)
     list(high = some_high, low = if (is.na(some_high)) NA else !some_high)
@@ -942,16 +954,13 @@ gray_brown_luvisol_cssc <- function(pedon) {
   if (all(vapply(res, identical, logical(1), res[[1L]]))) res[[1L]] else none
 }
 
-# An Ah or Ap at least 10 cm thick; an Ap qualifies with a moist value
-# below 4 (Ch 4, p. 55).
+# An Ah or Ap at least 10 cm thick, an Ap over a remnant Ah added to it (as
+# for the Humic Regosol). The key asks for no colour (p. 36); Ch 4 asks an Ap
+# for a moist value below 4 (pp. 55 and 57), and the key wins (audit R4, R42).
 .cssc_thick_dark_a <- function(x) {
   .cssc_over_a(.cssc_surface_a(x), function(s) {
-    if (isTRUE(s$ah_cm >= 10)) return(TRUE)
-    ap_ok <- if (isTRUE(s$ap_cm >= 10)) {
-      v <- .cssc_wmean(x, "munsell_value_moist", s$rows)
-      if (is.na(v)) NA else v < 4
-    } else if (is.na(s$ap_cm)) NA else FALSE
-    if (isTRUE(ap_ok)) TRUE else if (is.na(s$ah_cm) || is.na(ap_ok)) NA else FALSE
+    if (isTRUE(s$ah_cm >= 10) || isTRUE(s$ap_cm >= 10)) TRUE
+    else (s$ah_cm + s$ap_cm) >= 10
   })
 }
 
@@ -971,14 +980,13 @@ gray_brown_luvisol_cssc <- function(pedon) {
                else character(0), where)
 }
 
-# What an undecided thick A lacks: the value of an Ap, a bottom depth, or what
-# tells an Ah from the horizon under it where no designation does.
+# What an undecided thick A lacks: a bottom depth, or what tells an Ah from the
+# horizon under it where no designation does.
 .cssc_thick_a_missing <- function(x) {
   a <- .cssc_surface_a(x); h <- x$h
   if (isTRUE(a$undecidable)) return(c("top_cm", "bottom_cm"))
   if (is.na(a$known)) return(c("designation", "munsell_value_moist", "oc_pct"))
-  c(if (length(a$prefixes[[1L]]$ap_rows) && anyNA(h$munsell_value_moist[a$rows])) "munsell_value_moist",
-    if (anyNA(h$bottom_cm[a$rows])) "bottom_cm")
+  if (anyNA(h$bottom_cm[a$rows])) "bottom_cm" else character(0)
 }
 
 #' The Brunisolic great groups (CSSC IA to ID)
