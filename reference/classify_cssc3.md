@@ -77,8 +77,10 @@ soil temperature at least 0 C, moisture subclass drier than humid), read
 from `site$mean_annual_soil_temp_C` and `site$soil_moisture_subclass`,
 or approximated from the USDA regimes. Without it the Chernozemic order
 is undecided and any order keyed after it is reported as provisional
-(`$provisional_because`). The Gray and Dark Gray subgroups of the Solods
-and Solodized Solonetz also ask for a subhumid climate
+(`$provisional_because`). A name reached past an undecided test, at any
+level, has evidence grade C at most; the undecided classes are in
+`$ambiguities`, with their level. The Gray and Dark Gray subgroups of
+the Solods and Solodized Solonetz also ask for a subhumid climate
 (`site$soil_moisture_subclass`).
 
 ## References

@@ -1,5 +1,44 @@
 # Changelog
 
+## soilKey 0.9.472
+
+### The Canadian key: undecided tests, grade and candidates
+
+First of the corrections of the audit of
+[`classify_cssc3()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_cssc3.md)
+against the Canadian System of Soil Classification (3rd ed., 1998). No
+order changes.
+
+- A name reached past an undecided test, at any level, has evidence
+  grade C at most, as in the USDA, FAO and SiBCS keys. Every undecided
+  test is in `$ambiguities` with its level; up to now only the order
+  level was read and the grade came from the provenance of the data
+  alone. Where no class of a level passes, a warning names the undecided
+  ones.
+- The great groups the book words by their own properties are tested by
+  them, instead of being what is left (pp. 35-36): the Dystric Brunisol
+  and the Eutric Brunisol (no Ah, or an Ah or Ap thinner than 10 cm,
+  with the pH), the Static Cryosol and the Humic Vertisol. With the data
+  missing the name stops at the order and lists its candidates. The
+  Humo-Ferric Podzol, Gleysol, Solonetz, Gray Luvisol and Regosol,
+  “other soils” in the book, keep their names, at grade C past an
+  undecided test.
+- The Regosolic Turbic and Static Cryosols fail when a B horizon is
+  recorded.
+- `$missing_data` lists what the undecided tests lack (and
+  `permafrost_temp_C` where permafrost is unknown), not the attributes
+  of tests that failed. A record of designations only is no longer said
+  to be reached by elimination, and a Regosolic name on a record with no
+  mineral horizon carries a warning.
+
+On the 9,017 pedons of the National Pedon Database of Canada: the order
+is unchanged (6,611 of 8,537 labels agree); 1,493 great groups stop at
+the order (1,314 Dystric and 166 Eutric Brunisols, 8 Static Cryosols, 5
+Humic Vertisols), of which 349 agreed with the label and 1,055 did not
+(89 have no great group label), so the great group goes from 5,220 to
+4,871 of 8,509 and the subgroup from 2,286 to 2,060 of 4,743. Grade A
+goes from 8,864 to 6,148 pedons, and 2,716 are C.
+
 ## soilKey 0.9.471
 
 The test-coverage workflow authenticates its Codecov upload by OIDC

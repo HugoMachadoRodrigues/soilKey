@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.471</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.472</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,6 +52,19 @@
       <small>Source: <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.472" id="soilkey-09472">soilKey 0.9.472<a class="anchor" aria-label="anchor" href="#soilkey-09472"></a></h2>
+<div class="section level3">
+<h3 id="the-canadian-key-undecided-tests-grade-and-candidates-0-9-472">The Canadian key: undecided tests, grade and candidates<a class="anchor" aria-label="anchor" href="#the-canadian-key-undecided-tests-grade-and-candidates-0-9-472"></a></h3>
+<p>First of the corrections of the audit of <code><a href="../reference/classify_cssc3.html">classify_cssc3()</a></code> against the Canadian System of Soil Classification (3rd ed., 1998). No order changes.</p>
+<ul><li>A name reached past an undecided test, at any level, has evidence grade C at most, as in the USDA, FAO and SiBCS keys. Every undecided test is in <code>$ambiguities</code> with its level; up to now only the order level was read and the grade came from the provenance of the data alone. Where no class of a level passes, a warning names the undecided ones.</li>
+<li>The great groups the book words by their own properties are tested by them, instead of being what is left (pp. 35-36): the Dystric Brunisol and the Eutric Brunisol (no Ah, or an Ah or Ap thinner than 10 cm, with the pH), the Static Cryosol and the Humic Vertisol. With the data missing the name stops at the order and lists its candidates. The Humo-Ferric Podzol, Gleysol, Solonetz, Gray Luvisol and Regosol, “other soils” in the book, keep their names, at grade C past an undecided test.</li>
+<li>The Regosolic Turbic and Static Cryosols fail when a B horizon is recorded.</li>
+<li>
+<code>$missing_data</code> lists what the undecided tests lack (and <code>permafrost_temp_C</code> where permafrost is unknown), not the attributes of tests that failed. A record of designations only is no longer said to be reached by elimination, and a Regosolic name on a record with no mineral horizon carries a warning.</li>
+</ul><p>On the 9,017 pedons of the National Pedon Database of Canada: the order is unchanged (6,611 of 8,537 labels agree); 1,493 great groups stop at the order (1,314 Dystric and 166 Eutric Brunisols, 8 Static Cryosols, 5 Humic Vertisols), of which 349 agreed with the label and 1,055 did not (89 have no great group label), so the great group goes from 5,220 to 4,871 of 8,509 and the subgroup from 2,286 to 2,060 of 4,743. Grade A goes from 8,864 to 6,148 pedons, and 2,716 are C.</p>
+</div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.471" id="soilkey-09471">soilKey 0.9.471<a class="anchor" aria-label="anchor" href="#soilkey-09471"></a></h2>
 <p>The test-coverage workflow authenticates its Codecov upload by OIDC instead of a <code>CODECOV_TOKEN</code> secret, which was never set, so Codecov rejected the reports. Workflow only; no package code changes.</p>

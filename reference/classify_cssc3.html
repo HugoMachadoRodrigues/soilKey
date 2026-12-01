@@ -27,7 +27,7 @@ level in levels."><meta property="og:image" content="https://hugomachadorodrigue
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.471</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.472</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -149,7 +149,9 @@ soil temperature at least 0 C, moisture subclass drier than humid), read
 from <code>site$mean_annual_soil_temp_C</code> and
 <code>site$soil_moisture_subclass</code>, or approximated from the USDA regimes.
 Without it the Chernozemic order is undecided and any order keyed after it
-is reported as provisional (<code>$provisional_because</code>). The Gray and
+is reported as provisional (<code>$provisional_because</code>). A name reached past
+an undecided test, at any level, has evidence grade C at most; the undecided
+classes are in <code>$ambiguities</code>, with their level. The Gray and
 Dark Gray subgroups of the Solods and Solodized Solonetz also ask for a
 subhumid climate (<code>site$soil_moisture_subclass</code>).</p>
     </div>
