@@ -139,7 +139,10 @@ fetch_aafc_normals <- function(lat, lon, period = "1961-1990", id = NULL, verbos
 #'     Canada the soil under snow is warmer than the air;
 #'   \item the climatic moisture index (CMI) of Table 4, the growing-season
 #'     precipitation as a percentage of the water crops would use: here the
-#'     precipitation over the potential evapotranspiration (PET) of the
+#'     precipitation over the potential evapotranspiration (PET, in place of
+#'     the book's precipitation plus soil moisture plus irrigation need, which
+#'     is the same where there is a deficit; with none, a moist zone, the index
+#'     here comes out wetter, up to crossing from subhumid to humid) of the
 #'     months of the growing season (April to October) whose mean
 #'     temperature is above 5 degrees. The PET is computed in two ways: by
 #'     Thornthwaite (monthly mean temperatures and day length), the central
@@ -190,7 +193,7 @@ npdb_soil_climate <- function(normals, mast_offset = c(0, 4)) {
   for (k in seq_along(months)) {
     m <- months[k]; mm <- sprintf("%02d", m)
     t <- ta[, m]
-    grow <- !is.na(t) & t > 5
+    grow <- t > 5          # NA where the month has no temperature
     et <- ifelse(t >= 26.5, -415.85 + 32.24 * t - 0.43 * t^2,
                  16 * (10 * pmax(t, 0) / pmax(heat, 1e-9))^expo)
     pet_t[, k] <- ifelse(grow, et * .day_length(normals$lat, mid[m]) / 12 * days[m] / 30, 0)
