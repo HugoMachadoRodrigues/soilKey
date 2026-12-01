@@ -238,6 +238,19 @@
        thick = h$bottom_cm - h$top_cm)
 }
 
+# The organic column of the Organic order, whose tiers begin at the peat: the
+# loose litter (L, F, H) over an O horizon is left out (Ch 2, p. 11; R19).
+.cssc_peat_column <- function(pedon) {
+  oc <- .cssc_organic_column(pedon)
+  ord <- oc$ord[!is.na(oc$h$top_cm[oc$ord])]
+  n <- sum(cumprod(oc$folic[ord]))
+  if (n > 0L && n < length(ord)) {
+    nxt <- ord[n + 1L]
+    if (isTRUE(oc$organic[nxt]) && !oc$folic[nxt] && oc$desig[nxt]) oc$top0 <- oc$h$top_cm[nxt]
+  }
+  oc
+}
+
 #' Organic Cryosol (CSSC great group AA)
 #'
 #' Formed primarily in organic material, read with the Ch 6 rule (p. 79):
@@ -259,6 +272,11 @@ organic_cryosol_cssc <- function(pedon) {
   primarily <- if (identical(lo, hi)) lo else NA
   frozen <- cryosolic_cssc(pedon)
   pf_1m <- any(frozen$layers %in% which(h$top_cm - oc$top0 <= 100))
+  # a peat column that ends at the frost table, where the record ends too, may
+  # go on: thinner than 40 cm it is undecided (audit R20)
+  last <- which.max(h$bottom_cm)
+  if (!isTRUE(primarily) && length(last) && isTRUE(oc$organic[last]) &&
+      abs(oc$base - h$bottom_cm[last]) < 0.01 && last %in% frozen$layers) primarily <- NA
   passed <- if (all(is.na(oc$organic))) NA else if (!pf_1m) FALSE else primarily
   .cssc_result("organic_cryosol_cssc", passed, which(oc$organic %in% TRUE),
                list(route = frozen$evidence$route, organic_cm = oc$organic_cm,
@@ -439,7 +457,7 @@ folisol_cssc <- function(pedon) {
     run <- ord[k:j]
     # possibly terric: the unknown layers of the run taken as mineral
     possible <- !any(oc$organic[after(j)] %in% TRUE) ||
-                isTRUE(sum(oc$thick[run]) > 30)
+                isTRUE(sum(pmax(pmin(rel_bot[run], 160) - pmax(rel_top[run], 40), 0)) > 30)
     # certainly terric: known mineral layers more than 30 cm thick together,
     # or with nothing below them that could be organic matter
     sure <- oc$organic[run] %in% FALSE
@@ -450,7 +468,8 @@ folisol_cssc <- function(pedon) {
       jj <- kk
       while (jj < length(run) && sure[jj + 1L]) jj <- jj + 1L
       sub <- run[kk:jj]
-      if (isTRUE(sum(oc$thick[sub]) > 30) || !any(maybe_org[after(k + jj - 1L)])) {
+      deep <- pmin(rel_bot[sub], 160) - pmax(rel_top[sub], 40)   # in the middle or bottom tier (p. 19)
+      if (isTRUE(sum(pmax(deep, 0)) > 30) || !any(maybe_org[after(k + jj - 1L)])) {
         certain <- sub[1L]; break
       }
       kk <- jj + 1L
@@ -532,7 +551,7 @@ folisol_cssc <- function(pedon) {
 # terric, lithic or hydric layer (.cssc_organic_contacts) begins above
 # 120 cm (Ch 9, pp. 99-102).
 .cssc_tier_dominant <- function(pedon) {
-  oc <- .cssc_organic_column(pedon); h <- oc$h
+  oc <- .cssc_peat_column(pedon); h <- oc$h
   kind <- .cssc_kinds(oc)
   rel_top <- h$top_cm - oc$top0
   contact <- .cssc_organic_contacts(oc)
@@ -717,8 +736,15 @@ humic_gleysol_cssc <- function(pedon) {
   a <- .cssc_surface_a(x)
   passed <- .cssc_over_a(a, function(s) {
     if (length(s$rows) == 0L) return(FALSE)
-    oc <- .cssc_wmean(x, "oc_pct", s$rows)
-    .and3(s$ah_cm >= 10 || s$ap_cm >= 15, if (is.na(oc)) NA else oc >= 2)
+    # the organic C of the qualifying Ah or Ap (audit R23); one row with none
+    # leaves it undecided
+    has2 <- function(rows) {
+      if (anyNA(x$h$oc_pct[rows])) NA
+      else { oc <- .cssc_wmean(x, "oc_pct", rows); if (is.na(oc)) NA else oc >= 2 }
+    }
+    ap <- s$ap_rows; ah <- setdiff(s$rows, ap)
+    .any3(c(if (isTRUE(s$ah_cm >= 10)) has2(ah) else if (is.na(s$ah_cm)) NA else FALSE,
+            if (isTRUE(s$ap_cm >= 15)) has2(ap) else if (is.na(s$ap_cm)) NA else FALSE))
   })
   oc <- .cssc_wmean(x, "oc_pct", a$rows)
   .cssc_result("humic_gleysol_cssc", passed, a$rows,

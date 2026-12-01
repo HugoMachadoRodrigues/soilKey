@@ -39,8 +39,9 @@
 # Thickness of the Bm horizons (B with m, strong or weak, any other suffix),
 # certain and possible: in another notation m means cementation, so a B there
 # may or may not be a Bm, and an undesignated mineral horizon may be one.
-.cssc_bm_cm <- function(x) {
+.cssc_bm_cm <- function(x, no_y = FALSE) {
   bm <- .cssc_is(x$parsed, "B", "m", "any")
+  if (no_y) bm[.cssc_has_suffix(x$parsed, "y", weak = "any") %in% TRUE] <- FALSE
   raw <- .cssc_raw_master(x)
   bm <- ifelse(!is.na(bm), bm, ifelse(!is.na(raw), ifelse(raw == "B", NA, FALSE), NA))
   bm <- .cssc_foreign_bw(x, bm)
@@ -290,7 +291,9 @@ regosolic_cryosol_cssc <- function(pedon) {
 #' @noRd
 bm_horizon_cssc <- function(pedon, thick = TRUE, min_cm = 10) {
   x <- .cssc_horizons(pedon)
-  bm <- .cssc_bm_cm(x)
+  # a Bmy (cryoturbated) is not a Bm of the Brunisolic subgroups (Ch 6, pp.
+  # 74-75: the Orthic has a Bmy and a Bm below 10 cm; audit R22)
+  bm <- .cssc_bm_cm(x, no_y = TRUE)
   thick_ok <- .cssc_thick_test(bm$lo, bm$hi, min_cm, strict = FALSE)
   passed <- if (thick) thick_ok else {
     b <- .cssc_b_rows(x) & x$mineral
@@ -351,7 +354,7 @@ histic_folisol_cssc <- function(pedon, min_cm = 10) {
     return(.cssc_result("histic_folisol_cssc", NA, integer(0), list(route = "designations"),
                         "designation", "Ch 3, p. 38; Ch 9, p. 105"))
   }
-  fh <- m %in% c("F", "H", "FH", "LFH", "LF")
+  fh <- m %in% c("F", "H", "FH", "LFH", "LF", "LH", "LHF")
   first_fh <- suppressWarnings(min(h$top_cm[fh], na.rm = TRUE))
   o_below <- (m %in% "O") & !is.na(h$top_cm) & h$top_cm >= first_fh
   ord <- oc$ord[!is.na(h$top_cm[oc$ord])]
@@ -431,7 +434,7 @@ folisol_horizon_cssc <- function(pedon, horizon = c("F", "H")) {
 #' for the organic tiers (.cssc_organic_contacts).
 #' @noRd
 hydric_layer_cssc <- function(pedon) {
-  oc <- .cssc_organic_column(pedon); h <- oc$h
+  oc <- .cssc_peat_column(pedon); h <- oc$h
   rel_top <- h$top_cm - oc$top0
   contact <- .cssc_organic_contacts(oc)
   w <- which(oc$water & !is.na(rel_top) & rel_top >= 40)
@@ -506,16 +509,21 @@ hydric_layer_cssc <- function(pedon) {
 #' undecided when it is thinner.
 #' @noRd
 terric_layer_cssc <- function(pedon, min_cm = 30) {
-  oc <- .cssc_organic_column(pedon)
+  oc <- .cssc_peat_column(pedon)
   w <- .cssc_mineral_in_window(oc, 40, 160)
-  best <- function(runs, field) {
+  rel <- oc$h$top_cm - oc$top0
+  best <- function(runs, field, sure_base) {
     if (length(runs) == 0L) return(FALSE)
     r <- vapply(runs, function(rn) {
-      if (rn[[field]] >= min_cm) TRUE else if (rn$open) NA else FALSE
+      # a mineral substratum that is not underlain by organic matter and begins
+      # above 160 cm, whatever its recorded thickness (p. 19; audit R18)
+      if (sure_base && !rn$underlain && isTRUE(rel[rn$rows[1L]] < 160) &&
+            isTRUE(rel[rn$rows[1L]] >= 0)) TRUE
+      else if (rn[[field]] >= min_cm) TRUE else if (rn$open && !rn$underlain) NA else FALSE
     }, logical(1))
     .any3(r)
   }
-  lo <- best(w$sure, "cm_lo"); hi <- best(w$maybe, "cm_hi")
+  lo <- best(w$sure, "cm_lo", TRUE); hi <- best(w$maybe, "cm_hi", TRUE)
   passed <- if (isTRUE(lo)) TRUE else if (identical(hi, FALSE)) FALSE else NA
   .cssc_result("terric_layer_cssc", passed, unlist(lapply(w$sure, `[[`, "rows")),
                list(route = "properties+designations"),
@@ -531,7 +539,7 @@ terric_layer_cssc <- function(pedon, min_cm = 30) {
 #' either, no limnic layer is read.
 #' @noRd
 limnic_layer_cssc <- function(pedon, min_cm = 5) {
-  oc <- .cssc_organic_column(pedon); h <- oc$h
+  oc <- .cssc_peat_column(pedon); h <- oc$h
   rel_top <- h$top_cm - oc$top0
   clip <- pmax(0, pmin(h$bottom_cm - oc$top0, 160) - pmax(rel_top, 40))
   lo <- sum(ifelse(is.na(clip), 0, clip)[oc$limnic])
@@ -553,7 +561,7 @@ limnic_layer_cssc <- function(pedon, min_cm = 5) {
 #' cumulic layer (Ch 2, p. 19; Ch 9, p. 100).
 #' @noRd
 cumulic_layers_cssc <- function(pedon, min_cm = 5) {
-  oc <- .cssc_organic_column(pedon)
+  oc <- .cssc_peat_column(pedon)
   w <- .cssc_mineral_in_window(oc, 40, 160)
   passed <- .cssc_thick_test(w$cumulic_lo, w$cumulic_hi, min_cm)
   .cssc_result("cumulic_layers_cssc", passed, w$cumulic_rows,
@@ -572,7 +580,7 @@ cumulic_layers_cssc <- function(pedon, min_cm = 5) {
 organic_layer_cssc <- function(pedon, material = c("fibric", "mesic", "humic"),
                                min_cm, from = 40) {
   material <- match.arg(material)
-  oc <- .cssc_organic_column(pedon)
+  oc <- .cssc_peat_column(pedon)
   t <- .cssc_kind_tally(oc, from, 160)
   lo <- t$thickness[[material]]
   passed <- .cssc_thick_test(lo, lo + t$open_cm[[material]] + t$unknown_cm, min_cm)

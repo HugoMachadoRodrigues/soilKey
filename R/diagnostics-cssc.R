@@ -1033,7 +1033,7 @@ organic_soil_cssc <- function(pedon) {
           else if (is.na(by_folic) || is.na(by_peat)) NA else FALSE
         } else by_peat
   # option 2: a mineral layer within 40 cm of the surface
-  mineral_within_40 <- any(organic %in% FALSE & !is.na(h$top_cm) & h$top_cm - top0 < 40)
+  mineral_within_40 <- any(organic %in% FALSE & !is.na(h$top_cm) & h$top_cm - top0 <= 40)
   in80 <- pmax(0, pmin(h$bottom_cm, top0 + 80) - pmax(h$top_cm, top0))
   # a layer with no bottom depth may fill the rest of the upper 80 cm
   open80 <- ifelse(is.na(in80) & !is.na(h$top_cm) & h$top_cm < top0 + 80,
@@ -1041,14 +1041,25 @@ organic_soil_cssc <- function(pedon) {
   in80[is.na(in80)] <- 0
   org80 <- sum(in80[organic %in% TRUE])
   org80_hi <- org80 + sum(open80[!(organic %in% FALSE)]) + sum(in80[is.na(organic)])
-  under_mineral <- if (identical(organic[s], FALSE) && !is.na(thick[s]) && thick[s] < 40) {
-    tot <- 0
-    for (i in ord[-1L]) if (isTRUE(organic[i])) tot <- tot + thick[i] else break
-    tot >= 40
-  } else TRUE
-  b2 <- .and3(mineral_within_40,
-              if (org80 > 40) TRUE else if (org80_hi > 40) NA else FALSE,
-              under_mineral)
+  # 2a (a mineral layer at the surface): the layer is every mineral horizon
+  # down to the first organic one, thinner than 40 cm, and the organic horizons
+  # below it total 40 cm, whatever lies between them; nothing more is asked
+  # (audit R27). 2b (mineral layers below an organic surface): organic material
+  # in more than 40 of the upper 80 cm.
+  at_surface <- identical(organic[s], FALSE)
+  b2 <- if (at_surface) {
+    cover <- 0; k <- 1L
+    while (k <= length(ord) && identical(organic[ord[k]], FALSE)) { cover <- cover + thick[ord[k]]; k <- k + 1L }
+    below <- ord[seq_along(ord) >= k]
+    org_below <- organic[below] %in% TRUE
+    sure_cm <- sum(thick[below][org_below], na.rm = TRUE)
+    maybe_cm <- if (anyNA(thick[below][!(organic[below] %in% FALSE)])) Inf
+                else sum(thick[below][!(organic[below] %in% FALSE)])
+    if (is.na(cover)) (if (length(below) == 0L) FALSE else NA)
+    else if (cover >= 40) FALSE
+    else if (sure_cm >= 40) TRUE else if (maybe_cm >= 40) NA else FALSE
+  } else .and3(mineral_within_40,
+               if (org80 > 40) TRUE else if (org80_hi > 40) NA else FALSE)
   unknown <- all(is.na(organic))
   passed <- if (isTRUE(b1) || isTRUE(b2)) TRUE
             else if (unknown || is.na(b1) || is.na(b2)) NA else FALSE

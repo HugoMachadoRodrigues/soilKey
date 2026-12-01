@@ -251,7 +251,7 @@ make_cssc3_example <- function(order = c("cryosolic", "organic", "vertisolic",
                lat = 53.5, lon = -113.5)
   h <- switch(order,
     cryosolic = hz(
-      designation = c("Ahy", "Bmy", "Cz"), top_cm = c(0, 8, 35), bottom_cm = c(8, 35, 80),
+      designation = c("Ahy", "Bm", "Cz"), top_cm = c(0, 8, 35), bottom_cm = c(8, 35, 80),
       munsell_hue_moist = c("10YR", "10YR", "2.5Y"), munsell_value_moist = c(3, 4, 4),
       munsell_chroma_moist = c(2, 3, 2), clay_pct = c(18, 20, 22), oc_pct = c(4, 1.2, 0.8),
       ph_cacl2 = c(5.0, 5.2, 5.6), permafrost_temp_C = c(NA, NA, -1.5)),
