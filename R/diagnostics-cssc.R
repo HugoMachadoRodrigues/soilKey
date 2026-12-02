@@ -1239,6 +1239,9 @@ chernozemic_a_cssc <- function(pedon) {
   thick <- sum(w0, na.rm = TRUE)
   # the parent material: the lowest C of the first material (IC), not a IIC
   is_c <- .cssc_is(x$parsed, "C", weak = "any")
+  # in another notation, a C master with no number before it
+  d_oth <- trimws(as.character(h$designation))
+  is_c <- ifelse(!is.na(is_c), is_c, .cssc_raw_master(x) %in% "C" & !grepl("^[0-9]", d_oth))
   roman <- vapply(x$parsed, function(cmp) if (length(cmp)) cmp[[1]]$roman else "", "")
   ic <- which(is_c %in% TRUE & roman %in% c("", "I"))
   ic <- if (length(ic)) ic[length(ic)] else NA_integer_

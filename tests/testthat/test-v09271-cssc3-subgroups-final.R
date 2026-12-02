@@ -154,12 +154,12 @@ test_that("Chernozemic subgroups", {
 test_that("Calcareous Chernozems read measured carbonates first", {
   skip_on_cran()
   .c <- function(...) .sf(chernozem(...), chern_site)$name
-  expect_identical(.c(caco3_pct = c(0, 2, 10)), "Calcareous Dark Brown Chernozem")
-  # a trace in a Bm designated without k
+  # since 0.9.474 the Canadian letter decides first (audit R34): a Bm with
+  # 2 % CaCO3 is not a Bmk, and a Bmk with none measured is one
+  expect_identical(.c(caco3_pct = c(0, 2, 10)), "Orthic Dark Brown Chernozem")
   expect_identical(.c(caco3_pct = c(0, 0.2, 10)), "Orthic Dark Brown Chernozem")
-  # none measured in a Bmk
   expect_identical(.c(designation = c("Ah", "Bmk", "Cca"), caco3_pct = c(0, 0, 10)),
-                   "Orthic Dark Brown Chernozem")
+                   "Calcareous Dark Brown Chernozem")
   # 4 cm of Bmk is not enough
   expect_identical(.c(designation = c("Ah", "Bmk", "Bm", "Cca"), top_cm = c(0, 18, 22, 40),
                       bottom_cm = c(18, 22, 40, 90)), "Orthic Dark Brown Chernozem")
@@ -289,8 +289,9 @@ test_that("review fixes: open bottoms, climate words, partial colours", {
   # a Bmk with no bottom depth may go on: Calcareous and Rego are undecided
   h <- chernozem(designation = c("Ah", "Bmk"), top_cm = c(0, 18), bottom_cm = c(18, NA))
   r <- .sf(h, chern_site)
-  expect_identical(r$name, "Orthic Dark Brown Chernozem")
-  expect_true(all(c("subgroups:GBH", "subgroups:GBJ") %in% r$provisional_because))
+  # with no C, the colour contrast with the parent material is undecided
+  # (v0.9.474, audit R28), and so is the order
+  expect_true("orders:G" %in% r$provisional_because)
   # a B of 4 cm over one with no bottom: the Rego Gleysol is undecided
   expect_true(is.na(soilKey:::no_thick_b_cssc(.sf_pedon(list(
     designation = c("Ah", "Bg", "Bg"), top_cm = c(0, 10, 14), bottom_cm = c(10, 14, NA))))$passed))

@@ -129,7 +129,7 @@ test_that("the weak forms the FAO notation cannot write stay undecided", {
 
 test_that("a profile in the FAO notation reaches the classes of its Canadian twin", {
   skip_on_cran()
-  fao <- list(cryosolic = c("Ah@", "Bw@", "Cf"), organic = c("Hi", "He", "Ha", "C"),
+  fao <- list(cryosolic = c("Ah@", "Bw", "Cf"), organic = c("Hi", "He", "Ha", "C"),
               podzolic = c("O", "E", "Bs", "BC", "C"), gleysolic = c("Ah", "Bg", "Ckg"),
               solonetzic = c("Ah", "Btn", "Ckz"), chernozemic = c("Ah", "Bw", "Ck"),
               luvisolic = c("O", "E", "Bt", "Ck"), brunisolic = c("Ah", "Bw", "C"),

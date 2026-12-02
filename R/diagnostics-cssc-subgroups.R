@@ -481,7 +481,8 @@ hydric_layer_cssc <- function(pedon) {
       out[[length(out) + 1L]] <- list(
         rows = run, cm_lo = sum(clip_lo[run]), cm_hi = sum(clip_hi[run]),
         open = j == length(ord) && !isTRUE(rel_bot[ord[j]] >= to),
-        underlain = organic_below(j, accept_unknown))
+        underlain = organic_below(j, accept_unknown),
+        maybe_underlain = organic_below(j, TRUE))
       k <- j + 1L
     }
     out
@@ -517,8 +518,9 @@ terric_layer_cssc <- function(pedon, min_cm = 30) {
     r <- vapply(runs, function(rn) {
       # a mineral substratum that is not underlain by organic matter and begins
       # above 160 cm, whatever its recorded thickness (p. 19; audit R18)
-      if (sure_base && !rn$underlain && isTRUE(rel[rn$rows[1L]] < 160) &&
-            isTRUE(rel[rn$rows[1L]] >= 0)) TRUE
+      base <- !rn$underlain && isTRUE(rel[rn$rows[1L]] < 160) && isTRUE(rel[rn$rows[1L]] >= 0)
+      if (sure_base && base && !rn$maybe_underlain) TRUE
+      else if (sure_base && base) NA
       else if (rn[[field]] >= min_cm) TRUE else if (rn$open && !rn$underlain) NA else FALSE
     }, logical(1))
     .any3(r)

@@ -81,7 +81,8 @@ test_that("a Cryosol with a B is never a Regosolic Cryosol", {
     permafrost_temp_C = c(NA, NA, -1.5)))
   r <- mk(c("Ahy", "Bmy", "Cz"), 6)
   expect_identical(r$name, "Turbic Cryosol")
-  expect_setequal(.amb(r, "subgroups"), c("ABE", "ABF"))
+  # a Bmy is a B but not the Bm of the Brunisolic subgroups (v0.9.474)
+  expect_setequal(.amb(r, "subgroups"), c("ABG", "ABH"))
   expect_identical(mk(c("Ahy", "Cy", "Cz"), 6)$name, "Regosolic Turbic Cryosol")
 })
 
