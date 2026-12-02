@@ -68,7 +68,7 @@ str(horizontes[, .(designation, top_cm, bottom_cm, ph_h2o, clay_pct, bs_pct)])
 #>  $ ph_h2o     : num  5.5 5.3 5 5 5.1
 #>  $ clay_pct   : num  18 28 45 42 38
 #>  $ bs_pct     : num  35 25 20 18 20
-#>  - attr(*, ".internal.selfref")=<pointer: 0x597d68e431b0>
+#>  - attr(*, ".internal.selfref")=<pointer: 0x5d5611d0c1b0>
 ```
 
 Construindo o `PedonRecord` (R6 com `site` + `horizons`):
@@ -244,7 +244,7 @@ print(res$wrb)
 #> Qualifiers: Rhodic, Ferralic, Clayic, Cutanic, Differentic, Epic, Geric,
 #> Ochric, Profondic
 #> Undecided principal qualifiers: Pretic, Gypsic
-#> Evidence grade: A
+#> Evidence grade: C
 #> 
 #> ── Ambiguities
 #> - AT: Indeterminate -- missing 1 attribute(s): p_mehlich3_mg_kg
@@ -271,6 +271,9 @@ print(res$wrb)
 #> cementation_class, structure_type, structure_grade, structure_type_secondary,
 #> pressure_faces, fe_dcb_pct, water_dispersible_clay_pct, duripan_pct, caso4_pct,
 #> caco3_pct
+#> 
+#> ── Warnings
+#> ! The name was reached past 13 undecided test(s) (AT, TC, CR, LP, SC, PZ, PT, NT, FR, UM, DU, GY, CL): it holds only if they fail, so it is inferred by elimination and the evidence grade is at most C. See $ambiguities and $missing_data.
 #> 
 #> ── Key trace
 #> (26 RSGs tested before assignment)
@@ -380,7 +383,7 @@ data.frame(
 #> 3                                                                                   Ultisols
 #>   EvidGrade
 #> 1         C
-#> 2         A
+#> 2         C
 #> 3         C
 ```
 

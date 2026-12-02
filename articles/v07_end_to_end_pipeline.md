@@ -192,7 +192,7 @@ cls_usda$name
 # Each ClassificationResult carries the full key trace, the per-
 # attribute provenance, and an evidence grade A/B/C/D.
 cls_wrb$evidence_grade
-#> [1] "A"
+#> [1] "C"
 length(cls_wrb$trace)         # number of RSGs tested before assignment
 #> [1] 16
 ```

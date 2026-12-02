@@ -97,35 +97,35 @@ knitr::kable(bench[, c("fixture", "target", "assigned", "match", "grade")])
 |:--------|:------------|:------------|:------|:------|
 | HS      | Histosols   | Histosols   | TRUE  | A     |
 | AT      | Anthrosols  | Anthrosols  | TRUE  | A     |
-| TC      | Technosols  | Technosols  | TRUE  | A     |
-| CR      | Cryosols    | Cryosols    | TRUE  | A     |
-| LP      | Leptosols   | Leptosols   | TRUE  | A     |
-| SN      | Solonetz    | Solonetz    | TRUE  | A     |
-| VR      | Vertisols   | Vertisols   | TRUE  | A     |
-| SC      | Solonchaks  | Solonchaks  | TRUE  | A     |
-| GL      | Gleysols    | Gleysols    | TRUE  | A     |
-| AN      | Andosols    | Andosols    | TRUE  | A     |
-| PZ      | Podzols     | Podzols     | TRUE  | A     |
-| PT      | Plinthosols | Plinthosols | TRUE  | A     |
-| PL      | Planosols   | Planosols   | TRUE  | A     |
-| ST      | Stagnosols  | Stagnosols  | TRUE  | A     |
-| NT      | Nitisols    | Nitisols    | TRUE  | A     |
-| FR      | Ferralsols  | Ferralsols  | TRUE  | A     |
-| CH      | Chernozems  | Chernozems  | TRUE  | A     |
-| KS      | Kastanozems | Kastanozems | TRUE  | A     |
-| PH      | Phaeozems   | Phaeozems   | TRUE  | A     |
-| UM      | Umbrisols   | Umbrisols   | TRUE  | A     |
-| DU      | Durisols    | Durisols    | TRUE  | A     |
-| GY      | Gypsisols   | Gypsisols   | TRUE  | A     |
-| CL      | Calcisols   | Calcisols   | TRUE  | A     |
-| RT      | Retisols    | Retisols    | TRUE  | A     |
-| AC      | Acrisols    | Acrisols    | TRUE  | A     |
-| LX      | Lixisols    | Lixisols    | TRUE  | A     |
-| AL      | Alisols     | Alisols     | TRUE  | A     |
-| LV      | Luvisols    | Luvisols    | TRUE  | A     |
-| CM      | Cambisols   | Cambisols   | TRUE  | A     |
-| AR      | Arenosols   | Arenosols   | TRUE  | A     |
-| FL      | Fluvisols   | Fluvisols   | TRUE  | A     |
+| TC      | Technosols  | Technosols  | TRUE  | C     |
+| CR      | Cryosols    | Cryosols    | TRUE  | C     |
+| LP      | Leptosols   | Leptosols   | TRUE  | C     |
+| SN      | Solonetz    | Solonetz    | TRUE  | C     |
+| VR      | Vertisols   | Vertisols   | TRUE  | C     |
+| SC      | Solonchaks  | Solonchaks  | TRUE  | C     |
+| GL      | Gleysols    | Gleysols    | TRUE  | C     |
+| AN      | Andosols    | Andosols    | TRUE  | C     |
+| PZ      | Podzols     | Podzols     | TRUE  | C     |
+| PT      | Plinthosols | Plinthosols | TRUE  | C     |
+| PL      | Planosols   | Planosols   | TRUE  | C     |
+| ST      | Stagnosols  | Stagnosols  | TRUE  | C     |
+| NT      | Nitisols    | Nitisols    | TRUE  | C     |
+| FR      | Ferralsols  | Ferralsols  | TRUE  | C     |
+| CH      | Chernozems  | Chernozems  | TRUE  | C     |
+| KS      | Kastanozems | Kastanozems | TRUE  | C     |
+| PH      | Phaeozems   | Phaeozems   | TRUE  | C     |
+| UM      | Umbrisols   | Umbrisols   | TRUE  | C     |
+| DU      | Durisols    | Durisols    | TRUE  | C     |
+| GY      | Gypsisols   | Gypsisols   | TRUE  | C     |
+| CL      | Calcisols   | Calcisols   | TRUE  | C     |
+| RT      | Retisols    | Retisols    | TRUE  | C     |
+| AC      | Acrisols    | Acrisols    | TRUE  | C     |
+| LX      | Lixisols    | Lixisols    | TRUE  | C     |
+| AL      | Alisols     | Alisols     | TRUE  | C     |
+| LV      | Luvisols    | Luvisols    | TRUE  | C     |
+| CM      | Cambisols   | Cambisols   | TRUE  | C     |
+| AR      | Arenosols   | Arenosols   | TRUE  | C     |
+| FL      | Fluvisols   | Fluvisols   | TRUE  | C     |
 
 Headline numbers:
 
@@ -141,12 +141,12 @@ data.frame(
              mean(bench$grade == "A"),
              mean(bench$grade == "B"))
 )
-#>               metric value
-#> 1         n_profiles    31
-#> 2     top1_agreement     1
-#> 3 indeterminate_rate     0
-#> 4   evidence_grade_A     1
-#> 5   evidence_grade_B     0
+#>               metric       value
+#> 1         n_profiles 31.00000000
+#> 2     top1_agreement  1.00000000
+#> 3 indeterminate_rate  0.00000000
+#> 4   evidence_grade_A  0.06451613
+#> 5   evidence_grade_B  0.00000000
 ```
 
 Confusion matrix on the mini set:

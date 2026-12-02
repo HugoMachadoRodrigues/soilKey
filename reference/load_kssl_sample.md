@@ -26,8 +26,8 @@ Each pedon has BOTH:
 - `site$reference_usda` (Order, Suborder, Greatgroup, Subgroup) – the
   canonical KSSL classification.
 
-- `site$reference_wrb_from_usda` – the derived WRB RSG via the IUSS WRB
-  2022 Annex 6 cross-walk.
+- `site$reference_wrb_from_usda` – the derived WRB RSG via
+  [`usda_to_wrb_rsg`](https://hugomachadorodrigues.github.io/soilKey/reference/usda_to_wrb_rsg.md).
 
 First-ever KSSL WRB benchmark (soilKey v0.9.74, full v0.9.69-72 fallback
 stack):

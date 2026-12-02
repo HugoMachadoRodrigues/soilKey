@@ -83,7 +83,7 @@ res
 #> RSG/Order: Ferralsols
 #> Qualifiers: Geric, Rhodic, Clayic, Epic, Oligoeutric, Humic
 #> Undecided principal qualifiers: Gibbsic, Nitic, Pretic
-#> Evidence grade: A
+#> Evidence grade: C
 #> 
 #> ── Ambiguities
 #> - TC: Indeterminate -- missing 3 attribute(s): artefacts_pct,
@@ -105,6 +105,7 @@ res
 #> fe_dcb_pct, gibbsite_clay_fraction_pct, p_mehlich3_mg_kg
 #> 
 #> ── Warnings
+#> ! The name was reached past 6 undecided test(s) (TC, VR, SC, PZ, PT, NT): it holds only if they fail, so it is inferred by elimination and the evidence grade is at most C. See $ambiguities and $missing_data.
 #> ! 18 distinct attribute(s) missing across the key trace -- see $missing_data
 #> 
 #> ── Key trace
@@ -287,7 +288,7 @@ soil property at all.
 ``` r
 
 res$evidence_grade
-#> [1] "A"
+#> [1] "C"
 ```
 
 The Ferralsol fixture has all measured values, so the grade is **A**.
@@ -362,7 +363,7 @@ its `DiagnosticResult` evidence.
     #> Assigned RSG  : Ferralsols
     #> Principal     : Geric, Rhodic
     #> Supplementary : Clayic, Epic, Oligoeutric, Humic
-    #> Evidence grade: A
+    #> Evidence grade: C
 
 The `v03_cross_system_correlation` vignette runs the same profile
 through the Brazilian SiBCS and the USDA Soil Taxonomy keys and shows

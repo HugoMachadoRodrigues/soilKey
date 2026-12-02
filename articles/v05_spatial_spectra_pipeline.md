@@ -49,7 +49,7 @@ res_partial <- classify_wrb2022(pr_partial, on_missing = "silent")
 res_partial$rsg_or_order
 #> [1] "Cambisols"
 res_partial$evidence_grade
-#> [1] "A"
+#> [1] "C"
 ```
 
 The evidence grade reflects the missing data – the per-RSG trace records
@@ -253,7 +253,7 @@ res_filled <- classify_wrb2022(pr_filled, on_missing = "silent")
 res_filled$rsg_or_order
 #> [1] "Ferralsols"
 res_filled$evidence_grade
-#> [1] "B"
+#> [1] "C"
 res_filled$name
 #> [1] "Geric Rhodic Ferralsol (Clayic, Epic, Oligoeutric, Humic)"
 ```

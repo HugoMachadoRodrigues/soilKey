@@ -1,7 +1,8 @@
 # USDA Soil Taxonomy \<-\> WRB Reference Soil Group correlation table
 
-Returns the single most-common WRB RSG for a given USDA Order + optional
-Suborder. Based on IUSS WRB (2022) Annex 6.
+Returns one WRB reference soil group for a given USDA Order + optional
+Suborder, the one soilKey takes as usual. The table is a judgement kept
+in the package, not a published correlation: WRB 2022 has none.
 
 ## Usage
 
@@ -35,12 +36,6 @@ classification from a USDA-classified pedon (e.g.\\ from KSSL/NASIS) so
 that
 [`classify_wrb2022()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_wrb2022.md)
 can be validated against an external taxonomy on the same profiles.
-
-## References
-
-IUSS Working Group WRB (2022). *World Reference Base for Soil
-Resources*, 4th edition, Annex 6. International Union of Soil Sciences,
-Vienna.
 
 ## Examples
 

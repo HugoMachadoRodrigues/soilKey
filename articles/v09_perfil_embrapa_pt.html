@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.473</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.474</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -159,7 +159,7 @@ sedimentos argilosos do Terciario.</p>
 <span><span class="co">#&gt;  $ ph_h2o     : num  5.5 5.3 5 5 5.1</span></span>
 <span><span class="co">#&gt;  $ clay_pct   : num  18 28 45 42 38</span></span>
 <span><span class="co">#&gt;  $ bs_pct     : num  35 25 20 18 20</span></span>
-<span><span class="co">#&gt;  - attr(*, ".internal.selfref")=&lt;pointer: 0x597d68e431b0&gt;</span></span></code></pre></div>
+<span><span class="co">#&gt;  - attr(*, ".internal.selfref")=&lt;pointer: 0x5d5611d0c1b0&gt;</span></span></code></pre></div>
 <p>Construindo o <code>PedonRecord</code> (R6 com <code>site</code> +
 <code>horizons</code>):</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
@@ -328,7 +328,7 @@ Subordem <strong>Vermelho-Amarelo</strong>
 <span><span class="co">#&gt; Qualifiers: Rhodic, Ferralic, Clayic, Cutanic, Differentic, Epic, Geric,</span></span>
 <span><span class="co">#&gt; Ochric, Profondic</span></span>
 <span><span class="co">#&gt; Undecided principal qualifiers: Pretic, Gypsic</span></span>
-<span><span class="co">#&gt; Evidence grade: A</span></span>
+<span><span class="co">#&gt; Evidence grade: C</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ── Ambiguities</span></span>
 <span><span class="co">#&gt; - AT: Indeterminate -- missing 1 attribute(s): p_mehlich3_mg_kg</span></span>
@@ -355,6 +355,9 @@ Subordem <strong>Vermelho-Amarelo</strong>
 <span><span class="co">#&gt; cementation_class, structure_type, structure_grade, structure_type_secondary,</span></span>
 <span><span class="co">#&gt; pressure_faces, fe_dcb_pct, water_dispersible_clay_pct, duripan_pct, caso4_pct,</span></span>
 <span><span class="co">#&gt; caco3_pct</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ── Warnings</span></span>
+<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> The name was reached past 13 undecided test(s) (AT, TC, CR, LP, SC, PZ, PT, NT, FR, UM, DU, GY, CL): it holds only if they fail, so it is inferred by elimination and the evidence grade is at most C. See $ambiguities and $missing_data.</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ── Key trace</span></span>
 <span><span class="co">#&gt; (26 RSGs tested before assignment)</span></span>
@@ -462,7 +465,7 @@ o solum).</p>
 <span><span class="co">#&gt; 3                                                                                   Ultisols</span></span>
 <span><span class="co">#&gt;   EvidGrade</span></span>
 <span><span class="co">#&gt; 1         C</span></span>
-<span><span class="co">#&gt; 2         A</span></span>
+<span><span class="co">#&gt; 2         C</span></span>
 <span><span class="co">#&gt; 3         C</span></span></code></pre></div>
 <p>Esses tres rotulos sao <strong>complementares</strong>, nao
 competidores. O SiBCS captura nuance brasileira (Distrofico, Tb,

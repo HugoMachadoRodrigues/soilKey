@@ -13,7 +13,7 @@ the Canadian System of Soil Classification as the reference."><meta property="og
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.473</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.474</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -132,6 +132,9 @@ required; <code>Morphology.csv</code>, <code>Physical.csv</code>,
     10), anything else is not read; a horizon whose C:N then lies outside
     3 to 60 is not read either; a dataset of 100 values or more in which N
     does not follow the organic C (rank correlation below 0.3) is not read;</p></li>
+<li><p>the CaCO3 equivalent is the recorded one, or calcite plus 1.087
+    times dolomite; the unbuffered CEC (<code>EXCH_PCHRG</code>) is
+    <code>ecec_cmol</code>;</p></li>
 <li><p>exchangeable cations: a dataset whose cations add to 100 is in
     percent of the CEC, and is turned into cmol/kg;</p></li>
 <li><p>base saturation: computed from the exchangeable bases and the CEC
@@ -158,7 +161,7 @@ required; <code>Morphology.csv</code>, <code>Physical.csv</code>,
     order ("brunisol", "humo-ferric") leaves no label.</p></li>
 </ul><p>The fibre classes of the organic horizons (<code>FIBRE</code>) are not read: they
 do not follow the designations, which do agree with the survey's great
-groups. Nor are <code>CALCITE</code>, <code>DOLOMITE</code>, <code>EFFERVESC</code>,
+groups. Nor are <code>EFFERVESC</code>,
 <code>MOTTLE_FRQ</code> and the sand fractions (<code>VC_SAND</code> holds the total
 sand in some datasets).</p>
 <p>The NPDB records no soil climate (mean annual soil temperature, moisture

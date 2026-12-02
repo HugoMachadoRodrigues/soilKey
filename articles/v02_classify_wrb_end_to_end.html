@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.473</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.474</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -257,7 +257,7 @@ gate is satisfied.</p>
 <span><span class="co">#&gt; RSG/Order: Ferralsols</span></span>
 <span><span class="co">#&gt; Qualifiers: Geric, Rhodic, Clayic, Epic, Oligoeutric, Humic</span></span>
 <span><span class="co">#&gt; Undecided principal qualifiers: Gibbsic, Nitic, Pretic</span></span>
-<span><span class="co">#&gt; Evidence grade: A</span></span>
+<span><span class="co">#&gt; Evidence grade: C</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ── Ambiguities</span></span>
 <span><span class="co">#&gt; - TC: Indeterminate -- missing 3 attribute(s): artefacts_pct,</span></span>
@@ -279,6 +279,7 @@ gate is satisfied.</p>
 <span><span class="co">#&gt; fe_dcb_pct, gibbsite_clay_fraction_pct, p_mehlich3_mg_kg</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ── Warnings</span></span>
+<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> The name was reached past 6 undecided test(s) (TC, VR, SC, PZ, PT, NT): it holds only if they fail, so it is inferred by elimination and the evidence grade is at most C. See $ambiguities and $missing_data.</span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> 18 distinct attribute(s) missing across the key trace -- see $missing_data</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ── Key trace</span></span>
@@ -450,7 +451,7 @@ values; <strong>NA</strong> means no horizon carries a soil property at
 all.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">res</span><span class="op">$</span><span class="va">evidence_grade</span></span>
-<span><span class="co">#&gt; [1] "A"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "C"</span></span></code></pre></div>
 <p>The Ferralsol fixture has all measured values, so the grade is
 <strong>A</strong>. The <code>v01_getting_started</code> vignette shows
 how <code>pedon$add_measurement()</code> with
@@ -519,7 +520,7 @@ evidence.</p>
 <span><span class="co">#&gt; Assigned RSG  : Ferralsols</span></span>
 <span><span class="co">#&gt; Principal     : Geric, Rhodic</span></span>
 <span><span class="co">#&gt; Supplementary : Clayic, Epic, Oligoeutric, Humic</span></span>
-<span><span class="co">#&gt; Evidence grade: A</span></span></code></pre>
+<span><span class="co">#&gt; Evidence grade: C</span></span></code></pre>
 <p>The <code>v03_cross_system_correlation</code> vignette runs the same
 profile through the Brazilian SiBCS and the USDA Soil Taxonomy keys and
 shows the alignment between the three classifications.</p>

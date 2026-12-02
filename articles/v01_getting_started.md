@@ -245,7 +245,7 @@ classify_wrb2022(ferralsol)
 #> RSG/Order: Ferralsols
 #> Qualifiers: Geric, Rhodic, Clayic, Epic, Oligoeutric, Humic
 #> Undecided principal qualifiers: Gibbsic, Nitic, Pretic
-#> Evidence grade: A
+#> Evidence grade: C
 #> 
 #> ── Ambiguities
 #> - TC: Indeterminate -- missing 3 attribute(s): artefacts_pct,
@@ -267,6 +267,7 @@ classify_wrb2022(ferralsol)
 #> fe_dcb_pct, gibbsite_clay_fraction_pct, p_mehlich3_mg_kg
 #> 
 #> ── Warnings
+#> ! The name was reached past 6 undecided test(s) (TC, VR, SC, PZ, PT, NT): it holds only if they fail, so it is inferred by elimination and the evidence grade is at most C. See $ambiguities and $missing_data.
 #> ! 18 distinct attribute(s) missing across the key trace -- see $missing_data
 #> 
 #> ── Key trace
@@ -340,7 +341,7 @@ ferralsol_v$add_measurement(
 )
 
 classify_wrb2022(ferralsol_v)$evidence_grade
-#> [1] "B"
+#> [1] "C"
 ```
 
 ``` r

@@ -81,6 +81,9 @@ What the reader does with the records:
   read either; a dataset of 100 values or more in which N does not
   follow the organic C (rank correlation below 0.3) is not read;
 
+- the CaCO3 equivalent is the recorded one, or calcite plus 1.087 times
+  dolomite; the unbuffered CEC (`EXCH_PCHRG`) is `ecec_cmol`;
+
 - exchangeable cations: a dataset whose cations add to 100 is in percent
   of the CEC, and is turned into cmol/kg;
 
@@ -112,8 +115,8 @@ What the reader does with the records:
 
 The fibre classes of the organic horizons (`FIBRE`) are not read: they
 do not follow the designations, which do agree with the survey's great
-groups. Nor are `CALCITE`, `DOLOMITE`, `EFFERVESC`, `MOTTLE_FRQ` and the
-sand fractions (`VC_SAND` holds the total sand in some datasets).
+groups. Nor are `EFFERVESC`, `MOTTLE_FRQ` and the sand fractions
+(`VC_SAND` holds the total sand in some datasets).
 
 The NPDB records no soil climate (mean annual soil temperature, moisture
 subclass), the chemistry of the podzolic B (pyrophosphate-extractable Fe

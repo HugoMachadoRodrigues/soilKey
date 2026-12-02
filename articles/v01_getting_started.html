@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.473</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.474</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -554,7 +554,7 @@ trace.</p>
 <span><span class="co">#&gt; RSG/Order: Ferralsols</span></span>
 <span><span class="co">#&gt; Qualifiers: Geric, Rhodic, Clayic, Epic, Oligoeutric, Humic</span></span>
 <span><span class="co">#&gt; Undecided principal qualifiers: Gibbsic, Nitic, Pretic</span></span>
-<span><span class="co">#&gt; Evidence grade: A</span></span>
+<span><span class="co">#&gt; Evidence grade: C</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ── Ambiguities</span></span>
 <span><span class="co">#&gt; - TC: Indeterminate -- missing 3 attribute(s): artefacts_pct,</span></span>
@@ -576,6 +576,7 @@ trace.</p>
 <span><span class="co">#&gt; fe_dcb_pct, gibbsite_clay_fraction_pct, p_mehlich3_mg_kg</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ── Warnings</span></span>
+<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> The name was reached past 6 undecided test(s) (TC, VR, SC, PZ, PT, NT): it holds only if they fail, so it is inferred by elimination and the evidence grade is at most C. See $ambiguities and $missing_data.</span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> 18 distinct attribute(s) missing across the key trace -- see $missing_data</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ── Key trace</span></span>
@@ -645,7 +646,7 @@ user.</p>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/classify_wrb2022.html">classify_wrb2022</a></span><span class="op">(</span><span class="va">ferralsol_v</span><span class="op">)</span><span class="op">$</span><span class="va">evidence_grade</span></span>
-<span><span class="co">#&gt; [1] "B"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "C"</span></span></code></pre></div>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ferralsol_w</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/make_ferralsol_canonical.html">make_ferralsol_canonical</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">ferralsol_w</span><span class="op">$</span><span class="fu">add_measurement</span><span class="op">(</span><span class="fl">1</span>, <span class="st">"clay_pct"</span>, <span class="fl">50</span>, <span class="st">"extracted_vlm"</span>,</span>
