@@ -45,9 +45,9 @@ the Solonetzic B, organic C against the designation, families and series).
   Planosol (Albeluvisols are not in WRB 2022).
 
 Agreement on the 9,017 pedons: order 6,770 of 8,533, great group 5,227 of 8,509,
-subgroup 4,167 of 8,410 (outside the Chernozemic labels 6,770 of 7,294, 5,227 of
-7,272 and 4,167 of 7,174). Against 0.9.473 that is 178 orders, 372 great groups
-and 457 subgroups gained, and 19, 18 and 42 lost; the losses follow the readings
+subgroup 4,175 of 8,410 (outside the Chernozemic labels 6,770 of 7,294, 5,227 of
+7,272 and 4,175 of 7,174). Against 0.9.473 that is 178 orders, 372 great groups
+and 457 subgroups gained, and 19, 18 and 34 lost; the losses follow the readings
 taken (terric layers, cumulic subgroups, the organic tiers, the Solod, the
 Humic Gleysol). Seventeen peat profiles under 40 cm with nothing recorded below
 stop at the Cryosolic order, between the Organic and the Static Cryosol.
