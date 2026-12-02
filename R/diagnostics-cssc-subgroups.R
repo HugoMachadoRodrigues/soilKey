@@ -760,11 +760,20 @@ vertisolic_mottles_cssc <- function(pedon, contrast = c("prominent", "faint_dist
 # with no bottom, which may go on) adds nothing to the certain run and has no
 # limit in the possible one.
 .cssc_run_lo_hi <- function(x, ok) {
-  ord <- order(x$h$top_cm)
-  th <- x$thick[ord]
-  lo <- .cssc_runs((ok %in% TRUE)[ord], ifelse(is.na(th), 0, th))
-  hi <- .cssc_runs((!(ok %in% FALSE))[ord], ifelse(is.na(th), Inf, th))
-  list(lo = lo$thickness, hi = hi$thickness, rows = ord[lo$rows])
+  # runs are broken by a gap in the record, and overlapping rows are counted
+  # once
+  size <- function(r, open_inf) {
+    if (open_inf && anyNA(x$thick[r])) return(Inf)
+    .cssc_cover(x, r)$cm
+  }
+  sure <- .cssc_run_groups(x, ok %in% TRUE)
+  maybe <- .cssc_run_groups(x, !(ok %in% FALSE))
+  lo_th <- vapply(sure, size, numeric(1), open_inf = FALSE)
+  hi_th <- vapply(maybe, size, numeric(1), open_inf = TRUE)
+  best <- if (length(lo_th)) which.max(lo_th) else 0L
+  list(lo = if (length(lo_th)) max(lo_th) else 0,
+       hi = if (length(hi_th)) max(hi_th) else 0,
+       rows = if (best) sure[[best]] else integer(0))
 }
 
 
@@ -1098,6 +1107,11 @@ cumulic_regosol_cssc <- function(pedon, min_value_diff = 1, min_oc_rise = 0.2) {
   osfx <- .cssc_other_suffix(x)
   buried <- ifelse(!is.na(buried), buried, ifelse(!is.na(osfx), grepl("b", osfx), NA))
   lost <- which(x$mineral & is.na(x$top_ms))   # layers of unknown depth
+  # bedrock (R) and water (W) are not mineral, and not organic either
+  other <- substr(.cssc_other_masters(h$designation %||% rep(NA_character_, nrow(h)),
+                                      x$notation), 1L, 1L)
+  rock_water <- vapply(x$parsed, function(cs) any(vapply(cs, function(c)
+    c$master %in% c("R", "W"), logical(1))), logical(1)) | other %in% c("R", "W")
   at <- function(a_rows) {
     base <- if (length(a_rows)) max(h$bottom_cm[a_rows]) - x$ms else 0
     if (is.na(base)) return(NA)
@@ -1121,7 +1135,8 @@ cumulic_regosol_cssc <- function(pedon, min_value_diff = 1, min_oc_rise = 0.2) {
     by_props <- .any3(c(colour, irregular))
     b_rows <- c(rows, lost)
     # a buried organic layer is one too (E5)
-    organic_below <- !x$mineral & !is.na(x$top_ms) & x$top_ms >= base - 0.01 & x$top_ms > 0
+    organic_below <- !x$mineral & !rock_water & !is.na(x$top_ms) &
+      x$top_ms >= base - 0.01 & x$top_ms > 0 & !(cs_in %in% FALSE)
     by_desig <- if (any(buried[b_rows] %in% TRUE) || any(organic_below)) TRUE
                 else if (length(b_rows) == 0L || all(!is.na(buried[b_rows]))) FALSE else NA
     # with fewer than two layers nothing varies: only a buried A designated as

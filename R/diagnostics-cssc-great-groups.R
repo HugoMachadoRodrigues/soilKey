@@ -279,9 +279,12 @@ organic_cryosol_cssc <- function(pedon) {
   pf_1m <- any(frozen$layers %in% which(h$top_cm - oc$top0 <= 100))
   # a peat column that ends at the frost table, where the record ends too, may
   # go on: thinner than 40 cm it is undecided (audit R20)
-  last <- which.max(h$bottom_cm)
+  # the deepest recorded horizon is the one with the deepest top
+  tops <- which(!is.na(h$top_cm))
+  last <- if (length(tops)) tops[which.max(h$top_cm[tops])] else integer(0)
   if (!isTRUE(primarily) && length(last) && isTRUE(oc$organic[last]) &&
-      abs(oc$base - h$bottom_cm[last]) < 0.01 && last %in% frozen$layers) primarily <- NA
+      isTRUE(abs(oc$base - h$bottom_cm[last]) < 0.01) &&
+      last %in% frozen$layers) primarily <- NA
   passed <- if (all(is.na(oc$organic))) NA else if (!pf_1m) FALSE else primarily
   .cssc_result("organic_cryosol_cssc", passed, which(oc$organic %in% TRUE),
                list(route = frozen$evidence$route, organic_cm = oc$organic_cm,
@@ -785,8 +788,16 @@ vertic_solonetz_cssc <- function(pedon) {
 .cssc_below_ae <- function(x) {
   ae <- (.cssc_is(x$parsed, "A", "e", "any") %in% TRUE) & !(.cssc_is(x$parsed, "A", "h", "any") %in% TRUE)
   raw <- .cssc_raw_master(x); ae <- ae | raw %in% "E"
-  top <- suppressWarnings(min(x$h$top_cm[ae], na.rm = TRUE))
-  if (!is.finite(top)) rep(FALSE, nrow(x$h)) else (x$h$top_cm >= top) %in% TRUE
+  # an undesignated mineral horizon below the surface A may be the Ae
+  maybe <- !x$desig_known & is.na(raw) & x$mineral & !.cssc_buried_rows(x)
+  maybe[.cssc_surface_a(x)$rows] <- FALSE
+  first <- function(r) suppressWarnings(min(x$h$top_cm[r], na.rm = TRUE))
+  sure_top <- first(ae); maybe_top <- first(ae | maybe)
+  top <- x$h$top_cm
+  out <- rep(FALSE, nrow(x$h))
+  if (is.finite(maybe_top)) out[(top >= maybe_top) %in% TRUE] <- NA
+  if (is.finite(sure_top)) out[(top >= sure_top) %in% TRUE] <- TRUE
+  out
 }
 
 solod_cssc <- function(pedon) {
@@ -800,7 +811,7 @@ solod_cssc <- function(pedon) {
   below_ae <- .cssc_below_ae(x)
   ab <- ab & below_ae & !.cssc_buried_rows(x)
   ae2 <- .cssc_thick_test(ae[["lo"]], ae[["hi"]], 2, strict = FALSE)
-  passed <- .and3(ae2, any(ab %in% TRUE))
+  passed <- .and3(ae2, .any3(ab))
   .cssc_result("solod_cssc", passed, which(ab %in% TRUE),
                list(route = "designations", ae_cm = unname(ae[["lo"]])),
                if (is.na(passed)) "designation" else character(0),
@@ -958,7 +969,10 @@ gray_brown_luvisol_cssc <- function(pedon) {
   # LF or LFH does not say which it holds (audit R41)
   litter <- vapply(x$parsed, function(cs) any(vapply(cs, function(c) c$master %in% c("F", "H"),
                                                      logical(1))), logical(1))
-  if (any(litter & !x$mineral)) mull <- FALSE
+  # only litter over the mineral surface counts, not a buried F or H below it
+  ms <- suppressWarnings(min(x$h$top_cm[x$mineral], na.rm = TRUE))
+  over <- if (is.finite(ms)) (x$h$top_cm < ms) %in% TRUE else rep(TRUE, nrow(x$h))
+  if (any(litter & !x$mineral & !.cssc_buried_rows(x) & over)) mull <- FALSE
   warm <- .cssc_mast_at_least_8(pedon$site)
   passed <- if (identical(mull, FALSE) || identical(warm, FALSE)) FALSE
             else if (isTRUE(mull) && isTRUE(warm)) TRUE else NA

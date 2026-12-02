@@ -369,7 +369,20 @@ bt_horizon_cssc <- function(pedon, max_top_cm = NULL) {
   if (length(r) < 2L) return(NULL)
   if (!is.null(max_top_cm) && min(x$top_ms[r]) > max_top_cm) return(NULL)
   runs <- Filter(length, .cssc_run_groups(x, seq_along(row) %in% r))
-  cm <- sum(pmin(x$bottom_ms[r], 150) - x$top_ms[r])
+  # the depth the lamellae cover, clipped at 150 cm, a band recorded twice
+  # counted once
+  iv <- cbind(x$top_ms[r], pmin(x$bottom_ms[r], 150))
+  iv <- iv[iv[, 2] > iv[, 1], , drop = FALSE]
+  iv <- iv[order(iv[, 1]), , drop = FALSE]
+  cm <- 0
+  if (nrow(iv)) {
+    s0 <- iv[1, 1]; e0 <- iv[1, 2]
+    if (nrow(iv) > 1L) for (k in 2:nrow(iv)) {
+      if (iv[k, 1] <= e0) e0 <- max(e0, iv[k, 2])
+      else { cm <- cm + e0 - s0; s0 <- iv[k, 1]; e0 <- iv[k, 2] }
+    }
+    cm <- cm + e0 - s0
+  }
   if (length(runs) < 2L || cm <= 10) return(NULL)
   other <- which(in150 & !(row %in% TRUE))
   sand <- x$h$sand_pct[other]; clay <- x$h$clay_pct[other]
@@ -1055,9 +1068,13 @@ organic_soil_cssc <- function(pedon) {
     sure_cm <- sum(thick[below][org_below], na.rm = TRUE)
     maybe_cm <- if (anyNA(thick[below][!(organic[below] %in% FALSE)])) Inf
                 else sum(thick[below][!(organic[below] %in% FALSE)])
+    # an unknown layer below the cover may be mineral and extend it
+    cover_hi <- 0; j <- 1L
+    while (j <= length(ord) && !isTRUE(organic[ord[j]])) { cover_hi <- cover_hi + thick[ord[j]]; j <- j + 1L }
     if (is.na(cover)) (if (length(below) == 0L) FALSE else NA)
     else if (cover >= 40) FALSE
-    else if (sure_cm >= 40) TRUE else if (maybe_cm >= 40) NA else FALSE
+    else if (sure_cm >= 40) (if (isTRUE(cover_hi < 40)) TRUE else NA)
+    else if (maybe_cm >= 40) NA else FALSE
   } else .and3(mineral_within_40,
                if (org80 > 40) TRUE else if (org80_hi > 40) NA else FALSE)
   unknown <- all(is.na(organic))
@@ -1239,9 +1256,11 @@ chernozemic_a_cssc <- function(pedon) {
   thick <- sum(w0, na.rm = TRUE)
   # the parent material: the lowest C of the first material (IC), not a IIC
   is_c <- .cssc_is(x$parsed, "C", weak = "any")
-  # in another notation, a C master with no number before it
+  # in another notation, a C master with no discontinuity before it (an
+  # Arabic number, or a Roman one other than I)
   d_oth <- trimws(as.character(h$designation))
-  is_c <- ifelse(!is.na(is_c), is_c, .cssc_raw_master(x) %in% "C" & !grepl("^[0-9]", d_oth))
+  disc <- grepl("^[0-9]", d_oth) | grepl("^(II|III|IV|V|VI|VII|VIII|IX|X)[A-Z]", d_oth)
+  is_c <- ifelse(!is.na(is_c), is_c, .cssc_raw_master(x) %in% "C" & !disc)
   roman <- vapply(x$parsed, function(cmp) if (length(cmp)) cmp[[1]]$roman else "", "")
   ic <- which(is_c %in% TRUE & roman %in% c("", "I"))
   ic <- if (length(ic)) ic[length(ic)] else NA_integer_
