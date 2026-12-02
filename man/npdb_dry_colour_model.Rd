@@ -19,7 +19,8 @@ A list of class \code{npdb_dry_colour_model}: \code{value} and
   \code{rmse} out of fold, \code{n} horizons), \code{level}.
 }
 \description{
-Fits, on the A horizons of a set of pedons that record both colours, a
+Fits, on the A horizons of a set of pedons that record both colours (those
+with an e, eluvial, left out), a
 linear model of the dry Munsell value on the moist value and of the dry
 chroma on the moist chroma, and estimates its error by cross-validation
 grouped by pedon (the horizons of a pedon stay in one fold): the range of
