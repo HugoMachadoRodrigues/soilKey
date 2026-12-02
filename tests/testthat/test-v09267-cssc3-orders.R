@@ -143,7 +143,8 @@ test_that("FAO/USDA designations are not read as Canadian", {
   p <- .mk_cssc(list(designation = c("Ap", "Bw", "Bkm", "C"), top_cm = c(0, 20, 50, 80),
                      bottom_cm = c(20, 50, 80, 120)))
   expect_false(soilKey:::.cssc_notation(p$horizons$designation, p$site)$ok)
-  expect_false(isTRUE(soilKey:::brunisolic_b_cssc(p)$passed))
+  # (but a Bw there is a Bm: Table 6, v0.9.474)
+  expect_true(soilKey:::brunisolic_b_cssc(p)$passed)
   # Canadian two-letter suffixes are not signs of another notation
   expect_true(soilKey:::.cssc_notation(c("Ah", "Bm", "Cca", "Csa", "Oco", "Bgf"),
                                        list())$ok)

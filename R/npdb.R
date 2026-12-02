@@ -52,6 +52,9 @@
 #'     10), anything else is not read; a horizon whose C:N then lies outside
 #'     3 to 60 is not read either; a dataset of 100 values or more in which N
 #'     does not follow the organic C (rank correlation below 0.3) is not read;
+#'   \item the CaCO3 equivalent is the recorded one, or calcite plus 1.087
+#'     times dolomite; the unbuffered CEC (\code{EXCH_PCHRG}) is
+#'     \code{ecec_cmol};
 #'   \item exchangeable cations: a dataset whose cations add to 100 is in
 #'     percent of the CEC, and is turned into cmol/kg;
 #'   \item base saturation: computed from the exchangeable bases and the CEC
@@ -79,7 +82,7 @@
 #' }
 #' The fibre classes of the organic horizons (\code{FIBRE}) are not read: they
 #' do not follow the designations, which do agree with the survey's great
-#' groups. Nor are \code{CALCITE}, \code{DOLOMITE}, \code{EFFERVESC},
+#' groups. Nor are \code{EFFERVESC},
 #' \code{MOTTLE_FRQ} and the sand fractions (\code{VC_SAND} holds the total
 #' sand in some datasets).
 #'
@@ -155,6 +158,13 @@ load_npdb_pedons <- function(dir, max_n = NULL, seed = NULL, verbose = TRUE) {
   bs <- .npdb_base_saturation(num(pick(ch, "BASE_SATN"), 0, 100), cat_,
                               ifelse(in_pct, 100, cec), ds)
   cat_ <- lapply(cat_, function(v) ifelse(in_pct, v * cec / 100, v))
+  # CaCO3 equivalent: recorded, or calcite + 1.087 x dolomite where it is not
+  # (the recorded value equals that sum)
+  cal <- num(pick(ch, "CALCITE"), 0, 100); dol <- num(pick(ch, "DOLOMITE"), 0, 100)
+  caco3 <- num(pick(ch, "CACO3_EQ"), 0, 100)
+  from_min <- ifelse(is.na(cal) & is.na(dol), NA_real_,
+                     ifelse(is.na(cal), 0, cal) + 1.087 * ifelse(is.na(dol), 0, dol))
+  caco3 <- ifelse(!is.na(caco3), caco3, pmin(from_min, 100))
   phs <- .npdb_ph(num(pick(ch, "PH_H2O"), 2, 11), num(pick(ch, "PH_CACL2"), 2, 11), ds)
 
   # colours: moist and dry
@@ -193,7 +203,7 @@ load_npdb_pedons <- function(dir, max_n = NULL, seed = NULL, verbose = TRUE) {
                   silt_pct = num(pick(ph, "T_SILT"), 0, 100),
                   bulk_density_g_cm3 = num(pick(ph, "BULK_DEN"), 0.02, 2.6),
                   oc_pct = oc, n_total_pct = n_tot,
-                  caco3_pct = num(pick(ch, "CACO3_EQ"), 0, 100),
+                  caco3_pct = caco3, ecec_cmol = num(pick(ch, "EXCH_PCHRG"), 0, 300),
                   ph_h2o = phs$h2o, ph_cacl2 = phs$cacl2,
                   ca_cmol = cat_$ca, mg_cmol = cat_$mg, k_cmol = num(cat_$k, 0, 50),
                   na_cmol = num(cat_$na, 0, 100), al_cmol = num(pick(ch, "EXCH_AL"), 0, 100),

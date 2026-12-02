@@ -184,13 +184,18 @@
 # in another notation; not a buried one).
 .cssc_ae_cm <- function(x) {
   raw <- .cssc_raw_master(x)
-  if (!any(x$desig_known) && all(is.na(raw))) return(NA_real_)
+  if (!any(x$desig_known) && all(is.na(raw))) return(c(lo = NA_real_, hi = NA_real_))
   ae <- if (any(x$desig_known))
-          (.cssc_is(x$parsed, "A", "e", "any") %in% TRUE) &
-            !(.cssc_is(x$parsed, "A", "h", "any") %in% TRUE)
-        else raw %in% "E"
-  ae <- ae & !.cssc_buried_rows(x)
-  sum(x$thick[ae], na.rm = TRUE)
+          ifelse(x$desig_known, (.cssc_is(x$parsed, "A", "e", "any") %in% TRUE) &
+                   !(.cssc_is(x$parsed, "A", "h", "any") %in% TRUE), NA)
+        else ifelse(is.na(raw), NA, raw %in% "E")
+  ae[.cssc_buried_rows(x) | !x$mineral] <- FALSE
+  # the surface A is not an Ae; an undesignated horizon below it may be one
+  ae[.cssc_surface_a(x)$rows] <- FALSE
+  # adjacent Ae are added up, not any two (audit R39); one of no thickness or
+  # an undesignated one leaves the thickness open (E12)
+  r <- .cssc_run_lo_hi(x, ae)
+  c(lo = r$lo, hi = if (is.finite(r$hi)) r$hi else Inf)
 }
 
 
@@ -238,6 +243,19 @@
        thick = h$bottom_cm - h$top_cm)
 }
 
+# The organic column of the Organic order, whose tiers begin at the peat: the
+# loose litter (L, F, H) over an O horizon is left out (Ch 2, p. 11; R19).
+.cssc_peat_column <- function(pedon) {
+  oc <- .cssc_organic_column(pedon)
+  ord <- oc$ord[!is.na(oc$h$top_cm[oc$ord])]
+  n <- sum(cumprod(oc$folic[ord]))
+  if (n > 0L && n < length(ord)) {
+    nxt <- ord[n + 1L]
+    if (isTRUE(oc$organic[nxt]) && !oc$folic[nxt] && oc$desig[nxt]) oc$top0 <- oc$h$top_cm[nxt]
+  }
+  oc
+}
+
 #' Organic Cryosol (CSSC great group AA)
 #'
 #' Formed primarily in organic material, read with the Ch 6 rule (p. 79):
@@ -259,6 +277,14 @@ organic_cryosol_cssc <- function(pedon) {
   primarily <- if (identical(lo, hi)) lo else NA
   frozen <- cryosolic_cssc(pedon)
   pf_1m <- any(frozen$layers %in% which(h$top_cm - oc$top0 <= 100))
+  # a peat column that ends at the frost table, where the record ends too, may
+  # go on: thinner than 40 cm it is undecided (audit R20)
+  # the deepest recorded horizon is the one with the deepest top
+  tops <- which(!is.na(h$top_cm))
+  last <- if (length(tops)) tops[which.max(h$top_cm[tops])] else integer(0)
+  if (!isTRUE(primarily) && length(last) && isTRUE(oc$organic[last]) &&
+      isTRUE(abs(oc$base - h$bottom_cm[last]) < 0.01) &&
+      last %in% frozen$layers) primarily <- NA
   passed <- if (all(is.na(oc$organic))) NA else if (!pf_1m) FALSE else primarily
   .cssc_result("organic_cryosol_cssc", passed, which(oc$organic %in% TRUE),
                list(route = frozen$evidence$route, organic_cm = oc$organic_cm,
@@ -439,7 +465,7 @@ folisol_cssc <- function(pedon) {
     run <- ord[k:j]
     # possibly terric: the unknown layers of the run taken as mineral
     possible <- !any(oc$organic[after(j)] %in% TRUE) ||
-                isTRUE(sum(oc$thick[run]) > 30)
+                isTRUE(sum(pmax(pmin(rel_bot[run], 160) - pmax(rel_top[run], 40), 0)) > 30)
     # certainly terric: known mineral layers more than 30 cm thick together,
     # or with nothing below them that could be organic matter
     sure <- oc$organic[run] %in% FALSE
@@ -450,7 +476,8 @@ folisol_cssc <- function(pedon) {
       jj <- kk
       while (jj < length(run) && sure[jj + 1L]) jj <- jj + 1L
       sub <- run[kk:jj]
-      if (isTRUE(sum(oc$thick[sub]) > 30) || !any(maybe_org[after(k + jj - 1L)])) {
+      deep <- pmin(rel_bot[sub], 160) - pmax(rel_top[sub], 40)   # in the middle or bottom tier (p. 19)
+      if (isTRUE(sum(pmax(deep, 0)) > 30) || !any(maybe_org[after(k + jj - 1L)])) {
         certain <- sub[1L]; break
       }
       kk <- jj + 1L
@@ -532,7 +559,7 @@ folisol_cssc <- function(pedon) {
 # terric, lithic or hydric layer (.cssc_organic_contacts) begins above
 # 120 cm (Ch 9, pp. 99-102).
 .cssc_tier_dominant <- function(pedon) {
-  oc <- .cssc_organic_column(pedon); h <- oc$h
+  oc <- .cssc_peat_column(pedon); h <- oc$h
   kind <- .cssc_kinds(oc)
   rel_top <- h$top_cm - oc$top0
   contact <- .cssc_organic_contacts(oc)
@@ -717,8 +744,15 @@ humic_gleysol_cssc <- function(pedon) {
   a <- .cssc_surface_a(x)
   passed <- .cssc_over_a(a, function(s) {
     if (length(s$rows) == 0L) return(FALSE)
-    oc <- .cssc_wmean(x, "oc_pct", s$rows)
-    .and3(s$ah_cm >= 10 || s$ap_cm >= 15, if (is.na(oc)) NA else oc >= 2)
+    # the organic C of the qualifying Ah or Ap (audit R23); one row with none
+    # leaves it undecided
+    has2 <- function(rows) {
+      if (anyNA(x$h$oc_pct[rows])) NA
+      else { oc <- .cssc_wmean(x, "oc_pct", rows); if (is.na(oc)) NA else oc >= 2 }
+    }
+    ap <- s$ap_rows; ah <- setdiff(s$rows, ap)
+    .any3(c(if (isTRUE(s$ah_cm >= 10)) has2(ah) else if (is.na(s$ah_cm)) NA else FALSE,
+            if (isTRUE(s$ap_cm >= 15)) has2(ap) else if (is.na(s$ap_cm)) NA else FALSE))
   })
   oc <- .cssc_wmean(x, "oc_pct", a$rows)
   .cssc_result("humic_gleysol_cssc", passed, a$rows,
@@ -751,6 +785,21 @@ vertic_solonetz_cssc <- function(pedon) {
 #' horizon, the upper part of the solonetzic B breaking down. Read from the
 #' designations.
 #' @noRd
+.cssc_below_ae <- function(x) {
+  ae <- (.cssc_is(x$parsed, "A", "e", "any") %in% TRUE) & !(.cssc_is(x$parsed, "A", "h", "any") %in% TRUE)
+  raw <- .cssc_raw_master(x); ae <- ae | raw %in% "E"
+  # an undesignated mineral horizon below the surface A may be the Ae
+  maybe <- !x$desig_known & is.na(raw) & x$mineral & !.cssc_buried_rows(x)
+  maybe[.cssc_surface_a(x)$rows] <- FALSE
+  first <- function(r) suppressWarnings(min(x$h$top_cm[r], na.rm = TRUE))
+  sure_top <- first(ae); maybe_top <- first(ae | maybe)
+  top <- x$h$top_cm
+  out <- rep(FALSE, nrow(x$h))
+  if (is.finite(maybe_top)) out[(top >= maybe_top) %in% TRUE] <- NA
+  if (is.finite(sure_top)) out[(top >= sure_top) %in% TRUE] <- TRUE
+  out
+}
+
 solod_cssc <- function(pedon) {
   x <- .cssc_horizons(pedon)
   ae <- .cssc_ae_cm(x)
@@ -758,9 +807,13 @@ solod_cssc <- function(pedon) {
   # in another notation the transition between the E and the B (EB, BE) is
   # the Canadian AB or BA
   ab <- ifelse(!is.na(ab), ab, .cssc_raw_master(x) %in% c("AB", "BA", "EB", "BE"))
-  passed <- if (is.na(ae)) NA else ae >= 2 && any(ab %in% TRUE)
+  # the AB or BA of the disintegrating Bnt lies below the Ae and is not buried
+  below_ae <- .cssc_below_ae(x)
+  ab <- ab & below_ae & !.cssc_buried_rows(x)
+  ae2 <- .cssc_thick_test(ae[["lo"]], ae[["hi"]], 2, strict = FALSE)
+  passed <- .and3(ae2, .any3(ab))
   .cssc_result("solod_cssc", passed, which(ab %in% TRUE),
-               list(route = "designations", ae_cm = ae),
+               list(route = "designations", ae_cm = unname(ae[["lo"]])),
                if (is.na(passed)) "designation" else character(0),
                "Ch 3, p. 36; Ch 12, p. 126")
 }
@@ -769,9 +822,9 @@ solod_cssc <- function(pedon) {
 solodized_solonetz_cssc <- function(pedon) {
   x <- .cssc_horizons(pedon)
   ae <- .cssc_ae_cm(x)
-  passed <- if (is.na(ae)) NA else ae >= 2
+  passed <- if (is.na(ae[["lo"]])) NA else .cssc_thick_test(ae[["lo"]], ae[["hi"]], 2, strict = FALSE)
   .cssc_result("solodized_solonetz_cssc", passed, integer(0),
-               list(route = "designations", ae_cm = ae),
+               list(route = "designations", ae_cm = unname(ae[["lo"]])),
                if (is.na(passed)) "designation" else character(0),
                "Ch 3, p. 36; Ch 12, p. 124")
 }
@@ -792,6 +845,12 @@ solodized_solonetz_cssc <- function(pedon) {
   is_ap <- .cssc_is(x$parsed[rows], "A", "p", "any") %in% TRUE
   ap <- length(rows) > 0L && any(is_ap)
   r6 <- function(v) if (is.na(v)) v else round(v, 6)
+  # part of the A with no dry value: the surface horizon decides when it has
+  # one ("surface color", p. 36; audit R30), and the name is graded lower
+  dry <- x$h$munsell_value_dry[rows]
+  partial <- length(rows) > 1L && anyNA(dry) && !is.na(dry[1L])
+  if (partial) rows <- rows[1L]
+  is_ap <- .cssc_is(x$parsed[rows], "A", "p", "any") %in% TRUE
   chroma <- r6(.cssc_wmean(x, "munsell_chroma_dry", rows))
   buried <- .cssc_has_suffix(x$parsed, "b", weak = "any") %in% TRUE
   elu_desig <- if (!any(x$desig_known)) NA
@@ -803,7 +862,8 @@ solodized_solonetz_cssc <- function(pedon) {
     if (isTRUE(elu)) source <- "Ap chroma"
   }
   list(value = r6(.cssc_wmean(x, "munsell_value_dry", rows)), chroma = chroma, ap = ap,
-       eluviated = elu, eluviated_by_designation = elu_desig, eluviation_from = source)
+       eluviated = elu, eluviated_by_designation = elu_desig, eluviation_from = source,
+       partial = partial)
 }
 
 # The dry value 3.5 is the limit of both the Black ("darker than 3.5") and
@@ -842,8 +902,20 @@ solodized_solonetz_cssc <- function(pedon) {
 #' 3.5 (an Ahe, Aej or Ae keeps 3.5 for the Dark Gray).
 #' @noRd
 brown_chernozem_cssc <- function(pedon) .cssc_chern_gate(pedon, "brown_chernozem_cssc",
-  function(cc) if (is.na(cc$value)) NA else cc$value >= 4.5 && cc$value <= 5.5,
-  "Ch 3, p. 36; Ch 5, p. 63")
+  function(cc) {
+    if (is.na(cc$value)) return(NA)
+    if (!(cc$value >= 4.5 && cc$value <= 5.5)) return(FALSE)
+    # the upper part of Dark Gray (4.5 itself; an Ap to 5.0): a chroma of 1.5 or
+    # less and eluviation make it one (p. 70; audit R31)
+    if (cc$value <= (if (cc$ap) 5.0 else 4.5)) {
+      low <- if (is.na(cc$chroma)) NA else cc$chroma <= 1.5
+      dg <- if (identical(low, FALSE) || identical(cc$eluviated, FALSE)) FALSE
+            else if (isTRUE(low) && isTRUE(cc$eluviated)) TRUE else NA
+      if (isTRUE(dg)) return(FALSE)
+      if (is.na(dg)) return(NA)
+    }
+    TRUE
+  }, "Ch 3, p. 36; Ch 5, p. 63")
 
 #' @noRd
 dark_brown_chernozem_cssc <- function(pedon) .cssc_chern_gate(pedon, "dark_brown_chernozem_cssc",
@@ -887,12 +959,20 @@ dark_gray_chernozem_cssc <- function(pedon) .cssc_chern_gate(pedon, "dark_gray_c
 #' Gray Brown Luvisol (CSSC great group HA)
 #'
 #' A forest mull Ah (an Ah or Ap at the mineral surface; the chapter asks for
-#' more than 5 cm) and a mean annual soil temperature of at least 8 C.
+#' more than 5 cm; none under a distinct F or H layer) and a mean annual soil temperature of at least 8 C.
 #' @noRd
 gray_brown_luvisol_cssc <- function(pedon) {
   x <- .cssc_horizons(pedon)
   a <- .cssc_surface_a(x)
   mull <- .cssc_over_a(a, function(s) (s$ah_cm + s$ap_cm) > 5)
+  # no distinct F or H layer accumulates over a mull (Ch 2, p. 17); a combined
+  # LF or LFH does not say which it holds (audit R41)
+  litter <- vapply(x$parsed, function(cs) any(vapply(cs, function(c) c$master %in% c("F", "H"),
+                                                     logical(1))), logical(1))
+  # only litter over the mineral surface counts, not a buried F or H below it
+  ms <- suppressWarnings(min(x$h$top_cm[x$mineral], na.rm = TRUE))
+  over <- if (is.finite(ms)) (x$h$top_cm < ms) %in% TRUE else rep(TRUE, nrow(x$h))
+  if (any(litter & !x$mineral & !.cssc_buried_rows(x) & over)) mull <- FALSE
   warm <- .cssc_mast_at_least_8(pedon$site)
   passed <- if (identical(mull, FALSE) || identical(warm, FALSE)) FALSE
             else if (isTRUE(mull) && isTRUE(warm)) TRUE else NA
@@ -925,9 +1005,16 @@ gray_brown_luvisol_cssc <- function(pedon) {
   none <- list(high = NA, low = NA)
   at <- function(b_top) {
     if (is.na(b_top)) return(none)
-    win <- !is.na(h$top_cm) & h$top_cm < b_top + 25 & !(h$bottom_cm %in% NA) &
-           h$bottom_cm > b_top
-    high <- .cssc_ph_high(h, which(win))
+    # mineral horizons only (rock has no pH); the deepest one may have no bottom
+    win <- which(x$mineral & !is.na(h$top_cm) & h$top_cm < b_top + 25 &
+                   (is.na(h$bottom_cm) | h$bottom_cm > b_top))
+    high <- .cssc_ph_high(h, win)
+    # effervescence (k, p. 14) or CaCO3 of 0.5 % or more is a pH of 5.5 or more
+    # where no pH is recorded (audit R5)
+    limy <- (.cssc_has_suffix(x$parsed, "k", weak = "any") %in% TRUE) |
+            (.cssc_has_suffix(x$parsed, "ca", weak = "any") %in% TRUE) |
+            (!is.na(h$caco3_pct) & h$caco3_pct >= 0.5)
+    high[is.na(high) & limy[win]] <- TRUE
     if (length(high) == 0L) return(none)
     some_high <- .any3(high)
     list(high = some_high, low = if (is.na(some_high)) NA else !some_high)
@@ -942,16 +1029,13 @@ gray_brown_luvisol_cssc <- function(pedon) {
   if (all(vapply(res, identical, logical(1), res[[1L]]))) res[[1L]] else none
 }
 
-# An Ah or Ap at least 10 cm thick; an Ap qualifies with a moist value
-# below 4 (Ch 4, p. 55).
+# An Ah or Ap at least 10 cm thick, an Ap over a remnant Ah added to it (as
+# for the Humic Regosol). The key asks for no colour (p. 36); Ch 4 asks an Ap
+# for a moist value below 4 (pp. 55 and 57), and the key wins (audit R4, R42).
 .cssc_thick_dark_a <- function(x) {
   .cssc_over_a(.cssc_surface_a(x), function(s) {
-    if (isTRUE(s$ah_cm >= 10)) return(TRUE)
-    ap_ok <- if (isTRUE(s$ap_cm >= 10)) {
-      v <- .cssc_wmean(x, "munsell_value_moist", s$rows)
-      if (is.na(v)) NA else v < 4
-    } else if (is.na(s$ap_cm)) NA else FALSE
-    if (isTRUE(ap_ok)) TRUE else if (is.na(s$ah_cm) || is.na(ap_ok)) NA else FALSE
+    if (isTRUE(s$ah_cm >= 10) || isTRUE(s$ap_cm >= 10)) TRUE
+    else (s$ah_cm + s$ap_cm) >= 10
   })
 }
 
@@ -971,14 +1055,13 @@ gray_brown_luvisol_cssc <- function(pedon) {
                else character(0), where)
 }
 
-# What an undecided thick A lacks: the value of an Ap, a bottom depth, or what
-# tells an Ah from the horizon under it where no designation does.
+# What an undecided thick A lacks: a bottom depth, or what tells an Ah from the
+# horizon under it where no designation does.
 .cssc_thick_a_missing <- function(x) {
   a <- .cssc_surface_a(x); h <- x$h
   if (isTRUE(a$undecidable)) return(c("top_cm", "bottom_cm"))
   if (is.na(a$known)) return(c("designation", "munsell_value_moist", "oc_pct"))
-  c(if (length(a$prefixes[[1L]]$ap_rows) && anyNA(h$munsell_value_moist[a$rows])) "munsell_value_moist",
-    if (anyNA(h$bottom_cm[a$rows])) "bottom_cm")
+  if (anyNA(h$bottom_cm[a$rows])) "bottom_cm" else character(0)
 }
 
 #' The Brunisolic great groups (CSSC IA to ID)

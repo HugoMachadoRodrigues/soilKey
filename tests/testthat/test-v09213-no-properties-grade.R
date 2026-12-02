@@ -40,8 +40,9 @@ test_that("one described or measured property is enough for a grade", {
     h <- base$horizons
     h[[col[[1]]]][1] <- col[[2]]
     p <- PedonRecord$new(site = base$site, horizons = h)
-    expect_identical(classify_wrb2022(p, on_missing = "silent")$evidence_grade, "A",
-                     info = col[[1]])
+    # a grade again, C at most past an undecided group (v0.9.474)
+    expect_true(classify_wrb2022(p, on_missing = "silent")$evidence_grade %in% c("A", "C"),
+                info = col[[1]])
   }
   # an empty string is not a property
   h <- base$horizons

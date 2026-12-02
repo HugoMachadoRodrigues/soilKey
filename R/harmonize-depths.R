@@ -141,6 +141,7 @@ harmonize_to_gsm <- function(pedons,
     new_pedon <- p$clone()
     new_pedon$horizons <- ensure_horizon_schema(
       data.table::as.data.table(new_hz))
+    new_pedon$provenance <- .harmonize_provenance(new_pedon$horizons)
     out[[k]] <- new_pedon
     if (isTRUE(verbose) && (k %% 100L) == 0L)
       cli::cli_alert_info(sprintf("harmonize_to_gsm: %d / %d done",
@@ -174,6 +175,7 @@ harmonize_to_gsm <- function(pedons,
   new_pedon <- p$clone()
   new_pedon$horizons <- ensure_horizon_schema(
     data.table::as.data.table(new_hz))
+  new_pedon$provenance <- .harmonize_provenance(new_pedon$horizons)
   new_pedon
 }
 
@@ -240,4 +242,21 @@ harmonize_to_gsm <- function(pedons,
     out[j] <- names(tab)[which.max(tab)]
   }
   out
+}
+
+
+# The provenance of a harmonised pedon (v0.9.474): every value of a slice is
+# computed from the recorded horizons (a spline, or the value covering most of
+# the slice), so it is inferred, not measured, and the evidence grade of a name
+# that uses it is C at most. Depths and designations frame the record.
+.harmonize_provenance <- function(horizons) {
+  cols <- setdiff(names(horizons), .HORIZON_FRAME_COLS)
+  rows <- lapply(cols, function(a) {
+    i <- which(!is.na(horizons[[a]]))
+    if (!length(i)) return(NULL)
+    data.table::data.table(horizon_idx = i, attribute = a, source = "inferred_prior",
+                           confidence = 0.5, notes = "harmonised to fixed depths")
+  })
+  out <- data.table::rbindlist(Filter(Negate(is.null), rows))
+  if (nrow(out)) out else make_empty_provenance()
 }

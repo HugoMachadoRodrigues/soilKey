@@ -4,7 +4,8 @@ test_that("classify_wrb2022 assigns Ferralsols to canonical Ferralsol fixture", 
   res <- classify_wrb2022(pr)
   expect_s3_class(res, "ClassificationResult")
   expect_equal(res$rsg_or_order, "Ferralsols")
-  expect_equal(res$evidence_grade, "A")
+  # groups before the Ferralsols are undecided: at most C (v0.9.474)
+  expect_equal(res$evidence_grade, if (length(res$ambiguities)) "C" else "A")
 })
 
 test_that("trace evaluates RSGs before Ferralsols without short-circuiting", {
@@ -50,8 +51,12 @@ test_that("evidence_grade B when an attribute is predicted_spectra", {
   pr <- make_ferralsol_canonical()
   pr$add_measurement(4, "clay_pct", 60, "predicted_spectra",
                        confidence = 0.85, overwrite = TRUE)
+  # v0.9.474: the provenance alone gives B; the full result is C because this
+  # fixture reaches Ferralsols past undecided groups (inferred by elimination)
+  key <- soilKey:::run_wrb_key(pr, soilKey:::load_rules("wrb2022"))
+  expect_equal(soilKey:::compute_evidence_grade(pr, key$trace), "B")
   res <- classify_wrb2022(pr)
-  expect_equal(res$evidence_grade, "B")
+  expect_equal(res$evidence_grade, "C")
 })
 
 test_that("evidence_grade D when an attribute is extracted_vlm", {
@@ -75,7 +80,9 @@ test_that("on_missing = 'silent' suppresses missing-data warnings", {
   pr <- make_ferralsol_canonical()
   pr$horizons$ph_kcl <- NA_real_   # not used by ferralic; missing but ignorable
   res <- classify_wrb2022(pr, on_missing = "silent")
-  has_missing_warn <- any(grepl("missing", res$warnings, ignore.case = TRUE))
+  # v0.9.474: the elimination note (grade at most C) is not a missing-data
+  # warning and stays; it only points to $missing_data
+  has_missing_warn <- any(grepl("attribute\\(s\\) missing", res$warnings))
   expect_false(has_missing_warn)
 })
 

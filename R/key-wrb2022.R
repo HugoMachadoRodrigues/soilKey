@@ -109,6 +109,10 @@ classify_wrb2022 <- function(pedon,
   # "inferred_prior" provenance and drop the evidence grade to "C".
   pedon <- .classify_apply_gapfill(pedon, gapfill)
 
+  # v0.9.474: the key reads the horizons in depth order, whatever the order in
+  # which they were entered (a name changed with the order of the rows)
+  pedon <- .wrb_depth_order(pedon)
+
   # Tier-3 strict mode: when the caller passes an explicit value, force
   # the package option for the duration of this call so the YAML-
   # dispatched RSG gates pick it up, then restore it on exit.
@@ -141,6 +145,18 @@ classify_wrb2022 <- function(pedon,
 
   warnings <- character(0)
   if (is.na(grade)) warnings <- c(warnings, .NO_PROPERTIES_WARNING)
+  # v0.9.474: a reference soil group reached past an undecided one holds only if
+  # that one fails, so the grade is C at most, as in the USDA, FAO, SiBCS and
+  # Canadian keys. Up to 0.9.473 the grade came from the provenance alone.
+  past <- .wrb_undecided_before(key_result$trace, rsg$code)
+  if (length(past) > 0L) {
+    if (!is.na(grade) && grade %in% c("A", "B")) grade <- "C"
+    warnings <- c(warnings, sprintf(paste0(
+      "The name was reached past %d undecided test(s) (%s): it holds only if ",
+      "they fail, so it is inferred by elimination and the evidence grade ",
+      "is at most C. See $ambiguities and $missing_data."),
+      length(past), paste(past, collapse = ", ")))
+  }
   if (is_default) {
     passed_diag_names <- names(diags)[vapply(diags, function(d) {
       !is.null(d) && isTRUE(d$passed)
@@ -233,6 +249,36 @@ classify_wrb2022 <- function(pedon,
 
 
 # --------------------------------------------------------- helpers ----
+
+# The pedon with its horizons in depth order (by top, a stable sort; a missing
+# top last), on a copy made only when the rows are not in it. The provenance
+# follows the rows, so the layer numbers of the trace are in depth order.
+.wrb_depth_order <- function(pedon) {
+  h <- pedon$horizons
+  if (is.null(h) || nrow(h) < 2L) return(pedon)
+  ord <- order(h$top_cm, na.last = TRUE, method = "radix")
+  if (identical(ord, seq_len(nrow(h)))) return(pedon)
+  p <- pedon$clone(deep = TRUE)
+  p$horizons <- data.table::as.data.table(as.data.frame(h)[ord, , drop = FALSE])
+  pr <- p$provenance
+  if (!is.null(pr) && nrow(pr) > 0L) {
+    pr <- data.table::copy(pr)
+    data.table::set(pr, j = "horizon_idx", value = match(pr$horizon_idx, ord))
+    p$provenance <- pr
+  }
+  p
+}
+
+# The codes of the reference soil groups tested before the one assigned whose
+# test is undecided.
+.wrb_undecided_before <- function(trace, assigned) {
+  out <- character(0)
+  for (e in trace) {
+    if (identical(e$code, assigned)) break
+    if (is.list(e) && length(e$passed) == 1L && is.na(e$passed)) out <- c(out, e$code)
+  }
+  out
+}
 
 #' Compose the v0.1 classification name with disambiguation hints
 #'

@@ -76,6 +76,9 @@ test_that("Turbic and Static Cryosol subgroups", {
                             permafrost_temp_C = pf(3)))$name, "Histic Regosolic Turbic Cryosol")
   bm <- list(designation = c("Ahy", "Bmy", "Cz"), top_cm = c(0, 8, 35), bottom_cm = c(8, 35, 80),
              oc_pct = c(4, 1, 0.5), ph_cacl2 = c(6, 6.2, 6.5), permafrost_temp_C = pf(3))
+  # a Bmy is not the Bm of the Brunisolic subgroups (v0.9.474)
+  expect_identical(.sg(bm)$name, "Orthic Eutric Turbic Cryosol")
+  bm$designation[2] <- "Bm"
   expect_identical(.sg(bm)$name, "Brunisolic Eutric Turbic Cryosol")
   thin <- list(designation = c("Ahy", "Bmy", "Cy", "Cz"), top_cm = c(0, 8, 14, 40),
                bottom_cm = c(8, 14, 40, 80), oc_pct = c(4, 1, 0.6, 0.5),
@@ -137,11 +140,11 @@ test_that("Fibrisol, Mesisol and Humisol subgroups", {
   expect_identical(peat(c("Om", "Of"), c(0, 120), c(120, 160), c(45, 45), c(25, 60)),
                    "Fibric Mesisol")
   expect_identical(peat("Oh", 0, 160, 40, 5), "Typic Humisol")
-  # a mineral layer that is the deepest recorded and thinner than 30 cm may
-  # go on: the Terric subgroup is undecided
+  # a mineral substratum that begins above 160 cm is terric whatever its
+  # recorded thickness (p. 19; v0.9.474)
   r <- .sg(list(designation = c("Of", "C"), top_cm = c(0, 120), bottom_cm = c(120, 135),
                 oc_pct = c(45, 1), fiber_content_rubbed_pct = c(60, NA)))
-  expect_true(is.na(r$trace$subgroups$BBD$passed))
+  expect_true(r$trace$subgroups$BBD$passed)
 })
 
 test_that("Vertisolic subgroups follow mottles within 50 cm", {
@@ -178,13 +181,13 @@ test_that("limnic and folic layers stay out of the great-group peat tally", {
 test_that("review fixes: substratum, open bottoms, woody LFH, ice, limnic", {
   skip_on_cran()
   # a mineral layer at the base, with no peat below, is a substratum, not a
-  # cumulic layer
+  # cumulic layer; a terric one, since it begins above 160 cm (v0.9.474)
   expect_identical(.sg(list(designation = c("Of", "Om", "C"), top_cm = c(0, 20, 145),
                             bottom_cm = c(20, 145, 200), oc_pct = c(45, 42, 1),
-                            fiber_content_rubbed_pct = c(60, 25, NA)))$name, "Typic Mesisol")
+                            fiber_content_rubbed_pct = c(60, 25, NA)))$name, "Terric Mesisol")
   expect_identical(.sg(list(designation = c("Om", "C", "R"), top_cm = c(0, 100, 125),
                             bottom_cm = c(100, 125, 140), oc_pct = c(42, 1, NA),
-                            fiber_content_rubbed_pct = c(25, NA, NA)))$name, "Typic Mesisol")
+                            fiber_content_rubbed_pct = c(25, NA, NA)))$name, "Terric Mesisol")
   # 40 cm of mineral are certain even when the last bottom depth is missing
   expect_identical(.sg(list(designation = c("Oh", "C", "C"), top_cm = c(0, 100, 140),
                             bottom_cm = c(100, 140, NA), oc_pct = c(40, 1, 1),
@@ -231,7 +234,7 @@ test_that("review fixes: gleying and mottles horizon by horizon, rows in any ord
                             munsell_hue_moist = c("10YR", "10YR", "2.5Y", "2.5Y"),
                             munsell_value_moist = c(3, 4, 5, 5), munsell_chroma_moist = c(2, 4, 1, 2),
                             ph_cacl2 = 6, permafrost_temp_C = c(NA, NA, NA, -1)))$name,
-                   "Brunisolic Eutric Turbic Cryosol")
+                   "Orthic Eutric Turbic Cryosol")   # a Bmy is not a Bm (v0.9.474)
   # horizons entered from the bottom up
   expect_identical(.sg(list(designation = c("Ck", "Bssk", "Bvgj", "Ah"), top_cm = c(95, 50, 15, 0),
                             bottom_cm = c(130, 95, 50, 15), clay_pct = 62,

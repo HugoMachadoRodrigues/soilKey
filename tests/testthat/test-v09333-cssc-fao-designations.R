@@ -129,7 +129,7 @@ test_that("the weak forms the FAO notation cannot write stay undecided", {
 
 test_that("a profile in the FAO notation reaches the classes of its Canadian twin", {
   skip_on_cran()
-  fao <- list(cryosolic = c("Ah@", "Bw@", "Cf"), organic = c("Hi", "He", "Ha", "C"),
+  fao <- list(cryosolic = c("Ah@", "Bw", "Cf"), organic = c("Hi", "He", "Ha", "C"),
               podzolic = c("O", "E", "Bs", "BC", "C"), gleysolic = c("Ah", "Bg", "Ckg"),
               solonetzic = c("Ah", "Btn", "Ckz"), chernozemic = c("Ah", "Bw", "Ck"),
               luvisolic = c("O", "E", "Bt", "Ck"), brunisolic = c("Ah", "Bw", "C"),
@@ -161,5 +161,6 @@ test_that("the designations are kept and the evidence lists their translation", 
   x <- soilKey:::.cssc_horizons(q)
   expect_false(x$notation$ok)
   expect_null(x$notation$translated)
-  expect_true(is.na(soilKey:::brunisolic_b_cssc(q)$passed))
+  # (a Bw is a Bm, v0.9.474)
+  expect_true(soilKey:::brunisolic_b_cssc(q)$passed)
 })

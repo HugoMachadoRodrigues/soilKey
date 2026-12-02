@@ -188,6 +188,27 @@ classify_cssc3 <- function(pedon, rules = NULL,
     w <- c(w, paste(
       "No mineral horizon is recorded, and the Regosolic soils are mineral",
       "soils: the order was reached by elimination. See $trace."))
+  # a B of 5 cm or more that is none of those of key I (a plain B, Bk, Bs) is
+  # left in the Regosolic order, whose chapter asks for no such B
+  if ("J" %in% assigned$orders) {
+    x <- .cssc_horizons(pedon)
+    b <- which(.cssc_is(x$parsed, "B", weak = "any") %in% TRUE & x$mineral &
+                 !.cssc_not_diagnostic(x))
+    if (length(b) && .cssc_cover(x, b)$cm >= 5)
+      w <- c(w, paste(
+        "A B horizon of 5 cm or more is recorded that is none of the B horizons of",
+        "the key to orders (Bm, Btj, Bfj, thin Bf), and the Regosolic soils have none",
+        "(Ch 11, p. 117): check its designation. See $trace."))
+  }
+  # a Chernozem great group read on the surface horizon alone (audit R30)
+  gg <- assigned$great_groups
+  if (length(gg) && gg %in% c("GA", "GB", "GC", "GD") &&
+        isTRUE(.cssc_chernozemic_colour(pedon)$partial)) {
+    if (!is.na(grade) && grade %in% c("A", "B")) grade <- "C"
+    w <- c(w, paste(
+      "Part of the A horizon has no dry colour: the great group is read on the",
+      "surface horizon alone, so the evidence grade is at most C."))
+  }
   res$evidence_grade <- grade
   # what would decide the undecided tests, and the permafrost reading
   # (readings.yaml, "Permafrost unknown")
@@ -239,7 +260,7 @@ make_cssc3_example <- function(order = c("cryosolic", "organic", "vertisolic",
                lat = 53.5, lon = -113.5)
   h <- switch(order,
     cryosolic = hz(
-      designation = c("Ahy", "Bmy", "Cz"), top_cm = c(0, 8, 35), bottom_cm = c(8, 35, 80),
+      designation = c("Ahy", "Bm", "Cz"), top_cm = c(0, 8, 35), bottom_cm = c(8, 35, 80),
       munsell_hue_moist = c("10YR", "10YR", "2.5Y"), munsell_value_moist = c(3, 4, 4),
       munsell_chroma_moist = c(2, 3, 2), clay_pct = c(18, 20, 22), oc_pct = c(4, 1.2, 0.8),
       ph_cacl2 = c(5.0, 5.2, 5.6), permafrost_temp_C = c(NA, NA, -1.5)),

@@ -80,7 +80,7 @@ test_that("a national card shows the levels, the provisional classes and the exp
   for (nm in r$levels$name) expect_match(html, nm, fixed = TRUE)
   rmd <- withr::with_options(list(soilKey.report_lang = "en"),
                              soilKey:::.rmd_national_sections(r))
-  expect_match(rmd, "| Order | J |", fixed = TRUE)
+  expect_match(rmd, sprintf("| Order | %s |", r$levels$code[1]), fixed = TRUE)
   # no undecided class, no provisional section
   r0 <- classify_cssc3(make_cssc3_example("chernozemic"), on_missing = "silent")
   if (!length(r0$provisional_because)) {

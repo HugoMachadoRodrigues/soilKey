@@ -63,6 +63,9 @@ What the reader does with the records:
     10), anything else is not read; a horizon whose C:N then lies outside
     3 to 60 is not read either; a dataset of 100 values or more in which N
     does not follow the organic C (rank correlation below 0.3) is not read;
+  \item the CaCO3 equivalent is the recorded one, or calcite plus 1.087
+    times dolomite; the unbuffered CEC (\code{EXCH_PCHRG}) is
+    \code{ecec_cmol};
   \item exchangeable cations: a dataset whose cations add to 100 is in
     percent of the CEC, and is turned into cmol/kg;
   \item base saturation: computed from the exchangeable bases and the CEC
@@ -90,7 +93,7 @@ What the reader does with the records:
 }
 The fibre classes of the organic horizons (\code{FIBRE}) are not read: they
 do not follow the designations, which do agree with the survey's great
-groups. Nor are \code{CALCITE}, \code{DOLOMITE}, \code{EFFERVESC},
+groups. Nor are \code{EFFERVESC},
 \code{MOTTLE_FRQ} and the sand fractions (\code{VC_SAND} holds the total
 sand in some datasets).
 

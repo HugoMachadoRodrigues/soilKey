@@ -225,9 +225,20 @@ npdb_soil_climate <- function(normals, mast_offset = c(0, 4)) {
   which(a | other %in% c("A", "E"))
 }
 
+# Rows that are A horizons with an e (eluvial: Ae, Ahe, Aej), or an E in another
+# notation.
+.npdb_e_rows <- function(pedon) {
+  x <- .cssc_horizons(pedon)
+  e <- .cssc_is(x$parsed, "A", "e", weak = "any") %in% TRUE
+  other <- substr(.cssc_other_masters(x$h$designation %||% rep(NA_character_, nrow(x$h)),
+                                      x$notation), 1L, 1L)
+  which(e | other %in% "E")
+}
+
 #' Dry colour of A horizons from their moist colour
 #'
-#' Fits, on the A horizons of a set of pedons that record both colours, a
+#' Fits, on the A horizons of a set of pedons that record both colours (those
+#' with an e, eluvial, left out), a
 #' linear model of the dry Munsell value on the moist value and of the dry
 #' chroma on the moist chroma, and estimates its error by cross-validation
 #' grouped by pedon (the horizons of a pedon stay in one fold): the range of
@@ -248,9 +259,11 @@ npdb_soil_climate <- function(normals, mast_offset = c(0, 4)) {
 #' @seealso \code{\link{npdb_scenario}}
 #' @export
 npdb_dry_colour_model <- function(pedons, level = 0.8, folds = 10L) {
+  # rows of the surface A, an e among them (Ae, Ahe) left out: they are paler
+  # when dry, and the model estimates the A of a Chernozem (audit R44)
   rows <- do.call(rbind, lapply(seq_along(pedons), function(i) {
     p <- pedons[[i]]
-    a <- .npdb_a_rows(p); h <- p$horizons
+    a <- setdiff(.npdb_a_rows(p), .npdb_e_rows(p)); h <- p$horizons
     if (!length(a)) return(NULL)
     data.frame(id = as.character(i), vm = h$munsell_value_moist[a],
                vd = h$munsell_value_dry[a], cm = h$munsell_chroma_moist[a],
@@ -348,7 +361,8 @@ npdb_scenario <- function(pedons, climate = NULL, dry_colour = NULL) {
     h <- data.table::copy(q$horizons)
     sc <- list()
     if (!is.null(dry_colour)) {
-      a <- .npdb_a_rows(q)
+      # the model is of A horizons with no e
+      a <- setdiff(.npdb_a_rows(q), .npdb_e_rows(q))
       rows <- a[is.na(h$munsell_value_dry[a]) & !is.na(h$munsell_value_moist[a])]
       if (length(rows)) {
         cv <- dry_colour$value$coef; cc <- dry_colour$chroma$coef
@@ -379,7 +393,10 @@ npdb_scenario <- function(pedons, climate = NULL, dry_colour = NULL) {
                                      sort(c(lo, hi)))
         }
         sub <- tolower(as.character(val(cl$moisture_subclass)))
-        if (unset(q$site$soil_moisture_subclass) && !is.na(sub)) {
+        # a poorly drained soil is in an aquic subclass, not in a zonal one
+        # (Table 4, p. 143; audit R45)
+        wet <- identical(.cssc_drainage_group(q$site), "poor")
+        if (unset(q$site$soil_moisture_subclass) && !is.na(sub) && !wet) {
           q$site$soil_moisture_subclass <- sub
           q$site$npdb_cmi <- val(cl$cmi)
           sc["moisture_alt"] <- list(NULL)

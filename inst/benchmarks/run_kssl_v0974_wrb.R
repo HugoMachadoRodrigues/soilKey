@@ -6,8 +6,8 @@
 # The KSSL gpkg (NCSS Lab Data Mart, 5.5 GB) ships with rich
 # USDA Soil Taxonomy classification at all 4 levels (Order/Suborder/
 # Greatgroup/Subgroup) but no WRB labels. v0.9.74 builds a
-# USDA -> WRB cross-walk (usda_to_wrb_rsg(), based on IUSS WRB
-# 2022 Annex 6) and benchmarks soilKey's classify_wrb2022 against
+# USDA -> WRB cross-walk (usda_to_wrb_rsg(), a table of judgements kept in
+# soilKey; no book publishes it) and benchmarks soilKey's classify_wrb2022 against
 # the cross-walked ground truth.
 #
 # Run on the full local gpkg with head = 200:

@@ -23,8 +23,9 @@ test_that("chroma 1 or less counts where the material brightens when oxidised", 
   expect_false(.gley(c(list(designation = c("Ah", "Ck", "C")), grey)))
   expect_true(.gley(c(list(designation = c("Ah", "Ckg", "C")), grey)))
   expect_false(.gley(c(list(designation = c("Ah", "Ckgj", "C")), grey)))
-  # another notation is read the same way
-  expect_false(.gley(c(list(designation = c("A", "Ck", "C")), grey)))
+  # another notation is read the same way (a bare A is one, v0.9.474): with
+  # no g and mottles unknown its colours stay open
+  expect_true(is.na(.gley(c(list(designation = c("A", "Ck", "C")), grey))))
   expect_true(.gley(c(list(designation = c("A", "Cg", "C")), grey)))
   # without designations: gleyed, unless the horizon holds carbonates (the
   # clay rules out a Bt)
@@ -260,8 +261,9 @@ test_that("third review fixes: bad values in the Ca dominance and the pH", {
                munsell_value_dry = 4, munsell_value_moist = c(2, 4, 5), munsell_chroma_moist = c(2, 3, 3),
                oc_pct = c(3, 0.5, 0.3), n_total_pct = c(0.25, 0.05, 0.03))
   bs <- function(...) soilKey:::chernozemic_a_cssc(.rd(utils::modifyList(base, list(...)), chern))$evidence$base_saturation
-  # a negative Ca is no data for the dominance as well
-  expect_true(bs(ca_cmol = c(-9, NA, NA), mg_cmol = c(3, NA, NA), bs_pct = c(95, NA, NA)))
+  # a negative Ca is no data for the dominance as well, which is then
+  # undecided (v0.9.474, audit R29)
+  expect_true(is.na(bs(ca_cmol = c(-9, NA, NA), mg_cmol = c(3, NA, NA), bs_pct = c(95, NA, NA))))
   # the KCl Al counts in the dominance as the exchangeable Al does
   expect_identical(bs(ca_cmol = c(2, NA, NA), bs_pct = c(90, NA, NA), al_cmol = c(5, NA, NA)),
                    bs(ca_cmol = c(2, NA, NA), bs_pct = c(90, NA, NA), al_kcl_cmol = c(5, NA, NA)))

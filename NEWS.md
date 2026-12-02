@@ -1,3 +1,57 @@
+# soilKey 0.9.474
+
+## The Canadian key: order diagnostics, notation and the great groups
+
+Last of the corrections of the audit of `classify_cssc3()` against the
+Canadian System of Soil Classification (3rd ed., 1998). Every reading taken is
+in `inst/rules/cssc3/readings.yaml` (65 topics; 24 extended, 4 new: lamellae,
+the Solonetzic B, organic C against the designation, families and series).
+
+* Order diagnostics. A buried horizon is not diagnostic of the present soil,
+  and lamellae count towards a Bt only together. The podzolic B reads its
+  chemistry before its colour, with the colour waiver of the Ap and the limit
+  of the sands, and the colour alternative of Ch 10. The Solonetzic B is
+  tested horizon by horizon. A gley colour test that fails where the
+  designation has a g is undecided, not failed.
+* Notation. Roman numerals in the FAO notation, A/C as AC, the "&" horizons,
+  cca, Ofh, bare letters, a Bw of another notation and Bn are read. The weak
+  forms of x and gf, duric only without k or ca, a strong g for prominent
+  mottles. The letter decides f and h before the chemistry.
+* Brunisolic soils. The thick dark A counts the Ah and the Ap together, with
+  no colour test; k, ca and CaCO3 make the B pH high; the mull of the Melanic
+  Brunisol; a Bg is a Bm for the brunisolic B.
+* Organic soils. The tiers follow the order of the key (Fibrisol, Mesisol,
+  Humisol by the middle tier, 40 cm included); peat is read as one column;
+  terric contacts in the middle or bottom tier; peat above a frost table; a
+  base over unknown layers is undecided. Cryosolic soils: Bmy is not the Bm
+  of the Brunisolic Cryosols. Gleysolic soils: the Humic Gleysol and LH/LHF.
+* Chernozemic, Solonetzic and Regosolic soils. The chernozemic A tests the
+  darker colour, Ca over Mg and the parent C in other notations, with grade C
+  where the colour is partial; brown and dark gray by their own limits. The Ae
+  of the Solod is adjacent to the B and the AB is below it; calcareous,
+  cumulic, alkaline and ABe subgroups as written.
+* NPDB. Carbonates are `CALCITE` plus 1.087 `DOLOMITE`; `EXCH_PCHRG` is the
+  ECEC; the scenario reads E rows and gives no zonal subclass to poorly
+  drained pedons.
+
+## Other keys
+
+* `classify_wrb2022()`: a name reached past an undecided reference soil group
+  has grade C at most, as in the other keys, with a warning. Horizons are read
+  in depth order.
+* `harmonize_to_gsm()` marks the harmonised values as inferred.
+* `PedonRecord$from_aqp()` drops the profile id without data.table's `:=`.
+* The USDA to WRB lookup says that no book publishes it; Albolls go to
+  Planosol (Albeluvisols are not in WRB 2022).
+
+Agreement on the 9,017 pedons: order 6,770 of 8,533, great group 5,227 of 8,509,
+subgroup 4,175 of 8,410 (outside the Chernozemic labels 6,770 of 7,294, 5,227 of
+7,272 and 4,175 of 7,174). Against 0.9.473 that is 178 orders, 372 great groups
+and 457 subgroups gained, and 19, 18 and 34 lost; the losses follow the readings
+taken (terric layers, cumulic subgroups, the organic tiers, the Solod, the
+Humic Gleysol). Seventeen peat profiles under 40 cm with nothing recorded below
+stop at the Cryosolic order, between the Organic and the Static Cryosol.
+
 # soilKey 0.9.473
 
 ## The National Pedon Database of Canada: reader and labels

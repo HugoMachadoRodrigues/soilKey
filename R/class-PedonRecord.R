@@ -354,7 +354,7 @@ PedonRecord <- R6::R6Class("PedonRecord",
       }
 
       id_col <- aqp::idname(spc)
-      if (id_col %in% names(hz)) hz[, (id_col) := NULL]
+      hz[[id_col]] <- NULL
 
       self$horizons <- ensure_horizon_schema(hz)
 

@@ -1,10 +1,10 @@
 # =============================================================================
 # USDA Soil Taxonomy <-> WRB Reference Soil Group cross-walk (v0.9.74)
 #
-# Based on the IUSS Working Group WRB (2022) "World Reference Base for
-# Soil Resources" 4th edition, Annex 6 ("Correlation between WRB
-# Reference Soil Groups and Keys to Soil Taxonomy") and the long-
-# standing FAO/USDA correlation literature.
+# A table of judgements kept in soilKey for benchmarks: no book publishes it.
+# WRB 2022 has no correlation with Soil Taxonomy (its Annex 6 gives the colour
+# symbols for maps of the reference soil groups); up to 0.9.473 this file and
+# its help cited that annex by mistake.
 #
 # This is a many-to-many mapping: a USDA Suborder typically maps to
 # 1-3 plausible WRB RSGs depending on context (mineralogy, climate,
@@ -20,8 +20,9 @@
 
 #' USDA Soil Taxonomy <-> WRB Reference Soil Group correlation table
 #'
-#' Returns the single most-common WRB RSG for a given USDA Order +
-#' optional Suborder. Based on IUSS WRB (2022) Annex 6.
+#' Returns one WRB reference soil group for a given USDA Order + optional
+#' Suborder, the one soilKey takes as usual. The table is a judgement kept in
+#' the package, not a published correlation: WRB 2022 has none.
 #'
 #' @section Caveat:
 #' This is a "best-guess" cross-walk for benchmark validation only.
@@ -41,10 +42,6 @@
 #' @return Character vector of WRB Reference Soil Group names
 #'   (singular, no plural 's'). \code{NA} for unrecognised inputs.
 #'
-#' @section References:
-#' IUSS Working Group WRB (2022). \emph{World Reference Base for
-#' Soil Resources}, 4th edition, Annex 6. International Union of
-#' Soil Sciences, Vienna.
 #'
 #' @examples
 #' usda_to_wrb_rsg("Mollisols")
@@ -105,7 +102,7 @@ usda_to_wrb_rsg <- function(usda_order, usda_suborder = NULL) {
       "mollisol/rendoll" = "Leptosol",   # rendzic Leptosol
       "mollisol/ustoll"  = "Kastanozem",
       "mollisol/xeroll"  = "Kastanozem",
-      "mollisol/alboll"  = "Albeluvisol",
+      "mollisol/alboll"  = "Planosol",     # WRB 2022 has no Albeluvisols
       "mollisol/gelisol" = "Cryosol",
       # Entisols
       "entisol/aquent"   = "Fluvisol",   # also Gleysol

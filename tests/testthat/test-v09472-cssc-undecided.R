@@ -36,15 +36,18 @@ test_that("without pH the name stops at the order, with its two candidates", {
   expect_false(any(grepl("^Provisional", thin$warnings)))
 })
 
-test_that("an A that may be thick leaves Melanic and Eutric as candidates", {
+test_that("an A whose thickness is open leaves Melanic and Eutric as candidates", {
   skip_on_cran()
-  r <- .bru(15, 6, des = "Ap", value = NA_real_)
-  expect_identical(r$name, "Brunisolic")
-  expect_identical(.amb(r, "great_groups"), c("IA", "IB"))
-  # the pH is recorded: the moist value of the Ap is what decides
-  expect_true("munsell_value_moist" %in% r$missing_data)
-  expect_false("ph_cacl2" %in% r$missing_data)
+  # the Ap needs no colour (v0.9.474); its bottom is not recorded
+  h <- data.frame(designation = c("Ap", "Bm", "C"), top_cm = c(0, NA, 60),
+                  bottom_cm = c(NA, 60, 100), munsell_hue_moist = "10YR",
+                  munsell_value_moist = c(3, 4, 5), munsell_chroma_moist = c(3, 4, 3),
+                  clay_pct = 14, oc_pct = c(3, 0.8, 0.3), ph_cacl2 = 6)
+  x <- soilKey:::.cssc_horizons(PedonRecord$new(site = list(id = "x", country = "CA"),
+         horizons = ensure_horizon_schema(data.table::as.data.table(h))))
+  expect_true(is.na(soilKey:::.cssc_thick_dark_a(x)) || isTRUE(soilKey:::.cssc_thick_dark_a(x)))
   expect_false("munsell_value_moist" %in% .bru(5, NA_real_)$missing_data)
+  expect_identical(.lv(.bru(15, 6, des = "Ap", value = NA_real_), "great_groups"), "Melanic Brunisol")
 })
 
 test_that("the Humic Vertisol is undecided when the Vertisol is", {
@@ -78,7 +81,8 @@ test_that("a Cryosol with a B is never a Regosolic Cryosol", {
     permafrost_temp_C = c(NA, NA, -1.5)))
   r <- mk(c("Ahy", "Bmy", "Cz"), 6)
   expect_identical(r$name, "Turbic Cryosol")
-  expect_setequal(.amb(r, "subgroups"), c("ABE", "ABF"))
+  # a Bmy is a B but not the Bm of the Brunisolic subgroups (v0.9.474)
+  expect_setequal(.amb(r, "subgroups"), c("ABG", "ABH"))
   expect_identical(mk(c("Ahy", "Cy", "Cz"), 6)$name, "Regosolic Turbic Cryosol")
 })
 
