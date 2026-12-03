@@ -75,6 +75,33 @@ description with laboratory tables, and an NRCS profile photograph).
   property the code reads is documented runs only from the sources, so
   `R CMD check` had not caught the gap.
 
+# soilKey 0.9.475
+
+## Spectra: the OSSL download works again, and predictions stay in range
+
+* `download_ossl_subset()` fetched prebuilt regional files
+  (`ossl_subsets/ossl_<region>.rds`) that the Open Soil Spectral Library
+  never published, so every call ended in a 404. It now builds the subset
+  from the three public files of OSSL v1.2 (site, laboratory and Vis-NIR
+  spectra, about 200 MB, downloaded once and kept in the cache). The
+  laboratory columns are mapped to the package's names, the base
+  saturation is the sum of the exchangeable bases over the CEC (at most
+  100 %), rows without a spectrum are dropped, and the region is the
+  continent of the site coordinates. By default only the datasets under a
+  Creative Commons licence are kept (`open_licence_only = TRUE`); the
+  LUCAS spectra, under the JRC licence agreement, come in with
+  `open_licence_only = FALSE`. `Yr` now also carries `dataset`,
+  `top_cm` and `bottom_cm`. New arguments `base_url` (or
+  `options(soilKey.ossl_base_url = ...)`) and `open_licence_only`; a
+  mirror of prebuilt subsets still works through `endpoint`. The
+  resampling to `wavelengths` is done for the whole matrix at once.
+* Spectral predictions (`predict_from_spectra()` with the memory-based,
+  local PLSR and pretrained methods) are clipped to physical limits:
+  0 to 100 % for clay, sand, silt, organic carbon, base saturation,
+  dithionite iron and carbonates, 0 to 14 for pH, and at least 0 for the
+  CEC. A PLS model trained on OSSL spectra predicted -4.1 % clay for a
+  sandy horizon; the value and its 95 % interval are now cut at the limit.
+
 # soilKey 0.9.474
 
 ## The Canadian key: order diagnostics, notation and the great groups

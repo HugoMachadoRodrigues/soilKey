@@ -13,7 +13,9 @@ download_ossl_subset(
   endpoint = NULL,
   cache_dir = NULL,
   force = FALSE,
-  verbose = TRUE
+  verbose = TRUE,
+  base_url = NULL,
+  open_licence_only = TRUE
 )
 }
 \arguments{
@@ -32,10 +34,11 @@ small). Defaults to the WRB-relevant set used by
 Vis-NIR/SWIR (350-2500 nm at 1-nm resolution, 2151
 columns).}
 
-\item{endpoint}{OSSL HTTP endpoint serving the JSON manifest;
-overrideable via \code{options(soilKey.ossl_endpoint = ...)}
-for testing or for using a private mirror. The default is
-the public Soil Spectroscopy GG bucket.}
+\item{endpoint}{Optional URL of a mirror serving prebuilt subsets, with
+\code{\%s} where the region goes (e.g.
+\code{"https://my.mirror/ossl_\%s.rds"}); also read from
+\code{options(soilKey.ossl_endpoint = ...)}. When neither is
+set, the subset is built from the OSSL v1.2 files.}
 
 \item{cache_dir}{Cache directory; defaults to
 \code{tools::R_user_dir("soilKey", "cache")}.}
@@ -44,6 +47,16 @@ the public Soil Spectroscopy GG bucket.}
 exists.}
 
 \item{verbose}{If \code{TRUE}, emits a `cli` summary of the fetch.}
+
+\item{base_url}{Where the OSSL v1.2 files are served; defaults to
+\code{getOption("soilKey.ossl_base_url")} or the public Soil
+Spectroscopy for Global Good bucket.}
+
+\item{open_licence_only}{If \code{TRUE} (default), keeps only the
+datasets released under a Creative Commons licence (the LUCAS
+spectra, under the JRC licence agreement, are left out); the
+subset is then cached as \code{ossl_<region>.rds}, and as
+\code{ossl_<region>_all.rds} otherwise.}
 }
 \value{
 A list with elements \code{Xr} (numeric matrix, rows =
@@ -56,15 +69,29 @@ A list with elements \code{Xr} (numeric matrix, rows =
         \code{\link{predict_ossl_mbl}}.
 }
 \description{
-Fetches a region-filtered subset of the Open Soil Spectral Library
-(Sanderman et al. 2024) and assembles it into the
-`list(Xr, Yr, metadata)` shape consumed by
-\code{\link{predict_ossl_mbl}} and
-\code{\link{predict_ossl_plsr_local}}. The result is cached under
-`tools::R_user_dir("soilKey", "cache")` so subsequent calls in the
-same session (or future R sessions) skip the network.
+Builds a region-filtered subset of the Vis-NIR part of the Open Soil
+Spectral Library (Sanderman et al. 2024), version 1.2, and returns it
+in the `list(Xr, Yr, metadata)` shape consumed by
+\code{\link{predict_ossl_mbl}}, \code{\link{predict_ossl_plsr_local}}
+and \code{\link{train_pls_from_ossl}}.
 }
 \details{
+Since 0.9.475 the subset is built from the three public files of the
+library (site, laboratory and Vis-NIR spectra: about 200 MB, downloaded
+once): the prebuilt regional files the function used to fetch were never
+published. The laboratory columns are mapped to the package's names
+(\code{clay_pct}, \code{oc_pct}, \code{cec_cmol} ...), the base
+saturation is the sum of the exchangeable bases over the CEC (at most
+100 \%), rows without a spectrum are dropped, and the region is the
+continent of the site coordinates, read from approximate continental
+boxes (rows without coordinates are kept only in \code{"global"}).
+\code{Yr} also carries \code{lat}, \code{lon}, \code{dataset},
+\code{site_id}, \code{top_cm} and \code{bottom_cm}. The downloaded
+files are kept in an \code{ossl_v1.2} folder of the cache, and the
+built subset in \code{ossl_<region>.rds}, so later calls skip both the
+network and the build. A mirror serving prebuilt subsets can still be
+used through \code{endpoint}.
+
 This function intentionally does \strong{not} fall back to the
 synthetic predictor on network failure -- a missing OSSL artefact
 is a real condition that the caller must handle, and silent

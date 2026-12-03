@@ -55,6 +55,41 @@
 }
 
 
+# v0.9.475: the physical limits of each property. A PLS or MBL model is a
+# linear map of the spectrum and can predict outside them (a clay of -4 %, a
+# base saturation of 112 %); such a value is not a soil, so every real
+# backend clips its prediction and the ends of its interval to these limits.
+# They are the limits of the quantity, not the plausibility ranges of
+# .ossl_property_ranges() (a clay of 92 % is rare but possible).
+.spectra_physical_limits <- function() {
+  list(
+    clay_pct   = c(0, 100),
+    sand_pct   = c(0, 100),
+    silt_pct   = c(0, 100),
+    cec_cmol   = c(0, Inf),
+    bs_pct     = c(0, 100),
+    ph_h2o     = c(0, 14),
+    oc_pct     = c(0, 100),
+    fe_dcb_pct = c(0, 100),
+    caco3_pct  = c(0, 100)
+  )
+}
+
+.clip_spectral_predictions <- function(out) {
+  if (is.null(out) || nrow(out) == 0L) return(out)
+  lim <- .spectra_physical_limits()
+  for (prop in intersect(unique(out$property), names(lim))) {
+    i <- which(out$property == prop)
+    lo <- lim[[prop]][1L]; hi <- lim[[prop]][2L]
+    for (col in c("value", "pi95_low", "pi95_high")) {
+      v <- out[[col]][i]
+      data.table::set(out, i = i, j = col, value = pmin(pmax(v, lo), hi))
+    }
+  }
+  out
+}
+
+
 #' Resolve the regional subset code for an OSSL query
 #'
 #' Currently a thin pass-through; reserved for future remapping (e.g.
@@ -154,6 +189,7 @@ predict_ossl_mbl <- function(X,
         NULL
       })
     if (!is.null(out)) {
+      out <- .clip_spectral_predictions(out)
       data.table::setattr(out, "backend", "resemble")
       return(out[])
     }
@@ -206,6 +242,7 @@ predict_ossl_plsr_local <- function(X,
         NULL
       })
     if (!is.null(out)) {
+      out <- .clip_spectral_predictions(out)
       data.table::setattr(out, "backend", "resemble")
       return(out[])
     }
@@ -267,7 +304,7 @@ predict_ossl_pretrained <- function(X,
         n_neighbors = NA_integer_
       )
     }
-    out <- data.table::rbindlist(rows, use.names = TRUE)
+    out <- .clip_spectral_predictions(data.table::rbindlist(rows, use.names = TRUE))
     data.table::setattr(out, "backend", "pretrained")
     return(out[])
   }
