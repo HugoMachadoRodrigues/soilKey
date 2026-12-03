@@ -266,7 +266,8 @@ workflows:
 | Lab-only (full canonical fixture)         | A              |
 | Spectra-filled (OSSL `predicted_spectra`) | B              |
 | VLM-extracted only                        | C              |
-| User-assumed                              | D              |
+| SoilGrids depth prior                     | D              |
+| User-assumed                              | E              |
 
 ## 5. Combining priors and posteriors
 

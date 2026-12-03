@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.475</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.476</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -129,7 +129,7 @@ authority order forbids it.</p>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">res</span><span class="op">$</span><span class="va">wrb</span><span class="op">$</span><span class="va">name</span>            <span class="co"># e.g. "Rhodic Ferralsol (Clayic, ...)"</span></span>
-<span><span class="va">res</span><span class="op">$</span><span class="va">wrb</span><span class="op">$</span><span class="va">evidence_grade</span>  <span class="co"># "D" -- VLM-extracted; or "C" with a prior</span></span>
+<span><span class="va">res</span><span class="op">$</span><span class="va">wrb</span><span class="op">$</span><span class="va">evidence_grade</span>  <span class="co"># "D" -- a prior, or colours read without a card</span></span>
 <span><span class="va">res</span><span class="op">$</span><span class="va">summary</span>             <span class="co"># one row per system</span></span></code></pre></div>
 <p><code>images</code> can also be a plain character vector of profile
 photos when there is no field sheet:</p>
@@ -179,18 +179,20 @@ result.</p>
 </h2>
 <p>Because every value came from a photograph or a prior, the
 classification’s evidence grade is low by construction – <code>D</code>
-where a VLM-extracted attribute was used, <code>C</code> where only a
-SoilGrids prior contributed. For a cell-by-cell view use
+where a SoilGrids prior contributed or a colour was read with confidence
+below 0.5 (a photograph without a Munsell card), <code>C</code> at best,
+for colours read from a photograph with a card and no prior. For a
+cell-by-cell view use
 <code><a href="../reference/compute_per_attribute_evidence_grade.html">compute_per_attribute_evidence_grade()</a></code>:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">grades</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/compute_per_attribute_evidence_grade.html">compute_per_attribute_evidence_grade</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">pedon</span><span class="op">)</span></span>
 <span><span class="va">grades</span>            <span class="co"># data.table(horizon_idx, attribute, grade)</span></span></code></pre></div>
 <p>The five-grade scale is: <strong>A</strong> measured,
-<strong>B</strong> spectra-predicted, <strong>C</strong> prior-inferred,
-<strong>D</strong> VLM-extracted, <strong>E</strong> user-assumed. A
-photo-only classification will never report grade A or B – and that is
-the point: the grade tells the user exactly how much trust the result
-has earned.</p>
+<strong>B</strong> spectra-predicted, <strong>C</strong> VLM-extracted,
+<strong>D</strong> prior-inferred or read by a model below confidence
+0.5, <strong>E</strong> user-assumed. A photo-only classification will
+never report grade A or B – and that is the point: the grade tells the
+user exactly how much trust the result has earned.</p>
 </div>
 <div class="section level2">
 <h2 id="when-to-use-it">When to use it<a class="anchor" aria-label="anchor" href="#when-to-use-it"></a>

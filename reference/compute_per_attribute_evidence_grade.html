@@ -13,7 +13,7 @@ source wins, mirroring PedonRecord's own authority order."><meta property="og:im
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.475</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.476</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -89,8 +89,12 @@ source wins, mirroring <code><a href="PedonRecord.html">PedonRecord</a></code>'s
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Grades: <code>A</code> measured, <code>B</code> predicted from spectra, <code>C</code>
-inferred from a spatial prior, <code>D</code> extracted by a vision-language
-model, <code>E</code> user-assumed.</p>
+extracted by a vision-language model from the profile's own description
+or photograph with confidence 0.5 or more, <code>D</code> estimated from
+somewhere else (neighbouring horizons, other soils, a spatial prior, a
+class default) or read by a model with confidence below 0.5, <code>E</code>
+user-assumed. Up to v0.9.475
+C and D were the other way round, against the authority order.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

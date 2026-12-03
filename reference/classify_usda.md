@@ -64,7 +64,7 @@ classify_usda(
   it to those attributes; a named list is passed to
   [`gapfill_within_pedon`](https://hugomachadorodrigues.github.io/soilKey/reference/gapfill_within_pedon.md).
   Filled cells carry `inferred_prior` provenance, so the evidence grade
-  drops to `"C"`. Runs on a deep copy – the caller's pedon is never
+  drops to `"D"`. Runs on a deep copy – the caller's pedon is never
   mutated.
 
 - suggest_mineralogy:

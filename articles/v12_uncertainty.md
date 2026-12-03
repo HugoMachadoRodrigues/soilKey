@@ -30,8 +30,8 @@ does two things differently:
     |-------|-------------------|---------------------------|
     | A     | measured          | 3 %                       |
     | B     | spectra-predicted | 7 %                       |
-    | C     | prior-inferred    | 10 %                      |
-    | D     | VLM-extracted     | 17 %                      |
+    | C     | VLM-extracted     | 10 %                      |
+    | D     | prior-inferred    | 17 %                      |
     | E     | user-assumed      | 30 %                      |
 
     (pH and Munsell columns get additive half-widths instead; see

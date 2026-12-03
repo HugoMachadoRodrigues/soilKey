@@ -61,6 +61,20 @@ data sovereignty matter. Pull the model first:
 Then start an Ollama server (`ollama serve`) and the chat object
 returned here will dispatch over HTTP locally.
 
+## Output length
+
+For `"anthropic"` the response is capped at `max_tokens = 32000` unless
+`params` sets another value. The Anthropic API requires a cap and
+`ellmer` supplies 4096 when none is given, too short for a whole
+profile: the JSON of a five-horizon description with its laboratory
+tables runs to about 13,000 characters, and on current Claude models the
+thinking shares the same cap. A response cut at the cap is not valid
+JSON; the extractors stop at the first such response and say so, instead
+of spending their retries on the same cut (v0.9.476). The cap is a
+ceiling, not a charge: only the tokens the model writes are billed.
+`ellmer` streams the response, so a large cap does not run into request
+timeouts.
+
 ## Examples
 
 ``` r

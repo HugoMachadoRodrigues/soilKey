@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.475</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.476</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -446,9 +446,9 @@ the supplementary list:</p>
 <code>evidence_grade</code> summarising the provenance of every
 attribute used in the classification. <strong>A</strong> means every
 value was measured; <strong>B</strong> to <strong>E</strong> mark
-spectra-predicted, prior-inferred, VLM-extracted and user-assumed
-values; <strong>NA</strong> means no horizon carries a soil property at
-all.</p>
+spectra-predicted, VLM-extracted, prior-inferred (or read by a model
+below confidence 0.5) and user-assumed values; <strong>NA</strong> means
+no horizon carries a soil property at all.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">res</span><span class="op">$</span><span class="va">evidence_grade</span></span>
 <span><span class="co">#&gt; [1] "C"</span></span></code></pre></div>

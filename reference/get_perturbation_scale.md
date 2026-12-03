@@ -17,7 +17,8 @@ get_perturbation_scale(grade = c("A", "B", "C", "D", "E"))
 - grade:
 
   One of `"A"` (measured), `"B"` (spectra-predicted), `"C"`
-  (prior-inferred), `"D"` (VLM-extracted) or `"E"` (user-assumed).
+  (VLM-extracted), `"D"` (prior-inferred, or read by a model with
+  confidence below 0.5) or `"E"` (user-assumed).
 
 ## Value
 

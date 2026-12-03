@@ -46,10 +46,10 @@ biogeographical or prior-based warnings.
 - `evidence_grade`:
 
   Character. `"A"` (measured), `"B"` (spectra-predicted), `"C"`
-  (prior-inferred), `"D"` (VLM-extracted), `"E"` (user-assumed), or
-  `NA_character_` when no horizon carries a soil property (only depths
-  and designations; since v0.9.213), so nothing in the class was
-  verified.
+  (VLM-extracted), `"D"` (prior-inferred, or read by a model below
+  confidence 0.5), `"E"` (user-assumed), or `NA_character_` when no
+  horizon carries a soil property (only depths and designations; since
+  v0.9.213), so nothing in the class was verified.
 
 - `prior_check`:
 

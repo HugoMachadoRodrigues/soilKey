@@ -5,7 +5,7 @@ its missing cells from `taxon_profiles[[<that taxon>]]` (built by
 [`build_taxon_profiles`](https://hugomachadorodrigues.github.io/soilKey/reference/build_taxon_profiles.md)).
 Non-circular: the fill is keyed on the model's own prediction, not the
 reference. Each fill is written with `source = "inferred_prior"` (grade
-C). Reachable via
+D). Reachable via
 `gapfill = list(method = "taxon", taxon_profiles = <...>)`.
 
 ## Usage

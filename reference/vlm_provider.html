@@ -15,7 +15,7 @@ any request."><meta property="og:image" content="https://hugomachadorodrigues.gi
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.475</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.476</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -127,6 +127,22 @@ Pull the model first:</p><div class="sourceCode"><pre><code>
   ollama pull gemma3:27b      # earlier generation, still solid
 </code></pre></div><p>Then start an Ollama server (<code>ollama serve</code>) and the chat
 object returned here will dispatch over HTTP locally.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="output-length">Output length<a class="anchor" aria-label="anchor" href="#output-length"></a></h2>
+
+
+<p>For <code>"anthropic"</code> the response is capped at
+<code>max_tokens = 32000</code> unless <code>params</code> sets another value.
+The Anthropic API requires a cap and <code>ellmer</code> supplies 4096 when
+none is given, too short for a whole profile: the JSON of a five-horizon
+description with its laboratory tables runs to about 13,000 characters,
+and on current Claude models the thinking shares the same cap. A response
+cut at the cap is not valid JSON; the extractors stop at the first such
+response and say so, instead of spending their retries on the same cut
+(v0.9.476). The cap is a ceiling, not a charge: only the tokens the model
+writes are billed. <code>ellmer</code> streams the response, so a large cap
+does not run into request timeouts.</p>
     </div>
 
     <div class="section level2">

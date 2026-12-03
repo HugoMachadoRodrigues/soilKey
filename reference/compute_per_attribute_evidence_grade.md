@@ -28,9 +28,12 @@ yields a zero-row table.
 
 ## Details
 
-Grades: `A` measured, `B` predicted from spectra, `C` inferred from a
-spatial prior, `D` extracted by a vision-language model, `E`
-user-assumed.
+Grades: `A` measured, `B` predicted from spectra, `C` extracted by a
+vision-language model from the profile's own description or photograph
+with confidence 0.5 or more, `D` estimated from somewhere else
+(neighbouring horizons, other soils, a spatial prior, a class default)
+or read by a model with confidence below 0.5, `E` user-assumed. Up to
+v0.9.475 C and D were the other way round, against the authority order.
 
 ## See also
 

@@ -40,7 +40,7 @@ res <- classify_from_photos(
 )
 
 res$wrb$name            # e.g. "Rhodic Ferralsol (Clayic, ...)"
-res$wrb$evidence_grade  # "D" -- VLM-extracted; or "C" with a prior
+res$wrb$evidence_grade  # "D" -- a prior, or colours read without a card
 res$summary             # one row per system
 ```
 
@@ -100,8 +100,9 @@ only want the Munsell-driven result.
 
 Because every value came from a photograph or a prior, the
 classification’s evidence grade is low by construction – `D` where a
-VLM-extracted attribute was used, `C` where only a SoilGrids prior
-contributed. For a cell-by-cell view use
+SoilGrids prior contributed or a colour was read with confidence below
+0.5 (a photograph without a Munsell card), `C` at best, for colours read
+from a photograph with a card and no prior. For a cell-by-cell view use
 [`compute_per_attribute_evidence_grade()`](https://hugomachadorodrigues.github.io/soilKey/reference/compute_per_attribute_evidence_grade.md):
 
 ``` r
@@ -111,9 +112,10 @@ grades            # data.table(horizon_idx, attribute, grade)
 ```
 
 The five-grade scale is: **A** measured, **B** spectra-predicted, **C**
-prior-inferred, **D** VLM-extracted, **E** user-assumed. A photo-only
-classification will never report grade A or B – and that is the point:
-the grade tells the user exactly how much trust the result has earned.
+VLM-extracted, **D** prior-inferred or read by a model below confidence
+0.5, **E** user-assumed. A photo-only classification will never report
+grade A or B – and that is the point: the grade tells the user exactly
+how much trust the result has earned.
 
 ## When to use it
 

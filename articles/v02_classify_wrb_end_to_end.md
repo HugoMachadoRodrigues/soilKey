@@ -281,9 +281,10 @@ soilKey:::.suppress_qualifier_siblings(
 [`classify_wrb2022()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_wrb2022.md)
 reports an `evidence_grade` summarising the provenance of every
 attribute used in the classification. **A** means every value was
-measured; **B** to **E** mark spectra-predicted, prior-inferred,
-VLM-extracted and user-assumed values; **NA** means no horizon carries a
-soil property at all.
+measured; **B** to **E** mark spectra-predicted, VLM-extracted,
+prior-inferred (or read by a model below confidence 0.5) and
+user-assumed values; **NA** means no horizon carries a soil property at
+all.
 
 ``` r
 

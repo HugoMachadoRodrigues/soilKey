@@ -56,7 +56,7 @@ classify_sibcs(
   e repassada a
   [`gapfill_within_pedon`](https://hugomachadorodrigues.github.io/soilKey/reference/gapfill_within_pedon.md).
   Celulas preenchidas recebem proveniencia `inferred_prior`, baixando o
-  grau de evidencia para `"C"`. Opera sobre copia profunda – o pedon do
+  grau de evidencia para `"D"`. Opera sobre copia profunda – o pedon do
   chamador nunca e modificado.
 
 ## Value

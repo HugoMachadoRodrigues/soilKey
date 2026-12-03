@@ -38,7 +38,7 @@ rendered prompt template lives at `inst/prompts/extract_horizons.md`.
 sch <- jsonlite::fromJSON(soilKey:::load_schema("horizon"),
                             simplifyVector = FALSE)
 length(sch$properties$horizons$items$properties)
-#> [1] 35
+#> [1] 36
 head(names(sch$properties$horizons$items$properties), 12)
 #>  [1] "top_cm"                "bottom_cm"             "designation"          
 #>  [4] "boundary_distinctness" "boundary_topography"   "munsell_moist"        

@@ -1,5 +1,91 @@
 # Changelog
 
+## soilKey 0.9.476
+
+### Vision-language extraction: model, output cap, photographs, grades
+
+Findings of the chapter “Photographs and documents” of the book *Keying
+Soils with R*, which ran two extractions against soilKey 0.9.474 (a
+field description with laboratory tables, and an NRCS profile
+photograph).
+
+- `vlm_provider("anthropic")` defaults to `claude-opus-5-5`, checked
+  against the Anthropic models endpoint. The default up to 0.9.475,
+  `claude-sonnet-4-7`, never existed: the API answered 404 and every
+  call that did not name a model failed. The OpenAI and Google defaults
+  could not be checked without keys and are unchanged; the documentation
+  now points to `ellmer::models_*()` for listing what an account can
+  reach.
+- The Anthropic provider caps a response at `max_tokens = 32000` unless
+  `params` sets another cap. `ellmer` supplies 4096 when none is given,
+  which cut the JSON of a five-horizon description with its laboratory
+  tables (about 13,000 characters; on current Claude models the thinking
+  shares the cap). A response cut at the cap now stops the extraction at
+  once, with an error of class `soilKey_vlm_truncated` that says how to
+  raise the cap; up to 0.9.475 the extractor retried the same prompt
+  under the same cap and spent all its attempts on the same cut. The cut
+  is read from the provider’s finish reason, or from the text (a JSON
+  object that ends before its last brace, a reasoning block that never
+  closes) for recorded and mock providers.
+- The horizon extraction schema and prompt carry
+  `water_dispersible_clay_pct`, the clay content dispersed in water (%
+  of the fine earth), which the Ferralsol argic exception of WRB 2022
+  reads. The prompt tells it apart from the degree of flocculation and
+  the dispersed / total clay ratio, which it must not convert.
+- Photographs: each described horizon takes the colour of the band that
+  covers the largest part of its thickness, provided the band covers at
+  least half of it. A description records the dominant (matrix) colour
+  of a horizon, the colour of the larger part of it (FAO 2006,
+  Guidelines for soil description; Schoeneberger et al. 2012, Field book
+  for describing and sampling soils); the half-thickness rule carries
+  that over to depth. The model’s confidence is multiplied by the share
+  of the horizon the band covers, and the note records the band and the
+  share. Up to 0.9.475 the match ran band by band and each band coloured
+  one horizon: in the book’s Clarion photograph, two bands over seven
+  horizons coloured the Ap and the Bw1 only; now they colour six of the
+  seven (the C2 lies below the bands). A thin band inside a thick
+  horizon no longer colours it.
+- Evidence grades follow the authority order of `PedonRecord`. Grade C
+  is now a value read by a vision-language model from the profile’s own
+  description, laboratory sheet or photograph, and D a value estimated
+  from somewhere else (neighbouring horizons, other soils, a map, a
+  class default: `inferred_prior`). Up to 0.9.475 the two were the other
+  way round, so a reading of the profile’s own record replaced an
+  estimate (it has the higher authority) and the grade went down from C
+  to D. The order is by how directly a value observes the horizon it is
+  recorded for: measured on it, predicted from its spectrum, read from
+  its record, estimated from elsewhere, assumed.
+- A model reading below confidence 0.5 is graded D with the estimates.
+  The extraction prompts tie 0.5 to the conditions of a reliable reading
+  (for a photograph, a Munsell card in frame), so below it the model
+  itself reports an estimate. Transcriptions from documents grade C (the
+  124 values of the book’s field description came back between 0.80 and
+  0.97); colours read from a photograph without a card (at most about
+  0.4) keep the D they had. The Monte-Carlo perturbation of
+  [`classify_with_uncertainty()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_with_uncertainty.md)
+  follows the cell grades, so it now perturbs a transcribed value less
+  than a prior (the C and D scales) and a low-confidence photo colour as
+  before.
+- The evidence grade counts only the provenance row that holds each
+  cell’s value. A gap filled from a prior and later measured is graded
+  by the measurement; up to 0.9.475 the replaced row still lowered the
+  whole profile.
+- A name reached past an undecided test keeps grade C at most. With the
+  prior now at D, a gap filled from a prior grades lower than a test
+  left undecided: the fill puts a value from elsewhere into the test,
+  the undecided test leaves it open and says so in `$ambiguities`.
+
+### Attribute reference
+
+- `reference_cssc_subgroup_source` and `reference_cssc_subgroup_either`,
+  written by
+  [`load_npdb_pedons()`](https://hugomachadorodrigues.github.io/soilKey/reference/load_npdb_pedons.md)
+  since 0.9.473, are now in
+  [`site_attribute_spec()`](https://hugomachadorodrigues.github.io/soilKey/reference/site_attribute_spec.md)
+  and `inst/ATTRIBUTES.md`. The test that every site property the code
+  reads is documented runs only from the sources, so `R CMD check` had
+  not caught the gap.
+
 ## soilKey 0.9.475
 
 ### Spectra: the OSSL download works again, and predictions stay in range

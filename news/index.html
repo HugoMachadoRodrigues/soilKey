@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.475</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.476</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,6 +52,27 @@
       <small>Source: <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.476" id="soilkey-09476">soilKey 0.9.476<a class="anchor" aria-label="anchor" href="#soilkey-09476"></a></h2>
+<div class="section level3">
+<h3 id="vision-language-extraction-model-output-cap-photographs-grades-0-9-476">Vision-language extraction: model, output cap, photographs, grades<a class="anchor" aria-label="anchor" href="#vision-language-extraction-model-output-cap-photographs-grades-0-9-476"></a></h3>
+<p>Findings of the chapter “Photographs and documents” of the book <em>Keying Soils with R</em>, which ran two extractions against soilKey 0.9.474 (a field description with laboratory tables, and an NRCS profile photograph).</p>
+<ul><li>
+<code>vlm_provider("anthropic")</code> defaults to <code>claude-opus-5-5</code>, checked against the Anthropic models endpoint. The default up to 0.9.475, <code>claude-sonnet-4-7</code>, never existed: the API answered 404 and every call that did not name a model failed. The OpenAI and Google defaults could not be checked without keys and are unchanged; the documentation now points to <code>ellmer::models_*()</code> for listing what an account can reach.</li>
+<li>The Anthropic provider caps a response at <code>max_tokens = 32000</code> unless <code>params</code> sets another cap. <code>ellmer</code> supplies 4096 when none is given, which cut the JSON of a five-horizon description with its laboratory tables (about 13,000 characters; on current Claude models the thinking shares the cap). A response cut at the cap now stops the extraction at once, with an error of class <code>soilKey_vlm_truncated</code> that says how to raise the cap; up to 0.9.475 the extractor retried the same prompt under the same cap and spent all its attempts on the same cut. The cut is read from the provider’s finish reason, or from the text (a JSON object that ends before its last brace, a reasoning block that never closes) for recorded and mock providers.</li>
+<li>The horizon extraction schema and prompt carry <code>water_dispersible_clay_pct</code>, the clay content dispersed in water (% of the fine earth), which the Ferralsol argic exception of WRB 2022 reads. The prompt tells it apart from the degree of flocculation and the dispersed / total clay ratio, which it must not convert.</li>
+<li>Photographs: each described horizon takes the colour of the band that covers the largest part of its thickness, provided the band covers at least half of it. A description records the dominant (matrix) colour of a horizon, the colour of the larger part of it (FAO 2006, Guidelines for soil description; Schoeneberger et al. 2012, Field book for describing and sampling soils); the half-thickness rule carries that over to depth. The model’s confidence is multiplied by the share of the horizon the band covers, and the note records the band and the share. Up to 0.9.475 the match ran band by band and each band coloured one horizon: in the book’s Clarion photograph, two bands over seven horizons coloured the Ap and the Bw1 only; now they colour six of the seven (the C2 lies below the bands). A thin band inside a thick horizon no longer colours it.</li>
+<li>Evidence grades follow the authority order of <code>PedonRecord</code>. Grade C is now a value read by a vision-language model from the profile’s own description, laboratory sheet or photograph, and D a value estimated from somewhere else (neighbouring horizons, other soils, a map, a class default: <code>inferred_prior</code>). Up to 0.9.475 the two were the other way round, so a reading of the profile’s own record replaced an estimate (it has the higher authority) and the grade went down from C to D. The order is by how directly a value observes the horizon it is recorded for: measured on it, predicted from its spectrum, read from its record, estimated from elsewhere, assumed.</li>
+<li>A model reading below confidence 0.5 is graded D with the estimates. The extraction prompts tie 0.5 to the conditions of a reliable reading (for a photograph, a Munsell card in frame), so below it the model itself reports an estimate. Transcriptions from documents grade C (the 124 values of the book’s field description came back between 0.80 and 0.97); colours read from a photograph without a card (at most about 0.4) keep the D they had. The Monte-Carlo perturbation of <code><a href="../reference/classify_with_uncertainty.html">classify_with_uncertainty()</a></code> follows the cell grades, so it now perturbs a transcribed value less than a prior (the C and D scales) and a low-confidence photo colour as before.</li>
+<li>The evidence grade counts only the provenance row that holds each cell’s value. A gap filled from a prior and later measured is graded by the measurement; up to 0.9.475 the replaced row still lowered the whole profile.</li>
+<li>A name reached past an undecided test keeps grade C at most. With the prior now at D, a gap filled from a prior grades lower than a test left undecided: the fill puts a value from elsewhere into the test, the undecided test leaves it open and says so in <code>$ambiguities</code>.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="attribute-reference-0-9-476">Attribute reference<a class="anchor" aria-label="anchor" href="#attribute-reference-0-9-476"></a></h3>
+<ul><li>
+<code>reference_cssc_subgroup_source</code> and <code>reference_cssc_subgroup_either</code>, written by <code><a href="../reference/load_npdb_pedons.html">load_npdb_pedons()</a></code> since 0.9.473, are now in <code><a href="../reference/site_attribute_spec.html">site_attribute_spec()</a></code> and <code>inst/ATTRIBUTES.md</code>. The test that every site property the code reads is documented runs only from the sources, so <code>R CMD check</code> had not caught the gap.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.475" id="soilkey-09475">soilKey 0.9.475<a class="anchor" aria-label="anchor" href="#soilkey-09475"></a></h2>
 <div class="section level3">

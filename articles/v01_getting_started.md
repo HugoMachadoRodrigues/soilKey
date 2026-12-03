@@ -350,7 +350,7 @@ ferralsol_w <- make_ferralsol_canonical()
 ferralsol_w$add_measurement(1, "clay_pct", 50, "extracted_vlm",
                               confidence = 0.7, overwrite = TRUE)
 classify_wrb2022(ferralsol_w)$evidence_grade
-#> [1] "D"
+#> [1] "C"
 ```
 
 ## 8. Interoperability with `aqp`
