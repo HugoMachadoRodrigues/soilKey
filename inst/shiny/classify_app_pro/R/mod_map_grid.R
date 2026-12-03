@@ -11,7 +11,7 @@
 #      two-horizon pseudo-pedon, and runs the DETERMINISTIC key. Unlike
 #      SoilGrids MostProbable (which predicts the class by ML), this applies
 #      the key to covariates. Needs network. Honest limitation: no
-#      morphological traits -> many Cambisol/Regosol, evidence grade C.
+#      morphological traits -> many Cambisol/Regosol, evidence grade D (prior).
 #   2. "Interpolate points" -- nearest-neighbour (Voronoi) of the Phase-2
 #      classified points across the grid. Pedon-scale, offline.
 #   3. "SoilGrids overlay" -- samples the MostProbable WRB raster on the grid

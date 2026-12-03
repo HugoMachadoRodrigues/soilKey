@@ -234,7 +234,7 @@ run_sibcs_subgrupo <- function(pedon, gg_code, rules = NULL) {
 #'        restringe aos atributos citados; uma lista nomeada e repassada a
 #'        \code{\link{gapfill_within_pedon}}. Celulas preenchidas recebem
 #'        proveniencia \code{inferred_prior}, baixando o grau de evidencia
-#'        para \code{"C"}. Opera sobre copia profunda -- o pedon do chamador
+#'        para \code{"D"}. Opera sobre copia profunda -- o pedon do chamador
 #'        nunca e modificado.
 #' @section Undecided tests:
 #' Since v0.9.444 (audit decision G1) the key follows the rule of

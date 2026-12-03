@@ -24,8 +24,10 @@ test_that("per-attribute grade reflects each cell's provenance source", {
   g <- compute_per_attribute_evidence_grade(p)
   # Use base-R subsetting so the assertion works without data.table NSE
   # being available in the test scope.
-  expect_equal(g$grade[g$horizon_idx == 1 & g$attribute == "clay_pct"], "D")
-  expect_equal(g$grade[g$horizon_idx == 2 & g$attribute == "cec_cmol"], "C")
+  # v0.9.476: extracted_vlm grades C and inferred_prior D (the other way
+  # round up to v0.9.475, against the authority order)
+  expect_equal(g$grade[g$horizon_idx == 1 & g$attribute == "clay_pct"], "C")
+  expect_equal(g$grade[g$horizon_idx == 2 & g$attribute == "cec_cmol"], "D")
   expect_equal(g$grade[g$horizon_idx == 3 & g$attribute == "ph_h2o"],   "B")
 })
 

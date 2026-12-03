@@ -38,9 +38,9 @@ hints for follow-up measurements.}
 would refine or resolve the result.}
 
     \item{\code{evidence_grade}}{Character. \code{"A"} (measured), \code{"B"}
-(spectra-predicted), \code{"C"} (prior-inferred),
-\code{"D"} (VLM-extracted), \code{"E"}
-(user-assumed), or \code{NA_character_} when no
+(spectra-predicted), \code{"C"} (VLM-extracted),
+\code{"D"} (prior-inferred, or read by a model
+below confidence 0.5), \code{"E"} (user-assumed), or \code{NA_character_} when no
 horizon carries a soil property (only depths and
 designations; since v0.9.213), so nothing in the
 class was verified.}

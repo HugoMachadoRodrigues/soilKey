@@ -59,13 +59,19 @@ test_that("evidence_grade B when an attribute is predicted_spectra", {
   expect_equal(res$evidence_grade, "C")
 })
 
-test_that("evidence_grade D when an attribute is extracted_vlm", {
+test_that("evidence_grade C when an attribute is extracted_vlm, D below 0.5", {
   skip_on_cran()
+  # v0.9.476: a model reading grades C (it was D up to v0.9.475, below the
+  # prior it outranks); a reading below confidence 0.5 grades D
   pr <- make_ferralsol_canonical()
   pr$add_measurement(1, "clay_pct", 50, "extracted_vlm",
                        confidence = 0.7, overwrite = TRUE)
   res <- classify_wrb2022(pr)
-  expect_equal(res$evidence_grade, "D")
+  expect_equal(res$evidence_grade, "C")
+  pr <- make_ferralsol_canonical()
+  pr$add_measurement(1, "clay_pct", 50, "extracted_vlm",
+                       confidence = 0.3, overwrite = TRUE)
+  expect_equal(classify_wrb2022(pr)$evidence_grade, "D")
 })
 
 test_that("on_missing = 'error' aborts when attributes are missing", {

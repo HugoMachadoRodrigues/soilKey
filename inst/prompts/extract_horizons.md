@@ -37,6 +37,10 @@ abaixo. Para cada valor numerico ou categorico extraido, forneca obrigatoriament
    prismatica, etc.).
 6. Saturacao por bases (bs_pct) e saturacao por aluminio (al_sat_pct) sao
    percentuais; nao confunda com soma de bases ou Al trocavel.
+7. Argila dispersa em agua (water_dispersible_clay_pct) e um teor de argila,
+   em % da terra fina, como clay_pct (500 g/kg = 50 %). Nao confunda com o
+   grau de floculacao nem com a relacao argila dispersa / argila total; se o
+   documento reporta so um desses, retorne `null`.
 
 ## Instructions (EN)
 
@@ -63,6 +67,10 @@ schema below. For each numeric or categorical value, you must provide:
 4. Munsell colors: split into hue / value / chroma; moist and dry separately.
 5. Structure: split into grade / size / type.
 6. Base saturation and Al saturation are percentages, not sums.
+7. Water-dispersible clay (water_dispersible_clay_pct) is a clay content,
+   % of the fine earth, like clay_pct (500 g/kg = 50 %). Do not confuse it
+   with the degree of flocculation or the dispersed / total clay ratio; if
+   the document reports only one of those, return `null`.
 
 ---
 

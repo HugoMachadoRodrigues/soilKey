@@ -118,7 +118,7 @@ run_usda_subgroup <- function(pedon, great_group_code, rules = NULL) {
 #'        character vector restricts it to those attributes; a named list is
 #'        passed to \code{\link{gapfill_within_pedon}}. Filled cells carry
 #'        \code{inferred_prior} provenance, so the evidence grade drops to
-#'        \code{"C"}. Runs on a deep copy -- the caller's pedon is never mutated.
+#'        \code{"D"}. Runs on a deep copy -- the caller's pedon is never mutated.
 #' @section Undecided tests and regimes:
 #' A test whose data are missing is undecided (NA), not failed. The key goes
 #' on past it, as the WRB key does, and records it: every taxon tested before

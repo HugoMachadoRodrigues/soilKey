@@ -53,5 +53,5 @@ test_that("default_model('auto') resolves via the picker", {
                           GEMINI_API_KEY    = ""))
   # Without an OPENAI / GOOGLE key, default_model('auto') should
   # resolve to the Anthropic default.
-  expect_equal(default_model("auto"), "claude-sonnet-4-7")
+  expect_equal(default_model("auto"), "claude-opus-5-5")
 })

@@ -614,6 +614,17 @@ attributes:
     type: "character"
     unit: "-"
     description: "NPDB order, great group and subgroup as recorded, joined by ' | '. Written by load_npdb_pedons()."
+  - name: reference_cssc_subgroup_source
+    section: "Reference classes & provenance (stored, read by no key)"
+    type: "character"
+    unit: "-"
+    allowed: ["CSSC_SBGRP", "TX_PHASE_1"]
+    description: "NPDB column the subgroup word of an NPDB profile came from (TX_PHASE_1 in the provincial historical files when CSSC_SBGRP is empty). Written by load_npdb_pedons()."
+  - name: reference_cssc_subgroup_either
+    section: "Reference classes & provenance (stored, read by no key)"
+    type: "character"
+    unit: "-"
+    description: "The two 1998 subgroups (Eutric and Dystric) an earlier-edition Turbic or Static Cryosol subgroup can be, when the record cannot say which: no subgroup is given in reference_cssc_subgroup. Written by load_npdb_pedons(), read by benchmark_npdb()."
   - name: reference_nzsc
     section: "Reference classes & provenance (stored, read by no key)"
     type: "character"

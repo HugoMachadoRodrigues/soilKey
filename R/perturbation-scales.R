@@ -17,7 +17,8 @@
 #' heavily, reflecting how little is actually known about it.
 #'
 #' @param grade One of \code{"A"} (measured), \code{"B"} (spectra-predicted),
-#'        \code{"C"} (prior-inferred), \code{"D"} (VLM-extracted) or
+#'        \code{"C"} (VLM-extracted), \code{"D"} (prior-inferred, or read by
+#'        a model with confidence below 0.5) or
 #'        \code{"E"} (user-assumed).
 #' @return A list with three elements: \code{pct} (the half-width of the
 #'        multiplicative perturbation, applied to most numeric attributes),

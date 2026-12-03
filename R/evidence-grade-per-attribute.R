@@ -11,17 +11,69 @@
 
 
 # Map a provenance source code to an evidence-grade letter.
-# A = measured, B = predicted_spectra, C = inferred_prior,
-# D = extracted_vlm, E = user_assumed.
+# A = measured, B = predicted_spectra, C = extracted_vlm,
+# D = inferred_prior, E = user_assumed.
+#
+# v0.9.476: the letters follow the authority order of PedonRecord
+# (provenance_authority()), so the value that wins a cell never carries a
+# worse grade than the one it displaced. Up to v0.9.475 inferred_prior was C
+# and extracted_vlm D while the authority order ran the other way: a value
+# read from the profile's own description replaced a value inferred from
+# other soils, and the grade went down from C to D. The order is by how
+# directly a value observes the horizon it is recorded for: measured on it
+# (A); predicted from its own spectrum by a calibrated model (B); read from
+# its own description, laboratory sheet or photograph by a vision-language
+# model (C); estimated from somewhere else -- neighbouring horizons of the
+# profile, other soils, a map, a class default (D); assumed (E). How precise
+# a value is travels separately, in the confidence of its provenance row.
 .source_to_grade <- function(source) {
   map <- c(measured          = "A",
            predicted_spectra = "B",
-           inferred_prior    = "C",
-           extracted_vlm     = "D",
+           extracted_vlm     = "C",
+           inferred_prior    = "D",
            user_assumed      = "E")
   out <- unname(map[source])
   out[is.na(out)] <- "E"
   out
+}
+
+
+# A model reading graded C must be one the model itself vouches for. The
+# extraction prompts tie confidence 0.5 to the conditions of a reliable
+# reading (for a photograph: a Munsell card or calibrated colour reference
+# in frame, even light, a clean face; inst/prompts/extract_munsell_from_photo.md),
+# so a reading below 0.5 is, by the model's own account, an estimate, and it
+# is graded D with the other estimates (v0.9.476). A transcription from a
+# description or laboratory sheet keeps C (the 124 values read from the field
+# description of the book Keying Soils with R came back at 0.80 to 0.97); a colour guessed from a photograph without a card (at most about
+# 0.4) gets D, the grade photographs had before.
+.VLM_RELIABLE_CONFIDENCE <- 0.5
+
+.provenance_grade <- function(source, confidence = NULL) {
+  g <- .source_to_grade(source)
+  if (!is.null(confidence)) {
+    conf <- suppressWarnings(as.numeric(confidence))
+    low  <- source %in% "extracted_vlm" & !is.na(conf) &
+      conf < .VLM_RELIABLE_CONFIDENCE
+    g[low] <- "D"
+  }
+  g
+}
+
+
+# The provenance row that holds the value of each (horizon, attribute) cell:
+# the most authoritative source recorded for the cell, the latest of equals.
+# A row a stronger source replaced no longer describes the value, so it does
+# not count towards the grade (v0.9.476).
+.provenance_winners <- function(prov) {
+  prov <- as.data.frame(prov, stringsAsFactors = FALSE)
+  if (nrow(prov) == 0L) return(prov)
+  auth <- provenance_authority(prov$source)
+  auth[is.na(auth)] <- 0L
+  key  <- paste(prov$horizon_idx, prov$attribute, sep = "\r")
+  o    <- order(key, auth, seq_len(nrow(prov)), method = "radix")
+  win  <- o[!duplicated(key[o], fromLast = TRUE)]
+  prov[sort(win), , drop = FALSE]
 }
 
 
@@ -33,8 +85,12 @@
 #' source wins, mirroring \code{\link{PedonRecord}}'s own authority order.
 #'
 #' Grades: \code{A} measured, \code{B} predicted from spectra, \code{C}
-#' inferred from a spatial prior, \code{D} extracted by a vision-language
-#' model, \code{E} user-assumed.
+#' extracted by a vision-language model from the profile's own description
+#' or photograph with confidence 0.5 or more, \code{D} estimated from
+#' somewhere else (neighbouring horizons, other soils, a spatial prior, a
+#' class default) or read by a model with confidence below 0.5, \code{E}
+#' user-assumed. Up to v0.9.475
+#' C and D were the other way round, against the authority order.
 #'
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @return A \code{data.table} with columns \code{horizon_idx},
@@ -59,21 +115,12 @@ compute_per_attribute_evidence_grade <- function(pedon) {
   prov <- pedon$provenance
   if (is.null(prov) || nrow(prov) == 0L) return(empty)
 
-  prov <- as.data.frame(prov, stringsAsFactors = FALSE)
-  auth <- provenance_authority(prov$source)
-  auth[is.na(auth)] <- 0L
-  key  <- paste(prov$horizon_idx, prov$attribute, sep = "\r")
-
-  rows <- lapply(split(seq_len(nrow(prov)), key), function(idx) {
-    win <- idx[which.max(auth[idx])]
-    data.frame(
-      horizon_idx = as.integer(prov$horizon_idx[win]),
-      attribute   = as.character(prov$attribute[win]),
-      grade       = .source_to_grade(prov$source[win]),
-      stringsAsFactors = FALSE
-    )
-  })
-  out <- data.table::rbindlist(rows)
+  win <- .provenance_winners(prov)
+  out <- data.table::data.table(
+    horizon_idx = as.integer(win$horizon_idx),
+    attribute   = as.character(win$attribute),
+    grade       = .provenance_grade(win$source, win$confidence)
+  )
   data.table::setorder(out, horizon_idx, attribute)
   out[]
 }

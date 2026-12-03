@@ -42,7 +42,7 @@ by linear interpolation from the profile's own measured horizons; a
 character vector restricts it to those attributes; a named list is
 passed to \code{\link{gapfill_within_pedon}}. Filled cells carry
 \code{inferred_prior} provenance, so the evidence grade drops to
-\code{"C"}. Runs on a deep copy -- the caller's pedon is never mutated.}
+\code{"D"}. Runs on a deep copy -- the caller's pedon is never mutated.}
 
 \item{suggest_mineralogy}{When deriving the family and the mineralogy
 class is undecided, suggest one from stand-ins (Kr, Ki, CEC / clay,

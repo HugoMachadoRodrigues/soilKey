@@ -54,7 +54,7 @@ colours of the mottles are not recorded by AfSP), \code{ClyMinera} into
 illitic, vermiculitic, interstratified; chloritic, sesquioxidic, allophane,
 KA/IL and gibbsite have no \code{clay_mineralogy} word and are read as not
 recorded; the value is an estimate, recorded with the provenance
-\code{inferred_prior}, so the evidence grade of a result drops to C),
+\code{inferred_prior}, so the evidence grade of a result drops to D),
 and \code{Sticknss} into \code{stickiness} (sticky as moderately sticky).
 Since v0.9.399 it reads on the site \code{Drain} into
 \code{drainage_class}, and \code{ParMat} and \code{LndForm} into

@@ -9,7 +9,7 @@
 # the soil. gapfill_within_pedon() fills those *interior* NA cells by linearly
 # interpolating each attribute from the pedon's OWN measured horizons,
 # recording every fill as an "inferred_prior" provenance entry so the evidence
-# grade honestly drops to "C".
+# grade honestly drops to "D".
 #
 # Two deliberate honesty guards:
 #   * INTERPOLATION ONLY -- a horizon's mid-depth must fall strictly between
@@ -48,7 +48,7 @@
 #' extrapolates. Each fill is written with \code{source = "inferred_prior"}, so
 #' the \code{\link{PedonRecord}} authority order keeps it from displacing a
 #' measured, spectra-predicted or VLM-extracted value, and any downstream
-#' \code{compute_evidence_grade} call reports grade \code{"C"}.
+#' \code{compute_evidence_grade} call reports grade \code{"D"}.
 #'
 #' This is the within-pedon companion to
 #' \code{\link{apply_soilgrids_depth_prior}} (which fills from an external
@@ -170,7 +170,7 @@ gapfill_within_pedon <- function(pedon,
 #   * al_sat = 100 * al / ecec;
 #   * bs     = 100 * sum(bases) / cec.
 # Each write goes through add_measurement(source = "inferred_prior") so it never
-# displaces a measured value and the evidence grade honestly drops to "C". This
+# displaces a measured value and the evidence grade honestly drops to "D". This
 # is a DATA-RECOVERY tool: the same Redape benchmark measured the al_sat closure
 # as accuracy-NEUTRAL (carater_alitico already keys on the measured V<50 branch),
 # so it is off by default like the other gap-fill methods.
@@ -343,7 +343,7 @@ build_taxon_profiles <- function(pedons, ref_field = "reference_sibcs",
 #' its missing cells from \code{taxon_profiles[[<that taxon>]]} (built by
 #' \code{\link{build_taxon_profiles}}). Non-circular: the fill is keyed on the
 #' model's own prediction, not the reference. Each fill is written with
-#' \code{source = "inferred_prior"} (grade C). Reachable via
+#' \code{source = "inferred_prior"} (grade D). Reachable via
 #' \code{gapfill = list(method = "taxon", taxon_profiles = <...>)}.
 #'
 #' @param pedon A \code{\link{PedonRecord}}.

@@ -1,4 +1,4 @@
-# soilKey -- recognised horizon attribute names (v0.9.458)
+# soilKey -- recognised horizon attribute names (v0.9.476)
 
 This is the authoritative list of the analytical and morphological attribute
 names that soilKey reads from a horizon table (CSV upload in soilKey Pro, or a
@@ -724,6 +724,8 @@ the last section are stored by the loaders and reports and read by no key.
 | `reference_cssc_great_group` | - | character | CSSC great group of an NPDB profile, matched to the classes of the key. Read by benchmark_npdb(). | - | - |
 | `reference_cssc_subgroup` | - | character | CSSC subgroup of an NPDB profile, matched to the classes of the key. Read by benchmark_npdb(). | - | - |
 | `reference_cssc_raw` | - | character | NPDB order, great group and subgroup as recorded, joined by ' \| '. Written by load_npdb_pedons(). | - | - |
+| `reference_cssc_subgroup_source` | - | character | NPDB column the subgroup word of an NPDB profile came from (TX_PHASE_1 in the provincial historical files when CSSC_SBGRP is empty). Written by load_npdb_pedons(). | `CSSC_SBGRP`, `TX_PHASE_1` | - |
+| `reference_cssc_subgroup_either` | - | character | The two 1998 subgroups (Eutric and Dystric) an earlier-edition Turbic or Static Cryosol subgroup can be, when the record cannot say which: no subgroup is given in reference_cssc_subgroup. Written by load_npdb_pedons(), read by benchmark_npdb(). | - | - |
 | `reference_nzsc` | - | character | NZSC code of an NSD profile as the surveyor recorded it (e.g. 'MOT'), recoded to the 4th edition where the 4th edition renamed the code (MIW as MIC). Written by read_nsd_pedons(). | - | - |
 | `reference_nzsc_name` | - | character | NZSC class name of an NSD profile as recorded (e.g. 'Typic Orthic Pumice Soil'). Written by read_nsd_pedons(). | - | - |
 | `reference_nzsc_order` | - | character | NZSC order code (one letter) of an NSD profile; NA for a subgroup the 4th edition withdrew and moved to other orders (BLAM). Read by benchmark_nsd(). | - | - |
@@ -820,5 +822,5 @@ the last section are stored by the loaders and reports and read by no key.
 
 ---
 
-_Generated from `inst/schemas/horizon-attributes.yaml`, `inst/schemas/site-attributes.yaml`, `horizon_column_spec()` and `.horizon_name_aliases()` in soilKey v0.9.458._
+_Generated from `inst/schemas/horizon-attributes.yaml`, `inst/schemas/site-attributes.yaml`, `horizon_column_spec()` and `.horizon_name_aliases()` in soilKey v0.9.476._
 

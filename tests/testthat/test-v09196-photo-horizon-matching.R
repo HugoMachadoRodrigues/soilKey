@@ -63,16 +63,18 @@ test_that("a band overlapping nothing is still appended", {
   expect_equal(res$horizons$top_cm[4], 150)
 })
 
-test_that("a thin band inside a thick horizon matches it", {
+test_that("a thin band inside a thick horizon does not colour it", {
   skip_on_cran()
-  # Judged against the SHORTER interval, so 30-40 sits inside 25-60 rather
-  # than failing a fraction-of-the-horizon test.
+  # v0.9.476: 30-40 covers 10 of the Bt's 35 cm. A description gives a
+  # horizon its dominant colour, the colour of the larger part of it; a band
+  # over 29 % of the horizon does not show that, so the Bt stays empty (up to
+  # v0.9.475 the band coloured it).
   pr <- .pm_pedon()
   res <- extract_munsell_from_photo(
     pr, .pm_image(),
     MockVLMProvider$new(responses = list(.pm_answer(30, 40))))
   expect_equal(nrow(res$horizons), 3L)
-  expect_false(is.na(res$horizons$munsell_hue_moist[2]))   # the Bt
+  expect_true(all(is.na(res$horizons$munsell_hue_moist)))
 })
 
 test_that("a band straddling two horizons picks the one it covers best", {

@@ -131,7 +131,7 @@ test_that("the AfSP loader reads Mottling, ClyMinera and Sticknss", {
   cmp <- pr[pr$attribute == "clay_mineralogy" & pr$horizon_idx == 1, ]
   expect_identical(cmp$source, "inferred_prior")
   expect_true(cmp$confidence < 1)
-  expect_identical(soilKey:::compute_evidence_grade(p, NULL), "C")
+  expect_identical(soilKey:::compute_evidence_grade(p, NULL), "D")  # v0.9.476: prior = D
   L2 <- L; L2$ClyMinera <- c("GI", "SM")
   h2 <- soilKey:::.afsp_to_pedon(P, L2)$horizons
   expect_identical(h2$clay_mineralogy, c("smectite", NA))

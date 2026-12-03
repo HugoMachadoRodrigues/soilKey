@@ -9,11 +9,18 @@
 
 #' Compute the provenance-aware evidence grade
 #'
-#' Returns the weakest grade present across the pedon's provenance
-#' ledger: A if every recorded provenance is \code{"measured"}, B if
-#' any \code{"predicted_spectra"}, C if any \code{"inferred_prior"}, D
-#' if any \code{"extracted_vlm"}, E if any \code{"user_assumed"}. If no
-#' provenance is recorded, defaults to A (assume measured).
+#' Returns the weakest grade among the values the pedon holds: A if every
+#' recorded provenance is \code{"measured"}, B if any
+#' \code{"predicted_spectra"}, C if any \code{"extracted_vlm"}, D if any
+#' \code{"inferred_prior"} or any \code{"extracted_vlm"} below confidence
+#' 0.5, E if any \code{"user_assumed"}. If no provenance is recorded,
+#' defaults to A (assume measured).
+#'
+#' v0.9.476: C and D swapped places so the grade follows the authority order
+#' of \code{\link{PedonRecord}} (see \code{.source_to_grade}); and only the
+#' row that holds each cell's value counts. A gap filled from a prior and
+#' later measured is graded by the measurement; up to v0.9.475 the replaced
+#' prior row still pulled the whole profile down.
 #'
 #' v0.9.213: \code{NA} when no horizon carries a soil property, only
 #' depths, designations and boundaries. Such a profile ran through every
@@ -35,12 +42,10 @@ compute_evidence_grade <- function(pedon, trace) {
   if (is.null(prov) || nrow(prov) == 0L) {
     return("A")
   }
-  sources <- unique(prov$source)
-  if ("user_assumed"      %in% sources) return("E")
-  if ("extracted_vlm"     %in% sources) return("D")
-  if ("inferred_prior"    %in% sources) return("C")
-  if ("predicted_spectra" %in% sources) return("B")
-  "A"
+  win <- .provenance_winners(prov)
+  win <- win[win$source %in% valid_provenance_sources(), , drop = FALSE]
+  if (nrow(win) == 0L) return("A")
+  max(.provenance_grade(win$source, win$confidence))
 }
 
 

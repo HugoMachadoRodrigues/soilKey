@@ -272,6 +272,16 @@
             },
             "required": ["value", "confidence"]
           },
+          "water_dispersible_clay_pct": {
+            "type": ["object", "null"],
+            "description": "Water-dispersible clay, % of the fine earth (a clay content, not a share of the total clay)",
+            "properties": {
+              "value": {"type": "number", "minimum": 0, "maximum": 100},
+              "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+              "source_quote": {"type": "string", "maxLength": 200}
+            },
+            "required": ["value", "confidence"]
+          },
           "fe_dcb_pct": {
             "type": ["object", "null"],
             "properties": {

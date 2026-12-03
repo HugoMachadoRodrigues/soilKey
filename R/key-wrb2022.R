@@ -83,7 +83,7 @@ run_wrb_key <- function(pedon, rules = NULL) {
 #'        character vector restricts it to those attributes; a named list is
 #'        passed to \code{\link{gapfill_within_pedon}}. Filled cells carry
 #'        \code{inferred_prior} provenance, so the evidence grade drops to
-#'        \code{"C"}. Runs on a deep copy -- the caller's pedon is never mutated.
+#'        \code{"D"}. Runs on a deep copy -- the caller's pedon is never mutated.
 #' @return A \code{\link{ClassificationResult}}.
 #' @examples
 #' pedon <- make_ferralsol_canonical()
@@ -106,7 +106,7 @@ classify_wrb2022 <- function(pedon,
 
   # Opt-in within-pedon gap-fill (default off => byte-identical). Operates on a
   # deep copy, so the caller's pedon is never mutated; interpolated cells carry
-  # "inferred_prior" provenance and drop the evidence grade to "C".
+  # "inferred_prior" provenance and drop the evidence grade to "D".
   pedon <- .classify_apply_gapfill(pedon, gapfill)
 
   # v0.9.474: the key reads the horizons in depth order, whatever the order in
