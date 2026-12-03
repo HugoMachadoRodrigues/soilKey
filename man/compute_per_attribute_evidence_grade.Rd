@@ -23,8 +23,12 @@ source wins, mirroring \code{\link{PedonRecord}}'s own authority order.
 }
 \details{
 Grades: \code{A} measured, \code{B} predicted from spectra, \code{C}
-inferred from a spatial prior, \code{D} extracted by a vision-language
-model, \code{E} user-assumed.
+extracted by a vision-language model from the profile's own description
+or photograph with confidence 0.5 or more, \code{D} estimated from
+somewhere else (neighbouring horizons, other soils, a spatial prior, a
+class default) or read by a model with confidence below 0.5, \code{E}
+user-assumed. Up to v0.9.475
+C and D were the other way round, against the authority order.
 }
 \examples{
 p <- make_ferralsol_canonical()

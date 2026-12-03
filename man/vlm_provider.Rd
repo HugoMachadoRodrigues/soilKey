@@ -57,6 +57,21 @@ Then start an Ollama server (\code{ollama serve}) and the chat
 object returned here will dispatch over HTTP locally.
 }
 
+\section{Output length}{
+
+For \code{"anthropic"} the response is capped at
+\code{max_tokens = 32000} unless \code{params} sets another value.
+The Anthropic API requires a cap and \code{ellmer} supplies 4096 when
+none is given, too short for a whole profile: the JSON of a five-horizon
+description with its laboratory tables runs to about 13,000 characters,
+and on current Claude models the thinking shares the same cap. A response
+cut at the cap is not valid JSON; the extractors stop at the first such
+response and say so, instead of spending their retries on the same cut
+(v0.9.476). The cap is a ceiling, not a charge: only the tokens the model
+writes are billed. \code{ellmer} streams the response, so a large cap
+does not run into request timeouts.
+}
+
 \examples{
 \dontshow{if (requireNamespace("ellmer", quietly = TRUE)) withAutoprint(\{ # examplesIf}
 \dontrun{

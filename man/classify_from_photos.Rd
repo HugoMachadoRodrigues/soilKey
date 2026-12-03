@@ -63,8 +63,10 @@ assembled \code{\link{PedonRecord}}.
 }
 \details{
 Because every value originates from a photograph or a spatial prior, the
-classification's evidence grade is low by construction (\code{D} for
-VLM-extracted attributes, \code{C} where a SoilGrids prior contributed).
+classification's evidence grade is low by construction: \code{D} where a
+SoilGrids prior contributed or a colour was read below confidence 0.5 (a
+photograph without a Munsell card), \code{C} at best, for colours read
+with confidence 0.5 or more and no prior.
 The result is a screening estimate, not a substitute for a described and
 sampled profile.
 }
@@ -76,7 +78,7 @@ res <- classify_from_photos(
   lat = -22.7, lon = -43.6, country = "BR",
   provider = ellmer::chat_anthropic())
 res$wrb$name
-res$wrb$evidence_grade   # "D" or "C"
+res$wrb$evidence_grade   # "D", or "C" with a card and no prior
 }
 }
 \seealso{

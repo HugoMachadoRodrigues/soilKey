@@ -119,7 +119,7 @@ wrb06_code_to_rsg <- function(code) {
 # allophane, a kaolinite-illite mixture and gibbsite have no clay_mineralogy
 # word and are read as not recorded. ClyMinera is an estimate (a dominant
 # clay mineral given to the layer, not a measurement of it): its provenance
-# is inferred_prior, so the evidence grade of a result drops to C.
+# is inferred_prior, so the evidence grade of a result drops to D.
 .AFSP_CLAY_MINERALOGY <- c(MO = "smectite", SM = "smectite", KA = "kaolinite", IL = "illite",
                            VE = "vermiculite", IN = "interstratified")
 .AFSP_CLAY_MINERALOGY_UNREAD <- c(CH = "chloritic", SE = "sesquioxidic", AL = "allophane",
@@ -451,7 +451,7 @@ wrb06_code_to_rsg <- function(code) {
 #' illitic, vermiculitic, interstratified; chloritic, sesquioxidic, allophane,
 #' KA/IL and gibbsite have no \code{clay_mineralogy} word and are read as not
 #' recorded; the value is an estimate, recorded with the provenance
-#' \code{inferred_prior}, so the evidence grade of a result drops to C),
+#' \code{inferred_prior}, so the evidence grade of a result drops to D),
 #' and \code{Sticknss} into \code{stickiness} (sticky as moderately sticky).
 #' Since v0.9.399 it reads on the site \code{Drain} into
 #' \code{drainage_class}, and \code{ParMat} and \code{LndForm} into

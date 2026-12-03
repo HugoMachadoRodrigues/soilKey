@@ -20,7 +20,8 @@ test_that("harmonised values are inferred, not measured", {
   g <- harmonize_to_gsm(list(make_luvisol_canonical()), verbose = FALSE)[[1]]
   expect_gt(nrow(g$provenance), 0L)
   expect_true(all(g$provenance$source == "inferred_prior"))
-  expect_identical(classify_wrb2022(g, on_missing = "silent")$evidence_grade, "C")
+  # v0.9.476: inferred_prior grades D
+  expect_identical(classify_wrb2022(g, on_missing = "silent")$evidence_grade, "D")
   # the original is untouched
   expect_identical(nrow(make_luvisol_canonical()$provenance), 0L)
 })

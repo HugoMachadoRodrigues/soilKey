@@ -79,6 +79,43 @@ strip_code_fence <- function(text) {
 }
 
 
+#' Was a response cut at the provider's output cap?
+#'
+#' Two signs, either one enough. The provider's own finish reason, when the
+#' provider keeps it (an \code{ellmer} chat object reports
+#' \code{"max_tokens"} for Anthropic, OpenAI and Gemini alike); and the text
+#' itself, for providers that do not (a recorded or mock provider): a
+#' reasoning block that never closes, or a JSON object that ends before its
+#' last brace (\code{jsonlite} reports "premature EOF").
+#'
+#' A cut response is not worth a retry. The same prompt under the same cap
+#' produces the same cut, so up to v0.9.475 an extraction that outgrew the
+#' cap spent all its attempts, and their tokens, before failing
+#' (v0.9.476).
+#'
+#' @noRd
+response_truncated <- function(provider, raw) {
+  fr <- tryCatch({
+    if (is.environment(provider) && is.function(provider$last_turn)) {
+      turn <- provider$last_turn()
+      if (is.null(turn)) NA_character_ else as.character(turn@finish_reason)
+    } else NA_character_
+  }, error = function(e) NA_character_)
+  if (length(fr) == 1L && identical(fr, "max_tokens")) return(TRUE)
+
+  if (grepl("<think>", raw, fixed = TRUE) &&
+      !grepl("</think>", raw, fixed = TRUE)) return(TRUE)
+  text <- strip_code_fence(raw)
+  first <- regexpr("[{[]", text, perl = TRUE)
+  if (first < 1L) return(FALSE)
+  msg <- tryCatch({
+    jsonlite::fromJSON(substr(text, first, nchar(text)), simplifyVector = FALSE)
+    ""
+  }, error = function(e) conditionMessage(e))
+  grepl("premature EOF", msg, fixed = TRUE)
+}
+
+
 #' Call a provider, validate JSON output, retry on failure
 #'
 #' Sends \code{prompt} to \code{provider}, parses the response as
@@ -89,6 +126,9 @@ strip_code_fence <- function(text) {
 #'
 #' On success, returns a list with the parsed JSON, the raw text, and
 #' the number of attempts taken. On terminal failure, throws.
+#' A response cut at the provider's output cap throws at once, with class
+#' \code{soilKey_vlm_truncated}, without retrying (see
+#' \code{response_truncated}).
 #'
 #' This is the single place where the VLM-call -> validate -> retry
 #' contract is implemented; every user-facing extractor delegates
@@ -145,7 +185,8 @@ validate_or_retry <- function(provider,
       }
     )
 
-    raw_text <- strip_code_fence(as_chat_text(raw_response))
+    raw_full <- as_chat_text(raw_response)
+    raw_text <- strip_code_fence(raw_full)
 
     # 1. Must be parseable JSON. If the model wrapped the object in prose,
     #    retry once on the outermost {...} before spending a whole attempt.
@@ -167,6 +208,17 @@ validate_or_retry <- function(provider,
       }
     )
     if (is.null(parsed)) {
+      if (response_truncated(provider, raw_full)) {
+        rlang::abort(c(
+          sprintf(paste0(
+            "VLM response %d was cut at the provider's output cap, so its ",
+            "JSON is incomplete. A retry under the same cap would be cut the ",
+            "same way, so none was made."), i),
+          i = paste0(
+            "Raise the cap: vlm_provider(..., params = ",
+            "ellmer::params(max_tokens = 64000)), or split the document.")
+        ), class = "soilKey_vlm_truncated")
+      }
       current_prompt <- paste0(
         prompt,
         "\n\n---\nYour previous response failed validation:\n",

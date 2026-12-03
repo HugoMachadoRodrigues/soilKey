@@ -22,20 +22,26 @@
 #' AND **structured-extraction reliability** -- the two things the
 #' soilKey extraction layer needs.
 #'
-#' Defaults (as of v0.9.11):
+#' Defaults:
 #' \itemize{
-#'   \item \code{anthropic = "claude-sonnet-4-7"} -- the strongest
-#'         Claude vision model at our 2026 cutoff for document /
-#'         photo extraction.
+#'   \item \code{anthropic = "claude-opus-5-5"} -- checked against the
+#'         Anthropic models endpoint on 2026-12-03 (v0.9.476). Up to
+#'         v0.9.475 the default was \code{"claude-sonnet-4-7"}, a model
+#'         that never existed: the API answered 404 and every call
+#'         without an explicit \code{model} failed.
 #'   \item \code{openai = "gpt-4o"} -- text + vision.
-#'   \item \code{google = "gemini-2.0-pro"} -- successor to 1.5
-#'         with longer context + better multimodal grounding.
+#'   \item \code{google = "gemini-2.0-pro"}.
 #'   \item \code{ollama = "gemma4:e4b"} -- Gemma 4 edge
 #'         multimodal (text + image; audio also). For larger
 #'         contexts use \code{"gemma4:31b"}; for cloud-only
 #'         offload via Ollama, \code{"gemma4-cloud:31b"}. Pull the
 #'         desired size first with \code{ollama pull gemma4:e4b}.
 #' }
+#'
+#' Provider catalogues change faster than package releases. List what an
+#' account can reach with \code{ellmer::models_anthropic()},
+#' \code{ellmer::models_openai()} or \code{ellmer::models_google_gemini()}
+#' and pass \code{model} explicitly when a default is retired.
 #'
 #' Users can override at any time:
 #' \preformatted{
@@ -52,7 +58,7 @@ default_model <- function(name) {
   name <- match.arg(name, c("auto", "anthropic", "openai", "google", "ollama"))
   if (identical(name, "auto")) name <- vlm_pick_provider(verbose = FALSE)
   switch(name,
-    anthropic = "claude-sonnet-4-7",
+    anthropic = "claude-opus-5-5",
     openai    = "gpt-4o",
     google    = "gemini-2.0-pro",
     ollama    = "gemma4:e4b"
@@ -97,6 +103,19 @@ default_model <- function(name) {
 #' @param ... Additional arguments forwarded to the corresponding
 #'        \code{ellmer::chat_*} constructor (e.g. \code{system_prompt},
 #'        \code{api_key}, \code{base_url}, \code{params}).
+#'
+#' @section Output length:
+#' For \code{"anthropic"} the response is capped at
+#' \code{max_tokens = 32000} unless \code{params} sets another value.
+#' The Anthropic API requires a cap and \code{ellmer} supplies 4096 when
+#' none is given, too short for a whole profile: the JSON of a five-horizon
+#' description with its laboratory tables runs to about 13,000 characters,
+#' and on current Claude models the thinking shares the same cap. A response
+#' cut at the cap is not valid JSON; the extractors stop at the first such
+#' response and say so, instead of spending their retries on the same cut
+#' (v0.9.476). The cap is a ceiling, not a charge: only the tokens the model
+#' writes are billed. \code{ellmer} streams the response, so a large cap
+#' does not run into request timeouts.
 #' @return An \code{ellmer} \code{Chat} object exposing a \code{$chat()}
 #'         method for sending prompts.
 #' @export
@@ -131,12 +150,28 @@ vlm_provider <- function(name = c("auto", "anthropic", "openai", "google", "olla
   }
   model <- model %||% default_model(name)
 
-  switch(name,
-    anthropic = ellmer::chat_anthropic(model = model, ...),
-    openai    = ellmer::chat_openai(   model = model, ...),
-    google    = ellmer::chat_google_gemini(model = model, ...),
-    ollama    = ellmer::chat_ollama(   model = model, ...)
+  dots <- list(...)
+  if (identical(name, "anthropic")) {
+    dots$params <- .vlm_anthropic_params(dots$params)
+  }
+  ctor <- switch(name,
+    anthropic = ellmer::chat_anthropic,
+    openai    = ellmer::chat_openai,
+    google    = ellmer::chat_google_gemini,
+    ollama    = ellmer::chat_ollama
   )
+  do.call(ctor, c(list(model = model), dots))
+}
+
+
+# Output cap for the Anthropic provider, see the "Output length" section of
+# vlm_provider(). A cap the caller set in `params` is kept.
+.VLM_ANTHROPIC_MAX_TOKENS <- 32000L
+
+.vlm_anthropic_params <- function(params = NULL) {
+  params <- params %||% ellmer::params()
+  if (is.null(params$max_tokens)) params$max_tokens <- .VLM_ANTHROPIC_MAX_TOKENS
+  params
 }
 
 

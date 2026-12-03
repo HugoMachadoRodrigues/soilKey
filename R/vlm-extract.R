@@ -145,6 +145,7 @@ horizon_simple_attr_map <- function() {
     al_cmol              = "al_cmol",
     caco3_pct            = "caco3_pct",
     caso4_pct            = "caso4_pct",
+    water_dispersible_clay_pct = "water_dispersible_clay_pct",
     fe_dcb_pct           = "fe_dcb_pct",
     ec_dS_m              = "ec_dS_m",
     bulk_density_g_cm3   = "bulk_density_g_cm3",
@@ -206,41 +207,8 @@ apply_horizons_extraction <- function(pedon,
     }
 
     # Munsell moist / dry: three columns each.
-    for (slot_pair in list(
-        list(slot = "munsell_moist",
-             cols = c(munsell_hue_moist    = "hue",
-                      munsell_value_moist  = "value",
-                      munsell_chroma_moist = "chroma")),
-        list(slot = "munsell_dry",
-             cols = c(munsell_hue_dry      = "hue",
-                      munsell_value_dry    = "value",
-                      munsell_chroma_dry   = "chroma"))
-    )) {
-      m <- hz[[slot_pair$slot]]
-      if (!is.null(m) && is.list(m)) {
-        conf  <- as.numeric(m$confidence %||% NA_real_)
-        quote <- as.character(m$source_quote %||% NA_character_)
-        for (col_name in names(slot_pair$cols)) {
-          field <- slot_pair$cols[[col_name]]
-          if (!is.null(m[[field]]) && !is.na(m[[field]])) {
-            val <- if (col_name == names(slot_pair$cols)[1L]) {
-                       as.character(m[[field]])
-                   } else {
-                       as.numeric(m[[field]])
-                   }
-            pedon$add_measurement(
-              idx, col_name,
-              value      = val,
-              source     = source_label,
-              confidence = conf,
-              notes      = quote,
-              overwrite  = overwrite
-            )
-            added <- added + 1L
-          }
-        }
-      }
-    }
+    added <- added + apply_munsell_slots(pedon, idx, hz, source_label,
+                                         overwrite)
 
     # Simple {value, confidence, quote} attributes.
     for (schema_key in names(attr_map)) {
@@ -269,6 +237,132 @@ apply_horizons_extraction <- function(pedon,
     }
   }
 
+  added
+}
+
+
+#' Write the Munsell colours of one extracted horizon into a pedon row
+#'
+#' Moist and dry, three columns each. \code{scale} multiplies the model's
+#' confidence and \code{note} is put before its quote; the photograph route
+#' uses both to record how much of the horizon the colour band covers.
+#' Returns the number of cells written.
+#'
+#' @noRd
+apply_munsell_slots <- function(pedon, idx, hz, source_label, overwrite,
+                                scale = 1, note = NULL) {
+  added <- 0L
+  for (slot_pair in list(
+      list(slot = "munsell_moist",
+           cols = c(munsell_hue_moist    = "hue",
+                    munsell_value_moist  = "value",
+                    munsell_chroma_moist = "chroma")),
+      list(slot = "munsell_dry",
+           cols = c(munsell_hue_dry      = "hue",
+                    munsell_value_dry    = "value",
+                    munsell_chroma_dry   = "chroma"))
+  )) {
+    m <- hz[[slot_pair$slot]]
+    if (is.null(m) || !is.list(m)) next
+    conf  <- as.numeric(m$confidence %||% NA_real_) * scale
+    quote <- as.character(m$source_quote %||% NA_character_)
+    if (!is.null(note)) {
+      quote <- if (is.na(quote)) note else paste0(note, "; ", quote)
+    }
+    for (col_name in names(slot_pair$cols)) {
+      field <- slot_pair$cols[[col_name]]
+      if (!is.null(m[[field]]) && !is.na(m[[field]])) {
+        val <- if (col_name == names(slot_pair$cols)[1L]) {
+                   as.character(m[[field]])
+               } else {
+                   as.numeric(m[[field]])
+               }
+        pedon$add_measurement(
+          idx, col_name,
+          value      = val,
+          source     = source_label,
+          confidence = conf,
+          notes      = quote,
+          overwrite  = overwrite
+        )
+        added <- added + 1L
+      }
+    }
+  }
+  added
+}
+
+
+#' Apply the colour bands read from a photograph, horizon by horizon
+#'
+#' A model reading a profile photograph returns colour bands whose depths it
+#' estimated from the image; they rarely coincide with the described
+#' horizons. Each described horizon takes the colour of the band that covers
+#' the largest part of its thickness, provided that band covers at least
+#' half of it. A description records for each horizon its dominant (matrix)
+#' colour, the colour of the larger part of the horizon (FAO 2006,
+#' Guidelines for soil description; Schoeneberger et al. 2012, Field book
+#' for describing and sampling soils); the half-thickness rule carries that
+#' definition over to depth. A horizon split between two bands with neither
+#' covering half of it has no dominant colour in the photograph and stays
+#' empty.
+#'
+#' The model's confidence is multiplied by the share of the horizon the band
+#' covers, and the note records the band and that share. Bands that touch no
+#' described horizon (below the described profile) are appended as new
+#' horizons; a pedon with no horizon depths takes every band as a horizon.
+#'
+#' Up to v0.9.475 the match ran the other way, band by band: each band
+#' coloured the one horizon it overlapped best, so a band spanning Ap, A1
+#' and A2 coloured the Ap alone and left the other two empty.
+#'
+#' @noRd
+apply_photo_bands <- function(pedon, parsed, overwrite = FALSE,
+                              source_label = "extracted_vlm") {
+  bands <- parsed$horizons
+  if (is.null(bands) || length(bands) == 0L) return(0L)
+  h <- pedon$horizons
+  usable <- if (is.null(h) || nrow(h) == 0L) logical(0) else
+    !is.na(h$top_cm) & !is.na(h$bottom_cm) & h$bottom_cm > h$top_cm
+  if (!any(usable)) {
+    return(apply_horizons_extraction(pedon, parsed, overwrite = overwrite,
+                                     source_label = source_label,
+                                     match = "overlap"))
+  }
+
+  num <- function(x) {
+    x <- suppressWarnings(as.numeric(x %||% NA_real_))
+    if (length(x) == 1L) x else NA_real_
+  }
+  btop <- vapply(bands, function(b) num(b$top_cm), numeric(1))
+  bbot <- vapply(bands, function(b) num(b$bottom_cm), numeric(1))
+  band_ok <- !is.na(btop) & !is.na(bbot) & bbot > btop
+
+  # share[i, j]: the part of horizon i's thickness that lies in band j
+  share <- matrix(0, nrow(h), length(bands))
+  for (j in which(band_ok)) {
+    ov <- pmax(0, pmin(h$bottom_cm, bbot[j]) - pmax(h$top_cm, btop[j]))
+    share[, j] <- ifelse(usable, ov / (h$bottom_cm - h$top_cm), 0)
+  }
+
+  added <- 0L
+  for (i in which(usable)) {
+    j <- which.max(share[i, ])
+    if (share[i, j] < 0.5) next
+    note <- sprintf("photo band %g-%g cm covers %d%% of the horizon",
+                    btop[j], bbot[j], as.integer(round(100 * share[i, j])))
+    added <- added + apply_munsell_slots(pedon, i, bands[[j]], source_label,
+                                         overwrite, scale = share[i, j],
+                                         note = note)
+  }
+
+  # bands below (or above) the described horizons
+  outside <- which(band_ok & colSums(share) == 0)
+  if (length(outside)) {
+    added <- added + apply_horizons_extraction(
+      pedon, list(horizons = bands[outside]), overwrite = overwrite,
+      source_label = source_label, match = "overlap")
+  }
   added
 }
 
@@ -519,14 +613,11 @@ extract_munsell_from_photo <- function(pedon,
     })
   }
 
-  # Overlap matching, not the 1 cm rule the PDF route uses: a model reading a
-  # photograph estimates boundaries from pixels and cannot know the surveyor's
-  # measured depths, so "within 1 cm on both sides" essentially never held and
-  # every extracted band was appended as a duplicate -- leaving the user's own
-  # horizons colourless beside a second, overlapping set that carried the
-  # colour.
-  added <- apply_horizons_extraction(pedon, res$data, overwrite = overwrite,
-                                     match = "overlap")
+  # Horizon by horizon, not band by band: a model reading a photograph
+  # estimates boundaries from pixels and cannot know the surveyor's measured
+  # depths, so every described horizon takes the colour of the band that
+  # covers most of it (at least half). See apply_photo_bands().
+  added <- apply_photo_bands(pedon, res$data, overwrite = overwrite)
 
   if (is.null(pedon$images)) pedon$images <- list()
   pedon$images[[length(pedon$images) + 1L]] <- list(

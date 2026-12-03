@@ -32,7 +32,7 @@ Classifies \code{pedon} with NO fill to get a provisional taxon, then fills
 its missing cells from \code{taxon_profiles[[<that taxon>]]} (built by
 \code{\link{build_taxon_profiles}}). Non-circular: the fill is keyed on the
 model's own prediction, not the reference. Each fill is written with
-\code{source = "inferred_prior"} (grade C). Reachable via
+\code{source = "inferred_prior"} (grade D). Reachable via
 \code{gapfill = list(method = "taxon", taxon_profiles = <...>)}.
 }
 \seealso{

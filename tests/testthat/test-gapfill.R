@@ -42,12 +42,12 @@ test_that("gapfill fills multiple attributes independently", {
   expect_setequal(info$attrs, c("clay_pct", "ph_h2o"))
 })
 
-test_that("interpolated cells carry inferred_prior provenance => grade C", {
+test_that("interpolated cells carry inferred_prior provenance => grade D", {
   skip_on_cran()
   p <- .gf_partial_pedon()
   gapfill_within_pedon(p, attrs = "clay_pct")
   expect_true("inferred_prior" %in% p$provenance$source)
-  expect_identical(compute_evidence_grade(p, list()), "C")
+  expect_identical(compute_evidence_grade(p, list()), "D")  # v0.9.476: prior = D
 })
 
 test_that("gapfill never overwrites a measured cell (authority order)", {
