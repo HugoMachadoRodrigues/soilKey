@@ -1,14 +1,12 @@
 # Download an OSSL subset and return an \`ossl_library\` artefact
 
-Fetches a region-filtered subset of the Open Soil Spectral Library
-(Sanderman et al. 2024) and assembles it into the \`list(Xr, Yr,
-metadata)\` shape consumed by
-[`predict_ossl_mbl`](https://hugomachadorodrigues.github.io/soilKey/reference/predict_ossl_mbl.md)
+Builds a region-filtered subset of the Vis-NIR part of the Open Soil
+Spectral Library (Sanderman et al. 2024), version 1.2, and returns it in
+the \`list(Xr, Yr, metadata)\` shape consumed by
+[`predict_ossl_mbl`](https://hugomachadorodrigues.github.io/soilKey/reference/predict_ossl_mbl.md),
+[`predict_ossl_plsr_local`](https://hugomachadorodrigues.github.io/soilKey/reference/predict_ossl_plsr_local.md)
 and
-[`predict_ossl_plsr_local`](https://hugomachadorodrigues.github.io/soilKey/reference/predict_ossl_plsr_local.md).
-The result is cached under \`tools::R_user_dir("soilKey", "cache")\` so
-subsequent calls in the same session (or future R sessions) skip the
-network.
+[`train_pls_from_ossl`](https://hugomachadorodrigues.github.io/soilKey/reference/train_pls_from_ossl.md).
 
 ## Usage
 
@@ -22,7 +20,9 @@ download_ossl_subset(
   endpoint = NULL,
   cache_dir = NULL,
   force = FALSE,
-  verbose = TRUE
+  verbose = TRUE,
+  base_url = NULL,
+  open_licence_only = TRUE
 )
 ```
 
@@ -49,9 +49,10 @@ download_ossl_subset(
 
 - endpoint:
 
-  OSSL HTTP endpoint serving the JSON manifest; overrideable via
-  `options(soilKey.ossl_endpoint = ...)` for testing or for using a
-  private mirror. The default is the public Soil Spectroscopy GG bucket.
+  Optional URL of a mirror serving prebuilt subsets, with `%s` where the
+  region goes (e.g. `"https://my.mirror/ossl_%s.rds"`); also read from
+  `options(soilKey.ossl_endpoint = ...)`. When neither is set, the
+  subset is built from the OSSL v1.2 files.
 
 - cache_dir:
 
@@ -65,6 +66,19 @@ download_ossl_subset(
 
   If `TRUE`, emits a \`cli\` summary of the fetch.
 
+- base_url:
+
+  Where the OSSL v1.2 files are served; defaults to
+  `getOption("soilKey.ossl_base_url")` or the public Soil Spectroscopy
+  for Global Good bucket.
+
+- open_licence_only:
+
+  If `TRUE` (default), keeps only the datasets released under a Creative
+  Commons licence (the LUCAS spectra, under the JRC licence agreement,
+  are left out); the subset is then cached as `ossl_<region>.rds`, and
+  as `ossl_<region>_all.rds` otherwise.
+
 ## Value
 
 A list with elements `Xr` (numeric matrix, rows = training profiles,
@@ -77,6 +91,21 @@ or
 [`predict_ossl_mbl`](https://hugomachadorodrigues.github.io/soilKey/reference/predict_ossl_mbl.md).
 
 ## Details
+
+Since 0.9.475 the subset is built from the three public files of the
+library (site, laboratory and Vis-NIR spectra: about 200 MB, downloaded
+once): the prebuilt regional files the function used to fetch were never
+published. The laboratory columns are mapped to the package's names
+(`clay_pct`, `oc_pct`, `cec_cmol` ...), the base saturation is the sum
+of the exchangeable bases over the CEC (at most 100 %), rows without a
+spectrum are dropped, and the region is the continent of the site
+coordinates, read from approximate continental boxes (rows without
+coordinates are kept only in `"global"`). `Yr` also carries `lat`,
+`lon`, `dataset`, `site_id`, `top_cm` and `bottom_cm`. The downloaded
+files are kept in an `ossl_v1.2` folder of the cache, and the built
+subset in `ossl_<region>.rds`, so later calls skip both the network and
+the build. A mirror serving prebuilt subsets can still be used through
+`endpoint`.
 
 This function intentionally does **not** fall back to the synthetic
 predictor on network failure – a missing OSSL artefact is a real
