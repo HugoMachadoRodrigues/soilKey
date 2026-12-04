@@ -230,3 +230,21 @@ test_that("a value a stronger source replaced no longer counts", {
   expect_equal(pq$horizons$clay_pct, 34)
   expect_equal(soilKey:::compute_evidence_grade(pq), "C")
 })
+
+test_that("a value written over a stronger one with overwrite = TRUE counts (v0.9.477)", {
+  skip_on_cran()
+  pr <- PedonRecord$new(site = list(id = "overwritten"),
+                        horizons = data.frame(designation = "A", top_cm = 0,
+                                              bottom_cm = 20, clay_pct = NA_real_))
+  pr$add_measurement(1, "clay_pct", 34, source = "measured")
+  # refused: a weaker source leaves the value and records no row
+  pr$add_measurement(1, "clay_pct", 30, source = "predicted_spectra")
+  expect_equal(pr$horizons$clay_pct, 34)
+  expect_equal(soilKey:::compute_evidence_grade(pr), "A")
+  # written: the prediction now holds the cell, and the grade says so
+  pr$add_measurement(1, "clay_pct", 31, source = "predicted_spectra",
+                     confidence = 0.7, overwrite = TRUE)
+  expect_equal(pr$horizons$clay_pct, 31)
+  expect_equal(soilKey:::compute_evidence_grade(pr), "B")
+  expect_equal(compute_per_attribute_evidence_grade(pr)$grade, "B")
+})
