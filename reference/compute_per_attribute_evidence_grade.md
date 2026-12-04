@@ -2,10 +2,10 @@
 
 Resolves the evidence grade of every `(horizon, attribute)` cell that
 carries a provenance entry. Where a cell has more than one entry (a
-value re-sourced over the profile's lifetime) the most authoritative
-source wins, mirroring
-[`PedonRecord`](https://hugomachadorodrigues.github.io/soilKey/reference/PedonRecord.md)'s
-own authority order.
+value re-sourced over the profile's lifetime) the last entry counts: it
+is the one whose value the cell holds, because
+`PedonRecord$add_measurement()` records an entry only when it writes the
+value.
 
 ## Usage
 
