@@ -1,5 +1,43 @@
 # Changelog
 
+## soilKey 0.9.478
+
+### SoilGrids classes and organic carbon
+
+The Maps chapter of the book found that soilKey read the SoilGrids 2.0
+maps wrongly in two places.
+
+- [`spatial_prior_soilgrids()`](https://hugomachadorodrigues.github.io/soilKey/reference/spatial_prior_soilgrids.md)
+  and
+  [`soil_classes_at_location()`](https://hugomachadorodrigues.github.io/soilKey/reference/soil_classes_at_location.md)
+  gave the wrong Reference Soil Group. The SoilGrids “MostProbable” WRB
+  layer stores codes 0 to 29 with a category table of WRB 2006 names (0
+  Acrisols, 1 Albeluvisols, …, 29 Vertisols). On that raster
+  [`terra::extract()`](https://rspatial.github.io/terra/reference/extract.html)
+  returned the labels as a factor, and its
+  [`as.numeric()`](https://rdrr.io/r/base/numeric.html) is the position
+  of the label, one more than the code, so every class moved to the next
+  group: profile BF001 of the ISRIC collection, a Plinthosol on the map,
+  came out as a Podzol. The numeric table
+  [`soilgrids_wrb_lut()`](https://hugomachadorodrigues.github.io/soilKey/reference/soilgrids_wrb_lut.md)
+  was wrong as well: it numbered the 32 groups of WRB 2022 from 1, so
+  code 0 was dropped, code 1 read as Acrisols and codes 25 to 29 one
+  group off. soilKey now reads the stored codes (`raw = TRUE`) and the
+  names in the raster’s own category table; Albeluvisols are read as
+  Retisols, the name WRB 2014 gave them. A raster without a category
+  table goes through
+  [`soilgrids_wrb_lut()`](https://hugomachadorodrigues.github.io/soilKey/reference/soilgrids_wrb_lut.md),
+  which now follows the ISRIC legend, 0 to 29. The demonstration raster
+  of the app is rebuilt on that legend.
+- [`apply_soilgrids_depth_prior()`](https://hugomachadorodrigues.github.io/soilKey/reference/apply_soilgrids_depth_prior.md)
+  wrote the organic carbon of SoilGrids, which the ISRIC REST API gives
+  in g/kg, into `oc_pct`, a percentage: ten times too high. It now reads
+  the six depth slices from the SoilGrids Cloud-Optimized GeoTIFFs
+  through
+  [`lookup_soilgrids()`](https://hugomachadorodrigues.github.io/soilKey/reference/lookup_soilgrids.md),
+  the same source as the other SoilGrids functions, and divides the
+  organic carbon by 10.
+
 ## soilKey 0.9.477
 
 ### Evidence grade of a replaced value

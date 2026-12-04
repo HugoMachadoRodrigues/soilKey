@@ -13,7 +13,7 @@ frequency as a probability distribution over RSG codes."><meta property="og:imag
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.477</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.478</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -111,9 +111,12 @@ SoilGrids integer codes through the WRB lookup table.
 
 
 <dt id="arg-lut">lut<a class="anchor" aria-label="anchor" href="#arg-lut"></a></dt>
-<dd><p>Optional named integer vector mapping raster values to
-RSG codes. Default is <code><a href="soilgrids_wrb_lut.html">soilgrids_wrb_lut</a></code>; pass
-a custom one if your raster uses different codes.</p></dd>
+<dd><p>Optional named character vector mapping raster values to
+RSG codes. When <code>NULL</code> (default), a raster with a category
+table is read through the names in that table (WRB names, with
+Albeluvisols read as Retisols, or soilKey codes), and a raster
+without one through <code><a href="soilgrids_wrb_lut.html">soilgrids_wrb_lut</a></code>. Pass a
+custom one if your raster uses other codes.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>

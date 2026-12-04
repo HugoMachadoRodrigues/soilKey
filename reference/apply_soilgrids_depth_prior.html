@@ -21,7 +21,7 @@ value."><meta property="og:image" content="https://hugomachadorodrigues.github.i
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.477</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.478</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -106,9 +106,13 @@ all SoilGrids-backed attributes: <code>clay_pct</code>, <code>sand_pct</code>,
 
 <dt id="arg-depth-profiles">depth_profiles<a class="anchor" aria-label="anchor" href="#arg-depth-profiles"></a></dt>
 <dd><p>Optional named list mapping an attribute to a
-numeric vector of six slice values (0-5 ... 100-200 cm). When
-supplied the SoilGrids network call is skipped entirely – this
-is the path the test suite and offline users take.</p></dd>
+numeric vector of six slice values (0-5 ... 100-200 cm), in the
+units of the soilKey column (<code>oc_pct</code> in percent). When
+supplied the SoilGrids network read is skipped entirely – this
+is the path offline users take. Without it the six slices are
+read from the SoilGrids 2.0 Cloud-Optimized GeoTIFFs with
+<code><a href="lookup_soilgrids.html">lookup_soilgrids</a></code>, and the organic carbon, which
+SoilGrids gives in g/kg, is divided by 10 (v0.9.478).</p></dd>
 
 
 <dt id="arg-overwrite">overwrite<a class="anchor" aria-label="anchor" href="#arg-overwrite"></a></dt>

@@ -51,10 +51,12 @@ spatial_prior_soilgrids(
 
 - lut:
 
-  Optional named integer vector mapping raster values to RSG codes.
-  Default is
-  [`soilgrids_wrb_lut`](https://hugomachadorodrigues.github.io/soilKey/reference/soilgrids_wrb_lut.md);
-  pass a custom one if your raster uses different codes.
+  Optional named character vector mapping raster values to RSG codes.
+  When `NULL` (default), a raster with a category table is read through
+  the names in that table (WRB names, with Albeluvisols read as
+  Retisols, or soilKey codes), and a raster without one through
+  [`soilgrids_wrb_lut`](https://hugomachadorodrigues.github.io/soilKey/reference/soilgrids_wrb_lut.md).
+  Pass a custom one if your raster uses other codes.
 
 - ...:
 

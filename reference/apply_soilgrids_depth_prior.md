@@ -38,9 +38,14 @@ apply_soilgrids_depth_prior(
 - depth_profiles:
 
   Optional named list mapping an attribute to a numeric vector of six
-  slice values (0-5 ... 100-200 cm). When supplied the SoilGrids network
-  call is skipped entirely – this is the path the test suite and offline
-  users take.
+  slice values (0-5 ... 100-200 cm), in the units of the soilKey column
+  (`oc_pct` in percent). When supplied the SoilGrids network read is
+  skipped entirely – this is the path offline users take. Without it the
+  six slices are read from the SoilGrids 2.0 Cloud-Optimized GeoTIFFs
+  with
+  [`lookup_soilgrids`](https://hugomachadorodrigues.github.io/soilKey/reference/lookup_soilgrids.md),
+  and the organic carbon, which SoilGrids gives in g/kg, is divided by
+  10 (v0.9.478).
 
 - overwrite:
 
