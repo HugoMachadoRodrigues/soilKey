@@ -30,7 +30,7 @@ f3 <- sin(lon * 5.1) * cos(lat * 4.3)                          # local texture
 score <- 0.32 * coast + 0.22 * band + 0.20 * f1 + 0.16 * f2 + 0.10 * f3
 
 # 10 WRB classes (codes per soilgrids_wrb_lut): FR AC LV NT CM AR GL PT PL LP
-codes <- c(FR = 10, AC = 1, LV = 18, NT = 19, CM = 6,
+codes <- c(FR = 10, AC = 0, LV = 18, NT = 19, CM = 6,
            AR = 4, GL = 12, PT = 22, PL = 21, LP = 16)
 # bin the score into the classes, then add fine-grained local swaps so a small
 # window is not monochrome (deterministic: keyed on cell index parity + fields)

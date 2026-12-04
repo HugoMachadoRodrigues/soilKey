@@ -4,8 +4,9 @@
 # ISRIC SoilGrids 2.0 publishes the dominant WRB Reference Soil Group
 # at each ~250 m pixel as a Cloud-Optimized GeoTIFF served over their
 # WCS (and via direct COG URLs on https://maps.isric.org/). The
-# canonical "MostProbable" raster maps integer codes to RSG codes
-# (e.g. 1 = AC for Acrisols, 14 = FR for Ferralsols, ...).
+# "MostProbable" raster stores integer codes 0 to 29 and carries a
+# category table that names each code with its WRB 2006 Reference Soil
+# Group (0 = Acrisols, 1 = Albeluvisols, ..., 29 = Vertisols).
 #
 # Reference URLs:
 #   https://www.isric.org/explore/soilgrids
@@ -20,13 +21,12 @@
 #   - or for testing, sets options(soilKey.test_raster = "/tmp/x.tif")
 #     and we read that.
 #
-# The raster may be either:
-#   (a) categorical with integer values that map to RSG codes via the
-#       \code{rsg_code_lut} table (preferred -- this is what SoilGrids
-#       MostProbable uses), or
-#   (b) categorical with integer values that ALREADY are interpretable
-#       as factor levels whose labels are RSG codes -- in that case we
-#       use terra::levels() / categorical raster machinery.
+# The class of each pixel is read from the raster's own category table
+# when it has one: the label of each code (a WRB name such as
+# "Plinthosols", or a two-letter soilKey code) is translated with
+# .soilgrids_wrb_name_codes(). A raster without a category table is read
+# through the numeric lookup soilgrids_wrb_lut(), which follows the
+# ISRIC legend (v0.9.478).
 # ================================================================
 
 
@@ -65,9 +65,12 @@
 #'        \code{getOption("soilKey.test_raster")}.
 #' @param n_classes_top Keep only the top N classes by frequency
 #'        (default 10). Set to \code{Inf} to keep all.
-#' @param lut Optional named integer vector mapping raster values to
-#'        RSG codes. Default is \code{\link{soilgrids_wrb_lut}}; pass
-#'        a custom one if your raster uses different codes.
+#' @param lut Optional named character vector mapping raster values to
+#'        RSG codes. When \code{NULL} (default), a raster with a category
+#'        table is read through the names in that table (WRB names, with
+#'        Albeluvisols read as Retisols, or soilKey codes), and a raster
+#'        without one through \code{\link{soilgrids_wrb_lut}}. Pass a
+#'        custom one if your raster uses other codes.
 #' @param ... Reserved for future use.
 #' @return A \code{data.table} with columns \code{rsg_code},
 #'         \code{probability}.
@@ -88,10 +91,6 @@ spatial_prior_soilgrids <- function(pedon,
     )
   }
 
-  if (is.null(lut)) {
-    lut <- if (system == "wrb2022") soilgrids_wrb_lut() else soilgrids_usda_lut()
-  }
-
   if (is.null(source_url)) {
     source_url <- getOption("soilKey.test_raster", default = NULL)
   }
@@ -106,10 +105,13 @@ spatial_prior_soilgrids <- function(pedon,
 
   buf <- soilgrids_buffer_vect(pedon, buffer_m = buffer_m)
 
-  # terra::extract on a polygon returns a data.frame with one row per
-  # pixel-polygon intersection; the value column is the layer name.
-  ex <- terra::extract(rst, buf, touches = TRUE)
-  vals <- ex[[ncol(ex)]]
+  # terra::extract on a polygon returns one row per pixel-polygon
+  # intersection. raw = TRUE keeps the stored integer codes: on a raster
+  # with a category table the default returns the labels as a factor,
+  # whose as.numeric() is the position of the label, not its code
+  # (v0.9.478).
+  ex <- terra::extract(rst, buf, touches = TRUE, raw = TRUE)
+  vals <- ex[, ncol(ex)]
   vals <- vals[!is.na(vals)]
 
   if (length(vals) == 0L) {
@@ -119,8 +121,10 @@ spatial_prior_soilgrids <- function(pedon,
     ))
   }
 
+  if (is.null(lut)) lut <- .soilgrids_lut_for(rst, system)
+
   # Translate integer raster codes to RSG codes via lut. Values that
-  # don't appear in the lut are dropped (or labelled "??") -- we drop.
+  # don't appear in the lut are dropped.
   vals_int <- as.integer(round(as.numeric(vals)))
   rsg_chr  <- unname(lut[as.character(vals_int)])
   rsg_chr  <- rsg_chr[!is.na(rsg_chr)]
@@ -195,20 +199,27 @@ utm_crs_for_point <- function(lon, lat) {
 
 #' SoilGrids -> WRB code lookup table
 #'
-#' Maps the integer raster values used by the SoilGrids 2.0
-#' "MostProbable WRB" layer to soilKey's two-letter RSG codes (the
-#' codes used in \code{inst/rules/wrb2022/key.yaml}).
+#' Maps the integer codes of the SoilGrids 2.0 "MostProbable" WRB layer
+#' to soilKey's two-letter RSG codes (the codes used in
+#' \code{inst/rules/wrb2022/key.yaml}). The layer has 30 classes, coded
+#' 0 to 29 in alphabetical order of their WRB 2006 names, as its own
+#' category table gives them. Albeluvisols, a group of WRB 2006, are read
+#' as Retisols, the name WRB 2014 gave them. WRB 2022 groups that the
+#' layer does not map (Anthrosols, Technosols, Retisols under that name)
+#' have no code.
 #'
-#' The numeric values follow the order used by ISRIC; users with a
-#' different convention can override this via the \code{lut} argument
-#' to \code{\link{spatial_prior_soilgrids}}.
+#' \code{\link{spatial_prior_soilgrids}} reads the names in a raster's
+#' category table when it has one, and uses this table only for a raster
+#' without one. Up to v0.9.477 this table numbered the 32 WRB 2022 groups
+#' from 1, so a SoilGrids code read through it fell on the wrong group.
 #'
-#' @return Named character vector: names are integer-as-character
-#'         (\code{"1"}, \code{"2"}, ...), values are RSG codes.
+#' @return Named character vector: names are the raster codes
+#'         (\code{"0"} to \code{"29"}), values the RSG codes.
 #' @export
 soilgrids_wrb_lut <- function() {
   c(
-    "1"  = "AC",  # Acrisols
+    "0"  = "AC",  # Acrisols
+    "1"  = "RT",  # Albeluvisols (WRB 2006) -> Retisols
     "2"  = "AL",  # Alisols
     "3"  = "AN",  # Andosols
     "4"  = "AR",  # Arenosols
@@ -232,18 +243,53 @@ soilgrids_wrb_lut <- function() {
     "22" = "PT",  # Plinthosols
     "23" = "PZ",  # Podzols
     "24" = "RG",  # Regosols
-    "25" = "RT",  # Retisols
-    "26" = "SC",  # Solonchaks
-    "27" = "SN",  # Solonetz
-    "28" = "ST",  # Stagnosols
-    "29" = "TC",  # Technosols
-    "30" = "UM",  # Umbrisols
-    "31" = "VR",  # Vertisols
-    "32" = "AT"   # Anthrosols
+    "25" = "SC",  # Solonchaks
+    "26" = "SN",  # Solonetz
+    "27" = "ST",  # Stagnosols
+    "28" = "UM",  # Umbrisols
+    "29" = "VR"   # Vertisols
   )
 }
 
 
+# WRB Reference Soil Group names (WRB 2006 and 2022) -> soilKey codes.
+# Albeluvisols, renamed Retisols in WRB 2014, read as RT.
+.soilgrids_wrb_name_codes <- function() {
+  c(acrisols = "AC", albeluvisols = "RT", retisols = "RT", alisols = "AL",
+    andosols = "AN", anthrosols = "AT", arenosols = "AR", calcisols = "CL",
+    cambisols = "CM", chernozems = "CH", cryosols = "CR", durisols = "DU",
+    ferralsols = "FR", fluvisols = "FL", gleysols = "GL", gypsisols = "GY",
+    histosols = "HS", kastanozems = "KS", leptosols = "LP", lixisols = "LX",
+    luvisols = "LV", nitisols = "NT", phaeozems = "PH", planosols = "PL",
+    plinthosols = "PT", podzols = "PZ", regosols = "RG", solonchaks = "SC",
+    solonetz = "SN", stagnosols = "ST", technosols = "TC", umbrisols = "UM",
+    vertisols = "VR")
+}
+
+
+# Lookup from the raster's own codes to soilKey RSG codes. A WRB raster
+# with a category table is read through the labels in that table: a WRB
+# name, or a soilKey code. A raster without one, or a USDA raster, goes
+# through the numeric table of its system.
+.soilgrids_lut_for <- function(rst, system = "wrb2022") {
+  if (system != "wrb2022") return(soilgrids_usda_lut())
+  if (!isTRUE(terra::is.factor(rst)[1L])) return(soilgrids_wrb_lut())
+  lev <- terra::levels(rst)[[1L]]
+  if (!is.data.frame(lev) || nrow(lev) == 0L || ncol(lev) < 2L)
+    return(soilgrids_wrb_lut())
+  label <- trimws(as.character(lev[[ncol(lev)]]))
+  names_tab <- .soilgrids_wrb_name_codes()
+  code <- unname(names_tab[tolower(label)])
+  as_code <- is.na(code) & toupper(label) %in% unname(names_tab)
+  code[as_code] <- toupper(label[as_code])
+  if (all(is.na(code))) {
+    rlang::warn(paste0(
+      "The raster's category table names no WRB Reference Soil Group; ",
+      "reading its codes through soilgrids_wrb_lut()."))
+    return(soilgrids_wrb_lut())
+  }
+  stats::setNames(code, as.character(lev[[1L]]))[!is.na(code)]
+}
 #' SoilGrids -> USDA Soil Order lookup table (placeholder)
 #'
 #' Reserved for the future SoilGrids USDA layer. Currently returns the

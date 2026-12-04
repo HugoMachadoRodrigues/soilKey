@@ -132,17 +132,17 @@ soil_classes_at_location <- function(lat,
     ))
   }
 
-  if (system == "wrb2022") {
-    sg_system <- "wrb2022"
-    lut       <- soilgrids_wrb_lut()
-  } else if (system == "usda") {
+  # lut = NULL lets spatial_prior_soilgrids() read the class names in
+  # the raster's category table (v0.9.478); the numeric WRB table of
+  # v0.9.477 and earlier fell one group off on SoilGrids.
+  if (system == "usda") {
     sg_system <- "usda"
     lut       <- soilgrids_usda_lut()
   } else {
     # SiBCS doesn't have a global SoilGrids layer; we use the WRB
     # raster + Schad (2023) Annex Table 1 to translate.
     sg_system <- "wrb2022"
-    lut       <- soilgrids_wrb_lut()
+    lut       <- NULL
   }
 
   dist <- tryCatch(
