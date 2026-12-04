@@ -32,9 +32,12 @@ SoilGrids integer codes through the WRB lookup table.
 \item{n_classes_top}{Keep only the top N classes by frequency
 (default 10). Set to \code{Inf} to keep all.}
 
-\item{lut}{Optional named integer vector mapping raster values to
-RSG codes. Default is \code{\link{soilgrids_wrb_lut}}; pass
-a custom one if your raster uses different codes.}
+\item{lut}{Optional named character vector mapping raster values to
+RSG codes. When \code{NULL} (default), a raster with a category
+table is read through the names in that table (WRB names, with
+Albeluvisols read as Retisols, or soilKey codes), and a raster
+without one through \code{\link{soilgrids_wrb_lut}}. Pass a
+custom one if your raster uses other codes.}
 
 \item{...}{Reserved for future use.}
 }

@@ -169,10 +169,11 @@ test_that("utm_crs_for_point picks the right southern UTM zone", {
 })
 
 
-test_that("soilgrids_wrb_lut covers all 32 RSGs", {
+test_that("soilgrids_wrb_lut follows the 30 codes of the ISRIC legend", {
   skip_on_cran()
   lut <- soilgrids_wrb_lut()
-  expect_length(lut, 32L)
+  expect_length(lut, 30L)
+  expect_identical(names(lut), as.character(0:29))
   expect_true("FR" %in% lut)
   expect_true("RG" %in% lut)
   expect_true("AC" %in% lut)

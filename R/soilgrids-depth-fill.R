@@ -40,46 +40,27 @@
   max(0, v)
 }
 
-# Query the ISRIC SoilGrids REST API for the six-slice mean profile of
-# each requested property. Returns a named list (soilKey attr -> numeric
-# vector of length 6). Network path; not exercised by the test suite.
-.soilgrids_rest_fetch <- function(lat, lon, attrs, timeout = 30) {
-  if (!requireNamespace("httr", quietly = TRUE) ||
-      !requireNamespace("jsonlite", quietly = TRUE)) {
-    rlang::abort(paste0("apply_soilgrids_depth_prior() needs 'httr' and ",
-                        "'jsonlite' for the live SoilGrids fetch; install ",
-                        "them or pass depth_profiles= explicitly."))
-  }
-  pmap   <- .soilgrids_property_map()
-  props  <- unname(pmap[attrs])
-  query  <- c(
-    list(lon = lon, lat = lat, value = "mean"),
-    stats::setNames(as.list(props), rep("property", length(props))),
-    stats::setNames(as.list(.SOILGRIDS_DEPTH_LABELS),
-                    rep("depth", length(.SOILGRIDS_DEPTH_LABELS)))
-  )
-  resp <- httr::GET("https://rest.isric.org/soilgrids/v2.0/properties/query",
-                    query = query, httr::timeout(timeout))
-  httr::stop_for_status(resp)
-  parsed <- jsonlite::fromJSON(
-    httr::content(resp, as = "text", encoding = "UTF-8"),
-    simplifyVector = FALSE)
-
-  rev_map <- stats::setNames(names(pmap), unname(pmap))
+# Read the six-slice mean profile of each requested property at one point
+# from the SoilGrids 2.0 Cloud-Optimized GeoTIFFs, through
+# lookup_soilgrids(), which returns conventional units. Returns a named
+# list (soilKey attr -> numeric vector of length 6, in the units of the
+# soilKey column). Network path; the tests mock lookup_soilgrids().
+#
+# Up to v0.9.477 this read the ISRIC REST API and wrote its organic
+# carbon, in g/kg, into oc_pct, a percentage: ten times too high.
+.soilgrids_cog_fetch <- function(lat, lon, attrs) {
+  pmap <- .soilgrids_property_map()
+  # lookup_soilgrids() unit -> soilKey column unit
+  to_column <- c(clay_pct = 1, sand_pct = 1, silt_pct = 1, ph_h2o = 1,
+                 oc_pct = 0.1,   # g/kg -> %
+                 cec_cmol = 1)
   out <- list()
-  for (layer in parsed$properties$layers %||% list()) {
-    attr_name <- rev_map[[layer$name %||% ""]]
-    if (is.null(attr_name)) next
-    d_factor <- layer$unit_measure$d_factor %||% 1
-    by_label <- stats::setNames(
-      lapply(layer$depths, function(d) d$values$mean %||% NA),
-      vapply(layer$depths, function(d) d$label %||% NA_character_,
-             character(1)))
-    vals <- vapply(.SOILGRIDS_DEPTH_LABELS, function(lbl) {
-      v <- by_label[[lbl]]
-      if (is.null(v) || is.na(v)) NA_real_ else as.numeric(v) / d_factor
+  for (a in attrs) {
+    vals <- vapply(.SOILGRIDS_DEPTH_LABELS, function(d) {
+      v <- lookup_soilgrids(c(lon, lat), property = pmap[[a]], depth = d)
+      as.numeric(v[1L])
     }, numeric(1))
-    out[[attr_name]] <- unname(vals)
+    out[[a]] <- unname(vals) * to_column[[a]]
   }
   out
 }
@@ -108,9 +89,13 @@
 #'        all SoilGrids-backed attributes: \code{clay_pct}, \code{sand_pct},
 #'        \code{silt_pct}, \code{ph_h2o}, \code{oc_pct}, \code{cec_cmol}.
 #' @param depth_profiles Optional named list mapping an attribute to a
-#'        numeric vector of six slice values (0-5 ... 100-200 cm). When
-#'        supplied the SoilGrids network call is skipped entirely -- this
-#'        is the path the test suite and offline users take.
+#'        numeric vector of six slice values (0-5 ... 100-200 cm), in the
+#'        units of the soilKey column (\code{oc_pct} in percent). When
+#'        supplied the SoilGrids network read is skipped entirely -- this
+#'        is the path offline users take. Without it the six slices are
+#'        read from the SoilGrids 2.0 Cloud-Optimized GeoTIFFs with
+#'        \code{\link{lookup_soilgrids}}, and the organic carbon, which
+#'        SoilGrids gives in g/kg, is divided by 10 (v0.9.478).
 #' @param overwrite If \code{FALSE} (default) only \code{NA} cells are
 #'        filled. If \code{TRUE}, every requested cell is overwritten
 #'        (subject to the provenance authority order).
@@ -158,7 +143,7 @@ apply_soilgrids_depth_prior <- function(pedon,
       return(invisible(pedon))
     }
     depth_profiles <- tryCatch(
-      .soilgrids_rest_fetch(lat, lon, attrs),
+      .soilgrids_cog_fetch(lat, lon, attrs),
       error = function(e) {
         rlang::warn(sprintf("SoilGrids fetch failed (%s); skipping",
                             conditionMessage(e)))
