@@ -62,18 +62,20 @@
 
 
 # The provenance row that holds the value of each (horizon, attribute) cell:
-# the most authoritative source recorded for the cell, the latest of equals.
-# A row a stronger source replaced no longer describes the value, so it does
-# not count towards the grade (v0.9.476).
+# the last row recorded for the cell. PedonRecord$add_measurement() appends a
+# row only when it writes the value -- a weaker source that it refuses leaves
+# no row -- so the last row is the one whose value the cell holds, whether a
+# stronger source replaced a weaker one or `overwrite = TRUE` put a weaker
+# source over a stronger one. A replaced row no longer describes the value and
+# does not count towards the grade (v0.9.476). v0.9.476 took the most
+# authoritative row instead, which kept the grade of a measured profile whose
+# values had been replaced by predictions (overwrite = TRUE) at A; v0.9.477
+# takes the last.
 .provenance_winners <- function(prov) {
   prov <- as.data.frame(prov, stringsAsFactors = FALSE)
   if (nrow(prov) == 0L) return(prov)
-  auth <- provenance_authority(prov$source)
-  auth[is.na(auth)] <- 0L
-  key  <- paste(prov$horizon_idx, prov$attribute, sep = "\r")
-  o    <- order(key, auth, seq_len(nrow(prov)), method = "radix")
-  win  <- o[!duplicated(key[o], fromLast = TRUE)]
-  prov[sort(win), , drop = FALSE]
+  key <- paste(prov$horizon_idx, prov$attribute, sep = "\r")
+  prov[!duplicated(key, fromLast = TRUE), , drop = FALSE]
 }
 
 
@@ -81,8 +83,10 @@
 #'
 #' Resolves the evidence grade of every \code{(horizon, attribute)} cell
 #' that carries a provenance entry. Where a cell has more than one entry
-#' (a value re-sourced over the profile's lifetime) the most authoritative
-#' source wins, mirroring \code{\link{PedonRecord}}'s own authority order.
+#' (a value re-sourced over the profile's lifetime) the last entry counts:
+#' it is the one whose value the cell holds, because
+#' \code{PedonRecord$add_measurement()} records an entry only when it writes
+#' the value.
 #'
 #' Grades: \code{A} measured, \code{B} predicted from spectra, \code{C}
 #' extracted by a vision-language model from the profile's own description

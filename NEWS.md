@@ -1,3 +1,17 @@
+# soilKey 0.9.477
+
+## Evidence grade of a replaced value
+
+* The grade of a `(horizon, attribute)` cell, and of the name, counts the
+  last provenance row of the cell: the one whose value the cell holds.
+  `PedonRecord$add_measurement()` records a row only when it writes the value,
+  so the last row is the current one whether a stronger source replaced a
+  weaker one or `overwrite = TRUE` put a weaker source over a stronger one.
+  0.9.476 took the most authoritative row instead, so a measured profile whose
+  values `predict_from_spectra(overwrite = TRUE)` had replaced kept grade A
+  instead of B. Found by the chapter on spectra of *Keying Soils with R*
+  (1 of 305 ISIS profiles).
+
 # soilKey 0.9.476
 
 ## Vision-language extraction: model, output cap, photographs, grades

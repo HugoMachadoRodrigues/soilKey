@@ -18,8 +18,10 @@ A \code{data.table} with columns \code{horizon_idx},
 \description{
 Resolves the evidence grade of every \code{(horizon, attribute)} cell
 that carries a provenance entry. Where a cell has more than one entry
-(a value re-sourced over the profile's lifetime) the most authoritative
-source wins, mirroring \code{\link{PedonRecord}}'s own authority order.
+(a value re-sourced over the profile's lifetime) the last entry counts:
+it is the one whose value the cell holds, because
+\code{PedonRecord$add_measurement()} records an entry only when it writes
+the value.
 }
 \details{
 Grades: \code{A} measured, \code{B} predicted from spectra, \code{C}
