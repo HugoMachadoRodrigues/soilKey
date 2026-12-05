@@ -140,7 +140,9 @@ lookup_mapbiomas_solos <- function(coords, raster_path, legend = NULL) {
 #'        without scaling. Default \code{FALSE} (returns the value
 #'        in conventional units).
 #' @return Numeric vector of length \code{nrow(coords)}. \code{NA}
-#'         outside the SoilGrids footprint or on network errors.
+#'         outside the SoilGrids footprint, where the pixel holds the
+#'         no-data code -32768 (also with \code{raw = TRUE}), or when
+#'         the raster cannot be opened.
 #'
 #' @examples
 #' \dontrun{
@@ -193,10 +195,28 @@ lookup_soilgrids <- function(coords,
   pts_proj <- terra::project(pts, terra::crs(r))
   vals <- as.numeric(terra::extract(r, pts_proj)[[2]])
 
-  if (isTRUE(raw)) return(vals)
+  .soilgrids_values(vals, property, raw)
+}
 
-  scale <- .soilgrids_scale(property)
-  vals * scale
+
+#' Turn SoilGrids integer pixels into values
+#'
+#' Every SoilGrids 250m property is non-negative. The integer rasters
+#' mark missing pixels with -32768, and a read that fails part way over
+#' the network can return that code instead of \code{NA}; scaled by 0.1
+#' it would become a clay content of -3276.8 \%. Negative pixels are
+#' therefore set to \code{NA} before the scale factor is applied.
+#'
+#' @param vals Numeric vector of raw pixel values.
+#' @param property SoilGrids property name.
+#' @param raw If \code{TRUE}, skip the scale factor.
+#' @return Numeric vector, \code{NA} where the pixel is missing.
+#' @noRd
+.soilgrids_values <- function(vals, property, raw = FALSE) {
+  vals <- as.numeric(vals)
+  vals[!is.finite(vals) | vals < 0] <- NA_real_
+  if (isTRUE(raw)) return(vals)
+  vals * .soilgrids_scale(property)
 }
 
 
