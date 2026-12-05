@@ -228,7 +228,7 @@
   it <- function(cls, test, q) list(class = cls, test = test, q = q)
   dom <- function(k) .min_dominant(U, k)
   clayq <- c("kaol", "hall", "smec", "illi", "verm", "allo", "okao", "gibc")
-  switch(section,
+  switch(EXPR = section,
     A = list(
       it("ferritic", .min_gt(A$fe2o3, 40), "fe2o3"),
       it("gibbsitic", .min_gt(A$gib, 40), "gib"),
