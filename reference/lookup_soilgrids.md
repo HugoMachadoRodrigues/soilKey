@@ -55,7 +55,8 @@ lookup_soilgrids(
 ## Value
 
 Numeric vector of length `nrow(coords)`. `NA` outside the SoilGrids
-footprint or on network errors.
+footprint, where the pixel holds the no-data code -32768 (also with
+`raw = TRUE`), or when the raster cannot be opened.
 
 ## Details
 

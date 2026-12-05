@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.478</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.479</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,6 +52,14 @@
       <small>Source: <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.479" id="soilkey-09479">soilKey 0.9.479<a class="anchor" aria-label="anchor" href="#soilkey-09479"></a></h2>
+<div class="section level3">
+<h3 id="soilgrids-no-data-pixels-0-9-479">SoilGrids no-data pixels<a class="anchor" aria-label="anchor" href="#soilgrids-no-data-pixels-0-9-479"></a></h3>
+<ul><li>
+<code><a href="../reference/lookup_soilgrids.html">lookup_soilgrids()</a></code> returned -3276.8 where a pixel held the SoilGrids no-data code, -32768, times the scale factor of 0.1. It happened when a read over the network failed part way: for the Maps chapter of the book a whole layer of clay contents for the ISIS profiles came back at -3276.8 %. Every SoilGrids property is non-negative, so negative pixels now come back as <code>NA</code>, also with <code>raw = TRUE</code>, before the scale factor is applied. <code><a href="../reference/apply_soilgrids_depth_prior.html">apply_soilgrids_depth_prior()</a></code>, which reads through <code><a href="../reference/lookup_soilgrids.html">lookup_soilgrids()</a></code>, no longer fills a horizon with such a value.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.478" id="soilkey-09478">soilKey 0.9.478<a class="anchor" aria-label="anchor" href="#soilkey-09478"></a></h2>
 <div class="section level3">

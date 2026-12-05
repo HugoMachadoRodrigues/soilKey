@@ -1,5 +1,22 @@
 # Changelog
 
+## soilKey 0.9.479
+
+### SoilGrids no-data pixels
+
+- [`lookup_soilgrids()`](https://hugomachadorodrigues.github.io/soilKey/reference/lookup_soilgrids.md)
+  returned -3276.8 where a pixel held the SoilGrids no-data code,
+  -32768, times the scale factor of 0.1. It happened when a read over
+  the network failed part way: for the Maps chapter of the book a whole
+  layer of clay contents for the ISIS profiles came back at -3276.8 %.
+  Every SoilGrids property is non-negative, so negative pixels now come
+  back as `NA`, also with `raw = TRUE`, before the scale factor is
+  applied.
+  [`apply_soilgrids_depth_prior()`](https://hugomachadorodrigues.github.io/soilKey/reference/apply_soilgrids_depth_prior.md),
+  which reads through
+  [`lookup_soilgrids()`](https://hugomachadorodrigues.github.io/soilKey/reference/lookup_soilgrids.md),
+  no longer fills a horizon with such a value.
+
 ## soilKey 0.9.478
 
 ### SoilGrids classes and organic carbon
