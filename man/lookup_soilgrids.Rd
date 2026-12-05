@@ -43,7 +43,9 @@ in conventional units).}
 }
 \value{
 Numeric vector of length \code{nrow(coords)}. \code{NA}
-        outside the SoilGrids footprint or on network errors.
+        outside the SoilGrids footprint, where the pixel holds the
+        no-data code -32768 (also with \code{raw = TRUE}), or when
+        the raster cannot be opened.
 }
 \description{
 Reads ISRIC SoilGrids 250m (Hengl et al. 2017, 2021) directly
