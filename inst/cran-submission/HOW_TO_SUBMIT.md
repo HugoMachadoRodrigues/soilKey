@@ -49,9 +49,10 @@ validation comes from the old `tidy` the system ships; it does not appear
 on CRAN. Any other NOTE goes in `cran-comments.md` with its reason, or is
 fixed.
 
-`--as-cran` runs the examples twice, once plainly and once with
-`--run-donttest`, so moving an example into `\donttest{}` does not shorten
-the incoming check.
+A local `--as-cran` run checks the examples twice, once plainly and once
+with `--run-donttest`. Win-builder (0.9.480) ran them once, without the
+`\donttest{}` parts, so slow examples placed there do not count in its
+check time.
 
 ## 4. Win-builder
 
@@ -64,8 +65,9 @@ curl -T soilKey_<version>.tar.gz ftp://win-builder.r-project.org/R-release/
 
 The results come by email to the maintainer, usually within the hour.
 CRAN's incoming check must finish in about 10 minutes; 0.9.403 took 479 s
-on R-devel and 527 s on R-release, most of it in "checking R code for
-possible problems". Put the times and any NOTE in `cran-comments.md`.
+on R-devel and 527 s on R-release, and 0.9.480 took 781 s on R-devel, most
+of it in "checking R code for possible problems" (407 s). That step grows
+with the amount of R code, and win-builder's times vary from run to run. Put the times and any NOTE in `cran-comments.md`.
 
 ## 5. Submit
 
