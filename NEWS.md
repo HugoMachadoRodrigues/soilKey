@@ -30,12 +30,11 @@ belongs to the 0.10.0 release.
   or the clay, and that no recorded value excludes, could make its 50 cm.
   Up to 0.9.485 this was checked only when a whole subtest was undecided.
 * Effect, measured against 0.9.480 (same code as main before this change):
-  ISIS (974 profiles) ferralic absent to undecided in 54; WRB names change
+  ISIS (974 profiles) ferralic absent to undecided in 52; WRB names change
   in 3 (Sideralic dropped, now undecided), FAO 1974 in 18 (2 decided names
   change, 2 become undecided, 14 undecided lists change), FAO 1988, USDA,
-  CST 2001 and RP 2008 none; grade A in WRB 21 to 19, FAO 1974 301 to 292,
-  USDA 33 to 32. BDsolos (7,714 records) ferralic absent to undecided in
-  150; WRB names change in 18 (Sideralic), FAO 1974 in 170 (29 decided
+  CST 2001 and RP 2008 none; grade A in WRB 21 to 19, FAO 1974 301 to 292. BDsolos (7,714 records) ferralic absent to undecided in
+  107; WRB names change in 15 (Sideralic), FAO 1974 in 170 (29 decided
   names change, 24 become undecided, 102 undecided lists change, 15
   undecided become Humic or Gelic Cambisols: the USDA umbric epipedon,
   now undecided where the BS is missing, gives way to the WRB stand-in,
