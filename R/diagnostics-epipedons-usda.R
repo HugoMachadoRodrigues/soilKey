@@ -294,10 +294,13 @@ umbric_epipedon_usda <- function(pedon,
                                                          min_pct = min_oc_pct,
                                                          candidate_layers = cand)
   # BS test inverted: pass when bs_pct < max_bs in some part.
-  bs_layers <- integer(0); bs_missing <- character(0)
+  bs_layers <- integer(0); bs_missing <- character(0); bs_undecided <- integer(0)
   for (i in cand) {
     bs <- h$bs_pct[i]
-    if (is.na(bs)) { bs_missing <- c(bs_missing, "bs_pct"); next }
+    if (is.na(bs)) {
+      bs_missing <- c(bs_missing, "bs_pct"); bs_undecided <- c(bs_undecided, i)
+      next
+    }
     if (bs < max_bs) bs_layers <- c(bs_layers, i)
   }
   bs_passed <- if (length(bs_layers) > 0L) TRUE
@@ -305,7 +308,8 @@ umbric_epipedon_usda <- function(pedon,
                           length(bs_missing) > 0L) NA
                else FALSE
   tests$base_saturation_low <- list(
-    passed = bs_passed, layers = bs_layers, missing = unique(bs_missing)
+    passed = bs_passed, layers = bs_layers, missing = unique(bs_missing),
+    undecided = bs_undecided
   )
 
   passing_so_far <- intersect(intersect(tests$color$layers,
@@ -319,18 +323,24 @@ umbric_epipedon_usda <- function(pedon,
                                                        h$sand_pct[sample_i])) == FALSE
     if (sandy) thk_threshold <- 25
   }
-  tests$thickness <- test_minimum_thickness(h, min_cm = thk_threshold,
-                                                candidate_layers = passing_so_far)
+  # v0.9.486: layers left undecided by the colour, the OC or the BS count
+  # towards the thickness as possible ones, and the epipedon is undecided
+  # (it used to be absent) when only they make it.
+  possible_so_far <- Reduce(intersect, list(.subtest_possible(tests$color),
+                                            .subtest_possible(tests$organic_carbon),
+                                            sort(unique(c(bs_layers, bs_undecided)))))
+  tests$thickness <- .test_minimum_thickness_3v(h, min_cm = thk_threshold,
+    strict = passing_so_far, possible = possible_so_far, adjoining = FALSE,
+    missing = unique(c(tests$color$missing, tests$organic_carbon$missing, bs_missing)))
   tests$structure <- test_mollic_structure(h, candidate_layers = cand)
 
-  passed <- isTRUE(tests$color$passed) &&
-              isTRUE(tests$organic_carbon$passed) &&
-              isTRUE(tests$base_saturation_low$passed) &&
-              isTRUE(tests$thickness$passed) &&
-              isTRUE(tests$structure$passed)
+  parts <- list(tests$thickness$passed, tests$structure$passed)
+  passed <- if (any(vapply(parts, isFALSE, logical(1)))) FALSE
+            else if (all(vapply(parts, isTRUE, logical(1)))) TRUE
+            else NA
   DiagnosticResult$new(
     name = "umbric_epipedon_usda", passed = passed,
-    layers = if (passed) tests$thickness$layers else integer(0),
+    layers = if (isTRUE(passed)) tests$thickness$layers else integer(0),
     evidence = c(tests, list(thickness_threshold_cm = thk_threshold,
                                   candidate_layers = cand)),
     missing = unique(c(tests$color$missing %||% character(0),

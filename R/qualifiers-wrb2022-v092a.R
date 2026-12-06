@@ -286,8 +286,10 @@ qual_protogypsic <- function(pedon) .q_presence("Protogypsic",
 #' @noRd
 qual_protovertic <- function(pedon) {
   pv <- protovertic(pedon)
+  # v0.9.486: an undecided horizon leaves the qualifier undecided.
   if (!isTRUE(pv$passed))
-    return(DiagnosticResult$new(name = "Protovertic", passed = FALSE,
+    return(DiagnosticResult$new(name = "Protovertic",
+            passed = if (is.na(pv$passed)) NA else FALSE,
             layers = integer(0), evidence = list(protovertic = pv),
             missing = pv$missing %||% character(0),
             reference = "WRB (2022) Ch 5, Protovertic"))

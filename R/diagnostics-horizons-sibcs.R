@@ -1031,22 +1031,36 @@ B_latossolico <- function(pedon, min_thickness = 50,
   passed <- length(layers) > 0L
   missing <- unique(c(tests$texture$missing, tests$cec_per_clay$missing,
                       tests$thickness$missing))
-  if (length(layers) == 0L &&
-        (is.na(tests$texture$passed) || is.na(tests$cec_per_clay$passed)) &&
-        length(missing) > 0L) {
+  if (length(layers) == 0L) {
     # v0.9.444 (G1, G2): undecided only where the B layers that lack the
     # CEC or the clay could make the 50 cm with the layers that pass. Up to
     # 0.9.443 a CEC missing in any layer, an A or a C included, left the
     # horizon undecided in a profile described with no B at all, which left
     # its Neossolos step undecided once that step became three-valued.
+    # v0.9.486: the check runs whenever no layer set makes the 50 cm, not
+    # only when a whole subtest is undecided. A B layer counts as a gap when
+    # it lacks the CEC or the clay and no known value already excludes it
+    # (a texture or CEC per clay that fails).
+    whole_na <- (is.na(tests$texture$passed) || is.na(tests$cec_per_clay$passed)) &&
+      length(missing) > 0L
     b_rows <- which(is.na(dm) | !nzchar(dm) | grepl("^B", dm))
+    tex_possible <- union(.subtest_possible(tests$texture), tex_layers)
     gaps <- setdiff(b_rows[is.na(h$cec_cmol[b_rows]) | is.na(h$clay_pct[b_rows])],
                     excluded)
+    gaps <- intersect(gaps, intersect(tex_possible,
+                                      .subtest_possible(tests$cec_per_clay)))
     could <- length(gaps) > 0L && isTRUE(test_minimum_thickness(
       h, min_cm = min_thickness, candidate_layers = sort(unique(c(cand, gaps))),
       adjoining = TRUE)$passed)
-    passed <- if (could) NA else FALSE
-    if (!could) missing <- character(0)
+    if (could) {
+      passed <- NA
+      missing <- unique(c(missing,
+                          if (anyNA(h$cec_cmol[gaps])) "cec_cmol",
+                          if (anyNA(h$clay_pct[gaps])) "clay_pct"))
+    } else if (whole_na) {
+      passed <- FALSE
+      missing <- character(0)
+    }
   }
 
   evidence <- c(tests, list(
