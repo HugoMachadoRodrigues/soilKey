@@ -19,3 +19,16 @@ test_that("a frozen Cf or Of horizon still counts", {
     soilKey:::.frozen_designation_pattern(list()), ignore_case = FALSE)
   expect_equal(d$layers, c(1L, 3L, 5L))
 })
+
+test_that("in a profile from Brazil, f marks plinthite, not a frozen layer", {
+  p <- make_latossolo_canonical()
+  p$site$country <- "BR"
+  p$horizons$designation[nrow(p$horizons)] <- "Bf"
+  d <- soilKey:::test_designation_pattern(p$horizons,
+    soilKey:::.frozen_designation_pattern(p$site), ignore_case = FALSE)
+  expect_length(d$layers, 0L)
+  p$horizons$designation[nrow(p$horizons)] <- "permafrost"
+  d <- soilKey:::test_designation_pattern(p$horizons,
+    soilKey:::.frozen_designation_pattern(p$site), ignore_case = FALSE)
+  expect_length(d$layers, 1L)
+})

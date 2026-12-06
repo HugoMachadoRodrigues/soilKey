@@ -8,6 +8,10 @@
   keyed to a Haplic Cryosol. It now keys past the Cryosols. "Permafrost"
   written in a designation still counts in any case. The other keys read the
   pattern with its case already.
+* In a profile from Brazil (`site$country` "BR"), f marks plinthic
+  material, as in Bf, Btf and Cf, and only "permafrost" written in a
+  designation marks a frozen layer. Nine BDsolos profiles keyed to Cryosols
+  in WRB 2022 on their plinthic f.
 
 # soilKey 0.9.484
 

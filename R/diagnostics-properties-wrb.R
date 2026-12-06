@@ -705,6 +705,12 @@ retic_properties <- function(pedon, pattern = "glossic|retic|albeluvic") {
 # (U+22A5, or U+F05E in the Symbol font), its f being ferruginated (ELf).
 .frozen_designation_pattern <- function(site) {
   ds <- tolower(trimws(as.character((site %||% list())$designation_system %||% NA)[1L]))
+  # v0.9.488: in the Brazilian notation f marks plinthic material (Bf, Btf,
+  # Cf), and Brazil has no permafrost, so a profile from Brazil is frozen
+  # only where "permafrost" is written (BDsolos profiles keyed as Cryosols).
+  ctry <- toupper(trimws(as.character((site %||% list())$country %||% "")[1L]))
+  if (!is.na(ctry) && ctry %in% c("BR", "BRA", "BRAZIL", "BRASIL"))
+    return("[Pp][Ee][Rr][Mm][Aa]")
   if (is.na(ds) || !nzchar(ds)) return("^[A-Z][a-z]*f($|[0-9])|^Cf|[Pp][Ee][Rr][Mm][Aa]")
   if (ds %in% c("cssc", "cssc3", "canadian", "canada")) return("^[IVX]*[A-Z]+[a-z]*z|[Pp][Ee][Rr][Mm][Aa]")
   if (.kidpr_is_declared(ds)) return("\u22a5|\uf05e|[Pp][Ee][Rr][Mm][Aa]")
