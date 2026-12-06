@@ -6,6 +6,9 @@
 * The example of `classify_with_uncertainty()` sets `sensitivity = FALSE`:
   the ranking of the attributes took 7 of its 7.5 seconds, and the
   example shows the posterior. A comment says what the default adds.
+* The status note at the foot of the README, last written for 0.9.186,
+  gives the CRAN version (0.9.403), the seventeen systems, the last local
+  check and the GitHub checks, and points to NEWS-archive.md.
 * No code change.
 
 # soilKey 0.9.482
