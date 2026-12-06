@@ -325,6 +325,9 @@ res_wrb$trace
 #> $AT$evidence[[1]]$evidence$designation$anthric_designation$notes
 #> [1] NA
 #> 
+#> $AT$evidence[[1]]$evidence$designation$anthric_designation$undecided
+#> integer(0)
+#> 
 #> 
 #> 
 #> $AT$evidence[[1]]$evidence$property_based
@@ -343,6 +346,9 @@ res_wrb$trace
 #> 
 #> $AT$evidence[[1]]$evidence$property_based$anthric_props$notes
 #> [1] NA
+#> 
+#> $AT$evidence[[1]]$evidence$property_based$anthric_props$undecided
+#> integer(0)
 #> 
 #> 
 #> 
@@ -427,6 +433,9 @@ res_wrb$trace
 #> $TC$evidence[[1]]$evidence$artefacts$artefacts$notes
 #> [1] NA
 #> 
+#> $TC$evidence[[1]]$evidence$artefacts$artefacts$undecided
+#> integer(0)
+#> 
 #> 
 #> 
 #> $TC$evidence[[1]]$evidence$geomembrane
@@ -446,6 +455,9 @@ res_wrb$trace
 #> $TC$evidence[[1]]$evidence$geomembrane$geomembrane$notes
 #> [1] NA
 #> 
+#> $TC$evidence[[1]]$evidence$geomembrane$geomembrane$undecided
+#> integer(0)
+#> 
 #> 
 #> 
 #> $TC$evidence[[1]]$evidence$hardmaterial
@@ -464,6 +476,9 @@ res_wrb$trace
 #> 
 #> $TC$evidence[[1]]$evidence$hardmaterial$hardmaterial$notes
 #> [1] NA
+#> 
+#> $TC$evidence[[1]]$evidence$hardmaterial$hardmaterial$undecided
+#> integer(0)
 #> 
 #> 
 #> 
@@ -649,6 +664,9 @@ res_wrb$trace
 #> $LP$evidence[[1]]$evidence$designation$rock_designation$notes
 #> [1] NA
 #> 
+#> $LP$evidence[[1]]$evidence$designation$rock_designation$undecided
+#> integer(0)
+#> 
 #> 
 #> $LP$evidence[[1]]$evidence$designation$shallow
 #> $LP$evidence[[1]]$evidence$designation$shallow$passed
@@ -665,6 +683,9 @@ res_wrb$trace
 #> 
 #> $LP$evidence[[1]]$evidence$designation$shallow$notes
 #> [1] NA
+#> 
+#> $LP$evidence[[1]]$evidence$designation$shallow$undecided
+#> integer(0)
 #> 
 #> 
 #> 
@@ -684,6 +705,9 @@ res_wrb$trace
 #> 
 #> $LP$evidence[[1]]$evidence$coarse_fragments$coarse_at_surface$notes
 #> [1] NA
+#> 
+#> $LP$evidence[[1]]$evidence$coarse_fragments$coarse_at_surface$undecided
+#> integer(0)
 #> 
 #> 
 #> 
@@ -897,22 +921,112 @@ res_wrb$trace
 #> $SC$evidence[[1]]$evidence$ec$notes
 #> [1] NA
 #> 
+#> $SC$evidence[[1]]$evidence$ec$undecided
+#> [1] 1 2 3 4
+#> 
 #> 
 #> $SC$evidence[[1]]$evidence$thickness
 #> $SC$evidence[[1]]$evidence$thickness$passed
-#> [1] FALSE
+#> [1] NA
 #> 
 #> $SC$evidence[[1]]$evidence$thickness$layers
 #> integer(0)
 #> 
 #> $SC$evidence[[1]]$evidence$thickness$missing
-#> character(0)
+#> [1] "ec_dS_m"
 #> 
 #> $SC$evidence[[1]]$evidence$thickness$details
+#> $SC$evidence[[1]]$evidence$thickness$details$decided
 #> NULL
+#> 
+#> $SC$evidence[[1]]$evidence$thickness$details$with_undecided
+#> $SC$evidence[[1]]$evidence$thickness$details$with_undecided$`1`
+#> $SC$evidence[[1]]$evidence$thickness$details$with_undecided$`1`$idx
+#> [1] 1
+#> 
+#> $SC$evidence[[1]]$evidence$thickness$details$with_undecided$`1`$top
+#> [1] 0
+#> 
+#> $SC$evidence[[1]]$evidence$thickness$details$with_undecided$`1`$bottom
+#> [1] 15
+#> 
+#> $SC$evidence[[1]]$evidence$thickness$details$with_undecided$`1`$thickness
+#> [1] 15
+#> 
+#> $SC$evidence[[1]]$evidence$thickness$details$with_undecided$`1`$threshold
+#> [1] 15
+#> 
+#> $SC$evidence[[1]]$evidence$thickness$details$with_undecided$`1`$passed
+#> [1] TRUE
+#> 
+#> 
+#> $SC$evidence[[1]]$evidence$thickness$details$with_undecided$`2`
+#> $SC$evidence[[1]]$evidence$thickness$details$with_undecided$`2`$idx
+#> [1] 2
+#> 
+#> $SC$evidence[[1]]$evidence$thickness$details$with_undecided$`2`$top
+#> [1] 15
+#> 
+#> $SC$evidence[[1]]$evidence$thickness$details$with_undecided$`2`$bottom
+#> [1] 65
+#> 
+#> $SC$evidence[[1]]$evidence$thickness$details$with_undecided$`2`$thickness
+#> [1] 50
+#> 
+#> $SC$evidence[[1]]$evidence$thickness$details$with_undecided$`2`$threshold
+#> [1] 15
+#> 
+#> $SC$evidence[[1]]$evidence$thickness$details$with_undecided$`2`$passed
+#> [1] TRUE
+#> 
+#> 
+#> $SC$evidence[[1]]$evidence$thickness$details$with_undecided$`3`
+#> $SC$evidence[[1]]$evidence$thickness$details$with_undecided$`3`$idx
+#> [1] 3
+#> 
+#> $SC$evidence[[1]]$evidence$thickness$details$with_undecided$`3`$top
+#> [1] 65
+#> 
+#> $SC$evidence[[1]]$evidence$thickness$details$with_undecided$`3`$bottom
+#> [1] 130
+#> 
+#> $SC$evidence[[1]]$evidence$thickness$details$with_undecided$`3`$thickness
+#> [1] 65
+#> 
+#> $SC$evidence[[1]]$evidence$thickness$details$with_undecided$`3`$threshold
+#> [1] 15
+#> 
+#> $SC$evidence[[1]]$evidence$thickness$details$with_undecided$`3`$passed
+#> [1] TRUE
+#> 
+#> 
+#> $SC$evidence[[1]]$evidence$thickness$details$with_undecided$`4`
+#> $SC$evidence[[1]]$evidence$thickness$details$with_undecided$`4`$idx
+#> [1] 4
+#> 
+#> $SC$evidence[[1]]$evidence$thickness$details$with_undecided$`4`$top
+#> [1] 130
+#> 
+#> $SC$evidence[[1]]$evidence$thickness$details$with_undecided$`4`$bottom
+#> [1] 200
+#> 
+#> $SC$evidence[[1]]$evidence$thickness$details$with_undecided$`4`$thickness
+#> [1] 70
+#> 
+#> $SC$evidence[[1]]$evidence$thickness$details$with_undecided$`4`$threshold
+#> [1] 15
+#> 
+#> $SC$evidence[[1]]$evidence$thickness$details$with_undecided$`4`$passed
+#> [1] TRUE
+#> 
+#> 
+#> 
 #> 
 #> $SC$evidence[[1]]$evidence$thickness$notes
 #> [1] NA
+#> 
+#> $SC$evidence[[1]]$evidence$thickness$undecided
+#> [1] 1 2 3 4
 #> 
 #> 
 #> $SC$evidence[[1]]$evidence$product
@@ -930,6 +1044,9 @@ res_wrb$trace
 #> 
 #> $SC$evidence[[1]]$evidence$product$notes
 #> [1] NA
+#> 
+#> $SC$evidence[[1]]$evidence$product$undecided
+#> integer(0)
 #> 
 #> 
 #> 
@@ -1279,6 +1396,9 @@ res_wrb$trace
 #> $PZ$evidence[[1]]$evidence$alfe_oxalate$notes
 #> [1] NA
 #> 
+#> $PZ$evidence[[1]]$evidence$alfe_oxalate$undecided
+#> integer(0)
+#> 
 #> 
 #> $PZ$evidence[[1]]$evidence$ph
 #> $PZ$evidence[[1]]$evidence$ph$passed
@@ -1295,6 +1415,9 @@ res_wrb$trace
 #> 
 #> $PZ$evidence[[1]]$evidence$ph$notes
 #> [1] NA
+#> 
+#> $PZ$evidence[[1]]$evidence$ph$undecided
+#> integer(0)
 #> 
 #> 
 #> $PZ$evidence[[1]]$evidence$illuvial_signature
@@ -1318,6 +1441,9 @@ res_wrb$trace
 #> $PZ$evidence[[1]]$evidence$illuvial_signature$notes
 #> [1] NA
 #> 
+#> $PZ$evidence[[1]]$evidence$illuvial_signature$undecided
+#> integer(0)
+#> 
 #> 
 #> $PZ$evidence[[1]]$evidence$thickness
 #> $PZ$evidence[[1]]$evidence$thickness$passed
@@ -1334,6 +1460,9 @@ res_wrb$trace
 #> 
 #> $PZ$evidence[[1]]$evidence$thickness$notes
 #> [1] NA
+#> 
+#> $PZ$evidence[[1]]$evidence$thickness$undecided
+#> integer(0)
 #> 
 #> 
 #> 
