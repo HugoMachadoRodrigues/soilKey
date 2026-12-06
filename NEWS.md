@@ -2,7 +2,11 @@
 
 * NEWS.md now starts at 0.9.403, the version on CRAN. The entries of 0.9.259
   to 0.9.402 move to NEWS-archive.md, which holds the whole history before
-  0.9.403 and stays out of the package tarball. No code change.
+  0.9.403 and stays out of the package tarball.
+* The example of `classify_with_uncertainty()` sets `sensitivity = FALSE`:
+  the ranking of the attributes took 7 of its 7.5 seconds, and the
+  example shows the posterior. A comment says what the default adds.
+* No code change.
 
 # soilKey 0.9.482
 
