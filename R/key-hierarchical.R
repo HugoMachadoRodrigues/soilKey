@@ -205,6 +205,9 @@ classify_hierarchical <- function(system, pedon, rules = NULL,
   trace <- list()
   chosen <- list()
   provisional <- character(0)
+  # v0.9.487: the undecided classes of the levels where a class was then
+  # assigned, i.e. those keyed before the name (the grade rests on them)
+  before_assigned <- character(0)
   stopped <- character(0)
   parent <- NULL
   path <- character(0)
@@ -222,7 +225,10 @@ classify_hierarchical <- function(system, pedon, rules = NULL,
     if (length(from)) {
       k <- .key_from(pedon, rules, levels, li, from)
       trace <- c(trace, k$trace)
-      if (length(k$undecided)) provisional <- c(provisional, paste0(lvl, ":", k$undecided))
+      if (length(k$undecided)) {
+        provisional <- c(provisional, paste0(lvl, ":", k$undecided))
+        if (length(k$taxa)) before_assigned <- c(before_assigned, paste0(lvl, ":", k$undecided))
+      }
       if (length(k$taxa) == 0L) {
         stopped <- c(stopped, k$note)
         break
@@ -267,6 +273,8 @@ classify_hierarchical <- function(system, pedon, rules = NULL,
     # subgroups written before their group's Japanese name)
     if (!is.null(parent) && grepl("{parent}", r$assigned$name_native %||% "", fixed = TRUE))
       r$assigned$name_native <- sub("{parent}", parent$name_native %||% "", r$assigned$name_native, fixed = TRUE)
+    if (length(r$undecided) > 0L)
+      before_assigned <- c(before_assigned, paste0(lvl, ":", r$undecided))
     chosen[[lvl]] <- r$assigned
     parent <- r$assigned
     path <- c(path, r$assigned$code)
@@ -303,6 +311,16 @@ classify_hierarchical <- function(system, pedon, rules = NULL,
   ambiguities  <- find_ambiguities(top_trace,
                                    current = top_class$code %||% NA_character_)
   grade        <- compute_evidence_grade(pedon, top_trace)
+  # v0.9.487 (Hugo, 2026-12-06): a name reached past a class the data leave
+  # undecided holds only if that class fails, so it is inferred by
+  # elimination: the grade is C at most, as in the WRB, USDA, FAO, SiBCS and
+  # Canadian keys. The same when no class of the top level passed and some
+  # were left undecided (the name lists the candidates). Up to 0.9.486 the
+  # grade came from the provenance of the data alone, so these results kept
+  # grade A.
+  by_elimination <- length(before_assigned) > 0L ||
+    (is.null(top_class) && length(top_und$code) > 0L)
+  if (by_elimination && !is.na(grade) && grade %in% c("A", "B")) grade <- "C"
   missing_data <- collect_missing_attributes(do.call(c, unname(trace)))
 
   warnings <- character(0)
@@ -324,6 +342,11 @@ classify_hierarchical <- function(system, pedon, rules = NULL,
       "Provisional: %d class(es) tested before the assigned one could not be decided (%s).",
       length(provisional), paste(provisional, collapse = ", ")))
   }
+  if (length(before_assigned) > 0L)
+    warnings <- c(warnings, sprintf(paste0(
+      "The name was reached past %d undecided class(es) (%s): it holds only if ",
+      "they fail, so it is inferred by elimination and the evidence grade is at most C."),
+      length(before_assigned), paste(before_assigned, collapse = ", ")))
   if (length(missing_data) > 0L) {
     msg <- sprintf(
       "%d distinct attribute(s) missing across the key trace -- see $missing_data",

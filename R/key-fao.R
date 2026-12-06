@@ -997,7 +997,7 @@ classify_fao1974 <- function(pedon, rules = NULL,
   si <- unique(c(rests("major_groups", g, rules$major_groups),
                  if (!is.na(u)) rests("units", u, rules$units[[g]])))
   grade <- res$evidence_grade
-  warnings <- res$warnings[!grepl("^Provisional: [0-9]+ class", res$warnings)]
+  warnings <- res$warnings[!grepl("^Provisional: [0-9]+ class|^The name was reached past [0-9]+ undecided class", res$warnings)]
   if (length(und$before_assigned)) {
     if (!is.na(grade) && grade %in% c("A", "B")) grade <- "C"
     warnings <- c(warnings, sprintf(paste0(
