@@ -1,3 +1,14 @@
+# soilKey 0.9.488
+
+* WRB 2022: the frozen suffix of a designation is read with its case, a
+  lower-case f after the master letters (Of, Cf, Bwf). The cryic test read
+  the designation without regard to case, so the OF of the Referentiel
+  pedologique 2008, the fragmented layer of the forest humus, counted as a
+  frozen layer: the package's podzosol example (OF, OH, Ae, E, BPh, BPs, C)
+  keyed to a Haplic Cryosol. It now keys past the Cryosols. "Permafrost"
+  written in a designation still counts in any case. The other keys read the
+  pattern with its case already.
+
 # soilKey 0.9.484
 
 * `inst/cran-submission/HOW_TO_SUBMIT.md` is rewritten for an update of a
