@@ -1,24 +1,29 @@
 Package: soilKey
 Type: Package
-Title: Automated Soil Profile Classification per WRB 2022, 'SiBCS' 5 and USDA Soil Taxonomy 13
-Version: 0.9.481
+Title: Soil Profile Classification under WRB 2022, USDA, 'SiBCS' and 14 Other
+    Systems
+Version: 0.9.482
 Date: 2026-11-13
 Authors@R:
     person("Hugo", "Rodrigues",
            email = "rodrigues.machado.hugo@gmail.com",
            role  = c("aut", "cre", "cph"),
            comment = c(ORCID = "0000-0002-8070-8126"))
-Description: Implements deterministic classification keys for the World
-    Reference Base for Soil Resources 2022 (4th edition) and the Brazilian
-    System of Soil Classification ('SiBCS', 5th edition). Provides a unified
-    profile representation with explicit per-attribute provenance, multimodal
-    extraction from field reports and photos via vision-language models,
-    spatial priors from 'SoilGrids' and national soil maps, and gap-filling of
-    soil attributes from Vis-NIR or MIR spectra via the Open Soil Spectral
-    Library ('OSSL'). The taxonomic key itself is never delegated to a language
-    model; LLMs are restricted to schema-validated extraction. Each
-    classification result reports a key trace, a provenance-aware evidence
-    grade, and ambiguities that further measurement would resolve.
+Description: Implements deterministic classification keys for seventeen soil
+    classification systems: the World Reference Base for Soil Resources 2022
+    (4th edition), the FAO-Unesco legends of 1974 and 1988, USDA Soil Taxonomy
+    (13th edition), the Brazilian System of Soil Classification ('SiBCS', 5th
+    edition) and the national systems of Canada, Australia, New Zealand,
+    France (two), Germany, Russia, Hungary, Japan (two), South Africa and
+    China. Provides a unified profile representation with explicit
+    per-attribute provenance, multimodal extraction from field reports and
+    photos via vision-language models, spatial priors from 'SoilGrids' and
+    national soil maps, and gap-filling of soil attributes from Vis-NIR or MIR
+    spectra via the Open Soil Spectral Library ('OSSL'). The taxonomic key
+    itself is never delegated to a language model; LLMs are restricted to
+    schema-validated extraction. Each classification result reports a key
+    trace, a provenance-aware evidence grade, and ambiguities that further
+    measurement would resolve.
 License: MIT + file LICENSE
 URL: https://github.com/HugoMachadoRodrigues/soilKey,
     https://hugomachadorodrigues.github.io/soilKey/

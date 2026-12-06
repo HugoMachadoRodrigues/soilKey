@@ -39,8 +39,8 @@ The evidence grade of a WRB result is now at most C when a test of the
 Reference Soil Group key could not be decided from the data, as the
 grades of the USDA, FAO, SiBCS and Canadian keys already were.
 
-In DESCRIPTION, Suggests gains 'ggplot2'; otherwise only Version and Date
-change.
+In DESCRIPTION, the Title and Description now name the seventeen systems
+and Suggests gains 'ggplot2'; otherwise only Version and Date change.
 
 ### Check time
 
