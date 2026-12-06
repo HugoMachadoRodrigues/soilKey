@@ -23,13 +23,14 @@ Twitter](https://img.shields.io/badge/X-%40Hugo__MRodrigues-000000.svg?style=fla
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--8070--8126-A6CE39.svg?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0000-0002-8070-8126)
 [![ResearchGate](https://img.shields.io/badge/ResearchGate-Hugo--Rodrigues--12-00CCBB.svg?style=flat-square&logo=researchgate&logoColor=white)](https://www.researchgate.net/profile/Hugo-Rodrigues-12)
 
-> **Automated soil profile classification under WRB 2022 (4th ed.), USDA
-> Soil Taxonomy (13th ed.), and the Brazilian SiBCS (5th ed.).** All
-> three systems wired end-to-end, down to the deepest categorical level,
-> in pure R driven from versioned YAML rules. Multimodal extraction,
-> spatial priors, OSSL spectroscopy, and explicit per-attribute
-> provenance — without ever delegating the taxonomic key to a language
-> model.
+> **Automated soil profile classification under seventeen systems: the
+> World Reference Base (WRB 2022) and the FAO-Unesco legends of 1974 and
+> 1988, and the national systems of the United States, Brazil, Canada,
+> Australia, New Zealand, France (two), Germany, Russia, Hungary, Japan
+> (two), South Africa and China.** Each key is read from its published
+> text and runs in pure R from versioned YAML rules. A language model
+> may help extract data from field reports and photos, but it never
+> applies the key.
 
 **▶ Try it live — no install: [soilkeypro.com](https://soilkeypro.com)**
  ·  on CRAN (`install.packages("soilKey")`)  ·  development on GitHub.
@@ -68,7 +69,7 @@ soilkeypro.com](reference/figures/og-preview.png)](https://soilkeypro.com)
 | **SiBCS accuracy uplift** | ✅ shipped (v0.9.107) | Benchmark-guided recovery of four zero-recall SiBCS orders on the Redape gold standard (Gleissolos/Plintossolos/Vertissolos to full recall, Chernossolos partial), via Redape-scoped morphology-suffix promotion + a stacked chernic-A fix. **Redape order accuracy 45.7% → 59.6% (+13 profiles)**; 44 canonical fixtures unchanged. |
 | **SmartSolos Expert API bridge** | ✅ shipped | [`classify_via_smartsolos_api()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_via_smartsolos_api.md) cross-validates against Embrapa’s authoritative reference. |
 | **Lazy-fetch benchmark caches** | ✅ shipped (v0.9.94) | Four large `.rds` samples downloaded on demand from a versioned GitHub Release. |
-| **CRAN release** | ✅ on CRAN (0.9.184) | `install.packages("soilKey")` — CRAN, GitHub, and the live app all at 0.9.184. |
+| **CRAN release** | ✅ on CRAN (0.9.403) | `install.packages("soilKey")` installs 0.9.403 (2026-11-12); GitHub carries the development version. |
 | **Live web app — soilkeypro.com** | ✅ shipped | The Pro app in the browser, no install: [soilkeypro.com](https://soilkeypro.com) (Google Cloud Run, HTTPS, `www` → apex). |
 | **Online AI assistant** | ✅ shipped | In-app assistant (Groq via `ellmer`) that *explains* the deterministic result and reads Munsell from photos — grounded in the key, never inventing a class. |
 | **R Shiny web app** | ✅ shipped (v0.9.97) | [`run_classify_app()`](https://hugomachadorodrigues.github.io/soilKey/reference/run_classify_app.md) — nine-tab `bslib` interface: interactive pedon builder, tri-system classify, VLM photo, OSSL spectra, SoilGrids prior, interactive `leaflet` map, MC uncertainty, HTML/PDF report. |
@@ -525,6 +526,15 @@ qualifier definition.
 ------------------------------------------------------------------------
 
 ## ✦ Installation
+
+From CRAN:
+
+``` r
+
+install.packages("soilKey")
+```
+
+The development version, from GitHub:
 
 ``` r
 

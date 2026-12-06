@@ -32,7 +32,7 @@
 
     <a class="navbar-brand me-2" href="index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.480</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.481</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -88,7 +88,7 @@
 </div>
 <p><a href="https://lifecycle.r-lib.org/articles/stages.html" class="external-link"><img src="https://img.shields.io/badge/lifecycle-maturing-blue.svg?style=flat-square" alt="Lifecycle: maturing"></a> <a href="https://CRAN.R-project.org/package=soilKey" class="external-link"><img src="https://www.r-pkg.org/badges/version/soilKey" alt="CRAN status"></a> <a href="https://CRAN.R-project.org/package=soilKey" class="external-link"><img src="https://cranlogs.r-pkg.org/badges/grand-total/soilKey" alt="CRAN downloads"></a> <a href="https://github.com/HugoMachadoRodrigues/soilKey/tags" class="external-link"><img src="https://img.shields.io/github/v/tag/HugoMachadoRodrigues/soilKey?style=flat-square&amp;color=FF6B35&amp;label=dev&amp;sort=semver" alt="dev version"></a> <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/LICENSE.md" class="external-link"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square" alt="License: MIT"></a> <a href="https://doi.org/10.5281/zenodo.19930112" class="external-link"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.19930112.svg" alt="DOI"></a> <a href="https://github.com/HugoMachadoRodrigues/soilKey/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/HugoMachadoRodrigues/soilKey/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a> <a href="#id_-coverage"><img src="https://img.shields.io/badge/WRB%202022-32%2F32%20RSGs-blue.svg?style=flat-square" alt="WRB 2022"></a> <a href="#id_-coverage"><img src="https://img.shields.io/badge/SiBCS%205-13%20Orders%20%C2%B7%20938%20Subgroups-blue.svg?style=flat-square" alt="SiBCS 5"></a> <a href="#id_-coverage"><img src="https://img.shields.io/badge/USDA%20ST%2013-12%20Orders%20%C2%B7%202003%2F2715%20Subgroups-blue.svg?style=flat-square" alt="USDA ST 13"></a> <br><a href="https://x.com/Hugo_MRodrigues" class="external-link"><img src="https://img.shields.io/badge/X-%40Hugo__MRodrigues-000000.svg?style=flat-square&amp;logo=x&amp;logoColor=white" alt="X / Twitter"></a> <a href="https://orcid.org/0000-0002-8070-8126" class="external-link"><img src="https://img.shields.io/badge/ORCID-0000--0002--8070--8126-A6CE39.svg?style=flat-square&amp;logo=orcid&amp;logoColor=white" alt="ORCID"></a> <a href="https://www.researchgate.net/profile/Hugo-Rodrigues-12" class="external-link"><img src="https://img.shields.io/badge/ResearchGate-Hugo--Rodrigues--12-00CCBB.svg?style=flat-square&amp;logo=researchgate&amp;logoColor=white" alt="ResearchGate"></a></p>
 <blockquote>
-<p><strong>Automated soil profile classification under WRB 2022 (4th ed.), USDA Soil Taxonomy (13th ed.), and the Brazilian SiBCS (5th ed.).</strong> All three systems wired end-to-end, down to the deepest categorical level, in pure R driven from versioned YAML rules. Multimodal extraction, spatial priors, OSSL spectroscopy, and explicit per-attribute provenance — without ever delegating the taxonomic key to a language model.</p>
+<p><strong>Automated soil profile classification under seventeen systems: the World Reference Base (WRB 2022) and the FAO-Unesco legends of 1974 and 1988, and the national systems of the United States, Brazil, Canada, Australia, New Zealand, France (two), Germany, Russia, Hungary, Japan (two), South Africa and China.</strong> Each key is read from its published text and runs in pure R from versioned YAML rules. A language model may help extract data from field reports and photos, but it never applies the key.</p>
 </blockquote>
 <p><strong>▶ Try it live — no install: <a href="https://soilkeypro.com" class="external-link">soilkeypro.com</a></strong>  ·  on CRAN (<code>install.packages("soilKey")</code>)  ·  development on GitHub.</p>
 <p><a href="https://soilkeypro.com" class="external-link"><img src="reference/figures/og-preview.png" alt="soilKey Pro — transparent, deterministic soil classification (WRB 2022 · SiBCS 5 · USDA Soil Taxonomy), live at soilkeypro.com" width="100%"></a></p>
@@ -233,9 +233,9 @@
 </tr>
 <tr>
 <td><strong>CRAN release</strong></td>
-<td>✅ on CRAN (0.9.184)</td>
+<td>✅ on CRAN (0.9.403)</td>
 <td>
-<code>install.packages("soilKey")</code> — CRAN, GitHub, and the live app all at 0.9.184.</td>
+<code>install.packages("soilKey")</code> installs 0.9.403 (2026-11-12); GitHub carries the development version.</td>
 </tr>
 <tr>
 <td><strong>Live web app — soilkeypro.com</strong></td>
@@ -683,7 +683,11 @@
 <div class="section level2">
 <h2 id="id_-installation">✦ Installation<a class="anchor" aria-label="anchor" href="#id_-installation"></a>
 </h2>
+<p>From CRAN:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"soilKey"</span><span class="op">)</span></span></code></pre></div>
+<p>The development version, from GitHub:</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("remotes")</span></span>
 <span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"HugoMachadoRodrigues/soilKey"</span><span class="op">)</span></span>
 <span></span>
@@ -691,7 +695,7 @@
 <span><span class="co"># install.packages("devtools")</span></span>
 <span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"HugoMachadoRodrigues/soilKey"</span><span class="op">)</span></span></code></pre></div>
 <p>Optional benchmark caches (4 datasets × ~1 MB each) are downloaded on demand on first call to any <code>load_*_sample()</code> function. To prefetch them all into the user cache:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">soilKey</span><span class="fu">::</span><span class="fu"><a href="reference/download_extdata_cache.html">download_extdata_cache</a></span><span class="op">(</span><span class="st">"all"</span><span class="op">)</span></span></code></pre></div>
 <hr>
 </div>
@@ -701,7 +705,7 @@
 <div class="section level3">
 <h3 id="id_1-build-a-pedonrecord-from-horizon-data">1. Build a <code>PedonRecord</code> from horizon data<a class="anchor" aria-label="anchor" href="#id_1-build-a-pedonrecord-from-horizon-data"></a>
 </h3>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/HugoMachadoRodrigues/soilKey" class="external-link">soilKey</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">hz</span> <span class="op">&lt;-</span> <span class="fu">data.table</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></span><span class="op">(</span></span>
@@ -730,7 +734,7 @@
 <div class="section level3">
 <h3 id="id_2-classify-across-three-systems-in-one-pass">2. Classify across three systems in one pass<a class="anchor" aria-label="anchor" href="#id_2-classify-across-three-systems-in-one-pass"></a>
 </h3>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># WRB 2022 — full name</span></span>
 <span><span class="fu"><a href="reference/classify_wrb2022.html">classify_wrb2022</a></span><span class="op">(</span><span class="va">pedon</span><span class="op">)</span><span class="op">$</span><span class="va">name</span></span>
 <span></span>
@@ -743,7 +747,7 @@
 <div class="section level3">
 <h3 id="id_3-inspect-the-trace-and-evidence-grade">3. Inspect the trace and evidence grade<a class="anchor" aria-label="anchor" href="#id_3-inspect-the-trace-and-evidence-grade"></a>
 </h3>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/classify_wrb2022.html">classify_wrb2022</a></span><span class="op">(</span><span class="va">pedon</span><span class="op">)</span></span>
 <span><span class="va">res</span><span class="op">$</span><span class="va">evidence_grade</span>   <span class="co"># one of "A", "B", "C", "D"</span></span>
 <span><span class="va">res</span><span class="op">$</span><span class="va">trace</span>            <span class="co"># full decision walk: which RSGs were tested, why each failed/passed</span></span>
@@ -753,7 +757,7 @@
 <div class="section level3">
 <h3 id="id_4-gap-fill-missing-attributes-from-spectra">4. Gap-fill missing attributes from spectra<a class="anchor" aria-label="anchor" href="#id_4-gap-fill-missing-attributes-from-spectra"></a>
 </h3>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Vis-NIR spectrum per horizon, OSSL backbone:</span></span>
 <span><span class="va">pr</span> <span class="op">&lt;-</span> <span class="fu">predict_horizon_attributes</span><span class="op">(</span></span>
 <span>  <span class="va">pedon</span>,</span>
@@ -768,7 +772,7 @@
 <div class="section level3">
 <h3 id="id_5-cross-check-against-a-spatial-prior">5. Cross-check against a spatial prior<a class="anchor" aria-label="anchor" href="#id_5-cross-check-against-a-spatial-prior"></a>
 </h3>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># SoilGrids 250 m WCS at the site coordinates:</span></span>
 <span><span class="va">prior</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/spatial_prior.html">spatial_prior</a></span><span class="op">(</span><span class="va">pedon</span>, source <span class="op">=</span> <span class="st">"soilgrids"</span><span class="op">)</span></span>
 <span><span class="va">res</span>   <span class="op">&lt;-</span> <span class="fu"><a href="reference/classify_wrb2022.html">classify_wrb2022</a></span><span class="op">(</span><span class="va">pedon</span>, prior <span class="op">=</span> <span class="va">prior</span><span class="op">)</span></span>
@@ -779,7 +783,7 @@
 <div class="section level3">
 <h3 id="id_6-render-a-self-contained-report-html-or-pdf">6. Render a self-contained report (HTML or PDF)<a class="anchor" aria-label="anchor" href="#id_6-render-a-self-contained-report-html-or-pdf"></a>
 </h3>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># All three results in a single one-pager (HTML, no external deps):</span></span>
 <span><span class="fu">classify_all_to_html</span><span class="op">(</span><span class="va">pedon</span>, output_file <span class="op">=</span> <span class="st">"demo-001.html"</span><span class="op">)</span></span>
 <span></span>
@@ -871,7 +875,7 @@
 <h3 id="soil_classes_at_locationlat-lon--spatial-classification-aid">
 <code>soil_classes_at_location(lat, lon)</code> — spatial classification aid<a class="anchor" aria-label="anchor" href="#soil_classes_at_locationlat-lon--spatial-classification-aid"></a>
 </h3>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/soil_classes_at_location.html">soil_classes_at_location</a></span><span class="op">(</span>lat <span class="op">=</span> <span class="op">-</span><span class="fl">22.4</span>, lon <span class="op">=</span> <span class="op">-</span><span class="fl">43.7</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $wrb     [1] "Ferralsols"   $confidence 0.71</span></span>
 <span><span class="co">#&gt; $sibcs   [1] "Latossolos"   $confidence 0.66  (SoilGrids does not split SiBCS Suborder)</span></span>
@@ -889,7 +893,7 @@
 <div class="section level2">
 <h2 id="id_-multimodal-extraction-vlm--gemma-4--one-liner-pipeline">✦ Multimodal extraction (VLM / Gemma 4 / one-liner pipeline)<a class="anchor" aria-label="anchor" href="#id_-multimodal-extraction-vlm--gemma-4--one-liner-pipeline"></a>
 </h2>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># One-liner. Local-first; no API key needed; data never leaves your machine.</span></span>
 <span><span class="va">pedon</span> <span class="op">&lt;-</span> <span class="fu">extract_pedon_from_pdf</span><span class="op">(</span></span>
 <span>  <span class="st">"field_survey_2024.pdf"</span>,</span>
