@@ -53,7 +53,7 @@
 | **SiBCS accuracy uplift**           | ✅ shipped (v0.9.107) | Benchmark-guided recovery of four zero-recall SiBCS orders on the Redape gold standard (Gleissolos/Plintossolos/Vertissolos to full recall, Chernossolos partial), via Redape-scoped morphology-suffix promotion + a stacked chernic-A fix. **Redape order accuracy 45.7% → 59.6% (+13 profiles)**; 44 canonical fixtures unchanged. |
 | **SmartSolos Expert API bridge**    | ✅ shipped           | `classify_via_smartsolos_api()` cross-validates against Embrapa's authoritative reference.        |
 | **Lazy-fetch benchmark caches**     | ✅ shipped (v0.9.94) | Four large `.rds` samples downloaded on demand from a versioned GitHub Release.                   |
-| **CRAN release**                    | ✅ on CRAN (0.9.184) | `install.packages("soilKey")` — CRAN, GitHub, and the live app all at 0.9.184.                     |
+| **CRAN release**                    | ✅ on CRAN (0.9.403) | `install.packages("soilKey")` installs 0.9.403 (2026-11-12); GitHub carries the development version. |
 | **Live web app — soilkeypro.com**   | ✅ shipped           | The Pro app in the browser, no install: [soilkeypro.com](https://soilkeypro.com) (Google Cloud Run, HTTPS, `www` → apex). |
 | **Online AI assistant**             | ✅ shipped           | In-app assistant (Groq via `ellmer`) that *explains* the deterministic result and reads Munsell from photos — grounded in the key, never inventing a class. |
 | **R Shiny web app**                 | ✅ shipped (v0.9.97) | `run_classify_app()` — nine-tab `bslib` interface: interactive pedon builder, tri-system classify, VLM photo, OSSL spectra, SoilGrids prior, interactive `leaflet` map, MC uncertainty, HTML/PDF report. |
@@ -315,6 +315,14 @@ soilKey faithfully reproduces three canonical books, with versioned YAML rules c
 ---
 
 ## ✦ Installation
+
+From CRAN:
+
+```r
+install.packages("soilKey")
+```
+
+The development version, from GitHub:
 
 ```r
 # install.packages("remotes")

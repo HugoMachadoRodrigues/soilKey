@@ -1,3 +1,11 @@
+# soilKey 0.9.481
+
+Preparing the next CRAN release (no code change). The README gives the
+CRAN version, 0.9.403, and how to install it; `cran-comments.md` is
+rewritten for 0.10.0; `inst/cran-submission/HOW_TO_SUBMIT.md` builds the
+tarball with `NOT_CRAN=true`, so that the vignettes in it carry their
+output.
+
 # soilKey 0.9.480
 
 * `R CMD check --as-cran` gave a NOTE on the mineralogy classes of the USDA
