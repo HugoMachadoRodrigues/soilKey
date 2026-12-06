@@ -1819,5 +1819,5 @@ pública curada.
   : print method for npdb_dry_colour_model
 - [`soilKey`](https://hugomachadorodrigues.github.io/soilKey/reference/soilKey-package.md)
   [`soilKey-package`](https://hugomachadorodrigues.github.io/soilKey/reference/soilKey-package.md)
-  : soilKey: Automated Soil Profile Classification per WRB 2022 and
-  SiBCS
+  : soilKey: Soil Profile Classification under WRB 2022, USDA, SiBCS and
+  14 Other Systems

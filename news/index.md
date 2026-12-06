@@ -1,5 +1,18 @@
 # Changelog
 
+## soilKey 0.9.482
+
+- DESCRIPTION: the Title and Description name the seventeen
+  classification systems the package implements; they named only WRB
+  2022, SiBCS and USDA Soil Taxonomy. The package help page,
+  [`?soilKey`](https://hugomachadorodrigues.github.io/soilKey/reference/soilKey-package.md),
+  does the same, and its section on the scope of version 0.1 gives way
+  to one that points to
+  [`soilkey_systems()`](https://hugomachadorodrigues.github.io/soilKey/reference/soilkey_systems.md)
+  and
+  [`classify_all()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_all.md).
+  No code change.
+
 ## soilKey 0.9.481
 
 Preparing the next CRAN release (no code change). The README gives the

@@ -1,12 +1,16 @@
-# soilKey: Automated Soil Profile Classification per WRB 2022 and SiBCS
+# soilKey: Soil Profile Classification under WRB 2022, USDA, SiBCS and 14 Other Systems
 
-soilKey implements deterministic classification keys for the World
-Reference Base for Soil Resources 2022 (4th edition) and the Brazilian
-System of Soil Classification (SiBCS, 5th edition). It separates
-concerns strictly: the taxonomic key is a pure function of structured
-profile data, while optional modules provide vision-language extraction,
-spatial priors from SoilGrids, and gap-filling of soil attributes from
-Vis-NIR or MIR spectra via the Open Soil Spectral Library (OSSL).
+soilKey implements deterministic classification keys for seventeen soil
+classification systems: the World Reference Base for Soil Resources 2022
+(4th edition), the FAO-Unesco legends of 1974 and 1988, USDA Soil
+Taxonomy (13th edition), the Brazilian System of Soil Classification
+(SiBCS, 5th edition) and the national systems of Canada, Australia, New
+Zealand, France (two), Germany, Russia, Hungary, Japan (two), South
+Africa and China. It separates concerns strictly: the taxonomic key is a
+pure function of structured profile data, while optional modules provide
+vision-language extraction, spatial priors from SoilGrids, and
+gap-filling of soil attributes from Vis-NIR or MIR spectra via the Open
+Soil Spectral Library (OSSL).
 
 ## Design principle
 
@@ -43,13 +47,16 @@ The final classification evidence grade is one of
 `c("A", "B", "C", "D")` where A is fully laboratory-measured and
 unambiguous and D is tentative or multimodal.
 
-## v0.1 scope
+## Systems
 
-v0.1 implements three WRB 2022 horizon diagnostics — argic, ferralic,
-mollic — and the Ferralsols path of the WRB key end-to-end. The full
-32-RSG key, 202 qualifiers, the SiBCS key, and the multimodal
-extraction, spatial-prior, and OSSL-spectroscopy modules are scheduled
-for subsequent releases. See `ARCHITECTURE.md`.
+[`soilkey_systems`](https://hugomachadorodrigues.github.io/soilKey/reference/soilkey_systems.md)
+lists the seventeen systems and the function that keys each one;
+[`classify_all`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_all.md)
+runs a profile through several of them at once. The keys most used are
+[`classify_wrb2022`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_wrb2022.md),
+[`classify_usda`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_usda.md)
+and
+[`classify_sibcs`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_sibcs.md).
 
 ## References
 
