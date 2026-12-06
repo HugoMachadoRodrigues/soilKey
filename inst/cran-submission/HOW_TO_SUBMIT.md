@@ -1,100 +1,91 @@
-# How to submit soilKey to CRAN
+# How to submit a soilKey update to CRAN
 
-This file documents the submission steps. CRAN submissions cannot be
-automated from the package — they go through the CRAN web form
-(https://cran.r-project.org/submit.html) and require the maintainer
-to confirm an email link.
+The submission goes through the CRAN web form, which the maintainer fills
+in and confirms by an email link. Nothing in this repository submits
+anything. This folder is in `.Rbuildignore` and does not ship.
 
-## Pre-flight checklist (already done as of v0.9.11)
+soilKey is already on CRAN (0.9.403, 2026-11-12), so every submission is
+an update. The plan for 0.10.0 is in `cran-comments.md`, which is the text
+that goes in the form's comment box.
 
-- [x] `R CMD check --as-cran` returns 0 ERR / 0 WARN / 2 NOTE
-      (both expected: "New submission" + PROJ env-only).
-- [x] `cran-comments.md` drafted at the package root.
-- [x] DESCRIPTION URL + BugReports populated.
-- [x] License = MIT + LICENSE file in the conventional CRAN form.
-- [x] All vignettes start with a letter (CRAN rule for `inst/doc`).
-- [x] `tests/testthat.R` runs in < 5 minutes on CI.
-- [x] R CMD check passes on the GitHub Actions matrix
-      (Linux R-release / R-devel / R-oldrel-1; macOS R-release;
-      Windows R-release).
+## 1. The release commit
 
-## Submission steps
+On a branch from `main`, in one commit:
 
-1. **Tag the release** (already done for v0.9.10 and v0.9.11).
+- `DESCRIPTION`: `Version` set to the release number and `Date` to the
+  day of the commit.
+- `NEWS.md`: a heading for the release number above the development
+  entries, with a short summary of what changed since the CRAN version.
+- `cran-comments.md`: the version in its title, the check times and the
+  results of the checks below.
 
-2. **Build the source tarball** at the tag:
-   ```bash
-   cd ..
-   NOT_CRAN=true R CMD build soilKey
-   # produces soilKey_<version>.tar.gz
-   ```
-   Build from a clean clone of main, never from a git worktree. The
-   vignettes run their code only when `NOT_CRAN` is `"true"`; without it
-   the HTML vignettes in the tarball come out with code and no output,
-   while `cran-comments.md` says they were built with every chunk run.
+Merge it with the GitHub checks green: Ubuntu with R-devel, R-release and
+R-oldrel-1; macOS and Windows with R-release; pkgdown.
 
-3. **Run final CRAN check** on the tarball:
-   ```bash
-   _R_CHECK_FORCE_SUGGESTS_=false \
-   R CMD check --as-cran --no-manual soilKey_0.9.11.tar.gz
-   ```
-   Confirm: `Status: 2 NOTEs` (or fewer) -- the only acceptable
-   NOTEs are "New submission" and the PROJ environmental NOTE
-   (which CRAN's farm doesn't have).
+## 2. Build the tarball
 
-4. **Upload via the CRAN web form**:
-   https://xmpalantir.wu.ac.at/cransubmit/
+From a clean clone of `main`, never from a git worktree:
 
-   - Name:       Hugo Rodrigues
-   - Email:      rodrigues.machado.hugo@gmail.com
-   - Package:    soilKey_0.9.11.tar.gz
-   - Comments:   paste the contents of `cran-comments.md`.
-
-5. **Confirm via email link** -- CRAN sends a confirmation link to
-   the maintainer email. Click it within 24 h.
-
-6. **Wait for review** -- typically 1-7 days for first submissions.
-   CRAN reviewers may request changes; if so, address them and
-   re-submit (incrementing version, e.g. 0.9.11 -> 0.9.12).
-
-## After acceptance
-
-Once accepted, CRAN posts the package at
-https://cran.r-project.org/package=soilKey. The Zenodo concept-DOI
-(10.5281/zenodo.19930112) and the CRAN page are independent: both
-remain canonical citation targets, and `citation("soilKey")` keeps
-returning the Zenodo DOI as the primary handle.
-
-## Common reviewer requests (anticipate)
-
-CRAN reviewers tend to request:
-
-- **Examples wrapped in `\dontrun{}`** if they require API keys or
-  network -- already done across `extract_*` family,
-  `download_ossl_subset()`, `run_wosis_benchmark*()`.
-- **Tests skipped on CRAN** if they require optional deps -- already
-  done with `skip_if_not_installed(...)` for terra / prospectr /
-  ellmer / jsonvalidate / pdftools.
-- **No `<<-` global modification** -- soilKey uses only function-
-  scoped state plus R6 instance state, no globals.
-- **No writing outside `tempdir()`** in examples -- verified.
-
-If reviewers find anything else, fix and resubmit.
-
-## Resubmission template
-
+```bash
+git clone https://github.com/HugoMachadoRodrigues/soilKey.git soilKey
+NOT_CRAN=true R CMD build soilKey
 ```
-Dear CRAN maintainers,
 
-Thanks for the review. Here is a revised submission addressing the
-points raised:
+The vignettes run their code only when `NOT_CRAN` is `"true"`. Without it
+the HTML vignettes in the tarball have the code and no output, while
+`cran-comments.md` says they were built with every chunk run.
 
-  - <point 1>: <fix>
-  - <point 2>: <fix>
+Check the size of `soilKey_<version>.tar.gz`. CRAN asks for about 10 MB at
+most; 0.9.479 was 9.4 MB.
 
-Tested on the same matrix as the previous submission; R CMD check
-status unchanged (0 ERR / 0 WARN / 1 NOTE -- New submission).
+## 3. Check the tarball
 
-Best,
-Hugo Rodrigues
+```bash
+R CMD check --as-cran soilKey_<version>.tar.gz
 ```
+
+The expected result is 0 errors and 0 warnings. On macOS a NOTE on HTML
+validation comes from the old `tidy` the system ships; it does not appear
+on CRAN. Any other NOTE goes in `cran-comments.md` with its reason, or is
+fixed.
+
+A local `--as-cran` run checks the examples twice, once plainly and once
+with `--run-donttest`. Win-builder (0.9.480) ran them once, without the
+`\donttest{}` parts, so slow examples placed there do not count in its
+check time.
+
+## 4. Win-builder
+
+Upload the same tarball to R-devel and R-release:
+
+```bash
+curl -T soilKey_<version>.tar.gz ftp://win-builder.r-project.org/R-devel/
+curl -T soilKey_<version>.tar.gz ftp://win-builder.r-project.org/R-release/
+```
+
+The results come by email to the maintainer, usually within the hour.
+CRAN's incoming check must finish in about 10 minutes; 0.9.403 took 479 s
+on R-devel and 527 s on R-release, and 0.9.480 took 781 s on R-devel, most
+of it in "checking R code for possible problems" (407 s). That step grows
+with the amount of R code, and win-builder's times vary from run to run. Put the times and any NOTE in `cran-comments.md`.
+
+## 5. Submit
+
+At <https://cran.r-project.org/submit.html>: the maintainer's name and the
+address in `DESCRIPTION`, the tarball, and the text of `cran-comments.md`
+in the comment box. CRAN then sends a confirmation link to that address.
+
+## 6. After acceptance
+
+- Tag the release commit `v<version>` and publish a GitHub release.
+  Zenodo's GitHub integration archives it under the concept DOI
+  10.5281/zenodo.19930112; if it does not, run the `zenodo.yaml` workflow
+  by hand from the Actions tab.
+- Update the README, which gives the CRAN version in its status table and
+  in the note at its foot.
+- Keep at least one to two months before the next update, as the CRAN
+  policy asks.
+
+If CRAN asks for changes, fix them on `main`, raise the version by one
+patch number and go through steps 2 to 5 again, answering each point in
+the comment box.
