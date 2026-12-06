@@ -23,7 +23,7 @@ inputs that placed it there actually are."><meta property="og:image" content="ht
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.482</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.483</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -153,7 +153,10 @@ to skip that extra pass when only the posterior is needed.</p></dd>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="make_ferralsol_canonical.html">make_ferralsol_canonical</a></span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">u</span> <span class="op">&lt;-</span> <span class="fu">classify_with_uncertainty</span><span class="op">(</span><span class="va">p</span>, n <span class="op">=</span> <span class="fl">5</span>, system <span class="op">=</span> <span class="st">"wrb2022"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># sensitivity = TRUE, the default, adds a ranking of the attributes,</span></span></span>
+<span class="r-in"><span><span class="co"># at the cost of one more set of runs per attribute.</span></span></span>
+<span class="r-in"><span><span class="va">u</span> <span class="op">&lt;-</span> <span class="fu">classify_with_uncertainty</span><span class="op">(</span><span class="va">p</span>, n <span class="op">=</span> <span class="fl">5</span>, system <span class="op">=</span> <span class="st">"wrb2022"</span>,</span></span>
+<span class="r-in"><span>                               sensitivity <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">u</span><span class="op">$</span><span class="va">posterior</span>   <span class="co"># P(RSG = x)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Ferralsols </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>          1 </span>

@@ -82,7 +82,10 @@ modal class), `entropy` (Shannon entropy of the posterior, natural log),
 ``` r
 # \donttest{
 p <- make_ferralsol_canonical()
-u <- classify_with_uncertainty(p, n = 5, system = "wrb2022")
+# sensitivity = TRUE, the default, adds a ranking of the attributes,
+# at the cost of one more set of runs per attribute.
+u <- classify_with_uncertainty(p, n = 5, system = "wrb2022",
+                               sensitivity = FALSE)
 u$posterior   # P(RSG = x)
 #> Ferralsols 
 #>          1 
