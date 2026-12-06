@@ -43,7 +43,8 @@ cohesic <- function(pedon, max_oc = 0.5, min_clay = 15,
               else if (any(!is.na(h$oc_pct) & h$oc_pct < max_oc)) TRUE else FALSE,
     layers  = which(!is.na(h$oc_pct) & h$oc_pct < max_oc),
     missing = if (all(is.na(h$oc_pct))) "oc_pct" else character(0),
-    details = list(max_oc = max_oc))
+    details = list(max_oc = max_oc),
+    undecided = which(is.na(h$oc_pct)))
 
   # (2) >= 15% clay ; (3) CEC (NH4OAc) < 24 cmolc/kg clay (low-activity clay).
   tests$clay <- test_clay_above(h, min_pct = min_clay)
@@ -60,7 +61,8 @@ cohesic <- function(pedon, max_oc = 0.5, min_clay = 15,
               else if (any(struct_ok, na.rm = TRUE)) TRUE else FALSE,
     layers  = which(isTRUE_vec(struct_ok)),
     missing = if (all(is.na(gr) & is.na(ty))) "structure_type" else character(0),
-    details = list(rule = "massive or weak subangular blocky"))
+    details = list(rule = "massive or weak subangular blocky"),
+    undecided = which(is.na(gr) & is.na(ty)))
 
   # (5) not cemented.
   cc <- tolower(trimws(as.character(h$cementation_class)))
@@ -80,14 +82,20 @@ cohesic <- function(pedon, max_oc = 0.5, min_clay = 15,
               else if (any(hard_dry, na.rm = TRUE)) TRUE else FALSE,
     layers  = which(isTRUE_vec(hard_dry)),
     missing = if (all(is.na(rr))) "rupture_resistance" else character(0),
-    details = list(rule = "rupture-resistance (dry) >= hard"))
+    details = list(rule = "rupture-resistance (dry) >= hard"),
+    undecided = which(is.na(rr)))
 
   # (7) thickness >= 10 cm, over the layers meeting the point criteria above.
   cand <- Reduce(intersect, list(tests$low_oc$layers, tests$clay$layers,
                                  tests$cec_per_clay$layers, tests$structure$layers,
                                  tests$not_cemented$layers, tests$hard$layers))
-  tests$thickness <- test_minimum_thickness(h, min_cm = min_thickness,
-                                            candidate_layers = cand)
+  # v0.9.486: layers left undecided by a missing value count as possible ones.
+  point <- c("low_oc", "clay", "cec_per_clay", "structure", "not_cemented", "hard")
+  tests$thickness <- .test_minimum_thickness_3v(h, min_cm = min_thickness,
+    strict = cand,
+    possible = Reduce(intersect, lapply(tests[point], .subtest_possible)),
+    adjoining = FALSE,
+    missing = unique(unlist(lapply(tests[point], function(t) t$missing))))
 
   agg <- aggregate_subtests(tests)
   DiagnosticResult$new(
@@ -148,15 +156,21 @@ folic <- function(pedon, min_oc = 20, max_saturation_days = 30,
     missing = if (!wr$drained && anyNA(aer)) "water_saturation_days"
               else character(0),
     details = list(max_saturation_days = max_saturation_days,
-                   drained = wr$drained))
+                   drained = wr$drained),
+    undecided = if (wr$drained) integer(0) else maybe_org[is.na(aer)])
 
   # (2) thickness >= 10 cm over the organic, well-aerated layers; adjoining
   # layers count together (the thickness of a horizon is that of its
   # subhorizons, Ch 2.1, p. 23), as for the histic horizon.
   cand <- intersect(tests$organic$layers, tests$aerated$layers)
-  tests$thickness <- test_minimum_thickness(h, min_cm = min_thickness,
-                                            candidate_layers = cand,
-                                            adjoining = TRUE)
+  # v0.9.486: layers left undecided by the OC or the water regime count as
+  # possible ones.
+  tests$thickness <- .test_minimum_thickness_3v(h, min_cm = min_thickness,
+    strict = cand,
+    possible = intersect(.subtest_possible(tests$organic),
+                         .subtest_possible(tests$aerated)),
+    adjoining = TRUE,
+    missing = c(tests$organic$missing, tests$aerated$missing))
 
   agg <- aggregate_subtests(tests)
   DiagnosticResult$new(

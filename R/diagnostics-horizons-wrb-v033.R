@@ -187,8 +187,16 @@ petrocalcic <- function(pedon, min_thickness = 10, min_caco3_pct = 15) {
   tests$caco3      <- test_caco3_concentration(h, min_pct = min_caco3_pct)
   tests$cemented   <- test_cemented(h, min_class = "moderately",
                                        candidate_layers = tests$caco3$layers)
-  tests$thickness  <- test_minimum_thickness(h, min_cm = min_thickness,
-                                               candidate_layers = tests$cemented$layers)
+  # v0.9.486: a layer recorded as cemented whose CaCO3 is not measured is a
+  # possible one. The cementation is a field observation: a layer with no
+  # record of it is not cemented, so it adds no possible layer.
+  extra <- setdiff(.subtest_possible(tests$caco3), tests$caco3$layers)
+  cem_extra <- if (length(extra) == 0L) integer(0) else
+    test_cemented(h, min_class = "moderately", candidate_layers = extra)$layers
+  tests$thickness  <- .test_minimum_thickness_3v(h, min_cm = min_thickness,
+    strict = tests$cemented$layers,
+    possible = sort(unique(c(tests$cemented$layers, cem_extra))),
+    adjoining = FALSE, missing = tests$caco3$missing)
   agg <- aggregate_subtests(tests)
   DiagnosticResult$new(
     name      = "petrocalcic",
@@ -250,8 +258,16 @@ petrogypsic <- function(pedon, min_thickness = 10, min_gypsum_pct = 5) {
   tests$gypsum     <- test_caso4_concentration(h, min_pct = min_gypsum_pct)
   tests$cemented   <- test_cemented(h, min_class = "moderately",
                                        candidate_layers = tests$gypsum$layers)
-  tests$thickness  <- test_minimum_thickness(h, min_cm = min_thickness,
-                                               candidate_layers = tests$cemented$layers)
+  # v0.9.486: a layer recorded as cemented whose gypsum is not measured is a
+  # possible one. The cementation is a field observation: a layer with no
+  # record of it is not cemented, so it adds no possible layer.
+  extra <- setdiff(.subtest_possible(tests$gypsum), tests$gypsum$layers)
+  cem_extra <- if (length(extra) == 0L) integer(0) else
+    test_cemented(h, min_class = "moderately", candidate_layers = extra)$layers
+  tests$thickness  <- .test_minimum_thickness_3v(h, min_cm = min_thickness,
+    strict = tests$cemented$layers,
+    possible = sort(unique(c(tests$cemented$layers, cem_extra))),
+    adjoining = FALSE, missing = tests$gypsum$missing)
   agg <- aggregate_subtests(tests)
   DiagnosticResult$new(
     name = "petrogypsic", passed = agg$passed, layers = agg$layers,
@@ -825,12 +841,14 @@ thionic <- function(pedon, min_thickness = 15, max_pH = 4,
   h <- pedon$horizons
   tests <- list()
   tests$pH       <- test_ph_below(h, max_ph = max_pH)
+  # v0.9.486: layers left undecided by the pH or the sulfidic S are possible ones.
   tests$sulfidic <- test_numeric_above(h, "sulfidic_s_pct",
                                           threshold = min_sulfidic_s,
-                                          candidate_layers = tests$pH$layers)
-  tests$thickness <- test_minimum_thickness(h, min_cm = min_thickness,
-                                               candidate_layers = tests$sulfidic$layers,
-                                               adjoining = adjoining)
+                                          candidate_layers = .subtest_possible(tests$pH))
+  tests$thickness <- .test_minimum_thickness_3v(h, min_cm = min_thickness,
+    strict = intersect(tests$pH$layers, tests$sulfidic$layers),
+    possible = intersect(.subtest_possible(tests$pH), .subtest_possible(tests$sulfidic)),
+    adjoining = adjoining, missing = c(tests$pH$missing, tests$sulfidic$missing))
   agg <- aggregate_subtests(tests)
   DiagnosticResult$new(
     name = "thionic", passed = agg$passed, layers = agg$layers,
@@ -861,8 +879,12 @@ fragic <- function(pedon, min_thickness = 15, min_bd = 1.65) {
                                   candidate_layers = tests$bulk_density$layers)
     if (isTRUE(desg$passed)) tests$designation_or_struct <- desg
   }
-  tests$thickness <- test_minimum_thickness(h, min_cm = min_thickness,
-                                              candidate_layers = tests$bulk_density$layers)
+  # v0.9.486: layers with no bulk density are possible ones.
+  tests$thickness <- .test_minimum_thickness_3v(h, min_cm = min_thickness,
+                                                 strict = tests$bulk_density$layers,
+                                                 possible = .subtest_possible(tests$bulk_density),
+                                                 adjoining = FALSE,
+                                                 missing = tests$bulk_density$missing)
   agg <- aggregate_subtests(tests)
   DiagnosticResult$new(
     name = "fragic", passed = agg$passed, layers = agg$layers,
@@ -1191,11 +1213,14 @@ hortic <- function(pedon, min_thickness = 20, min_oc = 1.0,
   tests$top    <- test_starts_within(h, max_top_cm = 5)
   tests$oc     <- test_oc_above(h, min_pct = min_oc,
                                    candidate_layers = tests$top$layers)
+  # v0.9.486: layers left undecided by the OC or the P are possible ones.
   tests$p      <- test_numeric_above(h, "p_mehlich3_mg_kg",
                                         threshold = min_p_mehlich3,
-                                        candidate_layers = tests$oc$layers)
-  tests$thick  <- test_minimum_thickness(h, min_cm = min_thickness,
-                                            candidate_layers = tests$p$layers)
+                                        candidate_layers = .subtest_possible(tests$oc))
+  tests$thick  <- .test_minimum_thickness_3v(h, min_cm = min_thickness,
+    strict = intersect(tests$oc$layers, tests$p$layers),
+    possible = intersect(.subtest_possible(tests$oc), .subtest_possible(tests$p)),
+    adjoining = FALSE, missing = c(tests$oc$missing, tests$p$missing))
   desg <- test_pattern_match(h, "designation", "^Ah?h|^Ap[ht]")
   if (!isTRUE(tests$p$passed) && isTRUE(desg$passed)) {
     tests$designation_proxy <- desg
@@ -1348,10 +1373,13 @@ plaggic <- function(pedon, min_thickness = 20, max_bd = 1.5,
   h <- pedon$horizons
   tests <- list()
   tests$oc          <- test_oc_above(h, min_pct = min_oc)
+  # v0.9.486: layers left undecided by the OC or the bulk density are possible ones.
   tests$bd          <- test_bulk_density_below(h, max_g_cm3 = max_bd,
-                                                  candidate_layers = tests$oc$layers)
-  tests$thickness   <- test_minimum_thickness(h, min_cm = min_thickness,
-                                                 candidate_layers = tests$bd$layers)
+                                                  candidate_layers = .subtest_possible(tests$oc))
+  tests$thickness   <- .test_minimum_thickness_3v(h, min_cm = min_thickness,
+    strict = intersect(tests$oc$layers, tests$bd$layers),
+    possible = intersect(.subtest_possible(tests$oc), .subtest_possible(tests$bd)),
+    adjoining = FALSE, missing = c(tests$oc$missing, tests$bd$missing))
   desg <- test_pattern_match(h, "designation", "^Ap[lp]")
   if (!isTRUE(tests$thickness$passed) && isTRUE(desg$passed)) {
     tests$designation_proxy <- desg
@@ -1412,11 +1440,14 @@ pretic <- function(pedon, min_thickness = 20, min_oc = 1.5,
   h <- pedon$horizons
   tests <- list()
   tests$oc    <- test_oc_above(h, min_pct = min_oc)
+  # v0.9.486: layers left undecided by the OC or the P are possible ones.
   tests$p     <- test_numeric_above(h, "p_mehlich3_mg_kg",
                                        threshold = min_p_mehlich3,
-                                       candidate_layers = tests$oc$layers)
-  tests$thick <- test_minimum_thickness(h, min_cm = min_thickness,
-                                           candidate_layers = tests$p$layers)
+                                       candidate_layers = .subtest_possible(tests$oc))
+  tests$thick <- .test_minimum_thickness_3v(h, min_cm = min_thickness,
+    strict = intersect(tests$oc$layers, tests$p$layers),
+    possible = intersect(.subtest_possible(tests$oc), .subtest_possible(tests$p)),
+    adjoining = FALSE, missing = c(tests$oc$missing, tests$p$missing))
   desg <- test_pattern_match(h, "designation", "^A[pu]?p|^Au")
   if (!isTRUE(tests$thick$passed) && isTRUE(desg$passed)) {
     tests$designation_proxy <- desg
@@ -1510,8 +1541,21 @@ tsitelic <- function(pedon, min_thickness = 10) {
     details = list()
   )
   shared <- intersect(tests$red_munsell$layers, tests$formed$layers)
-  tests$thickness <- test_minimum_thickness(h, min_cm = min_thickness,
-                                              candidate_layers = shared)
+  # v0.9.486: a layer whose hue, value, chroma or clay is not recorded, and
+  # whose recorded values do not exclude it, is a possible one.
+  red_possible <- which(
+    (is.na(h$munsell_hue_moist) |
+       grepl("^(2\\.5YR|10R|7\\.5R|5R|2\\.5R)", h$munsell_hue_moist,
+             ignore.case = TRUE, perl = TRUE)) &
+      (is.na(h$munsell_value_moist) | h$munsell_value_moist <= 4) &
+      (is.na(h$munsell_chroma_moist) | h$munsell_chroma_moist >= 4))
+  formed_possible <- intersect(which(is.na(h$clay_pct) | h$clay_pct >= 8),
+                               ok_struct)
+  tests$thickness <- .test_minimum_thickness_3v(h, min_cm = min_thickness,
+    strict = shared,
+    possible = intersect(red_possible, formed_possible),
+    adjoining = FALSE,
+    missing = c(tests$red_munsell$missing, tests$formed$missing))
   agg <- aggregate_subtests(tests)
   DiagnosticResult$new(
     name = "tsitelic", passed = agg$passed, layers = agg$layers,
