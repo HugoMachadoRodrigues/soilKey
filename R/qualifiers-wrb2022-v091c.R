@@ -435,8 +435,10 @@ qual_hyperalic <- function(pedon) {
 #' @noRd
 qual_sombric <- function(pedon) {
   so <- sombric(pedon)
+  # v0.9.486: an undecided horizon leaves the qualifier undecided.
   if (!isTRUE(so$passed))
-    return(DiagnosticResult$new(name = "Sombric", passed = FALSE,
+    return(DiagnosticResult$new(name = "Sombric",
+            passed = if (is.na(so$passed)) NA else FALSE,
             layers = integer(0), evidence = list(sombric = so),
             missing = so$missing %||% character(0),
             reference = "WRB (2022) Ch 5, Sombric"))

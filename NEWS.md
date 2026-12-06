@@ -1,3 +1,43 @@
+# soilKey 0.9.486
+
+A horizon whose minimum thickness can be reached only with layers left
+undecided for want of a measurement is now undecided, not absent. This
+changes WRB 2022 and FAO 1974 names of profiles with missing data and
+belongs to the 0.10.0 release.
+
+* The thickness test took only the layers that passed the point criteria,
+  so a layer whose CEC, CaCO3 or other value was not measured counted as
+  failing. A new internal helper, `.test_minimum_thickness_3v()`, tests the
+  thickness on the decided layers and then on the decided plus the
+  undecided ones: TRUE if the first passes, undecided if only the second
+  does, FALSE otherwise. The subtests record the layers they leave
+  undecided (`undecided`), and `aggregate_subtests()` returns undecided
+  when no layer passes every subtest but some layer could.
+* WRB 2022: the ferralic horizon first (no subsoil CEC used to give a
+  Cambisol where Ferralsols is undecided), then the gypsic, salic,
+  petrocalcic, petrogypsic, thionic, fragic, hortic, plaggic, pretic,
+  cohesic, folic and tsitelic horizons. The Sombric and Protovertic
+  qualifiers pass an undecided horizon on instead of dropping it. A
+  cemented layer counts only where its cementation is recorded: a field
+  observation not recorded is absent, as before.
+* FAO 1974: the oxic B through its WRB stand-in, as above.
+* USDA: the umbric epipedon (it could never be undecided) and the calcic
+  horizon read by the USDA and SiBCS keys.
+* SiBCS: the B latossolico is undecided whenever B layers that lack the CEC
+  or the clay, and that no recorded value excludes, could make its 50 cm.
+  Up to 0.9.485 this was checked only when a whole subtest was undecided.
+* Effect, measured against 0.9.480 (same code as main before this change):
+  ISIS (974 profiles) ferralic absent to undecided in 54; WRB names change
+  in 3 (Sideralic dropped, now undecided), FAO 1974 in 18 (2 decided names
+  change, 2 become undecided, 14 undecided lists change), FAO 1988, USDA,
+  CST 2001 and RP 2008 none; grade A in WRB 21 to 19, FAO 1974 301 to 292,
+  USDA 33 to 32. BDsolos (7,714 records) ferralic absent to undecided in
+  150; WRB names change in 18 (Sideralic), FAO 1974 in 170 (29 decided
+  names change, 24 become undecided, 102 undecided lists change, 15
+  undecided become decided through the WRB umbric stand-in once the USDA
+  umbric epipedon is undecided), SiBCS in 21 (1 becomes undecided, 20
+  undecided lists add Latossolos), FAO 1988 and USDA none.
+
 # soilKey 0.9.484
 
 * `inst/cran-submission/HOW_TO_SUBMIT.md` is rewritten for an update of a

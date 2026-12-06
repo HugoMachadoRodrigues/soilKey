@@ -741,9 +741,13 @@ calcic <- function(pedon, min_thickness = 15, min_caco3_pct = 15) {
   } else {
     enriched_layers <- tests$caco3$layers
   }
-  tests$thickness <- test_minimum_thickness(h,
-                                              min_cm           = min_thickness,
-                                              candidate_layers = enriched_layers)
+  # v0.9.486: a layer whose CaCO3 is not measured is a possible one.
+  tests$thickness <- .test_minimum_thickness_3v(h, min_cm = min_thickness,
+    strict = enriched_layers,
+    possible = sort(unique(c(enriched_layers, tests$caco3$undecided))),
+    adjoining = FALSE, missing = tests$caco3$missing)
+  if (!is.null(tests$enrichment))
+    tests$enrichment$undecided <- tests$caco3$undecided
 
   agg <- aggregate_subtests(tests)
 
@@ -790,9 +794,12 @@ gypsic <- function(pedon, min_thickness = 15, min_gypsum_pct = 5) {
 
   tests <- list()
   tests$gypsum    <- test_caso4_concentration(h, min_pct = min_gypsum_pct)
-  tests$thickness <- test_minimum_thickness(h,
-                                              min_cm           = min_thickness,
-                                              candidate_layers = tests$gypsum$layers)
+  # v0.9.486: layers left undecided count towards the thickness as possible ones.
+  tests$thickness <- .test_minimum_thickness_3v(h, min_cm = min_thickness,
+                                                 strict = tests$gypsum$layers,
+                                                 possible = .subtest_possible(tests$gypsum),
+                                                 adjoining = FALSE,
+                                                 missing = tests$gypsum$missing)
 
   agg <- aggregate_subtests(tests)
 
@@ -2144,9 +2151,12 @@ salic <- function(pedon,
                                               min_dS_m          = min_ec_dS_m,
                                               alkaline_min_dS_m = alkaline_min_ec_dS_m,
                                               alkaline_min_pH   = alkaline_min_pH)
-  tests$thickness <- test_minimum_thickness(h,
-                                              min_cm           = min_thickness,
-                                              candidate_layers = tests$ec$layers)
+  # v0.9.486: layers left undecided count towards the thickness as possible ones.
+  tests$thickness <- .test_minimum_thickness_3v(h, min_cm = min_thickness,
+                                                 strict = tests$ec$layers,
+                                                 possible = .subtest_possible(tests$ec),
+                                                 adjoining = FALSE,
+                                                 missing = tests$ec$missing)
   tests$product   <- test_salic_product(h,
                                           min_product          = min_product,
                                           alkaline_min_product = alkaline_min_product,
