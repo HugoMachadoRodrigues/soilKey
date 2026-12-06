@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.479</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.480</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,6 +52,11 @@
       <small>Source: <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.480" id="soilkey-09480">soilKey 0.9.480<a class="anchor" aria-label="anchor" href="#soilkey-09480"></a></h2>
+<ul><li>
+<code>R CMD check --as-cran</code> gave a NOTE on the mineralogy classes of the USDA family: the key has a section named <code>E</code>, which R matched partially to the <code>EXPR</code> argument of <code><a href="https://rdrr.io/r/base/switch.html" class="external-link">switch()</a></code>. The section is now passed as <code>switch(EXPR = section, ...)</code>. Nothing changes in the classes.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.479" id="soilkey-09479">soilKey 0.9.479<a class="anchor" aria-label="anchor" href="#soilkey-09479"></a></h2>
 <div class="section level3">

@@ -1,5 +1,14 @@
 # Changelog
 
+## soilKey 0.9.480
+
+- `R CMD check --as-cran` gave a NOTE on the mineralogy classes of the
+  USDA family: the key has a section named `E`, which R matched
+  partially to the `EXPR` argument of
+  [`switch()`](https://rdrr.io/r/base/switch.html). The section is now
+  passed as `switch(EXPR = section, ...)`. Nothing changes in the
+  classes.
+
 ## soilKey 0.9.479
 
 ### SoilGrids no-data pixels
