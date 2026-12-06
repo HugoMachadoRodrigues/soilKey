@@ -1,3 +1,16 @@
+# soilKey 0.9.484
+
+* `inst/cran-submission/HOW_TO_SUBMIT.md` is rewritten for an update of a
+  package already on CRAN: the release commit, the build from a clean clone
+  with `NOT_CRAN=true`, the `--as-cran` check, win-builder, the form and
+  what follows acceptance. It was written for the first submission, 0.9.11.
+* `inst/cran-submission/PUBLISH_LAZY_FETCH_RELEASE.md` is removed. It told
+  how to publish the AfSP, KSSL and WoSIS benchmark samples as attachments of
+  a GitHub release; soilKey has distributed no third-party observations since
+  0.9.199, `download_extdata_cache()` refuses unless the user names a mirror
+  of their own, and the release it named does not exist.
+* No code change. The folder is in `.Rbuildignore` and does not ship.
+
 # soilKey 0.9.483
 
 * NEWS.md now starts at 0.9.403, the version on CRAN. The entries of 0.9.259
