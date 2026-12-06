@@ -151,7 +151,7 @@ test_that("an ASC declaration with an edition is the Australian notation", {
     expect_true(.asc_notation(c("A1", "B2"), list(designation_system = v))$ok, info = v)
   expect_false(.asc_notation(c("A1", "B2"), list(designation_system = "ascii"))$ok)
   expect_false(.nzsc_notation(c("A1", "B2"), list(designation_system = "asc2021"))$ok)
-  expect_identical(.frozen_designation_pattern(list(designation_system = "asc2021")), "perma")
+  expect_identical(.frozen_designation_pattern(list(designation_system = "asc2021")), "[Pp][Ee][Rr][Mm][Aa]")
 })
 
 test_that("the NSD reader declares nz_legacy, read by the NZSC key as New Zealand", {
@@ -159,7 +159,7 @@ test_that("the NSD reader declares nz_legacy, read by the NZSC key as New Zealan
   expect_true(.nzsc_notation(c("A11", "B21"), list(designation_system = "nz_legacy"))$nz)
   expect_true(.nzsc_notation(c("A", "Bw"), list(designation_system = "nzsc"))$nz)
   expect_false(.scsj_notation(list(designation_system = "nz_legacy"))$ok)
-  expect_identical(.frozen_designation_pattern(list(designation_system = "nz_legacy")), "perma")
+  expect_identical(.frozen_designation_pattern(list(designation_system = "nz_legacy")), "[Pp][Ee][Rr][Mm][Aa]")
   # the reader's own output is checked in test-v09334-nsd-reader.R
   expect_true(is.na(.desg_declared_notation(list(designation_system = "nz_legacy"))))
 })

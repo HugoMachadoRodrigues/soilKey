@@ -36,7 +36,11 @@ test_that("a measured permafrost or a frozen designation still wins", {
   p <- .v09307_pedon("mesic")
   d <- p$horizons$designation
   d[2] <- "Bf"
-  expect_true(isTRUE(cryic_conditions(.v09307_pedon("mesic", desig = d))$passed))
+  q <- .v09307_pedon("mesic", desig = d)
+  # v0.9.488: the fixture is Brazilian, where f marks plinthite
+  expect_false(isTRUE(cryic_conditions(q)$passed))
+  q$site$country <- "CA"
+  expect_true(isTRUE(cryic_conditions(q)$passed))
 })
 
 test_that("the WRB key no longer lists the Cryosols as a close call", {

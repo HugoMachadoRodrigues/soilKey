@@ -767,7 +767,7 @@ cryic_conditions <- function(pedon, max_top_cm = 100, max_temp_C = 0) {
     permafrost = test_permafrost_temp_below(h, max_temp_C = max_temp_C,
                                                 max_top_cm = max_top_cm)
   )
-  # v0.9.487: the frozen suffix is a lower-case f after the master letters
+  # v0.9.488: the frozen suffix is a lower-case f after the master letters
   # (Of, Cf, Bwf); read without regard to case, the pattern took the OF of
   # the Referentiel pedologique (a fragmented organic layer) and the F of
   # other notations for a frozen layer, which made Cryosols of forest soils.
