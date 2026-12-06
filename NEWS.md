@@ -21,6 +21,9 @@ belongs to the 0.10.0 release.
   cemented layer counts only where its cementation is recorded: a field
   observation not recorded is absent, as before.
 * FAO 1974: the oxic B through its WRB stand-in, as above.
+* A hard-rock layer (designation R or Cr) is never counted among the
+  undecided layers: a value not measured in the rock does not make a
+  horizon above it undecided.
 * USDA: the umbric epipedon (it could never be undecided) and the calcic
   horizon read by the USDA and SiBCS keys.
 * SiBCS: the B latossolico is undecided whenever B layers that lack the CEC

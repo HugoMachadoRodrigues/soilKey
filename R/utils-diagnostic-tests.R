@@ -52,6 +52,11 @@
   s <- test_minimum_thickness(h, min_cm = min_cm, candidate_layers = strict,
                               adjoining = adjoining)
   if (isTRUE(s$passed)) return(s)
+  # Hard rock (an R or Cr layer) is never part of a horizon: a value left
+  # unmeasured there does not make the horizon undecided.
+  d <- if ("designation" %in% names(h)) as.character(h$designation) else character(0)
+  rock <- which(!is.na(d) & grepl("^[0-9]*(R|Cr)($|[^a-z])", d))
+  possible <- setdiff(possible, rock)
   extra <- setdiff(possible, strict)
   if (length(extra) == 0L) return(s)
   p <- test_minimum_thickness(h, min_cm = min_cm, candidate_layers = possible,

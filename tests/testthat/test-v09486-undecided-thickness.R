@@ -76,3 +76,12 @@ test_that("USDA calcic: no CaCO3 in the calcic layers is undecided", {
   r <- soilKey:::.calcic_impl(p)
   expect_true(is.na(r$passed)); expect_true("caco3_pct" %in% r$missing)
 })
+
+test_that("hard rock with no CaCO3 recorded does not make the calcic undecided", {
+  h <- data.frame(top_cm = c(0, 25, 35), bottom_cm = c(25, 35, 60),
+                  designation = c("A", "Ck", "R"), caco3_pct = c(10, 60, NA),
+                  clay_pct = c(30, 20, NA), sand_pct = c(30, 30, NA),
+                  silt_pct = c(40, 50, NA))
+  p <- PedonRecord$new(site = list(id = "rock"), horizons = h)
+  expect_false(soilKey:::.calcic_impl(p)$passed)
+})
