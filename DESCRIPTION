@@ -3,7 +3,7 @@ Type: Package
 Title: Soil Profile Classification under WRB 2022, USDA, 'SiBCS' and 14 Other
     Systems
 Version: 0.9.487
-Date: 2026-11-13
+Date: 2026-12-06
 Authors@R:
     person("Hugo", "Rodrigues",
            email = "rodrigues.machado.hugo@gmail.com",
