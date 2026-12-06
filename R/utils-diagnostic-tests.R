@@ -22,14 +22,50 @@
                              layers  = integer(0),
                              missing = character(0),
                              details = NULL,
-                             notes   = NA_character_) {
+                             notes   = NA_character_,
+                             undecided = integer(0)) {
   list(
     passed  = passed,
     layers  = as.integer(layers),
     missing = unique(as.character(missing)),
     details = details,
-    notes   = notes
+    notes   = notes,
+    undecided = sort(unique(as.integer(undecided)))
   )
+}
+
+# v0.9.486: the layers a subtest could not decide for want of data. A
+# horizon whose thickness (or other whole-horizon criterion) can be reached
+# only with them is undecided, not absent. `undecided` is empty for subtests
+# that do not record it yet.
+.subtest_possible <- function(t) {
+  sort(unique(c(as.integer(t$layers), as.integer(t$undecided))))
+}
+
+# v0.9.486: a minimum thickness asked of the layers that meet the other
+# criteria, in three values. TRUE when the layers that pass reach it; NA when
+# only the layers that pass together with those left undecided reach it
+# (missing names the data that would decide them); FALSE otherwise.
+.test_minimum_thickness_3v <- function(h, min_cm, strict, possible,
+                                       adjoining = TRUE,
+                                       missing = character(0)) {
+  s <- test_minimum_thickness(h, min_cm = min_cm, candidate_layers = strict,
+                              adjoining = adjoining)
+  if (isTRUE(s$passed)) return(s)
+  # Hard rock (an R or Cr layer) is never part of a horizon: a value left
+  # unmeasured there does not make the horizon undecided.
+  d <- if ("designation" %in% names(h)) as.character(h$designation) else character(0)
+  rock <- which(!is.na(d) & grepl("^[0-9]*(R|Cr)($|[^a-z])", d))
+  possible <- setdiff(possible, rock)
+  extra <- setdiff(possible, strict)
+  if (length(extra) == 0L) return(s)
+  p <- test_minimum_thickness(h, min_cm = min_cm, candidate_layers = possible,
+                              adjoining = adjoining)
+  if (!isTRUE(p$passed)) return(s)
+  .subtest_result(passed = NA, layers = integer(0),
+                  missing = c(s$missing, missing),
+                  details = list(decided = s$details, with_undecided = p$details),
+                  undecided = intersect(p$layers, extra))
 }
 #' Internal helper: .candidate_layers
 
@@ -558,6 +594,7 @@ test_texture_argic <- function(h, candidate_layers = NULL) {
   passing <- integer(0)
   missing <- character(0)
   details <- list()
+  undecided <- integer(0)
 
   for (i in cl) {
     s <- is_sandy_loam_or_finer(h$sand_pct[i], h$silt_pct[i], h$clay_pct[i])
@@ -571,6 +608,7 @@ test_texture_argic <- function(h, candidate_layers = NULL) {
     if (!is.null(ft)) details[[as.character(i)]]$texture_class_usda <- ft$class
     if (is.na(s)) {
       missing <- c(missing, "sand_pct", "silt_pct", "clay_pct")
+      undecided <- c(undecided, i)
     } else if (s) {
       passing <- c(passing, i)
     }
@@ -585,7 +623,8 @@ test_texture_argic <- function(h, candidate_layers = NULL) {
     passed  = passed,
     layers  = passing,
     missing = missing,
-    details = details
+    details = details,
+    undecided = undecided
   )
 }
 
@@ -645,6 +684,7 @@ test_cec_per_clay <- function(h, max_cmol_per_kg_clay = 16,
   passing <- integer(0)
   missing <- character(0)
   details <- list()
+  undecided <- integer(0)
   # v0.9.86: engine="aqp" auto-enables the ECEC fallback unless the
   # user explicitly opts out via soilKey.ferralic_ecec_fallback = FALSE.
   ecec_fallback_opt <- getOption("soilKey.ferralic_ecec_fallback", NULL)
@@ -681,6 +721,7 @@ test_cec_per_clay <- function(h, max_cmol_per_kg_clay = 16,
     if (is.na(cpc)) {
       if (is.na(cec_used))           missing <- c(missing, "cec_cmol")
       if (is.na(h$clay_pct[i]))      missing <- c(missing, "clay_pct")
+      undecided <- c(undecided, i)
       next
     }
     v  <- round(cpc, 9)
@@ -698,7 +739,8 @@ test_cec_per_clay <- function(h, max_cmol_per_kg_clay = 16,
     passed  = passed,
     layers  = passing,
     missing = missing,
-    details = details
+    details = details,
+    undecided = undecided
   )
 }
 
@@ -866,6 +908,7 @@ test_mollic_color <- function(h,
   cl <- .candidate_layers(h, candidate_layers)
   passing <- integer(0)
   missing <- character(0)
+  undecided <- integer(0)
   details <- list()
 
   for (i in cl) {
@@ -967,6 +1010,7 @@ test_mollic_color <- function(h,
       missing <- c(missing, "munsell_chroma_moist")
     }
     if (allow_oc_inference && is.na(oc)) missing <- c(missing, "oc_pct")
+    undecided <- c(undecided, i)
   }
 
   evaluated <- length(details)
@@ -978,7 +1022,8 @@ test_mollic_color <- function(h,
     passed  = passed,
     layers  = passing,
     missing = unique(missing),
-    details = details
+    details = details,
+    undecided = undecided
   )
 }
 
@@ -993,12 +1038,14 @@ test_mollic_organic_carbon <- function(h, min_pct = 0.6,
   cl <- .candidate_layers(h, candidate_layers)
   passing <- integer(0)
   missing <- character(0)
+  undecided <- integer(0)
   details <- list()
 
   for (i in cl) {
     oc <- h$oc_pct[i]
     if (is.na(oc)) {
       missing <- c(missing, "oc_pct")
+      undecided <- c(undecided, i)
       next
     }
     details[[as.character(i)]] <- list(
@@ -1016,7 +1063,8 @@ test_mollic_organic_carbon <- function(h, min_pct = 0.6,
     passed  = passed,
     layers  = passing,
     missing = missing,
-    details = details
+    details = details,
+    undecided = undecided
   )
 }
 
@@ -1214,10 +1262,12 @@ test_caco3_concentration <- function(h, min_pct = 15,
                                        candidate_layers = NULL) {
   cl <- .candidate_layers(h, candidate_layers)
   passing <- integer(0); missing <- character(0); details <- list()
+  undecided <- integer(0)
   for (i in cl) {
     val <- h$caco3_pct[i]
     if (is.na(val)) {
       missing <- c(missing, "caco3_pct")
+      undecided <- c(undecided, i)
       next
     }
     details[[as.character(i)]] <- list(
@@ -1230,7 +1280,7 @@ test_caco3_concentration <- function(h, min_pct = 15,
   passed <- if (length(passing) > 0L) TRUE
             else if (evaluated == 0L && length(missing) > 0L) NA
             else FALSE
-  .subtest_result(passed = passed, layers = passing,
+  .subtest_result(passed = passed, layers = passing, undecided = undecided,
                    missing = missing, details = details)
 }
 
@@ -1312,10 +1362,12 @@ test_caso4_concentration <- function(h, min_pct = 5,
                                        candidate_layers = NULL) {
   cl <- .candidate_layers(h, candidate_layers)
   passing <- integer(0); missing <- character(0); details <- list()
+  undecided <- integer(0)
   for (i in cl) {
     val <- h$caso4_pct[i]
     if (is.na(val)) {
       missing <- c(missing, "caso4_pct")
+      undecided <- c(undecided, i)
       next
     }
     details[[as.character(i)]] <- list(
@@ -1328,7 +1380,7 @@ test_caso4_concentration <- function(h, min_pct = 5,
   passed <- if (length(passing) > 0L) TRUE
             else if (evaluated == 0L && length(missing) > 0L) NA
             else FALSE
-  .subtest_result(passed = passed, layers = passing,
+  .subtest_result(passed = passed, layers = passing, undecided = undecided,
                    missing = missing, details = details)
 }
 
@@ -1417,10 +1469,12 @@ test_spodic_aluminum_iron <- function(h, min_pct = 0.5,
 test_ph_below <- function(h, max_ph = 5.9, candidate_layers = NULL) {
   cl <- .candidate_layers(h, candidate_layers)
   passing <- integer(0); missing <- character(0); details <- list()
+  undecided <- integer(0)
   for (i in cl) {
     val <- h$ph_h2o[i]
     if (is.na(val)) {
       missing <- c(missing, "ph_h2o")
+      undecided <- c(undecided, i)
       next
     }
     details[[as.character(i)]] <- list(
@@ -1433,7 +1487,7 @@ test_ph_below <- function(h, max_ph = 5.9, candidate_layers = NULL) {
   passed <- if (length(passing) > 0L) TRUE
             else if (evaluated == 0L && length(missing) > 0L) NA
             else FALSE
-  .subtest_result(passed = passed, layers = passing,
+  .subtest_result(passed = passed, layers = passing, undecided = undecided,
                    missing = missing, details = details)
 }
 
@@ -1547,10 +1601,12 @@ test_gleyic_features <- function(h, max_top_cm = 50, min_redox_pct = 5,
 test_clay_above <- function(h, min_pct = 30, candidate_layers = NULL) {
   cl <- .candidate_layers(h, candidate_layers)
   passing <- integer(0); missing <- character(0); details <- list()
+  undecided <- integer(0)
   for (i in cl) {
     val <- h$clay_pct[i]
     if (is.na(val)) {
       missing <- c(missing, "clay_pct")
+      undecided <- c(undecided, i)
       next
     }
     details[[as.character(i)]] <- list(
@@ -1564,7 +1620,8 @@ test_clay_above <- function(h, min_pct = 30, candidate_layers = NULL) {
             else if (evaluated == 0L && length(missing) > 0L) NA
             else FALSE
   .subtest_result(passed = passed, layers = passing,
-                   missing = missing, details = details)
+                   missing = missing, details = details,
+                   undecided = undecided)
 }
 
 
@@ -1633,6 +1690,7 @@ test_ec_concentration <- function(h, min_dS_m = 15,
   cl <- .candidate_layers(h, candidate_layers)
   alkaline_enabled <- !is.na(alkaline_min_dS_m)
   passing <- integer(0); missing <- character(0); details <- list()
+  undecided <- integer(0)
   for (i in cl) {
     val <- h$ec_dS_m[i]
     if (is.na(val)) {
@@ -1650,6 +1708,7 @@ test_ec_concentration <- function(h, min_dS_m = 15,
         next
       }
       missing <- c(missing, "ec_dS_m")
+      undecided <- c(undecided, i)
       next
     }
     primary_ok <- val >= min_dS_m
@@ -1676,7 +1735,7 @@ test_ec_concentration <- function(h, min_dS_m = 15,
   passed <- if (length(passing) > 0L) TRUE
             else if (evaluated == 0L && length(missing) > 0L) NA
             else FALSE
-  .subtest_result(passed = passed, layers = passing,
+  .subtest_result(passed = passed, layers = passing, undecided = undecided,
                    missing = missing, details = details)
 }
 
@@ -1845,10 +1904,12 @@ test_bs_above <- function(h, min_pct = 50, candidate_layers = NULL) {
 test_bs_below <- function(h, max_pct = 50, candidate_layers = NULL) {
   cl <- .candidate_layers(h, candidate_layers)
   passing <- integer(0); missing <- character(0); details <- list()
+  undecided <- integer(0)
   for (i in cl) {
     val <- h$bs_pct[i]
     if (is.na(val)) {
       missing <- c(missing, "bs_pct")
+      undecided <- c(undecided, i)
       next
     }
     details[[as.character(i)]] <- list(
@@ -1861,7 +1922,7 @@ test_bs_below <- function(h, max_pct = 50, candidate_layers = NULL) {
   passed <- if (length(passing) > 0L) TRUE
             else if (evaluated == 0L && length(missing) > 0L) NA
             else FALSE
-  .subtest_result(passed = passed, layers = passing,
+  .subtest_result(passed = passed, layers = passing, undecided = undecided,
                    missing = missing, details = details)
 }
 
@@ -2033,10 +2094,12 @@ test_chernic_color <- function(h, max_top_cm = 20, max_chroma = 2,
 test_oc_above <- function(h, min_pct = 20, candidate_layers = NULL) {
   cl <- .candidate_layers(h, candidate_layers)
   passing <- integer(0); missing <- character(0); details <- list()
+  undecided <- integer(0)
   for (i in cl) {
     val <- h$oc_pct[i]
     if (is.na(val)) {
       missing <- c(missing, "oc_pct")
+      undecided <- c(undecided, i)
       next
     }
     details[[as.character(i)]] <- list(
@@ -2049,7 +2112,7 @@ test_oc_above <- function(h, min_pct = 20, candidate_layers = NULL) {
   passed <- if (length(passing) > 0L) TRUE
             else if (evaluated == 0L && length(missing) > 0L) NA
             else FALSE
-  .subtest_result(passed = passed, layers = passing,
+  .subtest_result(passed = passed, layers = passing, undecided = undecided,
                    missing = missing, details = details)
 }
 
@@ -2179,10 +2242,12 @@ test_bulk_density_below <- function(h, max_g_cm3 = 0.9,
                                        candidate_layers = NULL) {
   cl <- .candidate_layers(h, candidate_layers)
   passing <- integer(0); missing <- character(0); details <- list()
+  undecided <- integer(0)
   for (i in cl) {
     val <- h$bulk_density_g_cm3[i]
     if (is.na(val)) {
       missing <- c(missing, "bulk_density_g_cm3")
+      undecided <- c(undecided, i)
       next
     }
     details[[as.character(i)]] <- list(
@@ -2195,7 +2260,7 @@ test_bulk_density_below <- function(h, max_g_cm3 = 0.9,
   passed <- if (length(passing) > 0L) TRUE
             else if (evaluated == 0L && length(missing) > 0L) NA
             else FALSE
-  .subtest_result(passed = passed, layers = passing,
+  .subtest_result(passed = passed, layers = passing, undecided = undecided,
                    missing = missing, details = details)
 }
 
@@ -2655,9 +2720,21 @@ aggregate_subtests <- function(tests, layer_tests = NULL,
 
   any_test_na <- any(vapply(tests, function(t) is.na(t$passed), logical(1)))
 
+  # v0.9.486: layers left undecided by a subtest count as possible ones.
+  # When no layer passes every subtest but some layer could, once its
+  # missing values are known, the horizon is undecided, not absent.
+  possible_any <- FALSE
+  if (length(layers_passing) == 0L && length(layer_lists) > 0L &&
+      !any(excluded_failed)) {
+    possible_lists <- lapply(tests[layer_tests], .subtest_possible)
+    possible_any <- length(Reduce(intersect, possible_lists)) > 0L
+  }
+
   passed <- if (length(layers_passing) > 0L) {
     TRUE
   } else if (any_test_na && length(missing) > 0L) {
+    NA
+  } else if (possible_any) {
     NA
   } else {
     FALSE

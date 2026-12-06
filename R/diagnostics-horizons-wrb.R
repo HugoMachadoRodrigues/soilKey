@@ -490,13 +490,20 @@ ferralic <- function(pedon,
   # per-layer test: read as a horizon there, it moved profiles of the FEBR and
   # ISIS USDA panels from the Ultisols and Alfisols to the Oxisols, as many
   # wrongly as rightly, and is left to a review of the USDA keys.
+  # v0.9.486: the layers left undecided by the texture or the CEC count
+  # towards the thickness as possible ones. A horizon that reaches 30 cm only
+  # with them is undecided, not absent: until 0.9.485 a profile with no CEC
+  # in the subsoil failed the ferralic horizon and keyed out of the Ferralsols.
+  not_sub <- which(.wrb_not_subsurface(h, site = pedon$site))
   tests$thickness <- if (wrb2022_text)
-    test_minimum_thickness(
+    .test_minimum_thickness_3v(
       h, min_cm = min_thickness,
-      candidate_layers = setdiff(intersect(tests$texture$layers,
-                                           tests$cec_per_clay$layers),
-                                 which(.wrb_not_subsurface(h, site = pedon$site))),
-      adjoining = TRUE)
+      strict = setdiff(intersect(tests$texture$layers,
+                                 tests$cec_per_clay$layers), not_sub),
+      possible = setdiff(intersect(.subtest_possible(tests$texture),
+                                   .subtest_possible(tests$cec_per_clay)), not_sub),
+      adjoining = TRUE,
+      missing = c(tests$texture$missing, tests$cec_per_clay$missing))
   else test_ferralic_thickness(h, min_cm = min_thickness)
 
   agg <- aggregate_subtests(tests)
@@ -734,9 +741,13 @@ calcic <- function(pedon, min_thickness = 15, min_caco3_pct = 15) {
   } else {
     enriched_layers <- tests$caco3$layers
   }
-  tests$thickness <- test_minimum_thickness(h,
-                                              min_cm           = min_thickness,
-                                              candidate_layers = enriched_layers)
+  # v0.9.486: a layer whose CaCO3 is not measured is a possible one.
+  tests$thickness <- .test_minimum_thickness_3v(h, min_cm = min_thickness,
+    strict = enriched_layers,
+    possible = sort(unique(c(enriched_layers, tests$caco3$undecided))),
+    adjoining = FALSE, missing = tests$caco3$missing)
+  if (!is.null(tests$enrichment))
+    tests$enrichment$undecided <- tests$caco3$undecided
 
   agg <- aggregate_subtests(tests)
 
@@ -783,9 +794,12 @@ gypsic <- function(pedon, min_thickness = 15, min_gypsum_pct = 5) {
 
   tests <- list()
   tests$gypsum    <- test_caso4_concentration(h, min_pct = min_gypsum_pct)
-  tests$thickness <- test_minimum_thickness(h,
-                                              min_cm           = min_thickness,
-                                              candidate_layers = tests$gypsum$layers)
+  # v0.9.486: layers left undecided count towards the thickness as possible ones.
+  tests$thickness <- .test_minimum_thickness_3v(h, min_cm = min_thickness,
+                                                 strict = tests$gypsum$layers,
+                                                 possible = .subtest_possible(tests$gypsum),
+                                                 adjoining = FALSE,
+                                                 missing = tests$gypsum$missing)
 
   agg <- aggregate_subtests(tests)
 
@@ -2137,9 +2151,12 @@ salic <- function(pedon,
                                               min_dS_m          = min_ec_dS_m,
                                               alkaline_min_dS_m = alkaline_min_ec_dS_m,
                                               alkaline_min_pH   = alkaline_min_pH)
-  tests$thickness <- test_minimum_thickness(h,
-                                              min_cm           = min_thickness,
-                                              candidate_layers = tests$ec$layers)
+  # v0.9.486: layers left undecided count towards the thickness as possible ones.
+  tests$thickness <- .test_minimum_thickness_3v(h, min_cm = min_thickness,
+                                                 strict = tests$ec$layers,
+                                                 possible = .subtest_possible(tests$ec),
+                                                 adjoining = FALSE,
+                                                 missing = tests$ec$missing)
   tests$product   <- test_salic_product(h,
                                           min_product          = min_product,
                                           alkaline_min_product = alkaline_min_product,

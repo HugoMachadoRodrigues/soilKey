@@ -47,9 +47,10 @@ test_numeric_above <- function(h, column, threshold,
                                   candidate_layers = NULL) {
   cl <- .candidate_layers(h, candidate_layers)
   passing <- integer(0); missing <- character(0); details <- list()
+  undecided <- integer(0)
   for (i in cl) {
     val <- .col_at(h, column, i, default = NA_real_)
-    if (is.na(val)) { missing <- c(missing, column); next }
+    if (is.na(val)) { missing <- c(missing, column); undecided <- c(undecided, i); next }
     details[[as.character(i)]] <- list(
       idx = i, value = val, threshold = threshold,
       passed = val >= threshold
@@ -60,7 +61,7 @@ test_numeric_above <- function(h, column, threshold,
   passed <- if (length(passing) > 0L) TRUE
             else if (evaluated == 0L && length(missing) > 0L) NA
             else FALSE
-  .subtest_result(passed = passed, layers = passing,
+  .subtest_result(passed = passed, layers = passing, undecided = undecided,
                    missing = missing, details = details)
 }
 
