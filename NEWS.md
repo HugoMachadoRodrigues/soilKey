@@ -34,8 +34,9 @@ belongs to the 0.10.0 release.
   USDA 33 to 32. BDsolos (7,714 records) ferralic absent to undecided in
   150; WRB names change in 18 (Sideralic), FAO 1974 in 170 (29 decided
   names change, 24 become undecided, 102 undecided lists change, 15
-  undecided become decided through the WRB umbric stand-in once the USDA
-  umbric epipedon is undecided), SiBCS in 21 (1 becomes undecided, 20
+  undecided become Humic or Gelic Cambisols: the USDA umbric epipedon,
+  now undecided where the BS is missing, gives way to the WRB stand-in,
+  which reads a low base saturation from the Al saturation), SiBCS in 21 (1 becomes undecided, 20
   undecided lists add Latossolos), FAO 1988 and USDA none.
 
 # soilKey 0.9.484
