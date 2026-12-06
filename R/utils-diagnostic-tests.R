@@ -22,14 +22,45 @@
                              layers  = integer(0),
                              missing = character(0),
                              details = NULL,
-                             notes   = NA_character_) {
+                             notes   = NA_character_,
+                             undecided = integer(0)) {
   list(
     passed  = passed,
     layers  = as.integer(layers),
     missing = unique(as.character(missing)),
     details = details,
-    notes   = notes
+    notes   = notes,
+    undecided = sort(unique(as.integer(undecided)))
   )
+}
+
+# v0.9.486: the layers a subtest could not decide for want of data. A
+# horizon whose thickness (or other whole-horizon criterion) can be reached
+# only with them is undecided, not absent. `undecided` is empty for subtests
+# that do not record it yet.
+.subtest_possible <- function(t) {
+  sort(unique(c(as.integer(t$layers), as.integer(t$undecided))))
+}
+
+# v0.9.486: a minimum thickness asked of the layers that meet the other
+# criteria, in three values. TRUE when the layers that pass reach it; NA when
+# only the layers that pass together with those left undecided reach it
+# (missing names the data that would decide them); FALSE otherwise.
+.test_minimum_thickness_3v <- function(h, min_cm, strict, possible,
+                                       adjoining = TRUE,
+                                       missing = character(0)) {
+  s <- test_minimum_thickness(h, min_cm = min_cm, candidate_layers = strict,
+                              adjoining = adjoining)
+  if (isTRUE(s$passed)) return(s)
+  extra <- setdiff(possible, strict)
+  if (length(extra) == 0L) return(s)
+  p <- test_minimum_thickness(h, min_cm = min_cm, candidate_layers = possible,
+                              adjoining = adjoining)
+  if (!isTRUE(p$passed)) return(s)
+  .subtest_result(passed = NA, layers = integer(0),
+                  missing = c(s$missing, missing),
+                  details = list(decided = s$details, with_undecided = p$details),
+                  undecided = intersect(p$layers, extra))
 }
 #' Internal helper: .candidate_layers
 
@@ -558,6 +589,7 @@ test_texture_argic <- function(h, candidate_layers = NULL) {
   passing <- integer(0)
   missing <- character(0)
   details <- list()
+  undecided <- integer(0)
 
   for (i in cl) {
     s <- is_sandy_loam_or_finer(h$sand_pct[i], h$silt_pct[i], h$clay_pct[i])
@@ -571,6 +603,7 @@ test_texture_argic <- function(h, candidate_layers = NULL) {
     if (!is.null(ft)) details[[as.character(i)]]$texture_class_usda <- ft$class
     if (is.na(s)) {
       missing <- c(missing, "sand_pct", "silt_pct", "clay_pct")
+      undecided <- c(undecided, i)
     } else if (s) {
       passing <- c(passing, i)
     }
@@ -585,7 +618,8 @@ test_texture_argic <- function(h, candidate_layers = NULL) {
     passed  = passed,
     layers  = passing,
     missing = missing,
-    details = details
+    details = details,
+    undecided = undecided
   )
 }
 
@@ -645,6 +679,7 @@ test_cec_per_clay <- function(h, max_cmol_per_kg_clay = 16,
   passing <- integer(0)
   missing <- character(0)
   details <- list()
+  undecided <- integer(0)
   # v0.9.86: engine="aqp" auto-enables the ECEC fallback unless the
   # user explicitly opts out via soilKey.ferralic_ecec_fallback = FALSE.
   ecec_fallback_opt <- getOption("soilKey.ferralic_ecec_fallback", NULL)
@@ -681,6 +716,7 @@ test_cec_per_clay <- function(h, max_cmol_per_kg_clay = 16,
     if (is.na(cpc)) {
       if (is.na(cec_used))           missing <- c(missing, "cec_cmol")
       if (is.na(h$clay_pct[i]))      missing <- c(missing, "clay_pct")
+      undecided <- c(undecided, i)
       next
     }
     v  <- round(cpc, 9)
@@ -698,7 +734,8 @@ test_cec_per_clay <- function(h, max_cmol_per_kg_clay = 16,
     passed  = passed,
     layers  = passing,
     missing = missing,
-    details = details
+    details = details,
+    undecided = undecided
   )
 }
 

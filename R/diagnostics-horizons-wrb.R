@@ -490,13 +490,20 @@ ferralic <- function(pedon,
   # per-layer test: read as a horizon there, it moved profiles of the FEBR and
   # ISIS USDA panels from the Ultisols and Alfisols to the Oxisols, as many
   # wrongly as rightly, and is left to a review of the USDA keys.
+  # v0.9.486: the layers left undecided by the texture or the CEC count
+  # towards the thickness as possible ones. A horizon that reaches 30 cm only
+  # with them is undecided, not absent: until 0.9.485 a profile with no CEC
+  # in the subsoil failed the ferralic horizon and keyed out of the Ferralsols.
+  not_sub <- which(.wrb_not_subsurface(h, site = pedon$site))
   tests$thickness <- if (wrb2022_text)
-    test_minimum_thickness(
+    .test_minimum_thickness_3v(
       h, min_cm = min_thickness,
-      candidate_layers = setdiff(intersect(tests$texture$layers,
-                                           tests$cec_per_clay$layers),
-                                 which(.wrb_not_subsurface(h, site = pedon$site))),
-      adjoining = TRUE)
+      strict = setdiff(intersect(tests$texture$layers,
+                                 tests$cec_per_clay$layers), not_sub),
+      possible = setdiff(intersect(.subtest_possible(tests$texture),
+                                   .subtest_possible(tests$cec_per_clay)), not_sub),
+      adjoining = TRUE,
+      missing = c(tests$texture$missing, tests$cec_per_clay$missing))
   else test_ferralic_thickness(h, min_cm = min_thickness)
 
   agg <- aggregate_subtests(tests)
