@@ -25,9 +25,13 @@ to confirm an email link.
 2. **Build the source tarball** at the tag:
    ```bash
    cd ..
-   R CMD build soilKey
-   # produces soilKey_0.9.11.tar.gz (or the latest version)
+   NOT_CRAN=true R CMD build soilKey
+   # produces soilKey_<version>.tar.gz
    ```
+   Build from a clean clone of main, never from a git worktree. The
+   vignettes run their code only when `NOT_CRAN` is `"true"`; without it
+   the HTML vignettes in the tarball come out with code and no output,
+   while `cran-comments.md` says they were built with every chunk run.
 
 3. **Run final CRAN check** on the tarball:
    ```bash
