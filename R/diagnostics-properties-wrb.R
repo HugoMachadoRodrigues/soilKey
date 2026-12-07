@@ -940,6 +940,42 @@ anthric_horizons <- function(pedon,
 }
 
 
+# v0.9.491: Anthrosols, item 2 of WRB 2022 Ch 4 (p. 96): an anthraquic
+# horizon and an underlying hydragric horizon with a combined thickness of
+# >= 50 cm. Until v0.9.490 the key read only item 1 (anthric_horizons()), so
+# a paddy soil whose anthraquic and hydragric horizons both passed was not an
+# Anthrosol. The two horizons are read by anthraquic() and hydragric(); the
+# combined thickness counts the depth from the top of the anthraquic horizon
+# to the bottom of the hydragric horizon below it.
+anthraquic_hydragric_anthrosol <- function(pedon, min_combined_cm = 50) {
+  h <- pedon$horizons
+  ref <- "IUSS Working Group WRB (2022), Chapter 4, Anthrosols, item 2"
+  aq <- anthraquic(pedon)
+  hg <- hydragric(pedon)
+  both <- if (isFALSE(aq$passed) || isFALSE(hg$passed)) FALSE
+          else if (isTRUE(aq$passed) && isTRUE(hg$passed)) TRUE else NA
+  thick <- NA_real_
+  passed <- both
+  layers <- integer(0)
+  if (isTRUE(both)) {
+    ly <- sort(unique(c(aq$layers, hg$layers)))
+    top <- suppressWarnings(min(h$top_cm[aq$layers], na.rm = TRUE))
+    bot <- suppressWarnings(max(h$bottom_cm[hg$layers], na.rm = TRUE))
+    thick <- if (is.finite(top) && is.finite(bot)) bot - top else NA_real_
+    passed <- if (is.na(thick)) NA else thick >= min_combined_cm
+    if (isTRUE(passed)) layers <- ly
+  }
+  DiagnosticResult$new(
+    name = "anthraquic_hydragric_anthrosol", passed = passed, layers = layers,
+    evidence = list(anthraquic = aq, hydragric = hg, combined_cm = thick),
+    missing = if (is.na(passed))
+                unique(c(aq$missing %||% character(0), hg$missing %||% character(0),
+                         if (isTRUE(both)) c("top_cm", "bottom_cm")))
+              else character(0),
+    reference = ref)
+}
+
+
 #' Vertic properties (WRB 2022)
 #'
 #' Tests whether any horizon shows vertic properties -- shrink-swell
