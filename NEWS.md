@@ -12,6 +12,24 @@
 * Effect, measured against 0.9.489: ISIS (974 profiles) no name or grade
   changes.
 
+# soilKey 0.9.491
+
+* WRB 2022: Anthrosols are now also reached by the second item of their key
+  (Chapter 4, p. 96): an anthraquic horizon over a hydragric horizon, both
+  present, with a combined thickness of 50 cm or more. Paddy soils without a
+  hortic, irragric, plaggic, pretic or terric horizon keyed to Hydragric
+  Gleysols, Stagnosols or Andosols, since the Anthrosols tested only the
+  first item. The new internal test `anthraquic_hydragric_anthrosol()` is
+  undecided when either horizon is, and its evidence gives the combined
+  thickness.
+* WRB 2022, anthraquic horizon: an Ahg designation no longer marks it. A
+  gleyed A horizon is common in natural Gleysols and says nothing of a
+  puddled layer; the designations read are Apl, Apg and Hh. A made-up Gleysol
+  with an Ahg over a Bg keyed to a Hydragric Anthrosol by the new route.
+* Effect, measured against 0.9.488: ISIS (974 profiles) two names change,
+  the two paddy profiles, from a Hydragric Gleysol and a Hydragric Andosol
+  to Hydragric Anthrosols (grade C before, A now).
+
 # soilKey 0.9.490
 
 * Frozen layers in a profile from Canada (`site$country` "CA") that

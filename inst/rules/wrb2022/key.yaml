@@ -68,8 +68,9 @@ rsgs:
   - code: AT
     name: Anthrosols
     tests:
-      all_of:
+      any_of:                           # v0.9.491: WRB 2022 Ch 4 (p. 96), items 1 and 2
         - anthric_horizons: {}
+        - anthraquic_hydragric_anthrosol: {}
 
   - code: TC
     name: Technosols
