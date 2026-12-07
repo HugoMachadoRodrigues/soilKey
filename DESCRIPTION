@@ -2,7 +2,7 @@ Package: soilKey
 Type: Package
 Title: Soil Profile Classification under WRB 2022, USDA, 'SiBCS' and 14 Other
     Systems
-Version: 0.9.489
+Version: 0.9.490
 Date: 2026-12-07
 Authors@R:
     person("Hugo", "Rodrigues",
