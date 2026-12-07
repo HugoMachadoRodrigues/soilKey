@@ -49,6 +49,7 @@ test_that("qual_rhodic requires hue redder than 5YR + low value", {
     top_cm = c(0, 30, 80), bottom_cm = c(30, 80, 180),
     munsell_hue_moist = c("10YR", "2.5YR", "2.5YR"),
     munsell_value_moist = c(3, 3, 3),
+    munsell_value_dry = c(4, 4, 4),
     munsell_chroma_moist = c(3, 6, 6),
     clay_pct = c(30, 50, 55), silt_pct = c(20, 15, 15),
     sand_pct = c(50, 35, 30)

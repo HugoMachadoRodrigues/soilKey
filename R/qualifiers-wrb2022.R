@@ -537,11 +537,20 @@ qual_luvic <- function(pedon) .qual_argic_family(pedon, "Luvic", cec = "high", a
       alc <- h$al_cmol[i]
       bcmol <- c(h$ca_cmol[i], h$mg_cmol[i], h$k_cmol[i], h$na_cmol[i])
       als <- h$al_sat_pct[i]
-      if (!is.na(alc) && any(!is.na(bcmol))) {
-        b <- sum(bcmol, na.rm = TRUE)
+      # v0.9.489: with a base not recorded the sum of the others is only a
+      # lower bound of the bases. It can show the bases side (the known
+      # bases already reach factor x Al) but never the Al side, so the layer
+      # goes on to the Al saturation and the pH. Until v0.9.488 the missing
+      # base was read as 0 (Ca not recorded: Oligoeutric to Dystric).
+      b_all <- !anyNA(bcmol)
+      b <- sum(bcmol, na.rm = TRUE)
+      if (!is.na(alc) && b_all) {
         if (alc - factor * b > eps) status <- TRUE
         else if (b - factor * alc >= -eps) status <- FALSE
         else status <- "mid"
+      } else if (!is.na(alc) && any(!is.na(bcmol)) &&
+                 b - factor * alc >= -eps) {
+        status <- FALSE
       } else if (!is.na(als)) {
         d_thr <- 100 * factor / (factor + 1)  # al_sat > this <=> Al > factor*bases
         e_thr <- 100 / (factor + 1)           # al_sat <= this <=> bases >= factor*Al
@@ -923,6 +932,34 @@ qual_sodic <- function(pedon) {
                   from = ms + 25, to = ms + 150)
 }
 
+# v0.9.489: TRUE / FALSE / NA per horizon of the whole profile for the colour
+# qualifiers: the colour state of the window horizons `cand`, kept where the
+# horizon also shows soil formation (cambic criterion 3). Soil formation is a
+# yes-or-no test; a horizon whose colour is undecided and that does not show
+# it stays undecided, since the missing colour may be what the comparison
+# lacked.
+.q_colour_formation <- function(h, cand, colour_ok) {
+  st <- rep(FALSE, nrow(h))
+  open <- cand[!(colour_ok %in% FALSE)]
+  if (!length(open)) return(st)
+  sf <- test_cambic_soil_formation(h, candidate_layers = open)
+  for (k in seq_along(cand)) {
+    i <- cand[k]; c0 <- colour_ok[k]
+    if (isFALSE(c0)) next
+    st[i] <- if (i %in% sf$layers) c0 else if (is.na(c0)) NA else FALSE
+  }
+  st
+}
+.q_colour_run3 <- function(pedon, state) {
+  h <- pedon$horizons
+  ms <- .q_mineral_surface_cm(h); if (is.na(ms)) ms <- 0
+  # Depths below the end of the description were not described: they do not
+  # count (as in .q_colour_run()), so the window ends with the profile.
+  bot <- suppressWarnings(max(h$bottom_cm, na.rm = TRUE))
+  to <- if (is.finite(bot)) min(ms + 150, bot) else ms + 150
+  .q_run_tristate(h, state, 30, from = ms + 25, to = to)
+}
+
 #' Rhodic qualifier (ro): hue redder than 5YR + value < 4 + dry no
 #' more than 1 unit higher than moist (in upper subsoil 25-150 cm).
 #' @param pedon A \code{\link{PedonRecord}}.
@@ -942,19 +979,25 @@ qual_rhodic <- function(pedon) {
   hu <- .munsell_hue_units(h$munsell_hue_moist[cand])  # < 12.5 == redder than 5YR
   vm <- h$munsell_value_moist[cand]
   vd <- h$munsell_value_dry[cand]
-  # value-dry clause applied only where dry colour is recorded (refine-present).
-  colour_ok <- !is.na(hu) & hu < 12.5 & !is.na(vm) & vm < 4 &
-    (is.na(vd) | vd <= vm + 1)
-  colour_layers <- cand[colour_ok]
-  sf <- test_cambic_soil_formation(h, candidate_layers = colour_layers)
-  qual_layers <- intersect(colour_layers, sf$layers)
-  run <- .q_colour_run(pedon, qual_layers)
-  thickness <- run$thickness; qual_layers <- run$layers
-  passed <- isTRUE(run$passed)
+  # v0.9.489: three-valued per horizon. A colour not recorded is undecided
+  # (a horizon always has one), so a missing moist hue, moist value or dry
+  # value leaves the horizon open instead of failing it (moist value) or
+  # passing the dry-value clause (dry value), as until v0.9.488.
+  colour_ok <- .and3v(.and3v(ifelse(is.na(hu), NA, hu < 12.5),
+                             ifelse(is.na(vm), NA, vm < 4)),
+                      ifelse(is.na(vd) | is.na(vm), NA, vd <= vm + 1))
+  qual_layers <- .q_colour_formation(h, cand, colour_ok)
+  run <- .q_colour_run3(pedon, qual_layers)
+  thickness <- run$thickness
+  passed <- run$passed
   DiagnosticResult$new(name = "Rhodic", passed = passed,
-    layers = if (passed) qual_layers else integer(0),
-    evidence = list(thickness_cm = thickness),
-    missing = if (all(is.na(hu))) "munsell_hue_moist" else character(0),
+    layers = if (isTRUE(passed)) run$layers else integer(0),
+    evidence = list(thickness_cm = thickness, layer_status = qual_layers),
+    missing = if (is.na(passed))
+                c(if (anyNA(hu)) "munsell_hue_moist",
+                  if (anyNA(vm)) "munsell_value_moist",
+                  if (anyNA(vd)) "munsell_value_dry")
+              else character(0),
     reference = "WRB (2022) Ch 5, Rhodic")
 }
 
@@ -975,18 +1018,26 @@ qual_chromic <- function(pedon) {
             reference = "WRB (2022) Ch 5, Chromic"))
   hu  <- .munsell_hue_units(h$munsell_hue_moist[cand])  # < 15 == redder than 7.5YR
   chr <- h$munsell_chroma_moist[cand]
-  colour_ok <- !is.na(hu) & hu < 15 & !is.na(chr) & chr > 4
-  colour_layers <- cand[colour_ok]
-  sf <- test_cambic_soil_formation(h, candidate_layers = colour_layers)
-  qual_layers <- intersect(colour_layers, sf$layers)
-  run <- .q_colour_run(pedon, qual_layers)
-  thickness <- run$thickness; qual_layers <- run$layers
-  not_rhodic <- !isTRUE(qual_rhodic(pedon)$passed)
-  passed <- isTRUE(run$passed) && not_rhodic
+  # v0.9.489: three-valued, as Rhodic; and an undecided Rhodic leaves
+  # Chromic undecided (until v0.9.488 it counted as "not Rhodic").
+  colour_ok <- .and3v(ifelse(is.na(hu), NA, hu < 15),
+                      ifelse(is.na(chr), NA, chr > 4))
+  qual_layers <- .q_colour_formation(h, cand, colour_ok)
+  run <- .q_colour_run3(pedon, qual_layers)
+  thickness <- run$thickness
+  rho <- qual_rhodic(pedon)$passed
+  not_rhodic <- if (isTRUE(rho)) FALSE else if (isFALSE(rho)) TRUE else NA
+  passed <- if (isFALSE(run$passed) || isFALSE(not_rhodic)) FALSE
+            else if (isTRUE(run$passed) && isTRUE(not_rhodic)) TRUE else NA
   DiagnosticResult$new(name = "Chromic", passed = passed,
-    layers = if (passed) qual_layers else integer(0),
-    evidence = list(thickness_cm = thickness, not_rhodic = not_rhodic),
-    missing = if (all(is.na(hu))) "munsell_hue_moist" else character(0),
+    layers = if (isTRUE(passed)) run$layers else integer(0),
+    evidence = list(thickness_cm = thickness, not_rhodic = not_rhodic,
+                    layer_status = qual_layers),
+    missing = if (is.na(passed))
+                c(if (anyNA(hu)) "munsell_hue_moist",
+                  if (anyNA(chr)) "munsell_chroma_moist",
+                  if (is.na(not_rhodic)) "Rhodic")
+              else character(0),
     reference = "WRB (2022) Ch 5, Chromic")
 }
 
