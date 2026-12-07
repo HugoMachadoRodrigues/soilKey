@@ -8,9 +8,25 @@
   first item. The new internal test `anthraquic_hydragric_anthrosol()` is
   undecided when either horizon is, and its evidence gives the combined
   thickness.
+* WRB 2022, anthraquic horizon: an Ahg designation no longer marks it. A
+  gleyed A horizon is common in natural Gleysols and says nothing of a
+  puddled layer; the designations read are Apl, Apg and Hh. A made-up Gleysol
+  with an Ahg over a Bg keyed to a Hydragric Anthrosol by the new route.
 * Effect, measured against 0.9.488: ISIS (974 profiles) two names change,
   the two paddy profiles, from a Hydragric Gleysol and a Hydragric Andosol
   to Hydragric Anthrosols (grade C before, A now).
+
+# soilKey 0.9.490
+
+* Frozen layers in a profile from Canada (`site$country` "CA") that
+  declares no notation are read in the Canadian notation: z marks a frozen
+  layer, and f is the illuvial iron and aluminium of a podzolic B (Bf, Bhf).
+  The package's Canadian Podzol example (LFH, Ae, Bf, BC, C), which declares
+  no notation, keyed to a Haplic Cryosol in WRB 2022 and a Typic Haplorthels
+  in USDA; it now keys past them. A declared notation still decides, as for
+  Brazil since 0.9.488.
+* Effect: ISIS (20 Canadian profiles) no name changes; the NPDB reader
+  declares the Canadian notation already.
 
 # soilKey 0.9.489
 

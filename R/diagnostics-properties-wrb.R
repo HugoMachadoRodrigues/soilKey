@@ -711,8 +711,17 @@ retic_properties <- function(pedon, pattern = "glossic|retic|albeluvic") {
   ctry <- toupper(trimws(as.character((site %||% list())$country %||% "")[1L]))
   if (!is.na(ctry) && ctry %in% c("BR", "BRA", "BRAZIL", "BRASIL"))
     return("[Pp][Ee][Rr][Mm][Aa]")
-  if (is.na(ds) || !nzchar(ds)) return("^[A-Z][a-z]*f($|[0-9])|^Cf|[Pp][Ee][Rr][Mm][Aa]")
-  if (ds %in% c("cssc", "cssc3", "canadian", "canada")) return("^[IVX]*[A-Z]+[a-z]*z|[Pp][Ee][Rr][Mm][Aa]")
+  cssc_pat <- "^[IVX]*[A-Z]+[a-z]*z|[Pp][Ee][Rr][Mm][Aa]"
+  # v0.9.490: a profile from Canada that declares no notation is read in the
+  # Canadian one, where f is the Fe and Al of a podzolic B (Bf, Bhf) and z
+  # the frozen layer. Until v0.9.489 the package's own Canadian Podzol
+  # example (LFH, Ae, Bf, BC, C) keyed to a Cryosol in WRB and a Gelisol in
+  # USDA. A declared notation still decides.
+  if (is.na(ds) || !nzchar(ds)) {
+    if (!is.na(ctry) && ctry %in% c("CA", "CAN", "CANADA")) return(cssc_pat)
+    return("^[A-Z][a-z]*f($|[0-9])|^Cf|[Pp][Ee][Rr][Mm][Aa]")
+  }
+  if (ds %in% c("cssc", "cssc3", "canadian", "canada")) return(cssc_pat)
   if (.kidpr_is_declared(ds)) return("\u22a5|\uf05e|[Pp][Ee][Rr][Mm][Aa]")
   key <- .notation_key(ds)
   if (.nz_key_is_nz(key) || .asc_key_is_asc(key)) return("[Pp][Ee][Rr][Mm][Aa]")

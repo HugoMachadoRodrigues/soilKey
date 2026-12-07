@@ -1150,7 +1150,8 @@ chernic <- function(pedon, min_thickness = 30) {
 anthraquic <- function(pedon, min_thickness = 20, max_top_cm = 50) {
   h <- pedon$horizons
   tests <- list()
-  tests$designation <- test_pattern_match(h, "designation", "Apl|Apg|Ahg|Hh")
+  # v0.9.491: Ahg (a gleyed A, common in natural Gleysols) no longer counts
+  tests$designation <- test_pattern_match(h, "designation", "Apl|Apg|Hh")
   tests$top         <- test_starts_within(h, max_top_cm = max_top_cm,
                                             candidate_layers = tests$designation$layers)
   tests$thickness   <- test_minimum_thickness(h, min_cm = min_thickness,
