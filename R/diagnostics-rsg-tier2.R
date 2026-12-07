@@ -659,7 +659,9 @@ planosol <- function(pedon, strict = NULL) {
   z <- .wrb_redox_layers(pedon)
   # one of the two layers at the abrupt textural difference: stagnic, with
   # >= 50% reductimorphic plus oximorphic features, and reducing conditions
-  side_ok <- function(k) .and3(z$stagnic[k], z$area[k] >= 50, z$reducing[k])
+  # v0.9.492: an area that the colours not recorded leave open is undecided
+  area50 <- function(k) if (z$area[k] >= 50) TRUE else if (z$area_high[k] >= 50) NA else FALSE
+  side_ok <- function(k) .and3(z$stagnic[k], area50(k), z$reducing[k])
   verdict <- vapply(pairs, function(p) {
     sides <- vapply(p$between, side_ok, NA)
     near <- if (any(sides %in% TRUE)) TRUE else if (any(is.na(sides))) NA else FALSE
@@ -724,7 +726,7 @@ stagnosol <- function(pedon) {
   w <- pmax(0, pmin(h$bottom_cm, lim) - pmax(h$top_cm, ms))
   w[is.na(w)] <- 0
   low  <- ifelse(z$stagnic %in% TRUE, z$area, 0)
-  high <- ifelse(z$stagnic %in% FALSE, 0, z$area)
+  high <- ifelse(z$stagnic %in% FALSE, 0, z$area_high)
   uncovered <- max(0, span - sum(w))
   denom <- max(span, sum(w))
   frac_low  <- sum(w * low) / 100 / denom
@@ -742,7 +744,11 @@ stagnosol <- function(pedon) {
     evidence = list(redox_layers = z, depth_cm = c(from = ms, to = lim),
                     area_fraction = c(low = frac_low, high = frac_high),
                     area_ok = area_ok, reducing_ok = reducing_ok),
-    missing = if (isTRUE(passed)) character(0) else .redox_missing(z, which(inside & is.na(z$stagnic))),
+    missing = if (isTRUE(passed)) character(0) else unique(c(
+      .redox_missing(z, which(inside & is.na(z$stagnic))),
+      # v0.9.492: the moist colour that would say whether the matrix is grey
+      if (is.na(area_ok) && any(inside & !(z$stagnic %in% FALSE) & is.na(z$grey)))
+        c("munsell_value_moist", "munsell_chroma_moist"))),
     reference = ref
   )
 }

@@ -1,3 +1,17 @@
+# soilKey 0.9.492
+
+* WRB 2022, Stagnosols: a mottled layer whose moist value or chroma is not
+  recorded may have a grey matrix, and the matrix then counts in the area of
+  reductimorphic and oximorphic features. The area was read as the mottles
+  alone, so the package's Stagnosol example with its moist chroma removed
+  failed the Stagnosols with nothing listed as missing and keyed to a
+  Stagnic Cambisol. The Stagnosols are now undecided and name the moist
+  value and chroma as missing. The same open area leaves the 50% of the
+  Planosols and the 25% of the Stagnic qualifier undecided when it decides
+  them. A recorded matrix that is not grey still weighs the mottles only.
+* Effect, measured against 0.9.489: ISIS (974 profiles) no name or grade
+  changes.
+
 # soilKey 0.9.489
 
 * WRB 2022, Dystric, Eutric and their sub-qualifiers: an exchangeable base

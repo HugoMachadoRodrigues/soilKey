@@ -145,6 +145,11 @@
 #'         layer of criteria 4-5 and for a mottled layer whose matrix is grey
 #'         (moist value 4 or more, chroma 2 or less: the matrix is the
 #'         reductimorphic part), the mottles otherwise (100 where unknown);
+#'   \item \code{area_high}: the largest area the layer could have, 100 where
+#'         the moist value or chroma that would make the matrix grey is not
+#'         recorded (v0.9.492), \code{area} otherwise;
+#'   \item \code{grey}: the moist matrix is grey (value 4 or more, chroma 2
+#'         or less), NA when either is not recorded;
 #'   \item \code{reducing}: reducing conditions as \code{test_reducing_conditions}
 #'         reads them.
 #' }
@@ -222,12 +227,20 @@
   crit5 <- .and3v(claric95, at(stag_ox, below))
   stagnic <- .any3v(stag_ox, .any3v(crit4, crit5))
   stagnic[rock] <- FALSE
-  grey <- !is.na(col("munsell_value_moist")) & !is.na(col("munsell_chroma_moist")) &
-    col("munsell_value_moist") >= 4 & col("munsell_chroma_moist") <= 2
-  area <- ifelse(.any3v(crit4, crit5) %in% TRUE | grey, 100, ifelse(is.na(rx), 100, pmin(100, rx)))
+  # v0.9.492: a matrix whose moist value or chroma is not recorded may be
+  # grey; the area is then the mottles at least and the whole layer at most
+  # (area_high). Until then it was read as not grey, so a Stagnosol whose
+  # chroma was not recorded failed with nothing missing.
+  grey <- .and3v(suppressWarnings(as.numeric(col("munsell_value_moist"))) >= 4,
+                 suppressWarnings(as.numeric(col("munsell_chroma_moist"))) <= 2)
+  crit45 <- .any3v(crit4, crit5)
+  area <- ifelse(crit45 %in% TRUE | grey %in% TRUE, 100,
+                 ifelse(is.na(rx), 100, pmin(100, rx)))
+  area_high <- ifelse(is.na(grey) | is.na(crit45), 100, area)
   red_res <- test_reducing_conditions(h, min_redox_pct = min_redox_pct)
   list(reductimorphic = red, oximorphic = oxi, claric = clr, crit1 = crit1, gleyic = gleyic,
        stagnic = stagnic, stagnic_oximorphic = stag_ox, area = area,
+       area_high = area_high, grey = grey,
        reducing = .subtest_by_layer(red_res, n), groundwater = gw, rock = rock)
 }
 
