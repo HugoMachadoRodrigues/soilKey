@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.487</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.488</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,6 +52,12 @@
       <small>Source: <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.488" id="soilkey-09488">soilKey 0.9.488<a class="anchor" aria-label="anchor" href="#soilkey-09488"></a></h2>
+<ul><li>WRB 2022: the frozen suffix of a designation is read with its case, a lower-case f after the master letters (Of, Cf, Bwf). The cryic test read the designation without regard to case, so the OF of the Referentiel pedologique 2008, the fragmented layer of the forest humus, counted as a frozen layer: the package’s podzosol example (OF, OH, Ae, E, BPh, BPs, C) keyed to a Haplic Cryosol. It now keys past the Cryosols. “Permafrost” written in a designation still counts in any case. The other keys read the pattern with its case already.</li>
+<li>In a profile from Brazil (<code>site$country</code> “BR”), f marks plinthic material, as in Bf, Btf and Cf, and only “permafrost” written in a designation marks a frozen layer.</li>
+<li>Effect, measured against 0.9.480: ISIS (974 profiles) no name changes. BDsolos (7,714 records): WRB 2022 names change in 132, all of them Cryosols before (now Acrisols 33, Alisols 33, Regosols 19, Ferralsols 11, Lixisols 9, Umbrisols 9, others 18); USDA in 121, all Gelisols before (Orthels and Turbels; these were all 58 of the BDsolos profiles with evidence grade A in USDA, now C); FAO 1988 in 31 and FAO 1974 in 40 (Gelic units and undecided lists); SiBCS none.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.487" id="soilkey-09487">soilKey 0.9.487<a class="anchor" aria-label="anchor" href="#soilkey-09487"></a></h2>
 <ul><li>Hierarchical keys (the national systems keyed by <code>classify_hierarchical()</code>: CST 2001, ASC, NZSC, KA5, the South African, Korean, Hungarian and Japanese systems, CPCS 1967): a name reached past a class left undecided holds only if that class fails, so it is inferred by elimination. The evidence grade is now C at most, as <code><a href="../reference/classify_usda.html">classify_usda()</a></code> has done since 0.9.415, and a warning names the undecided classes. The grade used to come from the data alone, so nearly every profile with a full analysis got an A whatever the key had left open. The FAO and CSSC keys already lowered it.</li>
