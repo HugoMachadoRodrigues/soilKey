@@ -1,3 +1,19 @@
+# soilKey 0.9.487
+
+* Hierarchical keys (the national systems keyed by `classify_hierarchical()`:
+  CST 2001, ASC, NZSC, KA5, the South African, Korean, Hungarian and
+  Japanese systems, CPCS 1967): a name reached past a class left undecided
+  holds only if that class fails, so it is inferred by elimination. The
+  evidence grade is now C at most, as `classify_usda()` has done since
+  0.9.415, and a warning names the undecided classes. The grade used to come
+  from the data alone, so nearly every profile with a full analysis got an A
+  whatever the key had left open. The FAO and CSSC keys already lowered it.
+* Effect on ISIS (974 profiles), grade A before and after: CST 939 to 76,
+  ASC 939 to 180, NZSC 939 to 25, KA5 939 to 565, South Africa 935 to 229,
+  KIDPR 939 to 463, HSCS 939 to 26, SCSJ 939 to 178, CPCS 939 to 550, CSCJ
+  939 to 167; every other one becomes C. No name changes. RP 2008, FAO 1974,
+  FAO 1988 and CSSC are unchanged (RP 2008 has its own key).
+
 # soilKey 0.9.486
 
 A horizon whose minimum thickness can be reached only with layers left

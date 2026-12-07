@@ -157,7 +157,7 @@ classify_cssc3 <- function(pedon, rules = NULL,
   w <- res$warnings
   # the engine's own sentence counts the classes of a level where none was
   # assigned as tested "before the assigned one"; both are said below
-  w <- w[!grepl("^Provisional: [0-9]+ class", w)]
+  w <- w[!grepl("^Provisional: [0-9]+ class|^The name was reached past [0-9]+ undecided class", w)]
   # a profile of depths and designations: the Canadian key is written in
   # designations, so a class may have passed on them
   np <- w == .NO_PROPERTIES_WARNING

@@ -25,8 +25,8 @@ test_that("it reproduces classify_usda on the canonical fixtures", {
     expect_identical(b$name, a$name, info = f)
     expect_identical(b$rsg_or_order, a$rsg_or_order, info = f)
     # v0.9.415: classify_usda() lowers the grade to C past an undecided
-    # test; classify_hierarchical() marks such a result provisional instead
-    expect_identical(b$evidence_grade, compute_evidence_grade(p, NULL), info = f)
+    # test; since v0.9.487 classify_hierarchical() does the same
+    expect_identical(b$evidence_grade, a$evidence_grade, info = f)
     expect_identical(length(b$provisional_because) > 0L,
                      any(grepl("undecided test", a$warnings)), info = f)
     expect_identical(b$system_id, "usda")
