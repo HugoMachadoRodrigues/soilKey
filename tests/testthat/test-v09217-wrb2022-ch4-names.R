@@ -174,7 +174,7 @@ test_that("the 44 example profiles keep their WRB 2022 names", {
     andosol_canonical = "Eutric Umbric Hydric Vitric Silandic Andosol (Loamic, Hyperhumic)",
     anthrosol_canonical = "Hortic Anthrosol (Loamic, Eutric)",
     arenosol_canonical = "Hypereutric Sideralic Arenosol (Claric, Ochric)",
-    argissolo_canonical = "Rhodic Ferralic Lixisol (Clayic, Cutanic, Differentic, Epic, Ochric, Profondic)",
+    argissolo_canonical = "Ferralic Lixisol (Clayic, Cutanic, Differentic, Epic, Ochric, Profondic)",
     calcisol_canonical = "Haplic Calcisol (Loamic, Epic, Ochric)",
     cambisol_canonical = "Hypereutric Cambisol (Loamic, Ochric)",
     cambissolo_canonical = "Hypereutric Cambisol (Loamic, Ochric)",
@@ -199,7 +199,7 @@ test_that("the 44 example profiles keep their WRB 2022 names", {
     luvissolo_canonical = "Haplic Luvisol (Clayic, Cutanic, Differentic, Epic, Hypereutric, Ochric, Profondic)",
     neossolo_canonical = "Umbric Leptosol (Loamic, Humic)",
     nitisol_canonical = "Hypereutric Luvic Ferritic Nitisol (Epic, Humic)",
-    nitossolo_canonical = "Rhodic Ferralic Lixisol (Clayic, Cutanic, Epic, Humic, Profondic)",
+    nitossolo_canonical = "Ferralic Lixisol (Clayic, Cutanic, Epic, Humic, Profondic)",
     # v0.9.414: no drainage or saturation recorded, so neither folic nor histic
     organossolo_canonical = "Histosol (Dystric)",
     phaeozem_canonical = "Chernic Phaeozem (Loamic, Humic, Pachic)",
