@@ -360,6 +360,51 @@ res_wrb$trace
 #> [1] NA
 #> 
 #> 
+#> $AT$evidence[[2]]
+#> $AT$evidence[[2]]$test_name
+#> [1] "anthraquic_hydragric_anthrosol"
+#> 
+#> $AT$evidence[[2]]$passed
+#> [1] FALSE
+#> 
+#> $AT$evidence[[2]]$layers
+#> integer(0)
+#> 
+#> $AT$evidence[[2]]$missing
+#> character(0)
+#> 
+#> $AT$evidence[[2]]$evidence
+#> $AT$evidence[[2]]$evidence$anthraquic
+#> 
+#> ── DiagnosticResult: anthraquic
+#> Status: failed
+#> Sub-tests:
+#> [fail] designation
+#> [fail] top
+#> [fail] thickness
+#> Reference: IUSS Working Group WRB (2022), Chapter 3.1, Anthraquic horizon
+#> 
+#> $AT$evidence[[2]]$evidence$hydragric
+#> 
+#> ── DiagnosticResult: hydragric
+#> Status: failed
+#> Sub-tests:
+#> [fail] under_anthraquic
+#> [fail] designation
+#> [fail] thickness
+#> Reference: IUSS Working Group WRB (2022), Chapter 3.1, Hydragric horizon
+#> 
+#> $AT$evidence[[2]]$evidence$combined_cm
+#> [1] NA
+#> 
+#> 
+#> $AT$evidence[[2]]$reference
+#> [1] "IUSS Working Group WRB (2022), Chapter 4, Anthrosols, item 2"
+#> 
+#> $AT$evidence[[2]]$notes
+#> [1] NA
+#> 
+#> 
 #> 
 #> $AT$missing
 #> character(0)
