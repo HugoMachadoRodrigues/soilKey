@@ -78,6 +78,13 @@ belongs to the 0.10.0 release.
   which reads a low base saturation from the Al saturation), SiBCS in 21 (1 becomes undecided, 20
   undecided lists add Latossolos), FAO 1988 and USDA none.
 
+# soilKey 0.9.485
+
+* `cran-comments.md` reports the two win-builder R-devel checks (0.9.480:
+  781 s, OK; 0.9.483: 852 s, one NOTE on the spelling of FAO and Unesco in
+  the Description), explains the check time by the amount of R code and
+  compares it with the CRAN checks of 0.9.403. No code change.
+
 # soilKey 0.9.484
 
 * `inst/cran-submission/HOW_TO_SUBMIT.md` is rewritten for an update of a

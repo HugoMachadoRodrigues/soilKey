@@ -44,8 +44,21 @@ and Suggests gains 'ggplot2'; otherwise only Version and Date change.
 
 ### Check time
 
-The step "checking R code for possible problems" is still the longest. As
-for 0.9.403:
+The check takes longer than ten minutes on some machines, and most of it
+is the step "checking R code for possible problems". That step grows with
+the amount of R code: the package keys seventeen systems in 177,000 lines
+and 5,940 functions (156,000 and 5,237 in 0.9.403). Measured on the same
+machine, the code-usage check went from 47 s for 0.9.403 to 54 s for this
+version, 15 % more.
+
+On win-builder R-devel, two uploads of nearly the same code took 781 s
+(0.9.480; R code 407 s, installation 478 s) and 852 s (0.9.483; R code
+517 s, installation 176 s). The rest of the check is short: examples 66 s,
+manuals 67 s, tests 19 s, vignettes 15 s. For comparison, the CRAN checks
+of 0.9.403 report 604 s on r-devel-windows-x86_64, 609 s on
+r-release-windows-x86_64 and 707 s on r-release-linux-x86_64.
+
+What the package does to keep the check short, as for 0.9.403:
 
 * On CRAN (`NOT_CRAN` unset) `tests/testthat.R` runs a smoke set: one
   profile through each of the seventeen keys, the fixture tests of the WRB
@@ -53,16 +66,13 @@ for 0.9.403:
   registry of systems and `classify_all()`. The full suite runs off CRAN.
 * The vignettes run their code only off CRAN. The vignettes in the tarball
   were built with every chunk run.
-
-On macOS (arm64, R 4.6.2), `R CMD check --as-cran` of 0.9.479 took
-338 s of CPU in the timed steps: R code 162 s, installation 55 s, examples
-28 s (37 s with `--run-donttest`), vignettes 17 s, PDF manual 15 s, tests
-8 s.
+* Examples that take more than a second are in `\donttest{}`.
 
 ## Test environments
 
 * macOS 27 (arm64), R 4.6.2: `R CMD check --as-cran` on the built tarball
   of 0.9.479.
+* win-builder, R-devel (2026-11-17 r90926 ucrt): 0.9.480 and 0.9.483.
 * GitHub Actions, `R CMD check` with the full test suite: ubuntu-latest
   R-devel, R-release and R-oldrel-1; macos-latest and windows-latest
   R-release.
@@ -77,7 +87,17 @@ fixed in 0.9.480. The other is local only:
       Skipping checking HTML validation: 'tidy' doesn't look like recent
       enough HTML Tidy.
 
-macOS ships an old `tidy`; win-builder did not give this note for 0.9.403.
+macOS ships an old `tidy`; win-builder does not give this note.
+
+On win-builder R-devel: **Status: OK** for 0.9.480 and **1 NOTE** for
+0.9.483, on the words of the new Description:
+
+    Possibly misspelled words in DESCRIPTION:
+      FAO (14:24)
+      Unesco (14:28)
+
+Both are spelled correctly: they name the FAO-Unesco soil map legends of
+1974 and 1988, which the package implements.
 The tarball is 9.4 MB; the installed size, 26 MB, is reported as INFO
 (R code 11 MB, the rule files of the keys 5.6 MB).
 
