@@ -1,5 +1,29 @@
 # Changelog
 
+## soilKey 0.9.489
+
+- WRB 2022, Dystric, Eutric and their sub-qualifiers: an exchangeable
+  base not recorded is no longer read as zero. The sum of the bases that
+  were recorded is only a lower bound, so it can still show that the
+  bases reach the aluminium, but not the opposite; the layer then goes
+  on to the Al saturation and the pH, as when no cations are recorded.
+  Until 0.9.488 the package’s Ferralsol without its calcium went from
+  Oligoeutric to Dystric.
+- WRB 2022, Rhodic and Chromic: a colour not recorded leaves a horizon
+  undecided. A dry value not recorded no longer passes the dry-value
+  clause of Rhodic, and a moist value, hue or chroma not recorded no
+  longer fails a horizon. A Rhodic left undecided leaves Chromic
+  undecided too (it was read as “not Rhodic”). In the group
+  Rhodic/Chromic/Rubic/Claric the first that passes is still named, as
+  for every group but the texture one.
+- Depths below the end of the description still do not count for the
+  Rhodic and Chromic layer (they were never described).
+- Effect, measured against 0.9.488 on ISIS (974 profiles): 33 WRB names
+  change, no RSG and no grade. Rhodic 66 to 39, Chromic 44 to 38, nearly
+  all for a dry value not recorded; one Arenosol goes from Chromic to
+  Rubic. No base-status qualifier changes (ISIS records all the bases or
+  none).
+
 ## soilKey 0.9.488
 
 - WRB 2022: the frozen suffix of a designation is read with its case, a
