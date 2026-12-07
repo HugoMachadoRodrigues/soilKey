@@ -2158,12 +2158,13 @@ test_top_at_or_above <- function(h, max_top_cm = 0,
 #' for cryic / frozen, hortic / irragric / plaggic / pretic / terric
 #' for anthric).
 #'
-#' @param pattern A regex (case-insensitive).
+#' @param pattern A regex, case-insensitive unless \code{ignore_case = FALSE}.
 #' @param h Numeric threshold or option (see Details).
 #' @param candidate_layers Numeric threshold or option (see Details).
 #' @noRd
 test_designation_pattern <- function(h, pattern,
-                                       candidate_layers = NULL) {
+                                       candidate_layers = NULL,
+                                       ignore_case = TRUE) {
   cl <- .candidate_layers(h, candidate_layers)
   passing <- integer(0); missing <- character(0); details <- list()
   for (i in cl) {
@@ -2172,7 +2173,7 @@ test_designation_pattern <- function(h, pattern,
       missing <- c(missing, "designation")
       next
     }
-    ok <- grepl(pattern, val, ignore.case = TRUE)
+    ok <- grepl(pattern, val, ignore.case = ignore_case)
     details[[as.character(i)]] <- list(
       idx = i, designation = val,
       pattern = pattern, passed = ok

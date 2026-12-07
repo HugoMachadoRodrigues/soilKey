@@ -705,12 +705,18 @@ retic_properties <- function(pedon, pattern = "glossic|retic|albeluvic") {
 # (U+22A5, or U+F05E in the Symbol font), its f being ferruginated (ELf).
 .frozen_designation_pattern <- function(site) {
   ds <- tolower(trimws(as.character((site %||% list())$designation_system %||% NA)[1L]))
-  if (is.na(ds) || !nzchar(ds)) return("^[A-Z][a-z]*f($|[0-9])|^Cf|perma")
-  if (ds %in% c("cssc", "cssc3", "canadian", "canada")) return("^[IVX]*[A-Z]+[a-z]*z|perma")
-  if (.kidpr_is_declared(ds)) return("\u22a5|\uf05e|perma")
+  # v0.9.488: in the Brazilian notation f marks plinthic material (Bf, Btf,
+  # Cf), and Brazil has no permafrost, so a profile from Brazil is frozen
+  # only where "permafrost" is written (BDsolos profiles keyed as Cryosols).
+  ctry <- toupper(trimws(as.character((site %||% list())$country %||% "")[1L]))
+  if (!is.na(ctry) && ctry %in% c("BR", "BRA", "BRAZIL", "BRASIL"))
+    return("[Pp][Ee][Rr][Mm][Aa]")
+  if (is.na(ds) || !nzchar(ds)) return("^[A-Z][a-z]*f($|[0-9])|^Cf|[Pp][Ee][Rr][Mm][Aa]")
+  if (ds %in% c("cssc", "cssc3", "canadian", "canada")) return("^[IVX]*[A-Z]+[a-z]*z|[Pp][Ee][Rr][Mm][Aa]")
+  if (.kidpr_is_declared(ds)) return("\u22a5|\uf05e|[Pp][Ee][Rr][Mm][Aa]")
   key <- .notation_key(ds)
-  if (.nz_key_is_nz(key) || .asc_key_is_asc(key)) return("perma")
-  "^[A-Z][a-z]*f($|[0-9])|^Cf|perma"
+  if (.nz_key_is_nz(key) || .asc_key_is_asc(key)) return("[Pp][Ee][Rr][Mm][Aa]")
+  "^[A-Z][a-z]*f($|[0-9])|^Cf|[Pp][Ee][Rr][Mm][Aa]"
 }
 
 #' Cryic conditions (WRB 2022)
@@ -761,8 +767,12 @@ cryic_conditions <- function(pedon, max_top_cm = 100, max_temp_C = 0) {
     permafrost = test_permafrost_temp_below(h, max_temp_C = max_temp_C,
                                                 max_top_cm = max_top_cm)
   )
+  # v0.9.488: the frozen suffix is a lower-case f after the master letters
+  # (Of, Cf, Bwf); read without regard to case, the pattern took the OF of
+  # the Referentiel pedologique (a fragmented organic layer) and the F of
+  # other notations for a frozen layer, which made Cryosols of forest soils.
   desig <- test_designation_pattern(
-    h, pattern = .frozen_designation_pattern(pedon$site)
+    h, pattern = .frozen_designation_pattern(pedon$site), ignore_case = FALSE
   )
   paths$designation <- list(
     frozen_designation = desig,

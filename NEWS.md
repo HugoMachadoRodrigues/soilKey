@@ -1,3 +1,24 @@
+# soilKey 0.9.488
+
+* WRB 2022: the frozen suffix of a designation is read with its case, a
+  lower-case f after the master letters (Of, Cf, Bwf). The cryic test read
+  the designation without regard to case, so the OF of the Referentiel
+  pedologique 2008, the fragmented layer of the forest humus, counted as a
+  frozen layer: the package's podzosol example (OF, OH, Ae, E, BPh, BPs, C)
+  keyed to a Haplic Cryosol. It now keys past the Cryosols. "Permafrost"
+  written in a designation still counts in any case. The other keys read the
+  pattern with its case already.
+* In a profile from Brazil (`site$country` "BR"), f marks plinthic
+  material, as in Bf, Btf and Cf, and only "permafrost" written in a
+  designation marks a frozen layer.
+* Effect, measured against 0.9.480: ISIS (974 profiles) no name changes.
+  BDsolos (7,714 records): WRB 2022 names change in 132, all of them
+  Cryosols before (now Acrisols 33, Alisols 33, Regosols 19, Ferralsols 11,
+  Lixisols 9, Umbrisols 9, others 18); USDA in 121, all Gelisols before
+  (Orthels and Turbels; these were all 58 of the BDsolos profiles with
+  evidence grade A in USDA, now C); FAO 1988 in 31 and FAO 1974 in 40
+  (Gelic units and undecided lists); SiBCS none.
+
 # soilKey 0.9.487
 
 * Hierarchical keys (the national systems keyed by `classify_hierarchical()`:
