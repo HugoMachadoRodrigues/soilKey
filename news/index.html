@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.486</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.487</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,6 +52,11 @@
       <small>Source: <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.487" id="soilkey-09487">soilKey 0.9.487<a class="anchor" aria-label="anchor" href="#soilkey-09487"></a></h2>
+<ul><li>Hierarchical keys (the national systems keyed by <code>classify_hierarchical()</code>: CST 2001, ASC, NZSC, KA5, the South African, Korean, Hungarian and Japanese systems, CPCS 1967): a name reached past a class left undecided holds only if that class fails, so it is inferred by elimination. The evidence grade is now C at most, as <code><a href="../reference/classify_usda.html">classify_usda()</a></code> has done since 0.9.415, and a warning names the undecided classes. The grade used to come from the data alone, so nearly every profile with a full analysis got an A whatever the key had left open. The FAO and CSSC keys already lowered it.</li>
+<li>Effect on ISIS (974 profiles), grade A before and after: CST 939 to 76, ASC 939 to 180, NZSC 939 to 25, KA5 939 to 565, South Africa 935 to 229, KIDPR 939 to 463, HSCS 939 to 26, SCSJ 939 to 178, CPCS 939 to 550, CSCJ 939 to 167; every other one becomes C. No name changes. RP 2008, FAO 1974, FAO 1988 and CSSC are unchanged (RP 2008 has its own key).</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.486" id="soilkey-09486">soilKey 0.9.486<a class="anchor" aria-label="anchor" href="#soilkey-09486"></a></h2>
 <p>A horizon whose minimum thickness can be reached only with layers left undecided for want of a measurement is now undecided, not absent. This changes WRB 2022 and FAO 1974 names of profiles with missing data and belongs to the 0.10.0 release.</p>
