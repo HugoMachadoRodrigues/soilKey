@@ -1,3 +1,15 @@
+# soilKey 0.9.490
+
+* Frozen layers in a profile from Canada (`site$country` "CA") that
+  declares no notation are read in the Canadian notation: z marks a frozen
+  layer, and f is the illuvial iron and aluminium of a podzolic B (Bf, Bhf).
+  The package's Canadian Podzol example (LFH, Ae, Bf, BC, C), which declares
+  no notation, keyed to a Haplic Cryosol in WRB 2022 and a Typic Haplorthels
+  in USDA; it now keys past them. A declared notation still decides, as for
+  Brazil since 0.9.488.
+* Effect: ISIS (20 Canadian profiles) no name changes; the NPDB reader
+  declares the Canadian notation already.
+
 # soilKey 0.9.488
 
 * WRB 2022: the frozen suffix of a designation is read with its case, a
