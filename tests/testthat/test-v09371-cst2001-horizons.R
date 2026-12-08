@@ -951,7 +951,9 @@ test_that("D3, D5: ESP measured with Mg not recorded is no sodic property; no st
 test_that("D4: hydragric items 4 and 5 not recorded stay undecided where the WRB fails", {
   skip_on_cran()
   p <- .p1(c("Ap1", "Ap2", "Br", "Bg"), films = NA, st3 = NA)
-  expect_false(isTRUE(soilKey:::hydragric(p)$passed))
+  # v0.9.496 (Hugo, 2026-12-08, D1): the WRB reading now passes on the paddy
+  # site; the CST stand-in calls it without that reading, which fails here
+  expect_false(isTRUE(soilKey:::hydragric(p, paddy_site = FALSE)$passed))
   g <- .cg(p, "hydragric_horizon")
   expect_true(is.na(g$full[3]))
   expect_false("stand_in:hydragric" %in% g$r$flags)
