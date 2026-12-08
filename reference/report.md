@@ -20,6 +20,7 @@ report(
   pedon = NULL,
   title = NULL,
   include_family = FALSE,
+  include_familia = TRUE,
   specifiers = FALSE,
   lang = c("en", "pt"),
   systems = c("wrb2022", "sibcs", "usda"),
@@ -59,6 +60,12 @@ report(
   [`classify_usda`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_usda.md)
   to append the USDA family (5th category) to the subgroup. Default
   `FALSE` keeps the output byte-identical to earlier versions.
+
+- include_familia:
+
+  When `x` is a `PedonRecord`, passes through to
+  [`classify_sibcs`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_sibcs.md)
+  to add the SiBCS family (5th level). Default `TRUE`, as before.
 
 - specifiers:
 

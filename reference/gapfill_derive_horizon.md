@@ -8,7 +8,7 @@ effective CEC as `sum(bases) + al`; aluminium saturation as
 Every fill is written with `source = "inferred_prior"` so the
 [`PedonRecord`](https://hugomachadorodrigues.github.io/soilKey/reference/PedonRecord.md)
 authority order keeps it from displacing a measured value and the
-evidence grade drops to `"C"`. Companion to
+evidence grade drops to `"D"`. Companion to
 [`gapfill_within_pedon`](https://hugomachadorodrigues.github.io/soilKey/reference/gapfill_within_pedon.md)
 (depth interpolation) and
 [`apply_soilgrids_depth_prior`](https://hugomachadorodrigues.github.io/soilKey/reference/apply_soilgrids_depth_prior.md)

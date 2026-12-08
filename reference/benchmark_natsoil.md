@@ -5,10 +5,12 @@ Classifies NatSoil pedons with
 and compares the order with the one the surveyors gave
 (`site$reference_asc_order`). A pedon is decided when no order before
 the assigned one was left undecided for missing data; the agreement is
-given for all pedons and for the decided ones. The surveys predate the
+given for all pedons and for the decided ones. Most surveys predate the
 3rd edition's Arenosols (2021), whose soils earlier editions placed in
 the Tenosols and Rudosols: the *edition* figures count an Arenosol given
-to a surveyed Tenosol or Rudosol as agreement.
+to a surveyed Tenosol or Rudosol as agreement, unless the label is of
+the 3rd edition (the edition a SALI report cites, or a description dated
+2022 or later; since 0.9.495).
 
 ## Usage
 

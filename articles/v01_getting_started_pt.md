@@ -734,25 +734,24 @@ res_wrb$trace
 #> 
 #> 
 #> 
-#> $LP$evidence[[1]]$evidence$coarse_fragments
-#> $LP$evidence[[1]]$evidence$coarse_fragments$coarse_at_surface
-#> $LP$evidence[[1]]$evidence$coarse_fragments$coarse_at_surface$passed
+#> $LP$evidence[[1]]$evidence$fine_earth
+#> $LP$evidence[[1]]$evidence$fine_earth$fine_earth_mean
+#> $LP$evidence[[1]]$evidence$fine_earth$fine_earth_mean$passed
 #> [1] NA
 #> 
-#> $LP$evidence[[1]]$evidence$coarse_fragments$coarse_at_surface$layers
+#> $LP$evidence[[1]]$evidence$fine_earth$fine_earth_mean$layers
 #> integer(0)
 #> 
-#> $LP$evidence[[1]]$evidence$coarse_fragments$coarse_at_surface$missing
+#> $LP$evidence[[1]]$evidence$fine_earth$fine_earth_mean$missing
 #> [1] "coarse_fragments_pct"
 #> 
-#> $LP$evidence[[1]]$evidence$coarse_fragments$coarse_at_surface$details
-#> NULL
+#> $LP$evidence[[1]]$evidence$fine_earth$fine_earth_mean$details
+#> $LP$evidence[[1]]$evidence$fine_earth$fine_earth_mean$details$window_cm
+#> [1]  0 75
 #> 
-#> $LP$evidence[[1]]$evidence$coarse_fragments$coarse_at_surface$notes
-#> [1] NA
+#> $LP$evidence[[1]]$evidence$fine_earth$fine_earth_mean$details$fine_earth_pct
+#> [1]   0 100
 #> 
-#> $LP$evidence[[1]]$evidence$coarse_fragments$coarse_at_surface$undecided
-#> integer(0)
 #> 
 #> 
 #> 

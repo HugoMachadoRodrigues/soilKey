@@ -5,20 +5,24 @@ per WRB 2022:
 Designation: a layer at depth &amp;lt;= max_depth
         with designation matching &quot;^R&quot; or &quot;^Cr&quot;
         (continuous rock or weathered rock-like substrate).
-Coarse fragments: a layer at depth &amp;lt;= max_depth
-        with coarse_fragments_pct &amp;gt;= min_coarse_pct (default
-        90% by volume), interpreted as rock-dominated even when not
-        R / Cr-designated.
+Fine earth: less than 20% fine earth (100 minus
+        coarse_fragments_pct), thickness-weighted, from the soil
+        surface to 75 cm or to continuous rock, whichever is shallower
+        (since v0.9.495; until then a layer with &amp;gt;= 90% coarse fragments
+        starting &amp;lt;= max_depth). With engine = &quot;aqp&quot; the
+        older coarse-fragment path with min_coarse_pct is kept.
 Either path qualifies."><meta property="og:description" content="Tests whether continuous rock or rock-like material occurs within
 max_depth cm of the surface. Two alternative paths qualify
 per WRB 2022:
 Designation: a layer at depth &amp;lt;= max_depth
         with designation matching &quot;^R&quot; or &quot;^Cr&quot;
         (continuous rock or weathered rock-like substrate).
-Coarse fragments: a layer at depth &amp;lt;= max_depth
-        with coarse_fragments_pct &amp;gt;= min_coarse_pct (default
-        90% by volume), interpreted as rock-dominated even when not
-        R / Cr-designated.
+Fine earth: less than 20% fine earth (100 minus
+        coarse_fragments_pct), thickness-weighted, from the soil
+        surface to 75 cm or to continuous rock, whichever is shallower
+        (since v0.9.495; until then a layer with &amp;gt;= 90% coarse fragments
+        starting &amp;lt;= max_depth). With engine = &quot;aqp&quot; the
+        older coarse-fragment path with min_coarse_pct is kept.
 Either path qualifies."><meta property="og:image" content="https://hugomachadorodrigues.github.io/soilKey/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
@@ -27,7 +31,7 @@ Either path qualifies."><meta property="og:image" content="https://hugomachadoro
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.493</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.495</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -79,10 +83,12 @@ Either path qualifies."><meta property="og:image" content="https://hugomachadoro
 per WRB 2022:</p><ol><li><p><strong>Designation</strong>: a layer at depth &lt;= <code>max_depth</code>
         with designation matching <code>"^R"</code> or <code>"^Cr"</code>
         (continuous rock or weathered rock-like substrate).</p></li>
-<li><p><strong>Coarse fragments</strong>: a layer at depth &lt;= <code>max_depth</code>
-        with coarse_fragments_pct &gt;= <code>min_coarse_pct</code> (default
-        90% by volume), interpreted as rock-dominated even when not
-        R / Cr-designated.</p></li>
+<li><p><strong>Fine earth</strong>: less than 20% fine earth (100 minus
+        <code>coarse_fragments_pct</code>), thickness-weighted, from the soil
+        surface to 75 cm or to continuous rock, whichever is shallower
+        (since v0.9.495; until then a layer with &gt;= 90% coarse fragments
+        starting &lt;= <code>max_depth</code>). With <code>engine = "aqp"</code> the
+        older coarse-fragment path with <code>min_coarse_pct</code> is kept.</p></li>
 </ol><p>Either path qualifies.</p>
     </div>
 

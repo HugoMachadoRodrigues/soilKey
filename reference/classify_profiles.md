@@ -62,7 +62,7 @@ classify_profiles(
 
   Other arguments forwarded to
   [`classify_all`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_all.md),
-  such as `include_family`.
+  such as `include_family`, or `rules` for local rule sets.
 
 ## Value
 

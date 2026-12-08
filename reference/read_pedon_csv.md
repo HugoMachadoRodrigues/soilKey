@@ -11,7 +11,7 @@ template
 ## Usage
 
 ``` r
-read_pedon_csv(file, site = NULL, sep = "auto")
+read_pedon_csv(file, site = NULL, sep = "auto", dec = "auto")
 ```
 
 ## Arguments
@@ -30,6 +30,14 @@ read_pedon_csv(file, site = NULL, sep = "auto")
 
   Field separator. `"auto"` (default) uses a tab for `.tsv` files and a
   comma otherwise.
+
+- dec:
+
+  Decimal mark. `"auto"` (default, v0.9.494) uses a comma when
+  `sep = ";"` (the usual export of spreadsheets set to a language that
+  writes decimal commas) and a point otherwise. A value of a numeric
+  column that still cannot be read as a number is named in a warning
+  instead of becoming `NA` silently.
 
 ## Value
 

@@ -68,7 +68,7 @@ str(horizontes[, .(designation, top_cm, bottom_cm, ph_h2o, clay_pct, bs_pct)])
 #>  $ ph_h2o     : num  5.5 5.3 5 5 5.1
 #>  $ clay_pct   : num  18 28 45 42 38
 #>  $ bs_pct     : num  35 25 20 18 20
-#>  - attr(*, ".internal.selfref")=<pointer: 0x5661b1ecc1b0>
+#>  - attr(*, ".internal.selfref")=<pointer: 0x559bf1f8d1b0>
 ```
 
 Construindo o `PedonRecord` (R6 com `site` + `horizons`):
@@ -319,6 +319,7 @@ print(res$usda)
 #> 
 #> Name: Ultisols
 #> RSG/Order: Ultisols
+#> Provisional: undecided before it, orders:SP, orders:AD, orders:AS
 #> Evidence grade: C
 #> 
 #> ── Ambiguities
@@ -341,6 +342,7 @@ print(res$usda)
 #> ── Warnings
 #> ! The name was reached past 3 undecided test(s) (orders:SP, orders:AD, orders:AS): it holds only if they fail, so it is inferred by elimination and the evidence grade is at most C. See $ambiguities and $missing_data.
 #> ! Suborder undecided: no taxon passed and HC, HD, HE could not be decided, so the name stops at the level above. See $ambiguities.
+#> ! Order provisional: Spodosols, Andisols, Aridisols undecided before Ultisols; the name holds only if they all fail.
 #> 
 #> ── Key trace
 #> (13 classes tested before assignment)

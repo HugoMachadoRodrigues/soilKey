@@ -8,9 +8,12 @@ Tests whether continuous rock or rock-like material occurs within
     matching `"^R"` or `"^Cr"` (continuous rock or weathered rock-like
     substrate).
 
-2.  **Coarse fragments**: a layer at depth \<= `max_depth` with
-    coarse_fragments_pct \>= `min_coarse_pct` (default 90% by volume),
-    interpreted as rock-dominated even when not R / Cr-designated.
+2.  **Fine earth**: less than 20% fine earth (100 minus
+    `coarse_fragments_pct`), thickness-weighted, from the soil surface
+    to 75 cm or to continuous rock, whichever is shallower (since
+    v0.9.495; until then a layer with \>= 90% coarse fragments starting
+    \<= `max_depth`). With `engine = "aqp"` the older coarse-fragment
+    path with `min_coarse_pct` is kept.
 
 Either path qualifies.
 

@@ -65,19 +65,20 @@ The names are the Hungarian singular, as the text's naming example
 writes them; `levels$name_en` gives an English gloss. The key reads the
 FAO (2006) horizon notation the text adopts (an l or r suffix shows
 reductive conditions; i slickensides; k carbonates; n sodium; p
-ploughing; t clay accumulation; u artefacts; w a cambic horizon), moist
-and dry Munsell colours, texture (Hungarian names of the USDA triangle
-the text prints, English names, or lab clay, silt and sand), organic
-carbon, bulk density, CaCO3, effervescence, secondary carbonates, base
-saturation, exchangeable Na, Mg and the CEC, structure, slickensides,
-cracks, clay films, coarse fragments, artefacts, the layer origin, the
-dipyridyl test (`childs_test`), redoximorphic features, and the total
-water-soluble salts (`soluble_salts_pct`, Hungarian method). From the
-site it reads `land_use`, `methane_odour`, `geomembrane`,
-`mechanical_mixing_depth_cm` and `anthropic_truncation`. Features a
-describer records when met (artefacts, mottles, secondary carbonates,
-cracks) are absent when not recorded. The choices where the text is
-silent are listed in
+ploughing; t clay accumulation; u artefacts; w a cambic horizon; since
+v0.9.495, where `site$designation_system` declares another notation, its
+masters and only the suffixes of the same meaning), moist and dry
+Munsell colours, texture (Hungarian names of the USDA triangle the text
+prints, English names, or lab clay, silt and sand), organic carbon, bulk
+density, CaCO3, effervescence, secondary carbonates, base saturation,
+exchangeable Na, Mg and the CEC, structure, slickensides, cracks, clay
+films, coarse fragments, artefacts, the layer origin, the dipyridyl test
+(`childs_test`), redoximorphic features, and the total water-soluble
+salts (`soluble_salts_pct`, Hungarian method). From the site it reads
+`land_use`, `methane_odour`, `geomembrane`, `mechanical_mixing_depth_cm`
+and `anthropic_truncation`. Features a describer records when met
+(artefacts, mottles, secondary carbonates, cracks) are absent when not
+recorded. The choices where the text is silent are listed in
 `system.file("rules", "hscs2024", "readings.yaml", package = "soilKey")`.
 
 ## References
@@ -97,18 +98,25 @@ Godollo.
 ``` r
 res <- classify_hscs2024(make_hscs2024_example("steppe"), on_missing = "silent")
 res$name
-#> [1] "Középmélyen erősen karbonátos, mély humuszos rétegű, igen erősen humuszos, fekete Mezőségi talaj (iszapos vályog)"
+#> [1] "Középmélyen közepesen karbonátos, mély humuszos rétegű, igen erősen humuszos, fekete Mezőségi talaj (iszapos vályog)"
 res$levels
-#>                        level                 code                          name
-#> 1                      types                  MEZ                Mezőségi talaj
-#> eros_karbonatos      subtype      eros_karbonatos középmélyen erősen karbonátos
-#> mely_humuszos_retegu subtype mely_humuszos_retegu          mély humuszos rétegű
-#> igen_erosen_humuszos subtype igen_erosen_humuszos          igen erősen humuszos
-#> fekete               subtype               fekete                        fekete
-#> textura              variety              textura                iszapos vályog
+#>                        level                 code
+#> 1                      types                  MEZ
+#> kozepesen_karbonatos subtype kozepesen_karbonatos
+#> mely_humuszos_retegu subtype mely_humuszos_retegu
+#> igen_erosen_humuszos subtype igen_erosen_humuszos
+#> fekete               subtype               fekete
+#> textura              variety              textura
+#>                                                  name
+#> 1                                      Mezőségi talaj
+#> kozepesen_karbonatos középmélyen közepesen karbonátos
+#> mely_humuszos_retegu             mély humuszos rétegű
+#> igen_erosen_humuszos             igen erősen humuszos
+#> fekete                                         fekete
+#> textura                                iszapos vályog
 #>                                           name_en
 #> 1                    Steppe soil (chernozem-like)
-#> eros_karbonatos               strongly calcareous
+#> kozepesen_karbonatos        moderately calcareous
 #> mely_humuszos_retegu      with a deep humic layer
 #> igen_erosen_humuszos          very strongly humic
 #> fekete                                      black

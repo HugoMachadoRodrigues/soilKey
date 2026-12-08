@@ -13,7 +13,7 @@ per system (plus a summary table that's handy for reports)."><meta property="og:
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.493</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.495</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -76,6 +76,7 @@ per system (plus a <code>summary</code> table that's handy for reports).</p>
 <span>  include_family <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  specifiers <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  gapfill <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  rules <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -125,8 +126,17 @@ byte-identical). Opt-in within-pedon depth gap-fill; see
 on a deep copy, so the caller's pedon is never mutated.</p></dd>
 
 
+<dt id="arg-rules">rules<a class="anchor" aria-label="anchor" href="#arg-rules"></a></dt>
+<dd><p>v0.9.494. Rule sets to use instead of the bundled ones, as
+<code><a href="load_rules.html">load_rules</a></code> returns them: a list named by system id
+(<code>list(cssc3 = r)</code>), or one rule set when a single system is
+run. Forwarded to the classifiers that take a <code>rules</code>
+argument. <code>NULL</code> (default): the bundled rules.</p></dd>
+
+
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>Additional named arguments are silently ignored.</p></dd>
+<dd><p>Other named arguments are not used; since v0.9.494 they raise a
+warning naming them (they were silently ignored).</p></dd>
 
 </dl></div>
     <div class="section level2">

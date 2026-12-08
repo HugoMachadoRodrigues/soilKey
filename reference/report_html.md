@@ -15,6 +15,7 @@ report_html(
   pedon = NULL,
   title = NULL,
   include_family = FALSE,
+  include_familia = TRUE,
   specifiers = FALSE,
   lang = c("en", "pt"),
   systems = c("wrb2022", "sibcs", "usda"),
@@ -40,7 +41,7 @@ report_html(
 
   Report title.
 
-- include_family, specifiers:
+- include_family, include_familia, specifiers:
 
   Passed through to the keys when `x` is a `PedonRecord`; see
   [`report`](https://hugomachadorodrigues.github.io/soilKey/reference/report.md).

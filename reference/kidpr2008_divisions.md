@@ -175,8 +175,8 @@ feature w).
 - `stratified_body_kidpr`:
 
   A stratified humus body from the surface, the agro horizons P and PU
-  over RJ, RY or RU counted with them, of `min_cm` or more (the
-  stratozems, B.2; Q21).
+  over RJ, RY or RU counted with them, of more than `min_cm` (the
+  stratozems, B.2; pp. 28, 39, 128).
 
 - `soil_horizon_within_kidpr`:
 

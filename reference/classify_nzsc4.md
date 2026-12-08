@@ -53,7 +53,9 @@ with `system_id` `"nzsc4"`, the deepest class in `name` (the subgroup,
 or the group where no subgroup is keyed yet), the order in
 `rsg_or_order`, the classes of each level in `levels`, the key trace,
 and `provisional_because` (classes before the assigned one that could
-not be decided).
+not be decided). Since 0.9.495 `missing_data` carries an attribute
+`"by_class"`: for each undecided class (`"<level>:<code>"`), the
+attributes its test names as missing.
 
 ## Details
 

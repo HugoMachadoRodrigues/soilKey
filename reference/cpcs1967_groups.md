@@ -45,7 +45,7 @@ gypseous_rendziniform_cpcs(pedon)
 
 isohumic_om20_cpcs(pedon, above = NA, at_least = NA)
 
-textural_b_leached_cpcs(pedon)
+textural_b_leached_cpcs(pedon, ferrallitic = FALSE)
 
 sod_podzolic_cpcs(pedon)
 
@@ -105,9 +105,10 @@ solonetz_cpcs(pedon)
   A
   [`PedonRecord`](https://hugomachadorodrigues.github.io/soilKey/reference/PedonRecord.md).
 
-- kind, within, strong, network, above, at_least:
+- kind, within, strong, network, above, at_least, ferrallitic:
 
-  Arguments written in the rule files.
+  Arguments written in the rule files (`ferrallitic`: the X/36 reading
+  of the textural B, v0.9.495 audit B2).
 
 ## Value
 

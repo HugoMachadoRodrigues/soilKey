@@ -42,7 +42,10 @@ Oxyaquic Hydrosols take the list of the Rudosol or Tenosol suborder the
 soil keys to apart from wetness). The name is that of the deepest class
 assigned, in the book's form "Subgroup, Great Group, Suborder Order"
 ("Bleached, Eutrophic, Red Chromosol"); `rsg_or_order` keeps the order.
-With `include_family = TRUE` the family follows the name as the book
+The Tenosols, the residual order, may be reached past orders the data
+leave undecided: the name is kept, the evidence grade is C at most, the
+undecided orders are listed in `provisional_because` and a warning says
+so. With `include_family = TRUE` the family follows the name as the book
 writes it ("Bleached, Eutrophic, Red Chromosol; thick, non-gravelly,
 loamy/clayey, deep"): see
 [`classify_asc3_family`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_asc3_family.md).
@@ -111,11 +114,12 @@ described moist), mottles, soft and hard carbonate, gypsum, the kind of
 peat, acid sulfate tests, EC of a 1:5 extract, dry and moist strength,
 ped size, nodules, pans and exchangeable bases. From the site it reads
 `drainage_class` (Hydrosols, organic materials, Podosol suborders),
-`tidal_inundation` (Hydrosols, organic materials), `surface_condition`
-(a cracking surface, Vertosols; a saline one, Salic Hydrosols),
-`landform`, `landform_element`, `tidal_zone`, `subaqueous` and
-`salinised` (Hydrosol suborders) and `designation_system` (`"asc"` for
-the Australian notation). The choices where the text is silent are
+`tidal_inundation` (Hydrosols, Organosols; since 0.9.495 an intertidal
+flat or tidal creek as `landform_element` counts too),
+`surface_condition` (a cracking surface, Vertosols; a saline one, Salic
+Hydrosols), `landform`, `landform_element`, `tidal_zone`, `subaqueous`
+and `salinised` (Hydrosol suborders) and `designation_system` (`"asc"`
+for the Australian notation). The choices where the text is silent are
 listed in
 `system.file("rules", "asc3", "readings.yaml", package = "soilKey")`.
 
