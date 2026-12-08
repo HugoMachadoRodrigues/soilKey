@@ -28,7 +28,9 @@ A \code{\link{ClassificationResult}} with \code{system_id}
   group where no subgroup is keyed yet), the order in
   \code{rsg_or_order}, the classes of each level in \code{levels}, the key
   trace, and \code{provisional_because} (classes before the assigned one
-  that could not be decided).
+  that could not be decided). Since 0.9.495 \code{missing_data} carries
+  an attribute \code{"by_class"}: for each undecided class
+  (\code{"<level>:<code>"}), the attributes its test names as missing.
 }
 \description{
 Keys a \code{\link{PedonRecord}} through the New Zealand Soil

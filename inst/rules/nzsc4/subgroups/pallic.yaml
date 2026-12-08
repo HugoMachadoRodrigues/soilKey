@@ -91,8 +91,11 @@ subgroups:
           - near_layer_subgroup_nzsc: {layer: fragipan, feature: sodic, side: above}
       notes: "An argillic or cutanic horizon over the fragipan, and sodic features within or immediately above the fragipan."
 
+    # v0.9.495 (Hugo, 2026-12-08, audit B3): "Mottled-argillic", as the printed
+    # edition (p. 108) and the qmd summary table; the qmd key says
+    # "Argillic-mottled"
     - code: "PXMJ"
-      name: Argillic-mottled Fragic Pallic Soils
+      name: Mottled-argillic Fragic Pallic Soils
       tests:
         all_of:
           - over_fragipan_subgroup_nzsc: {upper: argillic}

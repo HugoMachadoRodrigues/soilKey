@@ -24,7 +24,9 @@
   OH = .nzg_mod("organic", h = list(designation = c("Oh", "Oh", "Om", "C"))),
   # ---- G
   GU = .nzg_mod("gley", h = list(ph_h2o = c(5.6, 3.6, 3.5, 6.2, 6.3), jarosite_present = list(`2` = TRUE, `3` = TRUE))),
-  GT = .nzg_mod("gley", h = list(layer_origin = "tephra")),
+  # v0.9.495 (audit B2): measured glass decides tephric material, so the
+  # example's 0 % glass is removed and the origin word decides
+  GT = .nzg_mod("gley", h = list(layer_origin = "tephra", volcanic_glass_pct = NA)),
   GS = .nzg_mod("gley", h = list(field_texture = c("loamy sand", "sand", "sand", "sand", "sand"), clay_pct = 3, silt_pct = 5, sand_pct = 92)),
   GX = .nzg_mod("gley", h = list(designation = c("Ap", "Bg1", "Bog2", "Bog3", "Cg"), bottom_cm = c(20, 45, 75, 100, 130))),
   GR = .nzg_mod("gley", h = list(designation = c("Ap", "Cg1", "Cg2", "Cg3", "Cg4"), stratification_pattern = list(`2` = "continuous"))),
@@ -97,7 +99,9 @@
   RX = .nzg_mod("recent", h = list(designation = c("Ah", "C1", "R"), top_cm = c(0, 15, 20), bottom_cm = c(15, 20, 40))),
   RS = .nzg_mod("recent", h = list(field_texture = c("silt loam", "loamy sand", "sand"), layer_origin = "dune sand"), site = list(landform = "dune")),
   RF = make_nzsc4_example("recent"),
-  RT = .nzg_mod("recent", h = list(layer_origin = "tephra", field_texture = c("silt loam", "sandy loam", "sandy loam"))),
+  # v0.9.495 (audit B2): measured glass decides tephric material, so the
+  # example's 0 % glass is removed and the origin word decides
+  RT = .nzg_mod("recent", h = list(layer_origin = "tephra", volcanic_glass_pct = NA, field_texture = c("silt loam", "sandy loam", "sandy loam"))),
   RO = .nzg_mod("recent", h = list(layer_origin = "loess"), site = list(landform = "hill slope")),
   # ---- W
   WW = .nzg_mod("raw", site = list(surface_water = "most of the time")),
@@ -107,7 +111,9 @@
   WX = .nzg_mod("raw", h = list(designation = c("C1", "R"), top_cm = c(0, 20), bottom_cm = c(20, 60))),
   WS = make_nzsc4_example("raw"),
   WF = .nzg_mod("raw", h = list(field_texture = "silt loam", clay_pct = 15, silt_pct = 60, sand_pct = 25, layer_origin = "alluvium")),
-  WT = .nzg_mod("raw", h = list(field_texture = "loam", clay_pct = 10, silt_pct = 40, sand_pct = 50, coarse_fragments_pct = 70, layer_origin = "tephra", rock_origin = "basaltic scoria")),
+  WT = .nzg_mod("raw", h = list(field_texture = "loam", clay_pct = 10, silt_pct = 40, sand_pct = 50, coarse_fragments_pct = 70,   # v0.9.495 (audit B2): measured glass decides tephric material, so the
+  # example's 0 % glass is removed and the origin word decides
+layer_origin = "tephra", rock_origin = "basaltic scoria", volcanic_glass_pct = NA)),
   WO = .nzg_mod("raw", h = list(field_texture = "silt loam", clay_pct = 15, silt_pct = 60, sand_pct = 25))
 )
 

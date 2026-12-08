@@ -24,7 +24,9 @@
 .nzs_of <- function(...) .nzs_o(designation = c("Of", "Of", "Oh", "C"), ...)
 .nzs_oh <- function(...) .nzs_o(designation = c("Oh", "Oh", "Om", "C"), ...)
 .nzs_gu <- function(...) .nzs_g(ph_h2o = c(5.6, 3.6, 3.5, 6.2, 6.3), jarosite_present = list(`2` = TRUE, `3` = TRUE), ...)
-.nzs_gt <- function(...) .nzs_g(layer_origin = "tephra", ...)
+# v0.9.495 (audit B2): measured glass decides tephric material, so the
+# example's 0 % glass is removed and the origin word decides
+.nzs_gt <- function(...) .nzs_g(layer_origin = "tephra", volcanic_glass_pct = NA, ...)
 .nzs_gs <- function(ft = c("loamy sand", "sand", "sand", "sand", "sand"), ...) .nzs_g(field_texture = ft, clay_pct = 3, silt_pct = 5, sand_pct = 92, ...)
 .nzs_gx <- function(des = c("Ap", "Bg1", "Bog2", "Bog3", "Cg"), ...) .nzs_g(designation = des, bottom_cm = c(20, 45, 75, 100, 130), ...)
 .nzs_gr <- function(...) .nzs_g(designation = c("Ap", "Cg1", "Cg2", "Cg3", "Cg4"), stratification_pattern = list(`2` = "continuous"), ...)

@@ -54,7 +54,10 @@
 .nzb_rx2 <- list(top_cm = c(0, 25, 28), bottom_cm = c(25, 28, 50), ph_h2o = c(5.0, 5.0, NA))
 .nzb_rs <- .nzb_g("recent", list(field_texture = c("silt loam", "loamy sand", "sand"), layer_origin = "dune sand"), site = list(landform = "dune"))
 .nzb_rf <- .nzb_g("recent", list())
-.nzb_rt <- .nzb_g("recent", list(layer_origin = "tephra", field_texture = c("silt loam", "sandy loam", "sandy loam")))
+# v0.9.495 (audit B2): measured glass decides tephric material, so the
+# example's 0 % glass is removed and the origin word decides
+.nzb_rt <- .nzb_g("recent", list(layer_origin = "tephra", volcanic_glass_pct = NA,
+                                 field_texture = c("silt loam", "sandy loam", "sandy loam")))
 .nzb_ro <- .nzb_g("recent", list(layer_origin = "loess"), site = list(landform = "hill slope"))
 .nzb_rm <- c("Ah", "C(g)1", "C2")
 .nzb_sulfuric <- list(ph_h2o = list(`2` = 3.5), jarosite_present = list(`2` = TRUE))
@@ -141,7 +144,8 @@
   RSU  = .nzb_rs(sulfidic_s_pct = list(`2` = 0.5)),
   RSM  = .nzb_rs(designation = .nzb_rm),
   RSA  = .nzb_rs(ph_h2o = list(`2` = 5.0)),
-  RSK  = .nzb_rs(layer_origin = "tephric dune sand"),
+  # v0.9.495 (audit B2): no glass recorded, the origin word decides
+  RSK  = .nzb_rs(layer_origin = "tephric dune sand", volcanic_glass_pct = NA),
   RST  = .nzb_rs(),
   RFR  = .nzb_rf(top_cm = c(0, 15, 65), bottom_cm = c(15, 65, 120), ph_h2o = list(`3` = 3.5), jarosite_present = list(`3` = TRUE)),
   RFU  = .nzb_rf(sulfidic_s_pct = list(`2` = 0.5)),
@@ -159,7 +163,9 @@
   RTSP = .nzb_rt(designation = c("Ah", "C1", "bBw"), coarse_fragments_pct = c(60, 60, 0),
                  layer_origin = c("basaltic scoria", "basaltic scoria", "tephra"), volcanic_glass_pct = list(`3` = 50)),
   RTBP = .nzb_rt(designation = c("Ah", "C1", "bBw"), coarse_fragments_pct = 0, volcanic_glass_pct = list(`3` = 50)),
-  RTBL = .nzb_rt(designation = c("Ah", "C1", "bBw"), coarse_fragments_pct = 0, phosphate_retention_pct = list(`3` = 90)),
+  # v0.9.495 (audit B2): the buried B's glass recorded (0 %), as before
+  RTBL = .nzb_rt(designation = c("Ah", "C1", "bBw"), coarse_fragments_pct = 0, phosphate_retention_pct = list(`3` = 90),
+                 volcanic_glass_pct = list(`3` = 0)),
   RTT  = .nzb_rt(),
   ROMP = .nzb_ro(designation = c("Ah", "Bx(g)", "C2"), top_cm = c(0, 15, 28), bottom_cm = c(15, 28, 120),
                  munsell_hue_moist = list(`2` = "10YR"), munsell_chroma_moist = list(`2` = 6), phosphate_retention_pct = list(`2` = 30)),
@@ -179,7 +185,8 @@
   WGF  = .nzb_wg(fluidity_class = list(`1` = "very fluid")),
   WGS  = .nzb_wg(),
   WGT  = do.call(.nzb_wg, .nzb_wsilt),
-  WSK  = .nzb_ws(layer_origin = "tephric dune sand"),
+  # v0.9.495 (audit B2): no glass recorded, the origin word decides
+  WSK  = .nzb_ws(layer_origin = "tephric dune sand", volcanic_glass_pct = NA),
   WST  = make_nzsc4_example("raw")
 )
 
