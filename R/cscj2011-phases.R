@@ -90,17 +90,10 @@
   txt <- tolower(paste(.scsj_txt(x$h, "layer_origin")[rows], collapse = " "))
   if (grepl("dredg|\u6d5a\u6e2b", txt))
     return(.cscj_with_word(.cscj_texture_word(x, big), c("dredged sediment", "\u6d5a\u6e2b\u571f\u7802")))
-  # a dark red colour in a humus-rich A horizon is not that of dark red soil
-  # material
-  a_row <- ifelse(is.na(x$role) | x$role %in% "other", NA, grepl("^A", x$role))
-  low_c <- ifelse(is.na(x$oc), NA, x$oc < 2)
-  dark_red <- .scsj_and(x$colour$dark_red, .scsj_or(low_c, .scsj_not(a_row)))
-  feats <- list(B = x$peat, D = x$kb, E = dark_red, F = x$orig$alluvial, G = .scsj_red_yellow_rows(x))
-  for (k in names(feats)) {
-    v <- .scsj_any(feats[[k]][rows])
-    if (isTRUE(v)) return(.cscj_with_word(.cscj_kind_word(x, big, k), .cscj_material_name(k)))
-    if (is.na(v)) return(na)
-  }
+  mf <- .cscj_fill_features(x, rows)
+  if (length(mf$possible) == 1L && mf$hit)
+    return(.cscj_with_word(.cscj_kind_word(x, big, mf$possible), .cscj_material_name(mf$possible)))
+  if (length(mf$possible)) return(na)
   if (sum(x$thick[rows], na.rm = TRUE) >= 25) {
     gg <- .scsj_part_great_group(.scsj_part_pedon(pedon, rows, complete = TRUE))
     if (is.na(gg)) return(na)
@@ -112,6 +105,10 @@
 # The fill of the Reformed soils (35 cm or more, keyed on its own): its
 # artificial material or dredged sediment, or its great group after the word
 # of .cscj_kind_word() (Hugo, 2026-11-01).
+# v0.9.495 (Hugo, 2026-12-08, audit B3): the great group of its material is
+# first named by its features in the order of the key (peat, kuroboku, dark
+# red, alluvial, red-yellow; IV.3 p. 23), the fill keyed on its own only when
+# none applies.
 .cscj_reformed_fill_material <- function(pedon, x, rows) {
   rows <- x$ord[x$ord %in% rows]
   art <- .scsj_col(x$h, "artefacts_pct")[rows]
@@ -120,6 +117,10 @@
   txt <- tolower(paste(.scsj_txt(x$h, "layer_origin")[rows], collapse = " "))
   if (grepl("dredg|\u6d5a\u6e2b", txt))
     return(.cscj_with_word(.cscj_texture_word(x, big), c("dredged sediment", "\u6d5a\u6e2b\u571f\u7802")))
+  mf <- .cscj_fill_features(x, rows)
+  if (length(mf$possible) == 1L && mf$hit)
+    return(.cscj_with_word(.cscj_kind_word(x, big, mf$possible), .cscj_material_name(mf$possible)))
+  if (length(mf$possible)) return(c(NA_character_, NA_character_))
   gg <- .scsj_part_great_group(.scsj_part_pedon(pedon, rows, complete = TRUE))
   if (is.na(gg)) return(c(NA_character_, NA_character_))
   .cscj_with_word(.cscj_kind_word(x, big, gg), .cscj_material_name(gg))

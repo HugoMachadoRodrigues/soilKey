@@ -359,8 +359,13 @@ sandy_regosols_scsj <- function(pedon) {
   if (is.na(x$surface)) return(.scsj_no_surface("sandy_regosols_scsj", x, "III J, p. 15"))
   h <- x$h
   tx <- .nzsc_texture(h)
-  coarse <- ifelse(!is.na(tx$class), tx$class %in% c("sand", "loamy sand"),
-            ifelse(is.na(tx$group), NA, tx$group == "sandy"))
+  # v0.9.495 (Hugo, 2026-12-08, audit A4, B1): the Japanese texture class
+  # (texture_class_jp, or a Japanese code in field_texture) first: S and LS
+  # are loamy sand or coarser (IV.4, p. 24; CSCJ VI J, p. 44)
+  jp <- .scsj_jp_sandy(h)
+  coarse <- ifelse(!is.na(jp), jp,
+            ifelse(!is.na(tx$class), tx$class %in% c("sand", "loamy sand"),
+            ifelse(is.na(tx$group), NA, tx$group == "sandy")))
   cf <- .scsj_col(h, "coarse_fragments_pct"); gv <- .scsj_col(h, "gravel_pct")
   cfu <- ifelse(!is.na(cf), cf, gv)
   few <- ifelse(is.na(cfu), TRUE, cfu < 35)
@@ -372,7 +377,7 @@ sandy_regosols_scsj <- function(pedon) {
   if (isTRUE(passed) && .scsj_cum(x, rep(FALSE, x$n), 0, 100)$poss > 0) passed <- NA
   .scsj_result("sandy_regosols_scsj", passed, which(inside),
                list(sandy_to_100 = passed),
-               if (is.na(passed)) c("field_texture", "clay_pct", "coarse_fragments_pct") else character(0),
+               if (is.na(passed)) c("texture_class_jp", "field_texture", "clay_pct", "coarse_fragments_pct") else character(0),
                "III J, p. 15")
 }
 
