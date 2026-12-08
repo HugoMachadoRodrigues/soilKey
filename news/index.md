@@ -1,5 +1,29 @@
 # Changelog
 
+## soilKey 0.9.493
+
+- WRB 2022 argic horizon and USDA argillic horizon: the clay-increase
+  test is three-valued. A layer whose clay is not recorded, or a
+  candidate layer with a mineral layer above whose clay is not recorded
+  (it could be the coarser layer), leaves the test undecided when no
+  layer passes; until now it failed as soon as any other pair of layers
+  could be compared, and the Luvisols, Lixisols, Acrisols and Alisols
+  were “failed” with nothing missing. Hard rock (an R layer) is no
+  longer compared: a clay recorded in an R layer made it an argic
+  horizon. Organic layers above (O, H, or 20 % organic carbon or more)
+  are not read as the coarser layer.
+- WRB 2022 Calcisols and Gypsisols (“no argic horizon above” the calcic
+  or gypsic horizon) and the Sodic qualifier (no natric horizon starting
+  \<= 100 cm): an undecided argic horizon holds them only when a layer
+  that could make it starts above the calcic or gypsic horizon, or
+  within 100 cm.
+- Effect, measured against 0.9.491: ISIS (974 profiles) ten names
+  change, no grade. Two Leptic Luvisols whose argic horizon was the R
+  layer become a Regosol and a Cambisol; two Regosols with a calcic
+  horizon from the surface become Haplic Calcisols; six lose the Sodic
+  qualifier because a layer within 100 cm has no clay recorded (an E, an
+  Ah over a Btn, or a C layer), so a natric horizon there is undecided.
+
 ## soilKey 0.9.492
 
 - WRB 2022, Stagnosols: a mottled layer whose moist value or chroma is
