@@ -13,7 +13,9 @@
             munsell_chroma_moist = 4, munsell_hue_dry = "10YR", munsell_value_dry = 6,
             munsell_chroma_dry = 4, structure_type = "massive", structure_grade = "structureless",
             clay_pct = 20, silt_pct = 20, sand_pct = 60, oc_pct = 0.3, effervescence_class = "none",
-            clay_films_amount = "none")
+            clay_films_amount = "none", variegated_colors = "none")
+  # v0.9.495 (audit C7, decision 8): variegation not recorded is undecided,
+  # so the plain layer records its uniform colour, as it records no cutans
   a <- list(...)
   d[names(a)] <- a
   d
@@ -241,7 +243,10 @@ test_that("red and yellow-brown apedal B", {
   # more than 10 % mottles: not apedal when the layer is a soft plinthic B
   # (with grey mottles); undecided when their colours are not recorded (R3,
   # 0.9.357)
-  expect_false(.zp(soilKey:::.za_t_RAB, red(redoximorphic_features_pct = 20, mottle_colors = "10YR 6/1"), 2))
+  # v0.9.495 (audit B3, decision 1): grey mottles alone do not count toward
+  # the soft plinthic B, so the layer stays apedal; grey and other mottles do
+  expect_true(.zp(soilKey:::.za_t_RAB, red(redoximorphic_features_pct = 20, mottle_colors = "10YR 6/1"), 2))
+  expect_false(.zp(soilKey:::.za_t_RAB, red(redoximorphic_features_pct = 20, mottle_colors = "10YR 6/1; 7.5YR 5/8"), 2))
   expect_true(is.na(.zp(soilKey:::.za_t_RAB, red(redoximorphic_features_pct = 20), 2)))
   expect_true(is.na(.zp(soilKey:::.za_t_RAB, red(munsell_hue_moist = NA, munsell_hue_dry = NA), 2)))
   # borderline structure: the CEC under 11 cmol(+)/kg soil (V 21)

@@ -13,7 +13,9 @@
             munsell_chroma_moist = 4, munsell_hue_dry = "10YR", munsell_value_dry = 6,
             munsell_chroma_dry = 4, structure_type = "massive", structure_grade = "structureless",
             clay_pct = 20, silt_pct = 20, sand_pct = 60, oc_pct = 0.3, effervescence_class = "none",
-            clay_films_amount = "none")
+            clay_films_amount = "none", variegated_colors = "none")
+  # v0.9.495 (audit C7, decision 8): variegation not recorded is undecided,
+  # so the plain layer records its uniform colour, as it records no cutans
   a <- list(...)
   d[names(a)] <- a
   d
@@ -106,17 +108,18 @@ test_that("C1: clay films not recorded and argic not holding leave the pedocutan
   r2 <- pcu(p2, 2)
   expect_true(isTRUE(r2$passed))
   expect_true(any(grepl("argic", r2$tag, fixed = TRUE)))
-  # the other refusals of the cutans reader stand: carbonate neoformations
+  # v0.9.495 (audit B1): the other refusals of the Russian cutans reader
+  # (carbonate neoformations, outside the zone of the clay maximum) are no
+  # longer read by the pedocutanic B; the shared reader keeps them
   p3 <- .P394(.melA(), .blkB(30, 150, clay_films_amount = NA, secondary_carbonates_form = "pseudomycelium"))
   expect_true(any(grepl("carbonate neoformations", soilKey:::.kidpr_cutans(soilKey:::.za_x(p3), 2)$note)))
-  expect_false(pcu(p3, 2)$passed)
-  # and outside the zone of the clay maximum of an argic horizon
+  expect_false(isFALSE(pcu(p3, 2)$passed))
   p4 <- .P394(.melA(clay_pct = 15, sand_pct = 65), .blkB(30, 60, clay_films_amount = NA, clay_pct = 45),
               .blkB(60, 150, clay_films_amount = NA, clay_pct = 30))
   k4 <- soilKey:::.kidpr_cutans(soilKey:::.za_x(p4), 3)
   expect_false(k4$passed)
   expect_true(any(grepl("outside the zone of the clay maximum", k4$note)))
-  expect_false(pcu(p4, 3)$passed)
+  expect_false(isFALSE(pcu(p4, 3)$passed))
   # a weak structure is no pedocutanic B, recorded or not
   expect_false(pcu(.P394(.melA(), .blkB(30, 150, clay_films_amount = NA, structure_grade = "weak")), 2)$passed)
   # the shared reader of cutans is unchanged: argic not holding is still no cutans there
@@ -127,7 +130,7 @@ test_that("C1: clay films not recorded and argic not holding leave the pedocutan
 test_that("A1: the humic A of 1977 reads a thin humic form as its orthic counterpart", {
   skip_on_cran()
   map <- soilKey:::.ZA_HUMIC_ORTHIC
-  expect_identical(unname(map[c("Kp", "Ma", "[Ia]", "Sr", "No")]), c("Gf", "Cv", "Hu", "Oa", "Gs"))
+  expect_identical(unname(map[c("Kp", "Ma", "Ia", "Sr", "No")]), c("Gf", "Cv", "Hu", "Oa", "Gs"))  # v0.9.495 audit A1: Inanda is Ia
   for (k in c("inanda", "magwa", "kranskop", "sweetwater", "nomanci")) {
     p <- make_za1991_example(k)
     r <- .cl394(p)
@@ -148,10 +151,10 @@ test_that("A1: the humic A of 1977 reads a thin humic form as its orthic counter
   on.exit(options(old), add = TRUE)
   p2 <- PedonRecord$new(site = p$site, horizons = ensure_horizon_schema(data.table::as.data.table(hz)))
   r2 <- .cl394(p2)
-  skip_if_not(identical(r2$levels$code[1], "[Ia]"))
+  skip_if_not(identical(r2$levels$code[1], "Ia"))  # v0.9.495 audit A1: Inanda is Ia
   h2 <- soilKey:::.za_humic_1977(r2, p2)
   expect_false(h2$mapped)
-  expect_identical(h2$form, "[Ia]")
+  expect_identical(h2$form, "Ia")  # v0.9.495 audit A1: Inanda is Ia
   expect_equal(h2$humic_mm, 500)
   # not a humic form, or no form: unchanged
   ph <- make_za1991_example("hutton")
@@ -192,7 +195,7 @@ test_that("A1: the AfSP benchmark gives the second figure, the main figure uncha
   expect_identical(c(h$mapped, h$gained, h$lost), c(4L, 3L, 1L))
   expect_identical(c(h$score$n, h$score$agree, h$score$decided), c(6L, 4L, 6L))
   rec <- b$records
-  expect_identical(rec$form_1977[rec$id == "H2"], "[Ia]")
+  expect_identical(rec$form_1977[rec$id == "H2"], "Ia")  # v0.9.495 audit A1: Inanda is Ia
   expect_identical(rec$form_1977[rec$id == "H5"], "Gf")
   expect_identical(rec$form_1977[rec$id == "H6"], "Hu")
   expect_false(rec$agree_1977[rec$id == "H5"])

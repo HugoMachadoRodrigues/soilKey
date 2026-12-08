@@ -162,7 +162,7 @@ test_that("the name of Q23: form, family code and name, texture of the A", {
   expect_identical(r2$name, "Hutton, Hu1200 Kelvin")
   expect_true(any(grepl("texture of the A is not in the name", r2$warnings)))
   # a proper name: Inanda's code in soilKey's brackets
-  expect_match(.cl(.ex("inanda"))$name, "^Inanda, \\[Ia\\]1100 Himeville")
+  expect_match(.cl(.ex("inanda"))$name, "^Inanda, Ia1100 Himeville")  # v0.9.495 audit A1: Inanda is Ia
 })
 
 test_that("partial codes: an x for each undecided digit", {

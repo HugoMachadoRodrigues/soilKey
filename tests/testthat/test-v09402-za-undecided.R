@@ -18,8 +18,13 @@
 
 test_that("the canonical Ferralsol keys to Inanda, decided (granular A: humic, not vertic)", {
   skip_on_cran()
-  r <- .za402_cl(make_ferralsol_canonical())
-  expect_identical(r$levels$code[1L], "[Ia]")
+  # v0.9.495 (audit C7, decision 8): variegation not recorded is undecided,
+  # so the B layers record their uniform colour here
+  p <- make_ferralsol_canonical()
+  h <- data.table::copy(p$horizons); h$variegated_colors <- "none"
+  p$horizons <- h
+  r <- .za402_cl(p)
+  expect_identical(r$levels$code[1L], "Ia")  # v0.9.495 audit A1: Inanda is Ia
   expect_identical(r$rsg_or_order, "Inanda")
   expect_match(r$name, "^Inanda, ")
   expect_false(any(startsWith(r$provisional_because, "forms:")))
@@ -38,7 +43,7 @@ test_that("forms undecided and none passed: the candidates are named, provisiona
   expect_true(is.na(r$rsg_or_order))
   expect_match(r$name, "^\\[Undecided in the South African soil classification \\(1991\\): ")
   expect_match(r$name, ", or not classified\\]$")
-  expect_match(r$name, "Inanda ([Ia])", fixed = TRUE)
+  expect_match(r$name, "Inanda (Ia)", fixed = TRUE)  # v0.9.495 audit A1: Inanda is Ia
   expect_match(r$name, "Arcadia (Ar)", fixed = TRUE)
   # in the order of the key, as provisional_because lists them
   und <- sub("^forms:", "", grep("^forms:", r$provisional_because, value = TRUE))
@@ -65,7 +70,8 @@ test_that("not classified only when every form fails", {
   r <- .za402_cl(make_za1991_example("hutton"))
   expect_false(is.na(r$name))
   r <- classify_za1991(make_za1991_example("hutton"), rules = rules, on_missing = "silent")
-  expect_true(is.na(r$name))
+  # v0.9.495 (audit A7, C9): no form is named so, not NA
+  expect_match(r$name, "^\\[Not classified in the South African soil classification")
   expect_identical(nrow(r$levels), 0L)
   expect_true(any(grepl("so the profile is not classified", r$warnings, fixed = TRUE)))
   expect_false(any(grepl("Undecided", r$warnings, fixed = TRUE)))

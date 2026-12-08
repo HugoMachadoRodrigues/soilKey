@@ -99,7 +99,7 @@
 #' of diagnostic horizons and materials (plan 3.1).
 #' @noRd
 .za_view <- function(pedon) {
-  notes <- character(0); tags <- character(0)
+  notes <- character(0); tags <- character(0); deposit_cut <- FALSE
   # R1 (Q7): a horizon is diagnostic only if its top lies above 1500 mm
   lim <- .za_thv("diagnostic_depth") / 10
   top <- suppressWarnings(as.numeric(pedon$horizons$top_cm))
@@ -131,7 +131,10 @@
       notes <- c(notes, sprintf("a recent deposit (%s) over rock or saprolite: the deposit is classified (R4)", by))
     } else if (is.na(th)) {
       notes <- c(notes, "a recent deposit of unrecorded thickness: the profile is classified from the top")
-    } else if (th < .za_thv("burial_deposit") / 10) {
+    } else if (th <= .za_thv("burial_deposit") / 10) {
+      # v0.9.495 (Hugo, 2026-12-08, audits A6, B5; decision 4): a deposit of
+      # exactly 500 mm is set aside too (G: a deposit thicker than 500 mm
+      # is classified; K 38, 74, 75 "more than 500 mm")
       notes <- c(notes, sprintf("a recent deposit %s cm thick (%s) over a buried soil: the buried soil is classified (R3)", format(th), by))
       tags <- c(tags, "buried_soil_classified")
       pedon <- .za_subset(pedon, setdiff(seq_len(nrow(pedon$horizons)), dep$layers))
@@ -141,6 +144,10 @@
       tags <- c(tags, "deposit_classified")
       pedon <- .za_subset(pedon, sort(dep$layers))
       x <- .za_x(pedon)
+      # v0.9.495 (Hugo, 2026-12-08, audit B5): the deposit is the soil
+      # classified and the buried soil lies under it, so the cut profile is
+      # not a description that stops above 1500 mm (Q4)
+      deposit_cut <- TRUE
     }
   }
   fr <- .za_identify(pedon, .profile = x)
@@ -157,17 +164,27 @@
     if (length(tc$notes)) notes <- c(notes, tc$notes)
     add(tc$codes, run)
   }
+  # v0.9.495 (Hugo, 2026-12-08, audit A4; decision 2): a horizon that
+  # follows a layer of no diagnostic horizon is marked (gap), so that a G
+  # horizon must follow the topsoil or the E directly (K 76 Arcadia note i,
+  # K 74 Dundee note iii, K 11 Inhoek note i)
+  gap <- FALSE
   for (i in setdiff(x$ord, run)) {
-    if (isFALSE(fr$passed[i])) next
+    if (isFALSE(fr$passed[i])) { gap <- TRUE; next }
     codes <- if (!is.na(fr$code[i])) fr$code[i] else fr$candidates[[i]]
     k <- length(el)
     # consecutive layers of one code, or undecided between the same codes
     # (D4), are one horizon
-    if (k && length(el[[k]]$layers) && setequal(el[[k]]$codes, codes) && length(el[[k]]$codes) == length(codes) &&
+    # v0.9.495 (Hugo, 2026-12-08, audit A2): only layers of one decided code
+    # are joined; two layers undecided between the same codes stay two
+    # horizons, so that {YAB|RAB} over {YAB|RAB} keeps yellow-brown over red
+    # (Kranskop, Griffin; K 4, 37) among the completions
+    if (k && length(el[[k]]$layers) && length(codes) == 1L && setequal(el[[k]]$codes, codes) && length(el[[k]]$codes) == length(codes) &&
         !(length(run) && k == 1L)) {
       el[[k]]$layers <- c(el[[k]]$layers, i)
       el[[k]]$bottom <- max(el[[k]]$bottom, x$bot[i])
-    } else add(codes, i)
+    } else { add(codes, i); el[[length(el)]]$gap <- gap }
+    gap <- FALSE
   }
   # R6 (Hugo, 2026-11-06): a B of layers that differ in colour (red and
   # yellow-brown apedal) is two horizons when each is 20 cm or more thick,
@@ -181,6 +198,25 @@
       ta <- a$bottom - a$top; tb <- b$bottom - b$top
       lim2 <- .za_thv("colour_split_thickness")
       if (isTRUE(ta >= lim2) && isTRUE(tb >= lim2)) next
+      # v0.9.495 (Hugo, 2026-12-08, audit C2): a thickness not recorded
+      # leaves R6 undecided: two horizons (when neither is known to be
+      # under 20 cm) or one of either colour, flagged
+      if (is.na(ta) || is.na(tb)) {
+        two <- !isTRUE(ta < lim2) && !isTRUE(tb < lim2)
+        both <- c(a$codes, b$codes)
+        if (two) {
+          el[[k]] <- list(codes = both, layers = a$layers, top = a$top, bottom = a$bottom, flag = "colour_undecided")
+          el[[k + 1L]] <- list(codes = c(b$codes, ""), layers = b$layers, top = b$top, bottom = b$bottom, flag = "colour_undecided")
+        } else {
+          el[[k]] <- list(codes = both, layers = c(a$layers, b$layers), top = a$top, bottom = b$bottom, flag = "colour_undecided")
+          el[[k + 1L]] <- NULL
+        }
+        tags <- c(tags, "colour_majority_undecided")
+        notes <- c(notes, sprintf("a red and a yellow-brown apedal layer, a thickness not recorded: %s (R6), undecided",
+                                  if (two) "two horizons or one of either colour" else "one horizon of either colour"))
+        hit <- TRUE
+        break
+      }
       code <- if (isTRUE(tb > ta)) b$codes else a$codes
       el[[k]] <- list(codes = code, layers = c(a$layers, b$layers), top = a$top, bottom = b$bottom, flag = "colour_majority")
       el[[k + 1L]] <- NULL
@@ -191,6 +227,23 @@
       break
     }
     if (!hit) break
+  }
+  # v0.9.495 (Hugo, 2026-12-08, audit B5): a deposit classified that is all
+  # topsoil (one layer, the surface run) still holds its material under the
+  # A: the material the deposit's lowest layer passes (regic sand,
+  # stratified alluvium, man-made deposit), or is undecided between, is
+  # read under the topsoil, flagged; none passing, nothing is added
+  if (deposit_cut && length(el) == 1L && length(run) && all(x$ord %in% run)) {
+    lw <- x$ord[x$n]
+    mt <- vapply(list(RSA = .za_t_RSA, SAL = .za_t_SAL, MMD = .za_t_MMD), function(f) f(x, lw)$passed, NA)
+    cs <- names(mt)[mt %in% TRUE]
+    if (!length(cs) && any(is.na(mt))) cs <- c(names(mt)[is.na(mt)], "")
+    if (length(cs)) {
+      el[[2L]] <- list(codes = cs, layers = integer(0), top = el[[1L]]$bottom, bottom = el[[1L]]$bottom, flag = "deposit_material")
+      tags <- c(tags, "deposit_material_under_topsoil")
+      notes <- c(notes, sprintf("the deposit is all topsoil: its material under the A read as %s, flagged (B5)",
+                                paste(vapply(cs, .za_label, ""), collapse = " or ")))
+    }
   }
   truncated <- FALSE
   tr_codes <- c("RAB", "YAB", "NCA", "DOR", "HPL")
@@ -204,7 +257,7 @@
   if (!is.finite(bot)) bot <- NA_real_
   last <- if (length(el)) el[[length(el)]] else NULL
   ends_rock <- !is.null(last) && identical(last$codes, "HRK")
-  open <- !ends_rock && (is.na(bot) || bot < lim)
+  open <- !ends_rock && !deposit_cut && (is.na(bot) || bot < lim)
   implicit <- FALSE
   if (!is.null(last) && length(last$codes) == 1L && last$codes %in% c("PCU", "PZB") && isTRUE(last$bottom >= lim)) {
     rec <- FALSE
@@ -302,17 +355,27 @@
   all_codes <- c(.za_tokens(), "")
   s <- f$slots; k <- length(s)
   ok <- function(j, cd) cd == s[j] || cd %in% (f$alternatives[[s[j]]] %||% character(0))
-  st <- list(list(j = 0L, last = "", v = NA, done = FALSE))
-  key <- function(z) paste(z$j, z$last, z$v, z$done)
+  # v0.9.495 (audit A4; decision 2): `gap` is TRUE after a layer of no
+  # diagnostic horizon (marked by .za_view(), or an undecided horizon
+  # completed as none); a G slot is not filled after a gap
+  st <- list(list(j = 0L, last = "", v = NA, done = FALSE, gap = FALSE))
+  key <- function(z) paste(z$j, z$last, z$v, z$done, z$gap)
   for (e in view$elements) {
     opts <- if (length(e$codes)) e$codes else all_codes
     nxt <- list()
     for (z in st) for (cd in opts) {
       y <- z
+      if (!z$done && !nzchar(cd)) y$gap <- TRUE
       if (!z$done && nzchar(cd) && cd != z$last) {
         if (z$j < k) {
-          if (ok(z$j + 1L, cd)) { y$j <- z$j + 1L; y$last <- cd } else { y$done <- TRUE; y$v <- FALSE }
-        } else { y$done <- TRUE; y$v <- !(cd %in% f$closed_on) }
+          g_ok <- !(identical(s[z$j + 1L], "G") && (isTRUE(e$gap) || isTRUE(z$gap)))
+          if (ok(z$j + 1L, cd) && g_ok) { y$j <- z$j + 1L; y$last <- cd } else { y$done <- TRUE; y$v <- FALSE }
+        } else {
+          # a G after a gap extends no form, so it closes none
+          closes <- cd %in% f$closed_on && !(cd == "G" && (isTRUE(e$gap) || isTRUE(z$gap)))
+          y$done <- TRUE; y$v <- !closes
+        }
+        y$gap <- FALSE
       }
       nxt[[key(y)]] <- y
     }
@@ -402,13 +465,18 @@ below_horizon_za <- function(pedon, horizon, material = c("SAP", "non_saprolite"
   if (material == "SAP") {
     if (!is.na(hit)) {
       gap <- el[[hit]]$top - limit
-      return(res(isTRUE(gap <= max_cm), sprintf("saprolite or rock %s cm below the %s (%s cm or less)", format(gap), .za_label(horizon), format(max_cm))))
+      # v0.9.495 (Hugo, 2026-12-08, audit A5; decision 3): "within 500 mm"
+      # (K 26, 51, 55) is less than 500 mm, so that exactly 500 mm is "at
+      # least 500 mm" (K 24, 25, 49, 50, 53, 54) only, not both
+      return(res(if (is.na(gap)) NA else gap < max_cm,
+                 sprintf("saprolite or rock %s cm below the %s (under %s cm)", format(gap), .za_label(horizon), format(max_cm)), "top_cm"))
     }
     return(res(if (view$open) NA else FALSE, "no saprolite or rock below", "bottom_cm"))
   }
   if (!is.na(hit)) {
     gap <- el[[hit]]$top - limit
-    return(res(isTRUE(gap >= min_cm), sprintf("%s cm of material above saprolite or rock below the %s (%s cm or more)", format(gap), .za_label(horizon), format(min_cm))))
+    # v0.9.495 (audit C1): a depth not recorded leaves it undecided
+    return(res(if (is.na(gap)) NA else gap >= min_cm, sprintf("%s cm of material above saprolite or rock below the %s (%s cm or more)", format(gap), .za_label(horizon), format(min_cm)), "top_cm"))
   }
   if (view$implicit || isTRUE(bot - limit >= min_cm))
     return(res(TRUE, sprintf("no saprolite or rock within the description%s", if (view$implicit) "; the B reaches 1500 mm (Q4)" else "")))

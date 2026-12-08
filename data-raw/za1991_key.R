@@ -5,10 +5,13 @@
 # tokens of horizons.yaml) and the `closed_on` list: the codes that would
 # extend the form's sequence into another form (Q3, the longest prefix;
 # Fernwood is closed on every subsoil code, K 32 note i). Codes from SASRI
-# (1999), else the 2018 code of the same name (van Tol and Bouwer 2024); Inanda
-# and Plooysburg have none in any open source and take soilKey's [Ia] and
-# [Py]. Only codes, names, page numbers and token sequences are written; no
-# text of the sources.
+# (1999), else the 2018 code of the same name (van Tol and Bouwer 2024);
+# Plooysburg has none in any open source and takes soilKey's [Py].
+# v0.9.495 (Hugo, 2026-12-08, audit A1): SASRI (1999) prints Inanda Ia
+# (S 46-47) and Longlands Lo, Glenrosa Gs and Cartref Cf, so Inanda is Ia, no
+# longer soilKey's [Ia], and the four are tagged sasri1999. Only codes,
+# names, page numbers and token sequences are written; no text of the
+# sources.
 #
 # Run from the package root: Rscript data-raw/za1991_key.R
 
@@ -17,7 +20,7 @@ code   name         src       seq              pages
 Ch     Champagne    sasri1999 OO               'K 17; V 5.1'
 Kp     Kranskop     sasri1999 HA-YAB-RAB       'K 4; V 5.2'
 Ma     Magwa        sasri1999 HA-YAB           'K 5; V 5.3'
-[Ia]   Inanda       soilkey   HA-RAB           'K 6; V 5.4'
+Ia     Inanda       sasri1999 HA-RAB           'K 6; V 5.4'
 Lu     Lusiki       sasri1999 HA-PCU           'K 7; V 5.5'
 Sr     Sweetwater   sasri1999 HA-NCU           'K 8; V 5.6'
 No     Nomanci      sasri1999 HA-LCU           'K 9; V 5.7'
@@ -32,7 +35,7 @@ Mw     Milkwood     sasri1999 MA-HRK           'K 14; V 5.15'
 Ik     Inhoek       sasri1999 MA               'K 11; V 5.16'
 Ka     Katspruit    sasri1999 OA-G             'K 18; V 5.17'
 Kd     Kroonstad    sasri1999 OA-E-G           'K 19; V 5.18'
-Lo     Longlands    sat2018   OA-E-SPL         'K 20; V 5.19'
+Lo     Longlands    sasri1999 OA-E-SPL         'K 20; V 5.19'
 Wa     Wasbank      sasri1999 OA-E-HPL         'K 21; V 5.20'
 Ct     Constantia   sasri1999 OA-E-YAB         'K 22; V 5.21'
 Ts     Tsitsikamma  sat2018   OA-E-PZB-PLP     'K 23; V 5.22'
@@ -43,7 +46,7 @@ Es     Estcourt     sasri1999 OA-E-PRC         'K 27; V 5.26'
 Km     Klapmuts     sasri1999 OA-E-PCU         'K 28; V 5.27'
 Vf     Vilafontes   sasri1999 OA-E-NCU         'K 29; V 5.28'
 Kk     Kinkelbos    sat2018   OA-E-NCA         'K 30; V 5.29'
-Cf     Cartref      sat2018   OA-E-LCU         'K 31; V 5.30'
+Cf     Cartref      sasri1999 OA-E-LCU         'K 31; V 5.30'
 Fw     Fernwood     sasri1999 OA-E             'K 32; V 5.31'
 We     Westleigh    sasri1999 OA-SPL           'K 33; V 5.32'
 Dr     Dresden      sasri1999 OA-HPL           'K 34; V 5.33'
@@ -83,7 +86,7 @@ Ag     Augrabies    sasri1999 OA-NCA           'K 66-67; V 5.66'
 Br     Brandvlei    sat2018   OA-SCH           'K 68; V 5.67'
 Cg     Coega        sat2018   OA-HCH           'K 69; V 5.68'
 Kn     Knersvlakte  sat2018   OA-DOR           'K 70; V 5.69'
-Gs     Glenrosa     sat2018   OA-LCU           'K 71-72; V 5.70'
+Gs     Glenrosa     sasri1999 OA-LCU           'K 71-72; V 5.70'
 Ms     Mispah       sasri1999 OA-HRK           'K 73; V 5.71'
 Du     Dundee       sasri1999 OA-SAL           'K 74; V 5.72'
 Nb     Namib        sasri1999 OA-RSA           'K 75; V 5.73'
@@ -142,8 +145,8 @@ head <- c(
   "# the order of van Huyssteen (2020), which follows the book's (V 9; Q6).",
   "# Written by data-raw/za1991_key.R; edit there.",
   "#",
-  "#   code         SASRI (1999), else the 2018 code of the same name; [Ia] and",
-  "#                [Py] are soilKey's (no code in any open source)",
+  "#   code         SASRI (1999), else the 2018 code of the same name; [Py]",
+  "#                is soilKey's (no code in any open source)",
   "#   name         as printed (Kimberly, Vilafontes; aliases as V and W write them)",
   "#   name_en      soilKey's gloss: the sequence of printed horizon names",
   "#   sequence     the tokens of horizons.yaml, from the top",

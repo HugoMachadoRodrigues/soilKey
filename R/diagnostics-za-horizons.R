@@ -18,8 +18,9 @@
 # Each test is three-valued (TRUE, FALSE, NA) on one layer, and says what it
 # read: the attributes that would decide it (missing), a note, and tags for
 # the stand-ins and fallbacks it used. A field observation not recorded is
-# absent (slickensides, mottles, cutans, variegated colours, effervescence,
-# stratification); a measurement not recorded leaves its test undecided; the
+# absent (slickensides, mottles, cutans, effervescence, stratification;
+# variegated colours no longer, v0.9.495, audit C7: undecided, like a
+# colour); a measurement not recorded leaves its test undecided; the
 # structure, which every layer has in some grade, is not "absent" when not
 # recorded. The order of the tests over a whole layer (.za_identify(), the
 # position pass, the other seventeen horizons and materials) is the next
@@ -97,17 +98,34 @@
   x$top <- if (n) suppressWarnings(as.numeric(h$top_cm)) else numeric(0)
   x$bot <- if (n) suppressWarnings(as.numeric(h$bottom_cm)) else numeric(0)
   x$thick <- ifelse(is.na(x$top) | is.na(x$bot), NA_real_, pmax(0, x$bot - x$top))
-  x$ord <- if (n) order(ifelse(is.na(x$top), Inf, x$top), seq_len(n)) else integer(0)
+  # v0.9.495 (Hugo, 2026-12-08, audit C1): a layer whose top is not
+  # recorded keeps its place among the rows (the rows are in order), not
+  # the bottom of the profile; its depth stays unrecorded, so the tests
+  # that read it are undecided
+  key <- x$top
+  if (n && anyNA(key)) {
+    base <- if (all(is.na(key))) 0 else min(key, na.rm = TRUE) - 1
+    for (k in seq_len(n)) if (is.na(key[k])) key[k] <- if (k == 1L) base else key[k - 1L] + 1e-6
+  }
+  x$ord <- if (n) order(key, seq_len(n)) else integer(0)
   x$rank <- match(seq_len(n), x$ord)
   x$cache <- new.env(parent = emptyenv())
   x$log <- replicate(n, list(), simplify = FALSE)
   x$names <- if (n) tryCatch(.za_pedon_names(pedon), error = function(e) NULL) else NULL
+  # v0.9.495 (Hugo, 2026-12-08, audit C4): the letters of the designations
+  # (R rock, Cr, the master letters, the b of a buried horizon) are read
+  # with their FAO meanings only when the site declares no notation, the
+  # South African one, or one that writes the FAO or USDA letters; under
+  # another (KA5, RP, KIDPR ...) they are not read (a KA5 R is a Rigol)
+  key <- .za_declared_key(x$site)
+  x$fao_letters <- is.na(key) || .za_key_is_za(key) || grepl(.ZA_FAO_NOTATIONS, key)
   x
 }
 
 .za_num <- function(x, i, name) .kidpr_num(x, i, name)
 .za_txt <- function(x, i, name) .kidpr_txt(x, i, name)
 .za_des <- function(x, i) {
+  if (isFALSE(x$fao_letters)) return(NA_character_)
   d <- .kidpr_v(x, i, "designation")
   if (length(d) != 1L || is.na(d) || !nzchar(trimws(as.character(d)))) NA_character_ else trimws(as.character(d))
 }
@@ -457,19 +475,43 @@
 #' plinthic B. Not recorded, absent; recorded only as present
 #' (mottles_present TRUE, the AfSP Mottling), only the amount of the mottles
 #' (redoximorphic_features_pct) decides, else undecided (MP1).
+#' v0.9.495 (Hugo, 2026-12-08, audits B3 and B4, C6; decision 1): only the
+#' mottles that are not grey and the concretions count (S 33: reddish,
+#' yellowish or black mottles; the grey colours are the signs of wetness,
+#' read apart): mottle colours recorded and all grey (a gley hue or low
+#' chroma, Q12), the amount of the mottles does not count; some not grey,
+#' the amount recorded counts whole (the share of the grey ones is not
+#' recorded), noted. Mottle colours recorded that are not all grey with no
+#' amount recorded (and no concretions over 10 %) leave it undecided: the
+#' colours show that mottles are there, and only their amount decides.
 #' @noRd
 .za_few_mottles <- function(x, i) {
   rf <- .za_num(x, i, "redoximorphic_features_pct")
   pn <- c(.za_num(x, i, "plinthite_pct"), .za_num(x, i, "ferric_nodules_pct"))
+  thr <- .za_thv("plinthic_mottles")
+  pns <- if (any(!is.na(pn))) sum(pn, na.rm = TRUE) else NA_real_
   # mottles recorded as present (MP1): only their amount decides, the
   # plinthite and ferric nodules do not stand in for it
   if (isTRUE(.za_mottles_present(x, i)) && is.na(rf))
     return(.za_r(NA, missing = "redoximorphic_features_pct", note = "mottles recorded as present, their amount not recorded"))
-  vals <- c(rf, if (any(!is.na(pn))) sum(pn, na.rm = TRUE))
-  if (all(is.na(vals))) return(.za_r(TRUE, note = "no mottles or concretions recorded"))
+  mot <- .munsell_notations(as.character(.kidpr_v(x, i, "mottle_colors")))
+  grey <- if (nrow(mot)) vapply(seq_len(nrow(mot)), function(k)
+    .za_is_low(mot$family[k], mot$number[k], mot$value[k], mot$chroma[k]), NA) else logical(0)
+  note <- character(0)
+  if (length(grey) && all(grey %in% TRUE)) {
+    if (!is.na(rf)) note <- sprintf("mottles %s %%, all grey: signs of wetness, not counted (S 33; decision 1)", format(rf))
+    rf <- NA_real_
+  } else if (length(grey) && !is.na(rf) && any(grey %in% TRUE)) {
+    note <- "grey and other mottles, their shares not recorded: the whole amount counted"
+  }
+  if (length(grey) && !all(grey %in% TRUE) && is.na(rf) && !isTRUE(pns > thr))
+    return(.za_r(NA, missing = "redoximorphic_features_pct", th = "plinthic_mottles",
+                 note = sprintf("mottle colours %s recorded, their amount not: undecided (B4)",
+                                as.character(.kidpr_v(x, i, "mottle_colors")))))
+  vals <- c(rf, pns)
+  if (all(is.na(vals))) return(.za_r(TRUE, note = c(note, "no mottles or concretions recorded")))
   m <- max(vals, na.rm = TRUE)
-  thr <- .za_thv("plinthic_mottles")
-  .za_r(m <= thr, note = sprintf("mottles and concretions %s %% (plinthic over %s %%)", format(m), format(thr)),
+  .za_r(m <= thr, note = c(note, sprintf("mottles and concretions %s %% (plinthic over %s %%)", format(m), format(thr))),
         th = "plinthic_mottles")
 }
 
@@ -485,12 +527,19 @@
   .za_not(sp, "mottles of a soft plinthic B", always = TRUE)
 }
 
-#' A uniform colour: no variegated colours recorded; for a red horizon,
-#' variegated colours that are all red are allowed (red cutans, S 31).
+#' A uniform colour: variegated colours recorded as none; for a red
+#' horizon, variegated colours that are all red are allowed (red cutans,
+#' S 31). v0.9.495 (Hugo, 2026-12-08, audit C7; decision 8): variegation
+#' not recorded is undecided, like a colour not recorded (no longer read as
+#' a uniform colour), and so is a value that names no colour and no absence.
 #' @noRd
 .za_uniform <- function(x, i, red = FALSE) {
+  raw <- .za_txt(x, i, "variegated_colors")
+  if (is.na(raw)) return(.za_r(NA, missing = "variegated_colors", note = "variegated colours not recorded: a uniform colour undecided"))
+  if (grepl("^(none|no|nil|absent|not variegated|uniform|-)$|^(none|no|nil|absent|not) ", raw))
+    return(.za_r(TRUE, note = sprintf("variegated colours '%s': a uniform colour", raw)))
   vc <- .munsell_notations(as.character(.kidpr_v(x, i, "variegated_colors")))
-  if (!nrow(vc)) return(.za_r(TRUE, note = "no variegated colours recorded"))
+  if (!nrow(vc)) return(.za_r(NA, missing = "variegated_colors", note = sprintf("variegated colours '%s' not read", raw)))
   txt <- as.character(.kidpr_v(x, i, "variegated_colors"))
   if (red) {
     r <- vapply(seq_len(nrow(vc)), function(k) .za_hue_red(list(family = vc$family[k], number = vc$number[k]))$red, NA)
@@ -551,6 +600,12 @@
       top_like <- if (!is.na(t) && nzchar(t)) voc$info[t, "group"] == "topsoil"
                   else if (!is.na(d)) grepl("^[0-9]*(A([a-z0-9]|[PH][0-9]*$|$)|O([a-z0-9]|[IEAP][0-9]*$|$)|H([a-z0-9]|$))", d)
                   else NA
+      # v0.9.495 (Hugo, 2026-12-08, audit C5): a designation that is not
+      # FAO letters (LA, AY, AU, PU of other notations) is not read: it is
+      # no evidence of a subsoil, so a surface layer so written is the
+      # topsoil (R9: any surface horizon is a topsoil)
+      if (isFALSE(top_like) && (is.na(t) || !nzchar(t)) && is.null(tryCatch(.za_letters(d), error = function(e) NULL)))
+        top_like <- NA
       if (k > 1L && isTRUE(top_like) && (is.na(t) || !nzchar(t)) && isTRUE(grepl("^[0-9]*A2", d)) &&
           any(grepl("^[0-9]*A1", vapply(run, function(j) .za_des(x, j) %||% "", "")))) {
         g <- .za_grey_dry(x, i)$passed
@@ -1167,18 +1222,24 @@
           .rp_all(.za_moderate(x, i), .za_not(ch, "prismatic: allowed when the transition is not that of a prismacutanic B (K 53-55)"))
         } else .za_blocky(x, i)
   if (isFALSE(st$passed)) return(st)
-  cut <- .kidpr_cutans(x, i)
-  # C1 (Hugo, 2026-11-10): clay films not recorded and soilKey's argic
-  # horizon not holding is no evidence against cutans (S 31 asks no clay
-  # increase): undecided. Only the decision by argic is read so (its tag,
-  # and the layer not argic); the other refusals of .kidpr_cutans() (no
-  # peds, carbonate neoformations, outside the zone of the clay maximum)
-  # stand. Only here; .kidpr_cutans() is shared with other systems and stays
-  # as it is.
-  if (is.na(.clay_films_class(.kidpr_v(x, i, "clay_films_amount"))) && isFALSE(cut$passed) &&
-      "argic" %in% cut$tag && isFALSE(.kidpr_wrb_layer(x, "argic", i)))
-    cut <- .za_r(NA, missing = "clay_films_amount", tag = cut$tag,
-                 note = c(cut$note, "clay films not recorded: the pedocutanic B needs no clay increase, so argic not holding leaves the cutans undecided (C1)"))
+  # v0.9.495 (Hugo, 2026-12-08, audit B1): the cutans are read here, not by
+  # the Russian .kidpr_cutans(), whose refusals (carbonate neoformations,
+  # clay under 90 % of the argic maximum) are not South African criteria: a
+  # calcareous pedocutanic B exists (FC 16; Va1112) and S 31 and K 53-55 ask
+  # no clay maximum. Clay films common or more; not recorded, soilKey's
+  # argic horizon stands in one way only, flagged: the layer argic, TRUE;
+  # not argic or argic undecided, undecided (C1, Hugo, 2026-11-10: the
+  # pedocutanic B needs no clay increase). The peds are read by the
+  # structure test above.
+  cf <- .clay_films_class(.kidpr_v(x, i, "clay_films_amount"))
+  cut <- if (!is.na(cf)) .za_r(cf >= 3L, note = sprintf("clay films %s", .za_txt(x, i, "clay_films_amount")))
+         else {
+           w <- .kidpr_wrb_layer(x, "argic", i)
+           if (isTRUE(w)) .za_r(TRUE, tag = "argic", note = "clay films not recorded: soilKey's argic horizon stands in (the layer is argic), flagged")
+           else .za_r(NA, missing = "clay_films_amount", tag = "argic",
+                      note = sprintf("clay films not recorded and the layer %s: the pedocutanic B needs no clay increase, so the cutans are undecided (C1)",
+                                     if (isFALSE(w)) "not argic" else "argic undecided"))
+         }
   red <- .za_red(x, i)
   col <- if (isFALSE(red$passed)) .za_r(TRUE, note = "not red: the cutans give the variegation")
          else {
@@ -2069,7 +2130,11 @@ lithocutanic_b_za <- function(pedon, layers = NULL) .za_predicate(pedon, "lithoc
   # the wet materials and the unconsolidated material by what lies above
   wet_to <- unique(.za_wet_by(above))
   wet_ok <- wet_to[nzchar(wet_to)]
-  w <- if (isTRUE(v[["UMN"]]) || is.na(v[["UMN"]])) .za_wetness(x, i) else NULL
+  # v0.9.495 (Hugo, 2026-12-08, audit B7; decision 6): the unconsolidated
+  # material with signs of wetness, like the unspecified one (S 33: "similar"),
+  # by a grey low-chroma matrix only; grey mottles in a matrix that is not
+  # grey no longer make it wet
+  w <- if (isTRUE(v[["UMN"]]) || is.na(v[["UMN"]])) .za_low_chroma(x, i) else NULL
   um_to <- if (!isFALSE(v[["UMN"]])) vapply(above, function(a)
              if (a %in% c("PZB", "PCU", "UMN", "UMW")) "UM" else "", "") else ""
   out_v <- v
@@ -2119,9 +2184,16 @@ lithocutanic_b_za <- function(pedon, layers = NULL) .za_predicate(pedon, "lithoc
   }
   h1 <- .za_t_HA(x, i, 1L)$passed
   ex <- .za_within(first, .ZA_HUMIC_EXCLUDED)
+  # v0.9.495 (Hugo, 2026-12-08, audit B2): T-humic (iv) excludes any
+  # material with signs of wetness, whatever horizon the first subsoil is
+  # identified as (an apedal B with grey mottles too), as pass 1 reads it
+  j <- .za_first_subsoil(x)
+  wet <- if (is.na(j) || isTRUE(ex)) FALSE else .za_wetness(x, j)$passed
+  ex <- .kidpr_or(ex, wet)
   ha <- .kidpr_and(h1, .kidpr_not(ex))
   notes <- character(0)
-  if (isTRUE(h1) && isTRUE(ex)) notes <- "a humic A directly over a horizon T-humic (iv) excludes: orthic (default 7)"
+  if (isTRUE(h1) && isTRUE(wet)) notes <- "a humic A directly over a layer with signs of wetness, T-humic (iv): orthic (default 7)"
+  else if (isTRUE(h1) && isTRUE(ex)) notes <- "a humic A directly over a horizon T-humic (iv) excludes: orthic (default 7)"
   vv <- c(v[c("OO", "VA", "MA")], HA = ha)
   oa <- if (any(vv %in% TRUE)) FALSE else if (all(vv %in% FALSE)) TRUE else NA
   pk <- .za_pick(c(vv, OA = oa))

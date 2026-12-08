@@ -213,7 +213,7 @@ family_digits:
         part: B1
         horizon: YAB
         class: luvic
-  '[Ia]':
+  Ia:
   - position: 1
     classes:
     - - criterion: 2
@@ -1991,8 +1991,8 @@ families:
           part: B1
           horizon: YAB
           class: luvic
-  '[Ia]':
-  - code: '[Ia]1100'
+  Ia:
+  - code: Ia1100
     name: Himeville
     digits: '1100'
     page: K 6
@@ -2008,7 +2008,7 @@ families:
           part: B1
           horizon: RAB
           class: non_luvic
-  - code: '[Ia]1200'
+  - code: Ia1200
     name: Highlands
     digits: '1200'
     page: K 6
@@ -2024,7 +2024,7 @@ families:
           part: B1
           horizon: RAB
           class: luvic
-  - code: '[Ia]2100'
+  - code: Ia2100
     name: Mayfield
     digits: '2100'
     page: K 6
@@ -2040,7 +2040,7 @@ families:
           part: B1
           horizon: RAB
           class: non_luvic
-  - code: '[Ia]2200'
+  - code: Ia2200
     name: Glenariff
     digits: '2200'
     page: K 6
