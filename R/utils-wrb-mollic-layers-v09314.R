@@ -27,7 +27,10 @@
 #                   all), "dry_chroma" (the dry chroma for the moist chroma).
 # Hugo (2026-10-29): the dry value from the moist one, and the carbon proxy
 # only, where no colour at all is recorded.
-.WRB_MOLLIC_COLOUR_READING <- list(dry_from_moist = TRUE, proxies = "carbon")
+# v0.9.495 (Hugo, 2026-12-08): no proxy. A colour not recorded leaves the
+# layer undecided and the Munsell columns are listed as missing; a forest
+# soil with 1.5 % SOC and no colour recorded is no mollic horizon.
+.WRB_MOLLIC_COLOUR_READING <- list(dry_from_moist = TRUE, proxies = character(0))
 
 .wrb_le <- function(x, k) ifelse(is.na(x), NA, x <= k)
 .wrb_ge <- function(x, k) ifelse(is.na(x), NA, x >= k)

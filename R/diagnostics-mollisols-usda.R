@@ -274,11 +274,20 @@ mollic_epipedon_usda <- function(pedon, min_bs = 50, min_oc_pct = 0.6) {
         .mollic_epipedon_usda_uncached(pedon, min_bs, min_oc_pct))
 }
 
-.mollic_epipedon_usda_uncached <- function(pedon, min_bs = 50, min_oc_pct = 0.6) {
-  ref <- "Soil Survey Staff (2022), KST 13th ed., Ch. 3, pp. 14-16"
+.mollic_epipedon_usda_uncached <- function(pedon, min_bs = 50, min_oc_pct = 0.6,
+                                           umbric = FALSE) {
+  # v0.9.495 (Hugo, 2026-12-08): the umbric epipedon (KST 13th ed., pp. 18-20)
+  # is read here too. Its colour, organic carbon, structure and thickness
+  # (item 7, with the 10 cm directly above a lithic, paralithic or densic
+  # contact) are those of the mollic, without the carbonate colour routes;
+  # its base saturation is below 50 % in some part instead of 50 % or more
+  # throughout. A dry value not recorded is read as for the mollic (L27).
+  ref <- if (umbric) "Soil Survey Staff (2022), KST 13th ed., Ch. 3, pp. 18-20"
+         else "Soil Survey Staff (2022), KST 13th ed., Ch. 3, pp. 14-16"
+  nm <- if (umbric) "umbric_epipedon_usda" else "mollic_epipedon_usda"
   H <- pedon$horizons
   res <- function(passed, layers = integer(0), ev = list(), miss = character(0))
-    DiagnosticResult$new(name = "mollic_epipedon_usda", passed = passed,
+    DiagnosticResult$new(name = nm, passed = passed,
                          layers = layers, evidence = ev, missing = miss,
                          reference = ref)
   if (is.null(H) || nrow(H) == 0L) return(res(FALSE, ev = list(reason = "empty horizons")))
@@ -297,6 +306,13 @@ mollic_epipedon_usda <- function(pedon, min_bs = 50, min_oc_pct = 0.6) {
   ca <- .mo_caco3_known(h)
   bs <- .mo_bs(h)
   bs_ok <- function(r) .mo_ge(r, min_bs)
+  bs_um <- bs
+  if (umbric) {
+    # no carbonate colour route; the base saturation is read apart below
+    ca <- rep(0, nrow(h))
+    bs <- rep(100, nrow(h))
+    bs_ok <- function(r) TRUE
+  }
 
   # The mixed upper 18 cm (KST p. 14).
   mixb <- ms + 18; if (!is.na(ct) && ct < mixb) mixb <- ct
@@ -376,6 +392,13 @@ mollic_epipedon_usda <- function(pedon, min_bs = 50, min_oc_pct = 0.6) {
   rule <- vapply(scen, `[[`, "", "rule")
 
   passed <- .mo_and(top_ok, thick_ok)
+  bs_some <- NA
+  if (umbric) {
+    ep_rows <- which(!org & !contact & h$top_cm < poss_bot & h$bottom_cm > ms)
+    bs_some <- .mo_or(vapply(ep_rows, function(i) .mo_not(.mo_ge(.mo_rng(bs_um[i], 0, 100), max(min_bs, 0))), NA))
+    if (!length(ep_rows)) bs_some <- FALSE
+    passed <- .mo_and(passed, bs_some)
+  }
   miss <- character(0)
   if (is.na(passed)) {
     na_in <- function(col, idx) anyNA(.mo_col(h, col)[idx])
@@ -389,7 +412,7 @@ mollic_epipedon_usda <- function(pedon, min_bs = 50, min_oc_pct = 0.6) {
       if (anyNA(ca[idx])) miss <- c(miss, "caco3_pct")
     }
     if (na_in("oc_pct", idx) || is.na(c6b)) miss <- c(miss, "oc_pct")
-    if (anyNA(bs[idx])) miss <- c(miss, "bs_pct")
+    if (anyNA(bs[idx]) || (umbric && is.na(bs_some))) miss <- c(miss, "bs_pct")
     st_na <- idx[vapply(idx, function(i) is.na(.mo_structure_ok(h, i)), NA)]
     if (length(st_na)) {
       if (na_in("structure_type", st_na)) miss <- c(miss, "structure_type")
@@ -412,7 +435,7 @@ mollic_epipedon_usda <- function(pedon, min_bs = 50, min_oc_pct = 0.6) {
     mix_depth_cm = c(ms, mixb),
     mixed = list(value_moist = vm_mix, chroma_moist = cm_mix, value_dry = vd_mix,
                  caco3_pct = ca_mix, oc_pct = oc_mix, bs_pct = bs_mix),
-    colour = colour, organic_carbon = oc_ok, item_6b = c6b, base_saturation = bs_mok,
+    colour = colour, organic_carbon = oc_ok, item_6b = c6b, base_saturation = if (umbric) bs_some else bs_mok,
     structure = st_mix, upper_part = top_ok, thickness = thick_ok,
     texture_lfs_or_coarser = coarse, D1_cm = dep$D1, D2_cm = dep$D2,
     dry_value_inferred = if (length(inferred))

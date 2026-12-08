@@ -114,10 +114,12 @@ gleyic_properties <- function(pedon, max_top_cm = 50, min_redox_pct = 5,
 #'   \item \strong{Designation}: a layer at depth <= \code{max_depth}
 #'         with designation matching \code{"^R"} or \code{"^Cr"}
 #'         (continuous rock or weathered rock-like substrate).
-#'   \item \strong{Coarse fragments}: a layer at depth <= \code{max_depth}
-#'         with coarse_fragments_pct >= \code{min_coarse_pct} (default
-#'         90\% by volume), interpreted as rock-dominated even when not
-#'         R / Cr-designated.
+#'   \item \strong{Fine earth}: less than 20\% fine earth (100 minus
+#'         \code{coarse_fragments_pct}), thickness-weighted, from the soil
+#'         surface to 75 cm or to continuous rock, whichever is shallower
+#'         (since v0.9.495; until then a layer with >= 90\% coarse fragments
+#'         starting <= \code{max_depth}). With \code{engine = "aqp"} the
+#'         older coarse-fragment path with \code{min_coarse_pct} is kept.
 #' }
 #' Either path qualifies.
 #'
@@ -147,6 +149,28 @@ gleyic_properties <- function(pedon, max_top_cm = 50, min_redox_pct = 5,
 #' @return A \code{\link{DiagnosticResult}}.
 #' @references IUSS Working Group WRB (2022), Chapter 5, Leptosols.
 #' @export
+# v0.9.495: the thickness-weighted fine earth (100 - coarse fragments) from
+# the surface to `bottom` cm, as TRUE (< 20 %), FALSE or NA. Layers or depths
+# not described take 0 to 100 % fine earth, so they leave it undecided only
+# when they could change the answer.
+.wrb_fine_earth_mean_below <- function(h, bottom = 75, max_pct = 20) {
+  n <- nrow(h)
+  cf <- suppressWarnings(as.numeric(h$coarse_fragments_pct %||% rep(NA_real_, n)))
+  top <- h$top_cm; bot <- h$bottom_cm
+  ok <- !is.na(top) & !is.na(bot) & bot > top & top < bottom
+  w <- pmin(bot[ok], bottom) - pmax(top[ok], 0)
+  fe <- 100 - cf[ok]
+  gap <- bottom - sum(pmax(w, 0))
+  lo <- (sum((ifelse(is.na(fe), 0, fe) * w)) + 0 * max(gap, 0)) / bottom
+  hi <- (sum((ifelse(is.na(fe), 100, fe) * w)) + 100 * max(gap, 0)) / bottom
+  passed <- if (!is.finite(bottom) || bottom <= 0) NA
+            else if (hi < max_pct) TRUE else if (lo >= max_pct) FALSE else NA
+  list(passed = passed,
+       layers = if (isTRUE(passed)) which(ok) else integer(0),
+       missing = if (is.na(passed)) "coarse_fragments_pct" else character(0),
+       details = list(window_cm = c(0, bottom), fine_earth_pct = c(lo, hi)))
+}
+
 leptic_features <- function(pedon, max_depth = 25, min_coarse_pct = NULL,
                               engine = NULL) {
   # v0.9.65: engine-aware threshold relaxation. When the global option
@@ -175,11 +199,22 @@ leptic_features <- function(pedon, max_depth = 25, min_coarse_pct = NULL,
                           h, max_top_cm = max_depth,
                           candidate_layers = designation$layers)
   )
-  paths$coarse_fragments <- list(
-    coarse_at_surface = test_coarse_fragments_above(
-                          h, min_pct    = min_coarse_pct,
-                          max_top_cm = max_depth)
-  )
+  if (engine == "aqp") {
+    paths$coarse_fragments <- list(
+      coarse_at_surface = test_coarse_fragments_above(
+                            h, min_pct    = min_coarse_pct,
+                            max_top_cm = max_depth)
+    )
+  } else {
+    # v0.9.495 (Hugo, 2026-12-08): WRB 2022 Ch 4, Leptosols, item 2: less
+    # than 20 % (by volume) fine earth averaged over a depth of 75 cm from
+    # the soil surface or to continuous rock, whichever is shallower. It
+    # replaces a layer of >= 90 % coarse fragments starting <= 25 cm.
+    rock_top <- if (isTRUE(designation$passed) && length(designation$layers))
+      suppressWarnings(min(h$top_cm[designation$layers], na.rm = TRUE)) else Inf
+    paths$fine_earth <- list(
+      fine_earth_mean = .wrb_fine_earth_mean_below(h, bottom = min(75, rock_top)))
+  }
   # v0.9.65 engine="aqp" path: shallow topsoil with positive evidence
   # of rock contact (v0.9.66 tightening). The original v0.9.65
   # implementation accepted ANY horizon ending <= 25 cm as leptic,
@@ -243,16 +278,12 @@ leptic_features <- function(pedon, max_depth = 25, min_coarse_pct = NULL,
 #'
 #' Tests for the andic property complex -- volcanic-ash-derived
 #' allophanic / imogolitic / Al-humus material. Diagnostic of
-#' Andosols. Two alternative qualifying paths per WRB 2022 Ch 3.2:
-#' \enumerate{
-#'   \item \strong{Al-Fe oxalate + low BD}:
-#'         (Al_ox + 0.5*Fe_ox) >= \code{min_alfe} (default 2.0\%) AND
-#'         bulk_density <= \code{max_bd} (default 0.9 g/cm^3) on the
-#'         same layer.
-#'   \item \strong{Phosphate retention}: phosphate_retention_pct
-#'         >= \code{min_p_retention} (default 70\%).
-#' }
-#' Either path qualifies. The volcanic-glass criterion is the
+#' Andosols. WRB 2022 Ch 3.2.3 (p. 73), in the same layer:
+#' (Al_ox + 0.5*Fe_ox) >= \code{min_alfe} (default 2.0\%),
+#' bulk_density <= \code{max_bd} (default 0.9 g/cm^3) and
+#' phosphate_retention_pct >= \code{min_p_retention} (default 85\%).
+#' Since v0.9.495 the three are required together; phosphate retention
+#' alone (>= 70\%) no longer qualifies. The volcanic-glass criterion is the
 #' separate \code{\link{vitric_properties}} diagnostic; Andosols key
 #' on (andic OR vitric) at the RSG-gate level (\code{\link{andosol}}).
 #'
@@ -260,9 +291,9 @@ leptic_features <- function(pedon, max_depth = 25, min_coarse_pct = NULL,
 #' The answer is read layer by layer and is \code{NA} when a value it
 #' needs is not recorded (until v0.9.312 an undecided profile returned
 #' \code{FALSE}); \code{evidence$layer_status} holds the answer per layer.
-#' A layer fails when Al_ox + 0.5*Fe_ox < \code{min_alfe} or the bulk
-#' density > \code{max_bd} is measured (phosphate retention, an optional
-#' path, can still pass it). Where bulk density is not measured,
+#' A layer fails when Al_ox + 0.5*Fe_ox < \code{min_alfe}, the bulk
+#' density > \code{max_bd} or the phosphate retention <
+#' \code{min_p_retention} is measured. Where bulk density is not measured,
 #' Al_ox + 0.5*Fe_ox >= \code{min_alfe} together with a pH in NaF
 #' (\code{ph_naf}) >= 9.5 in a carbonate-free layer passes, read from the
 #' field test of WRB 2022 Ch 3.2.3; this is a proxy, named in
@@ -288,8 +319,7 @@ leptic_features <- function(pedon, max_depth = 25, min_coarse_pct = NULL,
 #'        path (default 2.0).
 #' @param max_bd Maximum bulk density g/cm^3 for the Al-Fe path
 #'        (default 0.9).
-#' @param min_p_retention Minimum phosphate retention \% for the P
-#'        path (default 70).
+#' @param min_p_retention Minimum phosphate retention \% (default 85).
 #' @param min_oc_proxy Minimum SOC \% for the v0.9.80 OC+BD proxy
 #'        path (default 4.0). Only consulted when the proxy is
 #'        enabled via \code{options(soilKey.andic_oc_bd_proxy = TRUE)}.
@@ -313,7 +343,7 @@ leptic_features <- function(pedon, max_depth = 25, min_coarse_pct = NULL,
 andic_properties <- function(pedon,
                                 min_alfe         = 2.0,
                                 max_bd           = 0.9,
-                                min_p_retention  = 70,
+                                min_p_retention  = 85,
                                 min_oc_proxy     = 4.0,
                                 max_bd_proxy     = 0.9) {
   # v0.9.400: memoised within a classification (R/memo.R)
@@ -330,7 +360,7 @@ andic_properties <- function(pedon,
 .andic_properties_uncached <- function(pedon,
                                 min_alfe         = 2.0,
                                 max_bd           = 0.9,
-                                min_p_retention  = 70,
+                                min_p_retention  = 85,
                                 min_oc_proxy     = 4.0,
                                 max_bd_proxy     = 0.9) {
   h <- pedon$horizons
@@ -487,7 +517,7 @@ andic_properties <- function(pedon,
 # A layer fails when (a) fails on a measured value: Alox + 1/2 Feox < 2%, or
 # bulk density > 0.9.
 .andic_layer_status <- function(h, min_alfe = 2.0, max_bd = 0.9,
-                                min_p_retention = 70, min_ph_naf = 9.5) {
+                                min_p_retention = 85, min_ph_naf = 9.5) {
   n <- nrow(h)
   col <- function(x) h[[x]] %||% rep(NA_real_, n)
   al <- col("al_ox_pct"); fe <- col("fe_ox_pct")
@@ -496,23 +526,30 @@ andic_properties <- function(pedon,
   alfe <- al + fe / 2
   alfe_ok <- ifelse(!is.na(alfe), alfe >= min_alfe,
                     ifelse(!is.na(al) & al >= min_alfe, TRUE, NA))
-  a <- alfe_ok & (bd <= max_bd)
-  p <- !is.na(pr) & pr >= min_p_retention
+  # v0.9.495 (Hugo, 2026-12-08): the three criteria of WRB 2022 Ch 3.2.3
+  # (p. 73) together, in each layer: Alox + 1/2 Feox >= 2 %, bulk density
+  # <= 0.9 and phosphate retention >= 85 %. Phosphate retention is no longer
+  # a path of its own (>= 70 % passed a layer alone); a value not recorded
+  # leaves the layer undecided and a measured value outside the limit fails
+  # it. The NaF field test still stands in for the bulk density only.
   calcareous <- !is.na(caco3) & caco3 > 0
   f <- is.na(bd) & alfe_ok %in% TRUE & !is.na(naf) & naf >= min_ph_naf &
        !calcareous
-  status <- ifelse(a %in% TRUE | p | f, TRUE, ifelse(a %in% FALSE, FALSE, NA))
+  bd_ok <- ifelse(!is.na(bd), bd <= max_bd, ifelse(f, TRUE, NA))
+  p_ok <- ifelse(!is.na(pr), pr >= min_p_retention, NA)
+  status <- .and3v(.and3v(alfe_ok, bd_ok), p_ok)
+  a <- .and3v(alfe_ok, ifelse(!is.na(bd), bd <= max_bd, NA))
   und <- which(is.na(status))
   missing <- unique(c(
     if (any(is.na(al[und]))) "al_ox_pct",
     if (any(is.na(fe[und]) & !(alfe_ok[und] %in% TRUE))) "fe_ox_pct",
-    if (any(is.na(bd[und]))) "bulk_density_g_cm3",
-    if (any(is.na(bd[und]) & is.na(naf[und]))) "ph_naf",
+    if (any(is.na(bd_ok[und]))) "bulk_density_g_cm3",
+    if (any(is.na(bd_ok[und]) & is.na(naf[und]))) "ph_naf",
     if (any(is.na(pr[und]))) "phosphate_retention_pct"))
   list(status = status,
-       alfe_lowbd = which(a %in% TRUE),
-       p_retention = which(p),
-       naf = which(f & !(a %in% TRUE) & !p),
+       alfe_lowbd = which(status %in% TRUE & a %in% TRUE),
+       p_retention = which(status %in% TRUE),
+       naf = which(status %in% TRUE & f),
        missing = missing %||% character(0))
 }
 

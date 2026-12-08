@@ -2414,7 +2414,7 @@ horizonte_vertico <- function(pedon, ...) {
     # has no clay content recorded.
     res$passed <- own$passed
     res$layers <- integer(0)
-    res$missing <- if (is.na(own$passed)) "clay_pct" else character(0)
+    res$missing <- if (is.na(own$passed)) (own$missing %||% "clay_pct") else character(0)
   }
   ev <- res$evidence
   ev$sibcs <- own
@@ -2439,7 +2439,16 @@ horizonte_vertico <- function(pedon, ...) {
   slick <- .amount_at_least(h$slickensides, c("common", "many", "continuous"))
   st    <- .field_term(h$structure_type)
   wedge <- !is.na(st) & grepl("cuneiform|paralelepip|parallelepiped|wedge", st)
-  cracks_ok <- is.na(h$cracks_width_cm) | h$cracks_width_cm >= min_crack_width_cm
+  # v0.9.495 (Hugo, 2026-12-08): the cracks of at least 1 cm are those of "algum
+  # periodo mais seco do ano" (p. 73); a width recorded under 1 cm may have
+  # been measured outside it, so it no longer keeps the layer out: the COLE
+  # decides it (>= 0.06, the text's measure where cracks are not apparent),
+  # and with no COLE the layer is undecided.
+  cw <- h$cracks_width_cm %||% rep(NA_real_, nrow(h))
+  cole <- suppressWarnings(as.numeric(h$cole_value %||% rep(NA_real_, nrow(h))))
+  narrow <- !is.na(cw) & cw < min_crack_width_cm
+  cracks_ok <- !narrow | (!is.na(cole) & cole >= 0.06)
+  narrow_open <- narrow & is.na(cole)
   cand <- which(clay & (slick | wedge) & cracks_ok)
   thk <- test_minimum_thickness(h, min_cm = min_thickness,
                                 candidate_layers = cand, adjoining = TRUE)
@@ -2447,7 +2456,8 @@ horizonte_vertico <- function(pedon, ...) {
   # v0.9.444: undecided when the 20 cm would be reached with the layers that
   # have the features but no clay content recorded
   if (!passed) {
-    maybe <- which(is.na(h$clay_pct) & (slick | wedge) & cracks_ok)
+    maybe <- which(((is.na(h$clay_pct) | clay) & (slick | wedge) & (cracks_ok | narrow_open)) &
+                     !(seq_len(nrow(h)) %in% cand))
     if (length(maybe)) {
       thk2 <- test_minimum_thickness(h, min_cm = min_thickness,
                                      candidate_layers = sort(c(cand, maybe)),
@@ -2456,7 +2466,10 @@ horizonte_vertico <- function(pedon, ...) {
     }
   }
   list(passed = passed, layers = if (isTRUE(passed)) thk$layers %||% integer(0) else integer(0),
-       slickensides = which(slick), structure = which(wedge), thickness = thk)
+       slickensides = which(slick), structure = which(wedge), thickness = thk,
+       narrow_cracks = which(narrow_open),
+       missing = if (is.na(passed)) c(if (any(narrow_open)) "cole_value",
+                                      if (anyNA(h$clay_pct)) "clay_pct") else character(0))
 }
 
 
