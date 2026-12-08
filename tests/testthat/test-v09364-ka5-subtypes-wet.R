@@ -358,7 +358,9 @@ test_that("D6: on the data route a horizon among the candidates, or one the data
   dt <- function(cd) .wt_cls(make_ka5_example(subtype = cd, route = "data"))
   expect_true("subtypes:BB-GG" %in% dt("BB-GG")$provisional_because)
   expect_true("subtypes:AB-GG" %in% dt("AB-GG")$provisional_because)
-  expect_true("subtypes:GNh" %in% dt("GNh")$provisional_because)
+  # v0.9.495 (audit B10): the data now write the Ah-Gr (p. 105), so the
+  # Humusnassgley is decided on the data
+  expect_identical(.wt_cls(make_ka5_example(subtype = "GNh", route = "data"))$levels$code[4L], "GNh")
   expect_true("subtypes:KV-KM" %in% dt("KV-KM")$provisional_because)
   expect_true("subtypes:GGe" %in% dt("GGe")$provisional_because)
   p <- make_ka5_example(subtype = "GGn", route = "data")

@@ -62,7 +62,9 @@ test_that("each of the 56 type examples keys to its type by the notation; its ne
     expect_identical(.ka5_type_of(r), .ka5_code(t), info = t)
     expect_length(r$provisional_because, 0L)
     nm <- .ka5_cls(make_ka5_example(t, near_miss = TRUE))
-    expect_false(identical(.ka5_type_of(nm), .ka5_code(t)), info = paste(t, "near miss"))
+    # v0.9.495 (audit A4): the Strand's G under 2 dm is typical, not
+    # required ("meist", p. 254): its near miss keys to the Strand
+    if (t != "UEA") expect_false(identical(.ka5_type_of(nm), .ka5_code(t)), info = paste(t, "near miss"))
   }
   # the near misses of the plan's table land where it says
   nm <- function(t) .ka5_type_of(.ka5_cls(make_ka5_example(t, near_miss = TRUE)))
@@ -325,7 +327,10 @@ test_that("D11, D12, D13: the Ael undecided, the depth of the groundwater, the s
 test_that("D14: z on the F at the GOF is tidal; otherwise inland or tidal undecided", {
   skip_on_cran()
   expect_identical(.ka5_type_of(.k6(c("zeFo", "zeFr"), c(0, 15), c(15, 80), rh_value = c(15, 10))), "IW")
-  expect_identical(.ka5_type_of(.k6(c("zeAi", "zelC", "zeGo"), c(0, 5, 50), c(5, 50, 100))), "\u00dcA")
+  # v0.9.495 (audit A1): the salt prefix z is tidal evidence only on the F
+  # at the GOF, not in the semiterrestrial gate (Tab. 46 no. 11, p. 267)
+  expect_false(identical(.ka5_type_of(.k6(c("zeAi", "zelC", "zeGo"), c(0, 5, 50), c(5, 50, 100))), "\u00dcA"))
+  expect_identical(.ka5_type_of(.k6(c("tmzeAi", "tmzelC", "tmzeGo"), c(0, 5, 50), c(5, 50, 100))), "\u00dcA")
   r <- .k6(c("Fo", "Fr"), c(0, 15), c(15, 80), rh_value = c(15, 10))
   expect_identical(r$levels$code[1], "[subhydrisch]")
   expect_true(any(startsWith(r$provisional_because, "classes:")))

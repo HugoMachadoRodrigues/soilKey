@@ -24,7 +24,7 @@ thresholds:
   ael_value_moist_min: {value: 6, page: "p. 219", what: "the Ael is mostly pale grey: moist value over 6 with chroma under 4 (dry over 7, under 3)"}
   ael_chroma_moist_max: {value: 4, page: "p. 219", what: "chroma of the pale Ael, moist"}
   f_os_min_pct: {value: 1, page: "p. 89", what: "organic substance of the F horizons as a rule (under 1 % in the coastal current zone)"}
-  fine_substance_pct: {value: [10, 70], page: "pp. 90-91", what: "fine substance of the L (< 10), Of (10 to < 70) and Oh (70 or more; 50 at an abrupt Of/Oh contact)"}
+  fine_substance_pct: {value: [10, 70], page: "pp. 90-91", what: "fine substance of the L (< 10), Of (10 to 70) and Oh (over 70, p. 92, audit B12 2026-12-08; 50 at an abrupt Of/Oh contact)"}
   # --- B, P, T (pp. 95-101) ---------------------------------------------------
   b_coarse_max_pct: {value: 75, page: "p. 95", what: "coarse fragments of a B horizon as a rule under 75 vol-%"}
   bv_hue_pages: {value: 1, page: "p. 95; Q12", what: "a Bv is one page of the Munsell chart redder than the horizon below (one step of hue = one page, 2.5 units; Hugo's decision Q12)"}
@@ -47,7 +47,7 @@ thresholds:
   bu_value_moist_max: {value: 4, page: "p. 98", what: "moist value of the Bu 4 or less"}
   bv_cec_clay_min: {value: 16, page: "p. 95", what: "potential CEC of the clay fraction of the Bv 16 cmolc/kg or more (else Bu), supporting only (Q12)"}
   bands_area_pct: {value: [10, 50], page: "pp. 96, 98", what: "clay bands of Bbt+Bv 10 to < 50 area-%; Bv+Bbt over 50"}
-  p_clay_min_pct: {value: 45, page: "p. 100", what: "clay of the P mostly over 45 % (the class rule reads 45 in it)"}
+  p_clay_min_pct: {value: 45, page: "p. 100", what: "clay of the P mostly over 45 % (the Bv-P under 45, p. 100; read as over 45 since audit B12, 2026-12-08)"}
   p_cracks_min_cm: {value: 50, page: "p. 100", what: "drying cracks of the P to more than 5 dm"}
   t_clay_min_pct: {value: 65, page: "p. 101", what: "clay of the T 65 % or more"}
   t_hue_tv_min: {value: "5YR", page: "p. 101", what: "the Tv is 5YR or yellower, the Tu redder than 5YR"}

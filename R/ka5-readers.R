@@ -311,13 +311,10 @@
   cut <- .ka5_thr("texture_clay_cut")
   if (is.na(cl)) {
     tx <- .ka5_v_raw(x, i, "texture_class_ka5")
-    g <- if (!is.na(tx)) .ka5_texture_class(tx) else NA_character_
-    # the main group of a Bodenart: T is clay 25 % or more, S and U under 17
-    # with silt by the group (soilKey's reading, Hugo 2026-11-06)
-    if (identical(g, "S")) return(list(cls = 1:2, note = sprintf("texture class %s", tx)))
-    if (identical(g, "U")) return(list(cls = 2L, note = sprintf("texture class %s", tx)))
-    if (identical(g, "L")) return(list(cls = 2L, note = sprintf("texture class %s", tx)))
-    if (identical(g, "T")) return(list(cls = 2:3, note = sprintf("texture class %s", tx)))
+    # v0.9.495 (Hugo, 2026-12-08, audit B3): the class of the Bodenart by
+    # its ranges in Tab. 30 (pp. 143-145), no longer by its main group
+    k <- if (!is.na(tx) && tx %in% names(.KA5_TEXTURE_AH_CLASS)) .KA5_TEXTURE_AH_CLASS[[tx]] else NA_integer_
+    if (!is.na(k)) return(list(cls = k, note = sprintf("texture class %s (Tab. 30)", tx)))
     return(list(cls = 1:3, note = "clay not recorded"))
   }
   if (cl >= cut[2L]) return(list(cls = 3L, note = sprintf("clay %s %%", format(cl))))

@@ -97,11 +97,15 @@
 }
 
 # The site is under water (inland) or in the tidal zone between MNW and MHW.
+# v0.9.495 (Hugo, 2026-12-08, audit A5): the tidal zone is read first: a
+# Watt is under water at high tide and may be recorded subaqueous, but it is
+# class I (the tidal zone, pp. 255, 284), not class J (inland waters, pp.
+# 256, 284).
 .ka5_subaqueous <- function(x) {
   sa <- .ka5_site_lgl(x, "subaqueous")
   tz <- .ka5_site_txt(x, "tidal_zone")
-  if (isTRUE(sa)) return("inland")
   if (isTRUE(tz %in% c("subtidal", "intertidal"))) return("tidal")
+  if (isTRUE(sa)) return("inland")
   NA_character_
 }
 
@@ -145,6 +149,11 @@
 # --- 2 the organic horizons (pp. 89-92) -----------------------------------------------------
 
 # The suffixes of an H on the data (p. 90-91): m, v, a, t, w, r, p.
+# v0.9.495 (Hugo, 2026-12-08, audit C2): the m and v of the top row are
+# three-valued: with the von Post degree, the moist value or the structure
+# not recorded they stay open (`open`), instead of failing silently into a
+# plain H. The structure, where recorded, decides the powdery Hm; the water
+# repellence counts only when recorded.
 .ka5_h_suffix <- function(x, i) {
   st <- .ka5_txt(x, i, "structure_type"); sz <- .ka5_txt(x, i, "structure_size")
   vp <- .ka5_num(x, i, "von_post_index"); col <- .ka5_colour(x, i)
@@ -156,21 +165,45 @@
   lu <- .ka5_site_txt(x, "land_use")
   notes <- character(0)
   s <- ""
-  if (top && isTRUE(vp >= 7) && isTRUE(col$value <= 2) && (isTRUE(grepl("repellent", wr)) || isTRUE(grepl("single|powder", st)))) {
+  pow <- if (isTRUE(grepl("repellent", wr))) TRUE else if (!is.na(st)) grepl("single|powder", st) else NA
+  m3 <- if (!top) FALSE else .kidpr_and(if (is.na(vp)) NA else vp >= 7, if (is.na(col$value)) NA else col$value <= 2, pow)
+  v3 <- if (!top || !drained) FALSE else if (is.na(st)) NA else (grepl("granul|crumb", st) || (grepl("subangular", st) && isTRUE(grepl("fine", sz))))
+  open <- character(0); missing <- character(0)
+  if (isTRUE(m3)) {
     s <- "m"; notes <- "black, strongly decomposed, powdery or water-repellent: vermulmt (Hm)"
-  } else if (top && isTRUE(grepl("granul|crumb", st) || (grepl("subangular", st) && isTRUE(grepl("fine", sz)))) && drained) {
+  } else if (isTRUE(v3) && isFALSE(m3)) {
     s <- "v"; notes <- "crumb or fine subangular structure in a drained moor: vererdet (Hv)"
-  } else if (!top && isTRUE(grepl("subangular|angular|block", st))) {
-    s <- "a"; notes <- "subangular blocky separation fabric of a drained moor (Ha)"
-  } else if (isTRUE(grepl("prism", st))) {
-    s <- "t"; notes <- "coarse prisms of shrinkage (Ht)"
-  } else if (isTRUE(sh$rust[1L] > 0)) {
-    s <- "w"; notes <- "oxidation features: the fluctuation zone (Hw)"
-  } else if (isTRUE(days > 300) || isTRUE(sh$reduction[1L] > 50)) {
-    s <- "r"; notes <- "permanently saturated, reduced (Hr)"
+  } else {
+    if (is.na(m3)) {
+      open <- c(open, "m")
+      missing <- c(missing, if (is.na(vp)) "von_post_index", if (is.na(col$value)) "munsell_value_moist", if (is.na(pow)) c("structure_type", "water_repellence"))
+    }
+    if (is.na(v3) || isTRUE(v3)) {
+      open <- c(open, "v")
+      if (is.na(v3)) missing <- c(missing, "structure_type")
+    }
+    if (isTRUE(v3)) open <- c("m", "v")
   }
-  if (top && isTRUE(grepl("arable|crop|acker|tillage", lu))) { s <- paste0(s, "p"); notes <- c(notes, "tilled (p)") }
-  list(suffix = s, notes = notes)
+  if (!nzchar(s) && !isTRUE(v3)) {
+    if (!top && isTRUE(grepl("subangular|angular|block", st))) {
+      s <- "a"; notes <- "subangular blocky separation fabric of a drained moor (Ha)"
+    } else if (isTRUE(grepl("prism", st))) {
+      s <- "t"; notes <- "coarse prisms of shrinkage (Ht)"
+    } else if (isTRUE(sh$rust[1L] > 0)) {
+      s <- "w"; notes <- "oxidation features: the fluctuation zone (Hw)"
+    } else if (isTRUE(days > 300) || isTRUE(sh$reduction[1L] > 50)) {
+      s <- "r"; notes <- "permanently saturated, reduced (Hr)"
+    }
+  }
+  p <- if (top && isTRUE(grepl("arable|crop|acker|tillage", lu))) "p" else ""
+  if (nzchar(p)) notes <- c(notes, "tilled (p)")
+  if (length(open)) {
+    alts <- unique(c(open, if (!isTRUE(v3)) s))
+    notes <- c(notes, sprintf("the suffix %s undecided (%s not recorded, p. 90)",
+                              paste(ifelse(nzchar(alts), alts, "none"), collapse = " or "), paste(unique(missing), collapse = ", ")))
+    return(list(suffix = paste0(open[1L], p), notes = notes, open = paste0(alts, p), missing = unique(missing)))
+  }
+  list(suffix = paste0(s, p), notes = notes, open = character(0), missing = character(0))
 }
 
 .ka5_t_H <- function(x, i) {
@@ -181,6 +214,20 @@
   pm <- .ka5_txt(x, i, "peat_moor_type")
   pre <- if (is.na(pm)) "" else switch(pm, "high-moor" = "h", "transitional" = "u", "low-moor" = "n", "")
   sf <- .ka5_h_suffix(x, i)
+  # v0.9.495 (audit C2): a suffix the data leave open keeps the H (the row
+  # is a peat in any case) with the suffix it would have without the m or
+  # v, and the readings left open in h_open: the Erd- and Mulm- types that
+  # ask for the Hv or Hm are then undecided (earthified_moor_ka5()), not
+  # failed
+  if (length(sf$open)) {
+    plain <- setdiff(sf$open, c("m", "v", "mp", "vp"))
+    code <- paste0(pre, "H", if (length(plain)) plain[1L] else sub("^[mv]", "", sf$open[1L]))
+    r <- .ka5_r(TRUE, code = code, note = c(og$note, pt$note, sf$notes, if (nzchar(pre)) sprintf("peat of the %s: prefix %s", pm, pre)),
+                tag = unique(c(og$tag, pt$tag)))
+    r$h_open <- paste0(pre, "H", sf$open)
+    r$h_missing <- sf$missing
+    return(r)
+  }
   .ka5_r(TRUE, code = paste0(pre, "H", sf$suffix), note = c(og$note, pt$note, sf$notes,
          if (nzchar(pre)) sprintf("peat of the %s: prefix %s", pm, pre)), tag = unique(c(og$tag, pt$tag)))
 }
@@ -194,7 +241,9 @@
   lim <- .ka5_thr("fine_substance_pct")
   if (is.na(fo)) return(.ka5_r(if (isFALSE(pt$passed)) TRUE else NA, code = "O", missing = c("fine_organic_matter_pct", pt$missing),
                                note = c(og$note, pt$note, "the fine substance not recorded: L, Of or Oh undecided (an O)")))
-  code <- if (fo < lim[1L]) "L" else if (fo < lim[2L]) "Of" else "Oh"
+  # v0.9.495 (Hugo, 2026-12-08, audit B12): the Oh has over 70 vol-% fine
+  # substance (p. 92); 70 itself is an Of
+  code <- if (fo < lim[1L]) "L" else if (fo <= lim[2L]) "Of" else "Oh"
   .ka5_r(if (isFALSE(pt$passed) || code == "L") TRUE else NA, code = code, missing = pt$missing,
          note = c(og$note, sprintf("fine substance %s vol-%%: %s (pp. 90-91)", format(fo), code)))
 }
@@ -367,7 +416,8 @@
 # A Gr on the raw tests of a row (for the Gw above it).
 .ka5_t_G_raw_gr <- function(x, i) {
   sh <- .ka5_shares(x, i)
-  .kidpr_and(.ka5_below(sh$rust, .ka5_thr("go_rust_min_pct")), .ka5_at_least(sh$reduction, 95 + 1e-9))
+  # v0.9.495 (audit B12): the 95 from thresholds.yaml
+  .kidpr_and(.ka5_below(sh$rust, .ka5_thr("go_rust_min_pct")), .ka5_at_least(sh$reduction, .ka5_thr("gr_reduction_min_pct") + 1e-9))
 }
 
 
@@ -382,11 +432,24 @@
   s80 <- .ka5_at_least(s, .ka5_thr("sw_shares_min_pct"))
   s50 <- .ka5_at_least(s, .ka5_thr("sd_shares_min_pct"))
   base_note <- c(sprintf("bleaching and rust %s %% of the area", .ka5_range_txt(s)), sh$notes)
-  if (isFALSE(s50)) return(.ka5_r(FALSE, note = c(base_note, "under 50 %: no S horizon")))
-  perched <- .kidpr_not(gw$passed)
-  if (isFALSE(perched)) return(.ka5_r(FALSE, note = c(base_note, gw$note, "groundwater: a G, not an S")))
   ks <- .ka5_num(x, i, "ksat_mm_h"); ac <- .ka5_num(x, i, "air_capacity_pct")
   kl <- .ka5_thr("ksat_s_mm_h")
+  if (isFALSE(s50)) {
+    # v0.9.495 (Hugo, 2026-12-08, audit B6): a dense Sd may lack the
+    # marbling: below the Sw, measured kf under 10 cm/d and air capacity
+    # under 3 % (pp. 102-103)
+    pv <- .ka5_prev(x, i)
+    if (isTRUE(ks < kl) && isTRUE(ac < .ka5_thr("air_capacity_max_pct")) && !is.na(pv) && !isTRUE(gw$passed)) {
+      ab <- .ka5_ask(x, pv, "perched", list(name = "S", f = .ka5_t_S))
+      if (isTRUE(ab$passed) && isTRUE(grepl("w$", ab$code %||% "")))
+        return(.ka5_r(.kidpr_not(gw$passed), code = "Sd", missing = gw$missing, tag = gw$tag,
+                      note = c(base_note, sprintf("no marbling, but under the %s, kf %s mm/h and air capacity %s vol-%%: a dense Sd (pp. 102-103)",
+                                                  ab$code, format(ks), format(ac)))))
+    }
+    return(.ka5_r(FALSE, note = c(base_note, "under 50 %: no S horizon")))
+  }
+  perched <- .kidpr_not(gw$passed)
+  if (isFALSE(perched)) return(.ka5_r(FALSE, note = c(base_note, gw$note, "groundwater: a G, not an S")))
   rh <- .ka5_num(x, i, "rh_value"); ch <- .ka5_txt(x, i, "childs_test")
   red_test <- .kidpr_or(if (is.na(rh)) NA else rh <= .ka5_thr("rh_max"), if (isTRUE(ch == "positive")) TRUE else NA)
   days <- .ka5_num(x, i, "water_saturation_days")
@@ -514,6 +577,12 @@
     if (!isFALSE(bt$passed)) {
       cn <- .ka5_colour(x, i); cb <- .ka5_colour(x, nx)
       lighter <- if (is.na(cn$value) || is.na(cb$value)) NA else cn$value > cb$value
+      # v0.9.495 (Hugo, 2026-12-08, audit B11): lighter than the Ah above it
+      # as well (p. 94), when the row above is the topsoil's first row
+      if (!is.na(pv) && identical(pv, .ka5_first_mineral(x)) && .ka5_same_layer(x, i, pv)) {
+        ca <- .ka5_colour(x, pv)
+        lighter <- .kidpr_and(lighter, if (is.na(cn$value) || is.na(ca$value)) NA else cn$value > ca$value)
+      }
       p <- .kidpr_and(bt$passed, lighter)
       if (!isFALSE(p)) {
         pale_ael <- if (is.na(cn$value) || is.na(cn$chroma)) NA else cn$value > .ka5_thr("ael_value_moist_min") && cn$chroma < .ka5_thr("ael_chroma_moist_max")
@@ -554,13 +623,29 @@
   sc <- isTRUE(.ka5_num(x, i, "secondary_carbonates_pct") > 0)
   if (!isFALSE(axh) && (isTRUE(bioturb) || is.na(bioturb))) {
     code <- paste0("A", if (sc) "c" else "", "x", if (ploughed) "p" else "h")
-    return(.ka5_r(axh, code = code, missing = c("bs_pct", "worm_holes_pct", "structure_type"), tag = tag,
-                  note = c(am$note, bnote, sprintf("bioturbated topsoil: %s (p. 93)", code))))
+    # v0.9.495 (Hugo, 2026-12-08, audit B8): a topsoil that is an A in any
+    # case (the Ah humus minimum met, or ploughed) and whose Axh the data
+    # leave open is an Axh or an Ah (Axp or Ap), never a C (p. 93)
+    alt <- paste0("A", if (sc) "c" else "", if (ploughed) "p" else "h")
+    sure_a <- is.na(axh) && (ploughed || isTRUE(am$passed))
+    r <- .ka5_r(axh, code = code, value = if (sure_a) c(code, alt), missing = c("bs_pct", "worm_holes_pct", "structure_type"), tag = tag,
+                note = c(am$note, bnote, sprintf("bioturbated topsoil: %s (p. 93)", code),
+                         if (sure_a) sprintf("an A in any case: %s or %s, not a C", code, alt)))
+    if (sure_a) r$a_sure <- TRUE
+    return(r)
   }
-  if (ploughed && !isFALSE(am$passed)) {
-    return(.ka5_r(am$passed, code = if (sc) "Acp" else "Ap", missing = am$missing,
-                  note = c(am$note, sprintf("the topsoil of land used as '%s': ploughed (Ap)", lu))))
+  # v0.9.495 (Hugo, 2026-12-08, audit B1): the Ap is the topsoil shaped by
+  # tillage, with no humus minimum (p. 94); a ploughed topsoil under the Ah
+  # minimum is still an Ap, not an Ai
+  if (ploughed) {
+    return(.ka5_r(TRUE, code = if (sc) "Acp" else "Ap",
+                  note = c(am$note, sprintf("the topsoil of land used as '%s': ploughed (Ap, p. 94; no humus minimum)", lu))))
   }
+  # v0.9.495 (Hugo, 2026-12-08, audit B2): a patchy first row under 2 cm is
+  # an Ai whatever its humus (p. 93); asked before the Ah, which otherwise
+  # always took it
+  if (first && isTRUE(.ka5_txt(x, i, "horizon_continuity") == "patchy") && isTRUE(th < .ka5_thr("ai_patchy_max_cm")))
+    return(.ka5_r(TRUE, code = "Ai", note = c(am$note, "an initial A: patchy and thinner than 2 cm (p. 93)")))
   if (isTRUE(am$passed)) {
     # under the first row, a humic layer browner than the one below is a Bv
     # with the Ah minimum (Ah-Bv), not an Ah
@@ -580,8 +665,7 @@
   }
   # Ai: the first mineral row, under the Ah minimum (or patchy and thin)
   if (first) {
-    hc <- .ka5_txt(x, i, "horizon_continuity")
-    if (isFALSE(am$passed) || (isTRUE(hc == "patchy") && isTRUE(th < .ka5_thr("ai_patchy_max_cm"))))
+    if (isFALSE(am$passed))
       return(.ka5_r(TRUE, code = "Ai", note = c(am$note, "an initial A: humus under the Ah minimum (p. 92)")))
     return(.ka5_r(NA, code = "Ah", value = c("Ah", "Ai"), missing = am$missing, note = c(am$note, "Ah or Ai undecided")))
   }
@@ -619,6 +703,14 @@
         p <- NA
         w$note <- c(w$note, "podzolic signs under a pale horizon")
       }
+      # v0.9.495 (Hugo, 2026-12-08, audit C3): Cp/Fep is part of the
+      # definition (pp. 96-97); a row measured for it with one of the two
+      # values missing is undecided between a podzolic B and a Bv, not a Bv
+      # by default (a row never measured keeps the stand-in and the signs)
+      if (isFALSE(p) && !isTRUE(films >= 3L) && xor(is.na(cp), is.na(fp)) && !isFALSE(.ka5_b_gate(x, i)$passed)) {
+        p <- NA
+        w$note <- c(w$note, "Cp or Fep measured on the row but the other not recorded: a podzolic B or a Bv undecided")
+      }
       return(.ka5_r(p, code = paste0("B", if (m == "m") "hms" else "hs"), missing = c("c_pyro_pct", "fe_pyro_pct"), tag = w$tag,
                     note = c(w$note, if (is.na(p)) "a Bh or Bs (a candidate, never decided by the stand-in alone)")))
     }
@@ -635,7 +727,9 @@
                                      note = sprintf("Cp/Fep %s, 3 to 10: the Bhs or Bsh (pp. 97, 222)", format(signif(r, 3)))))
     redder <- function(j) if (is.na(j)) NA else { a <- .ka5_hue_page(.ka5_colour(x, i)); b <- .ka5_hue_page(.ka5_colour(x, j))
       if (is.na(a) || is.na(b)) NA else b - a >= 1 - 1e-9 }
-    p <- .kidpr_and(redder(pr), if (is.na(nx)) TRUE else redder(nx))
+    # v0.9.495 (Hugo, 2026-12-08, audit B4): the Bs is redder than above and
+    # below (p. 97); with no row below the comparison is open, not passed
+    p <- .kidpr_and(redder(pr), redder(nx))
     .ka5_r(p, code = paste0("B", m, "s"), missing = "munsell_hue_moist",
            note = sprintf("Cp/Fep %s, under 3, %s: the Bs (p. 97)", format(signif(r, 3)),
                           if (is.na(p)) "a page redder than above and below undecided" else if (p) "a page redder than above and below" else "not redder"))
@@ -770,7 +864,11 @@
   # candidate)
   if (!isTRUE(loose)) return(.ka5_r(FALSE, code = "Bfv",
                                     note = if (isFALSE(loose)) "not loose" else "bulk density and porosity not recorded: no Bfv"))
-  .ka5_r(g$passed, code = "Bfv", missing = g$missing, note = c(g$note, sprintf("bulk density %s, porosity %s: loose (Bfv, p. 95)", format(bd), format(po))))
+  # v0.9.495 (Hugo, 2026-12-08, audit B5): the Bfv is a Bv that is very
+  # loose (p. 95): the Bv criteria hold as well
+  bv <- .ka5_t_Bv(x, i)
+  .ka5_r(.kidpr_and(g$passed, bv$passed), code = "Bfv", missing = unique(c(g$missing, bv$missing)), tag = bv$tag,
+         note = c(g$note, bv$note, sprintf("bulk density %s, porosity %s: loose (Bfv, p. 95)", format(bd), format(po))))
 }
 
 # Bv (Hugo's decision Q12): a B free of lithogenic carbonate, browner than
@@ -828,7 +926,9 @@
   # stone (soilKey's reading, Hugo 2026-11-06)
   if (is.na(cl)) return(.ka5_r(if (grepl(.KA5_CLAY_ROCK_RE, pm0, ignore.case = TRUE)) NA else FALSE,
                                code = "P", missing = "clay_pct", note = "clay not recorded"))
-  if (cl < .ka5_thr("p_clay_min_pct")) return(.ka5_r(FALSE, code = "P", note = sprintf("clay %s %%: under 45", format(cl))))
+  # v0.9.495 (Hugo, 2026-12-08, audit B12): clay over 45 % (p. 100: the
+  # Bv-P under 45)
+  if (cl <= .ka5_thr("p_clay_min_pct")) return(.ka5_r(FALSE, code = "P", note = sprintf("clay %s %%: not over 45", format(cl))))
   sl <- .ka5_txt(x, i, "slickensides"); cr <- .ka5_num(x, i, "cracks_depth_cm"); st <- .ka5_txt(x, i, "structure_type")
   shrink <- .kidpr_or(if (is.na(sl)) NA else !sl %in% c("absent", "none"), if (is.na(cr)) NA else cr > .ka5_thr("p_cracks_min_cm"))
   tag <- character(0)
@@ -844,7 +944,9 @@
   if (is.na(rock) && length(below) &&
       any(vapply(below, function(j) isTRUE(.ka5_at_least(.ka5_carbonate(x, j)$range, .ka5_thr("carbonate_rock_pct")[2L])), NA)))
     rock <- FALSE
-  sub <- .ka5_below(.ka5_shares(x, i)$s, 10)
+  # v0.9.495 (audit B12): the S features subordinate, under the 10 % of
+  # the S transitions (p. 102), from thresholds.yaml
+  sub <- .ka5_below(.ka5_shares(x, i)$s, .ka5_thr("s_transition_pct")[1L])
   p <- .kidpr_and(shrink, struct, rock, sub)
   .ka5_r(p, code = "P", missing = c("slickensides", "structure_type", "parent_rock_ka5"), tag = tag,
          note = sprintf("clay %s %%; parent rock %s: the P (p. 100)", format(cl), if (is.na(rock)) "not recorded" else pm))
@@ -953,7 +1055,9 @@
   if (!is.na(tp)) out <- c(out, tp)
   else if (master %in% c("A", "M", "C", "G", "S") && .ka5_floodplain(x, i) && !startsWith(code, "a")) out <- c(out, "a")
   ec <- .ka5_num(x, i, "ec_dS_m")
-  if (isTRUE(ec >= .ka5_thr("ec_z_dS_m")) && master %in% c("F", "G", "H", "A", "S", "C", "M")) out <- c(out, "z")
+  # v0.9.495 (Hugo, 2026-12-08, audit B9): z on every master p. 84 allows
+  # it on (B, P, T, E, R and Y as well)
+  if (isTRUE(ec >= .ka5_thr("ec_z_dS_m")) && master %in% .ka5_vocabulary()$prefix_hosts[["z"]]) out <- c(out, "z")
   ol <- .ka5_num(x, i, "oc_lithogenic_pct")
   if (isTRUE(ol * .ka5_thr("os_factor_mineral") >= .ka5_thr("o_prefix_os_pct")) && master %in% c("A", "G", "C", "F")) out <- c(out, "o")
   if (master %in% c("A", "G", "F") && length(out) && any(out %in% c("a", "tm", "tb", "tp"))) {
@@ -963,14 +1067,15 @@
   paste0(paste(out, collapse = ""), code)
 }
 
-# The secondary carbonate suffix c on the A, B, G, S, H and T (step 9): after
+# The secondary carbonate suffix c on the A, B, G, S, H, T and M (step 9): after
 # the master (Bcv, Gco, Scw, Hcw, Tcv); the A and C codes carry it already.
 .ka5_suffix_c <- function(x, i, code) {
   sc <- .ka5_num(x, i, "secondary_carbonates_pct")
   # the FAO k states an accumulation of pedogenic carbonates (WRB 2022
   # Annex 3, p. 227): the KA5 c where none is recorded (v0.9.380)
   if (!isTRUE(sc > 0) && !(is.na(sc) && .ka5_fao_has(x, i, "k"))) return(code)
-  m <- regmatches(code, regexec("^([a-z]*)([BGSHT])([a-z]*)$", code))[[1L]]
+  # v0.9.495 (audit B9): the M takes the c as well (Mc, p. 106)
+  m <- regmatches(code, regexec("^([a-z]*)([BGSHTM])([a-z]*)$", code))[[1L]]
   if (!length(m) || grepl("c", m[4L], fixed = TRUE)) return(code)
   paste0(m[2L], m[3L], "c", m[4L])
 }
@@ -995,9 +1100,12 @@
     # with a non-hydromorphic horizon that also holds: Bv-Go, Bt-Sd ...
     # (v0.9.364: not the illuvial humus of a podzolic B, which gives Bhs-Go;
     # Hugo, 2026-11-06)
-    if (topsoil && isTRUE(am$passed) && !startsWith(sub("^[a-z]*", "", code), "Gr") && is.na(hold("subsoil", "Bsp")))
-      return(list(code = paste0("Ah-", code), note = "the Ah humus minimum: Ah- (p. 105)"))
-    other <- hold("subsoil", c("Bt", "Bv", "Bsp"))
+    # v0.9.495 (Hugo, 2026-12-08, audit B10): the Gr combines only with the
+    # Ah and the Aa, the Gor only with the A and the M (pp. 105-106): Ah-Gr
+    # is written, a B part never on a Gr or a Gor
+    if (topsoil && isTRUE(am$passed) && is.na(hold("subsoil", "Bsp")))
+      return(list(code = paste0("Ah-", code), note = "the Ah humus minimum: Ah- (pp. 104-105)"))
+    other <- if (grepl("^Go?r$", sub("^[a-z]*", "", code))) NA_character_ else hold("subsoil", c("Bt", "Bv", "Bsp"))
     # a Bv against a hydromorphic horizon below is the colour of the redox
     # features, not of weathering: no Bv- part (soilKey's reading)
     nx <- .ka5_next(x, i)
@@ -1066,7 +1174,12 @@
       } else { code <- lab[k]; dec <- rs[[k]] }
     } else if (any(is.na(v))) {
       nas <- which(is.na(v))
-      if (s %in% .KA5_DOMINANT_STEPS) { block <- TRUE; cands <- unique(c(cands, labs_na(nas))) }
+      # v0.9.495 (Hugo, 2026-12-08, audit B8): a horizon certain in its
+      # master whose kind the data leave open (an A whose Axh is open: Axh
+      # or Ah, Axp or Ap, never the C that follows) is undecided among its
+      # own readings only
+      if (!block && length(nas) == 1L && isTRUE(rs[[nas]]$a_sure)) { undecided <- TRUE; cands <- unique(c(cands, labs_na(nas))) }
+      else if (s %in% .KA5_DOMINANT_STEPS) { block <- TRUE; cands <- unique(c(cands, labs_na(nas))) }
       else if (length(nas) >= 2L) { undecided <- TRUE; cands <- unique(c(cands, labs_na(nas))) }
       else pending <- unique(c(pending, labs_na(nas)))
     }
@@ -1113,7 +1226,9 @@
             candidates = as.character(setdiff(cands, code)), missing = as.character(unique(missing)), notes = unique(notes[nzchar(notes)]),
             stand_ins = as.character(intersect(c(tags, if (!is.na(code)) dec$tag), .KA5_STAND_INS)),
             tags = all_tags, prefixes_na = if (length(pre_na) > 1L) pre_na else character(0), answers = ans,
-            fao = if (!is.null(fz)) fz$kind else NA_character_)
+            fao = if (!is.null(fz)) fz$kind else NA_character_,
+            h_open = if (!is.na(code)) as.character(dec$h_open %||% character(0)) else character(0),
+            h_missing = if (!is.na(code)) as.character(dec$h_missing %||% character(0)) else character(0))
   # a stand-in, or the F kind read from soilKey's colour cuts (R3), lowers the
   # grade
   r$lower_grade <- length(r$stand_ins) > 0L || (!is.na(code) && "f_colour_cut" %in% c(tags, dec$tag))
@@ -1199,6 +1314,7 @@
   fr$options <- lst; fr$top_gof <- rep(NA_real_, n); fr$bottom_gof <- rep(NA_real_, n)
   fr$notation_code <- chr; fr$data_code <- chr; fr$prefixes_na <- lst; fr$stand_ins <- lst
   fr$lower_grade <- rep(FALSE, n)
+  fr$refuted <- rep(NA_character_, n)
   if (!n) return(fr)
   x <- .ka5_profile(pedon)
   d <- x$des
@@ -1210,7 +1326,24 @@
     k <- .ka5_data_layer(x, i)
     fr$data_code[i] <- k$code
     dn <- if (identical(i, x$gof_row) || (is.na(x$gof_row) && identical(i, x$ord[1L]))) x$gof_note else character(0)
-    if (ok && isTRUE(d$known[i])) {
+    # v0.9.495 (Hugo, 2026-12-08, audit B14 and the general decision of the
+    # day): a Bt written in the notation whose measured clay refutes the
+    # clay difference of p. 97 against the eluvial horizon above the Bt run
+    # is read on the data (the measured value wins over the letter), with a
+    # note and a warning, as the Fahlerde's clay difference (C13). The Btv
+    # (Bvt) of the Parabraunerde-Braunerde has its own, lower band (p. 217;
+    # C14) and is not refuted by the Bt's difference.
+    if (ok && isTRUE(d$known[i]) && isTRUE(grepl("^B[^sv]*t[^sv]*$", d$code[i])) && !isTRUE(buried[i] > 0L)) {
+      top <- i
+      # the Bt run takes the rows with a Bt part too (the Bt-Sg of LF-SH)
+      repeat { pv <- .ka5_prev(x, top); if (is.na(pv) || !isTRUE(d$known[pv]) || !any(grepl("^B[^s]*t[^s]*$", c(d$code[pv], unlist(d$parts[[pv]]))))) break; top <- pv }
+      pv <- .ka5_prev(x, top)
+      cdb <- if (!is.na(pv)) .ka5_clay_diff(x, pv, i, "bt") else NULL
+      if (!is.null(cdb) && isFALSE(cdb$passed))
+        fr$refuted[i] <- sprintf("the %s written (%s), but the measured clay refutes its clay difference against the %s above (%s; p. 97): the data decide",
+                                 d$code[i], fr$designation[i], if (isTRUE(d$known[pv])) d$code[pv] else "horizon", paste(cdb$note, collapse = "; "))
+    }
+    if (ok && isTRUE(d$known[i]) && is.na(fr$refuted[i])) {
       rr <- list(known = TRUE, code = d$code[i], parts = d$parts[[i]], part_prefixes = d$part_prefixes[[i]],
                  joiners = d$joiners[[i]], prefixes = d$prefixes[[i]], bs_mark = d$bs_mark[i])
       sym <- .ka5_row_symbol(rr)
@@ -1264,6 +1397,12 @@
               else if (length(k$candidates)) sprintf("[soilKey's order of tests] undecided between %s", paste(k$candidates, collapse = ", "))
               else "[soilKey's order of tests] no KA5 horizon"
       und <- if (!ok && !is.na(d$read_as_ka5[i])) d$notes[[i]] else character(0)
+      if (!is.na(fr$refuted[i])) {
+        fr$notation_code[i] <- .ka5_row_symbol(list(known = TRUE, code = d$code[i], parts = d$parts[[i]], part_prefixes = d$part_prefixes[[i]],
+                                                    joiners = d$joiners[[i]], prefixes = d$prefixes[[i]], bs_mark = d$bs_mark[i]))
+        fr$buried[i] <- buried[i]
+        und <- c(und, fr$refuted[i])
+      }
       fr$evidence[i] <- .ka5_evidence(c(head, k$notes,
                                         if (length(k$stand_ins)) sprintf("soilKey's WRB stand-in, flagged: %s", paste0(k$stand_ins, "()", collapse = ", ")),
                                         und, dn))
