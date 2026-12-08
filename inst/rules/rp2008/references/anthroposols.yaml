@@ -66,7 +66,9 @@ references:
         tests:
           all_of:
             - anthropic_material_rp: {kinds: [technological, any], min_pct: 50, min_thickness: 10}
-            - horizon_within_rp: {codes: [R], depth: 50}
+            # v0.9.496 (Hugo, 2026-12-08, France A unmeasured): a natural or
+            # an artificial hard layer (p. 95)
+            - hard_layer_rp: {depth: 50}
   - code: "anthroposols_reconstitues"
     ger: "anthroposols"
     name: "anthroposols reconstitués"
@@ -91,7 +93,9 @@ references:
         tests:
           all_of:
             - transported_material_rp: {min_thickness: 10}
-            - horizon_within_rp: {codes: [R], depth: 50}
+            # v0.9.496 (Hugo, 2026-12-08, France A unmeasured): a natural or
+            # an artificial hard layer (p. 95)
+            - hard_layer_rp: {depth: 50}
   - code: "anthroposols_construits"
     ger: "anthroposols"
     name: "anthroposols construits"
@@ -134,4 +138,6 @@ references:
         tests:
           all_of:
             - anthropic_material_rp: {kinds: [archaeological], min_pct: 20, min_thickness: 10}
-            - horizon_within_rp: {codes: [R], depth: 50}
+            # v0.9.496 (Hugo, 2026-12-08, France A unmeasured): a natural or
+            # an artificial hard layer (p. 95)
+            - hard_layer_rp: {depth: 50}

@@ -529,6 +529,15 @@
     if (!is.na(th) && th < 1) r$code <- "Femp"
   }
   tr <- .rp_tropical(x)
+  # v0.9.496 (Hugo, 2026-12-08, France A unmeasured): in the intertropical
+  # domain ferric nodules in a loose layer are the -nod of the A, F, OX and
+  # RT (Anod, Fnod, OXnod, RTnod), over 60 % an ND, cemented an OXc or OXm
+  # (pp. 151-154); they no longer make an Fe there, which took the layer
+  # before the F, OX, RT and OXc
+  if (!is.na(fn) && r$code == "Fe" && !isTRUE(grepl("ferricrete|ironstone", pt))) {
+    if (isTRUE(tr$passed)) return(.rp_r(FALSE, note = sprintf("ferric nodules %s %% in the intertropical domain: -nod, ND, OXc or OXm, not Fe", format(fn))))
+    if (is.na(tr$passed)) return(.rp_r(NA, missing = tr$missing, note = c(r$note, "ferric nodules: Fe outside the intertropical domain, -nod, ND, OXc or OXm in it")))
+  }
   if (isTRUE(tr$passed) && r$code == "Fem") return(.rp_r(FALSE, note = "indurated iron in the intertropical domain: OXm or OXc"))
   if (is.na(tr$passed) && r$code == "Fem") return(.rp_r(NA, missing = tr$missing, note = c(r$note, "Fem outside the intertropical domain, OXm or OXc in it")))
   r
@@ -571,6 +580,17 @@
   pl <- .rp_num(x, i, "plinthite_pct"); fn <- .rp_num(x, i, "ferric_nodules_pct")
   oxide <- isTRUE(grepl("ferricrete|ironstone|laterit|cuirass|alcrete|bauxit", pt)) || isTRUE(pl >= 15) || isTRUE(fn >= 15)
   cem <- .rp_cemented_any(x, i); ind <- .rp_indurated(x, i)
+  # v0.9.496 (Hugo, 2026-12-08, France A unmeasured): with no cementation
+  # class, a rupture resistance very hard or more makes the cuirasse (OXm
+  # "can only be broken with great difficulty with a tool", p. 152); nothing
+  # recorded on an accumulation of oxides leaves the OXm and OXc undecided.
+  # Until v0.9.495 the cementation class alone counted.
+  if (oxide && is.na(cem)) {
+    if (isTRUE(ind)) cem <- TRUE
+    else if (is.na(ind))
+      return(.rp_all(.rp_r(NA, missing = c("cementation_class", "rupture_resistance"),
+                           note = "an accumulation of oxides; its cementation is not recorded"), .rp_tropical(x)))
+  }
   if (!oxide || !isTRUE(cem)) return(.rp_r(FALSE))
   r <- .rp_all(.rp_r(TRUE, note = "a cemented accumulation of oxides"), .rp_tropical(x))
   if (isTRUE(r$passed)) r$code <- if (isTRUE(ind)) "OXm" else "OXc"
@@ -746,8 +766,17 @@
   if (isFALSE(colr$passed)) return(colr)
   ph <- .rp_between(.rp_num(x, i, "ph_h2o"), 7.0, 8.7, .RP_TOL$ph, "pH in water", "ph_h2o")
   if (isFALSE(ph$passed)) return(ph)
+  # v0.9.496 (Hugo, 2026-12-08, France A unmeasured): no redox mottles and a
+  # saturated complex, S/CEC over 95 % (p. 12). As for the Sca, a calcareous
+  # layer with no S/CEC recorded is read saturated; mottles not recorded
+  # are absent (.rp_redox()).
+  rx <- .rp_redox(x, i)
+  if (isTRUE(rx$mottles)) return(.rp_r(FALSE, note = c(rx$note, "redox mottles: no Aca (p. 12)")))
+  b <- .rp_bs(x, i)
+  bs <- if (is.na(b$value)) .rp_r(TRUE, note = "a calcareous layer, read saturated") else .rp_bs_test(x, i, 95, "min")
+  if (isFALSE(bs$passed)) return(bs)
   bm <- .rp_biomacro(x, i)
-  .rp_all(g, ca, oc, colr, ph, bm)
+  .rp_all(g, ca, oc, colr, ph, bs, bm)
 }
 
 # Ado (p. 12): carbonated, no or very weak cold effervescence, dolomitic.
@@ -801,7 +830,16 @@
     if (identical(an$value, "andic")) return(.rp_r(FALSE, note = "andic, not vitric"))
     cl <- .rp_tol(.rp_clay(x, i), 20, "max", 0, "clay (%)", "clay_pct")
     oc <- .rp_between(.rp_num(x, i, "oc_pct"), 0.6, 25, 0, "organic carbon (%)", "oc_pct")
-    return(.rp_all(g, an, cl, oc))
+    # v0.9.496 (Hugo, 2026-12-08, France A unmeasured): the Avi needs more
+    # than 20 % of unaltered glass (WRB's vitric properties ask 5 %), a CEC
+    # (pH 7) under 20 cmol+/kg and Alox + 1/2 Feox under 2 % (pp. 77, 79).
+    # The glass and the CEC not recorded leave it undecided; the oxalate
+    # not recorded is left to the vitric stand-in.
+    gl <- .rp_tol(.rp_num(x, i, "volcanic_glass_pct"), 20, "min", 0, "volcanic glass (%)", "volcanic_glass_pct", strict = TRUE)
+    cec <- .rp_tol(.rp_num(x, i, "cec_cmol"), 20, "max", 0, "CEC (cmol+/kg)", "cec_cmol", strict = TRUE)
+    alo <- .rp_num(x, i, "al_ox_pct"); feo <- .rp_num(x, i, "fe_ox_pct")
+    alfe <- if (!is.na(alo) && !is.na(feo)) .rp_tol(alo + feo / 2, 2, "max", 0, "Alox + 1/2 Feox (%)", "al_ox_pct", strict = TRUE)
+    return(.rp_all(g, an, cl, oc, gl, cec, alfe))
   }
   if (identical(an$value, "vitric")) return(.rp_r(FALSE, note = "vitric, not andic"))
   oc <- .rp_all(.rp_tol(.rp_num(x, i, "oc_pct"), 3, "min", 0, "organic carbon (%)", "oc_pct"),
@@ -823,7 +861,8 @@
     .rp_all(.rp_tol(ph, 4.5, "min", 0, "pH in water", "ph_h2o"),
             .rp_r(if (is.na(ratio)) NA else ratio < 0.5, missing = c("al_pyro_pct", "al_ox_pct"),
                   note = if (!is.na(ratio)) sprintf("Alpy/Alox %s", format(signif(ratio, 3)))),
-            .rp_r(if (is.na(si)) NA else si >= 0.6, missing = "si_ox_pct"))
+            .rp_r(if (is.na(si)) NA else si >= 0.6, missing = "si_ox_pct"),
+            .rp_al_silandic(x, i))
   .rp_all(g, an, oc, cv, chem)
 }
 .rp_t_Alu <- function(x, i) .rp_andic_a(x, i, "Alu")
@@ -1236,14 +1275,38 @@
   chem <- if (kind == "Snd")
     .rp_all(.rp_tol(ph, 5.0, "min", .RP_TOL$ph, "pH in water", "ph_h2o"),
             .rp_r(if (is.na(ratio)) NA else ratio < 0.5, missing = c("al_pyro_pct", "al_ox_pct")),
-            .rp_r(if (is.na(.rp_num(x, i, "si_ox_pct"))) NA else .rp_num(x, i, "si_ox_pct") >= 0.6, missing = "si_ox_pct"))
+            .rp_r(if (is.na(.rp_num(x, i, "si_ox_pct"))) NA else .rp_num(x, i, "si_ox_pct") >= 0.6, missing = "si_ox_pct"),
+            .rp_al_silandic(x, i))
   else
+    # v0.9.496 (Hugo, 2026-12-08, France A unmeasured): the Slu shares the
+    # geochemistry of the Alu (p. 80), Siox under 0.6 % among it (p. 78)
     .rp_all(.rp_tol(ph, 5.0 - 1e-9, "max", .RP_TOL$ph, "pH in water", "ph_h2o"),
-            .rp_r(if (is.na(ratio)) NA else ratio >= 0.5, missing = c("al_pyro_pct", "al_ox_pct")))
+            .rp_r(if (is.na(ratio)) NA else ratio >= 0.5, missing = c("al_pyro_pct", "al_ox_pct")),
+            .rp_r(if (is.na(.rp_num(x, i, "si_ox_pct"))) NA else .rp_num(x, i, "si_ox_pct") < 0.6, missing = "si_ox_pct"))
   .rp_all(an, oc, chem)
+}
+
+# v0.9.496 (Hugo, 2026-12-08, France A unmeasured): the And and the Snd hold
+# exchangeable Al3+ (KCl) under 1 cmol+/kg or Al3+/CEC (pH 7) under 1 %
+# (pp. 78-79). Neither recorded leaves the test undecided.
+.rp_al_silandic <- function(x, i) {
+  al <- .rp_num(x, i, "al_kcl_cmol"); if (is.na(al)) al <- .rp_num(x, i, "al_cmol")
+  cec <- .rp_num(x, i, "cec_cmol")
+  a1 <- .rp_tol(al, 1, "max", 0, "exchangeable Al (cmol+/kg)", "al_cmol", strict = TRUE)
+  a2 <- if (!is.na(al) && isTRUE(cec > 0))
+    .rp_tol(100 * al / cec, 1, "max", 0, "Al3+/CEC (%)", "cec_cmol", strict = TRUE)
+  else .rp_r(NA, missing = c("al_cmol", "cec_cmol"), note = "Al3+/CEC not computable")
+  .rp_any(a1, a2)
 }
 .rp_t_Snd <- function(x, i) .rp_andic_s(x, i, "Snd")
 .rp_t_Slu <- function(x, i) .rp_andic_s(x, i, "Slu")
+
+# v0.9.496 (Hugo, 2026-12-08, France A unmeasured): the F, OX and FS may
+# reach the surface, the A being optional in their sequences (pp. 157-161,
+# 178, 181: "A (facultatif)/F", a truncated solum). The first layer may be
+# one of them when it holds no A material (carbon recorded under 0.5 %, or
+# bleached); until v0.9.495 never.
+.rp_first_not_a <- function(x, i) .rp_is_first(x, i) && !isFALSE(.rp_a_material(x, i)$passed)
 
 # Ki (molar SiO2/Al2O3 of the sulfuric attack).
 .rp_ki <- function(x, i) compute_ki(.rp_num(x, i, "sio2_sulfuric_pct"), .rp_num(x, i, "al2o3_sulfuric_pct"))
@@ -1254,7 +1317,7 @@
 # of clay (the table, Q17; per kg of soil under 16 +/- 1 as the fallback);
 # pH 3.5-7. Without Ki, soilKey's ferralic() stands in.
 .rp_t_F <- function(x, i) {
-  if (!.rp_is_mineral(x, i) || .rp_is_first(x, i)) return(.rp_r(FALSE))
+  if (!.rp_is_mineral(x, i) || .rp_first_not_a(x, i)) return(.rp_r(FALSE))
   ox <- .rp_num(x, i, "oxides_triacid_pct")
   if (isTRUE(ox > 60)) return(.rp_r(FALSE, note = "oxides over 60 % of the clay: oxidic"))
   col <- .rp_colour(x, i)
@@ -1273,10 +1336,17 @@
   if (isFALSE(cec$passed)) return(cec)
   ph <- .rp_between(.rp_num(x, i, "ph_h2o"), 3.5, 7, .RP_TOL$ph, "pH in water", "ph_h2o")
   if (isFALSE(ph$passed)) return(ph)
+  # v0.9.496 (Hugo, 2026-12-08, France A unmeasured): the pH in water is
+  # above the pH KCl (pp. 150-151; the OX has it at or below); either not
+  # recorded leaves it undecided
+  phw <- .rp_num(x, i, "ph_h2o"); phk <- .rp_num(x, i, "ph_kcl")
+  dph <- .rp_r(if (is.na(phw) || is.na(phk)) NA else phw > phk, missing = c("ph_h2o", "ph_kcl"),
+               note = if (!is.na(phw) && !is.na(phk)) sprintf("pH water %s, KCl %s", format(phw), format(phk)))
+  if (isFALSE(dph$passed)) return(dph)
   ki <- .rp_ki(x, i)
   kr <- if (!is.na(ki)) .rp_r(ki < 2.2, note = sprintf("Ki %s", format(signif(ki, 3))))
         else .rp_stand_in(x, i, "ferralic", "Ki and the clay mineralogy")
-  r <- .rp_all(colr, cl, cec, ph, kr, .rp_tropical(x))
+  r <- .rp_all(colr, cl, cec, ph, dph, kr, .rp_tropical(x))
   if (isTRUE(r$passed)) {
     hal <- .rp_num(x, i, "halloysite_pct")
     r$code <- if (isTRUE(hal >= 10 && hal <= 50)) "Fhy" else if (isTRUE(ox >= 30)) "Fox" else "F"
@@ -1289,7 +1359,7 @@
 # pH KCl. Without the oxides, ferralic() with the CEC of the clay and the
 # delta pH stand in.
 .rp_t_OX <- function(x, i) {
-  if (!.rp_is_mineral(x, i) || .rp_is_first(x, i)) return(.rp_r(FALSE))
+  if (!.rp_is_mineral(x, i) || .rp_first_not_a(x, i)) return(.rp_r(FALSE))
   ox <- .rp_num(x, i, "oxides_triacid_pct")
   cc <- .rp_cec_clay(x, i)
   if (isTRUE(cc >= 5)) return(.rp_r(FALSE, note = sprintf("CEC %s cmol+/kg of clay (5 or more)", format(round(cc, 1)))))
@@ -1410,7 +1480,7 @@
   FALSE
 }
 .rp_t_FS <- function(x, i) {
-  if (!.rp_is_mineral(x, i) || .rp_is_first(x, i)) return(.rp_r(FALSE))
+  if (!.rp_is_mineral(x, i) || .rp_first_not_a(x, i)) return(.rp_r(FALSE))
   col <- .rp_colour(x, i)
   colr <- .rp_r(.kidpr_and(.rp_hue_in(col, -10, 15), if (is.na(col$chroma)) NA else col$chroma > 3.5),
                 missing = col$missing, tag = col$tag, note = .rp_colour_text(col))

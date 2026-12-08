@@ -1321,6 +1321,40 @@ anthropic_history_rp <- function(pedon, min_depth = 50) {
              distance = if (!p) .rule_distance(d, min_depth, "depth", "min", "any", .RP_SYSTEM) else NA_real_)
 }
 
+#' A hard layer within a depth for the anthroposols lithiques (RP 2008)
+#'
+#' The qualifier lithique of the anthroposols (p. 95) counts a hard layer
+#' that is natural (an R) or artificial (concrete, stone, brick): an R of
+#' the frame, else a layer starting within `depth` cm (50 +/- 10) of
+#' technic hard material (technic_hardmaterial_pct 95 or more, or a
+#' designation of asphalt or concrete, as technic_hard_material() reads it)
+#' or of anthropic material recorded very hard or indurated.
+#' v0.9.496 (Hugo, 2026-12-08, France A unmeasured): until v0.9.495 only an
+#' R counted.
+#' @noRd
+hard_layer_rp <- function(pedon, depth = 50) {
+  r <- horizon_within_rp(pedon, codes = list("R"), depth = depth)
+  if (isTRUE(r$passed)) return(r)
+  fr <- .rp_frame(pedon)
+  if (!nrow(fr)) return(r)
+  x <- .rp_view(pedon)
+  t <- .rule_threshold(depth, "depth", "max", .RP_SYSTEM)
+  top <- .rp_tops(fr)
+  art <- vapply(seq_len(nrow(fr)), function(k) {
+    i <- fr$horizon_idx[k]
+    if (is.na(top[k]) || top[k] > t) return(FALSE)
+    if (isTRUE(.rp_num(x, i, "technic_hardmaterial_pct") >= 95)) return(TRUE)
+    if (isTRUE(grepl("asph|asfalt|concret|b\u00e9ton|beton", .rp_des(x, i), ignore.case = TRUE))) return(TRUE)
+    !is.na(.rp_anthropic_kind(fr, x, k)) &&
+      isTRUE(grepl("very hard|extremely hard|indurat", .rp_txt(x, i, "rupture_resistance")))
+  }, NA)
+  if (any(art)) {
+    return(.rp_answer(TRUE, layers = fr$horizon_idx[art],
+                      notes = sprintf("an artificial hard layer within %s cm", format(t))))
+  }
+  r
+}
+
 #' A recorded origin of the layers within a depth (RP 2008)
 #'
 #' layer_origin matching `pattern` in a layer starting within `depth` cm:
