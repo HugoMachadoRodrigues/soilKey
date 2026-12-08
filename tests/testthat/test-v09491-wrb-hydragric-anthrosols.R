@@ -30,5 +30,9 @@ test_that("a combined thickness under 50 cm is not", {
 
 test_that("without an anthraquic horizon the item fails", {
   p <- .mk491(c("Ap", "Bw", "C"), c(0, 22, 60), c(22, 60, 100))
+  # v0.9.496 (wrbpaddy): the plough pan is read from its data, so the test
+  # records a structure that is no plough pan (granular); with nothing
+  # recorded the horizon is undecided, not absent
+  p$horizons$structure_type <- "granular"
   expect_false(soilKey:::anthraquic_hydragric_anthrosol(p)$passed)
 })
