@@ -170,6 +170,15 @@ classify_za1991 <- function(pedon, rules = NULL, on_missing = c("warn", "silent"
   si <- sub("^stand_in:", "", grep("^stand_in:", tg, value = TRUE))
   if (length(si)) notes <- c(notes, sprintf("WRB or soilKey stand-ins for numbers of the 1991 book: %s (thresholds.yaml).",
                                             paste(si, collapse = ", ")))
+  # v0.9.496 (Hugo, 2026-12-08, za-apedal; text of 1991 not on disk): a
+  # layer left undecided by a red hue of chroma 1 or 2 is listed with its
+  # colour as the open reading.
+  orl <- which(is.na(fr$code) & vapply(fr$tags, function(t) "open_reading:red_chroma" %in% t, NA))
+  if (length(orl))
+    notes <- c(notes, sprintf(paste("Open reading (Hugo, 2026-12-08, text of 1991 not on disk): layer %s (%s) has a red hue with a moist",
+                                    "chroma of 1 or 2; the red apedal B and its alternatives are left undecided until the 1991 text on its colour is checked."),
+                              fr$horizon_idx[orl],
+                              vapply(fr$horizon_idx[orl], function(i) .za_col_text(.za_colour(view$x, i, "moist")), "")))
   if (any(fr$route %in% "data"))
     notes <- c(notes, "Some layers are not named in the South African notation: their horizons come from soilKey's tests on the data (see identify_horizons(pedon, \"za1991\")).")
   q$za_horizons <- list(open = view$open, truncated = view$truncated, implicit = view$implicit,
