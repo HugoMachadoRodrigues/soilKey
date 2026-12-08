@@ -71,7 +71,13 @@
 # otherwise. A gap in the description, and the soil below a description
 # that does not end on rock (`below_open`), may hold such rows, as in
 # .hscs_run().
-.hscs_pm_run_with <- function(x, ok, some, top_max = Inf, min_th = 0, below_open = TRUE) {
+.hscs_pm_run_with <- function(x, ok, some, top_max = Inf, min_th = 0, below_open = TRUE, clip = FALSE) {
+  # v0.9.495 (Hugo, 2026-12-08, audit B6): `clip`, only the part above
+  # top_max counts (.hscs_clip())
+  if (clip && is.finite(top_max)) {
+    cx <- .hscs_clip(x, top_max, ok, some, below_open = below_open)
+    x <- cx$x; ok <- cx$ok; some <- cx$some
+  }
   h <- x$h; r <- x$ord
   s_top <- NA; s_th <- 0; s_some <- FALSE
   p_top <- NA; p_th <- 0; p_some <- FALSE
@@ -111,10 +117,12 @@
 
 # A layer property "a run of `ok` rows `min_th` cm or more thick with its top
 # within `zmax` cm of the soil surface", with its top for the 8.7 modifier.
-.hscs_pm_layer <- function(x, ok, zmax, min_th, missing, below_open = TRUE) {
+# v0.9.495 (Hugo, 2026-12-08, audit B6): `clip`, only the part of the layer
+# within zmax counts.
+.hscs_pm_layer <- function(x, ok, zmax, min_th, missing, below_open = TRUE, clip = FALSE) {
   if (is.na(x$surface)) return(.hscs_prop(NA, missing = c("top_cm", missing)))
-  v <- .hscs_run(x, ok, top_max = x$surface + zmax, min_th = min_th, below_open = below_open)
-  top <- if (isTRUE(v)) .hscs_run_top(x, ok, top_max = x$surface + zmax, min_th = min_th) else NA_real_
+  v <- .hscs_run(x, ok, top_max = x$surface + zmax, min_th = min_th, below_open = below_open, clip = clip)
+  top <- if (isTRUE(v)) .hscs_run_top(x, ok, top_max = x$surface + zmax, min_th = min_th, clip = clip) else NA_real_
   .hscs_prop(v, top = top, layers = which(ok %in% TRUE), missing = if (is.na(v)) missing else character(0))
 }
 
@@ -250,7 +258,7 @@
   gley <- .and3v(.hscs_gw_gley_rows(x), x$mineral3)
   red <- .hscs_reductive_rows(x)
   if (isTRUE(.hscs_truthy(.hscs_site1(x, "methane_odour")))) red[!x$rock] <- TRUE
-  r <- .hscs_pm_run_with(x, gley, red, top_max = x$ms + 100, min_th = 25)
+  r <- .hscs_pm_run_with(x, gley, red, top_max = x$ms + 100, min_th = 25, clip = TRUE)
   .hscs_prop(r$passed, top = r$top, layers = which(gley %in% TRUE),
              missing = if (is.na(r$passed)) c("childs_test", "designation", "munsell_hue_moist",
                                               "munsell_chroma_moist", "redoximorphic_features_pct")
@@ -310,6 +318,10 @@
       out[i] <- if (isTRUE(pr)) TRUE else if (sp$variegated && isFALSE(pr)) FALSE else NA
     }
   }
+  # v0.9.495 (Hugo, 2026-12-08, audit C1, decision 13): a g of a declared
+  # notation where it marks gleying of either water regime (USDA, CSSC)
+  # leaves the stagnic pattern undecided where nothing else shows it
+  out[x$des$g_unsure & out %in% FALSE & !x$rock] <- NA
   .and3v(out, x$mineral3)
 }
 
@@ -391,7 +403,10 @@
     above[j] <- .and3(c(hz, less))
   }
   out <- ifelse(e_role, TRUE, ifelse(is.na(x$role), .any3v(NA, above), above))
-  .and3v(.and3v(out, x$mineral3), x$sub3)
+  # v0.9.495 (Hugo, 2026-12-08, audit B5): a row of the surface humic or
+  # umbric horizon (8.1, a surface horizon) is not also a subsurface one
+  hum <- .hscs_surface_humic_rows(x)
+  .and3v(.and3v(.and3v(out, x$mineral3), x$sub3), ifelse(is.na(hum), NA, !hum))
 }
 
 # fako (p. 29): a subsurface horizon 5 cm or more thick with a dry colour of
@@ -419,7 +434,7 @@
   hue_ok <- ifelse(is.na(hn), NA, hn <= 20 + 1e-6)
   ch_ok <- ifelse(is.na(ch), NA, ch >= 5)
   ok <- .and3v(.and3v(hue_ok, ch_ok), x$mineral3)
-  .hscs_pm_layer(x, ok, 100, 30, c("munsell_hue_moist", "munsell_chroma_moist"))
+  .hscs_pm_layer(x, ok, 100, 30, c("munsell_hue_moist", "munsell_chroma_moist"), clip = TRUE)
 }
 
 # voros (variety, p. 35): within 150 cm of the soil surface a layer 15 cm or
@@ -432,7 +447,7 @@
   hd <- .hscs_pm_hue(h$munsell_hue_dry %||% rep(NA_character_, x$n))
   hn <- ifelse(is.na(hn), hd, hn)
   ok <- .and3v(.hscs_pm_red_75yr(hn, h$munsell_chroma_moist), x$mineral3)
-  .hscs_pm_layer(x, ok, 150, 15, c("munsell_hue_moist", "munsell_chroma_moist"))
+  .hscs_pm_layer(x, ok, 150, 15, c("munsell_hue_moist", "munsell_chroma_moist"), clip = TRUE)
 }
 
 # ---- surface ------------------------------------------------------------------

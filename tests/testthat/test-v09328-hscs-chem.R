@@ -83,7 +83,9 @@ test_that("the carbonate degrees: 15 cm within 100 cm, the strongest named, the 
   expect_true(g$passed); expect_identical(g$top, 25)
   expect_true(k$passed); expect_identical(k$top, 60)
   expect_false(.ch_prop(p, "eros_karbonatos")$passed)
-  expect_false(.ch_prop(p, "nyomokban_karbonatos")$passed)
+  # v0.9.495 (Hugo, 2026-12-08, audit B1, decision 7): a degree is 15 cm of that degree or a
+  # stronger one, so the trace degree holds too; the row names the strongest
+  expect_true(.ch_prop(p, "nyomokban_karbonatos")$passed)
   st <- .ch_status(p, "BAR")
   expect_identical(st$label[st$named & st$id == "kozepesen_karbonatos"], paste(.ch_middle, "k\u00f6zepesen karbon\u00e1tos"))
   expect_false(any(st$named & st$id == "gyengen_karbonatos"))
@@ -109,10 +111,14 @@ test_that("the carbonate degrees: 15 cm within 100 cm, the strongest named, the 
 
 test_that("erosen karbonatos needs secondary carbonates, recorded when met", {
   skip_on_cran()
-  # steppe: Ck 90-130 with 15 % CaCO3 and secondary carbonates
-  p <- make_hscs2024_example("steppe")
+  # steppe: Ck 90-130 with 15 % CaCO3 and secondary carbonates; v0.9.495
+  # (Hugo, 2026-12-08, audit B6, decision 11): only its 10 cm within 100 cm count, so it fails;
+  # with the Ck from 80 cm, 20 cm count
+  p0 <- make_hscs2024_example("steppe")
+  expect_false(.ch_prop(p0, "eros_karbonatos")$passed)
+  p <- .ch_mod("steppe", list(top_cm = c(0, 40, 60, 80), bottom_cm = c(40, 60, 80, 130)))
   e <- .ch_prop(p, "eros_karbonatos")
-  expect_true(e$passed); expect_identical(e$top, 90)
+  expect_true(e$passed); expect_identical(e$top, 80)
   expect_identical(.ch_label(p, "MEZ", "eros_karbonatos"), paste(.ch_middle, "er\u0151sen karbon\u00e1tos"))
   # without them (and without the k), the strong degree fails
   p2 <- .ch_mod("steppe", list(designation = c("A", "AB", "B", "C"), secondary_carbonates_pct = 0))
@@ -271,7 +277,10 @@ test_that("szolonyeces and its weak and strong forms", {
   # ESP alone: the weak form holds, the stronger ones are undecided
   pn <- .ch_mod("meadow", list(na_cmol = NA_real_, esp_pct = c(1, 10, 1)))
   sn <- .ch_prop(pn, "szolonyeces")
-  expect_true(is.na(sn$passed)); expect_true("mg_cmol" %in% sn$missing); expect_match(sn$note, "holds")
+  # v0.9.495 (Hugo, 2026-12-08, audit C5): `missing` names what is not recorded (na_cmol), not
+  # the recorded mg_cmol
+  expect_true(is.na(sn$passed)); expect_true("na_cmol" %in% sn$missing); expect_false("mg_cmol" %in% sn$missing)
+  expect_match(sn$note, "holds")
 })
 
 test_that("karbonat-szulfatos and karbonat-kloridos: shares of the salts beside 20 % carbonate", {
@@ -372,7 +381,8 @@ test_that("full names of the types with the chemical properties", {
   .ch_name(.ch_mod("meadow", list(caco3_pct = c(0, 0, 3), bs_pct = 70, soluble_salts_pct = c(0.02, 0.08, 0.02))),
            "R\u00e9ti talaj", c(paste(.ch_middle, gy), tn, paste(.ch_shallow, .ch_gyenge, "szoloncs\u00e1kos")))
   .ch_name(.ch_mod("steppe", list(carbonate_soft_pct = c(0, 0, 5, 0), bs_pct = c(70, 70, 70, NA))),
-           "Mez\u0151s\u00e9gi talaj", c(paste(.ch_middle, er), tn, paste(.ch_middle, "m\u00e9szleped\u00e9kes")))
+           # v0.9.495 (Hugo, 2026-12-08, audit B6): the Ck's 10 cm within 100 cm do not make erosen
+           "Mez\u0151s\u00e9gi talaj", c(paste(.ch_middle, kz), tn, paste(.ch_middle, "m\u00e9szleped\u00e9kes")))
   .ch_name(.ch_mod("clay_illuvial", list(caco3_pct = c(0, 0, 0, 3))), "Agyagbemos\u00f3d\u00e1sos talaj",
            c(paste(.ch_middle, gy), tn))
   .ch_name(.ch_mod("sandy", list(caco3_pct = c(0, 1, 1), bs_pct = 90)), "Homoktalaj", c(paste(.ch_shallow, ny), tt))

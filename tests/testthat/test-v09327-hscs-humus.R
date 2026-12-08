@@ -44,8 +44,10 @@ test_that("the humus classes read the humic horizon layer by layer", {
   # 2 % only in the upper 15 cm: the 20 cm of the humic horizon are 1-2 %
   p2 <- .hk_mod(p, top_cm = c(0, 15, 60, 90), bottom_cm = c(15, 60, 90, 130), oc_pct = c(3, 1.2, 0.5, 0.3))
   expect_true(.hk_p(p2, "humuszgazdag"))
-  # brown earth with base saturation: the A at 0.8 % is humuszos
-  b <- .hk_mod(make_hscs2024_example("brown_earth"), bs_pct = c(70, 70, 70), oc_pct = c(0.8, 0.5, 0.2))
+  # brown earth with base saturation: the A at 0.8 % is humuszos (v0.9.495,
+  # Hugo, 2026-12-08, audit A7: the dry colour of the humic horizon is recorded, as it must be)
+  b <- .hk_mod(make_hscs2024_example("brown_earth"), bs_pct = c(70, 70, 70), oc_pct = c(0.8, 0.5, 0.2),
+               munsell_value_dry = c(4, 5, 6), munsell_chroma_dry = c(3, 4, 4))
   expect_true(.hk_p(b, "humuszos"))
   expect_false(.hk_p(b, "humuszgazdag"))
   # base saturation not recorded on a non-calcareous A: undecided
@@ -53,7 +55,7 @@ test_that("the humus classes read the humic horizon layer by layer", {
   expect_true(is.na(.hk_p(b0, "humuszgazdag")))
   # organic carbon of 8 % or more is lapfold, not igen erosen humuszos
   m <- .hk_mod(make_hscs2024_example("meadow"), oc_pct = c(10, 1, 0.4), structure_type = c("granular", NA, NA),
-               bs_pct = c(80, NA, NA))
+               bs_pct = c(80, NA, NA), munsell_value_dry = c(3, 6, 6), munsell_chroma_dry = c(1, 2, 1))
   expect_false(.hk_p(m, "igen_erosen_humuszos"))
   expect_true(.hk_p(m, "lapfoldes"))
 })
@@ -84,21 +86,25 @@ test_that("humuszszegeny, lapfoldes and nyers read the A horizon at the mineral 
   n <- .hk_mod(w, oc_pct = c(0.1, 0.05))
   expect_true(.hk_p(n, "nyers"))
   expect_false(.hk_p(n, "humuszszegeny"))
-  # a cambic horizon is a diagnostic horizon
-  expect_false(.hk_p(.hk_mod(make_hscs2024_example("brown_earth"), oc_pct = c(0.1, 0.1, 0.05)), "nyers"))
-  # so are the podzolic and iron accumulation horizons (the podzolos and
+  # v0.9.495 (Hugo, 2026-12-08, audit B4, decision 10): nyers is the raw surface of 8.1; a
+  # subsurface diagnostic horizon (here a cambic one) does not undo it
+  expect_true(.hk_p(.hk_mod(make_hscs2024_example("brown_earth"), oc_pct = c(0.1, 0.1, 0.05)), "nyers"))
+  # nor do the podzolic and iron accumulation horizons (the podzolos and
   # vaskivalasos properties)
   pz <- .hk_ped(list(designation = c("A", "Bs", "C"), top_cm = c(0, 10, 40), bottom_cm = c(10, 40, 120),
                      oc_pct = c(0.1, 0.8, 0.05), ph_h2o = c(5, 4.6, 5.2), clay_pct = c(3, 5, 3), sand_pct = c(92, 88, 94),
                      silt_pct = c(5, 7, 3), munsell_hue_moist = c("10YR", "5YR", "10YR"),
                      munsell_value_moist = c(5, 4, 6), munsell_chroma_moist = c(2, 6, 4)))
   expect_true(.hk_p(pz, "podzolos"))
-  expect_false(.hk_p(pz, "nyers"))
+  expect_true(.hk_p(pz, "nyers"))
   fe <- .hk_mod(n, ferric_nodules_pct = c(0, 10))
   expect_true(.hk_p(fe, "vaskivalasos"))
-  expect_false(.hk_p(fe, "nyers"))
-  # salts not recorded leave a solonchak horizon possible
-  expect_true(is.na(.hk_p(.hk_mod(n, soluble_salts_pct = c(NA, NA)), "nyers")))
+  expect_true(.hk_p(fe, "nyers"))
+  # salts not recorded no longer matter (a solonchak horizon is not asked)
+  expect_true(.hk_p(.hk_mod(n, soluble_salts_pct = c(NA, NA)), "nyers"))
+  # an organic layer at the surface is a diagnostic surface horizon
+  expect_false(.hk_p(.hk_mod(n, designation = c("O", "C"), oc_pct = c(30, 0.05), clay_pct = c(NA, 18),
+                             silt_pct = c(NA, 40), sand_pct = c(NA, 42)), "nyers"))
   # a lapfold surface over peat in a Laptalaj
   lp <- .hk_ped(list(designation = c("A", "H1", "H2", "Cr"), top_cm = c(0, 20, 40, 65), bottom_cm = c(20, 40, 65, 120),
                      oc_pct = c(12, 35, 30, 1), bulk_density_g_cm3 = c(0.9, 0.3, 0.3, 1.4), clay_pct = c(30, NA, NA, 20)))
@@ -111,9 +117,13 @@ test_that("humuszszegeny, lapfoldes and nyers read the A horizon at the mineral 
 
 test_that("umbrikus, fekete and mely humuszos retegu", {
   skip_on_cran()
-  b <- .hk_mod(make_hscs2024_example("brown_earth"), bs_pct = c(30, 40, 50))
+  # v0.9.495 (Hugo, 2026-12-08, audit A7): the dry colour is recorded
+  b <- .hk_mod(make_hscs2024_example("brown_earth"), bs_pct = c(30, 40, 50),
+               munsell_value_dry = c(4, 5, 6), munsell_chroma_dry = c(3, 4, 4))
   expect_true(.hk_p(b, "umbrikus"))
-  expect_false(.hk_p(b, "humuszgazdag"))
+  # v0.9.495 (Hugo, 2026-12-08, audit B2, decision 8): the humus classes read the umbric
+  # horizon too: the A at 1.5 % is humuszgazdag
+  expect_true(.hk_p(b, "humuszgazdag"))
   expect_false(.hk_p(.hk_mod(b, bs_pct = c(70, 40, 50)), "umbrikus"))
   expect_true(is.na(.hk_p(make_hscs2024_example("brown_earth"), "umbrikus")))
   s <- make_hscs2024_example("steppe")                  # humic 0-60, chroma 2
@@ -258,18 +268,24 @@ test_that("each type names its humus, organic or peat property", {
   cases <- list(
     ANT = list(.hk_mod(ex("anthropogenic"), oc_pct = c(10, 0.8, 0.2)), "l\u00e1pf\u00f6ldes"),
     KOV = list(.hk_mod(ex("rocky_skeletal"), oc_pct = c(0.4, NA)), "humuszszeg\u00e9ny"),
-    KOZ = list(.hk_mod(ex("rock_influenced"), structure_type = c("granular", NA), structure_grade = c("strong", NA)),
+    KOZ = list(.hk_mod(ex("rock_influenced"), structure_type = c("granular", NA), structure_grade = c("strong", NA),
+                       munsell_value_dry = c(4, NA), munsell_chroma_dry = c(2, NA)),
                "igen er\u0151sen humuszos"),
     SZN = list(.hk_mod(ex("solonetz"), oc_pct = c(0.5, 1, 0.8, 0.4, 0.2)), "humuszszeg\u00e9ny"),
     SZK = list(.hk_mod(ex("solonchak"), oc_pct = c(0.3, 0.5, 0.3)), "humuszszeg\u00e9ny"),
-    DUZ = list(.hk_mod(ex("swelling_clay"), bs_pct = c(80, 85, 90)), c("igen er\u0151sen humuszos", "fekete")),
+    # v0.9.495 (Hugo, 2026-12-08, audit A7): dry colours recorded where a humic horizon is asked
+    DUZ = list(.hk_mod(ex("swelling_clay"), bs_pct = c(80, 85, 90), munsell_value_dry = c(3, 4, 5),
+                       munsell_chroma_dry = c(1, 2, 2)), c("igen er\u0151sen humuszos", "fekete")),
     RET = list(.hk_mod(ex("meadow"), oc_pct = c(10, 1, 0.4), structure_type = c("granular", NA, NA),
-                       bs_pct = c(80, NA, NA)), c("l\u00e1pf\u00f6ldes", "fekete")),
-    KAR = list(.hk_mod(ex("carbonate"), munsell_value_moist = c(3, 6), structure_type = c("granular", "massive")),
+                       bs_pct = c(80, NA, NA), munsell_value_dry = c(3, 6, 6), munsell_chroma_dry = c(1, 2, 1)),
+               c("l\u00e1pf\u00f6ldes", "fekete")),
+    KAR = list(.hk_mod(ex("carbonate"), munsell_value_moist = c(3, 6), structure_type = c("granular", "massive"),
+                       munsell_value_dry = c(5, 7), munsell_chroma_dry = c(2, 3)),
                "humuszgazdag"),
     MEZ = list(ex("steppe"), c("m\u00e9ly humuszos r\u00e9teg\u0171", "igen er\u0151sen humuszos", "fekete")),
     AGY = list(.hk_mod(ex("clay_illuvial"), oc_pct = c(0.5, 0.4, 0.4, 0.2)), "humuszszeg\u00e9ny"),
-    BAR = list(.hk_mod(ex("brown_earth"), bs_pct = c(30, 40, 50)), "umbrikus"),
+    BAR = list(.hk_mod(ex("brown_earth"), bs_pct = c(30, 40, 50), munsell_value_dry = c(4, 5, 6),
+                       munsell_chroma_dry = c(3, 4, 4)), "umbrikus"),
     FOL = list(.hk_mod(ex("weakly_developed"), oc_pct = c(0.1, 0.05)), "nyers"))
   for (code in names(cases)) {
     r <- .hk_res(cases[[code]][[1]])

@@ -3,7 +3,7 @@
 # diagnostic soil classification (HSCS 2024; Micheli et al. 2024, second
 # approximation): the humus classes of 8.5 (p. 30-31) on the surface
 # horizons of 8.1 (p. 23-24); the organic layers at the surface, tozeges and
-# szaraztozeges (p. 32-33); the peat subtypes of the Laptalajok (p. 30-33).
+# szaraztozeges (p. 31-33); the peat subtypes of the Laptalajok (p. 30-33).
 # Each is a .hscs_p_<id>(x) of the frame (R/hscs2024-properties.R), x =
 # .hscs_horizons(pedon). The readings where the text is silent are written
 # beside each one.
@@ -31,7 +31,12 @@
 # carbon or more and holds `ok` (a colour); `bs = FALSE` for the umbric
 # horizon (base saturation below 50 %); `min_th` its thickness. A soil with
 # no mineral row has none.
-.hscs_humic_with <- function(x, oc_min = 0.6, bs = TRUE, ok = TRUE, min_th = 20) {
+# v0.9.495 (Hugo, 2026-12-08, audit B2, decision 8): the umbric horizon is a
+# surface humic horizon with base saturation below 50 % (8.1, p. 24), so the
+# properties that ask "a humic horizon" (the humus classes, fekete, mely
+# humuszos retegu, p. 29-30) read the humic or the umbric one: `bs = NA`,
+# the default, any base saturation.
+.hscs_humic_with <- function(x, oc_min = 0.6, bs = NA, ok = TRUE, min_th = 20) {
   if (is.na(x$surface)) return(NA)
   if (is.na(x$ms)) return(FALSE)
   rows <- .and3v(.hscs_humic_rows(x, oc_min = oc_min, bs = bs), ok)
@@ -45,10 +50,21 @@
 # every row at `lo` or more, and none with every row at `hi` or more (the
 # shared limit goes to the higher class, as the Mezosegi key's "at least 1 %").
 .hscs_humus_class <- function(x, lo, hi) {
+  # v0.9.495 (Hugo, 2026-12-08, audit B3, decision 9): where continuous hard
+  # rock lies less than 20 cm below the mineral soil surface (the
+  # Koves-sziklas vaztalajok, whose table lists the classes, p. 10), no
+  # humic horizon of 20 cm can form: the class is read from the organic
+  # carbon of the surface horizon, as humuszszegeny is (8.1, p. 24)
+  rt <- .hscs_rock_top(x)
+  if (!is.na(rt) && !is.na(x$ms) && rt < x$ms + 20 - 0.25) {
+    p <- .hscs_surface_oc(x, lo, hi)
+    p$note <- "rock within 20 cm: read from the surface horizon's organic carbon"
+    return(p)
+  }
   a <- .hscs_humic_with(x, oc_min = lo)
   b <- .hscs_humic_with(x, oc_min = hi)
   v <- .and3(a, !b)
-  ok <- .hscs_humic_rows(x, oc_min = lo)
+  ok <- .hscs_humic_rows(x, oc_min = lo, bs = NA)
   .hscs_prop(v, layers = if (isTRUE(v)) which(ok %in% TRUE) else integer(0),
              missing = if (is.na(v)) .HSCS_HUMIC_MISSING else character(0))
 }
@@ -202,13 +218,21 @@
 # Nyers (p. 31; 8.1 p. 24, "nyers / jellegtelen felszinek"): no surface or
 # subsurface diagnostic horizon (within 100 cm), and organic carbon below
 # 0.2 % (read on the surface horizon, as 8.1 defines the raw surface).
+# v0.9.495 (Hugo, 2026-12-08, audit B4, decision 10): read as the raw surface
+# of 8.1 (p. 24): no diagnostic surface horizon (an organic or an
+# anthropogenic one at the surface; the humic, umbric, humuszszegeny and
+# lapfold surfaces have 0.2 % or more) and surface organic carbon below
+# 0.2 %. The subsurface horizons are not asked: five types that list nyers
+# (pp. 12, 13, 14, 18, 20) each require one, so the whole-profile reading
+# left it unreachable there.
 .hscs_p_nyers <- function(x) {
   if (is.na(x$surface)) return(.hscs_prop(NA, missing = "top_cm"))
   if (!length(.hscs_surface_row(x))) return(.hscs_prop(FALSE, note = "no mineral surface horizon"))
   s <- .hscs_surface_oc_verdict(x, -Inf, 0.2)
   low <- s$v; r <- s$rows
   if (isFALSE(low)) return(.hscs_prop(FALSE))
-  dh <- .hscs_diagnostic_horizons(x)
+  dh <- c(organic = .hscs_run(x, .hscs_organic_rows(x), top_max = x$surface + 0.5),
+          anthropogenic = .hscs_diagnostic_horizons(x)[["anthropogenic"]])
   v <- .and3(low, !.any3(dh))
   miss <- if (is.na(v)) unique(c(if (is.na(low)) c("oc_pct", "designation"), unlist(.HSCS_HORIZON_MISSING[names(dh)[is.na(dh)]])))
           else character(0)
@@ -322,7 +346,9 @@
              missing = if (is.na(v)) .HSCS_ORGANIC_MISSING else character(0))
 }
 
-# Szaraztozeges (p. 32): a litter horizon 10 cm or more thick at the soil
+# Szaraztozeges (p. 31; v0.9.495, Hugo, 2026-12-08, audit B7): a litter
+# horizon 10 cm or more
+# thick at the soil
 # surface (not in the Laptalajok).
 .hscs_p_szaraztozeges <- function(x) {
   if (is.na(x$surface)) return(.hscs_prop(NA, missing = "top_cm"))
@@ -474,7 +500,9 @@
   list(lo = lo - x$surface, hi = hi - x$surface, present = length(sure) > 0)
 }
 
-# Mely (p. 30) and sekely (p. 32): a peat horizon deeper, or not deeper,
+# Mely (p. 30) and sekely (p. 31; v0.9.495, Hugo, 2026-12-08, audit B7): a
+# peat horizon
+# deeper, or not deeper,
 # than 50 cm: read by the depth its base reaches from the soil surface (the
 # thickness when the peat starts at the surface; the peat under a mineral
 # cover reaches deeper than its thickness).
