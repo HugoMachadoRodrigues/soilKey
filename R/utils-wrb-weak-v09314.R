@@ -443,7 +443,13 @@ cambisol <- function(pedon) {
     passed <- if (all(th %in% TRUE)) TRUE else if (any(th %in% FALSE)) FALSE else NA
   } else if (is.na(arg$passed)) {
     # An undecided argic horizon could start above: the gate is undecided.
-    passed <- NA
+    # v0.9.493: unless every layer that could make it starts below the top
+    # of the calcic or gypsic horizon.
+    ci <- arg$evidence$clay_increase
+    could <- unique(c(ci$layers, ci$undecided_layers))
+    below <- !is.null(ci) && !is.null(ci$undecided_layers) && length(could) &&
+      all(!is.na(h$top_cm[could]) & h$top_cm[could] > top + 1e-6)
+    if (!below) passed <- NA
   }
   miss <- if (!is.na(passed)) character(0)
           else if (is.na(arg$passed)) arg$missing %||% "argic"

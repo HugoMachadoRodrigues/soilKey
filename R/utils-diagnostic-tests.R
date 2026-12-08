@@ -312,13 +312,26 @@ test_clay_increase_argic <- function(h, system = c("wrb2022", "usda"),
   # We now also try a "min-above" reference and a "adjacent" check;
   # if EITHER triggers the candidate is accepted.
 
+  # v0.9.493: a layer whose comparison the data cannot settle (its own clay,
+  # or the clay of a layer above that could be the coarser layer, not
+  # recorded) leaves the test undecided instead of failed.
+  undecided <- integer(0)
+  rock <- grepl("^[0-9]*R", as.character(h$designation %||% rep(NA_character_, nrow(h))))
+  # organic layers (O, H, or >= 20 % organic carbon) are no coarser-textured
+  # layer: a clay not recorded there leaves nothing open
+  oc <- h$oc_pct %||% rep(NA_real_, nrow(h))
+  organic <- (!is.na(oc) & oc >= 20) |
+             grepl("^[OH]", .desg_master(as.character(h$designation %||%
+                                                        rep(NA_character_, nrow(h))),
+                                          site = site))
   for (i in seq.int(2L, nrow(h))) {
     here <- h$clay_pct[i]
+    if (isTRUE(exclude[i]) || rock[i]) next
     if (is.na(here)) {
       missing <- c(missing, "clay_pct")
+      undecided <- c(undecided, i)
       next
     }
-    if (isTRUE(exclude[i])) next
     above_idx_set <- seq.int(1L, i - 1L)
     if (!is.na(mat[i]))
       above_idx_set <- above_idx_set[is.na(mat[above_idx_set]) |
@@ -355,7 +368,10 @@ test_clay_increase_argic <- function(h, system = c("wrb2022", "usda"),
     above_clays   <- h$clay_pct[above_idx_set]
     has_clay      <- !is.na(above_clays)
     if (!any(has_clay)) {
-      missing <- c(missing, "clay_pct")
+      if (!all(organic[above_idx_set])) {
+        missing <- c(missing, "clay_pct")
+        undecided <- c(undecided, i)
+      }
       next
     }
     # Reference 1: minimum clay above (canonical KST 13ed eluvial-
@@ -411,19 +427,24 @@ test_clay_increase_argic <- function(h, system = c("wrb2022", "usda"),
     )
 
     if (rule_passed) candidates <- c(candidates, i)
+    else if (!all(has_clay[!organic[above_idx_set]])) {
+      # a layer above without clay could be the coarser layer
+      missing <- c(missing, "clay_pct")
+      undecided <- c(undecided, i)
+    }
   }
 
-  any_evaluable <- length(details) > 0L
   passed <- if (length(candidates) > 0L) TRUE
-            else if (!any_evaluable && length(missing) > 0L) NA
+            else if (length(undecided) > 0L) NA
             else FALSE
 
   out <- .subtest_result(
     passed  = passed,
     layers  = candidates,
-    missing = missing,
+    missing = unique(missing),
     details = details
   )
+  out$undecided_layers <- undecided
   if (any(ld$at))
     out$lithic_discontinuities <- data.frame(above_layer = which(ld$at),
                                              criterion = ld$criterion[ld$at],

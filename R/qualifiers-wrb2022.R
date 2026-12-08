@@ -898,6 +898,16 @@ qual_sodic <- function(pedon) {
   nat_state <- if (is.finite(nat_top) && nat_top - surface <= 100) TRUE
                else if (!is.null(nat) && isTRUE(nat$passed)) FALSE
                else if (is.null(nat) || is.na(nat$passed)) NA else FALSE
+  # v0.9.493: a natric horizon has the clay increase of the argic; when the
+  # layers that could have it all start more than 100 cm down, no natric
+  # horizon starts within 100 cm.
+  if (is.na(nat_state)) {
+    ci <- tryCatch(argic(pedon)$evidence$clay_increase, error = function(e) NULL)
+    could <- unique(c(ci$layers, ci$undecided_layers))
+    if (!is.null(ci$undecided_layers) && length(could) &&
+        all(!is.na(h$top_cm[could]) & h$top_cm[could] - surface > 100))
+      nat_state <- FALSE
+  }
   passed <- if (isFALSE(run$passed) || isTRUE(nat_state)) FALSE
             else if (isTRUE(run$passed) && isFALSE(nat_state)) TRUE else NA
   DiagnosticResult$new(name = "Sodic", passed = passed,
