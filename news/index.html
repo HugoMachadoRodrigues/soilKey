@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.491</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.492</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,6 +52,11 @@
       <small>Source: <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.492" id="soilkey-09492">soilKey 0.9.492<a class="anchor" aria-label="anchor" href="#soilkey-09492"></a></h2>
+<ul><li>WRB 2022, Stagnosols: a mottled layer whose moist value or chroma is not recorded may have a grey matrix, and the matrix then counts in the area of reductimorphic and oximorphic features. The area was read as the mottles alone, so the package’s Stagnosol example with its moist chroma removed failed the Stagnosols with nothing listed as missing and keyed to a Stagnic Cambisol. The Stagnosols are now undecided and name the moist value and chroma as missing. The same open area leaves the 50% of the Planosols and the 25% of the Stagnic qualifier undecided when it decides them. A recorded matrix that is not grey still weighs the mottles only.</li>
+<li>Effect, measured against 0.9.489: ISIS (974 profiles) no name or grade changes.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.491" id="soilkey-09491">soilKey 0.9.491<a class="anchor" aria-label="anchor" href="#soilkey-09491"></a></h2>
 <ul><li>WRB 2022: Anthrosols are now also reached by the second item of their key (Chapter 4, p. 96): an anthraquic horizon over a hydragric horizon, both present, with a combined thickness of 50 cm or more. Paddy soils without a hortic, irragric, plaggic, pretic or terric horizon keyed to Hydragric Gleysols, Stagnosols or Andosols, since the Anthrosols tested only the first item. The new internal test <code>anthraquic_hydragric_anthrosol()</code> is undecided when either horizon is, and its evidence gives the combined thickness.</li>

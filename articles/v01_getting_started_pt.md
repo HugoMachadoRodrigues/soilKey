@@ -1707,6 +1707,12 @@ res_wrb$trace
 #> $ST$evidence[[1]]$evidence$redox_layers$area
 #> [1] 100 100 100 100
 #> 
+#> $ST$evidence[[1]]$evidence$redox_layers$area_high
+#> [1] 100 100 100 100
+#> 
+#> $ST$evidence[[1]]$evidence$redox_layers$grey
+#> [1] FALSE FALSE FALSE FALSE
+#> 
 #> $ST$evidence[[1]]$evidence$redox_layers$reducing
 #> [1] FALSE FALSE FALSE FALSE
 #> 
