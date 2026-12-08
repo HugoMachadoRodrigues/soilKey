@@ -709,6 +709,11 @@ trunic_cst <- function(pedon, horizon = "b") {
     hz <- if (horizon == "argic_or_claypan") c("argic_horizon", "claypan") else horizon
     passed <- .cst_or(vapply(hz, function(h) .cst_hz(x, h)$full[k], NA))
   }
+  # v0.9.495 (Hugo, 2026-12-08, audit C5, decision 9): without a
+  # designation the first mineral layer cannot be told a B exposed at the
+  # surface from an A: a horizon read there by the data leaves Trunic
+  # undecided (a recorded anthropic truncation still decides it)
+  if (!known && isTRUE(passed) && !trunc) passed <- NA
   if (!known && trunc && !isTRUE(passed)) {
     passed <- TRUE
     flags <- "trunic_from_anthropic_truncation"

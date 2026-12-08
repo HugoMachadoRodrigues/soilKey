@@ -860,20 +860,30 @@ gleyic_features_cst <- function(pedon, grade = c("full", "evidence", "at_least_e
 
 # --- 10. redoxic features (p. 56) --------------------------------------------------------------
 
-.cst_ch_redoxic_features <- function(x) {
+# Rust mottles per layer (p. 56): a mottle colour of chroma 3 or more (or a
+# mottle not read as a colour); a mottle recorded as none ("none", "absent",
+# "nil", "-", "0") is no mottle (v0.9.377). v0.9.495 (Hugo, 2026-12-08,
+# audit B1, B2, decision 7): shared by the redoxic features and the
+# anthrostagnic, hydragric and cumulic readers; the amount ("much") is not
+# read.
+.cst_rust_mottles <- function(x) {
   t <- .cst_cthr("redoxic")
-  # (1) rust mottles: a mottle colour of chroma 3 or more (or a mottle not
-  # read as a colour), or redox concentrations recorded
   mc <- as.character(.cst_col(x$h, "mottle_colors"))
-  # v0.9.377: a mottle recorded as none ("none", "absent", "nil", "-", "0")
-  # is no mottle
   has_mot <- .cst_mottles_recorded(mc)
-  rust <- vapply(seq_len(x$n), function(i) {
+  vapply(seq_len(x$n), function(i) {
     if (!has_mot[i]) return(FALSE)
     m <- .munsell_notations(mc[i])
     if (!nrow(m)) return(FALSE)
     any(is.na(m$chroma) | m$chroma >= t$rust_chroma_min)
   }, NA)
+}
+
+.cst_ch_redoxic_features <- function(x) {
+  t <- .cst_cthr("redoxic")
+  # (1) rust mottles: a mottle colour of chroma 3 or more (or a mottle not
+  # read as a colour), or redox concentrations recorded
+  has_mot <- .cst_mottles_recorded(.cst_col(x$h, "mottle_colors"))
+  rust <- .cst_rust_mottles(x)
   i1 <- rust | (.cst_v(x, "redoximorphic_features_pct") > 0) %in% TRUE
   # (2) iron-manganese nodules, concretions, spots or an iron pan
   pan <- .cst_t(x, "pan_type")

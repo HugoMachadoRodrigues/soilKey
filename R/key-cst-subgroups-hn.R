@@ -781,14 +781,18 @@ marinic_cst <- function(pedon) {
   "J2.4.1" = list(base = "J2.4", set = list(mottle_colors = c(NA, NA, "7.5YR 5/6", NA))),
   "J2.4.2" = list(base = "J2.4", set = list(designation = c("Ah", "Bt", "Bk", "C"), clay_pct = c(22, 32, 24, 20), munsell_chroma_moist = 3,
                                             clay_films_strength = c(NA, "distinct", NA, NA), clay_films_amount = c(NA, "common", NA, NA))),
-  "J2.4.3" = list(base = "J2.4.4", set = list(tongue_depth_cm = c(NA, 8, NA, NA), tongue_width_mm = c(NA, 5, NA, NA),
-                                              tongue_vol_pct = c(NA, 20, NA, NA))),
+  # v0.9.495 (Hugo, 2026-12-08, audit B7; Table 3.1, p. 30): glossic
+  # evidence is narrow tonguing, under 15 per cent (20 at 5 mm was neither)
+  "J2.4.3" = list(base = "J2.4.4", set = list(tongue_depth_cm = c(NA, 8, NA, NA), tongue_width_mm = c(NA, 3, NA, NA),
+                                              tongue_vol_pct = c(NA, 10, NA, NA))),
   "J2.4.4" = list(base = "J2.4", set = list(esp_pct = c(2, 10, 8, 4), structure_type = c("granular", "columnar", "blocky", "massive"))),
   "J2.4.5" = list(base = "J2.4"),
   "J2.5.1" = list(base = "J2.5", set = list(designation = c("Ah", "Bt", "Bw", "C"), clay_pct = c(22, 32, 24, 20), munsell_chroma_moist = 3,
                                             clay_films_strength = c(NA, "distinct", NA, NA), clay_films_amount = c(NA, "common", NA, NA))),
-  "J2.5.2" = list(base = "J2.5.3", set = list(tongue_depth_cm = c(NA, 8, NA, NA), tongue_width_mm = c(NA, 5, NA, NA),
-                                              tongue_vol_pct = c(NA, 20, NA, NA))),
+  # v0.9.495 (Hugo, 2026-12-08, audit B7; Table 3.1, p. 30): glossic
+  # evidence is narrow tonguing, under 15 per cent (20 at 5 mm was neither)
+  "J2.5.2" = list(base = "J2.5.3", set = list(tongue_depth_cm = c(NA, 8, NA, NA), tongue_width_mm = c(NA, 3, NA, NA),
+                                              tongue_vol_pct = c(NA, 10, NA, NA))),
   "J2.5.3" = list(base = "J2.5", set = list(esp_pct = c(2, 10, 8, 4), structure_type = c("granular", "columnar", "blocky", "massive"))),
   "J2.5.4" = list(base = "J2.5"),
   "J3.1.1" = list(base = "J3.1", rows = c(1L, 2L, 2L, 3L, 4L),

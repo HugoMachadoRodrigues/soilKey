@@ -119,13 +119,22 @@
     rec <- "aridic"
     note <- "torric read as aridic"
   }
+  # v0.9.495 (Hugo, 2026-12-08, audit A2, decision 1; p. 51): the
+  # anthrostagnic regime was the anthraquic (anthroaquic) one of the first
+  # proposal; a recorded anthraquic regime is read as anthrostagnic, flagged
+  anthraquic <- !is.na(rec) && gsub("[^a-z]", "", rec) %in% c("anthraquic", "anthroaquic", "anthraquicconditions")
+  if (anthraquic) {
+    rec <- "anthrostagnic"
+    note <- "the recorded anthraquic regime read as anthrostagnic (p. 51)"
+  }
   if (!is.na(rec) && !rec %in% c(.CST_CLIMATIC, .CST_SATURATION)) {
     note <- if (rec == "xeric") "the xeric regime has no counterpart in the CST; read from the other records"
             else sprintf("the recorded regime '%s' is not one of the CST; read from the other records", rec)
     rec <- NA_character_
   }
-  list(climatic = .cst_climatic_axis(site, rec),
-       saturation = .cst_saturation_axis(pedon, rec), note = note)
+  sat <- .cst_saturation_axis(pedon, rec)
+  if (anthraquic) sat$flags <- c(sat$flags, "anthrostagnic_from_anthraquic")
+  list(climatic = .cst_climatic_axis(site, rec), saturation = sat, note = note)
 }
 
 # The climatic axis: a recorded climatic regime; else the regional regime
@@ -164,12 +173,19 @@
 # Otherwise undecided ("none" among the candidates).
 .cst_saturation_axis <- function(pedon, rec) {
   site <- pedon$site %||% list()
-  if (!is.na(rec) && rec %in% .CST_SATURATION) return(.cst_axis(rec, "recorded"))
   pad <- .cst_paddy(site)
   # v0.9.376 (Hugo on the review, 2026-11-08): a short paddy history (half
   # of the years or fewer) does not give the anthrostagnic regime
   pyf <- .cst_site_num(site, "paddy_years_frac")
   short <- !is.na(pyf) && pyf <= .cst_thr("horizons", "anthrostagnic", "evidence_paddy_years_max")
+  # v0.9.495 (Hugo, 2026-12-08, audit A3, decision 2; pp. 51, 54): the
+  # anthrostagnic regime is the CST's addition to the USDA regimes, so paddy
+  # records give it ahead of a recorded (USDA) aquic regime, flagged
+  if (identical(rec, "aquic") && isTRUE(pad$value) && !short) {
+    return(.cst_axis("anthrostagnic", "site_marker",
+                     c(paste0("anthrostagnic_from_", pad$source), "paddy_records_over_recorded_aquic")))
+  }
+  if (!is.na(rec) && rec %in% .CST_SATURATION) return(.cst_axis(rec, "recorded"))
   if (isTRUE(pad$value) && !short) {
     return(.cst_axis("anthrostagnic", "site_marker", paste0("anthrostagnic_from_", pad$source)))
   }
