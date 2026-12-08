@@ -1210,7 +1210,14 @@
   }
   s <- if (!is.na(ck)) .rp_r(ck, note = if (ck) "shrinkage cracks or a prismatic over-structure")
        else .rp_stand_in(x, i, "vertic_properties", "the shrinkage cracks")
-  if (is.na(ck) && is.na(s$passed)) s$passed <- FALSE
+  # v0.9.495 (Hugo, 2026-12-08, France audit): cracks not recorded and
+  # vertic_properties() undecided count as no SV, said in the trace (making
+  # them undecided left every clayey layer without crack data undecided and
+  # broke the readings of Sp, FS, F, Sn and V)
+  if (is.na(ck) && is.na(s$passed)) {
+    s$passed <- FALSE
+    s$note <- paste(c(s$note, "shrinkage cracks not recorded: read as no SV (Hugo, 2026-12-08)"), collapse = "; ")
+  }
   .rp_all(cl, s)
 }
 
