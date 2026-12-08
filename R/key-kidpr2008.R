@@ -353,7 +353,7 @@ classify_kidpr2008 <- function(pedon, rules = NULL,
   res$trace[["chemozem"]] <- list(code = code, name = en, name_native = ru, passed = TRUE,
                                   missing = if (!length(pol)) "pollutants" else character(0),
                                   pollutants = pol, layers = hidx,
-                                  original = list(levels = ml, name = m$name, provisional_because = m$provisional_because,
+                                  original = list(levels = ml, name = m$name, provisional_because = m$provisional_because, trace = m$trace,
                                                   missing = m$missing_data, warnings = m$warnings))
   res
 }

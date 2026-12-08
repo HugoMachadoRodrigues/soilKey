@@ -1030,11 +1030,19 @@ isis_citation <- function(accessed = Sys.Date()) {
   if (!length(rows)) return(x)
   if (is.null(h$rock_origin)) h$rock_origin <- NA_character_
   h$rock_origin[rows] <- origin
+  # v0.9.495 (Hugo, 2026-12-08, Japan audit decision 9 / C6): the water
+  # deposition is also the layer_origin of those layers where none is
+  # recorded, since the keys that read deposits (the Japanese Lowland and
+  # Fluvic classes, for one) read layer_origin and not rock_origin
+  if (is.null(h$layer_origin)) h$layer_origin <- NA_character_
+  lo_rows <- rows[is.na(h$layer_origin[rows]) | !nzchar(h$layer_origin[rows])]
+  h$layer_origin[lo_rows] <- origin
   x$horizons <- h
-  pv <- data.frame(horizon_idx = rows, attribute = "rock_origin", source = "measured",
-                   confidence = 1,
-                   notes = sprintf("ISIS lithologyParmatDeposition %s%s: deposition of the parent material",
-                                   d1, if (is.na(d2)) "" else paste0(" and ", d2)),
+  nt <- sprintf("ISIS lithologyParmatDeposition %s%s: deposition of the parent material",
+                d1, if (is.na(d2)) "" else paste0(" and ", d2))
+  pv <- data.frame(horizon_idx = c(rows, lo_rows),
+                   attribute = c(rep("rock_origin", length(rows)), rep("layer_origin", length(lo_rows))),
+                   source = "measured", confidence = 1, notes = nt,
                    stringsAsFactors = FALSE)
   x$provenance <- if (is.null(x$provenance) || !nrow(x$provenance)) pv
                   else rbind(x$provenance, pv)
@@ -1100,6 +1108,11 @@ isis_profile_to_pedon <- function(profile, absent_unless_recorded = TRUE,
   pm <- .isis_parent_material(profile); if (!is.na(pm)) site$parent_material <- pm
   if (gil) site$gilgai_presence <- TRUE
   veg <- .isis_cerrado(profile); if (!is.na(veg)) site$vegetation <- veg
+  # v0.9.495 (Hugo, 2026-12-08, Japan audit decision 9 / A8): the land use
+  # ISIS records in free text is kept on the site (paddy fields, for one)
+  lu <- trimws(as.character(unlist(profile$landuseRemarks %||% NA_character_)))
+  lu <- lu[!is.na(lu) & nzchar(lu)]
+  if (length(lu)) site$land_use <- paste(lu, collapse = "; ")
   smr <- .isis_regime(profile, "moistureRegimeSoil", "moistureRegime")
   if (!is.null(smr)) site$soil_moisture_regime <- smr
   str <- .isis_regime(profile, "temperatureRegimeSoil", "temperatureRegime")
