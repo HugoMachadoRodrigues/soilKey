@@ -790,16 +790,19 @@
 }
 
 # Aci, Amg (pp. 12-13): not carbonated; S/CEC over 80 %; Ca/Mg over 5 (Aci;
-# 2-5 the calcimagnesian variant, imperfect) or under 2 (Amg); Aci organic
+# 2-5 the calcimagnesian variant) or under 2 (Amg); Aci organic
 # carbon under 8 % and hue 5YR to 2.5Y; biostructured.
 .rp_t_Aci <- function(x, i) {
   g <- .rp_a_gate(x, i); if (isFALSE(g$passed)) return(g)
   nc <- .rp_not_carbonated(x, i); if (isFALSE(nc$passed)) return(nc)
   bs <- .rp_bs_test(x, i, 80, "min"); if (isFALSE(bs$passed)) return(bs)
   cm <- .rp_camg(x, i)
+  # v0.9.496 (Hugo, 2026-12-08, decision 1): Ca/Mg 2 to 5 is a full Aci
+  # (and Sci), the solum named calcimagnesique (pp. 12, 120-123); it was
+  # marked imperfect
   camg <- if (is.na(cm)) .rp_r(NA, missing = c("ca_cmol", "mg_cmol"), note = "Ca/Mg not recorded")
           else if (cm > 5) .rp_r(TRUE, note = sprintf("Ca/Mg %s", format(signif(cm, 3))))
-          else if (cm >= 2) .rp_r(TRUE, imperfect = TRUE, note = sprintf("Ca/Mg %s: the calcimagnesian variant (2-5), imperfect", format(signif(cm, 3))))
+          else if (cm >= 2) .rp_r(TRUE, note = sprintf("Ca/Mg %s: the calcimagnesian variant (2-5), the qualifier calcimagn\u00e9sique", format(signif(cm, 3))))
           else .rp_r(FALSE, note = sprintf("Ca/Mg %s: magnesic", format(signif(cm, 3))))
   if (isFALSE(camg$passed)) return(camg)
   oc <- .rp_oc_max(x, i, 8, .RP_TOL$oc8); if (isFALSE(oc$passed)) return(oc)
@@ -1575,7 +1578,7 @@
 }
 
 # Sci (p. 16): not carbonated, S/CEC over 80 %, Ca/Mg over 5 (2-5 the
-# calcimagnesian variant, imperfect), pH over 6.5, hue 7.5YR to 2.5Y.
+# calcimagnesian variant, named calcimagnesique: v0.9.496, decision 1), pH over 6.5, hue 7.5YR to 2.5Y.
 .rp_t_Sci <- function(x, i) {
   g <- .rp_s_gate(x, i); if (isFALSE(g$passed)) return(g)
   nc <- .rp_not_carbonated(x, i); if (isFALSE(nc$passed)) return(nc)
@@ -1583,7 +1586,7 @@
   cm <- .rp_camg(x, i)
   camg <- if (is.na(cm)) .rp_r(NA, missing = c("ca_cmol", "mg_cmol"))
           else if (cm > 5) .rp_r(TRUE, note = sprintf("Ca/Mg %s", format(signif(cm, 3))))
-          else if (cm >= 2) .rp_r(TRUE, imperfect = TRUE, note = sprintf("Ca/Mg %s: the calcimagnesian variant, imperfect", format(signif(cm, 3))))
+          else if (cm >= 2) .rp_r(TRUE, note = sprintf("Ca/Mg %s: the calcimagnesian variant (2-5), the qualifier calcimagn\u00e9sique", format(signif(cm, 3))))
           else .rp_r(FALSE)
   if (isFALSE(camg$passed)) return(camg)
   ph <- .rp_tol(.rp_num(x, i, "ph_h2o"), 6.5 + 1e-9, "min", .RP_TOL$ph, "pH in water", "ph_h2o")

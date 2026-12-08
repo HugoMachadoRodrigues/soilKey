@@ -194,6 +194,15 @@ references:
       all_of:
         - *rendi_core
         - thickness_rp: {codes: [Aci], max: 35}
+    # v0.9.496 (Hugo, 2026-12-08, decision 1): Ca/Mg 2 to 5 attaches simply,
+    # named calcimagnésique (p. 123)
+    qualifiers:
+      - qualifier: "calcimagnésique"
+        page: "123"
+        tests:
+          all_of:
+            - attribute_rp: {attribute: ca_mg, threshold: 2, direction: min, codes: [Aci], layers: weighted}
+            - attribute_rp: {attribute: ca_mg, threshold: 5, direction: max, codes: [Aci], layers: weighted}
     imperfect:
       - qualifier: "pachique"
         page: "112"
@@ -222,6 +231,15 @@ references:
       all_of:
         - *calci_core
         - thickness_rp: {codes: [A, Sci], min: 35}
+    # v0.9.496 (Hugo, 2026-12-08, decision 1): Ca/Mg 2 to 5 attaches simply,
+    # named calcimagnésique (p. 123)
+    qualifiers:
+      - qualifier: "calcimagnésique"
+        page: "123"
+        tests:
+          all_of:
+            - attribute_rp: {attribute: ca_mg, threshold: 2, direction: min, codes: [Aci, Sci], layers: weighted}
+            - attribute_rp: {attribute: ca_mg, threshold: 5, direction: max, codes: [Aci, Sci], layers: weighted}
     imperfect:
       - qualifier: "leptique"
         page: "113"

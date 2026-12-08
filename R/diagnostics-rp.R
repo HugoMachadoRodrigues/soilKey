@@ -780,6 +780,11 @@ thickness_ratio_rp <- function(pedon, numerator, denominator, min = NULL, max = 
     },
     # the exchangeable Al over the sum of the bases, Al/S (the veracrisols
     # under heath, p. 314; 0.9.352)
+    # the exchangeable Al3+ (KCl), al_kcl_cmol else al_cmol (the brunisols
+    # dystriques, pp. 103, 107; v0.9.496, decision 2)
+    al_exch = {
+      al <- .rp_num(x, i, "al_kcl_cmol"); if (is.na(al)) .rp_num(x, i, "al_cmol") else al
+    },
     al_bases = {
       al <- .rp_num(x, i, "al_kcl_cmol"); if (is.na(al)) al <- .rp_num(x, i, "al_cmol")
       b <- vapply(c("ca_cmol", "mg_cmol", "k_cmol", "na_cmol"), function(a) .rp_num(x, i, a), 0)
@@ -792,7 +797,8 @@ thickness_ratio_rp <- function(pedon, numerator, denominator, min = NULL, max = 
   switch(attribute, bs = c("bs_pct", "cec_cmol"), ca_mg = c("ca_cmol", "mg_cmol"),
          sum_bases = c("ca_cmol", "mg_cmol", "k_cmol", "na_cmol"),
          caco3_mgco3 = c("caco3_pct", "mgco3_pct"), camg_sat = c("ca_cmol", "mg_cmol", "cec_cmol"),
-         al_bases = c("al_kcl_cmol", "ca_cmol", "mg_cmol", "k_cmol", "na_cmol"), attribute)
+         al_bases = c("al_kcl_cmol", "ca_cmol", "mg_cmol", "k_cmol", "na_cmol"),
+         al_exch = c("al_kcl_cmol", "al_cmol"), attribute)
 }
 
 # The mineral layers of the frame (no holorganic O or H, no rock R).

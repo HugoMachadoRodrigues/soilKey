@@ -131,3 +131,26 @@ test_that("OXm from the rupture resistance; ferric nodules in the tropics are no
   q <- rp6_set(q, 2, "rupture_resistance", "friable")
   expect_true(.rp_t_Fe(.rp_profile(q), 2)$passed)
 })
+
+rp6_run <- function(p) suppressWarnings(classify_rp2008(p, on_missing = "silent"))
+
+test_that("decision 1: Ca/Mg 2 to 5 attaches simply, named calcimagnesique", {
+  r <- rp6_run(rp6_set(make_rp2008_example("rendisols"), 1, "mg_cmol", 6))
+  expect_identical(r$name, "rendisol calcimagn\u00e9sique")
+  expect_identical(r$levels$attachment[1], "simple")
+  expect_identical(rp6_run(make_rp2008_example("rendisols"))$name, "rendisol")
+  p <- make_rp2008_example("calcisols")
+  h <- p$horizons; k <- which(!is.na(h$ca_cmol))
+  for (i in k) p <- rp6_set(p, i, "mg_cmol", h$ca_cmol[i] / 3)
+  expect_identical(rp6_run(p)$name, "calcisol calcimagn\u00e9sique")
+})
+
+test_that("decision 2: the S of the brunisols dystriques, pH over 5.0 and Al3+ under 2 cmol+/kg", {
+  p <- make_rp2008_example("brunisols_dystriques")
+  expect_identical(rp6_run(p)$name, "brunisol dystrique")
+  expect_false(identical(rp6_run(rp6_set(p, 2, "ph_h2o", 4.5))$name, "brunisol dystrique"))
+  expect_false(identical(rp6_run(rp6_set(p, 2, "al_kcl_cmol", 3))$name, "brunisol dystrique"))
+  r <- rp6_run(rp6_set(p, 2, "al_kcl_cmol", NA))
+  d <- r$trace$references[[which(vapply(r$trace$references, `[[`, "", "code") == "brunisols_dystriques")]]$degree
+  expect_identical(d, "undecided")
+})
