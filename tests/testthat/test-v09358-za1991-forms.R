@@ -10,7 +10,9 @@
             munsell_chroma_moist = 4, munsell_hue_dry = "10YR", munsell_value_dry = 6,
             munsell_chroma_dry = 4, structure_type = "massive", structure_grade = "structureless",
             clay_pct = 20, silt_pct = 20, sand_pct = 60, oc_pct = 0.3, effervescence_class = "none",
-            clay_films_amount = "none")
+            clay_films_amount = "none", variegated_colors = "none")
+  # v0.9.495 (audit C7, decision 8): variegation not recorded is undecided,
+  # so the plain layer records its uniform colour, as it records no cutans
   a <- list(...)
   d[names(a)] <- a
   d
@@ -73,7 +75,7 @@ test_that("key.yaml: 73 forms and Lichtenburg, in the order of V, with closure l
   expect_false(anyDuplicated(codes) > 0L)
   expect_identical(sum(!vapply(fs, function(f) isTRUE(f$outside_1991_key), NA)), 73L)
   expect_identical(codes[c(1, 47, 74)], c("Ch", "Hu", "Wb"))
-  expect_true(all(c("[Ia]", "[Py]", "No") %in% codes))
+  expect_true(all(c("Ia", "[Py]", "No") %in% codes))  # v0.9.495 audit A1: Inanda is Ia
   seqs <- vapply(fs, `[[`, "", "sequence")
   expect_false(anyDuplicated(seqs) > 0L)
   toks <- soilKey:::.za_tokens()
@@ -132,7 +134,9 @@ test_that("the closure: Clovelly over hard rock is Clovelly, over soft plinthic 
   # an E between the orthic A and a red apedal B is no Hutton
   e <- .za_L(25, 50, designation = "E", munsell_value_dry = 7, munsell_chroma_dry = 2, munsell_chroma_moist = 2, clay_pct = 8)
   r <- .form(.za_P(.za_A(), e, .rab(50, 150)))
-  expect_true(is.na(r$name))
+  # v0.9.495 (audit A7, C9): no form is named so, not NA
+  expect_true(is.na(r$rsg_or_order))
+  expect_match(r$name, "^\\[Not classified in the South African soil classification")
   expect_true(any(grepl("No form of 1991", r$warnings)))
   expect_true(is.data.frame(r$qualifiers$za_nearest))
 })

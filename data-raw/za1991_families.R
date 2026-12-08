@@ -39,8 +39,8 @@ Kp     1 2:whole:HA=thin ; 2:whole:HA=thick
 Kp     2 10:B1:YAB=non_luvic ; 10:B1:YAB=luvic
 Ma     1 2:whole:HA=thin ; 2:whole:HA=thick
 Ma     2 10:B1:YAB=non_luvic ; 10:B1:YAB=luvic
-[Ia]   1 2:whole:HA=thin ; 2:whole:HA=thick
-[Ia]   2 10:B1:RAB=non_luvic ; 10:B1:RAB=luvic
+Ia     1 2:whole:HA=thin ; 2:whole:HA=thick
+Ia     2 10:B1:RAB=non_luvic ; 10:B1:RAB=luvic
 Lu     1 2:whole:HA=thin ; 2:whole:HA=thick
 Lu     2 9:whole:PCU=non_red ; 9:whole:PCU=red
 Lu     3 11:whole:PCU=subangular_fine ; 11:whole:PCU=medium_coarse
@@ -200,10 +200,10 @@ Ma     1100 Glenesk
 Ma     1200 Connemara
 Ma     2100 Lambasi
 Ma     2200 Ntsubane
-[Ia]   1100 Himeville
-[Ia]   1200 Highlands
-[Ia]   2100 Mayfield
-[Ia]   2200 Glenariff
+Ia     1100 Himeville
+Ia     1200 Highlands
+Ia     2100 Mayfield
+Ia     2200 Glenariff
 Lu     1110 Erradale
 Lu     1120 Argyll
 Lu     1210 Woodland

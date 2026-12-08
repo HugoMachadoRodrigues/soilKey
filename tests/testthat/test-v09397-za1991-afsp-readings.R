@@ -11,7 +11,9 @@
             munsell_chroma_moist = 4, munsell_hue_dry = "10YR", munsell_value_dry = 6,
             munsell_chroma_dry = 4, structure_type = "massive", structure_grade = "structureless",
             clay_pct = 20, silt_pct = 20, sand_pct = 60, oc_pct = 0.3, effervescence_class = "none",
-            clay_films_amount = "none")
+            clay_films_amount = "none", variegated_colors = "none")
+  # v0.9.495 (audit C7, decision 8): variegation not recorded is undecided,
+  # so the plain layer records its uniform colour, as it records no cutans
   a <- list(...)
   d[names(a)] <- a
   d
