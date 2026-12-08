@@ -298,7 +298,8 @@
 # redox suffix r of the Chinese field notation, Hugo's decision Q2 of
 # 2026-11-05); the older Chinese paddy notation P (plough pan) as A, W and G
 # (the waterlogged and gley horizons) as B; "other" for anything else, NA
-# when no designation is recorded.
+# when no designation is recorded. Since v0.9.495 the Chinese letters only
+# under no declared notation or the Chinese one (.cst_notation()).
 .cst_horizon_kind <- function(d, cr_contact = FALSE, site = NULL) {
   cr_contact <- rep_len(as.logical(cr_contact), length(d))
   d <- .desg_master(as.character(d), site = site)
@@ -308,11 +309,23 @@
     hit <- is.na(out) & !is.na(d) & nzchar(d) & grepl(pat, d, perl = TRUE)
     out[hit] <<- kind
   }
+  # v0.9.495 (Hugo, 2026-12-08, audit C3, C4, decision 10): the Chinese
+  # field letters (the redox r of Cr, the paddy A-P-W-G) are read only when
+  # the profile declares no notation or the Chinese one; under another
+  # declared notation the letters keep that notation's meaning (KA5: P the
+  # Pelosol and G the gley horizon, both subsoil horizons, B) or, where
+  # soilKey does not know it, are left undecided (NA, as undesignated)
+  nat <- .cst_notation(site)
   set("^R(?![A-Z])", "R")
   cr <- is.na(out) & !is.na(d) & grepl("^(Cr|CR)(?![A-Z])", d, perl = TRUE)
-  out[cr] <- ifelse(cr_contact[cr] %in% TRUE, "R", "C")
-  set("^P[0-9]*$", "A")
-  set("^[WG][0-9a-z]*$", "B")
+  cr_kind <- ifelse(cr_contact %in% TRUE, "R",
+                    if (nat == "chinese") "C" else if (nat == "paralithic") "R" else NA_character_)
+  if (nat == "chinese") {
+    set("^P[0-9]*$", "A")
+    set("^[WG][0-9a-z]*$", "B")
+  } else if (nat == "ka5") {
+    set("^[PG][0-9a-z]*$", "B")
+  }
   set("^[OH]", "O")
   set("^(AB|BA|A/B|B/A)", "AB")
   set("^(BC|CB|B/C|C/B)", "BC")
@@ -322,16 +335,32 @@
   set("^B", "B")
   set("^C", "C")
   out[is.na(out) & !is.na(d) & nzchar(d)] <- "other"
+  out[cr] <- cr_kind[cr]
   out
 }
 
+# The notation a profile declares (site$designation_system), as the CST
+# reads its letters (v0.9.495, Hugo, 2026-12-08, audit C3, C4): "chinese"
+# when none is declared or the Chinese one is; "paralithic" for the
+# notations where Cr is a paralithic contact (FAO, WRB, USDA, KST, NASIS,
+# SiBCS); "ka5" for the German KA5; "other" for any other declared notation.
+.cst_notation <- function(site) {
+  ds <- .cst_site_txt(site, "designation_system")
+  if (is.na(ds)) return("chinese")
+  k <- gsub("[^a-z0-9]", "", ds)
+  if (!nzchar(k) || k %in% c("none", "unknown", "nd", "missing", "notrecorded", "undeclared")) return("chinese")
+  if (grepl("^(cst|chin|china|cn|gsc|genetic)", k)) return("chinese")
+  if (grepl("^(fao|wrb|usda|kst|soiltaxonomy|nasis|sibcs|embrapa)", k)) return("paralithic")
+  if (grepl("^(ka[3456]|kartieranleitung|bodensystematik|agboden|dbg([0-9]{4})?$)", k)) return("ka5")
+  "other"
+}
+
 # Whether a Cr of each horizon is a paralithic contact (Q2): a declared FAO,
-# WRB or USDA notation (site$designation_system), or a contact recorded on the
+# WRB, USDA or (v0.9.495) SiBCS notation (site$designation_system), or a contact recorded on the
 # horizon itself (cementation, rupture resistance hard or harder,
 # saprolite, a weathering stage, the rock of origin).
 .cst_cr_contact <- function(h, site) {
-  ds <- .cst_site_txt(site, "designation_system")
-  if (!is.na(ds) && grepl("^(fao|wrb|usda|kst|soil taxonomy|nasis)", ds)) return(rep(TRUE, nrow(h)))
+  if (.cst_notation(site) == "paralithic") return(rep(TRUE, nrow(h)))
   cem <- tolower(as.character(.cst_col(h, "cementation_class")))
   rup <- tolower(as.character(.cst_col(h, "rupture_resistance")))
   sap <- .cst_num(h, "saprolite_pct")

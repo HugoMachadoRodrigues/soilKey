@@ -221,8 +221,10 @@ test_that("Albic: anywhere, within a depth, below the mollic epipedon, above the
   expect_false(f(ex("M5.7.1"), within = 10))
   # M4.2.1: the albic horizon alone within 50 cm; a glossic-only profile fails it
   expect_true(f(ex("M4.2.1"), features = "albic", within = 50))
-  p <- ex("M5.7.4"); p$horizons$tongue_depth_cm <- c(NA, 8, NA, NA); p$horizons$tongue_width_mm <- c(NA, 5, NA, NA)
-  p$horizons$tongue_vol_pct <- c(NA, 20, NA, NA)
+  # v0.9.495 (audit B7): narrow tonguing, 10 % at 3 mm (20 % at 5 mm is
+  # neither glossic horizon nor evidence, Table 3.1)
+  p <- ex("M5.7.4"); p$horizons$tongue_depth_cm <- c(NA, 8, NA, NA); p$horizons$tongue_width_mm <- c(NA, 3, NA, NA)
+  p$horizons$tongue_vol_pct <- c(NA, 10, NA, NA)
   expect_true(f(p, features = "glossic"))
   expect_false(f(p, features = "albic"))
   # no argic horizon: above_argic fails

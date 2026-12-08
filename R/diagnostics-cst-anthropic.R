@@ -146,8 +146,10 @@
   run <- .cst_surface_run(x, .cst_homogeneous_pairs(x, caco3 = FALSE), .cst_anthro_stop(x))
   if (is.null(run)) return(.cst_hz_ans(x, rep(NA, x$n), missing = c("designation", "oc_pct")))
   rows <- run$hi
-  mot <- as.character(.cst_col(x$h, "mottle_colors"))
-  mud_l <- (!is.na(mot) & nzchar(trimws(mot))) | (.cst_v(x, "redoximorphic_features_pct") > 0) %in% TRUE |
+  # v0.9.495 (Hugo, 2026-12-08, audit B1, B2): hydromorphic features are
+  # rust mottles (a mottle colour of chroma 3 or more, p. 25); a mottle
+  # recorded as none is none and a grey mottle is no rust
+  mud_l <- .cst_rust_mottles(x) | (.cst_v(x, "redoximorphic_features_pct") > 0) %in% TRUE |
     (.cst_l(x, "shelly_layer") %in% TRUE)
   earth_l <- (.cst_v(x, "foreign_fragments_pct") > 0) %in% TRUE |
     !is.na(.cst_t(x, "turbated_fragments"))
@@ -248,9 +250,13 @@
   col <- .cst_colours(x)
   colour <- col$vm[s] <= t$value_moist_max & col$c_any[s] <= t$chroma_moist_max & .cst_hue_ge(col, t$hue_rank_min)[s]
   # (5) rust mottles after draining
-  mot <- as.character(.cst_col(x$h, "mottle_colors"))
+  # v0.9.495 (Hugo, 2026-12-08, audit B1, B2, decision 7; p. 27): rust
+  # mottles are a mottle colour of chroma 3 or more, the amount not read; a
+  # mottle recorded as none ("none", "absent", "-") is none, a grey mottle
+  # is no rust
+  mot_rec <- .cst_mottles_recorded(.cst_col(x$h, "mottle_colors"))
   rf <- .cst_v(x, "redoximorphic_features_pct")
-  mottles <- any((!is.na(mot[rows]) & nzchar(trimws(mot[rows]))) | (rf[rows] > 0) %in% TRUE)
+  mottles <- any(.cst_rust_mottles(x)[rows] | (rf[rows] > 0) %in% TRUE)
   # (6) the plough pan: denser than the cultivated layer by 1.10 times
   bd <- .cst_v(x, "bulk_density_g_cm3")
   ratio <- if (length(rows) >= 2L) bd[max(rows)] / bd[s] else NA_real_
@@ -278,7 +284,7 @@
                                  if (is.na(pan)) "bulk_density_g_cm3"))
   .cst_stand_in(x, ans, list(list(fn = "anthraquic")),
                 eligible = seq_len(x$n) %in% run$hi & (is.na(a$full) | (a$full %in% FALSE & !mottles &
-                  all(is.na(mot[rows]) & is.na(rf[rows])))))
+                  all(!mot_rec[rows] & is.na(rf[rows])))))
 }
 
 
@@ -300,7 +306,14 @@
        recorded = !is.na(pct) | !is.na(.cst_v(x, "humus_clay_films_mm")))
 }
 
-.cst_hz_agric_horizon <- function(x) {
+# v0.9.495 (Hugo, 2026-12-08, audit B4, decision 6; p. 33 and footnote p.
+# 34): item 5 (Olsen P) is printed "in Fimi-Orthic Anthrosols", so the
+# agric horizon of the other taxa (the Agric subgroups) reads items 1-4 only;
+# the phos-agric horizon, which the key asks only for the Anthrosols with a
+# fimic epipedon (B2.x), reads item 5 too (`phos = TRUE`).
+.cst_hz_agric_horizon <- function(x) .cst_agric_core(x, phos = FALSE)
+
+.cst_agric_core <- function(x, phos = FALSE) {
   t <- .cst_thr("horizons", "agric")
   cult <- .cst_cultivated(x)
   s <- x$first_min
@@ -326,33 +339,37 @@
                     below(col$rank) <= t$chromic_hue_rank_max & col$vm > below(col$vm) & col$c_any < below(col$c_any) &
                       (col$rank - below(col$rank)) >= 0 & (col$rank - below(col$rank)) <= t$hue_yellower_max_steps)
   ph <- .cst_v(x, "ph_h2o"); bs <- .cst_v(x, "bs_pct")
-  acid <- below(ph) < t$acid_ph_max & ((ph - below(ph) >= t$ph_higher_units) | (bs - below(bs) >= t$bs_higher_points))
+  # v0.9.495 (Hugo, 2026-12-08, audit B3; p. 33): item 4 asks the pH and
+  # the base saturation both higher than the layer below
+  acid <- below(ph) < t$acid_ph_max & ((ph - below(ph) >= t$ph_higher_units) & (bs - below(bs) >= t$bs_higher_points))
   po <- .cst_v(x, "p_olsen_mg_kg")
-  phos <- po >= t$phos_p_olsen_min_mg_kg & po >= t$phos_much_higher_ratio * below(po)
+  phos_l <- if (phos) po >= t$phos_p_olsen_min_mg_kg & po >= t$phos_much_higher_ratio * below(po) else rep(FALSE, x$n)
   # an albic layer is no agric horizon (Hugo, 2026-11-06)
   alb <- .cst_hz(x, "albic_horizon")$full
-  items <- (films | chromic | acid | phos) & !(alb %in% TRUE) & !(x$kind %in% c("C", "R", "O"))
+  items <- (films | chromic | acid | phos_l) & !(alb %in% TRUE) & !(x$kind %in% c("C", "R", "O"))
   full <- .cst_run_grade(x, items, t$thick_min_cm, start = start)
   weak <- (f$pct >= t$evidence_films_min_pct) | (f$mm > 0)
   weak[is.na(weak) & !f$recorded] <- FALSE
   evid <- .cst_run_grade(x, items | (weak & !(alb %in% TRUE) & !(x$kind %in% c("C", "R", "O"))),
                          t$evidence_thick_min_cm, start = start)
-  kind <- ifelse((full %in% TRUE | evid %in% TRUE) & phos %in% TRUE, "phos-agric", NA_character_)
+  kind <- ifelse((full %in% TRUE | evid %in% TRUE) & phos_l %in% TRUE, "phos-agric", NA_character_)
   if (undecided_cult) {
     full <- ifelse(full %in% FALSE, FALSE, NA); evid <- ifelse(evid %in% FALSE, FALSE, NA)
     kind[] <- NA_character_
   }
   .cst_hz_ans(x, full, evid, kind = kind, flags = c(f$flag, col$hue_flag),
-              notes = "chromic: the layer below 7.5YR or redder; acid: the layer below under pH 5.5; margins of Q18",
+              notes = c("chromic: the layer below 7.5YR or redder; acid: the layer below under pH 5.5; margins of Q18",
+                        if (!phos) "item 5 (Olsen P, the phos-agric horizon) is read only for the Fimi-Orthic Anthrosols (p. 33)"),
               missing = c(.cst_missing_in(x, which(is.na(full)), c("humus_clay_films_mm", "humus_clay_films_pct",
-                                                                   "munsell_value_moist", "ph_h2o", "bs_pct", "p_olsen_mg_kg")),
+                                                                   "munsell_value_moist", "ph_h2o", "bs_pct",
+                                                                   if (phos) "p_olsen_mg_kg")),
                           if (undecided_cult && anyNA(full)) "designation"))
 }
 
 # The phos-agric horizon (p. 34, footnote): the agric horizon by its Olsen P
 # (item 5).
 .cst_hz_phos_agric_horizon <- function(x) {
-  r <- .cst_hz(x, "agric_horizon")
+  r <- .cst_agric_core(x, phos = TRUE)
   ph <- r$kind %in% "phos-agric"
   full <- ifelse(ph, r$full, ifelse(is.na(r$full), NA, FALSE))
   evid <- ifelse(ph, r$evid, ifelse(is.na(r$evid), NA, FALSE))
@@ -371,10 +388,11 @@
   start <- max(ep) + 1L
   if (start > x$n) return(.cst_hz_ans(x, rep(FALSE, x$n), notes = "nothing described under the anthrostagnic epipedon"))
   col <- .cst_colours(x)
-  mot <- as.character(.cst_col(x$h, "mottle_colors"))
   nod <- cbind(.cst_v(x, "redoximorphic_features_pct"), .cst_v(x, "ferric_nodules_pct"),
                .cst_v(x, "manganiferous_nodules_pct"), .cst_v(x, "fe_mn_nodules_pct"))
-  redox <- (!is.na(mot) & nzchar(trimws(mot))) | rowSums(nod > 0, na.rm = TRUE) > 0
+  # v0.9.495 (Hugo, 2026-12-08, audit B1, B2; p. 34): item 2a reads rust
+  # mottles (chroma 3 or more); a mottle recorded as none is none
+  redox <- .cst_rust_mottles(x) | rowSums(nod > 0, na.rm = TRUE) > 0
   grey <- .cst_hue_in(col, t$grey_hue_rank[1L], t$grey_hue_rank[2L], neutral = TRUE) &
     col$vm >= t$grey_value_moist[1L] & col$vm <= t$grey_value_moist[2L] & col$c_any <= t$grey_chroma_max
   i2 <- redox | (grey %in% TRUE)
@@ -387,7 +405,14 @@
   mm <- .cst_v(x, "humus_clay_films_mm")
   i4 <- mm >= t$films_min_mm
   ty <- .cst_t(x, "structure_type"); gr <- .cst_t(x, "structure_grade")
-  i5 <- ifelse(is.na(ty), NA, grepl("prism|blocky|angular", ty) & (is.na(gr) | gr %in% c("moderate", "strong")))
+  # v0.9.495 (Hugo, 2026-12-08, audit B6; p. 35): "well-developed
+  # prismatic and/or angular blocky": subangular blocky fails, a blocky
+  # structure of unstated kind and a grade not recorded are undecided
+  ang <- !is.na(ty) & grepl("angular", ty) & !grepl("subangular|sub-angular|sub angular", ty)
+  kind_ok <- ifelse(is.na(ty), NA, ifelse(grepl("prism", ty) | ang, TRUE,
+                    ifelse(grepl("blocky", ty) & !grepl("sub", ty), NA, FALSE)))
+  grade_ok <- ifelse(is.na(gr), NA, gr %in% c("moderate", "strong"))
+  i5 <- .cst_and_v(kind_ok, grade_ok)
   flags <- character(0)
   filled <- rep(FALSE, x$n)
   # items 4 and 5 not recorded: the WRB hydragric horizon fills them only on

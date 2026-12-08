@@ -5,7 +5,9 @@
 # correspond to"). Hugo's decision Q1 (2026-11-04): shown in the result and
 # the report, and a sanity check of the labels of reference profiles; never
 # used to classify and never a crosswalk. Names of the other systems as the
-# tables print them (the WRB of 1998: Albeluvisols).
+# tables print them (the WRB of 1998: Albeluvisols), with one exception:
+# Table 4.3 (p. 70) prints "Leptisols" for the WRB Leptosols, a misprint
+# written here as Leptosols (v0.9.495, Hugo, 2026-12-08, audit).
 tables:
   us_st_1999: {title: "Table 4.2, US Soil Taxonomy (1999), orders", pages: "68-69"}
   wrb_1998: {title: "Table 4.3, World Reference Base for Soil Resources (1998), groups", pages: "69-70"}
