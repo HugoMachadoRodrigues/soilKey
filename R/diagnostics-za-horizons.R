@@ -228,11 +228,12 @@
 #' Red (Q11): the moist hue of the matrix one of 5YR, 2.5YR, 10R, 7.5R (or
 #' redder), and not a grey low-chroma colour (5YR 6/1 is not red; the
 #' review's D5); with no moist hue, the dry hue, flagged. A colour yellow dry
-#' and red moist is red (S 32). The greater part of a horizon of several
-#' layers is read by the part that merges them.
+#' and red moist is red (S 32). A red hue with a moist chroma of 1 or 2
+#' (not grey) is undecided, an open reading (v0.9.496). The greater part of
+#' a horizon of several layers is read by the part that merges them.
 #' @noRd
-.za_red <- function(x, i) {
-  .kidpr_memo(x, sprintf("za_red_%d", i), function() {
+.za_red <- function(x, i, open = TRUE) {
+  .kidpr_memo(x, sprintf("za_red_%d_%s", i, open), function() {
     m <- .za_colour(x, i, "moist")
     use <- m; tag <- character(0); note <- character(0)
     if (is.na(m$hue)) {
@@ -246,7 +247,25 @@
     hue <- .za_r(h$red, note = c(sprintf("%s hue %s: %s", use$state, use$hue, if (h$red) "a red hue" else "not red"), note),
                  tag = tag, th = c("red_hues", if (h$redder) "red_redder_hues"))
     if (!h$red) return(hue)
-    .rp_all(hue, .za_not(.za_low_chroma(x, i), always = TRUE))
+    lc <- .za_not(.za_low_chroma(x, i), always = TRUE)
+    if (!open) return(.rp_all(hue, lc))
+    # v0.9.496 (Hugo, 2026-12-08, za-apedal; text of 1991 not on disk): the
+    # 1991 text that sets the colours of the red and yellow-brown apedal B is
+    # not on disk, so the chroma boundary of red cannot be checked. A red
+    # hue with a moist chroma of red_open_chroma or less (1 or 2), not
+    # already grey (D5), is undecided: not passed, not failed, listed with
+    # its colour as the open reading. Moist chroma not recorded: undecided.
+    # The family criteria (FC 5, FC 9) read red on the hue as before (open
+    # = FALSE): the decision is on the red apedal B and its alternatives.
+    ch <- m$chroma
+    oc <- if (is.na(ch)) .za_r(NA, missing = "munsell_chroma_moist", th = "red_open_chroma",
+                                 note = "red hue, moist chroma not recorded: red undecided (the chroma of 1 or 2 is an open reading)")
+            else if (ch <= .za_thv("red_open_chroma"))
+              .za_r(NA, tag = "open_reading:red_chroma", th = "red_open_chroma",
+                    note = sprintf("%s: a red hue with a moist chroma of %s; open reading: the 1991 text on the colour of the red apedal B is not on disk, so red is undecided (Hugo, 2026-12-08)",
+                                   .za_col_text(m), format(ch)))
+            else .za_r(TRUE, note = sprintf("moist chroma %s: above %s", format(ch), format(.za_thv("red_open_chroma"))))
+    .rp_all(hue, lc, oc)
   })
 }
 

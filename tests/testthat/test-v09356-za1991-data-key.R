@@ -460,9 +460,10 @@ test_that("D5: red needs a colour that is not grey (5YR 6/1 is not red)", {
   r <- .za_t(soilKey:::.za_red, p, 2)
   expect_false(r$passed); expect_true(.has_tag(r, "stand_in:low_chroma"))
   expect_false(.zp(soilKey:::.za_t_RAB, p, 2))
-  # a dark red 2.5YR 3/2 stays red
-  expect_true(.zp(soilKey:::.za_red, .za_P(.za_L(0, 30, munsell_hue_moist = "2.5YR", munsell_value_moist = 3,
-                                                 munsell_chroma_moist = 2)), 1))
+  # a dark red 2.5YR 3/2 was red; v0.9.496 (Hugo, 2026-12-08, za-apedal;
+  # text of 1991 not on disk): a red hue of chroma 1 or 2 is undecided
+  expect_true(is.na(.zp(soilKey:::.za_red, .za_P(.za_L(0, 30, munsell_hue_moist = "2.5YR", munsell_value_moist = 3,
+                                                 munsell_chroma_moist = 2)), 1)))
   expect_false(.zp(soilKey:::.za_red, .za_P(.za_L(0, 30, munsell_hue_moist = "GY")), 1))
 })
 
