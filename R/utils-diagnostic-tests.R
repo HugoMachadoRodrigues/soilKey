@@ -319,7 +319,8 @@ test_clay_increase_argic <- function(h, system = c("wrb2022", "usda"),
   rock <- grepl("^[0-9]*R", as.character(h$designation %||% rep(NA_character_, nrow(h))))
   # organic layers (O, H, or >= 20 % organic carbon) are no coarser-textured
   # layer: a clay not recorded there leaves nothing open
-  organic <- (!is.na(h$oc_pct %||% rep(NA_real_, nrow(h))) & h$oc_pct >= 20) |
+  oc <- h$oc_pct %||% rep(NA_real_, nrow(h))
+  organic <- (!is.na(oc) & oc >= 20) |
              grepl("^[OH]", .desg_master(as.character(h$designation %||%
                                                         rep(NA_character_, nrow(h))),
                                           site = site))
