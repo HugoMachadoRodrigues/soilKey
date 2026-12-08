@@ -265,6 +265,9 @@ test_that("a profile with no designations attaches through the horizons on the d
       mg_cmol = c(1.5, 1.4, 1.2), k_cmol = 0.3, na_cmol = 0.1, al_kcl_cmol = c(0.2, 0.1, 0.1), caco3_pct = 0,
       structure_type = c("granular", "subangular blocky", "massive"), structure_grade = c("strong", "strong", "weak"),
       structure_size = c("fine", "fine", NA), munsell_hue_moist = "10YR", munsell_value_moist = c(4, 4, 5),
+      # v0.9.495 (Hugo, 2026-12-08, audit decision 8, A-D8): the biological
+      # activity that makes the granular A biomacrostructured (p. 104)
+      worm_holes_pct = c(5, 1, 0),
       munsell_chroma_moist = c(3, 4, 4), redoximorphic_features_pct = 0)),
     calcosols = d(list(top_cm = c(0, 20, 60), bottom_cm = c(20, 60, 100), oc_pct = c(3, 0.8, 0.3), caco3_pct = c(15, 25, 40),
       clay_pct = c(30, 32, 25), ph_h2o = c(8.0, 8.2, 8.3), effervescence_class = "strong", effervescence_extent = "continuous",
@@ -308,6 +311,9 @@ test_that("calcisol against brunisol eutrique: a positive proof of carbonate (Q1
   # no reserve recorded: the brunisol eutrique sature takes the name, the
   # calcisol stays a candidate with the reason
   p <- .rp46_edit(.rp46_ex("calcisols"), 3, designation = "C", caco3_pct = 0, site = list(parent_material = "loess"))
+  # v0.9.495 (Hugo, 2026-12-08, audit decision 8, A-D8): the brunisol A is
+  # biomacrostructured (p. 104), now tested: recorded on the A
+  p <- .rp46_edit(p, 1, biogenic_aggregates_pct = 60, biogenic_aggregate_size = "macro")
   expect_false(carbonate_reserve_rp(p)$passed)
   r <- .rp46_cl(p)
   expect_identical(r$name, "brunisol eutrique")
@@ -515,6 +521,14 @@ test_that("the readings of this release are Hugo's decisions; none waits for con
   h <- data.frame(designation = des, top_cm = top, bottom_cm = bot, stringsAsFactors = FALSE)
   a <- list(...)
   for (k in names(a)) h[[k]] <- rep_len(a[[k]], length(des))
+  # v0.9.495 (Hugo, 2026-12-08, audit decision 8, A-D8): the brunisol A
+  # must be biomacrostructured (p. 104), undecided when not recorded; an A
+  # written A in these fixtures is recorded biomacrostructured
+  if (!"biogenic_aggregates_pct" %in% names(h) && "designation" %in% names(h)) {
+    ia <- trimws(sub("^[IVX]+ ?", "", h$designation)) %in% "A"
+    h$biogenic_aggregates_pct <- ifelse(ia, 60, NA_real_)
+    h$biogenic_aggregate_size <- ifelse(ia, "macro", NA_character_)
+  }
   s <- utils::modifyList(list(id = "n", country = "FR", designation_system = "rp2008", lat = 46,
                               koppen_climate = "Cfb"), site)
   PedonRecord$new(site = s, horizons = ensure_horizon_schema(data.table::as.data.table(h)))
@@ -599,8 +613,10 @@ test_that("D5, R2: the chernosols", {
   skip_on_cran()
   N <- .rp46_N
   # a deep, non-humic BT under the Sh: typique (bathyluvique, p. 128)
+  # v0.9.495 (Hugo, 2026-12-08, audit A6): the Ach and Sh must not be
+  # carbonated (p. 127); the fixture records their CaCO3
   r <- .rp46_cl(N(c("Ach", "Sh", "BT", "Ck"), c(0, 50, 90, 150), c(50, 90, 150, 190), oc_pct = c(3.5, 1, 0.3, 0.2),
-                  clay_pct = c(30, 32, 45, 28), bs_pct = 90))
+                  clay_pct = c(30, 32, 45, 28), bs_pct = 90, caco3_pct = c(0, 0, 0, 15)))
   expect_identical(r$levels$code, "chernosols_typiques")
   expect_identical(r$candidates$degree[r$candidates$code == "chernosols_melanoluviques"], character(0))
   # a BT directly under the Ach is no typique
@@ -653,7 +669,10 @@ test_that("R3, R4: the anthroposols and the rankosol signpost", {
   r <- .rp46_cl(N("Ztc", 0, 30, site = list(rp_anthropic_history = "construction")))
   expect_identical(r$name, "anthroposol construit leptique")
   # a Sal of 3 cm on R: a rankosol (0.9.351), when its coarse elements are recorded
-  r <- .rp46_cl(N(c("A", "Sal", "R"), c(0, 15, 18), c(15, 18, 60), oc_pct = c(5, 1.2, NA), coarse_fragments_wt_pct = c(40, 40, NA)))
+  # v0.9.495 (Hugo, 2026-12-08, audit A8): the A must not be carbonated
+  # (p. 276); an acid pH recorded rules the carbonates out
+  r <- .rp46_cl(N(c("A", "Sal", "R"), c(0, 15, 18), c(15, 18, 60), oc_pct = c(5, 1.2, NA), coarse_fragments_wt_pct = c(40, 40, NA),
+                  ph_h2o = c(5, 5, NA)))
   expect_identical(r$name, "rankosol")
 })
 

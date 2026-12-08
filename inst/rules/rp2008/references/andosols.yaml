@@ -30,10 +30,12 @@ sila_lept: &sila_lept
     - horizon_within_rp: {codes: [And, Snd], depth: 50}
     - thickness_rp: {codes: [And, Snd], max: 30}
     - *and_no_ebpbt
+# v0.9.495 (Hugo, 2026-12-08, audit A4): over 30 cm of the And and Snd
+# (p. 81), from the top of the set under an epivitric Avi cover (p. 82)
 sila_eutric: &sila_eutric
   any_of:
-    - attribute_rp: {attribute: bs, threshold: 50, direction: min, kind: bs, codes: [And, Snd], within: 30, layers: all}
-    - attribute_rp: {attribute: sum_bases, threshold: 15, direction: min, open: true, codes: [And, Snd], within: 30, layers: all}
+    - attribute_rp: {attribute: bs, threshold: 50, direction: min, kind: bs, codes: [And, Snd], within: 30, layers: all, cover: [Avi], cover_max: 50}
+    - attribute_rp: {attribute: sum_bases, threshold: 15, direction: min, open: true, codes: [And, Snd], within: 30, layers: all, cover: [Avi], cover_max: 50}
 sila_perhydric: &sila_perhydric
   attribute_thickness_rp: {attribute: water_content_1500kpa_undried, threshold: 100, direction: min, codes: [And, Snd], within: 100, min: 35}
 alua_core: &alua_core

@@ -30,6 +30,14 @@
   if (!is.null(des)) h$designation <- des
   a <- list(...)
   for (k in names(a)) h[[k]] <- rep_len(a[[k]], nrow(h))
+  # v0.9.495 (Hugo, 2026-12-08, audit decision 8, A-D8): the brunisol A
+  # must be biomacrostructured (p. 104), undecided when not recorded; an A
+  # written A in these fixtures is recorded biomacrostructured
+  if (rp && !"biogenic_aggregates_pct" %in% names(h) && "designation" %in% names(h)) {
+    ia <- trimws(sub("^[IVX]+ ?", "", h$designation)) %in% "A"
+    h$biogenic_aggregates_pct <- ifelse(ia, 60, NA_real_)
+    h$biogenic_aggregate_size <- ifelse(ia, "macro", NA_character_)
+  }
   base <- list(id = "t49", country = "FR", lat = 46, koppen_climate = "Cfb")
   if (rp) base$designation_system <- "rp2008"
   PedonRecord$new(site = utils::modifyList(base, site),
@@ -431,7 +439,9 @@ test_that("the nitosols: the Sn and its halloysite, before the brunisols (pp. 23
   expect_true(any(grepl("first version of the book", r$warnings, fixed = TRUE)))
   expect_true(any(grepl("not tested", r$warnings, fixed = TRUE)))
   # the brunisols read the Sn as an S: the nitosol first (p. 236)
-  r <- .rp49_cl(e(ex, 1:3, bs_pct = c(60, 55, 60)))
+  # v0.9.495 (Hugo, 2026-12-08, audit decision 8, A-D8): the brunisol A is
+  # biomacrostructured (p. 104), now tested: recorded on the A
+  r <- .rp49_cl(e(e(ex, 1:3, bs_pct = c(60, 55, 60)), 1, biogenic_aggregates_pct = 60, biogenic_aggregate_size = "macro"))
   expect_identical(r$name, "nitosol")
   expect_identical(.rp49_deg_of(r, "brunisols_eutriques"), "simple")
   expect_match(r$candidates$precedence[r$candidates$code == "brunisols_eutriques"], "nitosols first", fixed = TRUE)
@@ -508,7 +518,10 @@ test_that("profiles with no designations attach through the horizons on the data
       cec_cmol = c(42, 44, NA), ca_cmol = c(38, 40, NA), mg_cmol = c(2.5, 2.5, NA), bs_pct = c(98, 98, NA), ph_h2o = c(7.6, 7.8, NA),
       caco3_pct = c(0, 0, NA), structure_type = c("angular blocky", "prismatic", NA), structure_grade = c("strong", "strong", NA),
       structure_size = c("fine", "coarse", NA), slickensides = c("few", "few", NA), cracks_width_cm = c(2, 3, NA),
-      rupture_resistance = c(NA, NA, "extremely hard"), redoximorphic_features_pct = 0),
+      rupture_resistance = c(NA, NA, "extremely hard"), redoximorphic_features_pct = 0,
+      # v0.9.495 (Hugo, 2026-12-08, audit C5, decision 14): an oxidised
+      # colour recorded (with none the G is undecided)
+      munsell_hue_moist = "10YR", munsell_value_moist = c(3, 4, NA), munsell_chroma_moist = c(2, 3, NA)),
     lithosols = d(c(0, 6), c(6, 60), oc_pct = c(4, NA), clay_pct = c(25, NA), sand_pct = c(30, NA),
       structure_type = c("granular", NA), structure_grade = c("moderate", NA), rupture_resistance = c(NA, "extremely hard"),
       redoximorphic_features_pct = 0),

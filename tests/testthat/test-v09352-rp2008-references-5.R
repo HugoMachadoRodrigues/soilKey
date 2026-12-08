@@ -297,13 +297,19 @@ test_that("the regosols: within 10 cm an M, D or C under one horizon; against th
   expect_identical(r$name, "r\u00e9ductisol typique")
   expect_identical(.rp52_deg_of(r, "regosols"), "simple")
   # on the data: a soft chalk with no fine earth under a thin A is the M
+  # v0.9.495 (Hugo, 2026-12-08, audit C5, decision 14): with no colour a G
+  # is undecided; the fixture records an oxidised colour
   p <- .rp52_N(NULL, c(0, 6), c(6, 80), oc_pct = c(2.5, NA), clay_pct = c(20, NA), caco3_pct = c(25, 85),
                structure_type = c("granular", NA), rupture_resistance = c(NA, "slightly hard"), rp = FALSE,
+               munsell_hue_moist = "10YR", munsell_value_moist = c(4, 7), munsell_chroma_moist = c(2, 2),
                site = list(parent_material = "chalk"))
   expect_identical(.rp52_cl(p)$name, "r\u00e9gosol")
   # the hardness not recorded (an FAO Cr): undecided against the lithosols,
   # never a silent FALSE
-  p <- .rp52_N(c("A", "Cr"), c(0, 6), c(6, 80), oc_pct = c(2.5, NA), clay_pct = c(20, NA), rp = FALSE)
+  # v0.9.495 (Hugo, 2026-12-08, audit C5, decision 14): colours recorded,
+  # else the r of the Cr makes it a G
+  p <- .rp52_N(c("A", "Cr"), c(0, 6), c(6, 80), oc_pct = c(2.5, NA), clay_pct = c(20, NA), rp = FALSE,
+               munsell_hue_moist = "10YR", munsell_value_moist = c(4, 5), munsell_chroma_moist = c(2, 4))
   r <- .rp52_cl(p)
   expect_identical(.rp52_deg_of(r, "regosols"), "undecided")
   expect_true("references:regosols" %in% r$provisional_because)
@@ -538,8 +544,11 @@ test_that("the review: VSa and VNa, the vertic surface, a dark SV, the sodic hor
                   site = list(slope_pct = 1)))
   expect_identical(.rp52_deg_of(r, "sodisols_indifferencies"), "simple")
   # on the data a V with Na over 15 % of the CEC is a VNa
+  # v0.9.495 (Hugo, 2026-12-08, audit C5, decision 14): an oxidised colour
+  # recorded (with none the G is undecided)
   p <- .rp52_N(NULL, c(0, 20, 50), c(20, 50, 110), clay_pct = c(50, 55, 58), oc_pct = c(2, 1, 0.5), esp_pct = c(NA, NA, 20),
-               slickensides = c(NA, NA, "many"), rp = FALSE)
+               slickensides = c(NA, NA, "many"), rp = FALSE,
+               munsell_hue_moist = "10YR", munsell_value_moist = c(3, 4, 4), munsell_chroma_moist = c(2, 3, 3))
   fr <- .rp_identify(p)
   expect_identical(fr$code[3], "V")
   expect_true("Na" %in% fr$overlay[[3]])
@@ -694,8 +703,11 @@ test_that("the full matrix: each of the 110 examples gives its own reference, si
     calcosols = character(0),
     dolomitosols = character(0),
     rendisols = character(0),
-    calcisols = c("brunisols_eutriques:simple"),
-    magnesisols = c("brunisols_eutriques:simple"),
+    # v0.9.495 (Hugo, 2026-12-08, audit decision 8, A-D8): the brunisol A
+    # is now tested biomacrostructured (p. 104): undecided where the
+    # examples do not record it, failed on the massive sodic A
+    calcisols = c("brunisols_eutriques:undecided"),
+    magnesisols = c("brunisols_eutriques:undecided"),
     calcarisols = c("rendosols:simple"),
     chernosols_hapliques = character(0),
     chernosols_typiques = character(0),
@@ -722,7 +734,7 @@ test_that("the full matrix: each of the 110 examples gives its own reference, si
     fluviosols_bruts = character(0),
     fluviosols_juveniles = character(0),
     fluviosols_typiques = character(0),
-    fluviosols_brunifies = c("brunisols_eutriques:simple", "phaeosols_hapliques:undecided"),
+    fluviosols_brunifies = c("phaeosols_hapliques:undecided", "brunisols_eutriques:undecided"),
     grisols_eluviques = character(0),
     grisols_degrades = character(0),
     grisols_hapliques = character(0),
@@ -750,7 +762,7 @@ test_that("the full matrix: each of the 110 examples gives its own reference, si
     pelosols_brunifies = character(0),
     pelosols_differencies = character(0),
     peyrosols = character(0),
-    phaeosols_hapliques = c("brunisols_eutriques:simple"),
+    phaeosols_hapliques = c("brunisols_eutriques:undecided"),
     phaeosols_melanoluviques = character(0),
     planosols_typiques = c("redoxisols:simple"),
     planosols_distaux = c("arenosols:undecided"),
@@ -770,10 +782,10 @@ test_that("the full matrix: each of the 110 examples gives its own reference, si
     regosols = character(0),
     salisols_chloruro_sulfates = c("brunisols_eutriques:undecided", "brunisols_dystriques:undecided"),
     salisols_carbonates = c("brunisols_eutriques:undecided", "brunisols_dystriques:undecided"),
-    sodisols_indifferencies = c("brunisols_eutriques:undecided", "brunisols_dystriques:undecided"),
+    sodisols_indifferencies = character(0),
     sodisols_solonetziques = c("luvisols_typiques:simple", "luvisols_tronques:imperfect"),
     sodisols_solodises = c("luvisols_typiques:simple", "luvisols_tronques:imperfect"),
-    sodisalisols = c("brunisols_eutriques:undecided", "brunisols_dystriques:undecided"),
+    sodisalisols = character(0),
     salisodisols = c("brunisols_eutriques:undecided", "brunisols_dystriques:undecided"),
     thalassosols_bruts = c("regosols:simple"),
     thalassosols_juveniles = c("regosols:simple"),

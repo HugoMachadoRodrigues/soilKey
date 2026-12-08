@@ -21,8 +21,11 @@ excl: &aren_excl
   no_horizon_within_rp: {codes: [Ach, And, Alu, Avi, Aso, Sal]}
 forbidden: &aren_forbidden
   no_horizon_within_rp: {codes: [BT, BP, S, FS, G, FE, F, OX, RT], depth: 120}
+# v0.9.495 (Hugo, 2026-12-08, audit A5): over at least 120 cm (p. 99): a
+# description ending above it leaves the test undecided
 sandy120: &aren_sandy120
   all_of:
+    - described_to_rp: {depth: 120}
     - attribute_rp: {attribute: sand_pct, threshold: 65, direction: min, open: true, within: 120, window: depth, layers: all}
     - attribute_rp: {attribute: clay_pct, threshold: 12.5, direction: max, open: true, within: 120, window: depth, layers: all}
     - coarse_rp: {threshold: 60, within: 120}

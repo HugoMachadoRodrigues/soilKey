@@ -113,19 +113,24 @@
   "no climate recorded"
 }
 
-.cpcs_sub_result <- function(name, passed, x, evidence = list(), where = "", climatic = FALSE) {
+# v0.9.495 (Hugo, 2026-12-08, audit C9): `missing` names the attributes an
+# undecided test lacks (VII/124 was undecided with an empty list)
+.cpcs_sub_result <- function(name, passed, x, evidence = list(), where = "", climatic = FALSE,
+                             missing = character(0)) {
   if (climatic) evidence$climate <- .cpcs_climate_source(x)
-  .cpcs_result(name, passed, integer(0), evidence, character(0), where)
+  .cpcs_result(name, passed, integer(0), evidence, if (is.na(passed)) missing else character(0), where)
 }
 
 # ---- morphology shared by the sub-classes -----------------------------------------
 
 # A textural B: a designated B with t, else soilKey's argic horizon.
 .cpcs_textural_b <- function(x, pedon) {
-  rows <- which(!(x$organic %in% TRUE))
-  if (any(x$role[rows] %in% "B" & x$des$t[rows] %in% TRUE)) return(TRUE)
-  if (all(is.na(x$role[rows]) | x$role[rows] %in% "other")) return(tryCatch(argic(pedon)$passed, error = function(e) NA))
-  FALSE
+  # v0.9.495 (Hugo, 2026-12-08, audit B1): the sub-classes VII-2 and VII-3
+  # (VII/21, p. 47; VII/31, p. 48) use the textural B of VII/12 (p. 46: the
+  # clay index and its increase; Bt is one symbol among others, p. 13). Up
+  # to 0.9.494 only a B written with t or soilKey's argic() made it, so a
+  # measured index was ignored and a B2t with an index of 1.16 passed.
+  .cpcs_leached(x)
 }
 
 # ---- I --------------------------------------------------------------------------
@@ -374,7 +379,18 @@ podzolised_hydromorphic_cpcs <- function(pedon) {
   top_b <- if (length(b1)) x$dtop[b1] else Inf
   e <- rows[x$role[rows] %in% "E"]
   above <- rows[!is.na(x$dtop[rows]) & x$dtop[rows] < top_b & x$role[rows] %in% c("G", "E")]
-  cand <- unique(c(e, b1, above))
+  # v0.9.495 (Hugo, 2026-12-08, audit B3): VIII-3 only when the hydromorphy
+  # marks the whole profile (pp. 50, 54); signs in the top of the B, or a g
+  # between the A2 and the B, are the podzolic soils a pseudogley (VIII/123,
+  # an A2 over a Bg) or a stagnogley (VIII/124) and the deep-hydromorphy
+  # subgroups of VIII-1 (p. 51). Up to 0.9.494 any sign in the A2, the top
+  # B row or a g above the B made VIII-3. Now: the A2 itself (not a g
+  # master under an A2), or a gley G above the B.
+  gm <- .cpcs_g_master(x)
+  e_true <- e[!gm[e]]
+  if (length(e_true)) e <- e_true
+  above <- above[x$role[above] %in% "G" | (gm[above] & !length(e_true))]
+  cand <- unique(c(e, above))
   p <- if (!length(cand)) FALSE else .cpcs_any(hyd[cand])
   .cpcs_sub_result("podzolised_hydromorphic_cpcs", p, x, where = "VIII-3, p. 50")
 }

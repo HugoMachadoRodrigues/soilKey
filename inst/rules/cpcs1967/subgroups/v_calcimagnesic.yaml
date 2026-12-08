@@ -43,7 +43,9 @@ subgroups:
       tests:
         all_of:
           - calcareous_crust_cpcs: {kind: accumulation, mineral: carbonate}
-      notes: "A calcareous accumulation: soilKey's calcic horizon, 5 % secondary carbonates or more, or a Ca of the notation where neither is measured."
+      # v0.9.495 (Hugo, 2026-12-08, audit B8): the note follows the code and
+      # the readings (soilKey's calcic horizon alone is not enough)
+      notes: "A calcareous accumulation: 5 % secondary carbonates or more, soilKey's calcic horizon only where the accumulation is shown (secondary carbonates recorded, or 5 % more carbonate than the layer below inside it), a cemented calcareous layer, or a Ca of the notation where neither is measured."
     - code: "V/123"
       name: "Sols bruns calcaires à pseudogley"
       name_native: "Sols bruns calcaires à pseudogley"
@@ -114,7 +116,8 @@ subgroups:
       tests:
         all_of:
           - calcareous_crust_cpcs: {kind: accumulation, mineral: gypsum}
-      notes: "A gypseous accumulation: soilKey's gypsic horizon, 5 % visible gypsum or more, or a Cs where neither is measured."
+      # v0.9.495 (Hugo, 2026-12-08, audit B8)
+      notes: "A gypseous accumulation: 5 % visible gypsum or more, soilKey's gypsic horizon with 1 % visible gypsum or more or a Cs, a cemented gypseous layer, or a Cs where neither is measured."
     - code: "V/321"
       name: "{parent}, Modal"
       name_native: "{parent}, Modal"

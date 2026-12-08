@@ -58,6 +58,10 @@ rendi_core: &rendi_core
     - *camg_scope
     - sequence_rp: {sequences: ["Aci-(C|M|R|D)"]}
     - no_horizon_within_rp: {codes: [S]}
+    # v0.9.495 (Hugo, 2026-12-08, audit decision 2, A-D2; report F3): the
+    # sequence is closed: an E or a BT between the Aci and the parent
+    # material fails it (pp. 112-123)
+    - no_horizon_within_rp: {codes: [E, BT]}
     - thickness_rp: {codes: [O, Aci], min: 10, from_surface: true}
     - attribute_rp: {attribute: ca_mg, threshold: 2, direction: min, open: true, codes: [Aci], layers: all}
 calci_sat: &calci_sat
@@ -79,6 +83,9 @@ magn_core: &magn_core
   all_of:
     - *camg_scope
     - sequence_rp: {sequences: ["Amg-(Smg)-(C|M|R)"]}
+    # v0.9.495 (Hugo, 2026-12-08, audit decision 2, A-D2): an E or a BT
+    # between the Amg and the parent material fails the sequence
+    - no_horizon_within_rp: {codes: [E, BT]}
 references:
   - code: "rendosols"
     ger: "calcium_magnesium"

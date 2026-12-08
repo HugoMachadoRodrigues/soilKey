@@ -14,8 +14,9 @@
 #
 # Distinctions (pp. 246-247): no V and no SV (the vertisols; side test);
 # the brunisols have a non-pelosolic S of notable thickness (their side
-# test forbids the Sp, so the double pélosol brunifié-brunisol eutrique of
-# a perfect intergrade is not written); [Ae + E] or LE over 30 cm makes a
+# test forbids the Sp; the double pélosol brunifié-brunisol eutrique of a
+# perfect intergrade is in doubles.yaml since 0.9.495, audit decision 8);
+# [Ae + E] or LE over 30 cm makes a
 # planosol (side test of the différenciés); the planosols typiques have no
 # Sp and an abrupt subhorizontal textural change. With redox features from
 # under 50 cm continuing over 50 cm: the double pélosol typique-rédoxisol

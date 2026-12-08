@@ -57,8 +57,10 @@ subgroups:
       name_native: "Sols bruns faiblement lessivés"
       tests:
         all_of:
-          - clay_index_cpcs: {above: 1.1, not_eroded: true}
-      notes: "A clay index above 1.1, not where erosion is recorded."
+          - clay_index_cpcs: {above: 1.1, at_most: 1.4, not_eroded: true}
+      # v0.9.495 (Hugo, 2026-12-08, audit decision 10, B-D2): between 1/1.4
+      # and 1/1.1 (p. 46): capped at 1.4
+      notes: "A clay index above 1.1 and 1.4 or less (p. 46), not where erosion is recorded."
     - code: "VII/115"
       name: "Bruns Rankers"
       name_native: "Bruns Rankers"

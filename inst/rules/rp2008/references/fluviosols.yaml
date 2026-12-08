@@ -106,9 +106,12 @@ references:
       all_of:
         - *fl_typ_core
         - any_of:
+            # v0.9.495 (Hugo, 2026-12-08, audit decision 8, A-D8): an A-Jp-D
+            # with [A + Jp] over 80 cm (the thick solum of type 2 with no M,
+            # pp. 185-186) attaches too; it was attached to no reference
             - all_of:
                 - *fl_typ1
-                - thickness_rp: {codes: [A, Jp], min: 30, max: 80, from_surface: true}
+                - thickness_rp: {codes: [A, Jp], min: 30, from_surface: true}
             - *fl_typ2
     imperfect:
       - qualifier: "leptique"
