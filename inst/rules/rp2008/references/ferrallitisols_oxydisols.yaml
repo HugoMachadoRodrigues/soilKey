@@ -25,6 +25,12 @@ scope: &fo_scope
   all_of:
     - tropical_rp: {}
     - no_horizon_within_rp: {codes: [FE, E, BT]}
+# v0.9.495 (Hugo, 2026-12-08, audit decision 8, A-D8): the ferrallitisols
+# have no Sg either (p. 162)
+ferra_scope: &ferra_scope
+  all_of:
+    - *fo_scope
+    - no_horizon_within_rp: {codes: [Sg]}
 references:
   - code: "ferrallitisols_meubles"
     ger: "ferrallitisols_oxydisols"
@@ -42,7 +48,7 @@ references:
       - {with: "fersialsols", page: "163", by: "no 2:1 clay minerals, no FS (the horizon frame)"}
     tests:
       all_of:
-        - *fo_scope
+        - *ferra_scope
         - horizon_within_rp: {codes: [F]}
         - no_horizon_within_rp: {codes: [ND, OXm, OXc], depth: 120}
         - loose_rp: {kind: F}
@@ -62,7 +68,7 @@ references:
       - {with: "oxydisols nodulaires", page: "160", by: "the thicker loose horizon OX (loose_rp)"}
     tests:
       all_of:
-        - *fo_scope
+        - *ferra_scope
         - horizon_within_rp: {codes: [ND], depth: 120}
         - no_horizon_within_rp: {codes: [OXm, OXc], depth: 120}
         - loose_rp: {kind: F}
@@ -83,7 +89,7 @@ references:
       - {with: "lithosols", page: "219", by: "the cuirasse within 10 cm (later release)"}
     tests:
       all_of:
-        - *fo_scope
+        - *ferra_scope
         - horizon_within_rp: {codes: [OXm], depth: 120}
         - loose_rp: {kind: F}
   - code: "ferrallitisols_duroxydiques"
@@ -102,7 +108,7 @@ references:
       - {with: "oxydisols nodulaires", page: "159-160", by: "an OXc within 120 cm: the hardness precedence, OXc before ND (precedence.yaml; R2)"}
     tests:
       all_of:
-        - *fo_scope
+        - *ferra_scope
         - horizon_within_rp: {codes: [OXc], depth: 120}
         - no_horizon_within_rp: {codes: [OXm], depth: 120}
   - code: "oxydisols_meubles"

@@ -213,7 +213,7 @@
 }
 
 # The leached soils (VII/12, X/36): a textural B, the clay index above 1.4
-# with 5 % clay or more; clay films recorded as none or few rule it out, not
+# with more than 4 % clay (5 % or more up to 0.9.494); clay films recorded as none or few rule it out, not
 # recorded they do not (Hugo, 2026-11-01). Without clay, the notation gives
 # the profile type: a Bt is a textural B, a (B) alone is not.
 .cpcs_leached <- function(x) {
@@ -230,7 +230,10 @@
     if (length(ci$b) && all(x$des$bstruct[ci$b] %in% TRUE)) return(FALSE)
     return(NA)
   }
-  ci$r > 1.4 && ci$d >= 5 && !isFALSE(fl)
+  # v0.9.495 (Hugo, 2026-12-08, audit decision 10, B-D2): "superieur a 4
+  # ou 5 % en valeur absolue" (p. 46): more than 4 % (5 % or more up to
+  # 0.9.494)
+  ci$r > 1.4 && ci$d > 4 && !isFALSE(fl)
 }
 
 # The WRB argic step of clay from an upper to a lower layer: 6 % more under
@@ -285,8 +288,18 @@
   rows <- .cpcs_mineral_rows(x)
   gm <- .cpcs_g_master(x)
   e <- rows[x$role[rows] %in% "E" & !gm[rows] & !(x$des$buried[rows] %in% TRUE)]
-  if (length(e) || !all(is.na(x$role[rows]) | x$role[rows] %in% "other")) return(e)
+  # v0.9.495 (Hugo, 2026-12-08, audit C7, decision 15): a row with no
+  # designation inside a designated profile is read by the data, row by row
+  # (pp. 11-13); it was read only when the whole profile had none
+  blank <- is.na(x$role[rows]) & !(x$des$buried[rows] %in% TRUE)
+  if (!any(blank) && (length(e) || !all(is.na(x$role[rows]) | x$role[rows] %in% "other"))) return(e)
   cl <- .cpcs_claric_rows(x)
+  if (any(!is.na(x$role[rows]) & !x$role[rows] %in% "other")) {
+    rr <- rows[!x$rock[rows]]
+    de <- rr[vapply(seq_along(rr), function(k) is.na(x$role[rr[k]]) && isTRUE(cl[rr[k]]) &&
+                      any(cl[rr[seq_along(rr) > k]] %in% FALSE), NA)]
+    return(sort(unique(c(e, de))))
+  }
   rows <- rows[!x$rock[rows]]
   rows[vapply(seq_along(rows), function(k) isTRUE(cl[rows[k]]) && any(cl[rows[seq_along(rows) > k]] %in% FALSE), NA)]
 }
@@ -322,8 +335,9 @@
 #' \code{inst/rules/cpcs1967/groups/}. Each returns a
 #' \code{\link{DiagnosticResult}}.
 #' @param pedon A \code{\link{PedonRecord}}.
-#' @param kind,within,strong,network,above,at_least Arguments written in
-#'   the rule files.
+#' @param kind,within,strong,network,above,at_least,ferrallitic Arguments
+#'   written in the rule files (\code{ferrallitic}: the X/36 reading of the
+#'   textural B, v0.9.495 audit B2).
 #' @return A \code{\link{DiagnosticResult}}.
 #' @keywords internal
 #' @name cpcs1967_groups
@@ -552,9 +566,24 @@ isohumic_om20_cpcs <- function(pedon, above = NA, at_least = NA) {
 
 #' @rdname cpcs1967_groups
 #' @export
-textural_b_leached_cpcs <- function(pedon) {
+textural_b_leached_cpcs <- function(pedon, ferrallitic = FALSE) {
   x <- .cpcs_profile(pedon)
   ci <- .cpcs_clay_index(x)
+  if (isTRUE(ferrallitic)) {
+    # v0.9.495 (Hugo, 2026-12-08, audit B2, decision 9, B-D1): X/36 asks an
+    # index of at least 1/1.4 and oriented clay, the coatings of the
+    # aggregates "tres rares", at least in the channels and pores (p. 70),
+    # not the frequent coatings of VII/12 (p. 46): films recorded in any
+    # amount (few included) make it; films recorded as none give X/33;
+    # films not recorded read as VII/12, where they do not rule it out.
+    f <- .scsj_txt(x$h, "clay_films_amount")[ci$b]
+    some <- !is.na(f) & !grepl("^(none|no|absent|aucun)", f)
+    fl <- if (!length(ci$b)) FALSE else if (any(some)) TRUE else if (all(!is.na(f))) FALSE else NA
+    idx <- if (!length(ci$b)) FALSE else if (is.na(ci$r)) NA else ci$r >= 1.4
+    p <- if (is.na(fl)) .cpcs_and(idx, .cpcs_leached(x)) else .cpcs_and(idx, fl)
+    return(.cpcs_sub_result("textural_b_leached_cpcs", p, x,
+                            list(clay_index = ci$r, clay_increase = ci$d, films_any = fl), "X/36, p. 70"))
+  }
   .cpcs_sub_result("textural_b_leached_cpcs", .cpcs_leached(x), x,
                    list(clay_index = ci$r, clay_increase = ci$d, films = .cpcs_films(x, ci$b)),
                    "VII/12, p. 46; X/36, p. 70")
@@ -591,7 +620,8 @@ podzol_ashy_a2_cpcs <- function(pedon) {
   e <- .cpcs_e_rows(x)
   cl <- .cpcs_claric_rows(x)
   p <- if (length(e)) .cpcs_any(cl[e]) else FALSE
-  .cpcs_sub_result("podzol_ashy_a2_cpcs", p, x, where = "VIII/11, p. 50")
+  .cpcs_sub_result("podzol_ashy_a2_cpcs", p, x, where = "VIII/11, p. 50",
+                   missing = c("munsell_value_moist", "munsell_chroma_moist", "munsell_value_dry"))
 }
 
 #' @rdname cpcs1967_groups
@@ -768,7 +798,8 @@ tropical_groundwater_podzol_cpcs <- function(pedon) {
   bbot <- if (length(ci$b)) max(x$dtop[ci$b], na.rm = TRUE) else Inf
   cr <- rows[x$role[rows] %in% c("C", "G") & !is.na(x$dtop[rows]) & x$dtop[rows] > bbot & !is.na(x$clay[rows])]
   cint <- if (!length(cr) || is.na(ci$bmax)) NA else x$clay[cr[1L]] < 0.9 * ci$bmax
-  idx <- if (is.na(ci$r)) NA else ci$r > 1.4 && ci$d >= 5
+  # v0.9.495 (audit decision 10, B-D2): more than 4 % clay, as VII/12
+  idx <- if (is.na(ci$r)) NA else ci$r > 1.4 && ci$d > 4
   list(idx = idx, thick = thick, c_intermediate = cint, films = isTRUE(.cpcs_films(x, ci$b)), ci = ci)
 }
 

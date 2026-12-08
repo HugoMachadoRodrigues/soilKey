@@ -522,7 +522,9 @@ classify_rp2008 <- function(pedon, rules = NULL,
     list(code = cd, name = ref_field(cd, "name_singular"),
          passed = if (d$degree %in% .ATTACHED) TRUE else if (d$degree == "fail") FALSE else NA,
          degree = d$degree, failed = d$failed, imperfect_by = d$imperfect_by,
-         undecided_by = d$undecided_by, missing = d$missing,
+         # v0.9.495 (Hugo, 2026-12-08, audit C9): a failed reference names no
+         # missing attribute in the trace (a failed test decides it)
+         undecided_by = d$undecided_by, missing = if (d$degree == "fail") character(0) else d$missing,
          imperfect_case = d$alt$qualifier %||% d$alt$criterion,
          evidence = d$evidence)
   })
@@ -552,9 +554,24 @@ classify_rp2008 <- function(pedon, rules = NULL,
                                   lapply(cond, `[[`, "missing"))))
   missing_data <- missing_data[!is.na(missing_data) & nzchar(missing_data)]
   grade <- compute_evidence_grade(pedon, NULL)
+  # v0.9.495 (Hugo, 2026-12-08, audit A1, C8): the grade came from the
+  # provenance of the data alone, so a solum attached to no reference, a name
+  # that undecided references could still take, an imperfect attachment and
+  # a horizon read through a stand-in all kept grade A. An intergrade or an
+  # undecided attachment is not a sure name (p. XVII), and stand-ins and
+  # substitutes are a lower grade (readings Q12): the grade is C at most, as
+  # in classify_hierarchical() since 0.9.487.
+  imperfect_att <- !is.null(levels) && any(levels$attachment %in% c("imperfect", "simple_or_imperfect"))
+  lower <- c(if (!attached) "no reference attaches the solum (an intergrade, p. XVII)",
+             if (length(prov)) sprintf("the name is provisional (%s)", paste(prov, collapse = ", ")),
+             if (imperfect_att) "the attachment of the name is imperfect (p. XVII)",
+             if (any(frame$lower_grade %in% TRUE)) "reference horizons were read through stand-ins or substitutes (Q12)")
+  if (length(lower) && !is.na(grade) && grade %in% c("A", "B")) grade <- "C"
 
   warnings <- character(0)
   if (is.na(grade)) warnings <- c(warnings, .NO_PROPERTIES_WARNING)
+  if (length(lower) && !is.na(grade))
+    warnings <- c(warnings, sprintf("The evidence grade is at most C: %s.", paste(lower, collapse = "; ")))
   warnings <- c(warnings, paste(
     "The choice of one main name among the references that may attach the solum is a convention of",
     "soilKey (the RP allows several attachments, p. XIV): see $candidates."))
@@ -877,12 +894,18 @@ make_rp2008_example <- function(reference = c(
       designation = c("A", "S", "C"), top_cm = c(0, 20, 70), bottom_cm = c(20, 70, 110),
       oc_pct = c(3, 0.8, 0.3), clay_pct = c(22, 25, 20), ph_h2o = c(6.2, 6.4, 6.6),
       cec_cmol = c(16, 13, 10), bs_pct = c(70, 75, 80), ca_cmol = c(9, 8, 6), mg_cmol = c(1.5, 1.4, 1.2),
-      munsell_hue_moist = "10YR", munsell_value_moist = c(3, 4, 5), munsell_chroma_moist = c(2, 4, 4)),
+      munsell_hue_moist = "10YR", munsell_value_moist = c(3, 4, 5), munsell_chroma_moist = c(2, 4, 4),
+      # v0.9.495 (Hugo, 2026-12-08, audit decision 8, A-D8): the A is
+      # biomacrostructured (p. 104), now tested
+      biogenic_aggregates_pct = c(60, NA, NA), biogenic_aggregate_size = c("macro", NA, NA)),
       list(parent_material = "loess")),
     brunisols_dystriques = mk(list(
       designation = c("A", "S", "C"), top_cm = c(0, 15, 65), bottom_cm = c(15, 65, 100),
       oc_pct = c(4, 1, 0.3), clay_pct = c(18, 20, 15), ph_h2o = c(5.2, 5.4, 5.6), al_kcl_cmol = c(1.5, 1.2, 1),
-      cec_cmol = c(14, 10, 8), bs_pct = c(35, 30, 30)), list(parent_material = "sandstone")),
+      cec_cmol = c(14, 10, 8), bs_pct = c(35, 30, 30),
+      # v0.9.495 (Hugo, 2026-12-08, audit decision 8, A-D8): biomacrostructured A (p. 104)
+      biogenic_aggregates_pct = c(50, NA, NA), biogenic_aggregate_size = c("macro", NA, NA)),
+      list(parent_material = "sandstone")),
     rendosols = mk(list(
       designation = c("Aca", "Rca"), top_cm = c(0, 25), bottom_cm = c(25, 60),
       oc_pct = c(4, NA), caco3_pct = c(30, NA), clay_pct = c(30, NA), ph_h2o = c(8.1, NA)),
@@ -921,11 +944,15 @@ make_rp2008_example <- function(reference = c(
     chernosols_typiques = mk(list(
       designation = c("Ach", "Sh", "Ck"), top_cm = c(0, 50, 90), bottom_cm = c(50, 90, 140),
       oc_pct = c(3.5, 1, 0.3), clay_pct = c(30, 32, 28), bs_pct = c(90, 92, 100), cec_cmol = c(30, 26, 20),
+      # v0.9.495 (audit A6): the Ach and the Sh not calcareous, recorded
+      caco3_pct = c(0, 0, 15), effervescence_class = c("none", "none", "strong"),
       ph_h2o = c(7.0, 7.3, 8.1), munsell_hue_moist = "10YR", munsell_value_moist = c(2, 3, 5),
       munsell_chroma_moist = c(1, 2, 3)), list(country = "BG")),
     chernosols_melanoluviques = mk(list(
       designation = c("Ach", "BTh", "Ck"), top_cm = c(0, 45, 110), bottom_cm = c(45, 110, 160),
       oc_pct = c(3, 0.8, 0.3), clay_pct = c(25, 45, 30), bs_pct = c(82, 85, 100), cec_cmol = c(28, 30, 20),
+      # v0.9.495 (audit A6): the Ach and the BTh not calcareous, recorded
+      caco3_pct = c(0, 0, 12), effervescence_class = c("none", "none", "strong"),
       ph_h2o = c(6.6, 6.8, 8.0), clay_films_amount = c("none", "many", "none"),
       munsell_hue_moist = "10YR", munsell_value_moist = c(2, 3, 5), munsell_chroma_moist = c(1, 2, 3)),
       list(country = "BG")),
@@ -985,7 +1012,9 @@ make_rp2008_example <- function(reference = c(
                                bs_pct = c(85, 88, 90, NA), ph_h2o = c(7.0, 7.2, 7.4, NA)),
     grisols_eluviques = gri(c("Aso", "Eh", "BTh", "BT", "C")),
     grisols_degrades = gri(c("Aso", "Eh", "BThd", "BT", "C")),
-    grisols_hapliques = gri(c("Aso", "BThd", "BT", "C"), top = c(0, 25, 80, 120), bot = c(25, 80, 120, 160),
+    # v0.9.495 (Hugo, 2026-12-08, audit decision 8, A-D8): the BTh starts
+    # between 30 and 50 cm (p. 193), now tested; it started at 25
+    grisols_hapliques = gri(c("Aso", "BThd", "BT", "C"), top = c(0, 30, 80, 120), bot = c(30, 80, 120, 160),
                             clay_pct = c(24, 28, 30, 24), oc_pct = c(3.5, 0.9, 0.4, 0.2), bs_pct = c(70, 80, 85, 90)),
     gypsosols_hapliques = gyp(c("Ys", "Cy", "My"), c(0, 35, 80), c(35, 80, 120),
                               caso4_pct = c(60, 20, 15), caco3_pct = c(8, 10, 12)),
@@ -1069,11 +1098,17 @@ make_rp2008_example <- function(reference = c(
                               clay_pct = c(8, 7, 9, 32, 30), oc_pct = c(2.5, 0.6, 0.4, 0.3, 0.2),
                               redoximorphic_features_pct = c(NA, NA, 15, 20, 10),
                               boundary_distinctness = c("clear", "clear", "abrupt", "gradual", NA),
+                              # v0.9.495 (Hugo, 2026-12-08, audit A unmeasured): the
+                              # contact is subhorizontal (p. 259), now tested
+                              boundary_topography = c(NA, NA, "smooth", NA, NA),
                               site = list(lat = 46.5, lon = 3.5, parent_material = "sands over sandy clay")),
     planosols_structuraux = plano(c("LE", "Eg", "Fem", "C"), c(0, 25, 45, 60), c(25, 45, 60, 110), clay_pct = c(18, 19, 22, 24),
                                   oc_pct = c(1.4, 0.5, 0.3, 0.2), redoximorphic_features_pct = c(NA, 25, NA, NA),
                                   cementation_class = c(NA, NA, "indurated", NA),
                                   boundary_distinctness = c("clear", "abrupt", "abrupt", NA),
+                                  # v0.9.495 (Hugo, 2026-12-08, audit A unmeasured): a
+                                  # subhorizontal contact (p. 259), now tested
+                                  boundary_topography = c(NA, "smooth", "smooth", NA),
                                   site = list(lat = 43.6, lon = 1.2, koppen_climate = "Cfa", land_use = "cropland",
                                               parent_material = "old alluvium (boulbenes)")),
     podzosols_ocriques = podz(c("OF", "OH", "A", "BPs", "C"), c(0, 3, 6, 10, 50), c(3, 6, 10, 50, 90),

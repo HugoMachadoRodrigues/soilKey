@@ -77,8 +77,9 @@ groups:
       name_native: Sols ferrallitiques lessivés
       tests:
         all_of:
-          - textural_b_leached_cpcs: {}
-      notes: "A textural B, as the leached soils of VII/12."
+          - textural_b_leached_cpcs: {ferrallitic: true}
+      # v0.9.495 (Hugo, 2026-12-08, audit B2, decision 9)
+      notes: "A clay index of 1.4 or more and clay films recorded in any amount, few included (the coatings 'très rares', p. 70); films recorded as none give X/33."
     - code: "X/33"
       name: Sols ferrallitiques fortement désaturés appauvris
       name_native: Sols ferrallitiques fortement désaturés appauvris

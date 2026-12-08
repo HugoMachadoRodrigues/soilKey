@@ -89,10 +89,14 @@
 
 # A comparison with the tolerance of p. 64 as an answer: pass TRUE,
 # imperfect TRUE flagged, fail FALSE, NA when the value is missing.
-.rp_tol <- function(value, threshold, direction, tol = 0, what, attr) {
+.rp_tol <- function(value, threshold, direction, tol = 0, what, attr, strict = FALSE) {
   w <- within_tolerance(value, threshold, direction, tol)
   if (is.na(w)) return(.rp_r(NA, missing = attr, note = sprintf("%s not recorded", what)))
-  op <- if (direction == "min") ">=" else "<="
+  # v0.9.495 (Hugo, 2026-12-08, audit A unmeasured): a strict limit of the
+  # text ("> 12 %", "< 3,5") is not met at the limit itself: within the
+  # tolerance when there is one, else a fail
+  if (isTRUE(strict) && w == "pass" && isTRUE(value == threshold)) w <- if (tol > 0) "imperfect" else "fail"
+  op <- if (direction == "min") (if (isTRUE(strict)) ">" else ">=") else (if (isTRUE(strict)) "<" else "<=")
   .rp_r(w != "fail", imperfect = w == "imperfect",
         note = sprintf("%s %s (%s %s%s)%s", what, format(signif(value, 4)), op, format(threshold),
                        if (tol > 0) sprintf(" +/- %s", format(tol)) else "",
@@ -672,8 +676,12 @@
   d <- .rp_num(x, i, "water_saturation_days")
   dr <- .rp_site_txt(x, "drainage_class")
   gw <- suppressWarnings(as.numeric(.rp_site(x, "groundwater_depth_cm")))
+  # v0.9.495 (Hugo, 2026-12-08, audit C5, decision 14): a perched water
+  # table recorded at the site is a sign of water excess (p. 21)
+  gk <- .rp_site_txt(x, "groundwater_kind")
   isTRUE(rx$mottles) || isTRUE(grepl("^(pos|\\+|yes|true)", ct)) || isTRUE(d > 30) ||
-    isTRUE(grepl("poor|imperfect|mal drenado", dr)) || (!is.na(gw) && !is.na(x$bot[i]) && gw <= x$bot[i])
+    isTRUE(grepl("poor|imperfect|mal drenado", dr)) || (!is.na(gw) && !is.na(x$bot[i]) && gw <= x$bot[i]) ||
+    isTRUE(grepl("perched", gk))
 }
 
 #' A reduced matrix (G, p. 22, 280): moist colour of a gley hue (GY, G, BG,
@@ -691,7 +699,14 @@
     if (is.na(v) || (is.na(c) && !neutral)) {
       if (.rp_wet_sign(x, i)) return(.rp_r(NA, missing = col$missing, tag = col$tag,
                                            note = "a sign of water excess; the colour of the matrix is not recorded"))
-      return(.rp_r(FALSE, note = "no colour of the matrix and no sign of water excess recorded"))
+      # v0.9.495 (Hugo, 2026-12-08, audit C5, decision 14): a colour not
+      # recorded is undecided, not a matrix that is not reduced (FALSE up to
+      # 0.9.494); only a site recorded as well drained rules G out
+      dr <- .rp_site_txt(x, "drainage_class")
+      if (isTRUE(grepl("^(well|somewhat excessive|excessive|bien)", dr)))
+        return(.rp_r(FALSE, note = sprintf("no colour of the matrix recorded; the site is %s", dr)))
+      return(.rp_r(NA, missing = col$missing, tag = col$tag,
+                   note = "the colour of the matrix is not recorded (reduced colours, p. 21)"))
     }
     txt <- .rp_colour_text(col)
     if (v < 4 && !.rp_gley_hue(col))
@@ -726,8 +741,21 @@
 # No EC: the field signs of salts (halite, a salt crust, a salinised site)
 # leave it undecided; none recorded, no salic horizon.
 .rp_salic <- function(x, i) {
-  ec <- .rp_num(x, i, "ec_max_dS_m")
-  if (is.na(ec)) ec <- .rp_num(x, i, "ec_dS_m")
+  # v0.9.495 (Hugo, 2026-12-08, audit A2): ec_max_dS_m is an upper bound of
+  # the paste EC (ISIS: EC 1:2.5 x 12.5); it was read as the EC, so a bound
+  # of 15 or more made a salic horizon. The measured ec_dS_m decides; the
+  # bound only rules a layer out (under 8, or under 15 in the neutral
+  # series), as the FAO and USDA readers do (p. 24, pp. 294-296).
+  ec <- .rp_num(x, i, "ec_dS_m")
+  em <- .rp_num(x, i, "ec_max_dS_m")
+  if (is.na(ec) && !is.na(em)) {
+    ph <- .rp_num(x, i, "ph_h2o")
+    if (em < 8) return(.rp_r(FALSE, note = sprintf("EC at most %s dS/m (an upper bound, under 8)", format(em))))
+    if (em < 15 && isTRUE(ph <= 8.5))
+      return(.rp_r(FALSE, note = sprintf("EC at most %s dS/m with pH %s (neutral series, under 15)", format(em), format(ph))))
+    return(.rp_r(NA, missing = "ec_dS_m",
+                 note = sprintf("EC at most %s dS/m: an upper bound cannot prove a salic horizon; the paste EC is not recorded", format(em))))
+  }
   if (is.na(ec)) {
     sign <- isTRUE(.rp_num(x, i, "halite_visible_pct") > 0) || !is.na(.rp_txt(x, i, "salt_crust_pattern")) ||
       isTRUE(.rp_site_lgl(x, "salinised"))
@@ -759,6 +787,12 @@
   degraded <- isTRUE(grepl("column|prism|coarse", paste(st$type, st$size, st$secondary))) ||
     (isTRUE(grepl("massive", st$type)) && (isTRUE(na_c >= 1) || (is.na(na_c) && isTRUE(esp >= 15))))
   nb <- .rp_na_bases(x, i)
+  # v0.9.495 (Hugo, 2026-12-08, audit A-D5, C6): a structure not recorded is
+  # undecided, not absent: with Na 15 % or more of the bases and no salic
+  # horizon the sodic horizon is undecided (p. 24; readings line 123).
+  if (!degraded && is.na(st$type) && isTRUE(nb$value >= 15) && !isTRUE(.rp_salic(x, i)$passed))
+    return(.rp_r(NA, missing = "structure_type", tag = nb$tag,
+                 note = sprintf("Na %s %% of the bases; the structure is not recorded", format(round(nb$value, 1)))))
   if (!degraded) return(.rp_r(FALSE, note = if (is.na(st$type)) "no degraded structure recorded" else sprintf("structure %s: not degraded", st$type)))
   sal <- .rp_salic(x, i)
   if (isTRUE(sal$passed)) return(.rp_r(FALSE, note = "salts over the salic threshold: a salic, not a sodic horizon"))

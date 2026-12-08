@@ -376,7 +376,9 @@
   if (!.rp_is_mineral(x, i)) return(.rp_r(FALSE))
   cw <- .rp_coarse_wt(x, i, 60)
   if (isFALSE(cw$passed)) return(.rp_r(FALSE))
-  th <- .rp_tol(x$thick[i], 10, "min", .RP_TOL$d10, "thickness (cm)", "bottom_cm")
+  # v0.9.495 (Hugo, 2026-12-08, audit A unmeasured): more than 10 cm thick
+  # (p. 24), strict
+  th <- .rp_tol(x$thick[i], 10, "min", .RP_TOL$d10, "thickness (cm)", "bottom_cm", strict = TRUE)
   ps <- .rp_pedogenic_sign(x, i)
   r <- .rp_all(cw, th, .rp_r(ps, missing = c("oc_pct", "structure_type"),
                              note = if (isTRUE(ps)) "with a pedogenic sign" else character(0)))
@@ -441,7 +443,8 @@
   jar <- .rp_lgl(x, i, "jarosite_present")
   st <- .rp_num(x, i, "s_total_pct")
   if (!isTRUE(jar) && !isTRUE(ph < 4) && !isTRUE(st > 0.75)) return(.rp_r(FALSE))
-  p <- .rp_tol(ph, 3.5, "max", .RP_TOL$ph, "pH in water (1:1, p. 25)", "ph_h2o")
+  # v0.9.495 (Hugo, 2026-12-08, audit A unmeasured): pH < 3,5 (p. 25), strict
+  p <- .rp_tol(ph, 3.5, "max", .RP_TOL$ph, "pH in water (1:1, p. 25)", "ph_h2o", strict = TRUE)
   if (!is.na(ph)) p$note <- c(p$note, "the pH as recorded; the book reads it 1:1 (Q12)")
   s <- .rp_any(.rp_r(if (is.na(jar)) NA else jar, missing = "jarosite_present", note = if (isTRUE(jar)) "jarosite"),
                .rp_r(if (is.na(st)) NA else st > 0.75, missing = "s_total_pct", note = if (!is.na(st)) sprintf("total S %s %%", format(st))))
@@ -549,10 +552,15 @@
   pv <- .rp_prev(x, i)
   under_ym <- !is.na(pv) && isTRUE(.rp_indurated(x, pv)) && isTRUE(.rp_num(x, pv, "caso4_pct") >= 15)
   near <- isTRUE(top <= 10 + .RP_TOL$d10) || under_ym
-  if (near && gy >= 25 && !isTRUE(cc >= 20))
+  # v0.9.495 (Hugo, 2026-12-08, audit A10): Ys needs CaCO3 under 20 % (p.
+  # 197), Yp under 40 % (p. 198); CaCO3 not recorded passed both, so the
+  # kind was decided on no data. It now leaves the kind undecided.
+  if (near && gy >= 25 && isTRUE(cc < 20))
     return(.rp_r(TRUE, code = "Ys", note = sprintf("gypsum %s %% from near the surface", format(gy))))
-  if (!near && !isTRUE(cc >= 40)) return(.rp_r(TRUE, code = "Yp", note = sprintf("gypsum %s %% at depth", format(gy))))
-  .rp_r(TRUE, code = "Y", variants = c("Ys", "Yp"), note = sprintf("gypsum %s %%: the kind of Y is undecided", format(gy)))
+  if (!near && isTRUE(cc < 40)) return(.rp_r(TRUE, code = "Yp", note = sprintf("gypsum %s %% at depth", format(gy))))
+  .rp_r(TRUE, code = "Y", variants = if (is.na(cc)) c(if (near && gy >= 25) "Ys", if (!near) "Yp", "Y") else character(0),
+        note = sprintf("gypsum %s %%: the kind of Y is undecided%s", format(gy),
+                       if (is.na(cc)) " (CaCO3 not recorded: under 20 % for Ys, 40 % for Yp, pp. 197-198)" else ""))
 }
 
 # OXm, OXc (pp. 152-154, intertropical): a continuous accumulation of metal
@@ -675,6 +683,11 @@
                 note = sprintf("the biological structure not recorded: soilKey's chernic() %s",
                                if (is.na(w)) "undecided" else if (w) "stands in (yes)" else "stands in (no)"))
   }
+  # v0.9.495 (Hugo, 2026-12-08, audit A14): under cultivation the LAch may
+  # have lost its biological structure (pp. 12, 126; agricompacte, p. 128):
+  # in a ploughed layer the structure is not required.
+  if (!isTRUE(st$passed) && isTRUE(.rp_ploughed(x, i, .rp_is_first(x, i))$passed))
+    st <- .rp_r(TRUE, note = "a ploughed layer: the biological structure is not required (LAch, pp. 12, 126, 128)")
   .rp_all(g, cv, oc, lb, gd, carb, ph, st)
 }
 
@@ -696,7 +709,9 @@
   cv <- .rp_r(gen, missing = col$missing, tag = col$tag,
               note = sprintf("%s: the list of p. 13 holds, the grisols of p. 193 %s", .rp_colour_text(col),
                              if (isTRUE(gri)) "holds" else "fails"))
-  oc <- .rp_tol(.rp_num(x, i, "oc_pct"), 1.2, "min", 0, "organic carbon (%)", "oc_pct")
+  # v0.9.495 (Hugo, 2026-12-08, audit A unmeasured): carbon > 12 g/kg (p.
+  # 13), strict
+  oc <- .rp_tol(.rp_num(x, i, "oc_pct"), 1.2, "min", 0, "organic carbon (%)", "oc_pct", strict = TRUE)
   if (isFALSE(oc$passed)) return(oc)
   # good aeration (p. 13): no functional redox features and no reduced matrix
   if (isTRUE(.rp_redox(x, i)$functional) || isTRUE(.rp_reduced(x, i)$passed))
@@ -995,6 +1010,16 @@
     if (isFALSE(hue)) return(.rp_r(FALSE, note = sprintf("%s: yellower than 7.5YR", .rp_colour_text(col))))
     ox <- function(j) { a <- .rp_num(x, j, "al_ox_pct"); f <- .rp_num(x, j, "fe_ox_pct")
                         if (is.na(a) || is.na(f)) NA_real_ else a + f / 2 }
+    # v0.9.495 (Hugo, 2026-12-08, audit decision 8, A-D8): in a run of
+    # stacked BP (BPh over BPs) a lower BP is compared with the A or E above
+    # the run, not with the BP over it (p. 267)
+    up <- pv
+    while (!is.na(up) && isTRUE(.rp_bp_raw(x, up)$passed)) {
+      nu <- .rp_prev(x, up)
+      if (is.na(nu)) break
+      up <- nu
+    }
+    if (!identical(up, pv)) pv <- up
     oi <- ox(i); oa <- ox(pv)
     cf <- .clay_films_class(.kidpr_v(x, i, "clay_films_amount"))
     if (is.na(oi) && isTRUE(cf >= 3L)) return(.rp_r(FALSE, note = "clay coatings common or many: an illuvial clay, not a podzolic B"))
@@ -1231,11 +1256,13 @@
                            if (is.na(col$chroma)) NA else col$chroma >= 2 && col$chroma <= 8),
                 missing = col$missing, tag = col$tag, note = .rp_colour_text(col))
   if (isFALSE(colr$passed)) return(colr)
-  cl <- .rp_tol(.rp_clay(x, i), 12, "min", 0, "clay (%)", "clay_pct")
+  # v0.9.495 (Hugo, 2026-12-08, audit A unmeasured): clay > 12 % and CEC
+  # < 16 cmol+/kg, both strict (pp. 150-151)
+  cl <- .rp_tol(.rp_clay(x, i), 12, "min", 0, "clay (%)", "clay_pct", strict = TRUE)
   if (isFALSE(cl$passed)) return(cl)
   cc <- .rp_cec_clay(x, i)
   cec <- if (!is.na(cc)) .rp_r(cc >= 5 && cc <= 16, note = sprintf("CEC %s cmol+/kg of clay", format(round(cc, 1))))
-         else .rp_tol(.rp_num(x, i, "cec_cmol"), 16, "max", .RP_TOL$cec, "CEC per kg of soil", "cec_cmol")
+         else .rp_tol(.rp_num(x, i, "cec_cmol"), 16, "max", .RP_TOL$cec, "CEC per kg of soil", "cec_cmol", strict = TRUE)
   if (isFALSE(cec$passed)) return(cec)
   ph <- .rp_between(.rp_num(x, i, "ph_h2o"), 3.5, 7, .RP_TOL$ph, "pH in water", "ph_h2o")
   if (isFALSE(ph$passed)) return(ph)
@@ -1280,9 +1307,16 @@
   if (!.rp_is_mineral(x, i)) return(.rp_r(FALSE))
   vc <- .munsell_notations(.kidpr_v(x, i, "variegated_colors"))
   pl <- .rp_num(x, i, "plinthite_pct")
-  r <- if (nrow(vc) >= 2L) .rp_r(TRUE, note = sprintf("variegated in %d colours", nrow(vc)))
+  # v0.9.495 (Hugo, 2026-12-08, audit decision 7, A-D7): variegated
+  # colours make an RT only with a colour of 5YR or redder and no gley
+  # matrix (p. 152; a grey and ochre mottling is the Sg of p. 172)
+  red <- if (nrow(vc)) any(vapply(seq_len(nrow(vc)), function(k)
+                              isTRUE(.rp_hue_pos(list(family = vc$family[k], number = vc$number[k])) <= 15 + 1e-9), NA)) else FALSE
+  mc <- .rp_colour(x, i)
+  gley <- .rp_gley_hue(mc) || isTRUE(mc$family == "N")
+  r <- if (nrow(vc) >= 2L && red && !gley) .rp_r(TRUE, note = sprintf("variegated in %d colours, one 5YR or redder", nrow(vc)))
        else if (isTRUE(pl >= 15)) .rp_stand_in(x, i, "plinthic", "the reticulate pattern")
-       else .rp_r(FALSE)
+       else .rp_r(FALSE, note = if (nrow(vc) >= 2L) "variegated, but no colour 5YR or redder, or a gley matrix (p. 152)")
   if (isFALSE(r$passed)) return(r)
   .rp_all(r, .rp_tropical(x))
 }
@@ -1437,7 +1471,11 @@
   ca <- .rp_calcareous(x, i); if (isFALSE(ca$passed)) return(ca)
   nx <- .rp_next(x, i)
   cc <- .rp_num(x, i, "caco3_pct"); cb <- if (is.na(nx)) NA else .rp_num(x, nx, "caco3_pct")
-  less <- .rp_r(if (is.na(cc) || is.na(cb)) TRUE else cc < cb,
+  # v0.9.495 (Hugo, 2026-12-08, audit A unmeasured): less CaCO3 than the
+  # layer below (p. 15); a CaCO3 not recorded leaves it undecided (it read
+  # TRUE). With no layer below described the test stays open as before.
+  less <- .rp_r(if (is.na(nx)) TRUE else if (is.na(cc) || is.na(cb)) NA else cc < cb,
+                missing = "caco3_pct",
                 note = if (!is.na(cc) && !is.na(cb)) sprintf("CaCO3 %s %% against %s %% below", format(cc), format(cb)))
   if (isFALSE(less$passed)) return(less)
   b <- .rp_bs(x, i)

@@ -103,7 +103,10 @@
     d_enr <- .cpcs_any(c(pass(argic), pass(natric_horizon), pass(ferralic), pass(nitic_horizon)))
     if (isTRUE(pass(spodic))) d_enr <- TRUE
     if (any(undes)) {
-      d_any <- .cpcs_or(d_enr, pass(cambic))
+      # v0.9.495 (Hugo, 2026-12-08, audit C7, decision 15): andic material
+      # is read before the cambic(), which fails on it (the (B) of the
+      # andosols, class II)
+      d_any <- .cpcs_or(d_enr, if (isTRUE(pass(andic_properties))) TRUE else pass(cambic))
       out$b_any <- pick3(b_any_des, d_any)
       # an albic layer is an A2 only over a mineral layer that is not albic
       cl <- tryCatch(test_claric_munsell(x$h), error = function(e) NULL)
@@ -281,7 +284,16 @@
 .cpcs_b_rows <- function(x) {
   rows <- x$ord[!(x$organic[x$ord] %in% TRUE)]
   b <- rows[x$role[rows] %in% "B" & !(x$des$buried[rows] %in% TRUE)]
-  if (length(b)) return(b)
+  # v0.9.495 (Hugo, 2026-12-08, audit C7, decision 15): a row with no
+  # designation between the designated B rows (or between the last A and
+  # the first designated B) is read with them, row by row
+  if (length(b)) {
+    blank <- rows[is.na(x$role[rows]) & !x$rock[rows] & !(x$des$buried[rows] %in% TRUE)]
+    lo <- max(match(b, rows)); a <- .cpcs_a_rows(x)
+    hi <- if (length(a)) max(match(a, rows)) else 0L
+    blank <- blank[match(blank, rows) > hi & match(blank, rows) < lo]
+    return(rows[rows %in% c(b, blank)])
+  }
   # no designated B: the undesignated rows below the A
   a <- .cpcs_a_rows(x)
   rest <- rows[!(rows %in% a) & !x$rock[rows] & (is.na(x$role[rows]) | x$role[rows] %in% "other")]

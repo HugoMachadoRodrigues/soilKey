@@ -392,7 +392,10 @@ test_that("the review of 0.9.353: the dysmoder needs a continuous OH (Hugo, 2026
   # another notation, the cover not recorded: dysmoder or eumoder
   h <- .hf(.hf_P(c("Oi", "Oe", "Oa", "A", "Bw"), sys = NA, th = c(2, 2, 2, 15, 40), o_zoogenic = c(NA, "zo", "zo", NA, NA),
                  biogenic_aggregates_pct = c(NA, NA, NA, 10, NA), oc_pct = c(40, 35, 30, 3, 0.8), clay_pct = c(NA, NA, NA, 15, 18)))
-  expect_setequal(h$candidates, c("dysmoder", "eumoder"))
+  # v0.9.495 (Hugo, 2026-12-08, audit C5, decision 14): the colour of the
+  # A is not recorded, so its G (a wet epipedon) is undecided: hydromoder
+  # joins the candidates
+  expect_setequal(h$candidates, c("dysmoder", "eumoder", "hydromoder"))
 })
 
 test_that("the review of 0.9.353: forms without fine earth, the eumull note", {

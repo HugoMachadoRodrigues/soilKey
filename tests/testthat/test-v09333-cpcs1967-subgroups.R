@@ -491,7 +491,9 @@ test_that("class X", {
                munsell_value_moist = c(3, 6, 4, 4), munsell_chroma_moist = c(2, 1, 8, 8), munsell_value_dry = c(4, 7, 5, 5),
                munsell_chroma_dry = c(2, 1, 8, 8)), "X/362")
   .hit(w(le, ind), "X/363"); .hit(w(le, hyd), "X/364")
-  a3 <- .with_h(le, clay_films_amount = c(NA, "few", "few", "few"))
+  # v0.9.495 (Hugo, 2026-12-08, audit B2, decision 9): films in any amount
+  # make X/36 (p. 70); X/33 is now the profile with films recorded as none
+  a3 <- .with_h(le, clay_films_amount = c(NA, "none", "none", "none"))
   .hit(a3, "X/331"); .hit(w(a3, yel), "X/332"); .hit(w(a3, ind), "X/333"); .hit(w(a3, hyd), "X/334"); .hit(w(a3, rem), "X/335")
   m3 <- .with_h(x3, layer_origin = c("colluvium", NA, NA, NA))
   .hit(m3, "X/341"); .hit(w(m3, yel), "X/342"); .hit(w(m3, hyd), "X/343"); .hit(w(m3, raj), "X/344")

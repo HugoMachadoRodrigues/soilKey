@@ -190,9 +190,13 @@ deep_hydromorphy_cpcs <- function(pedon) {
   # none above the B (Hugo, 2026-11-01)
   b <- .cpcs_b_rows(x); b <- b[!is.na(x$dtop[b])]
   hyd <- .cpcs_hydromorphic_rows(x)
-  # the podzolic B: the B rows above the first hydromorphic B row (a Bg of
-  # pseudogley under the B, pp. 51-52, belongs below it)
-  hb <- b[hyd[b] %in% TRUE]
+  # the podzolic B: the B rows above the first Bg row (a Bg of pseudogley
+  # under the B, pp. 51-52, belongs below it).
+  # v0.9.495 (Hugo, 2026-12-08, audit B4): "le B peut comporter egalement
+  # des signes d'hydromorphie" (p. 51): a B with mottles stays in the
+  # podzolic B; only a B written g, or a reduced one, starts the deep
+  # hydromorphy (any sign did up to 0.9.494)
+  hb <- b[x$des$g[b] %in% TRUE | .cpcs_reduced_rows(x)[b] %in% TRUE]
   if (length(hb)) b <- b[x$dtop[b] < min(x$dtop[hb])]
   if (!length(b)) return(.cpcs_sub_result("deep_hydromorphy_cpcs", FALSE, x, where = "VIII, pp. 50-52"))
   base <- max(ifelse(is.na(x$dbot[b]), x$dtop[b], x$dbot[b]))
@@ -588,7 +592,8 @@ b_colour_cpcs <- function(pedon, kind) {
     ochre = if (!length(b)) FALSE else .cpcs_any(ifelse(hc$neu, FALSE, ifelse(is.na(hc$hn) | is.na(hc$cr), NA,
                                                      hc$hn >= 15 & hc$hn <= 20 & hc$cr >= 6))[b]),
     NA)
-  .cpcs_sub_result("b_colour_cpcs", p, x, list(kind = kind), "subgroups, pp. 41-70")
+  .cpcs_sub_result("b_colour_cpcs", p, x, list(kind = kind), "subgroups, pp. 41-70",
+                   missing = c("munsell_hue_moist", "munsell_chroma_moist"))
 }
 
 #' @rdname cpcs1967_subgroups
@@ -1121,6 +1126,14 @@ solonchak_solonetz_cpcs <- function(pedon, kind) {
       base <- max(ifelse(is.na(x$dbot[b]), x$dtop[b], x$dbot[b]))
       if (any(s$sign[rows[x$dtop[rows] >= base]]) && !any(s$sign[rows[x$dtop[rows] < base]]))
         notes <- c(notes, "faci\u00e8s hydromorphe: hydromorphic signs only below the (B)")
+    }
+    # v0.9.495 (Hugo, 2026-12-08, audit decision 12, B-D4): the sols bruns
+    # are A (B) C, with no differentiated A2 (pp. 45-46); an A1 A2 (B) C
+    # profile that is not leached stays a sol brun, with this note
+    if (length(.cpcs_e_rows(x))) {
+      a2 <- "an A2 over the (B): the text's sols bruns are A (B) C with no differentiated A2 (pp. 45-46); kept in VII/11, not leached (VII/12)"
+      notes <- c(notes, a2)
+      res$warnings <- c(res$warnings, paste0("Sols bruns (VII/11) with ", a2, "."))
     }
   }
   if (length(notes) && !is.null(res$trace$subgroups[[sg]])) {

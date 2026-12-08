@@ -36,6 +36,12 @@ core: &brun_core
     - no_horizon_within_rp: {codes: [Ach, Aca, And, Alu, Avi, An, Sca, Sal, Snd, Slu, Sp, SV, BP, BT, FS, E, H, V], first_material: true}
     - no_horizon_within_rp: {codes: [Ado, Sdo], first_material: true}
     - no_horizon_within_rp: {codes: [G], depth: 50}
+    # v0.9.495 (Hugo, 2026-12-08, audit decision 8, A-D8): the A is
+    # biomacrostructured, the LA possibly degraded under cultivation (p. 104);
+    # not recorded, undecided
+    - any_of:
+        - no_horizon_within_rp: {codes: [A]}
+        - biomacro_rp: {codes: [A], ploughed_ok: true}
 # an S over 10 cm under O horizons with no A: a brunisol, imperfect (the
 # sequence has no A), not an organosol (p. 240; Hugo's decision 9 on the
 # review of 0.9.349, 2026-11-04)
@@ -46,6 +52,20 @@ no_a: &brun_no_a
     - no_horizon_within_rp: {codes: [A]}
     - thickness_rp: {codes: ["S="], min: 10, open: true}
     - no_horizon_within_rp: {codes: [Ach, Aca, And, Alu, Avi, An, Sca, Sal, Snd, Slu, Sp, SV, BP, BT, FS, E, H, V, Ado, Sdo], first_material: true}
+    - no_horizon_within_rp: {codes: [G], depth: 50}
+# v0.9.495 (Hugo, 2026-12-08, audit decision 1, A-D1; report F2): a BT
+# whose texture contrast with the E stays under the minimum of the
+# neoluvisols (index 1.3 or less, p. 230) is the S of a brunisol with clay
+# coatings of little importance (p. 230): the brunisol luvique, an
+# imperfect attachment (as the CSSC reading). Up to 0.9.494 the solum was
+# attached to no reference.
+luvique: &brun_luvique
+  all_of:
+    - any_of:
+        - sequence_rp: {sequences: ["A-(E)-BT-(C|M|R)"], first_material: true}
+        - sequence_rp: {sequences: ["L-(E)-BT-(C|M|R)"], first_material: true}
+    - luvic_contrast_rp: {level: flat}
+    - no_horizon_within_rp: {codes: [Ach, Aca, And, Alu, Avi, An, Sca, Sal, Snd, Slu, Sp, SV, BP, FS, H, V, Ado, Sdo], first_material: true}
     - no_horizon_within_rp: {codes: [G], depth: 50}
 references:
   - code: "brunisols_eutriques"
@@ -76,6 +96,13 @@ references:
           all_of:
             - *brun_no_a
             - attribute_rp: {attribute: bs, threshold: 50, direction: min, kind: bs, open: true, codes: [S], layers: weighted}
+      - qualifier: "luvique"
+        page: "230"
+        criterion: "a BT under the minimum contrast of the neoluvisols, read as an S with clay coatings (audit decision 1, 2026-12-08)"
+        tests:
+          all_of:
+            - *brun_luvique
+            - attribute_rp: {attribute: bs, threshold: 50, direction: min, kind: bs, open: true, codes: [S, BT], layers: weighted}
   - code: "brunisols_dystriques"
     ger: "brunisols"
     name: "brunisols dystriques"
@@ -104,3 +131,10 @@ references:
           all_of:
             - *brun_no_a
             - attribute_rp: {attribute: bs, threshold: 50, direction: max, kind: bs, open: true, codes: [S], layers: weighted}
+      - qualifier: "luvique"
+        page: "230"
+        criterion: "a BT under the minimum contrast of the neoluvisols, read as an S with clay coatings (audit decision 1, 2026-12-08)"
+        tests:
+          all_of:
+            - *brun_luvique
+            - attribute_rp: {attribute: bs, threshold: 50, direction: max, kind: bs, open: true, codes: [S, BT], layers: weighted}

@@ -24,7 +24,9 @@
 # holorganique has [OF + OH] under 10 cm over R.
 scope: &org_scope
   all_of:
-    - thickness_rp: {codes: [OF, OH, OHta, Aho], min: 10}
+    # v0.9.495 (Hugo, 2026-12-08, audit A13): more than 10 cm (p. 238),
+    # else a lithosol (p. 241)
+    - thickness_rp: {codes: [OF, OH, OHta, Aho], min: 10, open: true}
     - no_horizon_within_rp: {codes: [H]}
     - organic_dominance_rp: {}
 references:

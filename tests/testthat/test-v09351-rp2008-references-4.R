@@ -33,6 +33,14 @@
   if (!is.null(des)) h$designation <- des
   a <- list(...)
   for (k in names(a)) h[[k]] <- rep_len(a[[k]], nrow(h))
+  # v0.9.495 (Hugo, 2026-12-08, audit decision 8, A-D8): the brunisol A
+  # must be biomacrostructured (p. 104), undecided when not recorded; an A
+  # written A in these fixtures is recorded biomacrostructured
+  if (rp && !"biogenic_aggregates_pct" %in% names(h) && "designation" %in% names(h)) {
+    ia <- trimws(sub("^[IVX]+ ?", "", h$designation)) %in% "A"
+    h$biogenic_aggregates_pct <- ifelse(ia, 60, NA_real_)
+    h$biogenic_aggregate_size <- ifelse(ia, "macro", NA_character_)
+  }
   base <- list(id = "t51", country = "FR", lat = 46, koppen_climate = "Cfb")
   if (rp) base$designation_system <- "rp2008"
   PedonRecord$new(site = utils::modifyList(base, site),
@@ -184,10 +192,14 @@ test_that("a value inside a tolerance band attaches imperfectly; a failing twin 
     phaeosols_melanoluviques = list(e(ex("phaeosols_melanoluviques"), 1, bs_pct = 47),
                                     e(ex("phaeosols_melanoluviques"), 1, clay_pct = 34)),
     # the Eg at 55 cm: within the 50 +/- 10 of the typiques; at 65, none
+    # v0.9.495 (Hugo, 2026-12-08, audit A unmeasured): the topography of the
+    # contact is recorded (now tested, p. 259)
     planosols_typiques = list(N(c("Ae", "E", "Eg", "Sg"), c(0, 10, 55, 80), c(10, 55, 80, 130), clay_pct = c(10, 9, 10, 40),
-                                boundary_distinctness = c("clear", "clear", "abrupt", NA)),
+                                boundary_distinctness = c("clear", "clear", "abrupt", NA),
+                                boundary_topography = c(NA, NA, "smooth", NA)),
                               N(c("Ae", "E", "Eg", "Sg"), c(0, 10, 75, 90), c(10, 75, 90, 130), clay_pct = c(10, 9, 10, 40),
-                                boundary_distinctness = c("clear", "clear", "abrupt", NA))),
+                                boundary_distinctness = c("clear", "clear", "abrupt", NA),
+                                boundary_topography = c(NA, NA, "smooth", NA))),
     # the floor at 130 cm: within the 120 +/- 20; at 145, none
     planosols_distaux = list(e(ex("planosols_distaux"), 3:5, top_cm = c(65, 130, 160), bottom_cm = c(130, 160, 190)),
                              e(ex("planosols_distaux"), 3:5, top_cm = c(65, 145, 170), bottom_cm = c(145, 170, 200))),
@@ -228,8 +240,10 @@ test_that("a value inside a tolerance band attaches imperfectly; a failing twin 
   expect_identical(d$degree, "imperfect")
   expect_match(d$imperfect_by, "dystrique", fixed = TRUE)
   expect_identical(d$alt$qualifier, "dystrique")
+  # v0.9.495 (Hugo, 2026-12-08, audit A unmeasured): the contact topography recorded
   r <- .rp51_cl(N(c("LE", "Sg", "C"), c(0, 28, 100), c(28, 100, 130), clay_pct = c(16, 42, 38),
-                  boundary_distinctness = c("abrupt", NA, NA), site = list(land_use = "cropland")))
+                  boundary_distinctness = c("abrupt", NA, NA), boundary_topography = c("smooth", NA, NA),
+                  site = list(land_use = "cropland")))
   expect_identical(r$name, "planosol typique tronqu\u00e9")
   r <- .rp51_deg(.rp51_N(c("OF", "A", "BPh", "C"), c(0, 3, 8, 30), c(3, 8, 30, 80), cementation_class = c(NA, NA, "strongly", NA)),
                  "podzosols_ocriques")
@@ -341,8 +355,11 @@ test_that("the phaeosols: the Aso of 30 cm, the Sh or BTh, the index; against th
 test_that("the planosols: the four characters, the 20 % rule, the floor, the Eg (pp. 259-263; D1-D4)", {
   skip_on_cran()
   N <- .rp51_N
+  # v0.9.495 (Hugo, 2026-12-08, audit A unmeasured): the topography of the
+  # contact is now tested (p. 259, subhorizontal), so the fixture records it
   P <- function(ce, cf, bd = "abrupt", eg = 12, ...) N(c("Ae", "Eg", "Sg", "C"), c(0, eg, 40, 100), c(eg, 40, 100, 140),
-                                                    clay_pct = c(ce, ce, cf, cf - 2), boundary_distinctness = c("clear", bd, NA, NA), ...)
+                                                    clay_pct = c(ce, ce, cf, cf - 2), boundary_distinctness = c("clear", bd, NA, NA),
+                                                    boundary_topography = c(NA, "smooth", NA, NA), ...)
   pt <- function(p) .rp51_deg(p, "planosols_typiques")$degree
   # E under 20 %: more than the double; 18 to 36 is not more
   expect_identical(pt(P(15, 36)), "simple")
@@ -359,8 +376,11 @@ test_that("the planosols: the four characters, the 20 % rule, the floor, the Eg 
   expect_identical(pt(P(15, 40, "diffuse")), "fail")
   expect_identical(pt(P(15, 40, "gradual")), "undecided")
   expect_identical(pt(P(15, 40, NA)), "undecided")
-  # tongues in the floor: not subhorizontal
-  expect_identical(pt(.rp51_edit(P(15, 40), 3, degradation_form = "tongues")), "fail")
+  # tongues in the floor: v0.9.495 (Hugo, 2026-12-08, audit A9): only wide,
+  # deep tongues exclude the contact (p. 259); tongues of no recorded size
+  # leave it undecided, narrow ones pass
+  expect_identical(pt(.rp51_edit(P(15, 40), 3, degradation_form = "tongues")), "undecided")
+  expect_identical(pt(.rp51_edit(P(15, 40), 3, degradation_form = "wide deep tongues")), "fail")
   # [Ae + E + Eg] under 15 cm
   expect_identical(pt(N(c("Ae", "Eg", "Sg"), c(0, 5, 12), c(5, 12, 80), clay_pct = c(10, 10, 40),
                         boundary_distinctness = c(NA, "abrupt", NA))), "fail")
@@ -376,7 +396,8 @@ test_that("the planosols: the four characters, the 20 % rule, the floor, the Eg 
   expect_match(r$candidates$precedence[r$candidates$code == "redoxisols"], "planosols_typiques first", fixed = TRUE)
   # a luvisol degrade with the planosolic characters: the planosol (p. 227)
   ld <- N(c("Ae", "Eg", "BTgd", "C"), c(0, 10, 45, 100), c(10, 45, 100, 140), clay_pct = c(12, 11, 34, 26),
-          boundary_distinctness = c(NA, "abrupt", NA, NA), degradation_form = c(NA, NA, "interdigitations", NA))
+          boundary_distinctness = c(NA, "abrupt", NA, NA), degradation_form = c(NA, NA, "interdigitations", NA),
+          boundary_topography = c(NA, "smooth", NA, NA))
   r <- .rp51_cl(ld)
   expect_identical(r$name, "planosol typique")
   expect_identical(.rp51_deg_of(r, "luvisols_degrades"), "simple")
@@ -462,7 +483,9 @@ test_that("the rankosols: 10 to 35 cm on R, coarse 25 %, no S over 5 cm; the dou
   # coarse elements over 60 %: the peyrosol, and the double of p. 277
   r <- .rp51_cl(N(c("Xc", "R"), c(0, 25), c(25, 60), oc_pct = c(4, NA), coarse_fragments_wt_pct = c(70, NA)))
   expect_identical(r$name, "rankosol-peyrosol")
-  r <- .rp51_cl(N(c("A", "R"), c(0, 25), c(25, 60), oc_pct = c(4, NA), coarse_fragments_wt_pct = c(65, NA)))
+  # v0.9.495 (Hugo, 2026-12-08, audit A8): the A not carbonated (p. 276),
+  # read from its acid pH
+  r <- .rp51_cl(N(c("A", "R"), c(0, 25), c(25, 60), oc_pct = c(4, NA), coarse_fragments_wt_pct = c(65, NA), ph_h2o = c(5, NA)))
   expect_identical(r$name, "rankosol-peyrosol")
 })
 
@@ -618,7 +641,11 @@ test_that("decision 1: a prismatic over-structure alone over an Sp is no SV (pp.
   d <- function(...) .rp51_N(NULL, c(0, 15, 75), c(15, 75, 130), rp = FALSE, site = M, designation = c("A", "Bw", "C"),
                              clay_pct = c(48, 56, 52), oc_pct = c(3.5, NA, NA), ph_h2o = c(6.6, 7, NA), caco3_pct = c(NA, 0, 12),
                              structure_type = c("subangular blocky", "angular blocky", "massive"),
-                             structure_type_secondary = c(NA, "prismatic", NA), ...)
+                             structure_type_secondary = c(NA, "prismatic", NA),
+                             # v0.9.495 (Hugo, 2026-12-08, audit C5, decision 14):
+                             # an oxidised colour recorded (else G undecided)
+                             munsell_hue_moist = "10YR", munsell_value_moist = c(3, 5, 6),
+                             munsell_chroma_moist = c(2, 4, 4), ...)
   r <- .rp51_cl(d())
   expect_identical(r$trace$horizons$code[2], "Sp")
   expect_identical(r$name, "p\u00e9losol typique")

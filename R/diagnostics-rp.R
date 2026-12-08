@@ -267,6 +267,9 @@
 .RP_KINDS <- list(H = c("Hf", "Hm", "Hs"), O = c("OL", "OF", "OH", "OHta"))
 .rp_kinds_open <- function(fr, k) {
   cd <- fr$code[k]
+  # v0.9.495 (Hugo, 2026-12-08, audit A10): a Y whose CaCO3 is not recorded
+  # may be the Ys or the Yp its data leave open (pp. 197-198)
+  if (identical(cd, "Y")) return(as.character(unlist(fr$variants[[k]] %||% character(0))))
   if (is.na(cd) || !cd %in% names(.RP_KINDS)) return(character(0))
   v <- as.character(unlist(fr$variants[[k]] %||% character(0)))
   if (length(v)) return(v)
@@ -459,6 +462,14 @@
       passed[k] <- !is.na(code[k])
     }
   }
+  # v0.9.495 (Hugo, 2026-12-08, audit A10): a Y whose kind its CaCO3 leaves
+  # open (pp. 197-198) is undecided between those kinds in the sequences
+  cand <- fr$candidates
+  yo <- which(code %in% "Y" & lengths(fr$variants %||% vector("list", nrow(fr))) > 0L)
+  for (k in yo) {
+    cand[[k]] <- as.character(unlist(fr$variants[[k]]))
+    code[k] <- NA_character_; passed[k] <- NA
+  }
   data.frame(horizon_idx = fr$horizon_idx, top_cm = .rp_tops(fr), bottom_cm = .rp_bots(fr),
              designation = fr$designation, code = .rp_token(code), passed = passed,
              transitional = fr$transitional %in% TRUE,
@@ -466,7 +477,7 @@
   tab$features <- lapply(fr$features, function(f) gsub("[^a-z]", "", f[nzchar(gsub("[^a-z]", "", f))]))
   tab$features_na <- lapply(fr$features_na %||% rep(list(character(0)), nrow(fr)),
                             function(f) gsub("[^a-z]", "", f[nzchar(gsub("[^a-z]", "", f))]))
-  tab$candidates <- lapply(fr$candidates, function(cc) {
+  tab$candidates <- lapply(cand, function(cc) {
     cc <- as.character(cc)
     unique(ifelse(is.na(cc) | !nzchar(cc), "", .rp_token(cc)))
   })
@@ -799,16 +810,38 @@ thickness_ratio_rp <- function(pedon, numerator, denominator, min = NULL, max = 
 #' first layer of the set with `position = "first"`. `kind` names the
 #' tolerance of p. 64 (bs, ph, cec, organic_carbon; "none" strict). No layer
 #' of the set: FALSE (undecided when an undecided layer could be one).
+#' `cover`: codes allowed over the set from the surface (an epivitric Avi,
+#' p. 82); the window of `within` (and `from`) then starts at the top of the
+#' set when the cover above it is no thicker than `cover_max`.
 #' @noRd
 attribute_rp <- function(pedon, attribute, threshold, direction = c("min", "max"), kind = "none",
                          open = FALSE, codes = NULL, within = NULL, from = NULL, window = "none",
-                         layers = c("all", "any", "weighted"), position = c("all", "first")) {
+                         layers = c("all", "any", "weighted"), position = c("all", "first"),
+                         cover = NULL, cover_max = NULL) {
   direction <- match.arg(direction); layers <- match.arg(layers); position <- match.arg(position)
   fr <- .rp_frame(pedon)
   if (!nrow(fr)) return(.rp_answer(NA, missing = "horizons"))
   x <- .rp_view(pedon)
   m <- if (is.null(codes)) ifelse(.rp_mineral_rows(fr), TRUE, FALSE)
        else .rp_members(fr, codes, strict_pos = .rp_strict_positive())
+  # v0.9.495 (Hugo, 2026-12-08, audit A4): the S/CEC of the silandosols
+  # eutriques is read over 30 cm of the And and Snd (p. 81); under an
+  # epivitric Avi cover (p. 82) the window started at the surface, so 35 cm
+  # of Avi left no And in it and the eutric test failed. The window now
+  # starts at the top of the set under such a cover.
+  if (!is.null(cover) && !is.null(codes)) {
+    top0 <- .rp_tops(fr)
+    first <- which(m %in% TRUE & !is.na(top0))
+    if (length(first)) {
+      t1 <- min(top0[first])
+      above <- which(!is.na(top0) & top0 < t1)
+      cv <- .rp_members(fr, unlist(cover), strict_pos = .rp_strict_positive())
+      if (t1 > 0 && length(above) && all(cv[above] %in% TRUE) && (is.null(cover_max) || t1 <= cover_max)) {
+        if (!is.null(within)) within <- within + t1
+        from <- (from %||% 0) + t1
+      }
+    }
+  }
   win <- .rp_in_window(fr, within, from, window, layers)$ok
   m <- ifelse(win %in% TRUE, m, FALSE)
   top <- .rp_tops(fr)
@@ -1006,12 +1039,12 @@ carbonate_reserve_rp <- function(pedon) {
 
 #' A permafrost layer within a depth (RP 2008)
 #'
-#' TRUE from a layer P or a frozen designation (-*), ice in a layer
-#' (ice_pct, ice_form), permafrost_temp_C at or under 0 within `depth` cm
-#' (200 +/- 30), or site$frost_regime permafrost; FALSE when the site records
-#' another frost regime, a soil temperature regime warmer than cryic, a
-#' Koppen climate outside the polar and subarctic ones, or a latitude under
-#' 50 degrees with an elevation under 1500 m (soilKey's reading);
+#' TRUE from a layer P or a frozen designation (-*), permafrost_temp_C at or
+#' under 0 within `depth` cm (200 +/- 30), or site$frost_regime permafrost;
+#' FALSE when the site records another frost regime, a soil temperature
+#' regime warmer than cryic, or a Koppen climate outside the polar and
+#' subarctic ones (soilKey's reading); ice alone (ice_pct, ice_form) and the
+#' coordinates never decide (decision 6 of the audit, 2026-12-08);
 #' undecided otherwise (default 21: two years of frost are never measured);
 #' with `proven`, FALSE unless the data show it.
 #' @noRd
@@ -1025,7 +1058,7 @@ permafrost_rp <- function(pedon, depth = 200, proven = FALSE) {
   x <- .rp_view(pedon)
   t <- .rule_threshold(depth, "depth", "max", .RP_SYSTEM)
   top <- .rp_tops(fr)
-  ev <- character(0)
+  ev <- character(0); ice_ev <- character(0)
   for (k in seq_len(nrow(fr))) {
     if (is.na(top[k]) || top[k] > t) next
     i <- fr$horizon_idx[k]
@@ -1035,12 +1068,18 @@ permafrost_rp <- function(pedon, depth = 200, proven = FALSE) {
     if (identical(fr$code[k], "P") || "*" %in% fr$features[[k]] || "*" %in% (x$des$hint_features[[i]] %||% character(0)))
       ev <- c(ev, sprintf("a frozen layer at %s cm", format(top[k])))
     if (isTRUE(pt <= 0)) ev <- c(ev, sprintf("%s C at %s cm", format(pt), format(top[k])))
-    if (isTRUE(ice > 0)) ev <- c(ev, sprintf("ice %s %% at %s cm", format(ice), format(top[k])))
-    if (!is.na(form) && !grepl("^none", form)) ev <- c(ev, sprintf("ground ice (%s) at %s cm", form, format(top[k])))
+    # v0.9.495 (Hugo, 2026-12-08, audit decision 6, A-D6): ice alone is
+    # also found in the active layer over the permafrost (p. 135): it
+    # leaves the permafrost undecided, never proves it
+    if (isTRUE(ice > 0)) ice_ev <- c(ice_ev, sprintf("ice %s %% at %s cm", format(ice), format(top[k])))
+    if (!is.na(form) && !grepl("^none", form)) ice_ev <- c(ice_ev, sprintf("ground ice (%s) at %s cm", form, format(top[k])))
   }
   frg <- .rp_site_txt(x, "frost_regime")
   if (isTRUE(grepl("permafrost", frg))) ev <- c(ev, "frost regime: permafrost")
   if (length(ev)) return(.rp_answer(TRUE, evidence = list(permafrost = ev), notes = paste(ev, collapse = "; ")))
+  if (length(ice_ev))
+    return(.rp_answer(NA, missing = c("permafrost_temp_C", "frost_regime"),
+                      notes = sprintf("%s: ice alone does not show a layer frozen for two years (p. 135)", paste(ice_ev, collapse = "; "))))
   if (!is.na(frg)) return(.rp_answer(FALSE, notes = sprintf("frost regime %s: no permafrost", frg)))
   str <- .rp_site_txt(x, "soil_temperature_regime")
   if (!is.na(str) && !grepl("gelic|pergelic|cryic", str))
@@ -1048,11 +1087,9 @@ permafrost_rp <- function(pedon, depth = 200, proven = FALSE) {
   kp <- .rp_site_txt(x, "koppen_climate")
   if (!is.na(kp) && !startsWith(toupper(kp), "E") && !(tolower(kp) %in% tolower(.RP_COLD_KOPPEN)))
     return(.rp_answer(FALSE, notes = sprintf("Koppen climate %s: no permafrost (soilKey's reading)", kp)))
-  lat <- suppressWarnings(as.numeric(.rp_site(x, "lat")))
-  elev <- suppressWarnings(as.numeric(.rp_site(x, "elevation_m")))
-  if (length(lat) == 1L && !is.na(lat) && abs(lat) < 50 && length(elev) == 1L && !is.na(elev) && elev < 1500)
-    return(.rp_answer(FALSE, notes = sprintf("latitude %s and elevation %s m: no permafrost (soilKey's reading)",
-                                             format(lat), format(elev))))
+  # v0.9.495 (Hugo, 2026-12-08, audit decision 6, A-D6): the coordinates
+  # never decide (a latitude under 50 degrees with an elevation under 1500 m
+  # read no permafrost up to 0.9.494)
   .rp_answer(NA, missing = c("frost_regime", "permafrost_temp_C", "ice_pct"),
              notes = "permafrost not recorded")
 }
@@ -1138,9 +1175,11 @@ below_rp <- function(pedon, upper, codes, layer = c("deepest", "any")) {
 #'
 #' The first layer of `codes` (the A family) is biomacrostructured (pp.
 #' 10-12; .rp_biomacro()): the arenosols against the rendosols, calcosols and
-#' dolomitosols (p. 116, single-grain sands).
+#' dolomitosols (p. 116, single-grain sands). `ploughed_ok`: a ploughed A
+#' (LA) passes, its structure possibly degraded by cultivation (the
+#' brunisols, p. 104).
 #' @noRd
-biomacro_rp <- function(pedon, codes = "A") {
+biomacro_rp <- function(pedon, codes = "A", ploughed_ok = FALSE) {
   fr <- .rp_frame(pedon)
   if (!nrow(fr)) return(.rp_answer(NA, missing = "horizons"))
   m <- .rp_members(fr, codes)
@@ -1148,6 +1187,14 @@ biomacro_rp <- function(pedon, codes = "A") {
   rows <- which(m %in% TRUE)
   if (!length(rows)) return(.rp_answer(if (anyNA(m)) NA else FALSE, notes = "no A horizon"))
   k <- rows[which.min(top[rows])]
+  # v0.9.495 (Hugo, 2026-12-08, audit decision 8, A-D8): under intensive
+  # agriculture the structure of the LA may be clearly degraded (p. 104)
+  if (isTRUE(ploughed_ok)) {
+    x <- .rp_view(pedon)
+    pl <- "L" %in% fr$overlay[[k]] || isTRUE(.rp_ploughed(x, fr$horizon_idx[k], .rp_is_first(x, fr$horizon_idx[k]))$passed)
+    if (pl) return(.rp_answer(TRUE, layers = fr$horizon_idx[k],
+                              notes = "a ploughed A: its structure may be degraded by cultivation (p. 104)"))
+  }
   r <- .rp_biomacro(.rp_view(pedon), fr$horizon_idx[k])
   .rp_answer(r$passed, layers = if (isTRUE(r$passed)) fr$horizon_idx[k] else integer(0), missing = r$missing, notes = r$note)
 }
@@ -1492,7 +1539,8 @@ iron_release_rp <- function(pedon, codes = "FS", low = FALSE) {
 #' `where = "below"` with the shallowest layer of the set not carbonated
 #' (bathycarbonate), `"above"` with it carbonated (recarbonate). Three-valued.
 #' @noRd
-carbonated_rp <- function(pedon, codes, carbonated = TRUE, partial = FALSE, where = c("any", "below", "above")) {
+carbonated_rp <- function(pedon, codes, carbonated = TRUE, partial = FALSE, where = c("any", "below", "above"),
+                          none_ok = FALSE) {
   where <- match.arg(where)
   fr <- .rp_frame(pedon)
   if (!nrow(fr)) return(.rp_answer(NA, missing = "horizons"))
@@ -1500,7 +1548,11 @@ carbonated_rp <- function(pedon, codes, carbonated = TRUE, partial = FALSE, wher
   m <- .rp_members(fr, codes)
   rows <- which(m %in% TRUE)
   what <- paste(unlist(codes), collapse = ", ")
-  if (!length(rows)) return(.rp_answer(if (anyNA(m)) NA else FALSE, notes = sprintf("no %s", what)))
+  # v0.9.495 (Hugo, 2026-12-08, audit A8): `none_ok` (with carbonated =
+  # FALSE): no layer of the set is no carbonated layer of it (a rankosol on
+  # an Xc, p. 277)
+  if (!length(rows)) return(.rp_answer(if (anyNA(m)) NA else isTRUE(none_ok) && !isTRUE(carbonated),
+                                       notes = sprintf("no %s", what)))
   top <- .rp_tops(fr); bot <- .rp_bots(fr)
   rows <- rows[order(top[rows])]
   v <- vapply(fr$horizon_idx[rows], function(i) {
@@ -1786,17 +1838,50 @@ luvic_contrast_rp <- function(pedon, level = c("neo", "typique", "luvic", "flat"
   ae <- if (what == "E") which(.rp_members(fr, "Ae") %in% TRUE & keep) else integer(0)
   cmin <- suppressWarnings(min(c(ce, vapply(fr$horizon_idx[ae], function(i) .rp_clay(x, i), 0)), na.rm = TRUE))
   if (!is.finite(cmin) || cmin <= 0) return(.rp_answer(NA, missing = "clay_pct", notes = "no clay in the E: no index"))
+  verdict <- function(b) {
+    d <- b - e; idt <- b / cmin
+    neo_min <- if (e < 10) d >= 3 else if (e <= 30) idt >= 1.3 else d >= 9
+    typ <- if (e < 10) d >= 8 else if (e <= 30) idt > 1.8 else d >= 24
+    switch(level, neo = neo_min && !typ, typique = typ, luvic = neo_min, flat = !neo_min, dernique = idt > 1.8)
+  }
   d <- b - e; idt <- b / cmin
-  neo_min <- if (e < 10) d >= 3 else if (e <= 30) idt >= 1.3 else d >= 9
-  typ <- if (e < 10) d >= 8 else if (e <= 30) idt > 1.8 else d >= 24
-  p <- switch(level, neo = neo_min && !typ, typique = typ, luvic = neo_min, flat = !neo_min, dernique = idt > 1.8)
+  p <- verdict(b)
+  # v0.9.495 (Hugo, 2026-12-08, audit A11): the index reads the most clayey
+  # BT (pp. 225, 401); a BT with its clay not recorded could be the most
+  # clayey, so the verdict holds only if no higher clay could change it
+  # (the clay it could have: any value from the highest recorded up, read at
+  # the band limits and beyond them).
+  alt <- c(e + c(3, 8, 9, 24), cmin * c(1.3, 1.8) + 1e-6, Inf)
+  alt <- alt[alt > b]
+  if (anyNA(cb) && any(vapply(alt, function(v) !identical(p, verdict(v)), NA)))
+    return(.rp_answer(NA, missing = "clay_pct",
+                      notes = sprintf("%s clay %s %%, BT %s %% where recorded: a BT with no clay recorded could be the most clayey (p. 401)",
+                                      what, format(signif(e, 3)), format(b))))
+  # v0.9.495 (Hugo, 2026-12-08, audit A3; report F1): the contrast is
+  # strict (p. 64), so it had no distance and a solum missing the
+  # neoluvisols by 0.07 of index ranked after every class with one; a
+  # failure now reports how far the contrast misses its band, in tenths of
+  # the threshold missed (the nearest references, Q3).
+  dist <- NA_real_
+  if (isFALSE(p) && .rule_tolerant(.RP_SYSTEM)) {
+    by_idt <- level == "dernique" || (e >= 10 && e <= 30)
+    met <- if (by_idt) idt else d
+    t_neo <- if (level == "dernique") 1.8 else if (e < 10) 3 else if (e <= 30) 1.3 else 9
+    t_typ <- if (level == "dernique") 1.8 else if (e < 10) 8 else if (e <= 30) 1.8 else 24
+    miss <- switch(level,
+                   neo = if (met < t_neo) c(t_neo - met, t_neo) else c(met - t_typ, t_typ),
+                   typique = c(t_typ - met, t_typ), luvic = c(t_neo - met, t_neo),
+                   flat = c(met - t_neo, t_neo), dernique = c(t_typ - met, t_typ))
+    dist <- max(0, miss[1L]) / miss[2L] / 0.1
+  }
   band <- if (level == "dernique") sprintf("index %s, BT over the poorest E or Ae (over 1.8 dernique, p. 227)", format(signif(idt, 3)))
           else if (e < 10) sprintf("E clay under 10 %%: BT %s points more (3 neo, 8 typique)", format(signif(d, 3)))
           else if (e <= 30) sprintf("E clay 10 to 30 %%: index %s, BT over the poorest E or Ae (1.3 to 1.8 neo, over 1.8 typique)", format(signif(idt, 3)))
           else sprintf("E clay over 30 %%: BT %s points more (9 neo, 24 typique)", format(signif(d, 3)))
   .rp_answer(p, layers = if (isTRUE(p)) fr$horizon_idx[c(up, lo)] else integer(0),
              evidence = list(e_clay = e, bt_clay = b, idt = idt, e_min = cmin, upper = what),
-             notes = sprintf("%s clay %s %%, BT %s %%: %s", what, format(signif(e, 3)), format(b), band))
+             notes = sprintf("%s clay %s %%, BT %s %%: %s", what, format(signif(e, 3)), format(b), band),
+             distance = dist)
 }
 
 #' A lithological discontinuity between two sets of horizons (RP 2008)
@@ -2403,8 +2488,22 @@ planosol_rp <- function(pedon, kind = c("textural", "structural"), truncated = F
   bd <- .rp_sharp_boundary(x, fr$horizon_idx[last])
   bt <- tolower(.rp_txt(x, fr$horizon_idx[last], "boundary_topography") %||% NA_character_)
   df <- .rp_txt(x, fr$horizon_idx[fl], "degradation_form")
-  sub <- !isTRUE(grepl("irregular|broken", bt)) && !isTRUE(grepl("tongue", df)) && !("d" %in% fr$features[[fl]] && isTRUE(grepl("tongue", df)))
-  ans <- c(ans, list(bd, .rp_r(sub, note = if (sub) "a subhorizontal contact" else "an irregular contact or tongues in the floor (p. 259)")))
+  # v0.9.495 (Hugo, 2026-12-08, audit A9): only wide and deep tongues break
+  # the subhorizontal contact; small silty volumes or small narrow tongues
+  # at the top of the floor do not (p. 259). Any "tongue" failed it. Tongues
+  # recorded with no width or depth word leave it undecided.
+  tg <- isTRUE(grepl("tongue|gloss", df))
+  narrow <- tg && isTRUE(grepl("narrow|small|thin|fine|shallow", df))
+  wide <- tg && !narrow && isTRUE(grepl("wide|broad|large|deep", df))
+  # The topography of the contact not recorded is undecided, not
+  # subhorizontal (audit, the unmeasured rows of agent A).
+  sub <- if (isTRUE(grepl("irregular|broken", bt)) || wide) FALSE else if (tg && !narrow) NA
+         else if (is.na(bt)) NA else TRUE
+  ans <- c(ans, list(bd, .rp_r(sub, missing = if (is.na(sub)) (if (tg) "degradation_form" else "boundary_topography") else character(0),
+                               note = if (isTRUE(sub)) c("a subhorizontal contact", if (narrow) sprintf("%s in the floor: allowed (p. 259)", df))
+                                      else if (is.na(sub) && tg) sprintf("%s in the floor: wide and deep tongues exclude the planosol, narrow ones do not (p. 259); their size is not recorded", df)
+                                      else if (is.na(sub)) "the topography of the contact over the floor is not recorded (subhorizontal, p. 259)"
+                                      else "an irregular contact or wide, deep tongues in the floor (p. 259)")))
   if (kind == "textural") {
     clay <- function(k) .rp_clay(x, fr$horizon_idx[k])
     ce <- vapply(Ek, clay, 0); cl <- clay(last); cf <- clay(fl)
@@ -2486,7 +2585,11 @@ cemented_rp <- function(pedon, codes) {
     # an FAO or USDA m (Bhsm, Bsm) of a layer read on the data: cemented
     # (Hugo's decision 9 on the review of 0.9.351, 2026-11-04)
     fm <- !identical(fr$route[k], "notation") && isTRUE(grepl("^[0-9]*B[a-z]*m[0-9]*$", des))
-    "c" %in% fr$features[[k]] || (!is.na(cc) && !grepl("^(none|not|no)", cc)) || isTRUE(grepl("ortstein|alios", pt)) || fm
+    # v0.9.495 (Hugo, 2026-12-08, audit decision 3, A-D3): a weakly
+    # cemented layer is no alios (pp. 269-270); any class other than none
+    # counted
+    "c" %in% fr$features[[k]] || (!is.na(cc) && !grepl("^(none|not|no|weak|very weak|slight)", cc)) ||
+      isTRUE(grepl("ortstein|alios", pt)) || fm
   }, NA)
   .rp_answer(any(hit), layers = fr$horizon_idx[rows[hit]],
              notes = if (any(hit)) sprintf("a cemented %s (alios)", paste(unlist(codes), collapse = ", "))
@@ -2588,8 +2691,17 @@ peyric_rp <- function(pedon, min = 50, leptic = FALSE) {
   run <- .rp_run_from_surface(fr, function(k) isTRUE(test(k)))
   if (is.na(run$thickness)) return(.rp_answer(NA, missing = "bottom_cm"))
   th <- run$thickness
+  # v0.9.495 (Hugo, 2026-12-08, audit decision 8, A-D8): a run that reaches
+  # the end of the description may go on below it (p. 250): a verdict it
+  # could change is undecided
+  top0 <- .rp_tops(fr)
+  deepest <- which.max(ifelse(is.na(top0), -Inf, top0))
+  cut <- length(run$rows) > 0L && run$rows[length(run$rows)] == deepest
   if (!isTRUE(leptic)) {
     p <- .rp_meets(th, min, "depth", "min", open = TRUE)
+    if (isFALSE(p) && cut)
+      return(.rp_answer(NA, missing = "horizons", layers = integer(0),
+                        notes = sprintf("peyric horizons over %s cm from the surface to the end of the description: they may go on below it", format(th))))
     return(.rp_answer(p, layers = fr$horizon_idx[run$rows],
                       notes = sprintf("peyric horizons over %s cm from the surface (more than %s)", format(th), format(min)),
                       distance = if (isFALSE(p)) .rule_distance(th, min, "depth", "min", "any", .RP_SYSTEM) else NA_real_))
@@ -2600,7 +2712,7 @@ peyric_rp <- function(pedon, min = 50, leptic = FALSE) {
   last <- if (length(run$rows)) run$rows[length(run$rows)] else NA_integer_
   j <- if (is.na(last)) NA_integer_ else match(last, ord) + 1L
   nb <- if (is.na(j) || j > length(ord)) NA_integer_ else ord[j]
-  on <- if (is.na(nb)) FALSE else .rp_members(fr, c("M", "R", "D"))[nb]
+  on <- if (is.na(nb)) (if (cut) NA else FALSE) else .rp_members(fr, c("M", "R", "D"))[nb]
   p <- .rp_and3(c(t10, on))
   .rp_answer(p, layers = if (isTRUE(p)) fr$horizon_idx[run$rows] else integer(0),
              notes = sprintf("peyric horizons %s cm from the surface%s", format(th),
@@ -2880,11 +2992,14 @@ acidification_rp <- function(pedon, codes = "TH", threshold = 3.5, within = 50) 
     return(.rp_answer(TRUE, layers = fr$horizon_idx[rows],
                       notes = "the pH after drying or oxidation not recorded: the sulfidic material stands for it (soilKey's reading)"))
   ok <- .rp_meets(v[!is.na(v)], threshold, "ph", "max", open = TRUE)
-  p <- .rp_or3(ok)
+  # v0.9.495 (Hugo, 2026-12-08, audit decision 4, A-D4): every TH starting
+  # within 50 cm acidifies (p. 309: the whole solum), not one of them; a TH
+  # with no pH recorded still stands for itself, as when none is recorded
+  p <- .rp_and3(ok)
   .rp_answer(p, layers = if (isTRUE(p)) fr$horizon_idx[rows] else integer(0),
-             notes = sprintf("the pH after drying or oxidation %s (under %s, p. 309)", paste(format(v[!is.na(v)]), collapse = ", "),
+             notes = sprintf("the pH after drying or oxidation %s (under %s in every TH, p. 309)", paste(format(v[!is.na(v)]), collapse = ", "),
                              format(threshold)),
-             distance = .rule_distance(v[!is.na(v)], threshold, "ph", "max", "any", .RP_SYSTEM))
+             distance = .rule_distance(v[!is.na(v)], threshold, "ph", "max", "all", .RP_SYSTEM))
 }
 
 #' The vermihumic episolum of the veracrisols (RP 2008, pp. 313-315; D17)
@@ -2946,7 +3061,10 @@ vermihumic_rp <- function(pedon, min = 50, max = NULL) {
     best <- if (dir == "min") hi else lo; worst <- if (dir == "min") lo else hi
     if (isTRUE(f(worst))) TRUE else if (isFALSE(f(best))) FALSE else NA
   }
-  dep <- c(if (is.null(max) && culture) chk(b_lo, b_hi, min, "min", open = TRUE) else chk(th_lo, th_hi, min, "min"),
+  # v0.9.495 (Hugo, 2026-12-08, audit A12): the Ah are more than 50 cm thick
+  # (p. 314), 30 to 50 the leptique (p. 315): the heath test is strict too
+  dep <- c(if (is.null(max) && culture) chk(b_lo, b_hi, min, "min", open = TRUE)
+           else chk(th_lo, th_hi, min, "min", open = is.null(max)),
            if (!is.null(max)) chk(th_lo, th_hi, max, "max"))
   th <- th_lo; base <- b_lo
   notes <- c(notes, sprintf("%s: Ah %s cm thick%s, its base at %s cm", if (culture) "under culture" else "under heath",
@@ -3123,6 +3241,28 @@ solodic_e_rp <- function(pedon) {
   ok <- .rp_meets(ph, 5, "ph", "max")
   .rp_answer(ok, notes = sprintf("the E over the NaBT at pH %s (5 or less: solodise, p. 297)", format(ph)),
              distance = .rule_distance(ph, 5, "ph", "max", "any", .RP_SYSTEM))
+}
+
+#' The description reaches a depth (RP 2008)
+#'
+#' The deepest recorded lower boundary is at `depth` cm or more (its depth
+#' tolerance of p. 64): a test "over at least 120 cm" cannot pass on a
+#' description that ends above it (the arenosols, p. 99). NA when it ends
+#' above, with the depth reached in the notes; never FALSE.
+#' @noRd
+described_to_rp <- function(pedon, depth) {
+  # v0.9.495 (Hugo, 2026-12-08, audit A5): the sandy test of the arenosols
+  # read only the layers described, so a description ending at 60 cm passed
+  # the 120 cm of p. 99.
+  fr <- .rp_frame(pedon)
+  if (!nrow(fr)) return(.rp_answer(NA, missing = "horizons"))
+  bot <- .rp_bots(fr)
+  end <- if (all(is.na(bot))) NA_real_ else max(bot, na.rm = TRUE)
+  ok <- .rule_check(end, depth, "depth", "min", .RP_SYSTEM)
+  if (isTRUE(ok)) return(.rp_answer(TRUE, notes = sprintf("described to %s cm", format(end))))
+  .rp_answer(NA, missing = "horizons",
+             notes = sprintf("the description ends at %s cm, above the %s cm the test reads: what lies under it is not seen",
+                             format(end), format(depth)))
 }
 
 #' The description ends in a set of horizons (RP 2008)

@@ -34,6 +34,10 @@ scope: &gr_scope
         - attribute_rp: {attribute: bs, threshold: 95, direction: min, kind: bs, codes: [E, BTh], layers: any}
         - attribute_rp: {attribute: bs, threshold: 95, direction: min, kind: bs, codes: [BT], within: 50, layers: any}
     - no_horizon_within_rp: {codes: [Ach, BP, FS]}
+    # v0.9.495 (Hugo, 2026-12-08, audit decision 8, A-D8): the BTh and BThd
+    # start between 30 and 50 cm (p. 193)
+    - horizon_within_rp: {codes: [BT], from: 30, depth: 50}
+    - no_horizon_within_rp: {codes: [BT], depth: 30}
 references:
   - code: "grisols_eluviques"
     ger: "grisols"

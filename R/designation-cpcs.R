@@ -16,7 +16,16 @@
 # Where the two notations clash (Cs, Cn, n), the CPCS reading needs this.
 .cpcs_notation <- function(desig, site) {
   d <- tolower(trimws(as.character((site %||% list())$designation_system %||% NA)[1L]))
-  if (!is.na(d) && nzchar(d) && d != "na") return(d %in% .CPCS_DECLARED)
+  # v0.9.495 (Hugo, 2026-12-08, audit C2): the declaration was matched
+  # exactly, so "CPCS-1967", "cpcs_1967", "CPCS67" or "Classification CPCS"
+  # fell to the FAO letters; it is now read as the RP declaration is
+  # (.rp_declared_key(): case, accents and punctuation folded)
+  if (!is.na(d) && nzchar(d) && d != "na") {
+    if (d %in% .CPCS_DECLARED) return(TRUE)
+    k <- .rp_declared_key(site)
+    if (is.na(k)) return(FALSE)
+    return(grepl("cpcs", k) || k %in% gsub("[^a-z0-9]", "", .CPCS_DECLARED))
+  }
   v <- vapply(as.character(desig), .cpcs_symbol, "")
   v <- v[!is.na(v) & nzchar(v)]
   if (!length(v)) return(FALSE)
@@ -140,10 +149,60 @@
   out
 }
 
+# v0.9.495 (Hugo, 2026-12-08, audit C1): a profile declared in the RP
+# notation was read with the FAO and CPCS letters, so LA, LE, F, FS, OX ...
+# read as organic O, RT as a rock, the h of BTh as humus, the c of Ach as
+# concretions. Its designations are now translated into the CPCS symbols by
+# Annex 6 of the RP (p. 393) read in reverse: each RP code takes the first
+# CPCS row that lists it (rows marked "not in the CPCS", soilKey's rows and
+# the slips left out), a -g adds g, a ploughed layer is an Ap, and a
+# lithological numeral is kept. A code Annex 6 does not list is left blank
+# (the data route).
+.cpcs_from_rp_map <- function() {
+  if (!is.null(.cpcs_rp_cache$map)) return(.cpcs_rp_cache$map)
+  rows <- .rp_vocabulary()$annex6
+  map <- character(0)
+  for (r in rows) {
+    if (isTRUE(r$soilkey) || isTRUE(r$all) || isTRUE(grepl("not in the CPCS", r$note %||% ""))) next
+    for (cd in setdiff(as.character(unlist(r$rp)), as.character(unlist(r$slips))))
+      if (!cd %in% names(map)) map[cd] <- as.character(r$cpcs)
+  }
+  assign("map", map, envir = .cpcs_rp_cache)
+  map
+}
+.cpcs_rp_cache <- new.env(parent = emptyenv())
+
+.cpcs_from_rp <- function(desig, site) {
+  rd <- tryCatch(.rp_designations(desig, site), error = function(e) NULL)
+  if (is.null(rd) || !isTRUE(rd$rp)) return(NULL)
+  map <- .cpcs_from_rp_map()
+  rom <- c("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X")
+  out <- vapply(seq_along(desig), function(i) {
+    if (!isTRUE(rd$known[i])) return(NA_character_)
+    cd <- rd$code[i]; fam <- rd$family[i]
+    ov <- rd$overlay[[i]]; ft <- rd$features[[i]]
+    sym <- if ("L" %in% ov && (fam %in% c("A", "E", "S", "BT") || cd %in% c("L", "LA", "LE", "LS", "LBT"))) "Ap"
+           else if (!is.na(cd) && cd %in% names(map)) map[[cd]]
+           else if (!is.na(fam) && fam %in% names(map)) map[[fam]]
+           else NA_character_
+    if (is.na(sym)) return(NA_character_)
+    if ("g" %in% ft && !grepl("g", sym, fixed = TRUE) && !sym %in% c("G", "A00", "A0F", "A0H"))
+      sym <- if (sym == "A2") "A2g" else paste0(sym, "g")
+    lith <- rd$lith[i]
+    if (isTRUE(lith > 1L) && lith <= length(rom)) sym <- paste0(rom[lith], sym)
+    sym
+  }, "")
+  out
+}
+
 # All the designations of a profile, as vectors.
 .cpcs_designations <- function(desig, site) {
   desig <- as.character(desig)
   cpcs <- .cpcs_notation(desig, site)
+  if (!cpcs && .rp_key_is_rp(.rp_declared_key(site))) {
+    tr <- .cpcs_from_rp(desig, site)
+    if (!is.null(tr)) { desig <- tr; cpcs <- TRUE }
+  }
   rows <- lapply(desig, .cpcs_parse_one, cpcs = cpcs)
   fields <- names(.cpcs_parse_one(NA, cpcs))
   out <- lapply(fields, function(f) {
