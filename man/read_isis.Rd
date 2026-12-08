@@ -45,6 +45,10 @@ A named list of \code{\link{PedonRecord}}s, one per profile read.
   \code{site$reference_wrb_all}. ISRIC's FAO-Unesco labels are in
   \code{site$reference_fao74} (Legend of 1974) and
   \code{site$reference_fao88} (Revised Legend, stored by ISIS under 1997).
+  The local (national) name ISIS gives, as ISIS writes it, is in
+  \code{site$reference_local} (with \code{reference_local_common},
+  \code{reference_local_system} and \code{reference_local_edition} where
+  ISIS records them); no key reads it.
 }
 \description{
 Reads profiles live from ISRIC's ISIS GraphQL service and returns them as

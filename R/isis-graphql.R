@@ -66,6 +66,10 @@
 #     ISIS writes them: reference_fao74 (publication year 1974) and
 #     reference_fao88 (the Revised Legend, ISIS year 1997). They are stored
 #     for benchmarks (inst/benchmarks/fao_isis.R); no key reads them.
+#   * v0.9.496: the local (national) names ISIS gives (localClassifications),
+#     as written: reference_local, with reference_local_common,
+#     reference_local_system and reference_local_edition where ISIS records
+#     them. No key reads them.
 #   * The groundwater of the site (groundwaterKind; depthGroundwater, or
 #     groundwaterTop where the depth is 0) becomes groundwater_kind and
 #     groundwater_depth_cm, which tell gleyic from stagnic properties in WRB
@@ -200,6 +204,9 @@ isis_citation <- function(accessed = Sys.Date()) {
     "usdaClassifications(first: 20) { publicationYear orderName suborder greatGroup subgroup moistureRegime temperatureRegime }",
     # v0.9.441: ISRIC's FAO-Unesco names (site$reference_fao74 / _fao88)
     "faoClassifications(first: 20) { publicationYear faoClassification }",
+    # v0.9.496 (Hugo, 2026-12-08, Russia audit C7): the local names
+    # (site$reference_local)
+    "localClassifications(first: 20) { classificationName commonName systemName publicationYear }",
     "layers(first: 100, orderBy: [UPPER_DEPTH_ASC]) { layerNumber upperDepth lowerDepth layerName",
     paste(c(.ISIS_LAB, .ISIS_MORPH, .ISIS_FIELD_OTHER), collapse = " "), "}")
 }
@@ -523,6 +530,25 @@ isis_citation <- function(accessed = Sys.Date()) {
     if (length(i74)) out$reference_fao74 <- lab[i74[1L]]
     if (length(i88)) out$reference_fao88 <- lab[i88[1L]]
   }
+  # v0.9.496 (Hugo, 2026-12-08, Russia audit C7): the local (national) names
+  # ISIS gives the profile, as ISIS writes them: reference_local, with its
+  # common name, system and year where ISIS records them. ISIS names no
+  # system and no year for any of them, and writes them in English, so no key
+  # reads them and none is matched to a class: they are kept for the reader
+  # and for benchmarks (the Russian ones are names of the 1977 kind, which the
+  # correlation of chapter 6 of the Field Guide of 2008 gives in Russian only,
+  # .kidpr_c77_types_of()). More than one is joined with " | ".
+  lc <- p$localClassifications %||% list()
+  txt <- function(f) {
+    v <- vapply(lc, function(x) as.character(x[[f]] %||% NA_character_)[1L], "")
+    v <- trimws(v[!is.na(v)])
+    v <- unique(v[nzchar(v)])
+    if (length(v)) paste(v, collapse = " | ") else NULL
+  }
+  out$reference_local <- txt("classificationName")
+  out$reference_local_common <- txt("commonName")
+  out$reference_local_system <- txt("systemName")
+  out$reference_local_edition <- txt("publicationYear")
   out
 }
 
@@ -1169,6 +1195,10 @@ isis_profile_to_pedon <- function(profile, absent_unless_recorded = TRUE,
 #'   \code{site$reference_wrb_all}. ISRIC's FAO-Unesco labels are in
 #'   \code{site$reference_fao74} (Legend of 1974) and
 #'   \code{site$reference_fao88} (Revised Legend, stored by ISIS under 1997).
+#'   The local (national) name ISIS gives, as ISIS writes it, is in
+#'   \code{site$reference_local} (with \code{reference_local_common},
+#'   \code{reference_local_system} and \code{reference_local_edition} where
+#'   ISIS records them); no key reads it.
 #' @examples
 #' \dontrun{
 #' p <- read_isis(c("KE009", "ZW005"))
