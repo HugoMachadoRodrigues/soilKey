@@ -38,6 +38,17 @@
   ifelse(is.na(v) | !nzchar(v), NA_character_, v)
 }
 
+# v0.9.495 (Hugo, 2026-12-08, audit A1): a lower bound of Alo + 1/2 Feo for
+# each row: Alo + 1/2 Feo when both are measured, Alo alone when Feo is
+# missing (Feo is never negative), NA without Alo.
+.scsj_af_lower <- function(alo, feo) ifelse(is.na(alo), NA_real_, alo + ifelse(is.na(feo), 0, feo / 2))
+
+# v0.9.495 (Hugo, 2026-12-08, audit A3): the system classifies on the
+# properties to about 1 m or the bedrock (I, p. 1): row flags with the rows
+# whose top lies 100 cm or more below the soil surface set to FALSE (a row of
+# unknown depth keeps its flag).
+.scsj_to_1m <- function(x, rows) ifelse(!is.na(x$dtop) & x$dtop >= 100, FALSE, rows)
+
 # ---- colours (IV.4, soil colour) ------------------------------------------------
 
 # Hue as a number on the Munsell circle, larger is yellower (R 0-10, YR
@@ -97,8 +108,31 @@
 # USDA sand/loamy sand line); NA when neither is recorded.
 .scsj_sl_or_finer <- function(h) {
   tx <- .nzsc_texture(h)
+  # v0.9.495 (Hugo, 2026-12-08, audit A4, B2): the Japanese texture class
+  # (texture_class_jp, or a Japanese code in field_texture) is read first
+  jp <- .scsj_jp_sandy(h)
+  ifelse(!is.na(jp), !jp,
   ifelse(!is.na(tx$class), !(tx$class %in% c("sand", "loamy sand", "peat")),
-         ifelse(is.na(tx$group), NA, tx$group != "sandy"))
+         ifelse(is.na(tx$group), NA, tx$group != "sandy")))
+}
+
+# v0.9.495 (Hugo, 2026-12-08, audit A4, B1, B2): the Japanese texture
+# classes of the Soil Survey Handbook (JSP 1997, p. 30; the classes of
+# .CSCJ_TEXTURE_CLASS, codes or words): TRUE for loamy sand or coarser (S,
+# LS), FALSE for sandy loam or finer (CoSL, SL, FSL and finer), NA when not
+# recorded. Read from texture_class_jp, else from a field_texture written as
+# a Japanese code or word (the codes the Australian notation shares, S, LS,
+# SL, L, CL, SCL and HC, mean the same there).
+.scsj_jp_sandy <- function(h) {
+  one <- function(v) {
+    tc <- gsub("[[:space:]\u3000]", "", as.character(v), perl = TRUE)
+    key <- toupper(tc)
+    for (w in names(.CSCJ_TEXTURE_WORDS)) key <- ifelse(!is.na(tc) & tc == w, .CSCJ_TEXTURE_WORDS[[w]], key)
+    ifelse(!is.na(key) & key %in% names(.CSCJ_TEXTURE_CLASS), key %in% c("S", "LS"), NA)
+  }
+  jp <- one(.scsj_col(h, "texture_class_jp", NA_character_))
+  ft <- one(.scsj_col(h, "field_texture", NA_character_))
+  ifelse(!is.na(jp), jp, ft)
 }
 
 # ---- materials described by the surveyor (IV.3) -------------------------------
@@ -225,7 +259,7 @@
   orig <- .scsj_origins(h, site, des)
 
   # kuroboku and immature kuroboku features (IV.2), needed for peat material
-  kb <- .scsj_kuroboku_rows(h, des, oc)
+  kb <- .scsj_kuroboku_rows(h, des, oc, orig, edition)
   # immature kuroboku: an ejecta layer without the kuroboku feature (the
   # field note of IV.2 splits ejecta layers between the two)
   ikb_raw <- .scsj_immature_kuroboku_rows(h, des, oc, orig, edition)
@@ -551,12 +585,24 @@
 # failing; otherwise the field active-aluminium test (vivid red within a
 # minute, 2+ or more: yes; none or +-: no). Fibre not recorded is read as
 # under a sixth except in H and O horizons.
-.scsj_kuroboku_rows <- function(h, des, oc) {
+.scsj_kuroboku_rows <- function(h, des, oc, orig = NULL, edition = "scsj2017") {
   pac <- .scsj_col(h, "phosphate_absorption_coef")
   pr <- .scsj_col(h, "phosphate_retention_pct")
   alo <- .scsj_col(h, "al_ox_pct"); feo <- .scsj_col(h, "fe_ox_pct")
   af <- ifelse(is.na(alo) | is.na(feo), NA_real_, alo + feo / 2)
-  sub_pass <- (!is.na(pr) & pr >= 85) | (!is.na(af) & af >= 2.0)
+  # v0.9.495 (Hugo, 2026-12-08, audit A1): Alo alone is a lower bound of
+  # Alo + 1/2 Feo, so Alo of 2.0 % or more decides the substitute when Feo
+  # is missing (IV.2, p. 25)
+  af_lo <- .scsj_af_lower(alo, feo)
+  # v0.9.495 (Hugo, 2026-12-08, audit B4): the CSCJ sorts layers of 60 % or
+  # more volcanic ejecta by the phosphate absorption coefficient or the P
+  # retention only (IV.5, flow chart p. 25, step B2 p. 26); Alo + 1/2 Feo
+  # stands in only outside them
+  if (identical(edition, "cscj2011") && !is.null(orig)) {
+    ej <- orig$ejecta %in% TRUE
+    af[ej] <- NA_real_; af_lo[ej] <- NA_real_
+  }
+  sub_pass <- (!is.na(pr) & pr >= 85) | (!is.na(af_lo) & af_lo >= 2.0)
   sub_known <- !is.na(pr) | !is.na(af)
   field <- .scsj_active_al(.scsj_col(h, "active_al_test", NA_character_))
   p_crit <- ifelse(!is.na(pac), pac >= 1500,
@@ -594,11 +640,14 @@
   pr <- .scsj_col(h, "phosphate_retention_pct")
   alo <- .scsj_col(h, "al_ox_pct"); feo <- .scsj_col(h, "fe_ox_pct")
   af <- ifelse(is.na(alo) | is.na(feo), NA_real_, alo + feo / 2)
+  # v0.9.495 (Hugo, 2026-12-08, audit A1): Alo of 2.0 % or more with Feo
+  # missing already puts Alo + 1/2 Feo above the range (IV.2, p. 27)
+  af_lo <- .scsj_af_lower(alo, feo)
   # the CSCJ (IV.2) gives P retention as the only substitute
-  if (identical(edition, "cscj2011")) af <- rep(NA_real_, length(pac))
+  if (identical(edition, "cscj2011")) { af <- rep(NA_real_, length(pac)); af_lo <- af }
   mid <- ifelse(!is.na(pac), pac >= 300 & pac < 1500,
          ifelse((!is.na(pr) & pr >= 25 & pr < 85) | (!is.na(af) & af >= 0.4 & af < 2.0), TRUE,
-         ifelse(!is.na(pr) | !is.na(af), FALSE, NA)))
+         ifelse(!is.na(pr) | !is.na(af) | (!is.na(af_lo) & af_lo >= 2.0), FALSE, NA)))
   c3 <- ifelse(is.na(oc), NA, oc >= 3)
   crit3 <- .scsj_or(mid, c3)
   cf <- .scsj_col(h, "coarse_fragments_pct")
@@ -624,6 +673,17 @@
   ifelse(is.na(ct), NA, ifelse(ct %in% pos, TRUE, ifelse(ct %in% neg, FALSE, NA)))
 }
 
+# v0.9.495 (Hugo, 2026-12-08, audit A6): field observations not recorded
+# are absent in an undesignated horizon that was described, at least where
+# its moist hue is recorded and is not 10Y or bluer (no sign of gley): the
+# dipyridyl reaction (childs_test), clay coatings (clay_films_amount) and
+# mottles (redoximorphic_features_pct) not recorded there are read as none.
+# A neutral or bluer hue, or no hue, leaves them undecided.
+.scsj_unrecorded_absent <- function(x) {
+  hn <- x$colour$hue_num
+  is.na(x$role) & !is.na(hn) & !(hn >= 30 & hn < 80)
+}
+
 # The gley feature (IV.2) of each row: an immediate vivid dipyridyl reaction,
 # or a moist hue of 10Y or bluer in physically immature material. Measured
 # tests decide; a G horizon of the notation has it when they do not (the SCSJ
@@ -632,6 +692,8 @@
 .scsj_gley_feature_rows <- function(x) {
   h <- x$h
   dip <- .scsj_dipyridyl(h)
+  # v0.9.495 (audit A6): not recorded in a described undesignated horizon
+  dip <- ifelse(is.na(dip) & .scsj_unrecorded_absent(x), FALSE, dip)
   blue <- .scsj_and(x$colour$bluegrey, .scsj_immature_rows(h))
   by_test <- .scsj_or(dip, blue)
   ifelse(by_test %in% TRUE, TRUE,
@@ -656,6 +718,8 @@
   loc <- .scsj_txt(h, "redox_segregations_location")
   gley <- .scsj_gley_feature_rows(x)
   mottled <- ifelse(is.na(rf), NA, rf >= 2)
+  # v0.9.495 (audit A6): not recorded in a described undesignated horizon
+  mottled <- ifelse(is.na(mottled) & .scsj_unrecorded_absent(x), FALSE, mottled)
   gw_loc <- !is.na(loc) & grepl("ped face|void|pore|skeletan|root", loc)
   sw_loc <- !is.na(loc) & grepl("within ped|matrix|interior", loc)
   g <- x$des$g
@@ -717,9 +781,10 @@
   cf <- .scsj_txt(h, "clay_films_amount")
   # clay coatings: a t of the notation, or recorded clay films; a designated
   # horizon without t and without a record has none (the surveyor writes t)
+  # v0.9.495 (audit A6): and none in a described undesignated horizon
   films <- ifelse(x$des$t, TRUE,
            ifelse(!is.na(cf), !grepl("^(none|no|0|absent|nil)", cf),
-           ifelse(x$des$known, FALSE, NA)))
+           ifelse(x$des$known | .scsj_unrecorded_absent(x), FALSE, NA)))
   above1 <- .scsj_row_above(x)
   same <- ifelse(is.na(above1), TRUE,
                  ifelse(is.na(x$des$lith) | is.na(x$des$lith[above1]), TRUE, x$des$lith == x$des$lith[above1]))
@@ -788,7 +853,10 @@
   # an E of the notation stands in for a colour not recorded, unless the part
   # recorded already rules bleaching out (chroma over 4, value under 4)
   ruled_out <- (!is.na(c) & c > 4) | (!is.na(v) & v < 4)
-  col <- ifelse(is.na(col), ifelse(x$role %in% "E" & !ruled_out, TRUE, ifelse(x$des$known | ruled_out, FALSE, NA)), col)
+  # v0.9.495 (Hugo, 2026-12-08, audit A2): the bleached horizon is defined
+  # by its moist colour (IV.1, p. 23); a designated B whose colour is not
+  # recorded is undecided, not unbleached
+  col <- ifelse(is.na(col), ifelse(x$role %in% "E" & !ruled_out, TRUE, ifelse(ruled_out, FALSE, NA)), col)
   out <- .scsj_and(col, .scsj_subsurface_pos(x))
   ifelse(x$des$s | x$des$h, FALSE, out)
 }
@@ -818,7 +886,9 @@
   col <- .scsj_or(.scsj_or(col_a, col_b), col_c)
   ry <- red_yellow %||% .scsj_red_yellow_rows(x)
   ag <- .scsj_argic_horizon_rows(x, argic %||% .scsj_argic_rows(x))
-  none_ry_ag <- .scsj_not(.scsj_any(.scsj_or(ry, ag)))
+  # v0.9.495 (Hugo, 2026-12-08, audit A3): read to about 1 m, as the system
+  # classifies on the properties to that depth or the bedrock (I, p. 1)
+  none_ry_ag <- .scsj_not(.scsj_any(.scsj_to_1m(x, .scsj_or(ry, ag))))
   sub <- .scsj_subsurface_pos(x)
   not_e <- !(!is.na(x$role) & grepl("^E", x$role))
   morph <- ifelse(not_e, .scsj_and(.scsj_and(col, rep(none_ry_ag, x$n)), sub), FALSE)
@@ -829,9 +899,13 @@
   bl <- .scsj_bleached_rows(x)
   ref_rows <- which((x$role %in% c("A", "E") | bl %in% TRUE) & !is.na(af))
   ref <- if (length(ref_rows)) min(af[ref_rows]) else NA_real_
-  twice <- if (is.na(ref)) rep(NA, x$n) else ifelse(is.na(af), NA, af >= 2 * ref)
+  # v0.9.495 (Hugo, 2026-12-08, audit A1): Alo alone, a lower bound of
+  # Alo + 1/2 Feo, decides the 0.5 % and the twice when it already passes
+  af_lo <- .scsj_af_lower(alo, feo)
+  twice <- if (is.na(ref)) rep(NA, x$n) else
+    ifelse(!is.na(af), af >= 2 * ref, ifelse(!is.na(af_lo) & af_lo >= 2 * ref, TRUE, NA))
   ana <- .scsj_and(.scsj_and(ifelse(is.na(oc), NA, oc >= 0.6), ifelse(is.na(ph), NA, ph <= 5.9)),
-                   ifelse(is.na(af), NA, af >= 0.5))
+                   ifelse(!is.na(af), af >= 0.5, ifelse(!is.na(af_lo) & af_lo >= 0.5, TRUE, NA)))
   ana <- .scsj_and(.scsj_and(ana, twice), sub)
   # in a designated profile, a horizon without s or h and without Alo and
   # Feo is not one by analysis

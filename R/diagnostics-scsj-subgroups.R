@@ -126,15 +126,17 @@ peat_within_scsj <- function(pedon, within = 100, cum = 25) {
   dark <- ifelse(is.na(v) | is.na(c), NA, v <= 3 & c <= 3 & !(v == 3 & c == 3))
   brown <- .scsj_and(ifelse(is.na(v), NA, v >= 3), ifelse(is.na(c), NA, c >= 3))
   ocv <- ifelse(is.na(x$oc), NA, x$oc >= oc_min)
-  surface_role <- is.na(x$role) | grepl("^A", x$role %||% "")
+  # v0.9.495 (Hugo, 2026-12-08, audit C5): an unreadable designation may be
+  # a surface horizon (A) or not: undecided, and it may end the horizon
+  surface_role <- ifelse(x$role %in% "other", NA, is.na(x$role) | grepl("^A", x$role %||% ""))
   meet <- .scsj_and(.scsj_and(ocv, x$mineral), surface_role)
   meet <- if (identical(colour, "brown")) .scsj_and(meet, brown) else if (isTRUE(colour)) .scsj_and(meet, dark) else meet
   rows <- x$ord[!is.na(x$dtop[x$ord]) & x$dtop[x$ord] >= -0.5]
   e <- .scsj_ends(x)
   # horizons that end the surface horizon: a designation other than A, or not
   # mineral (may end it: mineral status unknown)
-  end_sure <- (!is.na(x$role) & !grepl("^A", x$role)) | x$mineral %in% FALSE
-  end_poss <- end_sure | is.na(x$mineral)
+  end_sure <- (!is.na(x$role) & !(x$role %in% "other") & !grepl("^A", x$role)) | x$mineral %in% FALSE
+  end_poss <- end_sure | is.na(x$mineral) | x$role %in% "other"
   walk <- function(possible) {
     got <- 0; fail <- 0; pend <- 0; prev <- 0; started <- FALSE
     for (i in rows) {
@@ -169,7 +171,8 @@ humic_surface_scsj <- function(pedon, thick = 25, colour = TRUE, oc_min = 3) {
   col <- if (isFALSE(colour) || identical(colour, "brown")) "brown" else TRUE
   passed <- .scsj_humic_surface(x, oc_min, thick, col)
   .scsj_result("humic_surface_scsj", passed, integer(0), list(thick = thick, colour = col),
-               if (is.na(passed)) c("oc_pct", "munsell_value_moist", "munsell_chroma_moist") else character(0),
+               if (is.na(passed)) c("oc_pct", "munsell_value_moist", "munsell_chroma_moist",
+                                    if (any(x$role %in% "other")) "designation") else character(0),
                "IV.1, pp. 23-24")
 }
 
@@ -280,9 +283,12 @@ andic_subgroup_scsj <- function(pedon) {
   pac <- .scsj_col(h, "phosphate_absorption_coef"); pr <- .scsj_col(h, "phosphate_retention_pct")
   alo <- .scsj_col(h, "al_ox_pct"); feo <- .scsj_col(h, "fe_ox_pct")
   af <- ifelse(is.na(alo) | is.na(feo), NA_real_, alo + feo / 2)
+  # v0.9.495 (Hugo, 2026-12-08, audit A1): Alo alone, a lower bound of
+  # Alo + 1/2 Feo, decides when it reaches 1.2 % (III F p. 13, III I p. 14)
+  af_lo <- .scsj_af_lower(alo, feo)
   # the CSCJ gives P retention as the only substitute
-  if (identical(x$edition, "cscj2011")) af <- rep(NA_real_, length(af))
-  sub_pass <- (!is.na(pr) & pr >= 60) | (!is.na(af) & af >= 1.2)
+  if (identical(x$edition, "cscj2011")) { af <- rep(NA_real_, length(af)); af_lo <- af }
+  sub_pass <- (!is.na(pr) & pr >= 60) | (!is.na(af_lo) & af_lo >= 1.2)
   rows <- ifelse(!is.na(pac), pac >= 1000, ifelse(sub_pass, TRUE, ifelse(!is.na(pr) | !is.na(af), FALSE, NA)))
   passed <- .scsj_at_least(.scsj_cum(x, rows, 0, 50), 25)
   .scsj_result("andic_subgroup_scsj", passed, which(rows %in% TRUE), list(),
@@ -376,6 +382,8 @@ bleached_horizon_scsj <- function(pedon) {
   if (is.na(x$surface)) return(.scsj_no_surface("bleached_horizon_scsj", x, "IV.1, p. 23"))
   pz <- .scsj_podzolic_rows(x)
   bl <- .scsj_and(.scsj_bleached_rows(x), .scsj_not(.scsj_or(pz$morph, pz$analysis)))
+  # v0.9.495 (Hugo, 2026-12-08, audit A3): to about 1 m (I, p. 1)
+  bl <- .scsj_to_1m(x, bl)
   passed <- .scsj_horizon_within(x, bl, 1)$passed
   .scsj_result("bleached_horizon_scsj", passed, which(bl %in% TRUE), list(),
                if (is.na(passed)) "munsell_value_moist" else character(0), "IV.1, p. 23")
@@ -387,7 +395,8 @@ podzolic_horizon_scsj <- function(pedon) {
   x <- .scsj_profile(pedon)
   if (is.na(x$surface)) return(.scsj_no_surface("podzolic_horizon_scsj", x, "IV.1, p. 24"))
   f <- .scsj_horizon_flags(x)
-  passed <- .scsj_any(f$podzolic)
+  # v0.9.495 (Hugo, 2026-12-08, audit A3): to about 1 m (I, p. 1)
+  passed <- .scsj_any(.scsj_to_1m(x, f$podzolic))
   .scsj_result("podzolic_horizon_scsj", passed, which(f$podzolic %in% TRUE), list(),
                if (is.na(passed)) c("munsell_hue_moist", "al_ox_pct") else character(0), "IV.1, p. 24")
 }
@@ -473,7 +482,8 @@ reddish_scsj <- function(pedon, horizon = "argic") {
   if (is.na(x$surface)) return(.scsj_no_surface("reddish_scsj", x, "III F"))
   f <- .scsj_horizon_flags(x)
   hz <- if (identical(horizon, "weathered")) f$weathered else f$argic
-  passed <- .scsj_any(.scsj_and(hz, x$colour$red))
+  # v0.9.495 (Hugo, 2026-12-08, audit A3): to about 1 m (I, p. 1)
+  passed <- .scsj_any(.scsj_to_1m(x, .scsj_and(hz, x$colour$red)))
   .scsj_result("reddish_scsj", passed, which(hz %in% TRUE), list(horizon = horizon),
                if (is.na(passed)) "munsell_hue_moist" else character(0), "III F, pp. 12-13")
 }
