@@ -780,6 +780,11 @@ thickness_ratio_rp <- function(pedon, numerator, denominator, min = NULL, max = 
     },
     # the exchangeable Al over the sum of the bases, Al/S (the veracrisols
     # under heath, p. 314; 0.9.352)
+    # the exchangeable Al3+ (KCl), al_kcl_cmol else al_cmol (the brunisols
+    # dystriques, pp. 103, 107; v0.9.496, decision 2)
+    al_exch = {
+      al <- .rp_num(x, i, "al_kcl_cmol"); if (is.na(al)) .rp_num(x, i, "al_cmol") else al
+    },
     al_bases = {
       al <- .rp_num(x, i, "al_kcl_cmol"); if (is.na(al)) al <- .rp_num(x, i, "al_cmol")
       b <- vapply(c("ca_cmol", "mg_cmol", "k_cmol", "na_cmol"), function(a) .rp_num(x, i, a), 0)
@@ -792,7 +797,8 @@ thickness_ratio_rp <- function(pedon, numerator, denominator, min = NULL, max = 
   switch(attribute, bs = c("bs_pct", "cec_cmol"), ca_mg = c("ca_cmol", "mg_cmol"),
          sum_bases = c("ca_cmol", "mg_cmol", "k_cmol", "na_cmol"),
          caco3_mgco3 = c("caco3_pct", "mgco3_pct"), camg_sat = c("ca_cmol", "mg_cmol", "cec_cmol"),
-         al_bases = c("al_kcl_cmol", "ca_cmol", "mg_cmol", "k_cmol", "na_cmol"), attribute)
+         al_bases = c("al_kcl_cmol", "ca_cmol", "mg_cmol", "k_cmol", "na_cmol"),
+         al_exch = c("al_kcl_cmol", "al_cmol"), attribute)
 }
 
 # The mineral layers of the frame (no holorganic O or H, no rock R).
@@ -1319,6 +1325,40 @@ anthropic_history_rp <- function(pedon, min_depth = 50) {
   p <- isTRUE(.rule_check(d, min_depth, "depth", "min", .RP_SYSTEM))
   .rp_answer(p, notes = sprintf("history %s over %s cm", hist, format(d)),
              distance = if (!p) .rule_distance(d, min_depth, "depth", "min", "any", .RP_SYSTEM) else NA_real_)
+}
+
+#' A hard layer within a depth for the anthroposols lithiques (RP 2008)
+#'
+#' The qualifier lithique of the anthroposols (p. 95) counts a hard layer
+#' that is natural (an R) or artificial (concrete, stone, brick): an R of
+#' the frame, else a layer starting within `depth` cm (50 +/- 10) of
+#' technic hard material (technic_hardmaterial_pct 95 or more, or a
+#' designation of asphalt or concrete, as technic_hard_material() reads it)
+#' or of anthropic material recorded very hard or indurated.
+#' v0.9.496 (Hugo, 2026-12-08, France A unmeasured): until v0.9.495 only an
+#' R counted.
+#' @noRd
+hard_layer_rp <- function(pedon, depth = 50) {
+  r <- horizon_within_rp(pedon, codes = list("R"), depth = depth)
+  if (isTRUE(r$passed)) return(r)
+  fr <- .rp_frame(pedon)
+  if (!nrow(fr)) return(r)
+  x <- .rp_view(pedon)
+  t <- .rule_threshold(depth, "depth", "max", .RP_SYSTEM)
+  top <- .rp_tops(fr)
+  art <- vapply(seq_len(nrow(fr)), function(k) {
+    i <- fr$horizon_idx[k]
+    if (is.na(top[k]) || top[k] > t) return(FALSE)
+    if (isTRUE(.rp_num(x, i, "technic_hardmaterial_pct") >= 95)) return(TRUE)
+    if (isTRUE(grepl("asph|asfalt|concret|b\u00e9ton|beton", .rp_des(x, i), ignore.case = TRUE))) return(TRUE)
+    !is.na(.rp_anthropic_kind(fr, x, k)) &&
+      isTRUE(grepl("very hard|extremely hard|indurat", .rp_txt(x, i, "rupture_resistance")))
+  }, NA)
+  if (any(art)) {
+    return(.rp_answer(TRUE, layers = fr$horizon_idx[art],
+                      notes = sprintf("an artificial hard layer within %s cm", format(t))))
+  }
+  r
 }
 
 #' A recorded origin of the layers within a depth (RP 2008)

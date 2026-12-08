@@ -124,6 +124,11 @@ references:
       all_of:
         - *brun_core
         - attribute_rp: {attribute: bs, threshold: 50, direction: max, kind: bs, open: true, codes: [S], layers: weighted}
+        # v0.9.496 (Hugo, 2026-12-08, decision 2): the S of the dystriques
+        # has a pH in water over 5.0 and little exchangeable Al, under 2
+        # cmol+/kg (pp. 103, 107); not recorded, undecided
+        - attribute_rp: {attribute: ph_h2o, threshold: 5.0, direction: min, kind: ph, codes: [S], layers: all}
+        - attribute_rp: {attribute: al_exch, threshold: 2, direction: max, codes: [S], layers: all}
     imperfect:
       - criterion: "an S over 10 cm under O horizons, no A (p. 240; Hugo's decision 9, 2026-11-04)"
         page: "240"
