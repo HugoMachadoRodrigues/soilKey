@@ -62,6 +62,9 @@
 #'             \code{\link{classify_usda}} to append the USDA family
 #'             (5th category) to the subgroup. Default \code{FALSE} keeps
 #'             the output byte-identical to earlier versions.
+#' @param include_familia When \code{x} is a \code{PedonRecord}, passes
+#'             through to \code{\link{classify_sibcs}} to add the SiBCS
+#'             family (5th level). Default \code{TRUE}, as before.
 #' @param specifiers When \code{x} is a \code{PedonRecord}, passes through
 #'             to \code{\link{classify_wrb2022}} to attach WRB depth
 #'             specifiers (Epi-/Endo-/...) to depth-anchored qualifiers.
@@ -652,7 +655,7 @@ report <- function(x,
 #' @param file   Output \code{.html} path.
 #' @param pedon  Optional \code{PedonRecord}.
 #' @param title  Report title.
-#' @param include_family,specifiers Passed through to the keys when
+#' @param include_family,include_familia,specifiers Passed through to the keys when
 #'               \code{x} is a \code{PedonRecord}; see \code{\link{report}}.
 #' @param lang   Report language; \code{"en"} (default) or \code{"pt"}
 #'               (Brazilian Portuguese).

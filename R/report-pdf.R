@@ -35,7 +35,7 @@
 #' @param file   Output \code{.pdf} path.
 #' @param pedon  Optional \code{PedonRecord}.
 #' @param title  Report title.
-#' @param include_family,specifiers Passed through to the keys when
+#' @param include_family,include_familia,specifiers Passed through to the keys when
 #'               \code{x} is a \code{PedonRecord}; see \code{\link{report}}.
 #' @param lang   Report language, \code{"en"} (default) or \code{"pt"}
 #'               (Brazilian Portuguese).

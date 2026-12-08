@@ -40,6 +40,10 @@ three keys are run here), passes through to
 (5th category) to the subgroup. Default \code{FALSE} keeps
 the output byte-identical to earlier versions.}
 
+\item{include_familia}{When \code{x} is a \code{PedonRecord}, passes
+through to \code{\link{classify_sibcs}} to add the SiBCS
+family (5th level). Default \code{TRUE}, as before.}
+
 \item{specifiers}{When \code{x} is a \code{PedonRecord}, passes through
 to \code{\link{classify_wrb2022}} to attach WRB depth
 specifiers (Epi-/Endo-/...) to depth-anchored qualifiers.

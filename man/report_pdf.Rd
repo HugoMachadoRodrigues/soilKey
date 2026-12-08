@@ -27,7 +27,7 @@ report_pdf(
 
 \item{title}{Report title.}
 
-\item{include_family, specifiers}{Passed through to the keys when
+\item{include_family, include_familia, specifiers}{Passed through to the keys when
 \code{x} is a \code{PedonRecord}; see \code{\link{report}}.}
 
 \item{lang}{Report language, \code{"en"} (default) or \code{"pt"}
