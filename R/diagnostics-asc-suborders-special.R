@@ -359,7 +359,9 @@ mottled_profile_asc <- function(pedon, mottled = TRUE) {
 #' carbonate, in every horizon of the solum, and less than 20 % hard
 #' carbonate in each), and, for a calcareous horizon, "lithocalcic" (more than 50 %
 #' hard carbonate), "supracalcic" (20 to 50 %), "hypercalcic" (more than 20 %
-#' soft and less than 20 % hard) and "calcic" (any other).
+#' soft and less than 20 % hard) and "calcic" (any other; since 0.9.495
+#' also a calcareous soil with no calcareous horizon that fits none of the
+#' other carbonate classes).
 #' @noRd
 carbonate_suborder_asc <- function(pedon, class = c("hypergypsic", "carbonatic", "hypocalcic", "lithocalcic",
                                                     "supracalcic", "hypercalcic", "calcic")) {
@@ -424,7 +426,25 @@ carbonate_suborder_asc <- function(pedon, class = c("hypergypsic", "carbonatic",
                                     ifelse(is.na(c$soft) | is.na(c$hard), NA, TRUE))),
         calcic = rep(TRUE, x$n))
       v <- .and3v(calc_h, test)
-      if (any(v %in% TRUE)) TRUE else if (all(v %in% FALSE)) FALSE else NA
+      by_horizon <- if (any(v %in% TRUE)) TRUE else if (all(v %in% FALSE)) FALSE else NA
+      if (class == "calcic" && !isTRUE(by_horizon)) {
+        # v0.9.495 (Hugo, 2026-12-08, audit B3): Calcic is also the residual
+        # of the carbonate classes: a calcareous soil (some horizon of the
+        # solum calcareous) with no calcareous horizon that is not
+        # Hypocalcic, Lithocalcic, Supracalcic or Hypercalcic is Calcic,
+        # where up to 0.9.494 it fitted no class and nothing was undecided
+        # (Calcarosols, suborders; the carbonate great groups of the
+        # Chromosols, Dermosols and Kandosols). The text writes Calcic as
+        # 'other soils with a calcareous horizon'; Hugo's decision reads it
+        # as the residual. Undecided while one of those classes is.
+        calc <- .asc_calcareous(x)
+        some <- if (!length(sol)) NA else if (any(calc[c(sol, maybe)] %in% TRUE)) TRUE
+                else if (all(calc[c(sol, maybe)] %in% FALSE)) FALSE else NA
+        others <- vapply(c("hypocalcic", "lithocalcic", "supracalcic", "hypercalcic"),
+                         function(k) carbonate_suborder_asc(pedon, k)$passed, NA)
+        residual <- .and3(some, if (any(others %in% TRUE)) FALSE else if (all(others %in% FALSE)) TRUE else NA)
+        .any3(c(by_horizon, residual))
+      } else by_horizon
     })
   .asc_result(paste0("carbonate_", class), passed, which(calc_h %in% TRUE),
               list(soft_pct = c$soft, hard_pct = c$hard, calcareous_horizon = calc_h),

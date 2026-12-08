@@ -341,10 +341,35 @@
   FALSE
 }
 
+# v0.9.495 (Hugo, 2026-12-08, audit A1): the thickness above the boundary
+# of the textural B, tested against the glossary's 30 mm: from the top of
+# the run of A horizons (A1, A2, A3, AB, A/B, AC) and B1 horizons (B1, BA,
+# B/A) that ends in row j, contiguous and of the present soil, down to the
+# bottom of j. A row j of unknown role counts alone. TRUE above 3 cm, NA
+# when a depth is missing.
+.asc_thick_above <- function(x, j, live) {
+  h <- x$h
+  a_roles <- c("A1", "A2", "A3", "AB", "A/B", "AC", "B1", "BA", "B/A")
+  if (is.na(h$top_cm[j]) || is.na(h$bottom_cm[j])) return(NA)
+  top <- h$top_cm[j]
+  if (x$role[j] %in% a_roles) {
+    cand <- live[x$role[live] %in% a_roles & x$mineral[live] & !is.na(h$bottom_cm[live]) &
+                 !is.na(h$top_cm[live]) & h$top_cm[live] < top]
+    repeat {
+      up <- cand[abs(h$bottom_cm[cand] - top) <= 0.5]
+      if (!length(up)) break
+      top <- min(h$top_cm[up])
+      cand <- cand[h$top_cm[cand] < top]
+    }
+  }
+  (h$bottom_cm[j] - top) > 3
+}
+
 #' Clear or abrupt textural B horizon (ASC)
 #'
 #' A B horizon (normally the B2t) whose upper boundary is clear, abrupt or
-#' sharp under a horizon more than 30 mm thick, with the clay increase of
+#' sharp under a horizon more than 30 mm thick (the A horizons above the
+#' boundary taken together, since 0.9.495), with the clay increase of
 #' the glossary across it. The boundary is the lower boundary recorded for
 #' the horizon above (boundary_distinctness; a recorded "sharp" passes). Each
 #' horizon is read by its field texture grade (the glossary's equivalents),
@@ -389,7 +414,12 @@ textural_b_asc <- function(pedon) {
     if (!contiguous) {
       res <- c(res, NA); out[[length(out) + 1L]] <- list(row = i, above = j, passed = NA); next
     }
-    thick_ok <- if (is.na(x$thick[j])) NA else x$thick[j] > 3
+    # v0.9.495 (Hugo, 2026-12-08, audit A1): the 30 mm is read on the A
+    # horizon above the boundary (glossary, 'Clear or abrupt textural B
+    # horizon': the overlying horizon is 'normally an A'), i.e. on the
+    # contiguous A (or A and B1) horizons down to the boundary, not on the
+    # lowest of them alone: a thin A2 under a thick A1 no longer blocks it
+    thick_ok <- .asc_thick_above(x, j, live)
     clay_ok <- .asc_texture_contrast(x, j, i)
     r <- .and3(is_b %||% NA, thick_ok, sharp[j], clay_ok)
     res <- c(res, r); out[[length(out) + 1L]] <- list(row = i, above = j, passed = r)
@@ -484,41 +514,61 @@ chromosol_asc <- function(pedon) {
 #' Anthroposols (ASC order, key step 1)
 #'
 #' Human-made or profoundly altered soils, recognised from a record of human
-#' origin: artefacts (artefacts_pct above 0) or an anthropic layer origin,
-#' in material from the surface. Where it buries a pre-existing soil (a
-#' buried horizon, or an A or B horizon, below it) it must be at least 0.3 m
-#' thick; thinner material there is a phase of the soil below. Without such a
-#' record the soil is not an Anthroposol.
+#' origin in material from the surface: a layer whose origin names anthropic
+#' material. Artefacts alone (artefacts_pct above 0) in a layer of no
+#' recorded origin leave it undecided; in a layer whose recorded origin is
+#' natural they are a trace, not anthropic material (since 0.9.495). Where
+#' it buries a pre-existing soil (a buried horizon, or an A or B horizon,
+#' below it) it must be at least 0.3 m thick; thinner material there is a
+#' phase of the soil below. Without such a record the soil is not an
+#' Anthroposol.
 #' @noRd
 anthroposol_asc <- function(pedon) {
   x <- .asc_horizons(pedon); h <- x$h
   origin <- tolower(as.character(h$layer_origin %||% rep(NA_character_, x$n)))
-  anthro <- (!is.na(h$artefacts_pct) & h$artefacts_pct > 0) |
-            grepl(paste0("\\b(anthropic|anthropogenic|technic|artefacts?|artifacts?|spolic|garbic|urbic|",
-                         "dredged|dredge spoil|hortic|landfill|artificial fill|fill material|made ground|spoil|tailings|mine waste)\\b"),
-                  origin)
-  ord <- order(h$top_cm, na.last = NA)
-  # an O1 (litter) at the surface is outside the solum: the run starts below
-  start <- 0
-  for (i in ord) { if (x$role[i] %in% "O1" && !anthro[i] && !is.na(h$bottom_cm[i]) && abs(h$top_cm[i] - start) <= 0.5) start <- h$bottom_cm[i] else break }
-  ord <- ord[!(x$role[ord] %in% "O1" & h$top_cm[ord] < start)]
-  run <- 0; prev <- NA_real_; rows <- integer(0)
-  for (i in ord) {
-    if (!anthro[i]) break
-    if (!is.na(prev) && abs(h$top_cm[i] - prev) > 0.5) break
-    if (is.na(prev) && abs(h$top_cm[i] - start) > 0.5) break
-    if (is.na(h$bottom_cm[i])) { run <- Inf; rows <- c(rows, i); break }
-    run <- run + (h$bottom_cm[i] - h$top_cm[i]); prev <- h$bottom_cm[i]; rows <- c(rows, i)
+  anthro_origin <- grepl(paste0("\\b(anthropic|anthropogenic|technic|artefacts?|artifacts?|spolic|garbic|urbic|",
+                                "dredged|dredge spoil|hortic|landfill|artificial fill|fill material|made ground|spoil|tailings|mine waste)\\b"),
+                         origin)
+  # v0.9.495 (Hugo, 2026-12-08, audit A5): the surface run must be anthropic
+  # material (Anthroposols, Definition: the creation of new soil parent
+  # materials, anthropic materials 0.3 m or more over a buried soil), not
+  # any trace of artefacts: artefacts in a layer of unrecorded origin may be
+  # anthropic material (undecided); in a layer of recorded natural origin
+  # they are a trace. Up to 0.9.494 any artefact (> 0 %) made the layer
+  # anthropic.
+  arte <- !is.na(h$artefacts_pct) & h$artefacts_pct > 0
+  no_origin <- is.na(h$layer_origin %||% rep(NA_character_, x$n)) | !nzchar(trimws(origin)) | origin %in% "na"
+  anthro <- ifelse(anthro_origin, TRUE, ifelse(arte & no_origin, NA, FALSE))
+  ord0 <- order(h$top_cm, na.last = NA)
+  one <- function(anthro) {
+    ord <- ord0
+    # an O1 (litter) at the surface is outside the solum: the run starts below
+    start <- 0
+    for (i in ord) { if (x$role[i] %in% "O1" && !anthro[i] && !is.na(h$bottom_cm[i]) && abs(h$top_cm[i] - start) <= 0.5) start <- h$bottom_cm[i] else break }
+    ord <- ord[!(x$role[ord] %in% "O1" & h$top_cm[ord] < start)]
+    run <- 0; prev <- NA_real_; rows <- integer(0)
+    for (i in ord) {
+      if (!anthro[i]) break
+      if (!is.na(prev) && abs(h$top_cm[i] - prev) > 0.5) break
+      if (is.na(prev) && abs(h$top_cm[i] - start) > 0.5) break
+      if (is.na(h$bottom_cm[i])) { run <- Inf; rows <- c(rows, i); break }
+      run <- run + (h$bottom_cm[i] - h$top_cm[i]); prev <- h$bottom_cm[i]; rows <- c(rows, i)
+    }
+    below <- setdiff(ord, rows)
+    soil_below <- any(x$des$buried[below]) ||
+                  any(x$role[below] %in% c("A1", "A2", "A3", "AB", "A/B", "BA", "B/A", "B1", "B2", "B3", "BC", "B/C"))
+    # rows of unknown role below may be a buried soil
+    buries <- if (soil_below) TRUE else if (any(!x$des$known[below])) NA else FALSE
+    passed <- if (!length(rows)) FALSE else if (run >= 30) TRUE
+              else if (isTRUE(buries)) FALSE else if (identical(buries, FALSE)) run > 0 else NA
+    list(passed = passed, rows = rows, run = run, buries = buries)
   }
-  below <- setdiff(ord, rows)
-  soil_below <- any(x$des$buried[below]) ||
-                any(x$role[below] %in% c("A1", "A2", "A3", "AB", "A/B", "BA", "B/A", "B1", "B2", "B3", "BC", "B/C"))
-  # rows of unknown role below may be a buried soil
-  buries <- if (soil_below) TRUE else if (any(!x$des$known[below])) NA else FALSE
-  passed <- if (!length(rows)) FALSE else if (run >= 30) TRUE
-            else if (isTRUE(buries)) FALSE else if (identical(buries, FALSE)) run > 0 else NA
-  .asc_result("anthroposol_asc", passed, rows, list(anthropic_thickness_cm = run, buries_a_soil = buries),
-              character(0), "Key to orders, step 1; Anthroposols")
+  lo <- one(anthro %in% TRUE); hi <- one(!(anthro %in% FALSE))
+  passed <- if (identical(lo$passed, hi$passed)) lo$passed else NA
+  .asc_result("anthroposol_asc", passed, lo$rows, list(anthropic_thickness_cm = lo$run, buries_a_soil = lo$buries,
+                                                       artefacts_unrecorded_origin = any(is.na(anthro))),
+              if (is.na(passed)) c("layer_origin", "artefacts_pct") else character(0),
+              "Key to orders, step 1; Anthroposols")
 }
 
 # ---- Organosols -----------------------------------------------------------------
@@ -527,7 +577,8 @@ anthroposol_asc <- function(pedon) {
 # (to 18 % at 60 % clay) where saturated for long periods or drained, or at
 # least 20 % where saturated for a few days at most. When the saturation is
 # not known, 20 % or more passes and less than the clay-scaled limit fails.
-# An O or P designation counts where organic C is not measured.
+# An O2 or P designation counts where organic C is not measured (an O1
+# litter does not, since 0.9.495).
 .asc_organic_material <- function(x, pedon) {
   h <- x$h
   wet <- .asc_organic_saturation(pedon)
@@ -542,8 +593,13 @@ anthroposol_asc <- function(pedon) {
   # designation speaks only where organic C is not measured
   tx <- x$clay$texture
   by_tx <- ifelse(is.na(tx$grade), NA, tx$grade == "peat")
+  # v0.9.495 (Hugo, 2026-12-08, audit A4): an O1 (litter) no longer counts
+  # as organic material by its designation alone: the glossary keeps it out
+  # of the solum ('Solum': not yet subject to significant soil forming
+  # conditions), and soilKey leaves it out of the Organosol subgroups and
+  # the surface; with organic C measured, the C decides as for any horizon
   ifelse(!is.na(oc), by_oc,
-         ifelse(x$des$known, x$role %in% c("O1", "O2", "P"),
+         ifelse(x$des$known, x$role %in% c("O2", "P"),
                 ifelse(!is.na(by_tx), by_tx, NA)))
 }
 
@@ -581,13 +637,32 @@ anthroposol_asc <- function(pedon) {
 }
 
 # Definition (ii) of the Organosols: organic materials from the surface, at
-# least 10 cm, on rock, a hard layer, saprolite, or mineral material no
-# thicker than them; decided only when the layers of unknown organic status
+# least 10 cm, on rock, a hard layer, saprolite or fragmental material
+# (since 0.9.495), or mineral material no thicker than them; decided only when the layers of unknown organic status
 # do not matter.
 .asc_organic_branch2 <- function(x, om) {
   h <- x$h; top <- h$top_cm; bot <- h$bottom_cm
   ord <- order(top, na.last = NA)
-  hard <- x$hard
+  # v0.9.495 (Hugo, 2026-12-08, audit A3): key to orders, step 2 (ii): the
+  # organic materials may also rest directly on partially weathered or
+  # decomposed rock or saprolite, or on fragmental material (gravel,
+  # cobbles, stones) whose interstices hold organic material. Saprolite as
+  # the Organosol subgroups read it (.asc_substrate_kind; an A or B horizon
+  # only when its origin names saprolite), fragmental material as their
+  # Rudaceous subgroup does (coarse fragments 50 % or more, or an origin
+  # naming gravel, cobbles, stones, boulders, scree or talus), with the
+  # contact under the organic materials taken as holding organic material.
+  # Up to 0.9.494 only rock and hard layers counted.
+  n <- x$n
+  origin <- tolower(paste(h$layer_origin %||% rep(NA, n), h$rock_origin %||% rep(NA, n)))
+  soil_hz <- grepl("^[AB]", x$role %||% rep("", n)) & !(x$role %in% "B/C")
+  named_sap <- grepl("saprolit|saprock|weathered rock|decomposed rock", origin)
+  sap <- vapply(seq_len(n), function(i) identical(.asc_substrate_kind(x, i), "saprolite"), NA) &
+         (!soil_hz | named_sap)
+  cf <- h$coarse_fragments_pct %||% rep(NA_real_, n)
+  frag <- ((!is.na(cf) & cf >= 50) | grepl("gravel|cobble|stones|boulder|scree|talus", origin)) &
+          !(om %in% TRUE)
+  hard <- x$hard | sap | frag
   branch2_with <- function(org) {
     run <- 0; prev <- 0; k <- 0L
     for (i in ord) {
@@ -612,9 +687,24 @@ anthroposol_asc <- function(pedon) {
   if (identical(b_lo, b_hi)) b_lo else NA
 }
 
+# Regular flooding by tidal waters (key to orders, steps 2 and 5: the
+# Organosols exclude soils regularly inundated by saline tidal waters, the
+# Hydrosols include them): site$tidal_inundation, or, since 0.9.495, a
+# landform element of the tidal zone.
+# v0.9.495 (Hugo, 2026-12-08, audit A2): an intertidal flat or a tidal creek
+# recorded as the landform element (site$landform_element, Field Handbook
+# landform elements) is tidal flooding, a recorded site observation; no
+# loader fills tidal_inundation, so the step was never taken on survey data.
+.asc_tidal <- function(pedon) {
+  if (isTRUE(as.logical(pedon$site$tidal_inundation %||% NA)[1L])) return(TRUE)
+  el <- tolower(trimws(as.character(pedon$site$landform_element %||% NA)[1L]))
+  !is.na(el) && grepl("\\bintertidal flats?\\b|\\btidal creeks?\\b", el)
+}
+
 #' Organosols (ASC order, key step 2)
 #'
-#' Not regularly flooded by saline tides (site$tidal_inundation), and either
+#' Not regularly flooded by saline tides (site$tidal_inundation, or an
+#' intertidal flat or tidal creek landform element), and either
 #' more than 0.4 m of organic materials within the upper 0.8 m, or organic
 #' materials from the surface to at least 0.1 m resting directly on rock, a
 #' hard layer or saprolite, or on mineral material no thicker than the
@@ -623,7 +713,7 @@ anthroposol_asc <- function(pedon) {
 organosol_asc <- function(pedon) {
   x <- .asc_horizons(pedon); h <- x$h
   om <- .asc_organic_material(x, pedon)
-  tidal <- isTRUE(as.logical(pedon$site$tidal_inundation %||% NA))
+  tidal <- .asc_tidal(pedon)
   top <- h$top_cm; bot <- h$bottom_cm
   w <- ifelse(!is.na(top) & !is.na(bot), .asc_overlap(top, bot, 0, 80), NA)
   t_true <- sum(w[om %in% TRUE], na.rm = TRUE)
@@ -748,11 +838,12 @@ vertosol_asc <- function(pedon) {
 #' passes, less than 60 fails, between is undecided), otherwise from the site
 #' drainage class (very poorly drained passes, poorly drained is undecided,
 #' imperfectly drained or better fail), or tidal flooding
-#' (site$tidal_inundation).
+#' (site$tidal_inundation, or an intertidal flat or tidal creek landform
+#' element, since 0.9.495).
 #' @noRd
 hydrosol_asc <- function(pedon) {
   x <- .asc_horizons(pedon); h <- x$h
-  if (isTRUE(as.logical(pedon$site$tidal_inundation %||% NA)))
+  if (.asc_tidal(pedon))
     return(.asc_result("hydrosol_asc", TRUE, integer(0), list(route = "tidal"),
                        character(0), "Key to orders, step 5; Hydrosols"))
   days <- h$water_saturation_days
