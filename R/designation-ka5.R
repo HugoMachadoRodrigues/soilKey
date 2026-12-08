@@ -528,6 +528,15 @@
     r$with <- vapply(seq_len(length(reads) - 1L), function(i)
       paste0(r$part_prefixes[i], r$parts[i]), "")
   }
+  # v0.9.495 (Hugo, 2026-12-08, audit B10): the Gr combines only with the Ah
+  # and the Aa, the Gor only with the A and the M (pp. 105-106); another
+  # part is read with a note
+  if (length(reads) > 1L && isTRUE(grepl("^Go?r$", r$code))) {
+    wp <- r$parts[-length(reads)]
+    ok_w <- if (r$code == "Gr") wp %in% c("Ah", "Aa") else substr(wp, 1L, 1L) %in% c("A", "M")
+    if (!all(ok_w)) r$notes <- c(r$notes, sprintf("%s: the %s combines only with %s (pp. 105-106)", x, r$code,
+                                                  if (r$code == "Gr") "the Ah and the Aa" else "the A and the M"))
+  }
   n <- length(reads)
   whole <- if (n > 1L) paste0(paste0(r$part_prefixes[-n], r$parts[-n], joiners, collapse = ""), r$code) else r$code
   r$defined <- whole %in% voc$defined || (length(reads) == 1L && last$defined)
@@ -651,7 +660,17 @@
   out <- list(strong = FALSE, likely = NA_character_)
   if (!isTRUE(r$known) || isTRUE(r$wildcard) || length(r$ka6)) return(out)
   if (.KA5_DEG %in% r$joiners) out$strong <- TRUE
-  if (any(nzchar(r$part_prefixes))) out$strong <- TRUE
+  # v0.9.495 (Hugo, 2026-12-08, audit C1): a lower-case prefix is a strong
+  # sign only on a master p. 84 allows it on (b only on E and A; bC, bBw
+  # are no KA5 signs); a prefix not allowed there is neutral
+  pre_ok <- vapply(seq_along(r$part_prefixes), function(k) {
+    pp <- r$part_prefixes[k]
+    if (!nzchar(pp)) return(FALSE)
+    pre <- .ka5_split_prefixes(pp, voc)
+    ms <- substr(sub("^[^A-Z]*", "", r$parts[k]), 1L, 1L)
+    length(pre) > 0L && nzchar(ms) && all(vapply(pre, function(p) ms %in% voc$prefix_hosts[[p]], NA))
+  }, NA)
+  if (any(pre_ok)) out$strong <- TRUE
   if (!is.na(r$bs_mark)) out$strong <- TRUE
   if (any(r$parts %in% voc$strong)) out$strong <- TRUE
   lk <- r$parts[r$parts %in% voc$likely]
@@ -673,6 +692,9 @@
   if (grepl("^[2-9][A-Z]", s)) return(TRUE)
   x <- sub("^(VIII|VII|III|IX|VI|IV|II)(?=[A-Z])", "", s, perl = TRUE)
   x <- sub("[0-9]+$", "", x)
+  # v0.9.495 (Hugo, 2026-12-08, audit C1): the veto looks behind lower-case
+  # prefixes (bBw is the FAO Bw with a prefix, not a KA5 symbol)
+  x <- sub("^[a-z]+(?=[A-Z])", "", x, perl = TRUE)
   if (grepl("/", x, fixed = TRUE)) return(TRUE)
   if (grepl("[ABCEFHLMOPRSTGY][ABCEFHLMOPRSTGY]", x)) return(TRUE)
   # Ck and Oe as designations: FAO, USDA or CSSC (in the KA5 they are field

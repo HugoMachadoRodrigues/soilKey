@@ -1143,6 +1143,7 @@
     res$trace$variety <- list(symbol = NA_character_, name = NA_character_, named = character(0), undecided = und$code,
                               combination = comb, overlay = ov_row, base_saturation = ctx$memo$bs,
                               development_depth = .ka5_var_development_depth(v, ty))
+    res$trace$variety <- .ka5_variety_trace_row(res$trace$variety)
     if (nrow(und)) res$warnings <- c(res$warnings, .ka5_var_open_note(und))
     if (!is.null(comb$notes) && length(comb$notes)) res$warnings <- c(res$warnings, paste0("Variety (Tab. 46 no. 17): ", comb$notes))
     return(res)
@@ -1178,10 +1179,29 @@
   res$trace$variety <- list(symbol = fm$symbol, name = fm$name, name_en = fm$name_en, named = named$code,
                             undecided = und$code, combination = comb, overlay = ov_row,
                             base_saturation = ctx$memo$bs, development_depth = .ka5_var_development_depth(v, ty))
+  res$trace$variety <- .ka5_variety_trace_row(res$trace$variety)
   res$warnings <- c(res$warnings, sprintf("Variety (Tab. 46, 49, 50; Q1): %s (%s).", fm$name, fm$symbol))
   if (!is.null(comb$notes) && length(comb$notes)) res$warnings <- c(res$warnings, paste0("Variety (Tab. 46 no. 17): ", comb$notes))
   if (nrow(und)) res$warnings <- c(res$warnings, .ka5_var_open_note(und))
   res
+}
+
+# v0.9.495 (Hugo, 2026-12-08, audit C6): the variety summary of the trace
+# reads as one step in the flat trace (.flatten_key_trace(), report_html()):
+# the symbol named (selected), the varieties left open (undecided) or none
+# (failed), instead of its fields read as classes.
+.ka5_variety_trace_row <- function(tv) {
+  tv$code <- if (length(tv$symbol) == 1L && !is.na(tv$symbol)) tv$symbol else ""
+  if (length(tv$named) || nzchar(tv$code)) {
+    tv$tests <- c(as.character(tv$named), tv$code)
+  } else if (length(tv$undecided)) {
+    tv$passed <- NA
+    tv$name <- sprintf("undecided: %s", paste(tv$undecided, collapse = ", "))
+  } else {
+    tv$passed <- FALSE
+    tv$name <- "no variety"
+  }
+  tv
 }
 
 # The note on the varieties the data leave open.

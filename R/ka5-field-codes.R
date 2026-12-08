@@ -34,6 +34,17 @@
   Uu = "U", Uls = "U", Us = "U", Ut2 = "U", Ut3 = "U", Ut4 = "U",
   Tt = "T", Tl = "T", Tu2 = "T", Tu3 = "T", Tu4 = "T", Ts2 = "T", Ts3 = "L", Ts4 = "L")
 
+# v0.9.495 (Hugo, 2026-12-08, audit B3): the texture class of the Ah humus
+# minimum and the Bt clay difference (p. 93: 1 clay < 17 and silt < 50; 2
+# clay < 17 and silt >= 50, or clay 17 to < 45; 3 clay >= 45) of each
+# Bodenart, by its clay and silt ranges in Tab. 30 (pp. 143-145), not by its
+# main group: every sand and Sl4, Slu are class 1; Tt, Tl, Tu2, Ts2 class 3.
+.KA5_TEXTURE_AH_CLASS <- c(
+  Ss = 1L, Sl2 = 1L, Sl3 = 1L, Sl4 = 1L, Slu = 1L, St2 = 1L, St3 = 2L, Su2 = 1L, Su3 = 1L, Su4 = 1L,
+  Ls2 = 2L, Ls3 = 2L, Ls4 = 2L, Lt2 = 2L, Lt3 = 2L, Lts = 2L, Lu = 2L,
+  Uu = 2L, Uls = 2L, Us = 2L, Ut2 = 2L, Ut3 = 2L, Ut4 = 2L,
+  Tt = 3L, Tl = 3L, Tu2 = 3L, Tu3 = 2L, Tu4 = 2L, Ts2 = 3L, Ts3 = 2L, Ts4 = 2L)
+
 # Liste 18: the colour words, the words before them and the one after them.
 .KA5_COLOURS <- c("bl", "bn", "ge", "gn", "ro", "gr", "sw", "we", "vi", "or", "ol", "tk", "oc")
 .KA5_COLOUR_BEFORE <- c("hh", "dd", "le", "fa", "sm", "h", "d")
