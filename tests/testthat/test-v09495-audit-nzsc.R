@@ -71,7 +71,7 @@ test_that("A3: a predominantly sandy-skeletal profile reads carbonate to 150 cm"
 test_that("A5, C7: unrecorded fragments are none, unless a texture word shows them", {
   h <- data.table::data.table(coarse_fragments_pct = c(NA, NA, 10, NA, NA),
                               coarse_fragments_noted = c(NA, "gravelly", NA, NA, NA),
-                              weathering_stage = c(NA, NA, NA, "completely weathered", NA),
+                              weathered_fragments_pct = c(NA, NA, NA, 40, NA),
                               gravel_pct = c(NA, NA, NA, NA, 5))
   expect_identical(.nzsc_coarse_fragments(h), c(0, NA, 10, NA, NA))
   # vitric material: the sand and glass decide when fragments are not recorded
@@ -87,31 +87,31 @@ test_that("A5, C7: unrecorded fragments are none, unless a texture word shows th
 
 # ---- A6, A1: weathering of rock fragments; Granular 2(a) ----
 
-test_that("A6: the order key reads the weathering of rock fragments", {
+test_that("A6: the order key reads weathered_fragments_pct only (Hugo, 2026-10-29)", {
   gr <- make_nzsc4_example("granular")
-  cw <- .nz_mod(gr, coarse_fragments_pct = c(0, 10, 10, 10),
-                weathering_stage = c(NA, "completely weathered", "completely weathered", "completely weathered"))
-  expect_true(isTRUE(granular_soils_nzsc(cw)$passed))
-  sw <- .nz_mod(cw, weathering_stage = c(NA, "slightly weathered", "slightly weathered", "slightly weathered"))
-  expect_false(isTRUE(granular_soils_nzsc(sw)$passed))
-  un <- .nz_mod(cw, weathering_stage = NA_character_)
-  expect_true(is.na(granular_soils_nzsc(un)$passed))
-  # A1: highly (not very highly) weathered fragments do not pass (printed edition)
-  hw <- .nz_mod(cw, weathering_stage = c(NA, "highly weathered", "highly weathered", "highly weathered"))
-  expect_false(isTRUE(granular_soils_nzsc(hw)$passed))
+  # fragments recorded, none weathered (not recorded reads as none): fails
+  fr <- .nz_mod(gr, coarse_fragments_pct = c(0, 10, 10, 10))
+  expect_false(isTRUE(granular_soils_nzsc(fr)$passed))
+  # weathering_stage describes the parent material: not read
+  ws <- .nz_mod(fr, weathering_stage = c(NA, "completely weathered", "completely weathered", "completely weathered"))
+  expect_identical(granular_soils_nzsc(ws)$passed, granular_soils_nzsc(fr)$passed)
+  # a weathered share leaves "very highly or completely weathered" open
+  wf <- .nz_mod(fr, weathered_fragments_pct = c(0, 60, 60, 60))
+  expect_true(is.na(granular_soils_nzsc(wf)$passed))
+  # no fragments: as before
+  expect_true(isTRUE(granular_soils_nzsc(.nz_mod(gr, coarse_fragments_pct = 0))$passed))
   expect_identical(.nzsc_frag_very_weathered(data.table::data.table(
-    weathering_stage = c("very highly weathered", "moderately weathered", NA, NA),
-    weathered_fragments_pct = c(NA, NA, 0, 50))), c(TRUE, FALSE, FALSE, NA))
+    weathering_stage = c("very highly weathered", NA, NA),
+    weathered_fragments_pct = c(NA, 0, 50))), c(FALSE, FALSE, NA))
   expect_identical(.nzsc_frag_weathered(data.table::data.table(
-    weathering_stage = c("fresh", "weathered", NA, NA),
-    weathered_fragments_pct = c(NA, NA, 30, NA))), c(FALSE, TRUE, TRUE, NA))
-  # Melanic 4(a): very highly weathered fragments do not count
+    weathering_stage = c("weathered", NA, NA),
+    weathered_fragments_pct = c(NA, 30, 0))), c(FALSE, TRUE, FALSE))
+  # Melanic 4(a): fragments not recorded as weathered count as not very
+  # weathered; a weathered share leaves the B part open
   me <- make_nzsc4_example("melanic")
   x <- .nz_mod(me, munsell_value_moist = c(2, 3, 3, NA), field_texture = c("clay loam", "clay", "clay", NA),
                clay_pct = c(34, 45, 45, NA), weathering_stage = c(NA, "completely weathered", "completely weathered", NA))
-  expect_false(isTRUE(melanic_soils_nzsc(x)$evidence$b_part))
-  y <- .nz_mod(x, weathering_stage = NA_character_)
-  expect_true(isTRUE(melanic_soils_nzsc(y)$evidence$b_part))
+  expect_true(isTRUE(melanic_soils_nzsc(x)$evidence$b_part))
 })
 
 test_that("A1: Granular 2(a) reads a reductimorphic horizon within 30 cm only", {

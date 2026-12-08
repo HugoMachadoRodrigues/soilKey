@@ -287,8 +287,8 @@ ultic_soils_nzsc <- function(pedon) {
   # less silt than clay, unless there are weathered rock fragments
   # v0.9.495 (Hugo, 2026-12-08, audit A5, A6; p. 42): fragments not recorded
   # are none (.nzsc_coarse_fragments()); recorded ones are read by their
-  # weathering (weathering_stage, weathered_fragments_pct), undecided when
-  # it is not recorded
+  # weathering (weathered_fragments_pct; not recorded reads as none, Hugo,
+  # 2026-10-29)
   cf <- h$coarse_fragments_pct
   wfr <- .nzsc_frag_weathered(h)
   silt_lt <- ifelse(is.na(h$silt_pct) | is.na(h$clay_pct), NA,
@@ -480,8 +480,8 @@ melanic_soils_nzsc <- function(pedon) {
   # highly or completely weathered, a subhorizon not clayey, or value 5 or
   # more in the uppermost subhorizon
   # v0.9.495 (Hugo, 2026-12-08, audit A5, A6; p. 44): fragments not recorded
-  # are none; recorded ones are read by their weathering, and count when it
-  # is not recorded (the reading of 0.9.293)
+  # are none; recorded ones count unless weathered_fragments_pct records a
+  # weathered share (then open: the stage is not told)
   bb <- .nzsc_b_rows(x); bb <- bb[h$top_cm[bb] < ms + 90]
   cfb <- h$coarse_fragments_pct; vw <- .nzsc_frag_very_weathered(h)
   fresh_frag <- ifelse(is.na(cfb), NA, ifelse(cfb > 0, ifelse(vw %in% TRUE, FALSE, TRUE), FALSE))
@@ -583,7 +583,8 @@ granular_soils_nzsc <- function(pedon) {
   # v0.9.495 (Hugo, 2026-12-08, audit A1, A5, A6; p. 45): fragments not
   # recorded are none; recorded ones must be very highly or completely
   # weathered (the printed edition; the qmd says highly or completely),
-  # read from weathering_stage and weathered_fragments_pct
+  # read from weathered_fragments_pct (a weathered share leaves the stage
+  # open; none recorded, not very weathered)
   cfg <- h$coarse_fragments_pct[bw]; vwg <- .nzsc_frag_very_weathered(h)[bw]
   c1 <- if (!length(bw)) { if (length(bwm)) NA else FALSE } else .and3(c(
     .and3(ifelse(is.na(x$tex$group[c(bw, bwm)]), NA, x$tex$group[c(bw, bwm)] == "clayey")),

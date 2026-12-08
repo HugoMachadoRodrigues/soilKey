@@ -180,7 +180,9 @@ test_that("a value inside a tolerance band attaches imperfectly; a failing twin 
                                       top_cm = c(3, 8, 11), bottom_cm = c(8, 11, 60)),
                                     e(ex("organosols_holorganiques"), 2:4, designation = c("OF", "A", "R"))),
     organosols_calcaires = list(N(c("Acaho", "C"), c(0, 8), c(8, 60), oc_pct = c(12, 1), caco3_pct = c(15, 40)),
-                                e(ex("organosols_calcaires"), 3, designation = "Aca")),
+                                # v0.9.495 (audit France A15): the measured carbon
+                                # decides the -ho, so the twin's carbon is lowered too
+                                e(ex("organosols_calcaires"), 3, designation = "Aca", oc_pct = 3)),
     organosols_satures = list(e(ex("organosols_satures"), 2, bs_pct = 77), e(ex("organosols_satures"), 2, bs_pct = 60)),
     organosols_insatures = list(e(ex("organosols_insatures"), 3, bs_pct = 83), e(ex("organosols_insatures"), 3, bs_pct = 92))
   )

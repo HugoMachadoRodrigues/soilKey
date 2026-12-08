@@ -237,3 +237,18 @@ test_that("decision 10: a clay increase of more than 4 % counts", {
   x <- .cpcs_profile(p)
   expect_false(isFALSE(.cpcs_leached(x)))
 })
+
+test_that("A15: a measured carbon decides the -ho over the RP notation", {
+  f <- function(d, oc) {
+    p <- make_rp2008_example("organosols_satures")
+    p$horizons$designation[2] <- d; p$horizons$oc_pct[2] <- oc
+    classify_rp2008(p, on_missing = "silent")$name
+  }
+  expect_identical(f("Aho", 10), "organosol satur\u00e9")
+  # carbon not recorded: the letter decides
+  expect_identical(f("Aho", NA), "organosol satur\u00e9")
+  # carbon measured below the band: no -ho, whatever is written
+  expect_false(identical(f("Aho", 3), "organosol satur\u00e9"))
+  # carbon measured in the band: an A is an Aho
+  expect_identical(f("A", 10), "organosol satur\u00e9")
+})

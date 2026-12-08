@@ -101,39 +101,31 @@
   gr <- h$gravel_pct %||% rep(NA_real_, n)
   noted <- tolower(trimws(as.character(h$coarse_fragments_noted %||% rep(NA_character_, n))))
   noted <- !is.na(noted) & grepl("ston|grav|bould|cobbl|rubb|shingl", noted)
-  ws <- trimws(as.character(h$weathering_stage %||% rep(NA_character_, n)))
   wf <- h$weathered_fragments_pct %||% rep(NA_real_, n)
-  shown <- noted | (!is.na(ws) & nzchar(ws)) | !is.na(wf)
+  shown <- noted | !is.na(wf)
   ifelse(!is.na(cf), cf, ifelse(!is.na(gr) & gr > 0, NA_real_, ifelse(shown, NA_real_, 0)))
 }
 
 # v0.9.495 (Hugo, 2026-12-08, audit A6): the weathering of the coarse rock
 # fragments, read by the order key (Ultic 2(c), Melanic 4(a), Granular 1(b),
-# pp. 42-45) as the LOBG subgroup reads it: weathering_stage (very highly or
-# completely weathered, saprolite) and weathered_fragments_pct (the share
-# that breaks easily by hammer or spade). Until 0.9.494 the order key never
-# read them. `.nzsc_frag_very_weathered()`: the fragments of the row are very
-# highly or completely weathered (TRUE), are not (FALSE: a lesser stage, or
-# none breaks easily), or it is not recorded (NA).
+# pp. 42-45) from weathered_fragments_pct only (the share that breaks easily
+# by hammer or spade), as Hugo decided on 2026-10-29: weathering_stage
+# describes the parent material, not the clasts, and a share not recorded
+# reads as none. Until 0.9.494 the order key never read the weathering.
+# `.nzsc_frag_very_weathered()`: FALSE when no fragment is recorded as
+# weathered; a weathered share does not tell very highly or completely
+# weathered from less, so it leaves the row undecided (NA).
 .nzsc_frag_very_weathered <- function(h) {
   n <- nrow(h)
-  ws <- tolower(trimws(as.character(h$weathering_stage %||% rep(NA_character_, n))))
   wf <- h$weathered_fragments_pct %||% rep(NA_real_, n)
-  ifelse(!is.na(ws) & grepl("complet|saprolit|very high", ws), TRUE,
-  ifelse(!is.na(ws) & grepl("fresh|unweather|slight|moderat|high|partly|weak", ws), FALSE,
-  ifelse(!is.na(wf) & wf <= 0, FALSE, NA)))
+  ifelse(!is.na(wf) & wf > 0, NA, FALSE)
 }
-# `.nzsc_frag_weathered()`: the row has weathered rock fragments (any stage
-# above fresh, or a share that breaks easily), has none (fresh, or no share),
-# or it is not recorded (NA).
+# `.nzsc_frag_weathered()`: the row has weathered rock fragments (a share
+# recorded above 0), or has none (0, or not recorded).
 .nzsc_frag_weathered <- function(h) {
   n <- nrow(h)
-  ws <- tolower(trimws(as.character(h$weathering_stage %||% rep(NA_character_, n))))
   wf <- h$weathered_fragments_pct %||% rep(NA_real_, n)
-  ifelse(!is.na(wf) & wf > 0, TRUE,
-  ifelse(!is.na(ws) & grepl("fresh|unweather", ws), FALSE,
-  ifelse(!is.na(ws) & grepl("weather|saprolit|complet|decompos", ws), TRUE,
-  ifelse(!is.na(wf) & wf <= 0, FALSE, NA))))
+  !is.na(wf) & wf > 0
 }
 
 # Shared state of the order gates: which mineral soil surface to read when

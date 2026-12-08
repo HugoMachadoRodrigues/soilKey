@@ -243,6 +243,14 @@ recommended option of its decision table.
 * The CPCS "A2 over B" sign is kept with no declaration, so A1 A2 Bt C
   gives luvisol typique (Annex 6; C4).
 * The trace no longer lists missing attributes for a failed reference (C9).
+* A measured organic carbon decides the -ho over the RP notation (8 +/- 2
+  to 30 +/- 5 %, pp. 65, 238) where they contradict: an Aho with the carbon
+  outside the band and its tolerance is read as an A, and an A or Aca with
+  the carbon inside the band (not only within its tolerance) takes the -ho;
+  within the tolerance, or with the carbon not recorded, the letter decides
+  (audit A15, by Hugo's rule
+  of 2026-12-08 that a measured value wins over the letter). The organosol
+  saturé example with 3 % carbon in its Aho is now [non rattaché].
 * The examples that the new tests left undecided now record the data:
   * chernosols typiques and mélanoluviques: CaCO3 and effervescence;
   * brunisols eutriques and dystriques: biogenic aggregates;
@@ -546,7 +554,7 @@ recommended option of its decision table.
 * A designated mineral horizon without g or r whose moist matrix has low-chroma colours and which gives a positive Childs' test is now reductimorphic whatever its letter (Diagnostics, p. 35): the measured values win over the letter, which decides only when either is missing. A Bw of chroma 1 and hue 5Y with a positive Childs' test now opens the Gley Soils (it keyed Mottled Immature Semiarid Soils); the trace of the Gley gate names the horizons so read.
 * Semiarid Soils: the 150 cm limit now applies when the texture group is predominantly sandy or sandy-skeletal (more than 35 % coarse rock fragments), by thickness of the mineral horizons (p. 44); sandy-skeletal was ignored and rows were counted (audit A3).
 * Coarse rock fragments not recorded are none everywhere in the key, as the Ultic and Granular gates already read them; the vitric material (Pumice Soils) and the Melanic Soils read them as undecided (audit A5). They stay undecided where the description shows fragments of unknown amount (a stony, gravelly or bouldery texture word, a gravel share, a recorded weathering).
-* The order key reads the weathering of the rock fragments (`weathering_stage`, `weathered_fragments_pct`) in Ultic 2(c), Melanic 4(a) and Granular 1(b) (pp. 42-45); it never did (audit A6).
+* The order key reads the weathering of the rock fragments in Ultic 2(c), Melanic 4(a) and Granular 1(b) (pp. 42-45); it never did (audit A6). It reads `weathered_fragments_pct` only, as Hugo decided on 2026-10-29 (`weathering_stage` describes the parent material, not the clasts; a share not recorded reads as none). A weathered share passes Ultic 2(c) and leaves "very highly or completely weathered" (Melanic 4(a), Granular 1(b)) undecided, since it does not tell the stage.
 * An order gate whose mineral soil surface is undecided (top rows with no designation and no carbon) is read at every surface those rows allow and holds or fails when all agree; it was undecided outright, and such profiles fell through to Raw Soils (audit A7).
 * Melanic Soils: moderate or strong pedality with the ped size not recorded leaves "less than 60 mm" undecided; it passed (audit A9, p. 43).
 * Aged-argillic Semiarid Soils: the red colour must hold in a part 10 cm or more thick of the argillic horizon, as for the Aged Argillic Pallic Soils; any row passed (audit B1, pp. 110, 141).
@@ -560,7 +568,7 @@ recommended option of its decision table.
 * Brown Soils part 2 leaves out B horizons below a lithologic discontinuity, as part 1 does (audit A8, p. 46).
 * Melanic Soils: a calcareous or mafic rock named only as a lesser part of the parent material (minor, little, small, some, trace, occasional, scattered, rare, or after "with") leaves "predominantly derived" undecided; any mention passed (audit A10, p. 43).
 * Tephric soil material: measured volcanic glass decides (10 % or less not tephric, more than 40 % tephric, 10-40 % only on an andesitic or basaltic source or an origin naming tephra); the origin word decides only without glass (audit B2, p. 39).
-* `read_nsd_pedons()`: stones recorded by weight only (`stones`, `stonesairdry`, kept in `coarse_fragments_wt_pct`) are converted to volume for `coarse_fragments_pct` (stones 2.65 g/cm3, fine earth at the bulk density, else 1.3) (audit C6); a stony, gravelly or bouldery texture modifier is kept in `coarse_fragments_noted` and leaves the amount of fragments undecided (audit C7); the landform's genesis is kept in `site$landform_genesis`, and a fluvial genesis (not glacio-fluvial) is read as a fluvial landform (audit C8, p. 26).
+* `read_nsd_pedons()`: stones recorded by weight only (`stones`, `stonesairdry`, kept in `coarse_fragments_wt_pct`) are converted to volume for `coarse_fragments_pct` (stones 2.65 g/cm3, fine earth at the bulk density, else 1.3) (audit C6); a stony, gravelly or bouldery texture modifier is kept in `coarse_fragments_noted` (now in the horizon schema and `ATTRIBUTES.md`) and leaves the amount of fragments undecided (audit C7); the landform's genesis is kept in `site$landform_genesis`, and a fluvial genesis (not glacio-fluvial) is read as a fluvial landform (audit C8, p. 26).
 * `readings.yaml` records that the older B1, B3 and A3 stay B and A horizons, as the NSD's own conversions read them (audit C4), and that open bottoms (">") keep the recorded depth (audit C5).
 * Effect on the 1,139 NSD profiles with an NZSC label (`benchmark_nsd()`): order agreement 43.6 % to 45.5 % (497 to 518), decided orders 266 to 332 (decided agreement 73.3 % to 69.3 %, 195 to 230 profiles); group 27.0 % to 27.8 % of 1,134 (306 to 315), decided 187 to 245; subgroup 14.7 % to 15.4 % of 1,114 (164 to 171), decided 118 to 158. 36 orders change (26 Raw Soils now Brown 14, Recent 9, Gley 2, Pallic 1; 4 Recent now Gley); profiles with the Podzol Soils undecided 26 to 62; with the Pumice Soils undecided 749 to 632. The 15 package examples key as before.
 

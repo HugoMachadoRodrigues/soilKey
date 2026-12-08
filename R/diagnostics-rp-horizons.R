@@ -1991,12 +1991,33 @@
       fr$family[i] <- if (!is.na(d$family[i])) d$family[i] else fam(written)
       fr$overlay[[i]] <- d$overlay[[i]]
       fr$features[[i]] <- d$features[[i]]
+      # v0.9.495 (Hugo, 2026-12-08, audit France A15): a measured organic
+      # carbon decides the -ho over the notation (8 +/- 2 to 30 +/- 5 %, pp.
+      # 65, 238) where it contradicts the letter: a written -ho with the
+      # carbon outside the band (beyond its tolerance) is dropped, an A or
+      # Aca (the hosts of the -ho, Annex 4) with the carbon in the band (not
+      # only within its tolerance) takes it. Inside the tolerance, or with
+      # the carbon not recorded, the letter decides.
+      ho_note <- character(0)
+      if (!is.na(written) && !trans && written %in% .RP_HO_HOSTS && identical(fam(written), "A")) {
+        hor <- .rp_features(x, i, written)$ho
+        if (!is.null(hor) && !is.na(hor$passed)) {
+          has <- "ho" %in% fr$features[[i]]
+          if (has && !hor$passed) {
+            fr$features[[i]] <- setdiff(fr$features[[i]], "ho")
+            ho_note <- sprintf("-ho written, but %s outside the band: no -ho (the measured carbon wins)", hor$note)
+          } else if (!has && hor$passed && !isTRUE(hor$imperfect)) {
+            fr$features[[i]] <- c(fr$features[[i]], "ho")
+            ho_note <- sprintf("%s: -ho by the measured carbon", hor$note)
+          }
+        }
+      }
       fr$transitional[i] <- trans
       fr$passed[i] <- if (trans || is.na(written)) FALSE else TRUE
       if (trans) fr$candidates[[i]] <- unique(stats::na.omit(vapply(d$parts[[i]], function(p) {
         r <- tryCatch(.rp_parse_one(p), error = function(e) NULL); if (is.null(r)) NA_character_ else r$code }, "")))
       fr$buried[i] <- if ("b" %in% d$features[[i]]) 1L else 0L
-      fr$composed[i] <- if (!is.na(written)) .rp_compose(written, d$overlay[[i]], d$features[[i]], d$lith[i]) else d$written[i]
+      fr$composed[i] <- if (!is.na(written)) .rp_compose(written, d$overlay[[i]], fr$features[[i]], d$lith[i]) else d$written[i]
       comparable <- !is.na(written) && !trans
       agree <- comparable && identical(k$code, written)
       fr$route[i] <- if (agree) "both" else "notation"
@@ -2006,7 +2027,7 @@
              else if (length(k$candidates)) sprintf("the data leave it undecided (%s); the notation's %s is kept",
                                                   paste(k$candidates, collapse = ", "), written)
              else sprintf("the data read no reference horizon; the notation's %s is kept", written)
-      fr$evidence[i] <- .rp_evidence(c(sprintf("the RP notation: %s", fr$designation[i]), dis, d$notes[[i]], dn))
+      fr$evidence[i] <- .rp_evidence(c(sprintf("the RP notation: %s", fr$designation[i]), dis, ho_note, d$notes[[i]], dn))
     } else {
       fr$code[i] <- k$code
       fr$family[i] <- fam(k$code)
