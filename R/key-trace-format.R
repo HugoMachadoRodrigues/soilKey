@@ -39,7 +39,11 @@
 #'     \item{\code{phase}}{Key phase / level the step belongs to (e.g.
 #'       \code{"orders"}, \code{"subgrupos"}); empty for the flat WRB trace.}
 #'     \item{\code{code}}{Taxon or attribute code.}
-#'     \item{\code{name}}{Taxon or attribute name (or attribute value).}
+#'     \item{\code{name}}{Taxon or attribute name (or attribute value). A
+#'       class that passed on a reading the text leaves open (the Chinese
+#'       key; its alternative is in \code{$candidates}) has
+#'       \code{"(provisional: passed on an open reading)"} after its name
+#'       (since v0.9.496).}
 #'     \item{\code{status}}{One of \code{"passed"}, \code{"failed"},
 #'       \code{"undecided"} (a test whose result is NA: it could not be
 #'       evaluated for want of data; called \code{"indeterminate"} before
@@ -115,7 +119,15 @@ key_trace_table <- function(x) {
         # and grouped candidates keep their meaningful level label.
         code_disp <- as_disp(node$code)
         ph <- if (identical(phase, code_disp)) "" else phase
-        emit(ph, node$code, node$name, step_status(node), node$missing)
+        # v0.9.496 (Hugo, 2026-12-08, CST audit): a class that passed on a
+        # reading the text leaves open (`open_reading` on its step; the
+        # Chinese key since 0.9.495 gives it grade C at most and its
+        # alternative in $candidates) keeps the status "passed", with the mark
+        # after its name, as the horizon panel marks a provisional layer
+        nm <- node$name
+        if (isTRUE(node$open_reading) && isTRUE(node$passed))
+          nm <- paste(as_disp(nm), "(provisional: passed on an open reading)")
+        emit(ph, node$code, nm, step_status(node), node$missing)
       } else {                                             # a group of children
         nm <- names(node); if (is.null(nm)) nm <- rep("", length(node))
         for (j in seq_along(node)) {

@@ -826,6 +826,10 @@ classify_cst2001 <- function(pedon, rules = NULL,
     if (!is.null(tr) && isTRUE(tr$passed) &&
         .cst_trace_provisional(list(evidence = tr$evidence), any_of = !is.null(ents[[i]]$tests$any_of))) {
       prov_i <- c(prov_i, i)
+      # v0.9.496 (Hugo, 2026-12-08, CST audit, display row of the trace): the
+      # class passed on a reading the book leaves open, so the trace marks it
+      # (key_trace_table() writes "provisional" after its name)
+      res$trace[[lv$level[i]]][[lv$code[i]]]$open_reading <- TRUE
       # v0.9.376 (Hugo on the review, 2026-11-08): the remedy named by the
       # flags of the reading
       fl <- .cst_trace_flags(list(evidence = tr$evidence))
@@ -890,6 +894,9 @@ classify_cst2001 <- function(pedon, rules = NULL,
         tr_alt <- c(if (!is.null(old)) unclass(old), tr_alt)
         attr(tr_alt, "cst_panel") <- TRUE
         res$trace$alternative <- tr_alt
+        # v0.9.496 (CST audit, trace): marked in the trace as above
+        if (!is.null(res$trace[[lv$level[i]]][[lv$code[i]]]))
+          res$trace[[lv$level[i]]][[lv$code[i]]]$open_reading <- TRUE
         notes <- c(notes,
                    sprintf("Provisional: %s %s rests on a reading the book leaves open (see the trace): the fine clay of the argic and eluvial layers would confirm it.",
                            lv$code[i], lv$name[i]),
