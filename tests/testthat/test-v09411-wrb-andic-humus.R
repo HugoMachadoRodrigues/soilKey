@@ -9,14 +9,17 @@
                   horizons = ensure_horizon_schema(hz))
 }
 
-# An Andosol-like profile: andic layers by Al_ox + 1/2 Fe_ox >= 2 and bulk
-# density <= 0.9 (WRB 2022 Ch 3.2.3, criteria 1 and 2).
+# An Andosol-like profile: andic layers by Al_ox + 1/2 Fe_ox >= 2, bulk
+# density <= 0.9 and P retention >= 85 % (WRB 2022 Ch 3.2.3).
 .v09411_andic <- function(si, ca = c(3, 3, 3), top = c(0, 20, 50),
                           bottom = c(20, 50, 100)) {
   .v09411_pedon(top_cm = top, bottom_cm = bottom,
                 designation = c("Ah", "Bw1", "Bw2"),
                 al_ox_pct = c(3, 4, 4), fe_ox_pct = c(2, 2, 2), si_ox_pct = si,
                 bulk_density_g_cm3 = c(0.6, 0.6, 0.7), oc_pct = c(6, 3, 2),
+                # v0.9.495: the P retention of 85 % is required with the
+                # other criteria (WRB 2022)
+                phosphate_retention_pct = c(95, 95, 95),
                 ca_cmol = ca, mg_cmol = c(1, 1, 1), k_cmol = c(0.5, 0.5, 0.5),
                 na_cmol = c(0.1, 0.1, 0.1),
                 clay_pct = c(20, 22, 22), silt_pct = c(40, 40, 40),
@@ -166,7 +169,9 @@ test_that("Mollic colour proxy: part of the colour recorded within 3a, >= 1.5% S
                                        structure_type = "subangular blocky",
                                        structure_size = "medium",
                                        clay_pct = 50, silt_pct = 30, sand_pct = 20)
-  expect_true(mollic(mk(NA))$passed)          # CU020: value 2, no chroma, 2.25%
+  # v0.9.495 (Hugo, 2026-12-08): colour not recorded is undecided, never
+  # inferred from carbon (CU020: value 2, no chroma, 2.25%)
+  expect_true(is.na(mollic(mk(NA))$passed))
   expect_false(isTRUE(mollic(mk(4))$passed))  # a recorded chroma 4 decides
 })
 

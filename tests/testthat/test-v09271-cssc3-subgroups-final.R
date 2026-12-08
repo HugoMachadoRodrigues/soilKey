@@ -154,11 +154,14 @@ test_that("Chernozemic subgroups", {
 test_that("Calcareous Chernozems read measured carbonates first", {
   skip_on_cran()
   .c <- function(...) .sf(chernozem(...), chern_site)$name
-  # since 0.9.474 the Canadian letter decides first (audit R34): a Bm with
-  # 2 % CaCO3 is not a Bmk, and a Bmk with none measured is one
-  expect_identical(.c(caco3_pct = c(0, 2, 10)), "Orthic Dark Brown Chernozem")
+  # from 0.9.474 the Canadian letter decided first (audit R34); since
+  # v0.9.495 (Hugo, 2026-12-08) a measured value wins over the letter: a Bm
+  # with 2 % CaCO3 is calcareous, a Bmk with 0 % is not
+  expect_identical(.c(caco3_pct = c(0, 2, 10)), "Calcareous Dark Brown Chernozem")
   expect_identical(.c(caco3_pct = c(0, 0.2, 10)), "Orthic Dark Brown Chernozem")
   expect_identical(.c(designation = c("Ah", "Bmk", "Cca"), caco3_pct = c(0, 0, 10)),
+                   "Orthic Dark Brown Chernozem")
+  expect_identical(.c(designation = c("Ah", "Bmk", "Cca"), caco3_pct = c(0, NA, 10)),
                    "Calcareous Dark Brown Chernozem")
   # 4 cm of Bmk is not enough
   expect_identical(.c(designation = c("Ah", "Bmk", "Bm", "Cca"), top_cm = c(0, 18, 22, 40),

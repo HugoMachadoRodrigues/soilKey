@@ -150,7 +150,7 @@ test_that("A4: an AB is judged as a distinct topsoil by colour and thickness", {
 test_that("A7: an undesignated top row is read as organic and as mineral", {
   b <- make_nzsc4_example("brown")
   h <- data.table::copy(b$horizons)
-  top <- h[1]; top$designation <- NA_character_; top$top_cm <- 0; top$bottom_cm <- 3
+  top <- h[1L, ]; top$designation <- NA_character_; top$top_cm <- 0; top$bottom_cm <- 3
   top$oc_pct <- NA_real_
   h$top_cm <- h$top_cm + 3; h$bottom_cm <- h$bottom_cm + 3
   p <- b$clone(deep = TRUE); p$horizons <- ensure_horizon_schema(rbind(top, h))

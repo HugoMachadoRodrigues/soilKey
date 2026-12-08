@@ -135,16 +135,16 @@ test_that("andic_properties fails when Al/Fe oxalate is low (v0.9.15: also clear
   expect_false(isTRUE(andic_properties(pr)$passed))
 })
 
-test_that("andic_properties: phosphate-retention alternative qualifies (v0.9.15)", {
-  # A profile with low Al-Fe + high BD but P-retention >= 70 still
-  # qualifies as andic via the WRB 2022 alternative path.
+test_that("andic_properties: P retention alone no longer qualifies (v0.9.495)", {
+  # v0.9.495 (Hugo, 2026-12-08): WRB 2022 requires Alox + 1/2 Feox >= 2 %,
+  # bulk density <= 0.9 and P retention >= 85 % together; until then a P
+  # retention of 70 % or more was an alternative path.
   pr <- make_andosol_canonical()
   pr$horizons$al_ox_pct <- 0.1
   pr$horizons$fe_ox_pct <- 0.1
   pr$horizons$bulk_density_g_cm3   <- 1.5
   pr$horizons$volcanic_glass_pct   <- 0
-  # phosphate_retention_pct already >= 70 in the fixture
-  expect_true(isTRUE(andic_properties(pr)$passed))
+  expect_false(isTRUE(andic_properties(pr)$passed))
 })
 
 test_that("andic_properties does NOT key on volcanic_glass (v0.9.15: that is vitric_properties)", {

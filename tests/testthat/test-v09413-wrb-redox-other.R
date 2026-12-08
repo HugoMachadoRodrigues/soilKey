@@ -275,7 +275,10 @@ test_that("the field-absent copy reads unrecorded field observations as absent",
   expect_equal(h$desert_pavement_pct, c(0, 0, NA))
   expect_equal(h$effervescence_class, c("none", "none", NA))
   expect_equal(h$slickensides, c("absent", "absent", NA))
-  expect_identical(a$site$groundwater_kind, "none observed")
+  # v0.9.495 (Hugo, 2026-12-08): the groundwater is no longer set to "none
+  # observed": with the water source not recorded Stagnic and Gleyic stay
+  # undecided
+  expect_null(a$site$groundwater_kind)
   # the original is untouched
   expect_true(all(is.na(p$horizons$coarse_fragments_pct)))
   expect_null(p$site$groundwater_kind)

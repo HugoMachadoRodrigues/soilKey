@@ -51,7 +51,8 @@ test_that("the colour follows criterion 3 and its items", {
   # no moist colour: a dry value of 5 leaves it undecided, 6 fails it; since
   # v0.9.411 (Hugo, L11) a dry value of 5 with >= 1.5% SOC is read as dark
   expect_true(is.na(col(.v09320(vm = c(NA, 3), cm = c(NA, 2), vd = c(5, 4), oc = c(1, 1)))[1]))
-  expect_true(col(.v09320(vm = c(NA, 3), cm = c(NA, 2), vd = c(5, 4)))[1])
+  # v0.9.495 (Hugo, 2026-12-08): colour is never inferred from carbon
+  expect_true(is.na(col(.v09320(vm = c(NA, 3), cm = c(NA, 2), vd = c(5, 4)))[1]))
   expect_false(col(.v09320(vm = c(NA, 3), cm = c(NA, 2), vd = c(6, 4)))[1])
   # a moist value and no dry value: the dry value is read as moist + 1
   expect_true(col(.v09320(vd = c(NA, 4)))[1])
@@ -64,11 +65,10 @@ test_that("the colour follows criterion 3 and its items", {
   b <- .v09320(vd = c(6, 6), oc = c(1.2, 1.2), caco3 = 20)
   expect_identical(col(b, umbric = FALSE), c(TRUE, TRUE))
   expect_identical(col(b), c(FALSE, FALSE))
-  # no colour at all: >= 1.5% SOC is read as dark (Hugo, 2026-10-29)
+  # no colour at all: undecided whatever the SOC (v0.9.495, Hugo, 2026-12-08;
+  # from 2026-10-29 until then >= 1.5% SOC was read as dark)
   nc <- .v09320(vm = c(NA, NA), cm = c(NA, NA), vd = c(NA, NA), oc = c(2, 1))
-  expect_identical(col(nc), c(TRUE, NA))
-  expect_identical(attr(soilKey:::.wrb_mollic_colour_layers(nc$horizons), "source")[1],
-                   "no colour recorded, >= 1.5% SOC (proxy)")
+  expect_identical(col(nc), c(NA, NA))
   # each layer records where its colour reading came from
   src <- attr(soilKey:::.wrb_mollic_colour_layers(.v09320(vd = c(NA, 4))$horizons), "source")
   expect_identical(src, c("moist colour, dry value as moist + 1", "colour as recorded"))
@@ -93,10 +93,10 @@ test_that("undecided layers leave the horizon undecided only if they could make 
   p <- .v09320(top = c(0, 10), bottom = c(10, 60), vm = c(2, NA), cm = c(2, NA), vd = c(3, NA),
                oc = c(3, 1))
   expect_true(is.na(umbric_horizon(p)$passed))
-  # with 2% SOC the Bw is read as dark (no colour recorded) and the horizon is 60 cm
+  # with 2% SOC the Bw is still undecided (v0.9.495: no colour from carbon)
   p2 <- .v09320(top = c(0, 10), bottom = c(10, 60), vm = c(2, NA), cm = c(2, NA), vd = c(3, NA),
                 oc = c(3, 2))
-  expect_true(umbric_horizon(p2)$passed)
+  expect_true(is.na(umbric_horizon(p2)$passed))
   # the same with a massive Bw: the horizon is the 10 cm Ah, too thin
   q <- .v09320(top = c(0, 10), bottom = c(10, 60), vm = c(2, NA), cm = c(2, NA), vd = c(3, NA),
                oc = c(3, 1), type = c("granular", "massive"), size = c("fine", NA))

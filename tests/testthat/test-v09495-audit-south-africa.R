@@ -22,9 +22,9 @@
 .za495_insert <- function(p, after, layer) {
   q <- p$clone(deep = TRUE)
   h <- data.table::copy(q$horizons)
-  new <- h[after]
+  new <- h[after, ]
   for (k in names(layer)) new[[k]] <- layer[[k]]
-  q$horizons <- rbind(h[seq_len(after)], new, h[-seq_len(after)], fill = TRUE)
+  q$horizons <- rbind(h[seq_len(after), ], new, h[-seq_len(after), ], fill = TRUE)
   q
 }
 
@@ -234,11 +234,11 @@ test_that("A5 (decision 3): saprolite exactly 500 mm under the pedocutanic B is 
     h <- p$horizons
     k <- nrow(h)
     b <- h$bottom_cm[k - 1L]
-    nw <- h[k - 1L]
+    nw <- h[k - 1L, ]
     nw$designation <- "BC"; nw$structure_type <- "massive"; nw$structure_grade <- "structureless"
     nw$clay_films_amount <- "none"; nw$munsell_value_moist <- 5; nw$munsell_chroma_moist <- 4
     nw$top_cm <- b; nw$bottom_cm <- b + gap
-    h2 <- rbind(h[seq_len(k - 1L)], nw, h[k], fill = TRUE)
+    h2 <- rbind(h[seq_len(k - 1L), ], nw, h[k, ], fill = TRUE)
     h2$top_cm[k + 1L] <- b + gap
     h2$bottom_cm[k + 1L] <- max(h2$bottom_cm[k + 1L], b + gap + 30)
     p$horizons <- h2

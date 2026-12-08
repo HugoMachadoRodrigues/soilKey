@@ -98,8 +98,12 @@ test_that("item K of the Key to Soil Orders: cambic, K.2 and undecided", {
   expect_identical(r$evidence_grade, "C")
   # K.2: an umbric epipedon over rock (the canonical Neossolo Litolico)
   r <- classify_usda(make_neossolo_canonical(), on_missing = "silent")
-  # v0.9.429: the fixture records an ustic regime (NRCS map)
-  expect_identical(r$name, "Lithic Humustepts")
+  # v0.9.429: the fixture records an ustic regime (NRCS map). v0.9.495
+  # (Hugo, 2026-12-08): the umbric epipedon infers the dry value only from a
+  # moist value of 2 or less; the A has moist value 3 and no dry value, so
+  # the umbric epipedon is undecided and the key reaches the Entisols
+  expect_identical(r$name, "Lithic Ustorthents")
+  expect_identical(r$evidence_grade, "C")
   # a positive water potential at the surface (the Wassents) is not K
   p <- .p419(.cambic_profile(), site = list(water_table_cm_above_surface = 10))
   expect_false(.f419("inceptisol_qualifying_usda", p)$passed)

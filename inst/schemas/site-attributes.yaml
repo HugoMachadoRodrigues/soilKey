@@ -81,6 +81,12 @@ attributes:
     unit: "-"
     description: "Landform element, as text (NatSoil). Read with landform by the ASC Hydrosol settings; a playa element on a plain pattern counts as a playa. Read with landform by the Russian Field Guide of 2008 (a river floodplain)."
     systems: [asc3, cpcs1967, kidpr2008]
+  - name: landform_genesis
+    section: "Landscape & surface"
+    type: "character"
+    unit: "-"
+    description: "Genesis of the landform, as text (the New Zealand NSD writes it; read_nsd_pedons() keeps it). Read by the NZSC: a fluvial genesis is a fluvial landform for the Recent and Fluvial classes; glacio-fluvial is not (v0.9.495, audit C8)."
+    systems: [nzsc4]
   - name: microrelief_form
     section: "Landscape & surface"
     type: "character"

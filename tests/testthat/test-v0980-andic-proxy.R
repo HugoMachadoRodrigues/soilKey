@@ -12,6 +12,8 @@
     designation = c("A", "Bw"),
     al_ox_pct = c(2.5, 1.5), fe_ox_pct = c(1.0, 0.5),
     bulk_density_g_cm3 = c(0.7, 0.8),
+    # v0.9.495: the P retention of 85 % is required with the other criteria
+    phosphate_retention_pct = c(90, 90),
     clay_pct = c(20, 25), silt_pct = c(30, 30), sand_pct = c(50, 45),
     oc_pct = c(8, 4), ph_h2o = c(5.5, 5.7)
   )

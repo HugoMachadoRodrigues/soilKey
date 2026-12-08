@@ -54,11 +54,19 @@ test_that("a report runs WRB, SiBCS and USDA by default and adds the systems ask
 test_that("WRB, SiBCS and USDA cards get no national section", {
   skip_on_cran()
   p <- make_ferralsol_canonical()
-  for (r in list(classify_wrb2022(p, on_missing = "silent"), classify_sibcs(p),
-                 classify_usda(p))) {
+  for (r in list(classify_wrb2022(p, on_missing = "silent"), classify_sibcs(p))) {
     expect_identical(soilKey:::.html_national_sections(r), "")
     expect_identical(soilKey:::.rmd_national_sections(r), "")
     expect_false(soilKey:::.result_is_experimental(r))
+  }
+  # v0.9.495 (Hugo, 2026-12-08): a USDA name reached past undecided orders
+  # lists them, as the provisional section of the national keys does
+  u <- classify_usda(p)
+  expect_false(soilKey:::.result_is_experimental(u))
+  if (length(u$provisional_because)) {
+    expect_match(soilKey:::.html_national_sections(u), "Provisional")
+  } else {
+    expect_identical(soilKey:::.html_national_sections(u), "")
   }
 })
 
