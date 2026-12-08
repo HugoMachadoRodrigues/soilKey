@@ -58,8 +58,14 @@ test_that("base status classes of the major part of the B2t, and Eutrophic needs
                    secondary_carbonates_pct = 0, carbonate_soft_pct = 0, carbonate_hard_pct = 0))
   expect_false(soilKey:::base_status_asc(p, "eutrophic", "b2t")$passed)
   expect_identical(nm(p), "Hypocalcic, Red Chromosol")
-  # no exchangeable bases: undecided
+  # no exchangeable Ca: undecided. Since 0.9.495 (audit B1) the known Mg, K
+  # and Na (5.9 cmol/kg, 14 per kg clay) are a lower bound: not Dystrophic,
+  # Mesotrophic or Eutrophic undecided
   r <- classify_asc3(.chrom(list(ca_cmol = NA)), on_missing = "silent")
+  expect_identical(r$name, "Red Chromosol"); expect_false("great_groups:AF" %in% r$provisional_because)
+  expect_true("great_groups:AG" %in% r$provisional_because)
+  # no exchangeable bases at all: undecided from Dystrophic on
+  r <- classify_asc3(.chrom(list(ca_cmol = NA, mg_cmol = NA, k_cmol = NA, na_cmol = NA)), on_missing = "silent")
   expect_identical(r$name, "Red Chromosol"); expect_true("great_groups:AF" %in% r$provisional_because)
 })
 

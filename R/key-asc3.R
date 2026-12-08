@@ -51,7 +51,10 @@
 #' list of the Rudosol or Tenosol suborder the soil keys to apart from
 #' wetness). The name is that of the deepest class assigned, in the book's
 #' form "Subgroup, Great Group, Suborder Order" ("Bleached, Eutrophic, Red
-#' Chromosol"); \code{rsg_or_order} keeps the order. With
+#' Chromosol"); \code{rsg_or_order} keeps the order. The Tenosols, the
+#' residual order, may be reached past orders the data leave undecided: the
+#' name is kept, the evidence grade is C at most, the undecided orders are
+#' listed in \code{provisional_because} and a warning says so. With
 #' \code{include_family = TRUE} the family follows the name as the book
 #' writes it ("Bleached, Eutrophic, Red Chromosol; thick, non-gravelly,
 #' loamy/clayey, deep"): see \code{\link{classify_asc3_family}}.
@@ -68,7 +71,8 @@
 #' of peat, acid sulfate tests, EC of a 1:5 extract, dry and moist strength,
 #' ped size, nodules, pans and exchangeable bases. From the site it reads
 #' \code{drainage_class} (Hydrosols, organic materials, Podosol suborders),
-#' \code{tidal_inundation} (Hydrosols, organic materials),
+#' \code{tidal_inundation} (Hydrosols, Organosols; since 0.9.495 an
+#' intertidal flat or tidal creek as \code{landform_element} counts too),
 #' \code{surface_condition} (a cracking
 #' surface, Vertosols; a saline one, Salic Hydrosols), \code{landform},
 #' \code{landform_element}, \code{tidal_zone}, \code{subaqueous} and

@@ -33,7 +33,10 @@
   oc_pct     = list(codes = c("6B2", "6B3", "6_DC", "6A1", "6Z")),
   fe_dcb_pct = list(codes = c("13C1_FE", "13_C_FE", "13C_C_FE")),
   caco3_pct  = list(codes = c("19A1", "19B1", "19_COL", "19B_NR")),
-  ec_1to5_dS_m = list(codes = c("3A1", "3_NR"))
+  ec_1to5_dS_m = list(codes = c("3A1", "3_NR")),
+  # v0.9.495 (Hugo, 2026-12-08, audit C11): total gypsum (Rayment and Lyons
+  # 2011, method 11A1; NatSoil gives it in %), for the gypsum tests
+  caso4_pct  = list(codes = c("11A1"))
 )
 
 # A value below the detection limit ("<x") is read as x / 2 unless x lies
@@ -266,7 +269,8 @@ fetch_natsoil <- function(dir, classified_only = TRUE, max_sites = Inf, page_siz
 #' recorded classes leave it on either side of 20 \% (50 \% for halite),
 #' which the key reads as undecided. Abundance classes of several
 #' records are added as ranges (each class strictly between its limits).
-#' Laboratory EC of a 1:5 extract gives \code{ec_1to5_dS_m}; the soil
+#' Laboratory EC of a 1:5 extract gives \code{ec_1to5_dS_m}, and since
+#' 0.9.495 total gypsum (method 11A1) \code{caso4_pct}; the soil
 #' strength gives \code{strength_dry} or \code{strength_moist} by the moisture
 #' of its record; the size class of the first structure gives
 #' \code{ped_size_max_mm}. Since 0.9.292, for the families: \code{gravel_pct}
@@ -659,6 +663,7 @@ load_natsoil_pedons <- function(path, classified_only = TRUE, max_n = NULL, seed
     na_cmol = get("na_cmol"), ca_cmol = get("ca_cmol"), mg_cmol = get("mg_cmol"), k_cmol = get("k_cmol"),
     cec_cmol = get("cec_cmol"), ecec_cmol = get("ecec_cmol"), esp_pct = get("esp_pct"),
     fe_dcb_pct = fe, oc_pct = oc, caco3_pct = get("caco3_pct"), ec_1to5_dS_m = get("ec_1to5_dS_m"),
+    caso4_pct = get("caso4_pct"),
     stringsAsFactors = FALSE)
 }
 
@@ -830,10 +835,12 @@ load_natsoil_pedons <- function(path, classified_only = TRUE, max_n = NULL, seed
 #' the order with the one the surveyors gave (\code{site$reference_asc_order}).
 #' A pedon is decided when no order before the assigned one was left
 #' undecided for missing data; the agreement is given for all pedons and for
-#' the decided ones. The surveys predate the 3rd edition's Arenosols (2021),
+#' the decided ones. Most surveys predate the 3rd edition's Arenosols (2021),
 #' whose soils earlier editions placed in the Tenosols and Rudosols: the
 #' \emph{edition} figures count an Arenosol given to a surveyed Tenosol or
-#' Rudosol as agreement.
+#' Rudosol as agreement, unless the label is of the 3rd edition (the edition
+#' a SALI report cites, or a description dated 2022 or later; since
+#' 0.9.495).
 #'
 #' @param pedons A list of \code{\link{PedonRecord}} from
 #'   \code{\link{load_natsoil_pedons}}.
@@ -888,7 +895,8 @@ benchmark_natsoil <- function(pedons, cores = 1L, verbose = TRUE, family = FALSE
                predicted_great_group = gg_pred, provisional_great_group = gg_prov,
                reference_subgroup = toupper(as.character(p$site$reference_asc_subgroup %||% NA)),
                predicted_subgroup = sg_pred, provisional_subgroup = sg_prov,
-               confidence = as.character(p$site$reference_asc_confidence %||% NA), stringsAsFactors = FALSE)
+               confidence = as.character(p$site$reference_asc_confidence %||% NA),
+               third_edition_label = .asc_label_third_edition(p$site), stringsAsFactors = FALSE)
     if (!is.null(fam)) row <- cbind(row, as.data.frame(fam, stringsAsFactors = FALSE))
     row
   }
@@ -914,7 +922,12 @@ benchmark_natsoil <- function(pedons, cores = 1L, verbose = TRUE, family = FALSE
   res$reference_subgroup[mv] <- res$reference_great_group[mv]; res$reference_great_group[mv] <- NA
   res$decided <- !is.na(res$provisional) & !nzchar(res$provisional)
   res$agree <- !is.na(res$predicted) & res$predicted == res$reference
-  res$agree_edition <- res$agree | (res$predicted %in% "RE" & res$reference %in% c("TE", "RU"))
+  # v0.9.495 (Hugo, 2026-12-08, audit C4): the Arenosol credit only for
+  # labels that may predate the 3rd edition (2021), which introduced the
+  # Arenosols; a 3rd-edition label (the edition a SALI report cites, or a
+  # NatSoil description dated 2022 or later) gets none
+  res$agree_edition <- res$agree | (res$predicted %in% "RE" & res$reference %in% c("TE", "RU") &
+                                    !(res$third_edition_label %in% TRUE))
   pct <- function(x) if (length(x)) 100 * mean(x) else NA_real_
   conf <- sort(unique(res$confidence[!is.na(res$confidence)]))
   by_conf <- do.call(rbind, lapply(conf, function(k) {
@@ -945,6 +958,26 @@ benchmark_natsoil <- function(pedons, cores = 1L, verbose = TRUE, family = FALSE
                     out$decided_accuracy, out$decided_accuracy_edition))
   }
   out
+}
+
+# v0.9.495 (Hugo, 2026-12-08, audit C4): is the surveyors' label one of the
+# 3rd edition (2021), which introduced the Arenosols? TRUE when the edition
+# the report cites is the 3rd (SALI, site$sali_asc_edition) or, with no
+# edition recorded (NatSoil), when the profile was described in 2022 or
+# later (site$date); FALSE for an older edition or an earlier date; NA when
+# neither is known.
+.asc_label_third_edition <- function(site) {
+  ed <- as.character(site$sali_asc_edition %||% NA)[1L]
+  if (!is.na(ed) && nzchar(ed)) return(grepl("^3rd", ed))
+  d <- trimws(as.character(site$date %||% NA)[1L])
+  # NatSoil writes the date as DDMMYYYY; an ISO date (YYYY-MM-DD) is read too
+  yr <- if (is.na(d)) NA_integer_
+        else if (grepl("^[0-9]{8}$", d)) suppressWarnings(as.integer(substr(d, 5L, 8L)))
+        else if (grepl("^(19|20)[0-9]{2}([^0-9]|$)", d)) as.integer(substr(d, 1L, 4L))
+        else if (grepl("[^0-9](19|20)[0-9]{2}$", d)) as.integer(substr(d, nchar(d) - 3L, nchar(d)))
+        else NA_integer_
+  if (is.na(yr)) return(NA)
+  yr >= 2022L
 }
 
 # The families (since 0.9.292): each criterion against the surveyors' codes,

@@ -64,9 +64,11 @@ test_that("a thin massive or weak surface horizon is a surface crusty horizon", 
   # 2 cm of weak platy A11 over a moderate blocky A12: Crusty
   expect_identical(nm2(crusty(c("weak", "moderate", "strong", "strong"),
                               c("platy", "angular blocky", "lenticular", "lenticular"))), "Crusty, Black Vertosol")
-  # the same over a weak A12: no pedal clay under the crust, and not Massive
+  # the same over a weak A12: since 0.9.495 (audit B4b) the thin massive top
+  # over a weak A is no crust but part of a Massive surface (up to 0.9.494:
+  # no great group)
   expect_identical(nm2(crusty(c("structureless", "weak", "strong", "strong"),
-                              c("massive", "subangular blocky", "lenticular", "lenticular"))), "Black Vertosol")
+                              c("massive", "subangular blocky", "lenticular", "lenticular"))), "Massive, Black Vertosol")
   # a thin surface horizon that is itself pedal is no crust: Epipedal
   expect_identical(nm2(crusty(c("moderate", "strong", "strong", "strong"),
                               c("subangular blocky", "angular blocky", "lenticular", "lenticular"))),
