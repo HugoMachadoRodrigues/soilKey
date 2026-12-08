@@ -16,7 +16,11 @@ A \code{data.frame} with one row per trace step and columns:
     \item{\code{phase}}{Key phase / level the step belongs to (e.g.
       \code{"orders"}, \code{"subgrupos"}); empty for the flat WRB trace.}
     \item{\code{code}}{Taxon or attribute code.}
-    \item{\code{name}}{Taxon or attribute name (or attribute value).}
+    \item{\code{name}}{Taxon or attribute name (or attribute value). A
+      class that passed on a reading the text leaves open (the Chinese
+      key; its alternative is in \code{$candidates}) has
+      \code{"(provisional: passed on an open reading)"} after its name
+      (since v0.9.496).}
     \item{\code{status}}{One of \code{"passed"}, \code{"failed"},
       \code{"undecided"} (a test whose result is NA: it could not be
       evaluated for want of data; called \code{"indeterminate"} before
