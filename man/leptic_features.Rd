@@ -45,10 +45,12 @@ per WRB 2022:
   \item \strong{Designation}: a layer at depth <= \code{max_depth}
         with designation matching \code{"^R"} or \code{"^Cr"}
         (continuous rock or weathered rock-like substrate).
-  \item \strong{Coarse fragments}: a layer at depth <= \code{max_depth}
-        with coarse_fragments_pct >= \code{min_coarse_pct} (default
-        90\% by volume), interpreted as rock-dominated even when not
-        R / Cr-designated.
+  \item \strong{Fine earth}: less than 20\% fine earth (100 minus
+        \code{coarse_fragments_pct}), thickness-weighted, from the soil
+        surface to 75 cm or to continuous rock, whichever is shallower
+        (since v0.9.495; until then a layer with >= 90\% coarse fragments
+        starting <= \code{max_depth}). With \code{engine = "aqp"} the
+        older coarse-fragment path with \code{min_coarse_pct} is kept.
 }
 Either path qualifies.
 }

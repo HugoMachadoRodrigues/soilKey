@@ -105,6 +105,28 @@ gleyic_properties <- function(pedon, max_top_cm = 50, min_redox_pct = 5,
 }
 
 
+# v0.9.495: the thickness-weighted fine earth (100 - coarse fragments) from
+# the surface to `bottom` cm, as TRUE (< 20 %), FALSE or NA. Layers or depths
+# not described take 0 to 100 % fine earth, so they leave it undecided only
+# when they could change the answer.
+.wrb_fine_earth_mean_below <- function(h, bottom = 75, max_pct = 20) {
+  n <- nrow(h)
+  cf <- suppressWarnings(as.numeric(h$coarse_fragments_pct %||% rep(NA_real_, n)))
+  top <- h$top_cm; bot <- h$bottom_cm
+  ok <- !is.na(top) & !is.na(bot) & bot > top & top < bottom
+  w <- pmin(bot[ok], bottom) - pmax(top[ok], 0)
+  fe <- 100 - cf[ok]
+  gap <- bottom - sum(pmax(w, 0))
+  lo <- (sum((ifelse(is.na(fe), 0, fe) * w)) + 0 * max(gap, 0)) / bottom
+  hi <- (sum((ifelse(is.na(fe), 100, fe) * w)) + 100 * max(gap, 0)) / bottom
+  passed <- if (!is.finite(bottom) || bottom <= 0) NA
+            else if (hi < max_pct) TRUE else if (lo >= max_pct) FALSE else NA
+  list(passed = passed,
+       layers = if (isTRUE(passed)) which(ok) else integer(0),
+       missing = if (is.na(passed)) "coarse_fragments_pct" else character(0),
+       details = list(window_cm = c(0, bottom), fine_earth_pct = c(lo, hi)))
+}
+
 #' Leptic features (WRB 2022)
 #'
 #' Tests whether continuous rock or rock-like material occurs within
@@ -149,28 +171,6 @@ gleyic_properties <- function(pedon, max_top_cm = 50, min_redox_pct = 5,
 #' @return A \code{\link{DiagnosticResult}}.
 #' @references IUSS Working Group WRB (2022), Chapter 5, Leptosols.
 #' @export
-# v0.9.495: the thickness-weighted fine earth (100 - coarse fragments) from
-# the surface to `bottom` cm, as TRUE (< 20 %), FALSE or NA. Layers or depths
-# not described take 0 to 100 % fine earth, so they leave it undecided only
-# when they could change the answer.
-.wrb_fine_earth_mean_below <- function(h, bottom = 75, max_pct = 20) {
-  n <- nrow(h)
-  cf <- suppressWarnings(as.numeric(h$coarse_fragments_pct %||% rep(NA_real_, n)))
-  top <- h$top_cm; bot <- h$bottom_cm
-  ok <- !is.na(top) & !is.na(bot) & bot > top & top < bottom
-  w <- pmin(bot[ok], bottom) - pmax(top[ok], 0)
-  fe <- 100 - cf[ok]
-  gap <- bottom - sum(pmax(w, 0))
-  lo <- (sum((ifelse(is.na(fe), 0, fe) * w)) + 0 * max(gap, 0)) / bottom
-  hi <- (sum((ifelse(is.na(fe), 100, fe) * w)) + 100 * max(gap, 0)) / bottom
-  passed <- if (!is.finite(bottom) || bottom <= 0) NA
-            else if (hi < max_pct) TRUE else if (lo >= max_pct) FALSE else NA
-  list(passed = passed,
-       layers = if (isTRUE(passed)) which(ok) else integer(0),
-       missing = if (is.na(passed)) "coarse_fragments_pct" else character(0),
-       details = list(window_cm = c(0, bottom), fine_earth_pct = c(lo, hi)))
-}
-
 leptic_features <- function(pedon, max_depth = 25, min_coarse_pct = NULL,
                               engine = NULL) {
   # v0.9.65: engine-aware threshold relaxation. When the global option
