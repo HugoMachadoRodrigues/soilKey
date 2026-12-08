@@ -59,7 +59,13 @@
 #'        byte-identical). Opt-in within-pedon depth gap-fill; see
 #'        \code{\link{gapfill_within_pedon}}. Applied independently per system
 #'        on a deep copy, so the caller's pedon is never mutated.
-#' @param ... Additional named arguments are silently ignored.
+#' @param rules v0.9.494. Rule sets to use instead of the bundled ones, as
+#'        \code{\link{load_rules}} returns them: a list named by system id
+#'        (\code{list(cssc3 = r)}), or one rule set when a single system is
+#'        run. Forwarded to the classifiers that take a \code{rules}
+#'        argument. \code{NULL} (default): the bundled rules.
+#' @param ... Other named arguments are not used; since v0.9.494 they raise a
+#'        warning naming them (they were silently ignored).
 #' @return A named list with elements:
 #'   \itemize{
 #'     \item \code{wrb} -- \code{\link{ClassificationResult}} from
@@ -89,8 +95,13 @@ classify_all <- function(pedon,
                             include_family = FALSE,
                             specifiers = FALSE,
                             gapfill    = FALSE,
+                            rules = NULL,
                             ...) {
   on_missing <- match.arg(on_missing)
+  if (...length())
+    warning(sprintf("classify_all(): argument(s) not used: %s.",
+                    paste(names(list(...)) %||% "(unnamed)", collapse = ", ")),
+            call. = FALSE)
 
   if (length(systems) == 1L && identical(systems, "all"))
     systems <- .system_ids(default_only = TRUE)
@@ -116,6 +127,14 @@ classify_all <- function(pedon,
                          on_missing = quote(on_missing)),
                     stats::setNames(lapply(unlist(opts), as.name), names(opts)),
                     list(gapfill = quote(gapfill))))
+    # v0.9.494: local rule sets, for the classifiers that take them
+    r_id <- if (is.null(rules)) NULL
+            else if (any(names(rules) %in% .system_ids())) rules[[id]]
+            else if (length(run) == 1L) rules
+            else rlang::abort(paste0("classify_all(): with several systems, ",
+                                     "name the rule sets by system id, as in list(cssc3 = r)."))
+    if (!is.null(r_id) && "rules" %in% names(formals(get(sys$classifier))))
+      cl$rules <- r_id
     out[[sys$result_slot]] <- tryCatch(
       eval(cl, envir = env),
       error = function(e) {

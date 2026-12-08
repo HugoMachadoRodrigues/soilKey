@@ -718,6 +718,14 @@
         cnote <- c(cnote, "podzolic signs under a pale horizon, no clay coatings recorded: a Bt or a podzolic B undecided")
       }
     }
+    # v0.9.494 (Hugo, 2026-12-07): with no clay coatings recorded and only
+    # soilKey's argic horizon standing in for them, a layer that meets the
+    # T (p. 101) is the T: its clay is residual from the carbonate rock, not
+    # illuviated
+    if (isTRUE(p) && length(tag) && isTRUE(.ka5_t_T(x, i)$passed)) {
+      p <- FALSE
+      cnote <- c(cnote, "no clay coatings recorded and the layer meets the T (p. 101): residual clay, no Bt")
+    }
     code <- if (isTRUE(bands > .ka5_thr("bands_area_pct")[2L])) "Bbt" else "Bt"
     .ka5_r(p, code = code, missing = unique(c("clay_films_amount", cd$missing, g$missing)), tag = tag,
            note = c(cnote, cd$note, if (code == "Bbt") sprintf("clay bands %s area-%%", format(bands))), value = cd$value)

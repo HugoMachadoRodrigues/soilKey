@@ -271,7 +271,15 @@ cambisol <- function(pedon) {
   DiagnosticResult$new(
     name = "cambisol", passed = passed, layers = as.integer(layers),
     evidence = list(alternatives = alt, cambic = cb, mineral_surface_cm = ms),
-    missing = if (is.na(passed)) cb$missing %||% character(0) else character(0),
+    # v0.9.494: the missing data of every alternative left undecided, not
+    # only the cambic horizon's
+    missing = if (is.na(passed)) unique(c(
+      if (is.na(alt$cambic)) cb$missing,
+      if (is.na(alt$fragic_thionic_vertic))
+        unlist(lapply(list(fr, th, vt), function(r) if (!is.null(r) && is.na(r$passed)) r$missing)),
+      if (is.na(alt$andic_vitric))
+        unlist(lapply(list(an, vi), function(r) if (!is.null(r) && is.na(r$passed)) r$missing))))
+      else character(0),
     reference = "IUSS Working Group WRB (2022), Chapter 4, Cambisols (p. 122)")
 }
 

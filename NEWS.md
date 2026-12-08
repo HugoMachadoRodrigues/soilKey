@@ -1,3 +1,57 @@
+# soilKey 0.9.494
+
+Fixes found while writing the exercises of the book.
+
+* SiBCS, B latossolico: the layers of a B textural are no B latossolico
+  (2018, Cap 2, p. 59). Where the data leave the B textural undecided, the
+  B latossolico now passes only if it also passes without any B layer that
+  could be textural; otherwise it is undecided on what the B textural lacks.
+  Until now an undecided B textural excluded no layer, and the Latossolos
+  passed.
+* SiBCS, B textural, item (i): undecided only where a value of what is not
+  recorded (clay, structure type or grade) would meet one of its conditions
+  with the cerosidade recorded ("pouca e fraca" meets none, whatever the
+  structure), and the missing list names only what each sub-horizon lacks.
+* WRB 2022: exchangeable aluminium recorded only as KCl-extractable Al
+  (`al_kcl_cmol`, the WRB method) is read by the Acrisol/Lixisol/Alisol
+  aluminium test and the Dystric/Eutric fractions; it was read from the pH.
+* WRB 2022 and USDA, sandy loam or finer (argic, ferralic texture): decided
+  by 15 % clay or 30 % silt alone, and a missing silt is 100 - sand - clay.
+  A profile without silt left the argic groups undecided at any clay.
+* KA5, Bt: with no clay coatings recorded and only soilKey's argic horizon
+  standing in for them, a layer that meets the T (p. 101) is the T, not a
+  Bt: its clay is residual from the carbonate rock.
+* WRB 2022 mollic/umbric criterion 6a: "not cemented", "noncemented",
+  "uncemented", "weakly cemented" and their Portuguese forms are read as not
+  cemented (only "none" and "weakly" were), so recording them no longer
+  reopens the Kastanozems and Phaeozems.
+* Missing lists: the Cambisols name the data of every alternative left
+  undecided, not only the cambic horizon's; the Acrisols, Lixisols and
+  Alisols name only what the CEC-per-clay and aluminium tests lack; the USDA
+  Mollisols name the colours of the upper part when the albic alternative
+  (item I.1.b) is undecided.
+* `classify_all()` and `classify_profiles()` take `rules` (local rule sets,
+  by system id or one set for one system); other unused arguments raise a
+  warning instead of being dropped silently.
+* `report()`, `report_html()` and `report_pdf()` take `include_familia`
+  (passed to the SiBCS key; it was always TRUE).
+* `read_pedon_csv()` takes `dec`, a comma by default when `sep = ";"`, and
+  names the values of numeric columns it cannot read instead of turning
+  them into NA silently.
+* VLM extraction keeps attributes the schema gives as plain strings
+  (boundary distinctness and topography were dropped).
+* `PedonRecord$validate()` no longer errors on a latitude or longitude not
+  recorded (NA), and the message for oc_pct reads "outside [0,60]".
+* `harmonize_to_gsm()` carries `bs_pct` by default (the default named
+  `base_saturation_pct`, which is no soilKey column).
+* `?gapfill_derive_horizon`: the evidence grade of derived values is D, not
+  C.
+* Effect, measured against 0.9.493: ISIS (974 profiles, WRB 2022) 2 names
+  change (JM005 and RO007 become Luvisols, their texture now decided
+  without sand), no grades; BDsolos (4,744 complete profiles, SiBCS) 22
+  names change (13 Latossolos to an undecided order, 7 Latossolos to
+  Cambissolos, 2 undecided-order names), no grades.
+
 # soilKey 0.9.493
 
 * WRB 2022 argic horizon and USDA argillic horizon: the clay-increase test is

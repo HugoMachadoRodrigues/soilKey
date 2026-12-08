@@ -49,6 +49,7 @@ report_pdf <- function(x,
                        pedon = NULL,
                        title = NULL,
                        include_family = FALSE,
+                       include_familia = TRUE,
                        specifiers     = FALSE,
                        lang = c("en", "pt"),
                        systems = c("wrb2022", "sibcs", "usda"),
@@ -86,10 +87,12 @@ report_pdf <- function(x,
     rmd <- .build_report_rmd_multi(x, title = title, logo_path = logo_path,
                                    map_path = map_path,
                                    include_family = include_family,
+                                   include_familia = include_familia,
                                    specifiers = specifiers, systems = systems)
   } else {
     norm <- .normalise_results(x, pedon = pedon,
                                include_family = include_family,
+                               include_familia = include_familia,
                                specifiers = specifiers, systems = systems)
     results <- norm$results
     pedon   <- norm$pedon
@@ -394,9 +397,11 @@ report_pdf <- function(x,
 #' per profile, separated by \\newpage.
 #' @noRd
 .build_report_rmd_multi <- function(pedons, title, logo_path, map_path,
-                                    include_family, specifiers, systems = NULL) {
+                                    include_family, specifiers, systems = NULL,
+                                    include_familia = TRUE) {
   per <- lapply(pedons, function(p)
     .normalise_results(p, pedon = p, include_family = include_family,
+                       include_familia = include_familia,
                        specifiers = specifiers, systems = systems)$results)
   name_for <- function(res, sys) {
     r <- Find(function(z) grepl(sys, tolower(z$system %||% ""), fixed = TRUE),

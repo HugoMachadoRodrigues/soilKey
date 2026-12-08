@@ -185,7 +185,7 @@ gapfill_within_pedon <- function(pedon,
 #' base saturation as \code{100 * sum(bases) / cec}. Every fill is written with
 #' \code{source = "inferred_prior"} so the \code{\link{PedonRecord}} authority
 #' order keeps it from displacing a measured value and the evidence grade drops
-#' to \code{"C"}. Companion to \code{\link{gapfill_within_pedon}} (depth
+#' to \code{"D"}. Companion to \code{\link{gapfill_within_pedon}} (depth
 #' interpolation) and \code{\link{apply_soilgrids_depth_prior}} (external prior);
 #' reachable via the \code{gapfill = list(method = "derive")} argument of the
 #' classifiers.

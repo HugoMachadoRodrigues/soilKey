@@ -789,6 +789,7 @@ B_textural <- function(pedon, ...) {
   item_i <- NA_character_
   i_layers <- integer(0)
   i_undecided <- FALSE
+  i_missing <- character(0)
   if (!isTRUE(item_h)) {
     b_thick <- max(h$bottom_cm[b], na.rm = TRUE) - b_top
     upper   <- bt[h$top_cm[bt] < b_top + b_thick / 2]
@@ -802,8 +803,15 @@ B_textural <- function(pedon, ...) {
       } else if (.b_textural_item_i_undecided(h$clay_pct[j],
                                                h$structure_type[j],
                                                h$structure_grade[j],
-                                               h$clay_films_amount[j])) {
+                                               h$clay_films_amount[j],
+                                               h$clay_films_strength[j])) {
         i_undecided <- TRUE
+        # v0.9.494: name only what this sub-horizon lacks
+        i_missing <- c(i_missing,
+                       c("clay_pct", "structure_type", "structure_grade")[
+                         c(is.na(h$clay_pct[j]),
+                           { st <- .field_term(h$structure_type[j]); is.na(st) || !nzchar(st) },
+                           is.na(.field_grade_class(h$structure_grade[j])))])
       }
     }
     if (is.na(item_i) && is.finite(ratio) && ratio >= 1.4 &&
@@ -827,7 +835,7 @@ B_textural <- function(pedon, ...) {
   missing <- if (is.na(passed))
     unique(c(if (is.na(item_h) || is.na(item_f)) "clay_pct",
              if (is.na(item_g)) .mudanca_abrupta_a_b(h, site = pedon$site)$missing,
-             if (i_undecided) c("clay_pct", "structure_type", "structure_grade")))
+             if (i_undecided) i_missing))
   else character(0)
 
   # the sub-horizons that carry the evidence, from the top of the B down
@@ -855,13 +863,23 @@ B_textural <- function(pedon, ...) {
 #' cannot be read (v0.9.445, audit G2/A9).
 #' @noRd
 .b_textural_item_i_undecided <- function(clay, structure_type,
-                                          structure_grade, films_amount) {
+                                          structure_grade, films_amount,
+                                          films_grade = NA_character_) {
   amt <- .clay_films_class(.field_term(films_amount))
   if (is.na(amt) || amt < 1L) return(FALSE)
   st <- .field_term(structure_type)
-  if (is.na(clay) || is.na(st) || !nzchar(st)) return(TRUE)
-  no_peds <- grepl("graos? simples|single grain|macica|massive", st)
-  !no_peds && is.na(.field_grade_class(structure_grade))
+  # v0.9.494: undecided only where a value of what is not recorded (the
+  # clay, the structure type or grade) would meet a condition of item (i)
+  # with the cerosidade recorded; "pouca e fraca" meets none, whatever the
+  # structure.
+  clays <- if (is.na(clay)) c(20, 50) else clay
+  sts <- if (is.na(st) || !nzchar(st)) c("blocos subangulares", "macica") else structure_type
+  sgs <- if (is.na(.field_grade_class(structure_grade))) "forte" else structure_grade
+  if (!is.na(clay) && !is.na(st) && nzchar(st) &&
+      !is.na(.field_grade_class(structure_grade))) return(FALSE)
+  for (cl in clays) for (t in sts) for (g in sgs)
+    if (!is.na(.b_textural_item_i(cl, t, g, films_amount, films_grade))) return(TRUE)
+  FALSE
 }
 
 
@@ -976,8 +994,28 @@ B_latossolico <- function(pedon, min_thickness = 50,
   # clay increase between layers, which did not exclude the B latossolico
   not_latossolic <- if (described && isTRUE(bt$passed)) bt$layers
                     else integer(0)
-  .b_latossolico_core(pedon, min_thickness, max_cec_per_clay,
-                       not_latossolic = not_latossolic, B_textural = bt)
+  res <- .b_latossolico_core(pedon, min_thickness, max_cec_per_clay,
+                              not_latossolic = not_latossolic, B_textural = bt)
+  # v0.9.493: a B textural the data leave undecided does not tell which
+  # layers it would take, and its layers are no B latossolico (p. 59). The
+  # B latossolico passes only if it also passes without any B layer that
+  # could be textural; if it needs them, it is undecided on what the B
+  # textural lacks.
+  if (described && is.na(bt$passed) && isTRUE(res$passed)) {
+    dm <- .desg_master(pedon$horizons$designation, site = pedon$site)
+    b_rows <- which(!is.na(dm) & grepl("^B", dm))
+    strict <- .b_latossolico_core(pedon, min_thickness, max_cec_per_clay,
+                                  not_latossolic = b_rows, B_textural = bt)
+    if (!isTRUE(strict$passed)) {
+      res$passed  <- NA
+      res$layers  <- integer(0)
+      res$missing <- unique(c(res$missing, bt$missing))
+      res$notes   <- c(res$notes, paste0(
+        "B textural undecided (", paste(bt$missing, collapse = ", "),
+        "): its layers would be no B latossolico"))
+    }
+  }
+  res
 }
 
 

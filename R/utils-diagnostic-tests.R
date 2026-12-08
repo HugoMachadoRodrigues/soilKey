@@ -84,7 +84,14 @@
 #' @param sand,silt,clay Numeric percentages.
 #' @noRd
 is_sandy_loam_or_finer <- function(sand, silt, clay) {
-  if (is.na(sand) || is.na(silt) || is.na(clay)) return(NA)
+  # v0.9.494: the limit (silt + 2 clay >= 30) needs no sand, and is met by
+  # 15 % clay or 30 % silt alone; a missing silt is 100 - sand - clay. Until
+  # now any fraction not recorded left the texture undecided.
+  if (!is.na(clay) && clay >= 15) return(TRUE)
+  if (!is.na(silt) && silt >= 30) return(TRUE)
+  if (is.na(silt) && !is.na(sand) && !is.na(clay))
+    silt <- max(0, 100 - sand - clay)
+  if (is.na(silt) || is.na(clay)) return(NA)
   silt + 2 * clay >= 30
 }
 
@@ -628,7 +635,8 @@ test_texture_argic <- function(h, candidate_layers = NULL) {
     )
     if (!is.null(ft)) details[[as.character(i)]]$texture_class_usda <- ft$class
     if (is.na(s)) {
-      missing <- c(missing, "sand_pct", "silt_pct", "clay_pct")
+      missing <- c(missing, c("sand_pct", "silt_pct", "clay_pct")[
+        is.na(c(h$sand_pct[i], h$silt_pct[i], h$clay_pct[i]))])
       undecided <- c(undecided, i)
     } else if (s) {
       passing <- c(passing, i)

@@ -46,6 +46,9 @@
   n <- nrow(h)
   col <- function(v) h[[v]] %||% rep(NA_real_, n)
   al <- col("al_cmol"); als <- col("al_sat_pct")
+  # v0.9.494: KCl-extractable Al (the WRB method, Annex 2) where al_cmol is
+  # not recorded; until now an Al recorded only there was read from the pH
+  al <- ifelse(is.na(al), col("al_kcl_cmol"), al)
   bases <- cbind(col("ca_cmol"), col("mg_cmol"), col("k_cmol"), col("na_cmol"))
   bs <- col("bs_pct"); cec <- col("cec_cmol")
   oc <- col("oc_pct"); phw <- col("ph_h2o"); phk <- col("ph_kcl")

@@ -91,6 +91,7 @@ report <- function(x,
                    pedon  = NULL,
                    title  = NULL,
                    include_family = FALSE,
+                   include_familia = TRUE,
                    specifiers     = FALSE,
                    lang   = c("en", "pt"),
                    systems = c("wrb2022", "sibcs", "usda"),
@@ -113,11 +114,13 @@ report <- function(x,
          "html" = report_html(x, file = file, pedon = pedon,
                                 title = title,
                                 include_family = include_family,
+                                include_familia = include_familia,
                                 specifiers = specifiers, lang = lang,
                                 systems = systems, ...),
          "pdf"  = report_pdf( x, file = file, pedon = pedon,
                                 title = title,
                                 include_family = include_family,
+                                include_familia = include_familia,
                                 specifiers = specifiers, lang = lang,
                                 systems = systems, ...))
 }
@@ -154,7 +157,8 @@ report <- function(x,
 
 #' @noRd
 .normalise_results <- function(x, pedon = NULL,
-                                 include_family = FALSE, specifiers = FALSE,
+                                 include_family = FALSE, include_familia = TRUE,
+                                 specifiers = FALSE,
                                  systems = NULL) {
   if (inherits(x, "PedonRecord")) {
     if (is.null(pedon)) pedon <- x
@@ -167,7 +171,7 @@ report <- function(x,
                                                specifiers = specifiers),
                               error = function(e) NULL)
     if ("sibcs5" %in% ids)
-      out$sibcs <- tryCatch(classify_sibcs(pedon, include_familia = TRUE),
+      out$sibcs <- tryCatch(classify_sibcs(pedon, include_familia = include_familia),
                               error = function(e) NULL)
     if ("usda" %in% ids)
       out$usda  <- tryCatch(classify_usda(pedon, include_family = include_family),
@@ -589,13 +593,15 @@ report <- function(x,
 #' + summary table) followed by one page per profile.
 #' @noRd
 .report_html_multi <- function(pedons, file, title, include_family,
-                               specifiers, systems = NULL) {
+                               specifiers, systems = NULL,
+                               include_familia = TRUE) {
   if (is.null(title))
     title <- sprintf(.report_msg("report.n_profiles_title"), length(pedons))
   logo    <- .report_logo_data_uri()
   map_uri <- .report_map_data_uri(pedons)
   per <- lapply(pedons, function(p)
     .normalise_results(p, pedon = p, include_family = include_family,
+                       include_familia = include_familia,
                        specifiers = specifiers, systems = systems)$results)
 
   pages <- vapply(seq_along(pedons), function(i) {
@@ -660,6 +666,7 @@ report_html <- function(x,
                         pedon = NULL,
                         title = NULL,
                         include_family = FALSE,
+                        include_familia = TRUE,
                         specifiers = FALSE,
                         lang = c("en", "pt"),
                         systems = c("wrb2022", "sibcs", "usda"),
@@ -672,9 +679,11 @@ report_html <- function(x,
   if (.report_multi_pedons(x))
     return(.report_html_multi(x, file = file, title = title,
                               include_family = include_family,
+                              include_familia = include_familia,
                               specifiers = specifiers, systems = systems))
   norm <- .normalise_results(x, pedon = pedon,
                              include_family = include_family,
+                             include_familia = include_familia,
                              specifiers = specifiers, systems = systems)
   results <- norm$results
   pedon   <- norm$pedon

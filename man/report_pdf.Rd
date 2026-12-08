@@ -10,6 +10,7 @@ report_pdf(
   pedon = NULL,
   title = NULL,
   include_family = FALSE,
+  include_familia = TRUE,
   specifiers = FALSE,
   lang = c("en", "pt"),
   systems = c("wrb2022", "sibcs", "usda"),

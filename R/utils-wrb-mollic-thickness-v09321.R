@@ -28,6 +28,14 @@
 #                    a cementation class nor a designation is undecided.
 # Returns list(any = the 6a status, hard = rock, technic hard material or a
 # petro* horizon, which are not soil material of a mollic or umbric horizon).
+# v0.9.494: the ways a field sheet writes "not cemented" or "weakly
+# cemented" (until 0.9.493 only "none" and "weakly"; "not cemented" left the
+# layer undecided).
+.WRB_NOT_MODERATELY_CEMENTED <- paste0(
+  "^(none|no|not cemented|non-?cemented|uncemented|",
+  "(extremely |very )?weakly( cemented)?|",
+  "nao cimentad[ao]|fracamente cimentad[ao])$")
+
 .wrb_mollic_6a_layers <- function(pedon, umbric = FALSE) {
   h <- pedon$horizons
   n <- nrow(h)
@@ -37,7 +45,7 @@
   cem <- tolower(trimws(as.character(h$cementation_class %||% rep(NA_character_, n))))
   master <- sub("^[0-9]*", "", d)
   cemented <- ifelse(!is.na(cem) & nzchar(cem),
-                     ifelse(cem %in% c("none", "weakly"), FALSE, NA),
+                     ifelse(grepl(.WRB_NOT_MODERATELY_CEMENTED, cem), FALSE, NA),
                      ifelse(has_d, ifelse(grepl("^[A-Z]+[a-z]*m", master), NA, FALSE), NA))
   frozen <- ifelse(has_d, ifelse(grepl(.frozen_designation_pattern(pedon$site), master), NA, FALSE), NA)
   per_layer <- function(fun, undecided) {

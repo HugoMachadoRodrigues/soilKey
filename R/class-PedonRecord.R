@@ -218,7 +218,7 @@ PedonRecord <- R6::R6Class("PedonRecord",
         bad <- which(!is.na(h$oc_pct) & (h$oc_pct < 0 | h$oc_pct > 60))
         if (length(bad) > 0) {
           warnings <- c(warnings, sprintf(
-            "Implausible oc_pct (>60) at horizons %s",
+            "Implausible oc_pct (outside [0,60]) at horizons %s",
             paste(bad, collapse = ", ")
           ))
         }
@@ -255,12 +255,16 @@ PedonRecord <- R6::R6Class("PedonRecord",
 
       # 10. Site coordinates
       if (!is.null(self$site)) {
+        # v0.9.494: a coordinate not recorded (NA) is no error
         if (!is.null(self$site$lat) && length(self$site$lat) == 1 &&
-            (self$site$lat < -90 || self$site$lat > 90)) {
+            !is.na(suppressWarnings(as.numeric(self$site$lat))) &&
+            (as.numeric(self$site$lat) < -90 || as.numeric(self$site$lat) > 90)) {
           errors <- c(errors, sprintf("Implausible latitude: %s", self$site$lat))
         }
+        # v0.9.494: a coordinate not recorded (NA) is no error
         if (!is.null(self$site$lon) && length(self$site$lon) == 1 &&
-            (self$site$lon < -180 || self$site$lon > 180)) {
+            !is.na(suppressWarnings(as.numeric(self$site$lon))) &&
+            (as.numeric(self$site$lon) < -180 || as.numeric(self$site$lon) > 180)) {
           errors <- c(errors, sprintf("Implausible longitude: %s", self$site$lon))
         }
       }

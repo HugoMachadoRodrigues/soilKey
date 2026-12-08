@@ -46,7 +46,7 @@
 #'   default \code{on_missing = "silent"} keeps a batch quiet, and the
 #'   \code{missing} column reports what the keys did not find.
 #' @param ... Other arguments forwarded to \code{\link{classify_all}}, such as
-#'   \code{include_family}.
+#'   \code{include_family}, or \code{rules} for local rule sets.
 #' @return A \code{data.frame} with one row per profile, in the order of
 #'   their first horizon in \code{horizons}: the \code{id} column, one column
 #'   per system with the name of the class (as in the \code{summary} of

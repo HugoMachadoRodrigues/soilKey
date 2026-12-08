@@ -489,6 +489,14 @@ mollic_epipedon_usda <- function(pedon, min_bs = 50, min_oc_pct = 0.6) {
   c(base, list(passed = TRUE, missing = character(0)))
 }
 
+# The colour columns not recorded in the upper 25 cm (the part of the soil
+# the albic alternative of item I.1.b reads).
+.mo_upper_colour_missing <- function(h) {
+  up <- which(!is.na(h$top_cm) & h$top_cm < 25)
+  cols <- c("munsell_value_moist", "munsell_chroma_moist", "munsell_value_dry")
+  cols[vapply(cols, function(k) is.null(h[[k]]) || anyNA(h[[k]][up]), logical(1))]
+}
+
 #' Mollisol order qualifier (KST 13th ed., pp. 69-70, item I)
 #'
 #' Item 1: a mollic epipedon, or the albic alternative of item I.1.b; item
@@ -517,6 +525,11 @@ mollisol_qualifying_usda <- function(pedon) {
                     base_saturation = bs[c("passed", "zone_cm", "limit", "bs_pct")],
                     inferences = if (isTRUE(passed)) bs$inferences else character(0)),
     missing = unique(c(if (is.na(item1)) mo$missing,
+                       # v0.9.494: the albic alternative (item I.1.b) is
+                       # undecided on the colour of the upper part; name
+                       # the colours not recorded there
+                       if (is.na(item1) && is.na(alt))
+                         .mo_upper_colour_missing(pedon$horizons),
                        if (is.na(bs$passed)) bs$missing)),
     notes = if (isTRUE(passed) && length(bs$inferences)) bs$inferences else NA_character_,
     reference = "Soil Survey Staff (2022), KST 13th ed., pp. 69-70, item I"

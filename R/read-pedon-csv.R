@@ -31,6 +31,11 @@
 #'   Defaults to \code{list(id = <file base name>)}.
 #' @param sep Field separator. \code{"auto"} (default) uses a tab for
 #'   \code{.tsv} files and a comma otherwise.
+#' @param dec Decimal mark. \code{"auto"} (default, v0.9.494) uses a comma
+#'   when \code{sep = ";"} (the usual export of spreadsheets set to a
+#'   language that writes decimal commas) and a point otherwise. A value of a
+#'   numeric column that still cannot be read as a number is named in a
+#'   warning instead of becoming \code{NA} silently.
 #' @return A \code{\link{PedonRecord}}.
 #' @seealso \code{\link{classify_csv}} to go straight from a file to the three
 #'   classifications; \code{\link{classify_all}}; \code{\link{PedonRecord}}.
@@ -39,7 +44,7 @@
 #' pedon <- read_pedon_csv(f)
 #' classify_all(pedon)$summary
 #' @export
-read_pedon_csv <- function(file, site = NULL, sep = "auto") {
+read_pedon_csv <- function(file, site = NULL, sep = "auto", dec = "auto") {
   if (!is.character(file) || length(file) != 1L || !nzchar(file) ||
         !file.exists(file)) {
     stop("read_pedon_csv(): 'file' must be a path to an existing .csv/.tsv file.")
@@ -47,7 +52,8 @@ read_pedon_csv <- function(file, site = NULL, sep = "auto") {
   if (identical(sep, "auto")) {
     sep <- if (grepl("\\.tsv$", file, ignore.case = TRUE)) "\t" else ","
   }
-  df <- utils::read.csv(file, sep = sep, stringsAsFactors = FALSE)
+  if (identical(dec, "auto")) dec <- if (identical(sep, ";")) "," else "."
+  df <- utils::read.csv(file, sep = sep, dec = dec, stringsAsFactors = FALSE)
   spec <- names(horizon_column_spec())
   # v0.9.294: names are recognised as ensure_horizon_schema() recognises them
   # (capitalisation, separators, aliases), not only when spelt canonically.
@@ -62,6 +68,20 @@ read_pedon_csv <- function(file, site = NULL, sep = "auto") {
   }
   extra <- setdiff(names(df), spec)
   df <- df[, c(keep, extra), drop = FALSE]
+  # v0.9.494: numbers that are not read (a decimal comma with dec = ".", a
+  # unit written in the cell) are named instead of turning into NA silently
+  num <- keep[horizon_column_spec()[keep] == "numeric"]
+  bad <- vapply(num, function(k) {
+    v <- df[[k]]
+    if (!is.character(v)) return(0L)
+    v <- trimws(v)
+    sum(nzchar(v) & !is.na(v) & is.na(suppressWarnings(as.numeric(v))))
+  }, integer(1))
+  if (any(bad > 0L))
+    warning(sprintf(paste0("read_pedon_csv(): values not read as numbers in %s ",
+                           "(they become NA); check 'dec' and 'sep'."),
+                    paste(sprintf("%s (%d)", num[bad > 0L], bad[bad > 0L]),
+                          collapse = ", ")), call. = FALSE)
   if (is.null(site)) {
     site <- list(id = tools::file_path_sans_ext(basename(file)))
   }
