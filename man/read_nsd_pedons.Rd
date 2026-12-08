@@ -86,8 +86,20 @@ master D (the substratum) as C, its prefixes and suffixes kept (BD as BC,
 DG as Cg) except its old suffixes r and n, which are not read (Dr and Dn
 as C; the NSD's own conversions give them as Cu, C, Bt or Cm). A cemented sesquioxidic B written Bms is read as Bfm (a placic
 horizon) when 10 mm or less thick and as Bsm (an ortstein-pan) when
-thicker, as the NZSC Diagnostics define them. The provenance keeps the
-recorded designation and what it was read as.
+thicker, as the NZSC Diagnostics define them. Since 0.9.495 a Roman
+lithologic prefix is read as the Arabic one (IIC as 2C), (B)1 as Bw1,
+older forms left in \code{designation_fao} (B2g, AG, AP, BW1, OH) as the
+current ones, and the old forest floor as litter: F (and F&H) as Lm, H
+as Lh, the composites (L&F, LFH) as L; an H, and an FAO H with no prefix,
+is read as peat (O) only in a poorly or very poorly drained soil. The
+provenance keeps the recorded designation and what it was read as.
+
+Stones (since 0.9.495): stones recorded by weight only (the NSD's stones
+and stonesairdry, kept in \code{coarse_fragments_wt_pct}) are converted
+to volume for \code{coarse_fragments_pct} (stones at 2.65 g/cm3, the fine
+earth at the horizon's bulk density, else 1.3); a stony, gravelly or
+bouldery texture modifier is kept in \code{coarse_fragments_noted}; the
+landform's genesis is kept in \code{site$landform_genesis}.
 
 Structure: the older ped term nut (not a shape of Milne et al. 1995) is
 granular or polyhedral, one of the two (NZ Soil Description Handbook

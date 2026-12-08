@@ -39,8 +39,10 @@ subgroups:
           - sulfidic_subgroup_nzsc: {from: soil_surface}
       notes: "Sulfidic soil material in some part within 90 cm of the soil surface."
 
+    # v0.9.495 (Hugo, 2026-12-08, audit B3): "Acidic", as the printed edition
+    # (pp. 98-99) and the qmd Changelog; the qmd key says "Acid"
     - code: "OFA"
-      name: Acid Fibric Organic Soils
+      name: Acidic Fibric Organic Soils
       tests:
         all_of:
           - acid_organic_nzsc: {}
@@ -60,8 +62,10 @@ subgroups:
           - sulfidic_subgroup_nzsc: {from: soil_surface}
       notes: "Sulfidic soil material in some part within 90 cm of the soil surface."
 
+    # v0.9.495 (Hugo, 2026-12-08, audit B3): "Acidic", as the printed edition
+    # (pp. 98-99) and the qmd Changelog; the qmd key says "Acid"
     - code: "OMA"
-      name: Acid Mesic Organic Soils
+      name: Acidic Mesic Organic Soils
       tests:
         all_of:
           - acid_organic_nzsc: {}
@@ -81,8 +85,10 @@ subgroups:
           - sulfidic_subgroup_nzsc: {from: soil_surface}
       notes: "Sulfidic soil material in some part within 90 cm of the soil surface."
 
+    # v0.9.495 (Hugo, 2026-12-08, audit B3): "Acidic", as the printed edition
+    # (pp. 98-99) and the qmd Changelog; the qmd key says "Acid"
     - code: "OHA"
-      name: Acid Humic Organic Soils
+      name: Acidic Humic Organic Soils
       tests:
         all_of:
           - acid_organic_nzsc: {}

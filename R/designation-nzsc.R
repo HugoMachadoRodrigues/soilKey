@@ -27,6 +27,10 @@
   if (is.na(d) || !nzchar(d)) return(NULL)
   d <- sub("[[:space:]].*$", "", d)          # a note after the designation
   d <- sub("\\?+$", "", d)
+  # v0.9.495 (Hugo, 2026-12-08, audit C10): a "Band" (a band in a B horizon,
+  # written as a word) is a B horizon, not a B with the suffixes a, n and d
+  # (sodic, densipan)
+  d <- sub("^([0-9]*)[Bb]ands?$", "\\1B", d)
   m <- regmatches(d, regexec("^([0-9]*)([beu]*)(CR|[LOAEBCR])(/?)([LOAEBC]?)(.*)$", d))[[1]]
   if (!length(m)) return(NULL)
   # the ss of slickensides (FAO/USDA) is not an s

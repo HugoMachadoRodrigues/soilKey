@@ -223,9 +223,13 @@ nsd_citation <- function(accessed = NULL) {
 # renames (its Changelog), and subgroups it withdraws: their soils now key
 # elsewhere, BLAM perhaps in another order (Mafic Brown or Mafic Melanic
 # Soils), so BLAM is read at no level; AFA and RHI keep their order and group.
-.NSD_NZSC_RECODE <- c(MIW = "MIC", MIMW = "MIMC", AFE = "AFT", BFAC = "BFCA", BFAL = "BFLA",
+# v0.9.495 (Hugo, 2026-12-08, audit B4): BFAC and BFAL are withdrawn like AFA
+# and RHI (not in the Firm Brown key, p. 68; the qmd Changelog lists them as
+# removed); until 0.9.494 they were recoded to BFCA and BFLA, codes that do
+# not exist in the 4th edition.
+.NSD_NZSC_RECODE <- c(MIW = "MIC", MIMW = "MIMC", AFE = "AFT",
                       PXJM = "PXMJ", PJU = "PJY", PJMU = "PJMY", AFST = "AFX", BAX = "BAC")
-.NSD_NZSC_WITHDRAWN <- c(BLAM = 0L, AFA = 2L, RHI = 2L)   # levels still read
+.NSD_NZSC_WITHDRAWN <- c(BLAM = 0L, AFA = 2L, RHI = 2L, BFAC = 2L, BFAL = 2L)   # levels still read
 
 .nsd_nzsc_reference <- function(raw) {
   raw <- trimws(as.character(raw))
@@ -285,22 +289,55 @@ nsd_citation <- function(accessed = NULL) {
 # horizon thickness in cm; `soil` and `top`: the profile and the top depth of
 # each horizon (the old master G is read by what lies below it).
 .nsd_designation <- function(orig, fao, old_notation = "translate", thick = rep(NA_real_, length(orig)),
-                             soil = rep("1", length(orig)), top = seq_along(orig)) {
+                             soil = rep("1", length(orig)), top = seq_along(orig),
+                             poorly = rep(NA, length(orig))) {
   n <- length(orig)
   out <- rep(NA_character_, n); note <- rep(NA_character_, n)
   use_fao <- !is.na(fao) & nzchar(trimws(fao))
   f <- trimws(fao[use_fao])
+  # v0.9.495 (Hugo, 2026-12-08, audit C3): Roman lithologic prefixes and
+  # forms of the older notation left in designation_fao are read too
+  f <- .nsd_roman_prefix(f)
+  f <- .nsd_leftover_forms(f)
   # FAO H (peat) is the New Zealand O
+  # v0.9.495 (Hugo, 2026-12-08, audit C2): unless the soil is poorly or very
+  # poorly drained, an FAO H with no lithologic or buried prefix (the NSD's
+  # conversion of a surveyor's O or H forest floor) is humified litter, Lh
+  # (3rd ed. p. 35: litter is the F and H horizons; 4th ed. p. 41: Lm and
+  # Lh); until 0.9.494 it was always peat (O), which also counts as
+  # reductimorphic
   h <- grepl("^([0-9]*[b]?)H([0-9a-z]*)$", f)
-  f2 <- sub("^([0-9]*[b]?)H([0-9a-z]*)$", "\\1O\\2", f)
+  wet <- poorly[use_fao] %in% TRUE
+  litter <- h & !wet & !grepl("^[0-9]+|b", sub("H.*$", "", f))
+  f2 <- ifelse(litter, sub("^H[0-9a-z]*$", "Lh", f), sub("^([0-9]*[b]?)H([0-9a-z]*)$", "\\1O\\2", f))
   out[use_fao] <- f2
-  note[use_fao] <- ifelse(h, sprintf("NSD designation_fao %s, its FAO H (peat) read as O; recorded %s", f, orig[use_fao]),
-                          sprintf("NSD designation_fao (recorded %s)", ifelse(is.na(orig[use_fao]), "with none", orig[use_fao])))
+  note[use_fao] <- ifelse(litter, sprintf("NSD designation_fao %s, its FAO H (an old forest floor, the soil not poorly drained) read as Lh, humified litter; recorded %s", f, orig[use_fao]),
+                   ifelse(h, sprintf("NSD designation_fao %s, its FAO H (peat) read as O; recorded %s", f, orig[use_fao]),
+                          sprintf("NSD designation_fao (recorded %s)", ifelse(is.na(orig[use_fao]), "with none", orig[use_fao]))))
   o <- !use_fao & !is.na(orig) & nzchar(trimws(orig))
   d <- trimws(orig[o]); d0 <- d
   why <- rep(NA_character_, length(d))
   pre <- "^(([0-9]+|[IVX]+)?[a-z]*)"                 # lithologic and lower-case prefixes
   if (identical(old_notation, "translate")) {
+    # v0.9.495 (Hugo, 2026-12-08, audit C3): a Roman lithologic prefix (IIC,
+    # (II)B, IIuC) is the Arabic one (2C, 2B, 2uC); (B)1 is Bw1
+    k <- d != .nsd_roman_prefix(d)
+    d <- .nsd_roman_prefix(d); why[k] <- "a Roman lithologic prefix read as Arabic"
+    d <- sub("^(([0-9]+)?[a-z]*)\\(B\\)([0-9]+)$", "\\1Bw\\3", d)
+    # v0.9.495 (Hugo, 2026-12-08, audit C1): the forest floor of the older
+    # notation (3rd ed. p. 35: L litter, F partly decomposed, H humified):
+    # F is Lm, H is Lh (peat, O, when the soil is poorly or very poorly
+    # drained), and the composites L&F, F&H, LFH, L,F&H ... are litter, L
+    # (F&H, partly or well decomposed, Lm). Until 0.9.494 none was read, so
+    # the mineral soil surface was undecided.
+    wet_o <- poorly[o] %in% TRUE
+    ff_f <- grepl("^F[0-9]*$|^F ?[&,+] ?H[0-9]*$", d)
+    ff_h <- grepl("^H[0-9]*$", d)
+    ff_l <- grepl("^L ?[&,+]? ?F( ?[&,+]? ?H)?[0-9]*$|^L,F,H$", d) & !ff_f
+    d[ff_f] <- "Lm"; why[ff_f] <- "an F (or F&H) of the forest floor: partly decomposed litter, Lm"
+    d[ff_l] <- "L"; why[ff_l] <- "a forest floor of litter layers (L, F, H together): litter, L"
+    d[ff_h & !wet_o] <- "Lh"; why[ff_h & !wet_o] <- "an H of the forest floor (the soil not poorly drained): humified litter, Lh"
+    d[ff_h & wet_o] <- "O"; why[ff_h & wet_o] <- "an H in a poorly drained soil: peat, O"
     d <- sub("^(([0-9]+|[IVX]+)?[a-z]*)\\(B([0-9]*)\\)([a-z]*)$", "\\1Bw\\4\\3", d)     # (B)g1
     d <- sub("^(([0-9]+|[IVX]+)?[a-z]*)\\(B([0-9]*)([a-z]*)\\)$", "\\1Bw\\4\\3", d)     # (B1g)
     d <- sub("^([0-9]*[LOAEBC])-([0-9]+)$", "\\1\\2", d)                                 # O-2
@@ -332,6 +369,7 @@ nsd_citation <- function(accessed = NULL) {
                         "the old master D, the substratum, is C; its old suffixes r and n are not read")
     }
   }
+  if (identical(old_notation, "translate")) d <- .nsd_leftover_forms(d)
   out[o] <- d
   # the old master G (a gley horizon; GC its transition to the C): Bg (BCg)
   # when a B horizon lies below it in the profile, otherwise Cg, the usual
@@ -367,6 +405,33 @@ nsd_citation <- function(accessed = NULL) {
     out[ms] <- new[ms]
   }
   list(designation = out, note = note)
+}
+
+# v0.9.495 (Hugo, 2026-12-08, audit C3): a Roman lithologic prefix, with or
+# without parentheses (IIC, (II)B, IIIuC), written as the Arabic one (2C, 2B,
+# 3uC); a leading numeral is followed by a master or a lower-case prefix, as
+# no master of either notation is I, V or X.
+.nsd_roman_prefix <- function(d) {
+  d <- as.character(d)
+  pat <- "^\\(?(I{1,3}|IV|VI{0,3}|IX|X)\\)?(?=[a-z]*[(A-Z])"
+  k <- !is.na(d) & grepl(pat, d, perl = TRUE)
+  if (!any(k)) return(d)
+  num <- sub("^\\(?([IVX]+)\\)?.*$", "\\1", d[k])
+  d[k] <- paste0(as.integer(utils::as.roman(num)), sub("^\\(?[IVX]+\\)?", "", d[k]))
+  d
+}
+
+# v0.9.495 (Hugo, 2026-12-08, audit C3): forms of the older notation left in
+# designation_fao (B2g, B1g, AG, A1p, AP, BW1, OH, OF): an upper-case suffix
+# written as the lower-case letter (AG Ag, AP Ap, BW1 Bw1, OH Oh, OF Of), and
+# the digits written between the master and its suffixes moved to the end
+# (B2g Bg2, A1p Ap1), as the older-notation translation does.
+.nsd_leftover_forms <- function(d) {
+  d <- as.character(d)
+  d <- sub("^([0-9]*[a-z]*[ABC])([GPW])([0-9]*)$", "\\1\\L\\2\\3", d, perl = TRUE)
+  d <- sub("^([0-9]*[a-z]*O)([HF])([0-9]*)$", "\\1\\L\\2\\3", d, perl = TRUE)
+  d <- sub("^([0-9]*[a-z]*[LOAEBC]{1,2})([0-9]+)([a-z]+)$", "\\1\\3\\2", d)
+  d
 }
 
 # ---- Field description --------------------------------------------------------
@@ -476,6 +541,7 @@ nsd_citation <- function(accessed = NULL) {
   bulk_density_g_cm3 = list(c("drybulkdensityfineearth", "drybulkdensitywholesoil"), 1, "t/m3 = g/cm3"),
   volcanic_glass_pct = list("volcanicglasssand", 1, "% of the sand grains"),
   coarse_fragments_pct = list("stonesover2mm", 1, "% v/v, > 2 mm"),
+  coarse_fragments_wt_pct = list(c("stones", "stonesairdry"), 1, "% w/w, > 2 mm"),
   caco3_pct = list("calciumcarbonate", 1, "%"),
   ec_1to5_dS_m = list("k25_1:5", 1, "mS/cm = dS/m, 1:5 water extract"),
   water_content_1500kpa = list("airdriedwaterretention15bar", 1, "% w/w, air-dried"),
@@ -632,8 +698,12 @@ nsd_citation <- function(accessed = NULL) {
   note("bottom_cm", open_bottom & !is.na(H$bottom_cm), "NSD: the horizon continues below this depth (>)")
 
   # designations
+  # the soil's drainage, for the old forest-floor H (audit C1, C2)
+  dr_h <- tolower(trimws(sub("\\.$", "", as.character(soil$profiledrainage %||% rep(NA, nrow(soil))))))
+  dr_h <- dr_h[match(hz$sd_soil_id, soil$sd_soil_id)]
+  poorly <- ifelse(is.na(dr_h) | !dr_h %in% names(.NSD_DRAINAGE), NA, dr_h %in% c("poor", "very poor"))
   ds <- .nsd_designation(col(hz, "designation"), col(hz, "designation_fao"), old_notation,
-                         thick = hz$bot - hz$top, soil = hz$sd_soil_id, top = hz$top)
+                         thick = hz$bot - hz$top, soil = hz$sd_soil_id, top = hz$top, poorly = poorly)
   H$designation <- ds$designation
   note("designation", !is.na(ds$designation), ds$note)
 
@@ -659,6 +729,14 @@ nsd_citation <- function(accessed = NULL) {
   H$field_texture <- tex
   note("field_texture", !is.na(tex), ifelse(peaty, "NSD texture_value with the texture modifier peaty",
                                              "NSD texture_value (and texture_qualifier for the sand grade)"))
+  # v0.9.495 (Hugo, 2026-12-08, audit C7): a stony, gravelly or bouldery
+  # texture modifier shows coarse fragments of unknown amount; it is kept in
+  # coarse_fragments_noted, and the NZSC key leaves the fragments undecided
+  # where no measurement gives their amount (unrecorded fragments are
+  # otherwise none). Until 0.9.494 the modifier was dropped.
+  stony <- !is.na(mod) & grepl("ston|grav|bould|cobbl|rubb|shingl", mod)
+  H$coarse_fragments_noted <- ifelse(stony, trimws(mod), NA_character_)
+  note("coarse_fragments_noted", stony, "NSD texture modifier naming coarse fragments (amount not recorded)")
 
   # consistence
   wet_state <- tolower(dec("sd_horizon", "soilwaterstate", col(hz, "soilwaterstate")))
@@ -883,6 +961,23 @@ nsd_citation <- function(accessed = NULL) {
       H[[a]] <- vals
       note(a, !is.na(vals), txt)
     }
+    # v0.9.495 (Hugo, 2026-12-08, audit C6): stones recorded by weight only
+    # (stones, stonesairdry) converted to volume for coarse_fragments_pct:
+    # v/v = (w / 2.65) / (w / 2.65 + (100 - w) / BD), with a particle density
+    # of 2.65 g/cm3 for the stones and the horizon's dry bulk density (else
+    # 1.3 g/cm3) for the fine earth; the NZSC reads fragments by volume
+    # (pp. 39, 63, 66, 75). Until 0.9.494 they were not read.
+    ww <- H$coarse_fragments_wt_pct
+    conv <- is.na(H$coarse_fragments_pct) & is.finite(ww) & ww >= 0 & ww <= 100
+    if (any(conv)) {
+      bdv <- ifelse(is.finite(H$bulk_density_g_cm3) & H$bulk_density_g_cm3 > 0, H$bulk_density_g_cm3, 1.3)
+      vv <- ifelse(ww >= 100, 100, (ww / 2.65) / (ww / 2.65 + (100 - ww) / bdv) * 100)
+      H$coarse_fragments_pct[conv] <- round(vv[conv], 1)
+      note("coarse_fragments_pct", conv,
+           ifelse(is.finite(H$bulk_density_g_cm3) & H$bulk_density_g_cm3 > 0,
+                  "converted from the NSD stones by weight (% w/w) to volume, stones 2.65 g/cm3, fine earth at the horizon's bulk density",
+                  "converted from the NSD stones by weight (% w/w) to volume, stones 2.65 g/cm3, fine earth at 1.3 g/cm3 (bulk density not recorded)"))
+    }
     # base saturation from the bases when not recorded; ECEC, Al saturation
     sb <- H$ca_cmol + H$mg_cmol + H$k_cmol + H$na_cmol
     fill <- is.na(H$bs_pct) & is.finite(sb) & is.finite(H$cec_cmol) & H$cec_cmol > 0
@@ -940,6 +1035,10 @@ nsd_citation <- function(accessed = NULL) {
     if (!is.null(land)) {
       l <- land[match(so$sa_site_id, land$sa_site_id), , drop = FALSE]
       if (!is.na(l$landform %||% NA)) site$landform <- as.character(l$landform)
+      # v0.9.495 (Hugo, 2026-12-08, audit C8): the genesis of the landform;
+      # a fluvial one (not glacio-fluvial) is read by the NZSC as a fluvial
+      # landform (p. 26). Until 0.9.494 it was not read.
+      if (!is.na(l$landformgenesis %||% NA)) site$landform_genesis <- as.character(l$landformgenesis)
     }
     if (!is.null(use)) {
       u <- use[match(so$sa_site_id, use$sa_site_id), , drop = FALSE]
@@ -1060,8 +1159,20 @@ nsd_citation <- function(accessed = NULL) {
 #' DG as Cg) except its old suffixes r and n, which are not read (Dr and Dn
 #' as C; the NSD's own conversions give them as Cu, C, Bt or Cm). A cemented sesquioxidic B written Bms is read as Bfm (a placic
 #' horizon) when 10 mm or less thick and as Bsm (an ortstein-pan) when
-#' thicker, as the NZSC Diagnostics define them. The provenance keeps the
-#' recorded designation and what it was read as.
+#' thicker, as the NZSC Diagnostics define them. Since 0.9.495 a Roman
+#' lithologic prefix is read as the Arabic one (IIC as 2C), (B)1 as Bw1,
+#' older forms left in \code{designation_fao} (B2g, AG, AP, BW1, OH) as the
+#' current ones, and the old forest floor as litter: F (and F&H) as Lm, H
+#' as Lh, the composites (L&F, LFH) as L; an H, and an FAO H with no prefix,
+#' is read as peat (O) only in a poorly or very poorly drained soil. The
+#' provenance keeps the recorded designation and what it was read as.
+#'
+#' Stones (since 0.9.495): stones recorded by weight only (the NSD's stones
+#' and stonesairdry, kept in \code{coarse_fragments_wt_pct}) are converted
+#' to volume for \code{coarse_fragments_pct} (stones at 2.65 g/cm3, the fine
+#' earth at the horizon's bulk density, else 1.3); a stony, gravelly or
+#' bouldery texture modifier is kept in \code{coarse_fragments_noted}; the
+#' landform's genesis is kept in \code{site$landform_genesis}.
 #'
 #' Structure: the older ped term nut (not a shape of Milne et al. 1995) is
 #' granular or polyhedral, one of the two (NZ Soil Description Handbook

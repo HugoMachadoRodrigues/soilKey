@@ -87,6 +87,59 @@
 
 # ---- the profile as the NZSC reads it -----------------------------------------
 
+# Coarse rock fragments (% by volume) as the NZSC key reads them.
+# v0.9.495 (Hugo, 2026-12-08, audit A5, C7): fragments not recorded are
+# none everywhere (a field observation recorded when met; until 0.9.494 the
+# Ultic and Granular gates read them as none but the vitric material and the
+# Melanic Soils as undecided). They stay undecided where the description
+# shows fragments of unknown amount: a stony, gravelly or bouldery texture
+# word (coarse_fragments_noted, written by read_nsd_pedons()), a recorded
+# gravel share, or a recorded weathering of the fragments.
+.nzsc_coarse_fragments <- function(h) {
+  n <- nrow(h)
+  cf <- h$coarse_fragments_pct
+  gr <- h$gravel_pct %||% rep(NA_real_, n)
+  noted <- tolower(trimws(as.character(h$coarse_fragments_noted %||% rep(NA_character_, n))))
+  noted <- !is.na(noted) & grepl("ston|grav|bould|cobbl|rubb|shingl", noted)
+  ws <- trimws(as.character(h$weathering_stage %||% rep(NA_character_, n)))
+  wf <- h$weathered_fragments_pct %||% rep(NA_real_, n)
+  shown <- noted | (!is.na(ws) & nzchar(ws)) | !is.na(wf)
+  ifelse(!is.na(cf), cf, ifelse(!is.na(gr) & gr > 0, NA_real_, ifelse(shown, NA_real_, 0)))
+}
+
+# v0.9.495 (Hugo, 2026-12-08, audit A6): the weathering of the coarse rock
+# fragments, read by the order key (Ultic 2(c), Melanic 4(a), Granular 1(b),
+# pp. 42-45) as the LOBG subgroup reads it: weathering_stage (very highly or
+# completely weathered, saprolite) and weathered_fragments_pct (the share
+# that breaks easily by hammer or spade). Until 0.9.494 the order key never
+# read them. `.nzsc_frag_very_weathered()`: the fragments of the row are very
+# highly or completely weathered (TRUE), are not (FALSE: a lesser stage, or
+# none breaks easily), or it is not recorded (NA).
+.nzsc_frag_very_weathered <- function(h) {
+  n <- nrow(h)
+  ws <- tolower(trimws(as.character(h$weathering_stage %||% rep(NA_character_, n))))
+  wf <- h$weathered_fragments_pct %||% rep(NA_real_, n)
+  ifelse(!is.na(ws) & grepl("complet|saprolit|very high", ws), TRUE,
+  ifelse(!is.na(ws) & grepl("fresh|unweather|slight|moderat|high|partly|weak", ws), FALSE,
+  ifelse(!is.na(wf) & wf <= 0, FALSE, NA)))
+}
+# `.nzsc_frag_weathered()`: the row has weathered rock fragments (any stage
+# above fresh, or a share that breaks easily), has none (fresh, or no share),
+# or it is not recorded (NA).
+.nzsc_frag_weathered <- function(h) {
+  n <- nrow(h)
+  ws <- tolower(trimws(as.character(h$weathering_stage %||% rep(NA_character_, n))))
+  wf <- h$weathered_fragments_pct %||% rep(NA_real_, n)
+  ifelse(!is.na(wf) & wf > 0, TRUE,
+  ifelse(!is.na(ws) & grepl("fresh|unweather", ws), FALSE,
+  ifelse(!is.na(ws) & grepl("weather|saprolit|complet|decompos", ws), TRUE,
+  ifelse(!is.na(wf) & wf <= 0, FALSE, NA))))
+}
+
+# Shared state of the order gates: which mineral soil surface to read when
+# the organic status of the top rows is undecided (v0.9.495, audit A7).
+.nzsc_state <- new.env(parent = emptyenv())
+
 .nzsc_horizons <- function(pedon) {
   h <- pedon$horizons
   n <- nrow(h)
@@ -95,6 +148,10 @@
   top <- h$top_cm; bot <- h$bottom_cm
   oc <- h$oc_pct
   fib <- h$fiber_content_unrubbed_pct %||% rep(NA_real_, n)
+  if (n) {
+    h <- data.table::copy(h)
+    h$coarse_fragments_pct <- .nzsc_coarse_fragments(h)
+  }
   # organic soil material: an L or O horizon; otherwise 18 % or more carbon,
   # or more than 20 % unrubbed fibre; a measured carbon below 18 % with no
   # fibre recorded is mineral
@@ -108,6 +165,26 @@
   # the soil surface (top of the first horizon) and the mineral soil surface
   # (the top of the first horizon that is not organic)
   soil_top <- if (length(ord)) top[ord[1L]] else NA_real_
+  # v0.9.495 (Hugo, 2026-12-08, audit A7): the rows of undecided organic
+  # status at the top give every mineral soil surface they allow (each of
+  # them the first mineral row, those above it organic; or all organic).
+  # .nzsc_ms_choices() reads a gate at each of them; .nzsc_state$ms_pick
+  # selects one here.
+  ms_opts <- numeric(0); ended <- FALSE
+  for (i in ord) {
+    if (isTRUE(organic[i])) next
+    ms_opts <- c(ms_opts, top[i])
+    if (!is.na(organic[i])) { ended <- TRUE; break }
+  }
+  # every choice is known only when a decided mineral row ends the run
+  if (!ended) ms_opts <- numeric(0)
+  pick <- .nzsc_state$ms_pick
+  if (!is.null(pick) && length(ms_opts) >= 2L && pick <= length(ms_opts)) {
+    z <- ms_opts[pick]
+    und <- ord[is.na(organic[ord]) & !is.na(top[ord])]
+    organic[und[top[und] < z]] <- TRUE
+    organic[und[abs(top[und] - z) <= 0.5]] <- FALSE
+  }
   ms <- NA_real_
   for (i in ord) {
     if (isTRUE(organic[i])) next
@@ -126,7 +203,32 @@
   list(h = h, n = n, des = des, role = role, known = des$known, any_known = any(des$known),
        unknown_role = unknown_role, trailing = trailing, organic = organic,
        mineral = !(organic %in% TRUE) & !rock, rock = rock, hard = hard_rows,
-       thick = bot - top, soil_top = soil_top, ms = ms, ord = ord, tex = tx)
+       thick = bot - top, soil_top = soil_top, ms = ms, ms_opts = ms_opts, ord = ord, tex = tx)
+}
+
+# v0.9.495 (Hugo, 2026-12-08, audit A7): an order gate whose mineral soil
+# surface is undecided (rows of unknown organic status at the top) is read at
+# every mineral soil surface those rows allow; it holds or fails when every
+# choice gives the same verdict, and is undecided otherwise (until 0.9.494 it
+# was undecided outright, and a profile whose top row had no designation fell
+# through to Raw Soils). `gate` is the gate function itself; NULL when there
+# is no choice to make, so the caller returns its undecided result.
+.nzsc_ms_choices <- function(pedon, x, gate) {
+  if (!is.null(.nzsc_state$ms_pick) || length(x$ms_opts) < 2L) return(NULL)
+  on.exit(.nzsc_state$ms_pick <- NULL, add = TRUE)
+  res <- lapply(seq_along(x$ms_opts), function(k) { .nzsc_state$ms_pick <- k; gate(pedon) })
+  v <- lapply(res, function(r) r$passed)
+  same <- all(vapply(v, function(z) identical(z, v[[1L]]), NA))
+  out <- res[[1L]]
+  out$passed <- if (same) v[[1L]] else NA
+  out$evidence$mineral_surface_choices_cm <- x$ms_opts
+  out$evidence$verdict_by_choice <- vapply(v, function(z) if (is.na(z)) NA else z, NA)
+  note <- sprintf(paste("The organic status of the top row(s) is not recorded: the mineral soil surface may be at",
+                        "%s cm; the gate was read at each (%s)."), paste(x$ms_opts, collapse = ", "),
+                  if (same) "same verdict" else "verdicts differ: undecided")
+  out$notes <- if (is.null(out$notes) || all(is.na(out$notes))) note else paste(out$notes, note)
+  if (!same) out$missing <- unique(c(out$missing, "designation", "oc_pct"))
+  out
 }
 
 # Rows by role (not buried). The role is the master horizon (A, E, B, C ...)
@@ -165,11 +267,35 @@
 # 2026-10-28), as pale B horizons of Pallic Soils have low chroma without
 # being reduced. Only a row with no designation is read by its moist matrix
 # colour (organic material counting as peat).
+# v0.9.495 (Hugo, 2026-12-08, from the book's exercises): measured values
+# that contradict the letter win over it. A designated mineral horizon
+# without g or r whose moist matrix has low-chroma colours and which gives
+# a positive Childs' test (the definition: "low-chroma colours consistent
+# with long saturation", "a positive response to Childs' test", p. 35) is
+# reductimorphic, whatever its letter (a Bw of chroma 1 and hue 5Y with a
+# positive Childs' test opens the Gley Soils); the letter decides when
+# either measurement is missing. A g or r with a negative Childs' test is
+# still read by its letter: the test needs ferrous iron only "at some time
+# of the year".
+.nzsc_childs_positive <- function(h) {
+  ch <- tolower(trimws(as.character(h$childs_test %||% rep(NA_character_, nrow(h)))))
+  ifelse(is.na(ch) | !nzchar(ch), NA, grepl("^pos|^yes|^true|^\\+", ch))
+}
 .nzsc_reductimorphic_rows <- function(x) {
   h <- x$h; des <- x$des
   lc <- .nzsc_low_chroma(h)
+  # (eluvial horizons are left out: the definition excludes their low chroma)
+  measured <- x$known & x$mineral & !x$role %in% "E" & lc %in% TRUE & .nzsc_childs_positive(h) %in% TRUE
   ifelse(des$g | des$r | x$role %in% "O", TRUE,
-         ifelse(x$known, FALSE, ifelse(x$organic %in% TRUE, TRUE, lc)))
+         ifelse(measured, TRUE,
+         ifelse(x$known, FALSE, ifelse(x$organic %in% TRUE, TRUE, lc))))
+}
+
+# The rows that are reductimorphic by their measured colours and Childs'
+# test against their letter (for the note in the trace).
+.nzsc_reductimorphic_by_measure <- function(x) {
+  which(!(x$des$g | x$des$r | x$role %in% "O") & x$known & x$mineral & !x$role %in% "E" &
+          .nzsc_low_chroma(x$h) %in% TRUE & .nzsc_childs_positive(x$h) %in% TRUE)
 }
 
 # The horizon directly below each row in the same material (same
@@ -246,9 +372,14 @@
 # Distinct topsoil: an A horizon, at the surface or buried, 5 cm or more
 # thick (with any L or O horizon over it) whose moist value or chroma is less
 # than that of the horizon below it.
+# v0.9.495 (Hugo, 2026-12-08, audit A4): the distinct topsoil is "normally
+# designated an A horizon" and defined by its colour and thickness (p. 24):
+# a transitional horizon whose first master is A (AB, A/B, AC, AE) is judged
+# the same way; until 0.9.494 only a row designated A could be one.
+.NZSC_A_ROLES <- c("A", "AB", "A/B", "AC", "A/C", "AE", "A/E")
 .nzsc_distinct_topsoil_rows <- function(x) {
   h <- x$h; n <- x$n
-  a <- x$role %in% c("A") & x$known
+  a <- x$role %in% .NZSC_A_ROLES & x$known
   v <- h$munsell_value_moist; c <- h$munsell_chroma_moist
   vapply(seq_len(n), function(i) {
     if (!a[i]) return(if (x$unknown_role[i]) NA else FALSE)
@@ -259,7 +390,7 @@
     # thickness with the A horizons and the L or O horizons directly over it
     t0 <- h$top_cm[i]; seen <- i
     repeat {
-      up <- which(!is.na(h$bottom_cm) & abs(h$bottom_cm - t0) <= 0.5 & (x$role %in% c("A", "L", "O")) &
+      up <- which(!is.na(h$bottom_cm) & abs(h$bottom_cm - t0) <= 0.5 & (x$role %in% c(.NZSC_A_ROLES, "L", "O")) &
                   !(seq_len(n) %in% seen))
       if (!length(up)) break
       if (anyNA(h$top_cm[up])) return(NA)
@@ -373,10 +504,20 @@
       (!is.na(str_m) & str_m %in% c(1, 2)) | (!is.na(str_d) & str_d %in% c(1, 2)))
   thick5 <- !is.na(x$thick) & x$thick >= 5
   props <- ifelse(is.na(naf), NA, ifelse(naf >= 3, ifelse(weakish, thick5, NA), FALSE))
+  # v0.9.495 (Hugo, 2026-12-08, audit C9): a mineral row with no designation
+  # and no eluvial horizon above it may still be a Bh (route 1) or a Bs with
+  # dark coatings (route 3): it is undecided unless its colour or carbon rule
+  # out the Bh (moist value and chroma 3 or less, or value 4 with chroma 2;
+  # 1 % or more carbon; .nzsc_bh_rows()) and no strong reactive-aluminium
+  # test makes it a possible Bs (p. 34). Until 0.9.494 it was not one, so a
+  # profile with no designations never keyed Podzol Soils.
+  bh <- .nzsc_bh_rows(x)
+  no_e <- ifelse(bh %in% FALSE & !(naf %in% 3), FALSE, NA)
   ifelse(b & des$h, TRUE,
   ifelse(b & des$s, ifelse(e_above, TRUE, NA),
   ifelse(b & e_above, ifelse(props %in% TRUE, TRUE, FALSE),
-  ifelse(x$unknown_role & x$mineral & e_above, ifelse(props %in% FALSE, FALSE, NA), FALSE))))
+  ifelse(x$unknown_role & x$mineral & e_above, ifelse(props %in% FALSE, FALSE, NA),
+  ifelse(x$unknown_role & x$mineral, no_e, FALSE)))))
 }
 
 # Pans and contacts from the notation, the recorded pan or cementation:
