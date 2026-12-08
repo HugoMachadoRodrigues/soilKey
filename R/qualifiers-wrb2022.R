@@ -381,7 +381,7 @@ qual_stagnic <- function(pedon) {
   # horizons within a run; the area was averaged over the whole run, so a
   # weaker horizon below diluted a layer that met it (ISRIC's ID004: 30.7% at
   # 26-60 cm, 23.1% at 26-80 cm)
-  test <- function(sel, reducing_ok) {
+  test <- function(sel, reducing_ok, area) {
     run <- .adjoining_runs(h, sel, min_cm = 25, max_top_cm = ms + 75)
     if (!isTRUE(run$passed)) return(list(ok = FALSE, layers = integer(0)))
     L <- run$layers[order(h$top_cm[run$layers])]
@@ -391,19 +391,22 @@ qual_stagnic <- function(pedon) {
       if (j > i && h$top_cm[S[j - i + 1L]] > max(h$bottom_cm[S[-(j - i + 1L)]]) + 0.5) break
       if (max(h$bottom_cm[S]) - h$top_cm[S[1L]] < 25) next
       w <- pmax(0, h$bottom_cm[S] - h$top_cm[S])
-      if (sum(w * z$area[S]) / sum(w) >= 25 && any(z$reducing[S] %in% reducing_ok))
+      if (sum(w * area[S]) / sum(w) >= 25 && any(z$reducing[S] %in% reducing_ok))
         return(list(ok = TRUE, layers = S))
     }
     list(ok = FALSE, layers = integer(0))
   }
-  sure  <- test(z$stagnic %in% TRUE, TRUE)
-  maybe <- test(!(z$stagnic %in% FALSE), c(TRUE, NA))
+  sure  <- test(z$stagnic %in% TRUE, TRUE, z$area)
+  # v0.9.492: an area the colours not recorded leave open may reach 25%
+  maybe <- test(!(z$stagnic %in% FALSE), c(TRUE, NA), z$area_high %||% z$area)
   passed <- if (sure$ok) TRUE else if (maybe$ok) NA else FALSE
   DiagnosticResult$new(
     name = "Stagnic", passed = passed,
     layers = if (isTRUE(passed)) sure$layers else integer(0),
     evidence = list(base = st),
-    missing = if (is.na(passed)) st$missing %||% character(0) else character(0),
+    missing = if (is.na(passed)) unique(c(st$missing %||% character(0),
+                if (anyNA(z$grey)) c("munsell_value_moist", "munsell_chroma_moist")))
+              else character(0),
     reference = "WRB (2022) Ch 5, Stagnic (p. 147)"
   )
 }
