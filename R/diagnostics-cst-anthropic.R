@@ -282,7 +282,9 @@
                      missing = c(if (is.na(reg$passed)) reg$missing, if (is.na(puddled)) "puddled",
                                  if (is.na(colour)) c("munsell_value_moist", "munsell_chroma_moist", "munsell_hue_moist"),
                                  if (is.na(pan)) "bulk_density_g_cm3"))
-  .cst_stand_in(x, ans, list(list(fn = "anthraquic")),
+  # v0.9.496 (Hugo, 2026-12-08, D1): the WRB anthraquic horizon stands in
+  # without its paddy-site reading, which the CST key makes itself
+  .cst_stand_in(x, ans, list(list(fn = "anthraquic", args = list(paddy_site = FALSE))),
                 eligible = seq_len(x$n) %in% run$hi & (is.na(a$full) | (a$full %in% FALSE & !mottles &
                   all(!mot_rec[rows] & is.na(rf[rows])))))
 }
@@ -418,7 +420,7 @@
   # items 4 and 5 not recorded: the WRB hydragric horizon fills them only on
   # the layers where it passes, flagged; elsewhere they stay undecided (D4)
   if (anyNA(i4[start:x$n]) || anyNA(i5[start:x$n])) {
-    w <- tryCatch(hydragric(x$pedon), error = function(e) NULL)
+    w <- tryCatch(hydragric(x$pedon, paddy_site = FALSE), error = function(e) NULL)
     if (!is.null(w) && isTRUE(w$passed)) {
       wl <- seq_len(x$n) %in% match(w$layers, x$idx)
       filled <- wl & (is.na(i4) | is.na(i5))

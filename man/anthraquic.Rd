@@ -4,7 +4,7 @@
 \alias{anthraquic}
 \title{Anthraquic horizon (WRB 2022, Ch 3.1.2, p. 35)}
 \usage{
-anthraquic(pedon, min_thickness = 15, max_top_cm = 50)
+anthraquic(pedon, min_thickness = 15, max_top_cm = 50, paddy_site = TRUE)
 }
 \arguments{
 \item{pedon}{A \code{\link{PedonRecord}}.}
@@ -13,6 +13,10 @@ anthraquic(pedon, min_thickness = 15, max_top_cm = 50)
 
 \item{max_top_cm}{The layers read as the puddled layer start above this
 depth (cm).}
+
+\item{paddy_site}{Read a recorded paddy site as standing in for the
+plough-pan items that are missing (TRUE, Hugo's decision D1). The CST
+key, which reads the paddy record itself, calls it with FALSE.}
 }
 \value{
 A \code{\link{DiagnosticResult}} recording whether the diagnostic is present, the qualifying layers, and the supporting evidence.
@@ -34,6 +38,9 @@ redox_segregations_location; a criterion whose data are not recorded is
 undecided. The designations Apl, Apg and Hh (the reading of v0.3.3 to
 v0.9.495) decide a criterion only where its data are missing (flagged in
 \code{evidence$stand_in}); a layer recorded as not puddled
-(\code{puddled = FALSE}) is no puddled layer. The site land use is not
-read.
+(\code{puddled = FALSE}) is no puddled layer. On a recorded paddy site
+(\code{site$flood_irrigated}, or a \code{site$land_use} naming paddy or
+irrigated rice) the plough-pan items whose data are missing are read as
+met, never over a measured value (flagged \code{"paddy_site"}; Hugo,
+2026-12-08, D1).
 }

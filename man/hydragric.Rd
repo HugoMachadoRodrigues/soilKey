@@ -4,12 +4,15 @@
 \alias{hydragric}
 \title{Hydragric horizon (WRB 2022, Ch 3.1.17, pp. 49-50)}
 \usage{
-hydragric(pedon, min_thickness = 10)
+hydragric(pedon, min_thickness = 10, paddy_site = TRUE)
 }
 \arguments{
 \item{pedon}{A \code{\link{PedonRecord}}.}
 
 \item{min_thickness}{Minimum thickness, cm (10, criterion 3).}
+
+\item{paddy_site}{Passed to the anthraquic reading (see
+\code{\link{anthraquic}}).}
 }
 \value{
 A \code{\link{DiagnosticResult}} recording whether the diagnostic is present, the qualifying layers, and the supporting evidence.

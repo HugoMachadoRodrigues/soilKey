@@ -1258,7 +1258,7 @@ chernic <- function(pedon, min_thickness = 30) {
 # Hh) whose plough pan is not described apart is read by the letter as
 # before (the pan inside it). Returns a list of candidates with the status
 # of each criterion.
-.aq_candidates <- function(pedon, min_thickness = 15, max_top_cm = 50) {
+.aq_candidates <- function(pedon, min_thickness = 15, max_top_cm = 50, paddy_site = TRUE) {
   h <- pedon$horizons
   n <- nrow(h)
   if (!n) return(list())
@@ -1270,6 +1270,11 @@ chernic <- function(pedon, min_thickness = 30) {
   min_layers <- ord[!org[ord] & !rock[ord]]
   if (!length(min_layers)) return(list())
   letter <- !is.na(des) & grepl(.AQ_LETTER, des)
+  # v0.9.496 (Hugo, 2026-12-08, D1): a recorded paddy site (flood_irrigated,
+  # or a land use that names paddy or irrigated rice, read as the CST key
+  # reads it, .cst_paddy()) stands in for the plough-pan items (2a-2c) whose
+  # data are MISSING, never over a measured value; flagged "paddy_site".
+  paddy <- isTRUE(paddy_site) && isTRUE(.cst_paddy(pedon$site %||% list())$value)
   pud <- if (is.null(h$puddled)) rep(NA, n) else as.logical(h$puddled)
   # the surface run: adjoining mineral layers from the mineral soil surface
   run <- min_layers[1L]
@@ -1301,13 +1306,14 @@ chernic <- function(pedon, min_thickness = 30) {
       c2b <- if (is.na(bdp) || is.na(bdj)) NA else bdj >= 1.1 * bdp
       c2c <- .aq_oximorphic(h, j, 5, "walls")
       raw <- c(c2a, c2b, c2c)
-      pan <- vapply(raw, si_flag, NA, ok = letter[j])
+      pan <- vapply(raw, si_flag, NA, ok = letter[j] || paddy)
       c3 <- (h$bottom_cm[j] - top) >= min_thickness
       out[[length(out) + 1L]] <- list(
         puddled = P, pan = j, layers = c(P, j),
         criteria = c(puddled_colour = c1, pan_structure = pan[1], pan_bulk_density = pan[2],
                      pan_oximorphic = pan[3], thickness = c3),
         stand_in = col_si || (letter[j] && anyNA(raw)),
+        stand_in_paddy = !letter[j] && paddy && anyNA(raw),
         missing = c(if (anyNA(col)) c("munsell_hue_moist", "munsell_value_moist", "munsell_chroma_moist"),
                     if (is.na(pan[1])) "structure_type",
                     if (is.na(pan[2])) "bulk_density_g_cm3",
@@ -1383,16 +1389,23 @@ chernic <- function(pedon, min_thickness = 30) {
 #' undecided. The designations Apl, Apg and Hh (the reading of v0.3.3 to
 #' v0.9.495) decide a criterion only where its data are missing (flagged in
 #' \code{evidence$stand_in}); a layer recorded as not puddled
-#' (\code{puddled = FALSE}) is no puddled layer. The site land use is not
-#' read.
+#' (\code{puddled = FALSE}) is no puddled layer. On a recorded paddy site
+#' (\code{site$flood_irrigated}, or a \code{site$land_use} naming paddy or
+#' irrigated rice) the plough-pan items whose data are missing are read as
+#' met, never over a measured value (flagged \code{"paddy_site"}; Hugo,
+#' 2026-12-08, D1).
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @param min_thickness Minimum thickness of the horizon, cm (15, criterion 3).
 #' @param max_top_cm The layers read as the puddled layer start above this
 #'   depth (cm).
+#' @param paddy_site Read a recorded paddy site as standing in for the
+#'   plough-pan items that are missing (TRUE, Hugo's decision D1). The CST
+#'   key, which reads the paddy record itself, calls it with FALSE.
 #' @return A \code{\link{DiagnosticResult}} recording whether the diagnostic is present, the qualifying layers, and the supporting evidence.
 #' @export
-anthraquic <- function(pedon, min_thickness = 15, max_top_cm = 50) {
-  cands <- .aq_candidates(pedon, min_thickness = min_thickness, max_top_cm = max_top_cm)
+anthraquic <- function(pedon, min_thickness = 15, max_top_cm = 50, paddy_site = TRUE) {
+  cands <- .aq_candidates(pedon, min_thickness = min_thickness, max_top_cm = max_top_cm,
+                          paddy_site = paddy_site)
   ref <- "IUSS Working Group WRB (2022), Chapter 3.1.2, Anthraquic horizon (p. 35)"
   if (!length(cands))
     return(DiagnosticResult$new(name = "anthraquic", passed = FALSE, reference = ref,
@@ -1405,10 +1418,14 @@ anthraquic <- function(pedon, min_thickness = 15, max_top_cm = 50) {
     layers = if (isFALSE(passed)) integer(0) else best$layers,
     evidence = list(puddled_layer = best$puddled, plough_pan = best$pan,
                     criteria = best$criteria,
-                    stand_in = if (isTRUE(best$stand_in)) "designation" else character(0),
+                    stand_in = c(if (isTRUE(best$stand_in)) "designation",
+                                 if (isTRUE(best$stand_in_paddy)) "paddy_site"),
                     candidates = cands),
     missing = if (is.na(passed)) unique(unlist(lapply(cands[is.na(st)], `[[`, "missing"))) else character(0),
-    reference = ref)
+    reference = ref,
+    notes = if (!isFALSE(passed) && isTRUE(best$stand_in_paddy))
+              "plough-pan items not recorded read as met on the recorded paddy site (Hugo, 2026-12-08, D1)"
+            else NA_character_)
 }
 
 #' Hydragric horizon (WRB 2022, Ch 3.1.17, pp. 49-50)
@@ -1429,11 +1446,13 @@ anthraquic <- function(pedon, min_thickness = 15, max_top_cm = 50) {
 #' undecided (flagged in \code{evidence$stand_in}).
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @param min_thickness Minimum thickness, cm (10, criterion 3).
+#' @param paddy_site Passed to the anthraquic reading (see
+#'   \code{\link{anthraquic}}).
 #' @return A \code{\link{DiagnosticResult}} recording whether the diagnostic is present, the qualifying layers, and the supporting evidence.
 #' @export
-hydragric <- function(pedon, min_thickness = 10) {
+hydragric <- function(pedon, min_thickness = 10, paddy_site = TRUE) {
   ref <- "IUSS Working Group WRB (2022), Chapter 3.1.17, Hydragric horizon (pp. 49-50)"
-  cands <- .aq_candidates(pedon)
+  cands <- .aq_candidates(pedon, paddy_site = paddy_site)
   st_aq <- vapply(cands, function(z) z$passed, NA)
   keep <- which(!(st_aq %in% FALSE))
   if (!length(keep))

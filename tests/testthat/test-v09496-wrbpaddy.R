@@ -150,12 +150,39 @@ test_that("Anthrosols item 2 and the Anthraquic / Hydragric qualifiers", {
   expect_false(qual_anthraquic(p)$passed)                           # hydragric below
 })
 
-test_that("the CST paddy example B1 is undecided at the Anthrosols, not absent", {
+test_that("D1: a recorded paddy site stands in for missing plough-pan items only", {
+  # Hugo, 2026-12-08, D1: the CST paddy example B1 (paddy rice, flood
+  # irrigated; no mottles recorded on the plough pan) is an Anthrosol
   p <- make_cst2001_example("B1")
   a <- anthraquic(p)
-  expect_true(is.na(a$passed))
-  expect_true(a$evidence$criteria[["pan_structure"]])
-  expect_true(a$evidence$criteria[["pan_bulk_density"]])
-  expect_true(is.na(a$evidence$criteria[["pan_oximorphic"]]))
-  expect_true(is.na(anthraquic_hydragric_anthrosol(p)$passed))
+  expect_true(a$passed)
+  expect_true("paddy_site" %in% a$evidence$stand_in)
+  expect_match(a$notes, "D1")
+  expect_true(anthraquic_hydragric_anthrosol(p)$passed)
+  # without the paddy-site reading (as the CST key calls it): undecided
+  expect_true(is.na(anthraquic(p, paddy_site = FALSE)$passed))
+  expect_true(is.na(hydragric(p, paddy_site = FALSE)$passed))
+  r <- classify_wrb2022(p, on_missing = "silent")
+  expect_equal(r$rsg_or_order, "Anthrosols")
+  expect_true(grepl("Hydragric", r$name))
+  # a measured value that contradicts wins over the paddy site
+  q <- p$clone(deep = TRUE)
+  q$horizons$bulk_density_g_cm3[2] <- 1.25                          # 4 % denser
+  expect_false(anthraquic(q)$passed)
+  q <- p$clone(deep = TRUE)
+  q$horizons$structure_type[2] <- "subangular blocky"
+  expect_false(anthraquic(q)$passed)
+  # the puddled colours are never stood in for by the site
+  q <- p$clone(deep = TRUE)
+  q$horizons$munsell_chroma_moist[1] <- NA
+  expect_true(is.na(anthraquic(q)$passed))
+  # the same profile with no paddy recorded: undecided
+  q <- .paddy496(pan_loc = NA)
+  expect_true(is.na(anthraquic(q)$passed))
+  q$site$land_use <- "paddy rice"
+  expect_true(anthraquic(q)$passed)
+  q$site$land_use <- "upland rice"
+  expect_true(is.na(anthraquic(q)$passed))
+  q$site$land_use <- NULL; q$site$flood_irrigated <- TRUE
+  expect_true(anthraquic(q)$passed)
 })
