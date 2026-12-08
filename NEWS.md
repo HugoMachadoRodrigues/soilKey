@@ -1,3 +1,802 @@
+# soilKey 0.9.495
+
+Reading decisions taken by Hugo on 2026-12-08 after the book's exercises,
+and the audits of the nine national keys (ASC, CST, RP and CPCS, KA5, HSCS,
+SCSJ and CSCJ, NZSC, KIDPR, South Africa), each implemented with the
+recommended option of its decision table.
+
+## Reading decisions (WRB 2022, USDA, SiBCS, CSSC)
+
+* WRB mollic and umbric horizons: a colour not recorded leaves the colour
+  criterion undecided; it is no longer inferred from the organic carbon. The
+  dry value is still taken from a moist value of 2 or less.
+* WRB calcic horizon: secondary carbonates not recorded leave it undecided,
+  unless the designation carries a k; a measured value of secondary
+  carbonates (or gypsum, for the gypsic horizon) decides over the letter.
+* WRB andic properties: Alox + 1/2 Feox of 2 % or more, bulk density of
+  0.9 kg/dm3 or less and P retention of 85 % or more (no longer 70 %) are
+  required together, as WRB 2022 states them; the NaF field test stands in
+  for the bulk density only.
+* WRB Leptosols: less than 20 % fine earth averaged over the upper 75 cm
+  (or to continuous rock), thickness-weighted, with coarse fragments not
+  recorded read as 0 to 100 %. This rule and the 10 cm of the USDA umbric
+  epipedon over a lithic contact (below) are written from the editions'
+  wording as Hugo and soilKey's readings record it; the texts are not on
+  disk.
+* WRB Stagnic and Gleyic: the field-absent copy no longer sets the
+  groundwater to "none observed", so with the water source not recorded
+  both stay undecided (the meadow example lost its Stagnic).
+* USDA umbric epipedon: read by the mollic epipedon's own test with the
+  base saturation reversed, so the dry value is inferred only from a moist
+  value of 2 or less, the colour is never inferred from carbon, and 10 cm
+  suffice directly over a lithic contact.
+* USDA: a name reached past orders the data leave undecided keeps that
+  name, with the grade C at most; the undecided orders are listed in
+  `$provisional_because` (printed as "Provisional") and in a warning.
+  Stopping the name at the order level was measured first: it left 824 of
+  the 974 ISIS profiles without an order (Andisols undecided in 677,
+  Aridisols in 467, Spodosols in 295), so Hugo chose to keep the name. The
+  ASC, CST and KA5 keys follow the same rule.
+* SiBCS horizonte vertico: a crack recorded narrower than 1 cm no longer
+  fails the horizon; it is undecided unless the COLE decides (p. 73).
+* CSSC calcareous B: a measured CaCO3 decides over the k of the
+  designation; the letter decides only when the value is missing.
+* Effect on the 974 ISIS profiles: WRB 135 names and 7 grades change (6 C
+  to A); USDA 20 names change (umbric and mollic readings), no grade; the
+  4,744 BDsolos profiles keep every SiBCS name.
+
+## Shared changes for the national audits
+
+* ISIS loader: a fluviatile, marine or lacustrine deposition is also written
+  as the `layer_origin` of the mineral layers where none is recorded, and
+  the land-use remarks are kept as `site$land_use` (Japan audit decision 9,
+  A8). On the ISIS profiles the WRB names do not change and 2 USDA names
+  become Anthraquic Eutrudepts. The notation stays declared as FAO 2006:
+  ISIS harmonises the designations to the FAO guidelines, and only one
+  Canadian profile keeps a Canadian Bm (HSCS audit C2, left as it is).
+* Reports: the provisional list of a Russian chemozem names the classes of
+  the original soil with their missing attributes (Russia audit C5); the
+  HTML and PDF reports show the soil phases of the Japanese systems and the
+  alternative of a provisional reading, and the HTML report the names in
+  the system's own script (Japan audit C8, China audit).
+* RP 2008: the SV with shrinkage cracks not recorded is read as absent, as
+  before, and the trace now says so (Hugo, 2026-12-08; making it undecided
+  broke the readings of Sp, FS, F, Sn and V).
+
+## Australian Soil Classification (ASC): the audit of 2026-12-06 (decided 2026-12-08)
+
+* Australian Soil Classification (audit of 2026-12-06, Hugo's decisions of
+  2026-12-08): the clear or abrupt textural B now reads its 30 mm on the A
+  horizons above the boundary taken together (glossary, "Clear or abrupt
+  textural B horizon": the overlying horizon is "normally an A"), so a thin
+  A2 under a thick A1 no longer blocks the Kurosols, Sodosols and
+  Chromosols (audit A1).
+
+* Australian Soil Classification: an intertidal flat or a tidal creek
+  recorded as the landform element is tidal flooding (key to orders, steps
+  2 and 5): such soils are Hydrosols and never Organosols. No loader fills
+  `site$tidal_inundation`, so the step was never taken on survey data
+  (audit A2).
+
+* Australian Soil Classification: Organosols, definition (ii), now accept
+  organic materials resting directly on saprolite or partially weathered
+  rock, or on fragmental material (coarse fragments 50 % or more, or an
+  origin naming gravel, cobbles, stones, boulders, scree or talus), as the
+  key to orders, step 2, names them; only rock and hard layers counted
+  before (audit A3).
+
+* Australian Soil Classification: an O1 (litter) no longer counts as organic
+  material by its designation where organic C is not measured; the glossary
+  keeps it out of the solum (audit A4).
+
+* Australian Soil Classification: Anthroposols need anthropic material from
+  the surface, a layer whose origin names it (Anthroposols, Definition);
+  artefacts in a layer of unrecorded origin leave the order undecided, and
+  in a layer of recorded natural origin they are a trace. Any artefact made
+  an Anthroposol before. No loader reads artefacts yet (audit A5).
+
+* Australian Soil Classification: a missing exchangeable cation no longer
+  leaves the base status (Dystrophic, Mesotrophic, Eutrophic) undecided:
+  the cations measured give a lower bound (glossary, "Base status") (audit
+  B1).
+
+* Australian Soil Classification: Calcic is also the residual of the
+  carbonate classes. A calcareous soil with no calcareous horizon that is
+  not Hypocalcic, Lithocalcic, Supracalcic or Hypercalcic is Calcic (the
+  Calcarosol suborders and the carbonate great groups of the Chromosols,
+  Dermosols and Kandosols); such soils fitted no class before, and nothing
+  was undecided (audit B3).
+
+* Australian Soil Classification: a thin (30 mm or less) massive or weakly
+  structured top is a surface crusty horizon only over a pedal A or clay;
+  over a massive or weakly structured A it is part of a Massive Vertosol
+  surface (Vertosols, great groups Crusty and Massive). The Epipedal great
+  group keeps its blocky or polyhedral peds, as its definition names them
+  (audit B4).
+
+* Australian Soil Classification: when the ESP of the upper 0.2 m of the B2t
+  spreads over two Sodosol classes and none covers its major part, the
+  class is that of the thickness-weighted ESP (Sodosols, great groups)
+  (audit B5).
+
+* Australian Soil Classification: the residual Tenosols reached past orders
+  the data leave undecided keep their name, with grade C at most, the
+  undecided orders in `$provisional_because` and a warning, as in the USDA
+  key; `readings.yaml` now says so (audit C3; behaviour unchanged since
+  0.9.487).
+
+* `benchmark_natsoil()` and `benchmark_sali()` no longer count an Arenosol
+  given to a surveyed Tenosol or Rudosol as agreement when the label is of
+  the 3rd edition, which introduced the Arenosols (the edition a SALI report
+  cites, or a NatSoil description dated 2022 or later); the results gain a
+  `third_edition_label` column (audit C4).
+
+* Australian designations: suffix letters after the subdivision digits
+  (Bt1k, Bt2n, Ap1j, Ap2cc) are read, and a designation of suffix letters
+  alone (k, m) keeps an unknown role but its suffixes are read; A0 stays an
+  unknown role (audit C9).
+
+* `load_natsoil_pedons()` reads total gypsum (method 11A1, %) into
+  `caso4_pct` (28 NatSoil horizons) (audit C11).
+
+* Effect (measured on NatSoil, 9,700 pedons with an ASC order, and
+  Queensland SALI, 5,716, against 0.9.494): order agreement NatSoil 44.03 to
+  44.27 %, decided 1,306 to 1,329 (decided agreement 74.50 to 74.42 %);
+  SALI 34.94 to 37.93 %, decided 1,042 to 1,095 (83.21 to 83.93 %). Orders
+  changed: NatSoil 59 (agreeing 5 before, 28 after: Dermosols and Kandosols
+  to Chromosols, Sodosols, Kurosols), SALI 203 (2 before, 173 after, mostly
+  to Hydrosols on tidal landform elements). Great groups changed with the
+  same order and suborder: NatSoil 78, SALI 131 (mostly new Calcic, also
+  Eutrophic and Massive); names changed: NatSoil 194, SALI 363. Edition
+  figures with the 3rd-edition labels uncredited: decided edition agreement
+  NatSoil 75.47 to 75.24 %, SALI 84.84 to 84.66 %.
+
+## Chinese Soil Taxonomy (CST 2001): the audit of 2026-12-06 (decided 2026-12-08)
+
+* Rust mottles: the cumulic and anthrostagnic epipedons and the hydragric horizon (pp. 25, 27, 34) read rust mottles as the redoxic features do (`.cst_rust_mottles()`): a mottle colour of chroma 3 or more; a mottle recorded as "none", "absent" or "-" is none, and a grey mottle (10YR 6/1) is no rust. The amount ("much") is not read. A built B1 with Ap1 mottles "none" or grey now keys to Typic Ferri-Udic Cambosols instead of Stagnic Anthrosols (audit B1, B2, decision 7).
+* Hydragric horizon item 5 (p. 35): a well-developed prismatic or angular blocky structure; subangular blocky fails, a blocky structure of unstated kind or a grade not recorded is undecided (the WRB hydragric horizon stands in as before). B1 with a subangular Bg: Typic Ferri-Udic Cambosols (audit B6).
+* Agric horizon (p. 33): item 4 asks the pH and the base saturation both higher than the layer below (audit B3); item 5 (Olsen P) is read only through the phos-agric horizon of the Fimi-Orthic Anthrosols, so Olsen P not measured no longer leaves the Agric subgroups undecided (audit B4, decision 6).
+* Albic horizon (pp. 26-28): a cultivated layer (Ap, the plough pan P) and a layer of an anthropic epipedon are no albic horizon; an undesignated layer of albic colours is undecided and the WRB albic horizon does not stand in for it. Trunic on an undesignated first mineral layer is undecided. The package's B1.2 example keys past Albic to its next subgroup (B1.2.3); B1 with dry values: Endogleyic instead of Albic Fe-accumuli-Stagnic Anthrosols (audit B5, C5, decision 9).
+* Glossic evidence (Table 3.1, p. 30): narrow tonguing only, under 15 % albic materials, 2 mm wide or more and narrower than the glossic width for the texture. The J2.4.3 and J2.5.2 subgroup examples were rewritten to narrow tonguing (audit B7).
+* Histic evidence (pp. 21-22): with the saturation days not recorded it passes only when the carbon of both kinds is met, and is undecided where only one is (audit C1).
+* Structure not recorded leaves undecided the platy layer of the aridic epipedon, the claypan structure and the alkalic horizon and its evidence (it was absent); surface crusts not recorded stay absent outside the aridic regime (audit B8, C2, decision 8).
+* Notation: the Chinese field letters (the redox r of Cr, the paddy P, W, G) are read only when `site$designation_system` declares nothing or the Chinese notation (`.cst_notation()`). Under FAO, WRB, USDA, KST, NASIS or SiBCS a Cr is a paralithic contact; under the KA5 P and G are subsoil horizons and Cr is undecided; other declared notations leave these letters unread. The KA5 example DD (Ah, P, eC) now keys to Typic Claypani-Udic Argosols instead of reading its Pelosol P as a plough pan (audit C3, C4, decision 10).
+* Regimes (pp. 51, 54): a recorded anthraquic or anthroaquic regime reads as anthrostagnic, flagged (audit A2, decision 1); paddy records give the anthrostagnic regime ahead of a recorded aquic one, flagged, so B1 recorded aquic keys to Stagnic Anthrosols again instead of Ochri-Aquic Cambosols (audit A3, decision 2).
+* Ustic Cambosols (M3, p. 146): irrigation not recorded reads as absent, with a note (audit A4, decision 3).
+* Residuals [E2], [A1.4], [A2.5] reached past an undecided class of their level keep their name, as the USDA key does: grade C at most, the undecided classes in `provisional_because`, and a new warning naming them (audit A5, decision 4 as aligned on 2026-12-08).
+* Vitric Andosols (pp. 89-90): the texture window still ends at a lithic or paralithic contact; the reading now records that the text names the lithic one only (audit A6, decision 5).
+* A class assigned on an open reading with an alternative in `$candidates` has grade C at most (audit C6, decision 11): J3.1.1 without the Childs test, A to C.
+* Docs: the help page and file header of `classify_cst2001()` no longer say the subgroups of orders H to N are not keyed (audit A1); `correlation.yaml` notes the "Leptisols" misprint of Table 4.3. Thirteen new readings (2026-12-08) in `readings.yaml`.
+* Effect: of the 781 CST examples (suborder, group, subgroup, near-miss), 767 of 767 class examples still reach their own class; one result changes (the B1.2 group example: Albic to B1.2.3, grade A to C); grades 720 A and 61 C before, 719 A and 62 C after. Blanking structure_type in the 767 class examples: 203 names change either way, but those changed with no undecided class drop from 9 to 0 (214 instead of 178 results now undecided). ISIS benchmark (51 Chinese profiles) unchanged: order 25 of 50, suborder 22 of 49, group 14 of 49, subgroup 0 of 1.
+
+## French keys (RP 2008, CPCS 1967): the audit of 2026-12-06 (decided 2026-12-08)
+
+### Référentiel pédologique 2008
+
+* The evidence grade of an RP name is now C at most when the attachment is
+  not sure: [non rattaché], a provisional name, an imperfect or
+  simple-or-imperfect attachment, or a horizon read on a lower grade (p.
+  XVII). It came from provenance only, so 939 of 974 ISIS profiles were
+  graded A (audit A1, C8).
+* `.rp_salic()` reads the measured EC first. An EC upper bound
+  (`ec_max_dS_m`, the ISIS 1:2.5 bound) can now only rule the salic
+  character out (pp. 24, 294-296); it no longer proves it (A2).
+* The nearest references now rank a failed clay contrast by how far it
+  misses its band, so the néoluvisol that misses by 0.07 of index is
+  listed (p. 64; A3).
+* Silandosols eutriques: the 30 cm S/CEC window starts under an Avi cover
+  up to 50 cm (pp. 81-82; A4).
+* Arénosols: a description that ends above 120 cm leaves the sandy test
+  undecided (new `described_to_rp()`, p. 99; A5).
+* Chernosols typiques and mélanoluviques: the Ach must not be carbonated.
+  The mélanoluvique S/CEC is tested in the Ach and in the BTh separately
+  (p. 127; A6, A7). Rankosols: neither the A nor the R may be carbonated
+  (p. 276; A8). An acid pH still rules the carbonates out, and a
+  rankosol with no A (on an Xc) passes the test (new `none_ok` argument of
+  `carbonated_rp()`).
+* Planosols: only wide, deep tongues exclude the contact. Narrow tongues
+  pass, and plain "tongues" or a contact topography not recorded are
+  undecided (p. 259; A9 and the unmeasured topography item).
+* Y: Ys needs CaCO3 under 20 % and Yp under 40 %. With CaCO3 not recorded
+  the kind stays open, and the sequences read the layer as undecided
+  between its kinds (pp. 197-198; A10).
+* Luvisols: when a BT clay is not recorded, the contrast is decided only
+  if no higher clay in that BT could change the verdict (pp. 225, 401;
+  A11).
+* Veracrisols: the vermic Ah must be more than 50 cm thick (p. 314; A12).
+  Organosols: the 10 cm minimum is strict (p. 238; A13).
+* A ploughed Ach passes the structure test (pp. 12, 126, 128; A14).
+* Strict limits ("> 12 %", "< 3,5") are no longer met at the limit itself
+  (the new `strict` argument of `.rp_tol()`):
+  * F: clay over 12 % and CEC under 16 cmol+/kg (pp. 150-151);
+  * X: more than 10 cm (p. 24);
+  * U: pH under 3.5 (p. 25);
+  * Aso: carbon over 12 g/kg (p. 13).
+* Sca: CaCO3 not recorded in the layer or the layer below leaves the
+  "less CaCO3 than below" test undecided; it passed before (p. 15).
+* Reductic G: no colour recorded leaves it undecided, except on a well or
+  excessively drained site. A perched groundwater counts as a wet sign
+  (p. 21; C5, decision 14).
+* Decision 1: a BT under the néoluvisol minimum is read as an S with clay
+  coatings. It gives brunisol eutrique or dystrique "luvique" as an
+  imperfect alternative (p. 230, Annex 7 p. 396).
+* Decision 2: an E or a BT between the A and the parent material fails the
+  rendisol and magnésisol sequences (pp. 112-123).
+* Decision 3: a weakly cemented BP is no alios (pp. 269-270).
+* Decision 4: thiosols need every TH within 50 cm to be acid (p. 309).
+* Decision 5: a sodic overlay with Na 15 % or more and the structure not
+  recorded is undecided (p. 24).
+* Decision 6: coordinates never decide the permafrost. Ice alone leaves it
+  undecided (p. 135).
+* Decision 7: RT from variegated colours needs a colour of 5YR or redder
+  and no gley matrix (p. 152).
+* Decision 8:
+  * grisols need a BTh starting between 30 and 50 cm (p. 193);
+  * fluviosols typiques A-Jp-D attach past 80 cm (pp. 185-186);
+  * Sg is among the ferrallitisol exclusions (p. 162);
+  * the brunisol A must be biomacrostructured (undecided when not
+    recorded; a ploughed A passes, p. 104);
+  * a stacked BP is compared with the first non-BP layer above (p. 267);
+  * a peyric run cut by the end of the description is undecided (p. 250);
+  * the double pélosol brunifié and brunisol eutrique is written as the
+    vertisol doubles are (pp. 247, 325).
+* The CPCS "A2 over B" sign is kept with no declaration, so A1 A2 Bt C
+  gives luvisol typique (Annex 6; C4).
+* The trace no longer lists missing attributes for a failed reference (C9).
+* A measured organic carbon decides the -ho over the RP notation (8 +/- 2
+  to 30 +/- 5 %, pp. 65, 238) where they contradict: an Aho with the carbon
+  outside the band and its tolerance is read as an A, and an A or Aca with
+  the carbon inside the band (not only within its tolerance) takes the -ho;
+  within the tolerance, or with the carbon not recorded, the letter decides
+  (audit A15, by Hugo's rule
+  of 2026-12-08 that a measured value wins over the letter). The organosol
+  saturé example with 3 % carbon in its Aho is now [non rattaché].
+* The examples that the new tests left undecided now record the data:
+  * chernosols typiques and mélanoluviques: CaCO3 and effervescence;
+  * brunisols eutriques and dystriques: biogenic aggregates;
+  * planosols distaux and structuraux: contact topography;
+  * grisols hapliques: the BTh now starts at 30 cm, not 25 (decision 8).
+
+### CPCS 1967
+
+* Sub-classes VII-2 and VII-3 use the textural B of VII/12: the measured
+  clay index and its increase (pp. 46-48; B1).
+* X/36 sols ferrallitiques lessivés: clay index 1.4 or more, and clay
+  films in any amount. `textural_b_leached_cpcs()` gains a `ferrallitic`
+  argument (p. 70; B2, decision 9).
+* VIII-3 now needs a true A2 or a G above the B. A hydromorphic sign in
+  the top B row no longer makes it (pp. 50-54; B3). The deep-hydromorphy
+  subgroups keep B rows with signs (p. 51; B4).
+* The notes of V/122 and V/322 now agree with the code (B8).
+* A profile declared in RP notation is translated by Annex 6 reversed
+  before the CPCS key reads it (RP p. 393; C1).
+* Declarations such as "CPCS-1967" or "cpcs_1967" are recognised (C2).
+* A blank designation inside a designated profile is read by its data row
+  by row, for the A2 and B rows. Andic material is read before `cambic()`
+  (pp. 11-13; C7, decision 15).
+* VII/124 tests name the attributes they lack when undecided (C9).
+* Decision 10: the clay increase is more than 4 %, and VII/114 is capped at
+  a clay index of 1.4 (p. 46).
+* Decision 11: the "encroûtement" step counts only inside a calcic
+  horizon. The readings are corrected.
+* Decision 12: A1 A2 (B) C gives sols bruns, with a trace note and a
+  warning.
+
+### Effect
+
+* Effect, measured on 1140 profiles: the 110 RP examples, the 12 CPCS
+  examples, the 44 canonical profiles and 974 ISIS profiles (0.9.494 ->
+  0.9.495).
+  * RP examples: all 110 still attach simply to their own reference.
+    Their CPCS class changes in 46 of 110, from the Annex 6 translation.
+  * ISIS, RP key:
+    * the name changes in 91 profiles;
+    * [non rattaché] goes from 478 to 538;
+    * salisol, sodisalisol and salisodisol names go from 53 to 4;
+    * grade A goes from 939 to 123, and grade C from 0 to 816.
+  * ISIS, CPCS key: the class changes in 61 profiles; grade C goes from 389
+    to 394.
+  * The 14 French ISIS profiles: the RP name changes in 2, and 12 stay
+    [non rattaché].
+  * Canonical profiles: the RP name changes in 3 ([non rattaché] goes from
+    25 to 27), and grade A goes from 44 to 9.
+
+## German key (KA5 2005): the audit of 2026-12-06 (decided 2026-12-08)
+
+* The salt prefix z is no longer tidal evidence in the semiterrestrial gate,
+  the Marschen or the Strand; only tm, tb and tp count there, and z only on
+  the F at the GOF (Tab. 46 no. 11, p. 267). Inland salty gleys and
+  pseudogleys no longer reach the Kleimarsch (audit A1).
+* The tidal zone is read before `subaqueous`, so a Watt recorded under water
+  stays class I (pp. 255-256, 284; A5).
+* An aX row makes an Auenboden only in the present solum with its top under
+  4 dm, or with the floodplain site record (pp. 234, 238, 286; A2).
+* An anthropogenic soil goes to the Podsole only for a podzol whose Ae starts
+  above or in the M, E or R body (A3).
+* Strand: a G under 2 dm is typical ("meist"), not required; the UeA is the
+  default with a note (A4). The near-miss Strand example is now a Normstrand.
+* When no class of Tab. 51 fits, the result says so (p. 288); the sentence on
+  missing horizon differentiation is given only without B, S, P, T, E or M
+  horizons (A6).
+* The Ap is the ploughed topsoil whatever its humus (B1); a patchy first row
+  under 2 cm is an Ai before an Ah (B2).
+* The Ah humus minimum takes the texture class of Tab. 30 per Bodenart, not
+  the main group (Sl4 and Slu now class 1); the reading is amended (B3).
+* The Bs must be redder than the rows above and below it, so a last-row Bs is
+  no longer redder by default (B4). The Bfv must also be a Bv (p. 95; B5).
+* A dense Sd is read without visible marbling from the measured kf and air
+  capacity (pp. 102-103; B6).
+* The hidden A part of the subtypes needs the row's own Ah minimum (B7).
+* An Axh left open on the data is an Axh or an Ah (Axp or Ap), never a C; the
+  three ISIS profiles that stopped at the Terrestrische Boeden now key to a
+  Normparabraunerde (B8).
+* Horizon tests: z on every master that takes it and c on the M (p. 84, 106;
+  B9); the Gr combines only with the Ah, and the Ah-Gr is written on the data
+  (p. 105; B10), so the Humusnassgley is decided; the Al must be lighter than
+  the Ah above it as well (B11); the P boundary is clay over 45 % (p. 100),
+  the Oh over 70 vol-% fine humus, and both now come from `thresholds.yaml`
+  (B12).
+* A Bt written in the notation whose measured clay difference fails is read
+  on the data, with a note (B14 and the general decision that a measured
+  value contradicting a designation letter wins). The difference is taken
+  against the row above the Bt run, rows with a Bt part included; the Btv
+  of the Parabraunerde-Braunerde keeps its own band (p. 217; C14).
+* Bj, Cj and Bku stay notation-only; Ahe humus minimum and "ausgepraegte
+  Tonhaeute" readings recorded in `readings.yaml` (B13, decisions 14 and 15).
+* A lower-case prefix is a KA5 sign only when every prefix is allowed on its
+  master, and the vetoes are tested behind it (a bBw is no KA5 sign; C1).
+* Moor suffixes m and v left open by the data (structure, colour or von Post
+  missing) keep the H, but the earthified Moore types are undecided rather
+  than silently refused (C2).
+* A row with only one of Cp and Fep recorded is undecided between a podzolic
+  B and a Bv (pp. 96-97; C3).
+* When the classes under the level the key reaches are undecided, the name
+  stays the class the key reaches; the undecided classes are listed in
+  `$provisional_because` (printed as "Provisional"), a warning names them,
+  and the evidence grade is C at most (C4, aligned with USDA on 2026-12-08).
+  A horizon decided by a stand-in or on a lower grade of evidence (the
+  "horizons:" entries) also caps the grade at C (C5).
+* The variety summary is one row of the flattened trace, no longer read as
+  classes (C6). The VV and VW names fill their dots with the cover keyed
+  without class V, or warn that it keys to no type (p. 226; C7). A conflict
+  of the notation with the data for the Fahlerde is reported in the notes,
+  not only in the trace (C8).
+* Checked against the KA5 text: the Tschernosem needs an Axh of 4 dm or more
+  (p. 210, Tab. 51 p. 286) and the Pararendzina subtypes (pp. 209-210) have
+  no Tschernosem-Pararendzina, so an Axh of 39 cm keys to a Pararendzina;
+  nothing added, a test covers it.
+* Effect: on the 618 example runs (56 types on three routes, 225 subtypes on
+  two), 2 names and 30 grades changed; grades A/C went from 496/122 to
+  470/148 (data-route Moore, Watt, Strand and subhydric soils, Y and D
+  subtypes and the C4 levels to C; LL on the data to A; the near-miss Strand
+  now a Normstrand, the GNh example a Humusnassgley). On the 18 classified
+  ISIS profiles, 3 names changed; agreement with the labels rose for classes
+  from 4/16 to 6/16 and for types from 3/15 to 5/15; subtypes 0 agree (3
+  compared, was 2).
+
+## Hungarian diagnostic soil classification (HSCS 2024): the audit of 2026-12-08
+
+* The horizon designations are read in the notation the site declares in
+  `site$designation_system` (Table 1, p. 6, adopts FAO 2006; audit C1,
+  decision 13). FAO, WRB, HSCS, nothing declared, or an unknown value are read
+  as before. In another declared notation the masters and only the suffixes of
+  the same meaning are read: a USDA Cr is weathered bedrock, no longer a
+  strongly reduced C (a USDA A/Bw/Cr profile is a Barnaföld, not a Réti
+  talaj), and a USDA or CSSC g leaves the stagnic pattern undecided; a CSSC
+  Bm, Bmy or Cy is no longer read as cemented or gypsic, its L, F and H read
+  as folic O, its O as peat, its Ae as E; outside FAO an i is slickensides
+  only where written ss (a SiBCS Bi is not); a declared older notation has
+  its A2 read as E, its B3 as BC and its "(B)" as Bw.
+* The `missing` lists of the type gates and of the subtype and variety
+  properties name only what is not recorded: nothing once a test is decided,
+  else the attributes some row lacks, or `bottom_cm` when what leaves it open
+  is the soil below the description (audit C5).
+* Human-made material (8.4, p. 28) includes material dug up and spread
+  elsewhere: a layer whose `layer_origin` names fill, terric material, spoil,
+  dredged material, refuse or rubble counts 100 % in the Antropogén key's 20 %
+  and in műtermékes (audit A1, decision 1). A brown earth with 25 cm of fill at the surface
+  is an Antropogén talaj.
+* Clay films not recorded on a designated row without t are absent (route b of
+  the clay accumulation horizon, p. 25); undecided only on a row with no
+  designation (audit A2, decision 2). Ploughed chernozems with an Ap over AB
+  and Bk are Mezőségi talajok, no longer left with the Agyagbemosódásos type
+  undecided.
+* Clay of 30 % for the Duzzadó agyagtalajok (p. 14) and base saturation for
+  the Mezőségi talajok (p. 17) are read from the mineral soil surface: a
+  litter layer no longer makes either type undecided (audit A3, decision 3).
+* A B directly on continuous hard rock of the same material has its structure
+  compared with the massive rock for the cambic horizon (p. 25); its colour
+  stays undecided (audit A4, decision 4). An A/B/R profile with a pedal B is a
+  Barnaföld.
+* The mottles of a g row (without l or r) are the perched-water pattern of
+  p. 27 and no longer count as the groundwater gley pattern of the Réti
+  talajok and glejes; reduced colours still count (audit A5, decision 5).
+* With no rock recorded, a description that ends above 25 cm (Kőzethatású
+  talajok, p. 11) or above 100 cm (Mezőségi talajok, criterion 4), not on rock,
+  leaves the rock below it possible: undecided, no longer absent (audit A6).
+* The dry colour of the humic horizon (value and chroma 5 or less, p. 24) not
+  recorded is undecided, no longer passed (audit A7; Hugo's alignment of
+  2026-12-08 with the rule that colour not recorded is undecided).
+* Carbonate degrees (pp. 29-31): the 15 cm are of material of that degree or a
+  stronger one, and the row names the strongest that reaches 15 cm (audit B1,
+  decision 7); 10 cm at 3 % over 10 cm at 6 % is now gyengén karbonátos.
+* The humus classes, fekete and mély humuszos rétegű read the humic or the
+  umbric horizon (the umbric is a humic horizon with base saturation below
+  50 %, p. 24): an acid Agyagbemosódásos talaj with 1.5 % organic carbon is
+  "humuszgazdag, umbrikus" (audit B2, decision 8).
+* Where continuous hard rock lies less than 20 cm below the mineral soil
+  surface, the humus class is read from the surface horizon's organic carbon
+  (the Köves-sziklás váztalajok table lists the classes, p. 10; audit B3,
+  decision 9): the rocky example is "Igen erősen humuszos Köves-sziklás
+  váztalaj".
+* Nyers is the raw surface of 8.1 (p. 24): no diagnostic surface horizon
+  (organic or anthropogenic) and surface organic carbon below 0.2 %; a
+  subsurface horizon no longer undoes it, so the five tables that list it
+  (pp. 12, 13, 14, 18, 20) can name it (audit B4, decision 10).
+* A row of the surface humic or umbric horizon is no longer also a
+  subsurface horizon for fakó (p. 29): a dark AB over a clay accumulation
+  horizon is not fakó (audit B5).
+* "Within X cm, at least Y cm thick" counts only the part of the layer above
+  X, for the carbonate degrees, gipszes, szolonyeces, szoloncsákos (15 cm),
+  magnéziumos, rozsdabarna (30 cm), glejes, lejtőhordalékos, öntés (25 cm),
+  vörös (150/15 cm) and the Mezőségi key's secondary carbonates (15 cm within
+  100 cm, p. 17) (audit B6, decision 11). The steppe example's Ck at 90-130 cm
+  gives 10 cm: "Középmélyen közepesen karbonátos", no longer erősen.
+* `properties.yaml` cites p. 31 for savanyú, sekély, száraztőzeges and
+  szennyezett (was 32) and p. 8 for textúra (fekü) (was 35) (audit B7).
+* A row with no designation and no recorded soil property may be rock: the
+  Köves-sziklás and Kőzethatású types are undecided where it begins within 10
+  or 25 cm (audit C4, decision 12).
+* New offline benchmark `inst/benchmarks/hscs_isis.R`
+  (`hscs_isis_benchmark()`): the 20 ISIS profiles from Hungary against their
+  genetic unit mapped to the HSCS type by section 9 (pp. 38-46), with the
+  alternatives the text allows (audit C7, decision 14).
+* `readings.yaml` records the decisions above; `?classify_hscs2024` says the
+  declared notation is read.
+* Effect: the 15 examples keep their types; 3 names change (rocky_skeletal
+  gains "Igen erősen humuszos", steppe "erősen karbonátos" becomes
+  "közepesen karbonátos", clay_illuvial loses "igen erősen humuszos" as its A
+  has no dry colour). ISIS Hungary: types unchanged, 7/20 strict and 9/20
+  with the alternatives (as before), 18 of 20 provisional (SZK and RET
+  undecided), names unchanged; the Agyagbemosódásos type is now decided in 3
+  profiles (HU004, HU005, HU008). `missing_data` entries on the 35 profiles
+  fall from 737 to 137, and those naming an attribute recorded in every
+  horizon from 310 to 0.
+
+## Japanese keys (SCSJ 2017, CSCJ 2011): audit of 2026-12-06
+
+* Kuroboku feature, immature kuroboku feature, Andic subgroups and podzolic
+  accumulation by analysis: with Feo missing, Alo alone is read as a lower
+  bound of Alo + 1/2 Feo, so Alo of 2.0 % (1.2 % for the Andic subgroups,
+  0.5 % for the podzolic horizon) already decides (SCSJ IV.2 pp. 25 and 27,
+  III F p. 13, III I p. 14). The Andosol example without the coefficient
+  keys as Humic Allophanic Andosols, no longer as Calcareous Eutrosols
+  (audit A1).
+* CSCJ: in layers of volcanic ejecta the kuroboku feature is read from the
+  phosphate absorption coefficient or the P retention only, as the flow
+  chart of IV.5 sorts them (pp. 25-26); Alo + 1/2 Feo stands in only
+  outside them (audit B4, decision 5).
+* A designated B horizon whose colour is not recorded is undecided for the
+  bleached horizon, which is defined by its colour (IV.1, p. 23), instead of
+  unbleached (audit A2).
+* The Podzols' "no red-yellow layer", the "no red-yellow layer, no argic
+  horizon" of the podzolic accumulation horizon, and the Podzolic, Bleached
+  and Reddish subgroups are read to about 1 m, the depth the system
+  classifies on (I, p. 1): a red 2C at 120 cm no longer turns a Podzol into
+  a Regosol (audit A3).
+* The Japanese texture classes are read: `texture_class_jp`, or a Japanese
+  code or word in `field_texture` (SiL, LiC, CoSL ...; JSP 1997, p. 30).
+  S and LS are loamy sand or coarser for the Sandy Regosols and the
+  weathered horizon's criterion 3 (SCSJ III J p. 15, IV.1; CSCJ VI J p. 44,
+  IV.1 p. 20). A loamy sand recorded only as `texture_class_jp` no longer
+  keys a Brown Forest soil (audit A4, B1, B2). readings.yaml states that
+  the lab line (silt + 2 clay of 30, silt 2-50 um) is the USDA one,
+  borrowed, as the Japanese classes follow the ISSS fractions (audit A7,
+  decision 3).
+* Red-Yellow soils (SCSJ): the 25 cm are added up ("sekisan shite", II F
+  p. 4) over the red-yellow layers, to about 1 m, of the argic horizon(s)
+  whose top is within 50 cm, or over the red-yellow weathered horizons
+  whose top is within 35 cm; the reading of 2026-11-01 (one run of adjacent
+  layers) is replaced (audit A5, decision 1).
+* In an undesignated horizon whose moist hue is recorded and is not 10Y or
+  bluer, a dipyridyl reaction, clay coatings or mottles not recorded are
+  absent (field observations are recorded when present); with a neutral or
+  bluer hue, or none, they stay undecided (audit A6, decision 2).
+* CSCJ Man-made soils: the great group of a fill's material is named by its
+  features in the order of the key (peat, kuroboku, dark red, alluvial,
+  red-yellow; IV.3 p. 23, VIII p. 58); the fill is keyed on its own only
+  when none applies, and one that then keys as the residual Regosols (criterion 1
+  allows no horizons in a fill) leaves the heterogeneous-material criterion
+  undecided (a fill that keys as Sandy, Volcanogenous or Lithic Regosols is
+  named by that material). A 40 cm fill of red-yellow Bt material over the Red-Yellow
+  example now keys Red-Yellow, not Upland Reformed. The Reformed soils'
+  fill phase names its material the same way (audit B3, decision 4).
+* Notation. In a declared KA5 (KA6), RP 2008, Russian 2008 or CPCS 1967
+  notation only the letters that mean the same as in the Japanese notation
+  are read (masters H, A, B, C, G, and E and R where they are eluvial and
+  hard rock; suffixes t, s, h, k, p, g, o and r of a G; the KA5 v as a
+  weathered B); the conflicting ones are left unread: KA5 R (deep-ploughed),
+  E (Esch), F (subaqueous); RP L and O codes, S, BT, BP; CPCS A0, A00, A2
+  and the s of a C (gypsum); the Russian s (salts). A KA5 Rigosol no longer
+  keys Lithosols (audit C1, decision 6, as the HSCS decision 13).
+* L and F are the forest floor only on top of the profile (under nothing
+  but L, F or O horizons) and only in the Japanese or an undeclared
+  notation; an L or F under peat or a mineral horizon, or in a declared
+  FAO, USDA or KA5 notation, is not read. Low-moor Peat soils with a deep L
+  no longer become Terrestrial Regosols (audit C2, decision 7).
+* A0 and A00 of the forest surveys are read as O in the Japanese or an
+  undeclared notation, as readings.yaml records (audit C3).
+* A Cr is a strongly reduced C (the Japanese G) also under the declared
+  fao1977, fao1990, isric and hscs notations (p. 31; CSCJ p. 26) (audit C4,
+  decision 8).
+* An unreadable designation no longer ends the humic surface horizon for
+  certain: Humic and Cumulic are undecided, with `designation` listed as
+  missing (audit C5).
+* New offline benchmark `inst/benchmarks/jp_isis.R`: both keys on the four
+  ISIS Japan profiles, the old Japanese names scored at the great group
+  they map to (audit C7, decision 10).
+* Effect: the 10 SCSJ and 10 CSCJ examples and the 4 ISIS Japan profiles
+  keep their names and provisional status under both keys. The 20 examples
+  with their designations removed: SCSJ 4 great groups recovered (Man-made,
+  Stagnic, Eutrosols, Brown Forest instead of provisional Terrestrial
+  Regosols), provisional results 8 to 3 of 10; CSCJ the same 4 recovered,
+  provisional 7 to 3 of 10. Built profiles of the audit (A1, A3, A4, A5, B3,
+  C1 to C5) key as the audit expected. The examples of the other notations
+  keyed by the Japanese keys (220 examples of the KA5, RP 2008, Russian
+  2008, CPCS 1967 and HSCS readers, both keys, 440 results): 27 names change
+  (KA5 5, Russian 6, RP 16; CPCS and HSCS none), 4 of them at great group
+  (Brown Forest to Regosols twice, Regosols to Stagnic and to Eutrosols
+  once each), 2 RP results become provisional. ISIS benchmark: great group
+  2 of 4 under both keys, as before (the loader issue C6 remains).
+
+## New Zealand Soil Classification (audit of 2026-12-06, Hugo's decisions of 2026-12-08)
+
+* A designated mineral horizon without g or r whose moist matrix has low-chroma colours and which gives a positive Childs' test is now reductimorphic whatever its letter (Diagnostics, p. 35): the measured values win over the letter, which decides only when either is missing. A Bw of chroma 1 and hue 5Y with a positive Childs' test now opens the Gley Soils (it keyed Mottled Immature Semiarid Soils); the trace of the Gley gate names the horizons so read.
+* Semiarid Soils: the 150 cm limit now applies when the texture group is predominantly sandy or sandy-skeletal (more than 35 % coarse rock fragments), by thickness of the mineral horizons (p. 44); sandy-skeletal was ignored and rows were counted (audit A3).
+* Coarse rock fragments not recorded are none everywhere in the key, as the Ultic and Granular gates already read them; the vitric material (Pumice Soils) and the Melanic Soils read them as undecided (audit A5). They stay undecided where the description shows fragments of unknown amount (a stony, gravelly or bouldery texture word, a gravel share, a recorded weathering).
+* The order key reads the weathering of the rock fragments in Ultic 2(c), Melanic 4(a) and Granular 1(b) (pp. 42-45); it never did (audit A6). It reads `weathered_fragments_pct` only, as Hugo decided on 2026-10-29 (`weathering_stage` describes the parent material, not the clasts; a share not recorded reads as none). A weathered share passes Ultic 2(c) and leaves "very highly or completely weathered" (Melanic 4(a), Granular 1(b)) undecided, since it does not tell the stage.
+* An order gate whose mineral soil surface is undecided (top rows with no designation and no carbon) is read at every surface those rows allow and holds or fails when all agree; it was undecided outright, and such profiles fell through to Raw Soils (audit A7).
+* Melanic Soils: moderate or strong pedality with the ped size not recorded leaves "less than 60 mm" undecided; it passed (audit A9, p. 43).
+* Aged-argillic Semiarid Soils: the red colour must hold in a part 10 cm or more thick of the argillic horizon, as for the Aged Argillic Pallic Soils; any row passed (audit B1, pp. 110, 141).
+* `read_nsd_pedons()`: the 3rd-edition codes BFAC and BFAL are read as withdrawn (order and group only); they were recoded to BFCA and BFLA, which do not exist (audit B4, p. 68).
+* `read_nsd_pedons()`: the older forest-floor notation is read as litter (F and F&H as Lm, H as Lh, L&F, LFH and the other composites as L), and an FAO H with no prefix as Lh unless the soil is poorly or very poorly drained, when it stays peat (O) (audit C1, C2; 3rd ed. p. 35, 4th ed. p. 41). Roman lithologic prefixes (IIC, (II)B, IIuC) are read as Arabic, (B)1 as Bw1, and older forms left in `designation_fao` (B2g, AG, AP, BW1, OH, OF) as the current ones (audit C3).
+* A mineral row with no designation and no eluvial horizon above it may be a Bh or a Bs with dark coatings: its podzolic-B status is undecided unless its colour or carbon rule out the Bh and no strong reactive-aluminium test makes it a possible Bs (audit C9, p. 34); it was not one, so a profile without designations never keyed Podzol Soils.
+* A designation "Band" is a B horizon, no longer a B with the suffixes a, n and d (audit C10).
+* `classify_nzsc4()`: `$missing_data` carries an attribute `"by_class"` naming, for each undecided class, the attributes its test lists as missing (audit C13).
+* Granular Soils 2(a) reads a reductimorphic horizon within 30 cm of the mineral soil surface only, and 1(b) needs the fragments very highly or completely weathered; Anthropic Soils 2 needs manufactured material overlain by more than 30 cm; the subgroups OFA, OMA and OHA are Acidic (not Acid) Fibric, Mesic and Humic Organic Soils, and PXMJ is Mottled-argillic Fragic Pallic Soils: all as the printed edition behind the DOI (pp. 45, 46, 98-99, 108). The code AMZ and the wider window of UPT keep the later Quarto source. Every variant is recorded in `readings.yaml` (audit A1, A2, B3).
+* A transitional horizon whose first master is A (AB, A/B, AC, AE) can be a distinct topsoil, judged by colour and thickness (p. 24); only a row designated A could (audit A4).
+* Brown Soils part 2 leaves out B horizons below a lithologic discontinuity, as part 1 does (audit A8, p. 46).
+* Melanic Soils: a calcareous or mafic rock named only as a lesser part of the parent material (minor, little, small, some, trace, occasional, scattered, rare, or after "with") leaves "predominantly derived" undecided; any mention passed (audit A10, p. 43).
+* Tephric soil material: measured volcanic glass decides (10 % or less not tephric, more than 40 % tephric, 10-40 % only on an andesitic or basaltic source or an origin naming tephra); the origin word decides only without glass (audit B2, p. 39).
+* `read_nsd_pedons()`: stones recorded by weight only (`stones`, `stonesairdry`, kept in `coarse_fragments_wt_pct`) are converted to volume for `coarse_fragments_pct` (stones 2.65 g/cm3, fine earth at the bulk density, else 1.3) (audit C6); a stony, gravelly or bouldery texture modifier is kept in `coarse_fragments_noted` (now in the horizon schema and `ATTRIBUTES.md`) and leaves the amount of fragments undecided (audit C7); the landform's genesis is kept in `site$landform_genesis`, and a fluvial genesis (not glacio-fluvial) is read as a fluvial landform (audit C8, p. 26).
+* `readings.yaml` records that the older B1, B3 and A3 stay B and A horizons, as the NSD's own conversions read them (audit C4), and that open bottoms (">") keep the recorded depth (audit C5).
+* Effect on the 1,139 NSD profiles with an NZSC label (`benchmark_nsd()`): order agreement 43.6 % to 45.5 % (497 to 518), decided orders 266 to 332 (decided agreement 73.3 % to 69.3 %, 195 to 230 profiles); group 27.0 % to 27.8 % of 1,134 (306 to 315), decided 187 to 245; subgroup 14.7 % to 15.4 % of 1,114 (164 to 171), decided 118 to 158. 36 orders change (26 Raw Soils now Brown 14, Recent 9, Gley 2, Pallic 1; 4 Recent now Gley); profiles with the Podzol Soils undecided 26 to 62; with the Pumice Soils undecided 749 to 632. The 15 package examples key as before.
+
+## Russian soil classification (KIDPR 2008): audit of 2026-12-06
+
+* A layer in which key 2.1 finds no diagnostic horizon (position 66, p. 27)
+  between two horizons no longer makes "directly over" false: it may be a
+  transition (p. 36), so the answer is undecided. A / B massive / Bg / Cg in
+  FAO letters now names the gley soils (CH) as undecided instead of ending
+  with no division and nothing provisional (audit A1).
+* The stratified body of the stratozems must be more than 40 cm thick, as
+  pp. 28, 39 and 128 print it; RY 0-40 over D is no longer a stratozem with
+  no type and a false "not provided" note (audit A3). A deposit of exactly
+  40 cm stays the thin deposit of key 2.2, step 3, with the print difference
+  of C.4, C.10, C.11 and C.20 recorded in readings.yaml (audit A2).
+* Key 49 passes over transitions (Russian, or FAO and WRB EB, BE, E/B) to
+  the middle horizon (p. 36): the sod-podzolic profile of the audit report
+  (A-E-EB-Bt-Bt-C) now keys to Sod-podzolic soils (CA04) instead of
+  Postlithogenic soils with no division (audit B1).
+* 49a is read for sand, loamy sand and light loam only (p. 24; E, p. 43): a
+  light horizon of medium loam or heavier with the texture of the middle
+  horizon is E or EL undecided (audit B2).
+* A whitish platy layer directly on hard rock is the lightest of the profile
+  when no layer above is lighter (22.1, p. 18; whitish as E and EL are on
+  p. 43, dry value 7 or more and chroma 2 or less, so a dark humus layer on
+  rock stays a humus horizon): O-E-R is no longer read as a
+  grey-humus lithozem (AY); on the rock the layer is E for sand to light
+  loam, else E or EL undecided (audit B3).
+* Layering recorded at the surface with no origin recorded leaves the
+  deposit of key 8 undecided (criterion 1, p. 14), so RU, RY and RJ and
+  trunk B are reachable on data (audit B4).
+* The gley colours of the GY and G pages are every colour at moist value
+  5-6, as p. 54 prints them; N, BG, B and PB keep soilKey's chart at value
+  4-7, chroma 1 or less, recorded in readings.yaml (audit B6).
+* ASN needs a moist value under 3 (p. 52); the BMK and AK cuts are kept and
+  recorded (audit B7). The mixed layer of key 6 needs over 80 % of
+  fragments (p. 53; audit B8). The feature nn takes iron concretions of
+  10 % or more (p. 66; audit B9). The more than 5 cm of chapter 3 for AY,
+  AJ, AK and H and the defaults AU (16a) and AJ (18a) are recorded as
+  readings (audits B5, B10). The comment of keys 44 and 45 gives the 50 cm
+  the code reads (audit B11).
+* Species: a layer with no top depth keeps its place in the profile (by its
+  bottom) instead of sorting last, and the ground not recorded leaves the
+  depths undecided instead of 0 cm; 13 silent species changes in the
+  blanking runs become undecided or the class of the whole profile (audit
+  C1). Depths are measured from the first layer under the O, small horizons
+  (e, [e-hf], ao) included (p. 60, p. 136; audit C6). An AY or AJ over 30 cm
+  names no species and the trace says so (p. 135). The bleached species
+  reads E and EL only.
+* The place of gleying reads the whole layer, not its top only: a gleyed
+  layer that starts above 50 cm and reaches below it carries gleying below
+  50 cm, so a BTg of 45-80 cm is no longer surface-gleyed (book exercises;
+  make_kidpr2008_example("CA") with designation[4] "BTg" drops
+  "surface-gleyed"). The CL example (Gs 10-40, CGs 40-80) is no longer
+  surface-gleyed either.
+* KA5 horizons in capitals (SW, SD, GO, GR, M, P, T) no longer prove the
+  Russian notation beside AH: AH-SW-SW-SD-SD-C and AH-GO-GO-GR-GR-C are no
+  longer "Muck-dark-humus [typical]" with grade A (audit C2).
+* A declared notation reads its own letters for the hints: the Canadian z is
+  frozen, not salts; the FAO and WRB f is frozen on any master, not an iron
+  B (audit C3).
+* A chemozem whose original soil is named past undecided classes has grade C
+  at most, as the 0.9.487 cap gives the levels of the key: 4 of 4 CU runs
+  with a designation blanked go from A to C (audit C4).
+* make_kidpr2008_example(): CB writes BF (its BHF has 1.2 % carbon, the
+  ochre BF) and CJ writes BMca (its BM has 1 % CaCO3), so blanking a datum no
+  longer changes the name silently (audit C8). system.yaml names the
+  release.
+* Effect, measured on 832 runs (27 examples, the same without designations,
+  735 blanking runs of the examples, 31 canonical profiles, 12 Russian ISIS
+  profiles): trunks, divisions and types unchanged everywhere except where
+  a class became undecided; 1 example name changes (CL, surface-gleyed
+  dropped); 38 blanking runs change their name, none above the subtype (18
+  top_cm blanks whose species are now undecided or the class of the whole
+  profile, 4 by C8, 16 by the CL gleying; 21 runs list more undecided
+  species), 4 more provisional (trunk B undecided in BC, CA04 among the
+  undecided types of CA), grade A to C in 6 (4 chemozems, 2 BC); the 31
+  canonical and 12 ISIS profiles unchanged (all 12 ISIS still trunk C,
+  grade C).
+
+## South African soil classification (1991): the audit of 2026-12-06 (Hugo, 2026-12-08)
+
+* Inanda is `Ia`, the code SASRI (1999) prints (S 46-47), no longer soilKey's
+  `[Ia]`, which looked like an undecided family ("Inanda, [Ia]1100" is now
+  "Inanda, Ia1100 Himeville"); Longlands, Glenrosa and Cartref are tagged
+  `sasri1999`, not `sat2018` (audit A1). Plooysburg keeps `[Py]`.
+* Two consecutive layers undecided between the same codes are no longer
+  joined into one horizon, so yellow-brown over red stays a completion:
+  Kranskop and Griffin come back to their own candidate lists when the B
+  has no hue (A2).
+* An undecided name ends with "or not classified" only when some completion
+  of the undecided layers gives no form; when every completion gives one, it
+  lists the candidates only ("[Undecided ...: Bainsvlei (Bv) or Hutton (Hu)]")
+  (A3). The sequences are enumerated (up to 500 completions); the 500 mm tests
+  are not.
+* A profile that no form takes is named "[Not classified in the South
+  African soil classification (1991): no form has the sequence ...; nearest
+  ...]" instead of `NA` (A7, C9).
+* The pedocutanic B reads its cutans itself, no longer through the Russian
+  cutan reader: carbonate neoformations and a clay content under 90 % of the
+  argic maximum no longer refuse it (S 31; K 53-55; FC 16). Clay films common
+  or more decide; not recorded, soilKey's argic horizon stands in only one
+  way, flagged. A calcareous Valsrivier with no clay films recorded is
+  Valsrivier (Va1112 Luckhoff), not "not classified" (B1).
+* The second pass of the humic A reads signs of wetness in the first subsoil
+  (T-humic iv), whatever horizon it is: a humic A over an apedal B with grey
+  mottles is orthic (Magwa to Clovelly, Inanda to Hutton) (B2).
+* Soft plinthic B: only mottles that are not grey and the concretions count
+  toward the 10 % (S 33; decision 1): grey mottles alone no longer make it
+  (B3). Mottle colours recorded that are not all grey with no amount recorded
+  leave it undecided instead of absent (B4, C6).
+* A recent deposit over a buried soil: a deposit of exactly 500 mm is set
+  aside and the buried soil classified (G; K 38, 74, 75; decision 4; A6, B5);
+  a deposit over 500 mm, classified, is no longer read as a description that
+  stops above 1500 mm (it was undecided among 46 forms), and a deposit that
+  is all topsoil has the material of its lowest layer read under the A,
+  flagged (a 60 cm aeolian layer: Namib) (B5).
+* A layer with no top depth keeps its place among the rows instead of being
+  moved to the bottom; the depths that depend on it stay undecided, also in
+  the 500 mm tests and in FC 19 (C1).
+* R6: a red and a yellow-brown apedal layer whose thickness is not recorded
+  are two horizons or one of either colour, undecided, flagged, instead of
+  merged into the upper colour (Griffin with the B1 bottom blank: Griffin,
+  Clovelly or Hutton, not Clovelly) (C2).
+* The texture in the name writes "pure sand" over 95 % sand (G) (C3).
+* The letters of the designations (R rock, Cr, the master letters, the b of
+  a buried horizon) are read with their FAO meanings only when the site
+  declares no notation, the South African one or an FAO/USDA one; under KA5,
+  RP, KIDPR and the like they are not read (a KA5 R is a Rigol) (C4). A
+  surface designation that is not FAO letters (LA, AY, AU, PU) is no longer
+  read as a subsoil: the surface layer is the topsoil (R9) (C5).
+* A G horizon must follow the topsoil or the E directly (K 76 Arcadia note i,
+  K 74 Dundee note iii, K 11 Inhoek note i; decision 2): vertic A, a
+  non-diagnostic layer, G is Arcadia, no longer Rensburg (A4).
+* "Within 500 mm" of saprolite is less than 500 mm (decision 3): exactly
+  500 mm under a pedocutanic or podzol B is Valsrivier, Concordia ..., no
+  longer two forms broken by the order (A5).
+* The unconsolidated material with signs of wetness is read by a grey
+  low-chroma matrix only, like the unspecified material (S 33; decision 6);
+  grey mottles in a matrix that is not grey no longer make it wet (B7). The
+  example layer of the material has a grey matrix.
+* Variegated colours not recorded are undecided (kept by Hugo on 2026-12-08 after the AfSP measure below), like a colour not recorded,
+  no longer a uniform colour (decision 8): an apedal B with no variegation
+  recorded is undecided between the apedal and the neocutanic B (C7). The
+  example apedal B record `variegated_colors = "none"`.
+* Lichtenburg, outside the 1991 key, has evidence grade C at most; undecided
+  families keep the grade of their form (decision 9; C8).
+* FC 8 (base status): with no exchangeable cation recorded, the S-value is
+  the base saturation times the CEC, flagged (`bases_from_bs`), as the
+  melanic and humic A read it (decision 10; C10).
+* A transitional layer (BA) at the top of the B stays the B1 (R5), with a
+  note that P defines the B1 as the uppermost part of the master B
+  (decision 11; C11). The luvic B1 (FC 10) of a truncated profile is
+  undecided with a note (decision 12; C12).
+* Not done: B6 and B8 (decisions 5 and 7, recommended option: keep the
+  present reading); the colour definitions of the red apedal and
+  yellow-brown apedal B as written in 1991 (Hugo's decision from the book
+  exercises), because the 1991 definitions of the B horizons are not on disk.
+* Effect (0.9.494 -> 0.9.495): the 74 form examples (and the 4 special
+  ones) and the 404 family examples give the same names (Inanda's code
+  apart), each still its own form and family; Lichtenburg's grade goes from A
+  to C. With the top depth of one layer blanked (213 runs) the results
+  decided on another form go from 50 to 0, and no form from 45 to 0
+  (undecided 34 -> 115, own form 84 -> 98). With the mottle amount removed
+  from every example (74 forms, 404 families), forms silently changed go from
+  20 to 0 (Bainsvlei to Hutton, Avalon to Clovelly, Longlands to Constantia,
+  Westleigh to Clovelly). The 20 South African ISIS profiles: undecided
+  14 -> 17, grade A 5 -> 1. AfSP benchmark (641 labelled South African
+  profiles): decided 210 -> 44, forms agreeing 138 -> 28 (65.7 % -> 63.6 % of
+  those decided), undecided 429 -> 597 (label among the candidates 340 ->
+  502); all of the drop comes from C7 (variegation not recorded is
+  undecided; AfSP records none): without C7 the other changes give 210
+  decided, 138 agreeing, 430 undecided and 1 no form (was 2).
+
+# soilKey 0.9.494
+
+Fixes found while writing the exercises of the book.
+
+* SiBCS, B latossolico: the layers of a B textural are no B latossolico
+  (2018, Cap 2, p. 59). Where the data leave the B textural undecided, the
+  B latossolico now passes only if it also passes without any B layer that
+  could be textural; otherwise it is undecided on what the B textural lacks.
+  Until now an undecided B textural excluded no layer, and the Latossolos
+  passed.
+* SiBCS, B textural, item (i): undecided only where a value of what is not
+  recorded (clay, structure type or grade) would meet one of its conditions
+  with the cerosidade recorded ("pouca e fraca" meets none, whatever the
+  structure), and the missing list names only what each sub-horizon lacks.
+* WRB 2022: exchangeable aluminium recorded only as KCl-extractable Al
+  (`al_kcl_cmol`, the WRB method) is read by the Acrisol/Lixisol/Alisol
+  aluminium test and the Dystric/Eutric fractions; it was read from the pH.
+* WRB 2022 and USDA, sandy loam or finer (argic, ferralic texture): decided
+  by 15 % clay or 30 % silt alone, and a missing silt is 100 - sand - clay.
+  A profile without silt left the argic groups undecided at any clay.
+* KA5, Bt: with no clay coatings recorded and only soilKey's argic horizon
+  standing in for them, a layer that meets the T (p. 101) is the T, not a
+  Bt: its clay is residual from the carbonate rock.
+* WRB 2022 mollic/umbric criterion 6a: "not cemented", "noncemented",
+  "uncemented", "weakly cemented" and their Portuguese forms are read as not
+  cemented (only "none" and "weakly" were), so recording them no longer
+  reopens the Kastanozems and Phaeozems.
+* Missing lists: the Cambisols name the data of every alternative left
+  undecided, not only the cambic horizon's; the Acrisols, Lixisols and
+  Alisols name only what the CEC-per-clay and aluminium tests lack; the USDA
+  Mollisols name the colours of the upper part when the albic alternative
+  (item I.1.b) is undecided.
+* `classify_all()` and `classify_profiles()` take `rules` (local rule sets,
+  by system id or one set for one system); other unused arguments raise a
+  warning instead of being dropped silently.
+* `report()`, `report_html()` and `report_pdf()` take `include_familia`
+  (passed to the SiBCS key; it was always TRUE).
+* `read_pedon_csv()` takes `dec`, a comma by default when `sep = ";"`, and
+  names the values of numeric columns it cannot read instead of turning
+  them into NA silently.
+* VLM extraction keeps attributes the schema gives as plain strings
+  (boundary distinctness and topography were dropped).
+* `PedonRecord$validate()` no longer errors on a latitude or longitude not
+  recorded (NA), and the message for oc_pct reads "outside [0,60]".
+* `harmonize_to_gsm()` carries `bs_pct` by default (the default named
+  `base_saturation_pct`, which is no soilKey column).
+* `?gapfill_derive_horizon`: the evidence grade of derived values is D, not
+  C.
+* Effect, measured against 0.9.493: ISIS (974 profiles, WRB 2022) 2 names
+  change (JM005 and RO007 become Luvisols, their texture now decided
+  without sand), no grades; BDsolos (4,744 complete profiles, SiBCS) 22
+  names change (13 Latossolos to an undecided order, 7 Latossolos to
+  Cambissolos, 2 undecided-order names), no grades.
+
 # soilKey 0.9.493
 
 * WRB 2022 argic horizon and USDA argillic horizon: the clay-increase test is

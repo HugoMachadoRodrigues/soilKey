@@ -142,8 +142,11 @@
   if (!n) return(logical(0))
   has <- !is.na(d) & nzchar(d)
   ap <- has & grepl("^A[a-z]*p", d)
-  pan <- has & grepl("^P[0-9]*$", d)
-  w <- has & grepl("^W", d)
+  # v0.9.495 (Hugo, 2026-12-08, audit C3): the paddy P and W only under no
+  # declared notation or the Chinese one
+  chn <- .cst_notation(x$pedon$site) == "chinese"
+  pan <- has & chn & grepl("^P[0-9]*$", d)
+  w <- has & chn & grepl("^W", d)
   plain_a <- has & grepl("^A[0-9]*$", d)
   old <- any(pan | w)
   suff <- any(has & grepl("^[A-Z]+[a-z]", d))
@@ -584,7 +587,11 @@
   arid <- .cst_arid_region(x$pedon)$value
   ev_min <- if (isTRUE(arid)) t$evidence_min_arid_cm else t$evidence_min_cm
   ev_lo <- if (isFALSE(arid)) t$evidence_min_cm else t$evidence_min_arid_cm
-  any_oc <- if (is.na(sat) && !isTRUE(drained)) peaty_oc | litter_oc
+  # v0.9.495 (Hugo, 2026-12-08, audit C1; pp. 21-22): with the saturation
+  # not recorded the evidence passes only where the carbon of both kinds is
+  # met, fails where both fail, and is undecided otherwise
+  any_oc <- if (is.na(sat) && !isTRUE(drained)) ifelse(peaty_oc %in% TRUE & litter_oc %in% TRUE, TRUE,
+                                                      ifelse(peaty_oc %in% FALSE & litter_oc %in% FALSE, FALSE, NA))
             else (peaty_sat & peaty_oc) | (lit_sat & litter_oc)
   re <- .cst_runs(x, any_oc, start = 1L)
   ev_sure <- .cst_thk_ok(re$low, re$high, ev_min)
@@ -808,17 +815,23 @@
   ty <- .cst_t(x, "structure_type")
   k <- seq_len(min(2L, x$n))
   platy <- any(!is.na(ty[k]) & ty[k] == "platy" & !is.na(x$thk[k]) & x$thk[k] <= t$platy_max_cm)
+  # v0.9.495 (Hugo, 2026-12-08, audit B8, C2, decision 8; pp. 27-28): a
+  # structure not recorded leaves the platy layer undecided (a crust not
+  # recorded stays absent outside the aridic regime)
+  if (!platy && x$n && anyNA(ty[k])) platy <- NA
   gyp <- any(.cst_v(x, "caso4_pct")[k] >= t$gypsum_much_pct | .cst_v(x, "gypsum_visible_pct")[k] > 0, na.rm = TRUE)
   col <- .cst_colours(x)
   trans <- x$n && isTRUE(col$vm[1L] < 3.5 & col$vd[1L] < 5.5 & col$cm[1L] < 3.5) && (isTRUE(sand) || bio)
   i3 <- .cst_or(vcrust & platy, vcrust & gyp, isTRUE(trans))
-  if (is.na(i3) && !is.na(vcrust)) i3 <- FALSE
+  if (is.na(i3) && isFALSE(vcrust)) i3 <- FALSE
   g <- .cst_and(i1, i2, i3)
   if (x$n) full[1L] <- g
   ans <- .cst_hz_ans(x, full, flags = flags,
-                     notes = "the surface features, crusts and platy layers are field observations: not recorded, absent",
+                     notes = c("the surface features and crusts are field observations: not recorded, absent",
+                               "a platy layer with the structure not recorded is undecided (v0.9.495)"),
                      missing = if (is.na(g)) c(if (is.na(i2)) c("soluble_salts_pct", "ec_1to1_dS_m"),
-                                               if (is.na(i3)) "surface_crust_thickness_cm"))
+                                               if (is.na(i3) && is.na(vcrust)) "surface_crust_thickness_cm",
+                                               if (is.na(i3) && is.na(platy)) "structure_type"))
   .cst_stand_in(x, ans, list(list(fn = "yermic_properties"), list(fn = "takyric_properties")),
                 eligible = (seq_len(x$n) == 1L) & isTRUE(i2) & unrec1)
 }
@@ -854,12 +867,25 @@
   # an eluvial (E) horizon under another layer (an A, or an O): a layer
   # designated O, B, BC, C or R is none (Hugo, 2026-11-06)
   below <- seq_len(x$n) > 1L & !(x$kind %in% c("O", "B", "BC", "C", "R"))
+  # v0.9.495 (Hugo, 2026-12-08, audit B5, C5, decision 9; pp. 26-28): a
+  # cultivated layer (Ap, the plough pan) and a layer of an anthropic
+  # epipedon are no albic horizon (the plough pan belongs to the
+  # anthrostagnic epipedon); an undesignated layer cannot be told an
+  # eluvial one, so its colours leave it undecided
+  cult <- .cst_cultivated(x)
+  anthro <- Reduce(`|`, lapply(c("anthrostagnic_epipedon", "fimic_epipedon", "siltigic_epipedon", "cumulic_epipedon"),
+                               function(nm) .cst_hz(x, nm)$full %in% TRUE))
+  below <- below & !(cult %in% TRUE) & !anthro
   p <- mat & tongues_ok & below
+  undesig <- is.na(x$kind) & seq_len(x$n) > 1L & !(cult %in% TRUE) & !anthro
+  p[undesig] <- ifelse((mat & tongues_ok)[undesig] %in% FALSE, FALSE, NA)
   full <- .cst_run_grade(x, p, t$thick_min_cm)
   ans <- .cst_hz_ans(x, full, flags = c(flags, col$c_flag),
-                     missing = .cst_missing_in(x, which(is.na(full)), c("munsell_value_moist", "munsell_value_dry",
-                                                                       "munsell_chroma_moist")))
-  .cst_stand_in(x, ans, list(list(fn = "albic")), eligible = is.na(full))
+                     notes = if (any(undesig & is.na(full))) "an undesignated layer of albic colours is undecided (it may not be eluvial)",
+                     missing = c(.cst_missing_in(x, which(is.na(full)), c("munsell_value_moist", "munsell_value_dry",
+                                                                         "munsell_chroma_moist")),
+                                 if (any(undesig & is.na(full))) "designation"))
+  .cst_stand_in(x, ans, list(list(fn = "albic")), eligible = is.na(full) & !undesig)
 }
 
 .cst_hz_glossic_horizon <- function(x) {
@@ -872,7 +898,11 @@
   wide <- ifelse(is.na(wmin), ifelse(w >= t$width_loamy_mm, TRUE, ifelse(w < t$width_clayey_mm, FALSE, NA)), w >= wmin)
   deep <- ifelse(is.na(td), FALSE, td >= t$tongue_min_cm)
   full <- deep & vol >= t$vol_range_pct[1L] & vol <= t$vol_range_pct[2L] & wide
-  evid <- deep & w >= t$evidence_width_min_mm & vol <= t$vol_range_pct[2L]
+  # v0.9.495 (Hugo, 2026-12-08, audit B7; Table 3.1, p. 30): the glossic
+  # evidence is narrow tonguing, under 15 % albic materials, 2 mm wide or
+  # more and narrower than the glossic horizon's width for the texture
+  narrow <- ifelse(is.na(wmin), ifelse(w < t$width_clayey_mm, TRUE, ifelse(w >= t$width_loamy_mm, FALSE, NA)), w < wmin)
+  evid <- deep & w >= t$evidence_width_min_mm & vol < t$vol_range_pct[1L] & narrow
   ans <- .cst_hz_ans(x, full, evid,
                      notes = "tongues not recorded are absent (tongue_depth_cm)",
                      missing = .cst_missing_in(x, which(is.na(full) | is.na(evid)), c("tongue_vol_pct", "tongue_width_mm", "clay_pct")))
@@ -1253,7 +1283,9 @@
   s <- x$first_min
   clay <- .cst_v(x, "clay_pct")
   ty <- .cst_t(x, "structure_type"); cons <- .cst_t(x, "consistence_moist")
-  st <- ifelse(is.na(ty), FALSE, grepl("prism|column", ty)) &
+  # v0.9.495 (Hugo, 2026-12-08, audit B8, C2, decision 8; p. 38): a
+  # structure not recorded is undecided, not absent
+  st <- ifelse(is.na(ty), NA, grepl("prism|column", ty)) &
     (is.na(cons) | grepl("firm", cons))
   # (3) the argic increase over the humic (surface) layer and twice the clay
   # of an albic horizon above it
@@ -1289,7 +1321,9 @@
   A <- .cst_argic_core(x)
   ty <- .cst_t(x, "structure_type")
   td <- .cst_v(x, "tongue_depth_cm")
-  st <- ifelse(is.na(ty), FALSE, grepl("column", ty) |
+  # v0.9.495 (Hugo, 2026-12-08, audit B8, C2, decision 8; p. 39): a
+  # structure not recorded is undecided, not absent (full and evidence)
+  st <- ifelse(is.na(ty), NA, grepl("column", ty) |
                  (grepl("blocky", ty) & !is.na(td) & td >= t$tongue_min_cm))
   esp <- .cst_esp(x); ph <- .cst_v(x, "ph_h2o")
   # within 40 cm of the top of the layer
@@ -1305,8 +1339,8 @@
   # its printed items only, without the argic items 2a-d: a subsurface
   # layer (below the first mineral layer, not an O, A, E, C or R) with the
   # weakly developed structure of the alkalic horizon and an ESP of 5 or
-  # more within 40 cm of its top; the structure is a field observation, not
-  # recorded absent (as for the full horizon), the ESP a measurement
+  # more within 40 cm of its top; the structure not recorded is undecided
+  # since v0.9.495 (decision 8; absent before), the ESP a measurement
   sub <- seq_len(x$n) > (if (is.na(s)) x$n else s) & !(x$kind %in% .CST_NOT_B)
   e_ev2 <- vapply(seq_len(x$n), function(i) {
     j <- which(seq_len(x$n) >= i & !is.na(x$top) & x$top < x$top[i] + t$within_cm & !(x$kind %in% "R"))
@@ -1316,7 +1350,7 @@
   ans <- .cst_hz_ans(x, full, evid,
                      notes = "evidence read on its printed items: the alkalic structure and an ESP of 5 or more within 40 cm, in a subsurface layer (Hugo, 2026-11-08)",
                      missing = .cst_missing_in(x, which(is.na(full) | is.na(evid)), c("esp_pct", "na_cmol", "cec_cmol", "ph_h2o",
-                                                                                     "soluble_salts_pct", "clay_pct")))
+                                                                                     "soluble_salts_pct", "clay_pct", "structure_type")))
   ans <- .cst_stand_in(x, ans, list(list(fn = "natric_horizon", args = list(min_esp = t$esp_min, min_pH_h2o = t$ph_min))),
                        eligible = is.na(ty) & A$core %in% TRUE & e_full %in% TRUE & isTRUE(surf_salt))
   # v0.9.377: the argic items 2a-d met only by a total-clay increase without

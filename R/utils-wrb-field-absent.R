@@ -15,8 +15,9 @@
 # coarse fragments (Annex 1, 8.4.7), Fe/Mn
 # concretions and nodules (8.4.25), the desert pavement, varnish, ventifacts
 # and vesicular pores of yermic properties (Ch 3.2.17, p. 84), animal pores and
-# casts (8.4.18), cementation (8.4.24) and the reaction with 1 M HCl (8.4.21);
-# and, at the site, a groundwater table (8.3.9). The diagnostics of the keys
+# casts (8.4.18), cementation (8.4.24) and the reaction with 1 M HCl (8.4.21).
+# The groundwater table at the site (8.3.9) is no longer among them (v0.9.495).
+# The diagnostics of the keys
 # keep reading the pedon as it is. Left as they are: laboratory values;
 # attributes that every horizon has, which a description that omits them
 # does not make absent (colours, structure, texture, boundaries); and the
@@ -51,8 +52,7 @@
 
 #' A copy of the pedon in which the field observations of .WRB_FIELD_ABSENT
 #' that are not recorded in a described horizon (.wrb_described_rows()) are
-#' absent, and so are mottles outside g, l and r horizons; the site records no
-#' groundwater when it says nothing of it.
+#' absent, and so are mottles outside g, l and r horizons.
 #' @noRd
 .wrb_field_absent_pedon <- function(pedon) {
   p <- pedon$clone(deep = TRUE)
@@ -95,9 +95,10 @@
     }
   }
   site <- p$site %||% list()
-  if (is.na((site$groundwater_kind %||% NA)[1]) &&
-      is.na(suppressWarnings(as.numeric(site$groundwater_depth_cm %||% NA))[1]))
-    site$groundwater_kind <- "none observed"
+  # v0.9.495 (Hugo, 2026-12-08): a water source not recorded is no longer read
+  # as "none observed" here. Where it would decide between gleyic and stagnic
+  # properties, the Gleyic and Stagnic qualifiers stay undecided, as the
+  # Gleysols and Stagnosols do, and site$groundwater_kind is listed missing.
   p$horizons <- h
   p$site <- site
   p

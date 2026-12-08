@@ -965,7 +965,7 @@
 #' other table when the first gives nothing.
 #' @return list(hint, hint_features, hint_source, notes)
 #' @noRd
-.rp_hint <- function(s, cpcs_first = FALSE) {
+.rp_hint <- function(s, cpcs_first = FALSE, next_s = NA_character_) {
   voc <- .rp_vocabulary()
   out <- list(hint = character(0), hint_features = character(0), hint_source = NA_character_,
               notes = character(0))
@@ -1012,7 +1012,10 @@
          notes = sprintf("%s: the FAO letters suggest %s", s,
                          paste(c(unique(codes), if (length(fe)) paste0("-", fe)), collapse = ", ")))
   }
-  if (.rp_cpcs_only(s, NA_character_)) cpcs_first <- TRUE
+  # v0.9.495 (Hugo, 2026-12-08, audit C4): the next designation is passed,
+  # so an A2 directly over a B of the CPCS reads as the E of Annex 6 (it
+  # was read with no next designation, so an A2 took the FAO A codes)
+  if (.rp_cpcs_only(s, next_s)) cpcs_first <- TRUE
   res <- if (cpcs_first) a6() %||% fao() else fao() %||% a6()
   res %||% list(hint = character(0), hint_features = character(0), hint_source = NA_character_,
                 notes = sprintf("'%s': no hint", s))
@@ -1065,6 +1068,11 @@
   strength <- vapply(seq_along(rows), function(i)
     .rp_row_strength(rows[[i]], voc, any(low[-i])), "")
   cpcs <- tryCatch(isTRUE(.cpcs_notation(d, site)), error = function(e) FALSE)
+  # v0.9.495 (Hugo, 2026-12-08, audit C4): a profile with a symbol only the
+  # CPCS writes (an A2 over a B, (B), Bfe, Ao ...) takes the Annex 6 hints
+  # first on every row, declared or not
+  nxt <- c(s[-1L], NA_character_)
+  if (!cpcs && any(vapply(seq_along(s), function(i) .rp_cpcs_only(s[i], nxt[i]), NA))) cpcs <- TRUE
   rows <- lapply(seq_along(rows), function(i) {
     z <- rows[[i]]
     z$strength <- strength[i]
@@ -1073,7 +1081,7 @@
     if (isTRUE(nt$ok)) {
       if (nt$rp1995) z <- .rp_apply_1995(z)
       if (!z$known && !is.na(z$written) && nzchar(z$written)) {
-        h <- .rp_hint(z$written, cpcs_first = cpcs)
+        h <- .rp_hint(z$written, cpcs_first = cpcs, next_s = nxt[i])
         z[c("hint", "hint_features", "hint_source")] <- h[c("hint", "hint_features", "hint_source")]
         z$notes <- unique(c(z$notes, h$notes))
       }
@@ -1088,7 +1096,7 @@
                    if (is.na(nt$ok) && keep$known && !is.na(keep$code))
                      sprintf("read as %s in the RP notation, which the profile may not be in", keep$code))
       if (!is.na(w) && nzchar(w)) {
-        h <- .rp_hint(w, cpcs_first = cpcs)
+        h <- .rp_hint(w, cpcs_first = cpcs, next_s = nxt[i])
         z[c("hint", "hint_features", "hint_source")] <- h[c("hint", "hint_features", "hint_source")]
         z$notes <- unique(c(z$notes, h$notes))
       }

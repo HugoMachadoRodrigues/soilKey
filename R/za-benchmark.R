@@ -47,7 +47,7 @@
   tab
 }
 
-# The names of form codes ("Hu" -> "Hutton", "[Ia]" -> "Inanda"); NA where
+# The names of form codes ("Hu" -> "Hutton", "Ia" -> "Inanda"); NA where
 # the code is no form of za1991.
 .za_form_name <- function(code) {
   f <- .za_label_tables()$forms
@@ -141,7 +141,8 @@
 # (humic_thick) is read as its orthic counterpart. The key is not changed.
 # Lusiki (humic A / pedocutanic B) is left out: it has no single orthic
 # counterpart (Valsrivier or Swartland by what lies below the B).
-.ZA_HUMIC_ORTHIC <- c(Kp = "Gf", Ma = "Cv", "[Ia]" = "Hu", Sr = "Oa", No = "Gs")
+# v0.9.495 (Hugo, 2026-12-08, audit A1): Inanda is Ia (SASRI 1999, S 46-47).
+.ZA_HUMIC_ORTHIC <- c(Kp = "Gf", Ma = "Cv", Ia = "Hu", Sr = "Oa", No = "Gs")
 
 # The form of a result of classify_za1991() read with the humic A of 1977:
 # a list with the form (the orthic counterpart when mapped), `mapped`, the

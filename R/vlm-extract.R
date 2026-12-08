@@ -35,12 +35,19 @@
 #' Both schemas wrap most attributes in
 #' \code{\{"value": ..., "confidence": ..., "source_quote": "..."\}}.
 #' This helper unpacks one such entry, returning \code{NULL} if the
-#' field is absent or null (so callers can skip it cleanly).
+#' field is absent or null (so callers can skip it cleanly). A plain scalar
+#' is taken as the value, with no confidence or quote.
 #'
 #' @noRd
 unpack_vlm_attr <- function(x) {
   if (is.null(x)) return(NULL)
-  if (!is.list(x)) return(NULL)
+  # v0.9.494: a plain value (the schemas give boundary distinctness and
+  # topography as strings, with no wrapper) is kept, with no confidence or
+  # quote. Until now it was dropped.
+  if (!is.list(x)) {
+    if (length(x) != 1L || is.na(x)) return(NULL)
+    return(list(value = x, confidence = NA_real_, quote = NA_character_))
+  }
   if (is.null(x$value)) return(NULL)
   list(
     value      = x$value,

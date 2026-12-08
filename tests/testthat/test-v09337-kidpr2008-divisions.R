@@ -157,7 +157,8 @@ test_that("the rules are clean: predicates, suffixes, codes, names and paths", {
   expect_true(length(rd) >= 10L)
   # (2026-11-03: his answer to the review of the subtypes, and to the species
   # and the 1977 analogue)
-  for (x in rd) expect_true(nzchar(x$topic) && grepl("\\(Hugo, 2026-11-0[23]\\)\\.$", x$reading), info = x$topic)
+  # (2026-12-08: his decisions on the audit of 2026-12-06, v0.9.495)
+  for (x in rd) expect_true(nzchar(x$topic) && grepl("\\(Hugo, 2026-(11-0[23]|12-08)\\)\\.$", x$reading), info = x$topic)
   expect_false(any(grepl("for Hugo to confirm", vapply(rd, `[[`, "", "reading"))))
   # no text of the book: the readings are in English, Cyrillic only for names
   # and terms
@@ -853,7 +854,14 @@ test_that("the flattened key agrees with the walker of the book's keys, repairs 
   # landform recorded, or a floodplain with no alluvial material recorded
   # (Q21); the walker reads both as no floodplain
   und <- vapply(res, `[[`, NA, "undecided")
-  expect_true(all(xor(grepl("~~", lab("p")[und]), grepl("floodplain", lab("p")[und]))))
+  # v0.9.495 (Hugo, 2026-12-08, audit A1): and where a layer with no
+  # diagnostic horizon (position 66) lies between two horizons beyond the
+  # gap the key allows: it may be a transition, so directly over is
+  # undecided, which the walker reads as not directly over; an FAO Bw of the
+  # data route in which the key finds no horizon is such a layer (the 20 cm
+  # one, beyond the gap; the 10 cm one stays within it)
+  a1 <- grepl("_none|~Bw:20", lab("p")[und])
+  expect_true(all(a1 | xor(grepl("~~", lab("p")[und]), grepl("floodplain", lab("p")[und]))))
   expect_true(any(und))
   # every difference from the literal key is one of the repairs or decisions
   diff <- lab("lit") != lab("rep")

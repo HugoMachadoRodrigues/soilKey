@@ -12,6 +12,7 @@ classify_all(
   include_family = FALSE,
   specifiers = FALSE,
   gapfill = FALSE,
+  rules = NULL,
   ...
 )
 }
@@ -43,7 +44,14 @@ byte-identical). Opt-in within-pedon depth gap-fill; see
 \code{\link{gapfill_within_pedon}}. Applied independently per system
 on a deep copy, so the caller's pedon is never mutated.}
 
-\item{...}{Additional named arguments are silently ignored.}
+\item{rules}{v0.9.494. Rule sets to use instead of the bundled ones, as
+\code{\link{load_rules}} returns them: a list named by system id
+(\code{list(cssc3 = r)}), or one rule set when a single system is
+run. Forwarded to the classifiers that take a \code{rules}
+argument. \code{NULL} (default): the bundled rules.}
+
+\item{...}{Other named arguments are not used; since v0.9.494 they raise a
+warning naming them (they were silently ignored).}
 }
 \value{
 A named list with elements:

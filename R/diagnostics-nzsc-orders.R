@@ -133,6 +133,21 @@
   if (length(ok)) ok[1L] else NA_integer_
 }
 
+# v0.9.495 (audit A3): does `ok` hold over more than half of the thickness
+# of the mineral rows inside [zt, zb]? TRUE when the rows where it holds are
+# more than half, FALSE when those where it may hold are half or less, NA
+# otherwise (and when no mineral row lies there).
+.nzsc_predominant <- function(x, ok, zt, zb) {
+  h <- x$h
+  rows <- x$ord[x$mineral[x$ord] & !is.na(h$top_cm[x$ord]) & !x$trailing[x$ord]]
+  if (!length(rows) || is.na(zt)) return(NA)
+  w <- vapply(rows, function(i) .asc_overlap(h$top_cm[i], ifelse(is.na(h$bottom_cm[i]), zb, h$bottom_cm[i]), zt, zb), 0)
+  tot <- sum(pmax(0, w))
+  if (tot <= 0) return(NA)
+  sure <- sum(pmax(0, w)[ok[rows] %in% TRUE]); poss <- sum(pmax(0, w)[!(ok[rows] %in% FALSE)])
+  if (sure > tot / 2) TRUE else if (poss <= tot / 2) FALSE else NA
+}
+
 # ---- O: Organic Soils ----------------------------------------------------------------
 
 organic_soils_nzsc <- function(pedon) {
@@ -166,7 +181,7 @@ organic_soils_nzsc <- function(pedon) {
 gley_soils_nzsc <- function(pedon) {
   x <- .nzsc_horizons(pedon); h <- x$h; ms <- x$ms
   miss <- c("designation", "munsell_value_moist", "munsell_chroma_moist")
-  if (is.na(ms)) return(.nzsc_result("gley_soils_nzsc", NA, missing = miss, where = "Key to Soil Orders, G"))
+  if (is.na(ms)) return(.nzsc_ms_choices(pedon, x, gley_soils_nzsc) %||% .nzsc_result("gley_soils_nzsc", NA, missing = miss, where = "Key to Soil Orders, G"))
   red <- .nzsc_reductimorphic_rows(x)
   rows <- x$ord[!x$trailing[x$ord] & !is.na(h$top_cm[x$ord])]
   ts <- .nzsc_distinct_topsoil_rows(x)
@@ -233,10 +248,17 @@ gley_soils_nzsc <- function(pedon) {
   cpos <- .nzsc_any(ifelse(is.na(childs) | !nzchar(childs), NA, grepl("^pos|^yes|^true|^\\+", childs)))
   route2 <- if (any(ip)) cpos else FALSE
   passed <- .any3(c(route1, route2))
+  # v0.9.495 (Hugo, 2026-12-08): rows read as reductimorphic by their
+  # measured colours and Childs' test against their letter, noted
+  bym <- .nzsc_reductimorphic_by_measure(x)
+  note <- if (length(bym)) sprintf(paste("Reductimorphic by the measured low-chroma matrix and a positive Childs'",
+                                         "test, against the designation letter: %s."),
+                                   paste(h$designation[bym], collapse = ", ")) else NA_character_
   .nzsc_result("gley_soils_nzsc", passed, which(red %in% TRUE),
-               list(gley_profile_form = route1, ironstone = route2, distinct_topsoil = c_ok),
+               list(gley_profile_form = route1, ironstone = route2, distinct_topsoil = c_ok,
+                    reductimorphic_by_measurement = if (length(bym)) h$designation[bym] else character(0)),
                if (is.na(passed)) c(miss, "childs_test", "phosphate_retention_pct") else character(0),
-               "Key to Soil Orders, G; Diagnostics, gley profile form, reductimorphic horizon")
+               "Key to Soil Orders, G; Diagnostics, gley profile form, reductimorphic horizon", notes = note)
 }
 
 # ---- U: Ultic Soils --------------------------------------------------------------------
@@ -244,7 +266,7 @@ gley_soils_nzsc <- function(pedon) {
 ultic_soils_nzsc <- function(pedon) {
   x <- .nzsc_horizons(pedon); h <- x$h; ms <- x$ms; n <- x$n
   miss <- c("ph_h2o", "designation", "clay_pct", "silt_pct", "clay_films_amount", "strength_moist")
-  if (is.na(ms)) return(.nzsc_result("ultic_soils_nzsc", NA, missing = miss, where = "Key to Soil Orders, U"))
+  if (is.na(ms)) return(.nzsc_ms_choices(pedon, x, ultic_soils_nzsc) %||% .nzsc_result("ultic_soils_nzsc", NA, missing = miss, where = "Key to Soil Orders, U"))
   # 1. pH below 5.5 in the major part from the base of the A to 60 cm
   c1 <- .nzsc_at_a_bases(x, function(ab) if (is.na(ab)) NA else if (ab >= ms + 60) FALSE
         else .asc_major_part(x, x$ord, ifelse(is.na(h$ph_h2o), NA, h$ph_h2o < 5.5), ab, ms + 60))
@@ -262,11 +284,16 @@ ultic_soils_nzsc <- function(pedon) {
   str <- .nzsc_class_index(h$strength_moist %||% rep(NA, n), "strength")
   sl <- x$tex$class %in% c("sandy loam", "sandy clay loam")
   strong <- ifelse(sl, TRUE, ifelse(is.na(str), NA, str >= 3))
-  # less silt than clay, unless there are weathered rock fragments (their
-  # weathering is not recorded: rock fragments leave it open)
+  # less silt than clay, unless there are weathered rock fragments
+  # v0.9.495 (Hugo, 2026-12-08, audit A5, A6; p. 42): fragments not recorded
+  # are none (.nzsc_coarse_fragments()); recorded ones are read by their
+  # weathering (weathered_fragments_pct; not recorded reads as none, Hugo,
+  # 2026-10-29)
   cf <- h$coarse_fragments_pct
+  wfr <- .nzsc_frag_weathered(h)
   silt_lt <- ifelse(is.na(h$silt_pct) | is.na(h$clay_pct), NA,
-             ifelse(h$silt_pct < h$clay_pct, TRUE, ifelse(!is.na(cf) & cf > 0, NA, FALSE)))
+             ifelse(h$silt_pct < h$clay_pct, TRUE,
+             ifelse(is.na(cf), NA, ifelse(cf > 0, wfr, FALSE))))
   group <- ifelse(is.na(x$tex$group), NA, x$tex$group %in% c("loamy", "clayey"))
   ok_b <- .and3v(.and3v(.and3v(pedal, coat), .and3v(strong, silt_lt)), group)
   b_top <- if (length(b)) min(h$top_cm[b]) else NA
@@ -314,7 +341,7 @@ podzol_soils_nzsc <- function(pedon) {
 allophanic_soils_nzsc <- function(pedon) {
   x <- .nzsc_horizons(pedon); h <- x$h; ms <- x$ms
   miss <- c("phosphate_retention_pct", "bulk_density_g_cm3", "naf_test", "sensitivity_class")
-  if (is.na(ms)) return(.nzsc_result("allophanic_soils_nzsc", NA, missing = miss, where = "Key to Soil Orders, L"))
+  if (is.na(ms)) return(.nzsc_ms_choices(pedon, x, allophanic_soils_nzsc) %||% .nzsc_result("allophanic_soils_nzsc", NA, missing = miss, where = "Key to Soil Orders, L"))
   al <- .nzsc_allophanic_rows(x)
   contact <- which((x$role %in% c("R", "CR")) & !is.na(h$top_cm))
   ct <- if (length(contact)) min(h$top_cm[contact]) else NA
@@ -359,7 +386,7 @@ allophanic_soils_nzsc <- function(pedon) {
 pumice_soils_nzsc <- function(pedon) {
   x <- .nzsc_horizons(pedon); h <- x$h; ms <- x$ms
   miss <- c("coarse_fragments_pct", "rock_origin", "sand_pct", "volcanic_glass_pct")
-  if (is.na(ms)) return(.nzsc_result("pumice_soils_nzsc", NA, missing = miss, where = "Key to Soil Orders, M"))
+  if (is.na(ms)) return(.nzsc_ms_choices(pedon, x, pumice_soils_nzsc) %||% .nzsc_result("pumice_soils_nzsc", NA, missing = miss, where = "Key to Soil Orders, M"))
   vt <- .nzsc_vitric_rows(x)
   top_run <- .nzsc_run_max(x, vt, ms, ms + 200, from_top = TRUE)
   any_run <- .nzsc_run_max(x, vt, ms, ms + 60)
@@ -379,21 +406,37 @@ pumice_soils_nzsc <- function(pedon) {
                          x$h$layer_origin %||% NA), collapse = " "))
   txt <- gsub("non[- ]?calcareous|not calcareous|non[- ]?basaltic", " ", txt)
   if (!grepl("[a-z]", gsub("\\bna\\b", "", txt))) return(NA)
-  yes <- grepl(paste0("limestone|marl|calcare|chalk|dolomit|coquina|shell|basalt|basic|mafic|dolerite|",
-                      "gabbro|scoria|ultramafic|serpentin|peridot|dunite|ophiolit"), txt)
-  if (yes) TRUE else FALSE
+  rocks <- paste0("limestone|marl|calcare|chalk|dolomit|coquina|shell|basalt|basic|mafic|dolerite|",
+                  "gabbro|scoria|ultramafic|serpentin|peridot|dunite|ophiolit")
+  if (!grepl(rocks, txt)) return(FALSE)
+  # v0.9.495 (Hugo, 2026-12-08, audit A10): the parent material must be
+  # "predominantly derived" from these rocks (p. 43). A mention qualified as
+  # a lesser part (minor, little, small, some, trace, occasional, scattered,
+  # rare, or after "with") does not show it: when every mention is so
+  # qualified the criterion is undecided. Until 0.9.494 any mention passed.
+  m <- gregexpr(rocks, txt)[[1L]]
+  qual <- vapply(as.integer(m), function(k) {
+    before <- substr(txt, max(1L, k - 40L), k - 1L)
+    # the words before the rock name in the same part of the description
+    before <- sub("^.*(,|;|\\band\\b|\\bor\\b|\\bover\\b|\\bon\\b|\\bunder\\b)", "", before)
+    w <- utils::tail(strsplit(trimws(before), "[[:space:]]+")[[1L]], 3L)
+    any(w %in% c("minor", "little", "small", "some", "trace", "traces", "occasional", "scattered", "rare", "with"))
+  }, NA)
+  if (all(qual)) NA else TRUE
 }
 
 melanic_soils_nzsc <- function(pedon) {
   x <- .nzsc_horizons(pedon); h <- x$h; ms <- x$ms; n <- x$n
   miss <- c("rock_origin", "munsell_value_moist", "structure_grade", "ph_h2o", "stickiness", "effervescence_class")
-  if (is.na(ms)) return(.nzsc_result("melanic_soils_nzsc", NA, missing = miss, where = "Key to Soil Orders, E"))
+  if (is.na(ms)) return(.nzsc_ms_choices(pedon, x, melanic_soils_nzsc) %||% .nzsc_result("melanic_soils_nzsc", NA, missing = miss, where = "Key to Soil Orders, E"))
   c1 <- .nzsc_melanic_parent(pedon, x)
   # 2. an A horizon, in its major part, value 3 or less and well structured
   a <- which(.nzsc_is(x, "A") & !is.na(h$top_cm))
   g <- tolower(as.character(h$structure_grade)); t <- tolower(as.character(h$structure_type))
   size <- h$ped_size_max_mm %||% rep(NA_real_, n)
-  pedal_ms <- ifelse(grepl("moderate|strong", g), ifelse(is.na(size), TRUE, size < 60),
+  # v0.9.495 (Hugo, 2026-12-08, audit A9; p. 43): peds "less than 60 mm":
+  # a ped size not recorded leaves it undecided (until 0.9.494 it passed)
+  pedal_ms <- ifelse(grepl("moderate|strong", g), ifelse(is.na(size), NA, size < 60),
               ifelse(grepl("weak|structureless|apedal", g), FALSE, NA))
   earthy <- grepl("earthy", t)
   cracks <- ifelse(!is.na(h$cracks_width_cm) & h$cracks_width_cm >= 0.4,
@@ -433,12 +476,17 @@ melanic_soils_nzsc <- function(pedon) {
   # horizons that may be such a B leave a failed reading open
   if (isFALSE(c3b) && any(is.na(bkind) & !is.na(h$top_cm))) c3b <- NA
   c3 <- .any3(c(c3a, c3b))
-  # 4. in some part of the B to its base or 90 cm: rock fragments (their
-  # weathering not recorded: present counts), a subhorizon not clayey, or
-  # value 5 or more in the uppermost subhorizon
+  # 4. in some part of the B to its base or 90 cm: rock fragments not very
+  # highly or completely weathered, a subhorizon not clayey, or value 5 or
+  # more in the uppermost subhorizon
+  # v0.9.495 (Hugo, 2026-12-08, audit A5, A6; p. 44): fragments not recorded
+  # are none; recorded ones count unless weathered_fragments_pct records a
+  # weathered share (then open: the stage is not told)
   bb <- .nzsc_b_rows(x); bb <- bb[h$top_cm[bb] < ms + 90]
+  cfb <- h$coarse_fragments_pct; vw <- .nzsc_frag_very_weathered(h)
+  fresh_frag <- ifelse(is.na(cfb), NA, ifelse(cfb > 0, ifelse(vw %in% TRUE, FALSE, TRUE), FALSE))
   c4 <- if (!length(bb)) .nzsc_none(x) else .any3(c(
-    .nzsc_some_part(x, bb, ifelse(is.na(h$coarse_fragments_pct), NA, h$coarse_fragments_pct > 0)),
+    .nzsc_some_part(x, bb, fresh_frag),
     .nzsc_some_part(x, bb, ifelse(is.na(x$tex$group), NA, x$tex$group != "clayey")),
     { v <- h$munsell_value_moist[bb[which.min(h$top_cm[bb])]]; if (is.na(v)) NA else v >= 5 }))
   passed <- .and3(c(c1, c2, c3, c4))
@@ -451,18 +499,24 @@ melanic_soils_nzsc <- function(pedon) {
 semiarid_soils_nzsc <- function(pedon) {
   x <- .nzsc_horizons(pedon); h <- x$h; s0 <- x$soil_top; ms <- x$ms; n <- x$n
   miss <- c("designation", "secondary_carbonates_pct", "phosphate_retention_pct", "ph_h2o")
-  if (is.na(ms)) return(.nzsc_result("semiarid_soils_nzsc", NA, missing = miss, where = "Key to Soil Orders, S"))
+  if (is.na(ms)) return(.nzsc_ms_choices(pedon, x, semiarid_soils_nzsc) %||% .nzsc_result("semiarid_soils_nzsc", NA, missing = miss, where = "Key to Soil Orders, S"))
   c1 <- !any(.nzsc_pan_rows(x, "fragipan"))
-  sandy <- .nzsc_any(x$tex$group[x$mineral] %in% "sandy") %in% TRUE &&
-           mean(x$tex$group[x$mineral] %in% "sandy") > 0.5
-  depth <- if (sandy) 150 else 90
+  # v0.9.495 (Hugo, 2026-12-08, audit A3; p. 44): the 150 cm limit applies
+  # when the texture group is predominantly sandy or sandy-skeletal (more
+  # than 35 % coarse rock fragments), by thickness of the mineral horizons
+  # within 150 cm of the soil surface; until 0.9.494 sandy-skeletal was
+  # ignored and rows were counted, not their thickness. Undecided, the
+  # criteria are read at both depths.
+  cfs <- h$coarse_fragments_pct
+  sk <- ifelse(x$tex$group %in% "sandy" | (!is.na(cfs) & cfs > 35), TRUE,
+        ifelse(is.na(x$tex$group) | is.na(cfs), NA, FALSE))
+  sandy <- .nzsc_predominant(x, sk, s0, s0 + 150)
   calc <- .nzsc_calcareous_rows(x)
   seg <- h$secondary_carbonates_pct
   # evidence of pedogenic carbonate: recorded carbonate segregations (a k
   # marks any calcareous horizon, primary or secondary, and leaves it open)
   ped <- ifelse(!is.na(seg) & seg > 0, TRUE, ifelse(calc %in% FALSE, FALSE, NA))
-  within <- !is.na(h$top_cm) & h$top_cm < s0 + depth
-  c2a <- .nzsc_any(ped[within & x$mineral])
+  c2a_at <- function(depth) .nzsc_any(ped[!is.na(h$top_cm) & h$top_cm < s0 + depth & x$mineral])
   # no primary carbonate within 90 cm: carbonate there with no sign of
   # pedogenic origin may be primary
   w90 <- !is.na(h$top_cm) & h$top_cm < s0 + 90 & x$mineral
@@ -473,10 +527,20 @@ semiarid_soils_nzsc <- function(pedon) {
   pr <- h$phosphate_retention_pct %||% rep(NA_real_, n)
   pr_ok <- if (!length(b)) .nzsc_none(x) else .asc_major_part(x, b, ifelse(is.na(pr), NA, pr <= 15), min(h$top_cm[b]),
                                                      min(ms + 60, .nzsc_max(h$bottom_cm[b]), na.rm = TRUE))
-  ph_ok <- .nzsc_any(ifelse(is.na(h$ph_h2o[within]), NA, h$ph_h2o[within] >= 7.5))
-  c2b <- .and3(c(bw, no_prim, .any3(c(pr_ok, ph_ok))))
-  passed <- .and3(c(c1, .any3(c(c2a, c2b))))
-  .nzsc_result("semiarid_soils_nzsc", passed, which(ped %in% TRUE), list(pedogenic_carbonate = c2a, weathered_b = c2b),
+  ph_at <- function(depth) { w <- !is.na(h$top_cm) & h$top_cm < s0 + depth
+    .nzsc_any(ifelse(is.na(h$ph_h2o[w]), NA, h$ph_h2o[w] >= 7.5)) }
+  at_depth <- function(depth) {
+    c2a <- c2a_at(depth)
+    c2b <- .and3(c(bw, no_prim, .any3(c(pr_ok, ph_at(depth)))))
+    list(c2a = c2a, c2b = c2b, passed = .and3(c(c1, .any3(c(c2a, c2b)))))
+  }
+  r <- if (isTRUE(sandy)) at_depth(150) else if (isFALSE(sandy)) at_depth(90) else {
+    r90 <- at_depth(90); r150 <- at_depth(150)
+    if (identical(r90$passed, r150$passed)) r90 else list(c2a = NA, c2b = NA, passed = NA)
+  }
+  c2a <- r$c2a; c2b <- r$c2b; passed <- r$passed
+  .nzsc_result("semiarid_soils_nzsc", passed, which(ped %in% TRUE),
+               list(pedogenic_carbonate = c2a, weathered_b = c2b, sandy_or_skeletal = sandy),
                if (is.na(passed)) miss else character(0), "Key to Soil Orders, S")
 }
 
@@ -496,6 +560,7 @@ oxidic_soils_nzsc <- function(pedon) {
   low <- ifelse(is.na(h$bottom_cm), h$top_cm + 1e-6, h$bottom_cm)
   open <- is.na(h$bottom_cm)
   ox <- which(okr %in% TRUE & !is.na(low)); mx <- which(is.na(okr) & !is.na(low))
+  if (is.na(ms)) { alt <- .nzsc_ms_choices(pedon, x, oxidic_soils_nzsc); if (!is.null(alt)) return(alt) }
   passed <- if (is.na(ms)) NA
             else if (length(ox) && max(low[ox]) >= ms + 30) TRUE
             else if ((length(mx) && max(low[c(ox, mx)]) >= ms + 30) || any(open[c(ox, mx)])) NA else FALSE
@@ -508,30 +573,37 @@ oxidic_soils_nzsc <- function(pedon) {
 granular_soils_nzsc <- function(pedon) {
   x <- .nzsc_horizons(pedon); h <- x$h; ms <- x$ms; n <- x$n
   miss <- c("designation", "clay_pct", "structure_type", "ped_size_max_mm")
-  if (is.na(ms)) return(.nzsc_result("granular_soils_nzsc", NA, missing = miss, where = "Key to Soil Orders, N"))
+  if (is.na(ms)) return(.nzsc_ms_choices(pedon, x, granular_soils_nzsc) %||% .nzsc_result("granular_soils_nzsc", NA, missing = miss, where = "Key to Soil Orders, N"))
   wb <- .nzsc_weathered_b_rows(x)
   bw <- which(wb %in% TRUE & !is.na(h$top_cm) & h$top_cm < ms + 90)
   bwm <- which(is.na(wb) & !is.na(h$top_cm) & h$top_cm < ms + 90)
   # 1. a weathered-B clayey throughout to its base or 90 cm (rock fragments
   # of unrecorded weathering leave it open; horizons that may be part of it
   # too)
+  # v0.9.495 (Hugo, 2026-12-08, audit A1, A5, A6; p. 45): fragments not
+  # recorded are none; recorded ones must be very highly or completely
+  # weathered (the printed edition; the qmd says highly or completely),
+  # read from weathered_fragments_pct (a weathered share leaves the stage
+  # open; none recorded, not very weathered)
+  cfg <- h$coarse_fragments_pct[bw]; vwg <- .nzsc_frag_very_weathered(h)[bw]
   c1 <- if (!length(bw)) { if (length(bwm)) NA else FALSE } else .and3(c(
     .and3(ifelse(is.na(x$tex$group[c(bw, bwm)]), NA, x$tex$group[c(bw, bwm)] == "clayey")),
-    .and3(ifelse(is.na(h$coarse_fragments_pct[bw]) | h$coarse_fragments_pct[bw] == 0, TRUE, NA))))
+    .and3(ifelse(is.na(cfg), NA, ifelse(cfg <= 0, TRUE, vwg)))))
   if (isTRUE(c1) && length(bwm)) c1 <- NA
   # 2. a cutanoxidic horizon, or a moderately or strongly pedal cutanic or
-  # argillic horizon, with a reductimorphic horizon within 15 cm of the base
-  # of the A (or 30 cm of the surface), or polyhedral peds of 20 mm or less in
-  # most of the B within 60 cm
+  # argillic horizon, with a reductimorphic horizon within 30 cm of the
+  # mineral soil surface, or polyhedral peds of 20 mm or less in most of the
+  # B within 60 cm
+  # v0.9.495 (Hugo, 2026-12-08, audit A1): 2(a) as the printed edition
+  # (p. 45), within 30 cm of the mineral soil surface only; the qmd (and the
+  # 3rd edition, p. 37) also take 15 cm below the base of the A, which
+  # soilKey read until 0.9.494 (recorded in readings.yaml)
   g <- tolower(as.character(h$structure_grade))
   ms_ped <- ifelse(grepl("moderate|strong", g), TRUE, ifelse(grepl("weak|structureless", g), FALSE, NA))
   cut <- .any3v(.nzsc_cutanoxidic_rows(x), .and3v(.any3v(.nzsc_cutanic_rows(x), .nzsc_argillic_rows(x)), ms_ped))
   has_cut <- .nzsc_any(cut)
   red <- .nzsc_reductimorphic_rows(x)
-  a2 <- .nzsc_at_a_bases(x, function(ab) {
-    lim <- max(c(ab + 15, ms + 30), na.rm = TRUE)
-    .nzsc_any(red[!is.na(h$top_cm) & h$top_cm < lim & x$mineral])
-  })
+  a2 <- .nzsc_any(red[!is.na(h$top_cm) & h$top_cm < ms + 30 & x$mineral])
   b <- .nzsc_b_rows(x); b <- b[h$top_cm[b] < ms + 60]
   size <- h$ped_size_max_mm %||% rep(NA_real_, n)
   fine_poly <- .nzsc_by_shape(h, function(t) ifelse(grepl("polyhed", t), ifelse(is.na(size), NA, size <= 20),
@@ -571,7 +643,7 @@ granular_soils_nzsc <- function(pedon) {
 pallic_soils_nzsc <- function(pedon) {
   x <- .nzsc_horizons(pedon); h <- x$h; ms <- x$ms; n <- x$n
   miss <- c("designation", "munsell_hue_moist", "phosphate_retention_pct", "structure_grade", "strength_moist")
-  if (is.na(ms)) return(.nzsc_result("pallic_soils_nzsc", NA, missing = miss, where = "Key to Soil Orders, P"))
+  if (is.na(ms)) return(.nzsc_ms_choices(pedon, x, pallic_soils_nzsc) %||% .nzsc_result("pallic_soils_nzsc", NA, missing = miss, where = "Key to Soil Orders, P"))
   # the window from the base of the A to 60 cm; parts 1 and 2(a) are read at
   # every base the A may have (v0.9.304)
   bot_o <- ifelse(is.na(h$bottom_cm), Inf, h$bottom_cm)
@@ -657,7 +729,7 @@ pallic_soils_nzsc <- function(pedon) {
 brown_soils_nzsc <- function(pedon) {
   x <- .nzsc_horizons(pedon); h <- x$h; ms <- x$ms; n <- x$n
   miss <- c("designation", "munsell_hue_moist", "phosphate_retention_pct", "naf_test")
-  if (is.na(ms)) return(.nzsc_result("brown_soils_nzsc", NA, missing = miss, where = "Key to Soil Orders, B"))
+  if (is.na(ms)) return(.nzsc_ms_choices(pedon, x, brown_soils_nzsc) %||% .nzsc_result("brown_soils_nzsc", NA, missing = miss, where = "Key to Soil Orders, B"))
   kind <- .any3v(.nzsc_weathered_b_rows(x), .any3v(.nzsc_argillic_rows(x), .nzsc_cutanic_rows(x)))
   kind[x$des$buried | x$des$prefix != ""] <- FALSE
   b <- which(kind %in% TRUE & !is.na(h$top_cm))
@@ -667,7 +739,12 @@ brown_soils_nzsc <- function(pedon) {
                 else if (anyNA(h$bottom_cm[b])) NA else FALSE))
   if (length(b) == 0L) c1 <- if (any(is.na(kind))) NA else FALSE
   cc <- .nzsc_colour_class(h)
-  bb <- .nzsc_b_rows(x); up_b <- .nzsc_upper_b(x)
+  # v0.9.495 (Hugo, 2026-12-08, audit A8; p. 46): part 2 reads the B horizon
+  # of part 1, so B horizons below a lithologic discontinuity (a prefix) are
+  # left out here too; until 0.9.494 their colours still counted
+  bb <- .nzsc_b_rows(x); bb <- bb[x$des$prefix[bb] == ""]
+  bb_o <- bb[order(h$top_cm[bb])]; bb_o <- bb_o[!is.na(x$thick[bb_o]) & x$thick[bb_o] >= 10]
+  up_b <- if (length(bb_o)) bb_o[1L] else NA_integer_
   pr <- h$phosphate_retention_pct %||% rep(NA_real_, n)
   naf <- .nzsc_class_index(h$naf_test %||% rep(NA, n), "naf")
   reactive <- if (is.na(up_b)) NA else .any3(c(if (is.na(pr[up_b])) NA else pr[up_b] >= 30,
@@ -699,7 +776,10 @@ anthropic_soils_nzsc <- function(pedon) {
   ar <- which(anth & !is.na(h$top_cm))
   w <- pmax(0, x$thick[ar]); a_art <- ifelse(is.na(art[ar]), 0, art[ar])
   mainly <- length(ar) && sum(w, na.rm = TRUE) > 0 && sum(a_art * w, na.rm = TRUE) / sum(w, na.rm = TRUE) > 50
-  c2 <- !mainly || min(h$top_cm[ar]) >= s0 + 30
+  # v0.9.495 (Hugo, 2026-12-08, audit A2): "overlain by more than 30 cm",
+  # as the printed edition (p. 46); the qmd says at least 30 cm, which
+  # soilKey read until 0.9.494 (recorded in readings.yaml)
+  c2 <- !mainly || min(h$top_cm[ar]) > s0 + 30
   passed <- c1 && c2
   .nzsc_result("anthropic_soils_nzsc", passed, which(anth), list(anthropic_cm = th[1L], truncated = trunc),
                character(0), "Key to Soil Orders, A; Diagnostics, anthropic soil material")
@@ -710,7 +790,7 @@ anthropic_soils_nzsc <- function(pedon) {
 recent_soils_nzsc <- function(pedon) {
   x <- .nzsc_horizons(pedon); h <- x$h; ms <- x$ms
   miss <- c("designation", "munsell_value_moist", "structure_grade")
-  if (is.na(ms)) return(.nzsc_result("recent_soils_nzsc", NA, missing = miss, where = "Key to Soil Orders, R"))
+  if (is.na(ms)) return(.nzsc_ms_choices(pedon, x, recent_soils_nzsc) %||% .nzsc_result("recent_soils_nzsc", NA, missing = miss, where = "Key to Soil Orders, R"))
   ts <- .nzsc_any(.nzsc_distinct_topsoil_rows(x)[!is.na(h$top_cm) & h$top_cm < ms + 60])
   g <- tolower(as.character(h$structure_grade))
   struct <- .nzsc_any(ifelse(grepl("moderate|strong", g), TRUE, ifelse(grepl("weak|structureless", g), FALSE, NA))[

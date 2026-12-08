@@ -239,6 +239,11 @@ doubles:
   - {codes: [salisodisols, reductisols_typiques], page: "298-299", when_degree: {reductisols_typiques: [simple]}}
   - {codes: [salisodisols, reductisols_stagniques], page: "298-299", when_degree: {reductisols_stagniques: [simple]}}
   - {codes: [salisodisols, redoxisols], page: "298-299", when: {all_of: [{hydromorphy_rp: {kind: g, within: 50, min: 50}}]}}
+  # v0.9.495 (Hugo, 2026-12-08, audit decision 8, A-D8): the perfect
+  # intergrade of p. 247, written as the vertisol doubles of p. 325 (both
+  # must attach; the side test of the brunisols forbids the Sp, so it is
+  # written only when a brunisol eutrique attaches beside the pelosol)
+  - {codes: [pelosols_brunifies, brunisols_eutriques], page: "247"}
   # the vertisols with a permanent or prolonged waterlogging (p. 325)
   - {codes: [lithovertisols, reductisols_typiques], page: "325"}
   - {codes: [lithovertisols, reductisols_stagniques], page: "325"}

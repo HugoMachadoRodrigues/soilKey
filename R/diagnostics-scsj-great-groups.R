@@ -157,8 +157,27 @@ man_made_soils_scsj <- function(pedon) {
       expand <- function(g, p) if ("J" %in% g && identical(x$edition, "scsj2017"))
         c(setdiff(g, "J"), .scsj_regosol_possible(p)) else g
       g_fill <- expand(.scsj_part_possible(p_fill), p_fill)
+      alone_j <- FALSE
+      # v0.9.495 (Hugo, 2026-12-08, audit B3): the CSCJ names the great group
+      # of the fill's material by its features in the order of the key
+      # (peat, kuroboku, dark red, alluvial, red-yellow; IV.3 p. 23, VIII p.
+      # 58); the fill is keyed on its own only when none applies, and one
+      # that keys as Regosols only for lack of horizons (the residual group:
+      # criterion 1 allows no horizons in a fill) leaves the criterion
+      # undecided
+      if (identical(x$edition, "cscj2011")) {
+        mf <- .cscj_fill_features(x, fr$rows)
+        if (!mf$hit) {
+          alone <- .scsj_part_possible(p_fill)
+          # Regosols for lack of horizons: the residual group (J4), not a
+          # Regosol named by its material (volcanogenous, sandy, lithic)
+          alone_j <- "J" %in% alone && "J4" %in% .scsj_regosol_possible(p_fill)
+          g_fill <- unique(c(mf$possible, alone))
+        } else g_fill <- mf$possible
+      }
       g_below <- expand(.scsj_part_possible(p_below), p_below)
       c <- .scsj_differ(g_fill, g_below)
+      if (alone_j && isTRUE(c)) c <- NA
       # the CSCJ: a fill that keys as Andosols is a combination that occurs
       # in nature, volcanic ash covering any material (IX, step D, whose
       # example is a humic kuroboku fill on alluvium; Hugo, 2026-11-01), so
@@ -365,7 +384,9 @@ podzols_scsj <- function(pedon) {
   c4 <- .scsj_or3(r_mb$passed, r_ab$passed, r_am$passed)
   ps <- .scsj_paddy_surface_rows(x)
   c2 <- .scsj_not(.scsj_any(ps$unbleached))
-  c3 <- .scsj_not(.scsj_any(ry))
+  # v0.9.495 (Hugo, 2026-12-08, audit A3): no layer with the red-yellow
+  # feature to about 1 m (I, p. 1)
+  c3 <- .scsj_not(.scsj_any(.scsj_to_1m(x, ry)))
   passed <- .scsj_and3(c2, c3, c4)
   used <- unique(c(r_mb$rows, r_ab$rows, r_am$rows))
   .scsj_result("podzols_scsj", passed, used,
@@ -464,6 +485,30 @@ fluvic_soils_scsj <- function(pedon) {
 
 # ---- F. Red-Yellow soils ------------------------------------------------------------
 
+# v0.9.495 (Hugo, 2026-12-08, audit A5): "`thick` cm or more, added up, of
+# layers with a feature (rows `feat`) in the horizon(s) (rows `hz`) whose
+# top is within `within` cm": three-valued. The certain thickness adds the
+# closed `feat` rows of the certain horizons starting within the depth; the
+# possible one the rows of the possible horizons that are not FALSE, their
+# gaps, and an open end of the description. Layers are counted to about 1 m
+# (I, p. 1; audit A3).
+.scsj_cum_in_horizons <- function(x, hz, feat, thick, within) {
+  if (is.na(x$surface)) return(NA)
+  feat <- .scsj_to_1m(x, feat)
+  sure <- 0
+  for (r in .scsj_runs(x, ifelse(hz %in% TRUE, TRUE, FALSE)))
+    if (r$top <= within) sure <- sure + sum(x$thick[r$rows][feat[r$rows] %in% TRUE], na.rm = TRUE)
+  if (sure >= thick) return(TRUE)
+  poss <- 0
+  for (r in .scsj_runs(x, .scsj_and(hz, ifelse(feat %in% FALSE, NA, TRUE)), bridge = TRUE)) {
+    if (r$top > within) next
+    poss <- poss + if (is.infinite(r$poss)) Inf else r$poss - sum(x$thick[r$rows][feat[r$rows] %in% FALSE], na.rm = TRUE)
+  }
+  e <- .scsj_ends(x)
+  if (!is.na(e$depth) && e$depth < within && !e$on_rock) poss <- Inf
+  if (poss >= thick) NA else FALSE
+}
+
 # Red-Yellow soils (SCSJ 2017, great group F): an argic horizon with the
 # red-yellow feature, 25 cm or more (adjacent layers), its top within 50 cm, or
 # red-yellow weathered horizons, 25 cm or more, their top within 35 cm; a
@@ -475,11 +520,14 @@ red_yellow_soils_scsj <- function(pedon) {
   f <- .scsj_horizon_flags(x)
   ry <- .scsj_red_yellow_rows(x)
   agry <- .scsj_and(f$argic, ry)
-  # 25 cm or more in the horizon (adjacent layers) whose top is within the
-  # depth, not added up over separate horizons (Hugo, 2026-11-01)
-  a <- .scsj_horizon_within(x, agry, 25, 50)$passed
+  # v0.9.495 (Hugo, 2026-12-08, audit A5): 25 cm or more added up
+  # (sekisan shite, II F p. 4) over the layers with the feature in the argic
+  # horizon(s) whose top is within 50 cm, or over the red-yellow weathered
+  # horizons whose top is within 35 cm; the reading of 2026-11-01 (one run
+  # of adjacent layers) is replaced
+  a <- .scsj_cum_in_horizons(x, f$argic, agry, 25, 50)
   ryw <- .scsj_red_yellow_weathered_rows(x, f$weathered)
-  b <- .scsj_horizon_within(x, ryw, 25, 35)$passed
+  b <- .scsj_cum_in_horizons(x, ryw, ryw, 25, 35)
   bs <- .scsj_base_status(x)
   rock <- .scsj_no_rock_within(x, 30)
   passed <- .scsj_and3(.scsj_or3(a, b), bs$low, rock)

@@ -84,7 +84,7 @@ gypseous_rendziniform_cpcs(pedon)
 
 isohumic_om20_cpcs(pedon, above = NA, at_least = NA)
 
-textural_b_leached_cpcs(pedon)
+textural_b_leached_cpcs(pedon, ferrallitic = FALSE)
 
 sod_podzolic_cpcs(pedon)
 
@@ -139,8 +139,9 @@ solonetz_cpcs(pedon)
 \arguments{
 \item{pedon}{A \code{\link{PedonRecord}}.}
 
-\item{kind, within, strong, network, above, at_least}{Arguments written in
-the rule files.}
+\item{kind, within, strong, network, above, at_least, ferrallitic}{Arguments
+written in the rule files (\code{ferrallitic}: the X/36 reading of the
+textural B, v0.9.495 audit B2).}
 }
 \value{
 A \code{\link{DiagnosticResult}}.

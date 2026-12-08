@@ -8,7 +8,7 @@ andic_properties(
   pedon,
   min_alfe = 2,
   max_bd = 0.9,
-  min_p_retention = 70,
+  min_p_retention = 85,
   min_oc_proxy = 4,
   max_bd_proxy = 0.9
 )
@@ -22,8 +22,7 @@ path (default 2.0).}
 \item{max_bd}{Maximum bulk density g/cm^3 for the Al-Fe path
 (default 0.9).}
 
-\item{min_p_retention}{Minimum phosphate retention \% for the P
-path (default 70).}
+\item{min_p_retention}{Minimum phosphate retention \% (default 85).}
 
 \item{min_oc_proxy}{Minimum SOC \% for the v0.9.80 OC+BD proxy
 path (default 4.0). Only consulted when the proxy is
@@ -39,16 +38,12 @@ A \code{\link{DiagnosticResult}}.
 \description{
 Tests for the andic property complex -- volcanic-ash-derived
 allophanic / imogolitic / Al-humus material. Diagnostic of
-Andosols. Two alternative qualifying paths per WRB 2022 Ch 3.2:
-\enumerate{
-  \item \strong{Al-Fe oxalate + low BD}:
-        (Al_ox + 0.5*Fe_ox) >= \code{min_alfe} (default 2.0\%) AND
-        bulk_density <= \code{max_bd} (default 0.9 g/cm^3) on the
-        same layer.
-  \item \strong{Phosphate retention}: phosphate_retention_pct
-        >= \code{min_p_retention} (default 70\%).
-}
-Either path qualifies. The volcanic-glass criterion is the
+Andosols. WRB 2022 Ch 3.2.3 (p. 73), in the same layer:
+(Al_ox + 0.5*Fe_ox) >= \code{min_alfe} (default 2.0\%),
+bulk_density <= \code{max_bd} (default 0.9 g/cm^3) and
+phosphate_retention_pct >= \code{min_p_retention} (default 85\%).
+Since v0.9.495 the three are required together; phosphate retention
+alone (>= 70\%) no longer qualifies. The volcanic-glass criterion is the
 separate \code{\link{vitric_properties}} diagnostic; Andosols key
 on (andic OR vitric) at the RSG-gate level (\code{\link{andosol}}).
 }
@@ -57,9 +52,9 @@ on (andic OR vitric) at the RSG-gate level (\code{\link{andosol}}).
 The answer is read layer by layer and is \code{NA} when a value it
 needs is not recorded (until v0.9.312 an undecided profile returned
 \code{FALSE}); \code{evidence$layer_status} holds the answer per layer.
-A layer fails when Al_ox + 0.5*Fe_ox < \code{min_alfe} or the bulk
-density > \code{max_bd} is measured (phosphate retention, an optional
-path, can still pass it). Where bulk density is not measured,
+A layer fails when Al_ox + 0.5*Fe_ox < \code{min_alfe}, the bulk
+density > \code{max_bd} or the phosphate retention <
+\code{min_p_retention} is measured. Where bulk density is not measured,
 Al_ox + 0.5*Fe_ox >= \code{min_alfe} together with a pH in NaF
 (\code{ph_naf}) >= 9.5 in a carbonate-free layer passes, read from the
 field test of WRB 2022 Ch 3.2.3; this is a proxy, named in

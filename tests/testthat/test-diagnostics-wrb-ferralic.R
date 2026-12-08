@@ -56,7 +56,10 @@ test_that("ferralic respects custom thickness threshold", {
 test_that("texture predicate at the loamy sand / sandy loam boundary", {
   expect_true(soilKey:::is_sandy_loam_or_finer(70, 20, 10))   # silt+2*clay = 40
   expect_false(soilKey:::is_sandy_loam_or_finer(85, 10, 5))   # silt+2*clay = 20
-  expect_true(is.na(soilKey:::is_sandy_loam_or_finer(NA, 10, 5)))
+  # v0.9.494: the limit needs no sand, so a missing sand no longer
+  # leaves it undecided; a missing silt or clay still can.
+  expect_false(soilKey:::is_sandy_loam_or_finer(NA, 10, 5))
+  expect_true(is.na(soilKey:::is_sandy_loam_or_finer(NA, NA, 5)))
 })
 
 test_that("ferralic evidence includes the three v0.3.1 sub-tests", {

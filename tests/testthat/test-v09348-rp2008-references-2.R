@@ -22,6 +22,14 @@
   if (!is.null(des)) h$designation <- des
   a <- list(...)
   for (k in names(a)) h[[k]] <- rep_len(a[[k]], nrow(h))
+  # v0.9.495 (Hugo, 2026-12-08, audit decision 8, A-D8): the brunisol A
+  # must be biomacrostructured (p. 104), undecided when not recorded; an A
+  # written A in these fixtures is recorded biomacrostructured
+  if (rp && !"biogenic_aggregates_pct" %in% names(h) && "designation" %in% names(h)) {
+    ia <- trimws(sub("^[IVX]+ ?", "", h$designation)) %in% "A"
+    h$biogenic_aggregates_pct <- ifelse(ia, 60, NA_real_)
+    h$biogenic_aggregate_size <- ifelse(ia, "macro", NA_character_)
+  }
   base <- list(id = "t48", country = "CI", lat = 6.8, koppen_climate = "Aw")
   if (rp) base$designation_system <- "rp2008"
   PedonRecord$new(site = utils::modifyList(base, site),
@@ -337,7 +345,10 @@ test_that("the fersialsols: the FS, its iron and its carbonates; against the bru
   r <- .rp48_cl(ex("fersialsols_insatures"))
   expect_identical(.rp48_deg_of(r, "brunisols_dystriques"), character(0))
   # the same profile with an S: a brunisol, no fersialsol
-  r <- .rp48_cl(e(ex("fersialsols_insatures"), 2, designation = "S"))
+  # v0.9.495 (Hugo, 2026-12-08, audit decision 8, A-D8): a brunisol A is
+  # biomacrostructured (p. 104), now tested: recorded on the A
+  r <- .rp48_cl(e(e(ex("fersialsols_insatures"), 2, designation = "S"), 1, biogenic_aggregates_pct = 60,
+                  biogenic_aggregate_size = "macro"))
   expect_identical(r$name, "brunisol eutrique")
   expect_false(any(grepl("^fersialsols", r$candidates$code[r$candidates$degree != "fail"])))
   r <- .rp48_cl(ex("fersialsols_carbonates"))
@@ -430,7 +441,9 @@ test_that("the fluviosols: forbidden horizons, the hydromorphy (Q8) and the othe
   expect_identical(co$degree, "simple")
   expect_match(co$precedence, "fluviosols_brunifies first", fixed = TRUE)
   # against the brunisols and calcosols: the rapid key (5a before 11a and 12)
-  r <- .rp48_cl(ex("fluviosols_brunifies"))
+  # v0.9.495 (Hugo, 2026-12-08, audit decision 8, A-D8): the brunisol A is
+  # biomacrostructured (p. 104), now tested: recorded on the A
+  r <- .rp48_cl(e(ex("fluviosols_brunifies"), 1, biogenic_aggregates_pct = 60, biogenic_aggregate_size = "macro"))
   expect_identical(.rp48_deg_of(r, "brunisols_eutriques"), "simple")
   r <- .rp48_cl(e(ex("fluviosols_brunifies"), 1:3, designation = c("Aca", "Sca", "M"), caco3_pct = c(10, 15, 20)))
   expect_identical(r$name, "fluviosol brunifi\u00e9")
@@ -476,8 +489,9 @@ test_that("the grisols: the Aso of the chapter, [7c], before the chernosols and 
   q <- e(p, 1, designation = "LAh", bs_pct = 92)
   expect_identical(.rp48_cl(q)$name, "grisol \u00e9luvique")
   expect_identical(.rp48_cl(e(p, 1, bs_pct = 92, site = list(land_use = "cropland")))$name, "grisol \u00e9luvique")
-  # an LEh over the BTh under crops
-  expect_identical(.rp48_deg(.rp48_N(c("LEh", "BTh", "BT", "C"), c(0, 25, 70, 110), c(25, 70, 110, 150),
+  # an LEh over the BTh under crops (v0.9.495, Hugo, 2026-12-08, audit
+  # decision 8, A-D8: the BTh from 30 cm, p. 193; it was at 25)
+  expect_identical(.rp48_deg(.rp48_N(c("LEh", "BTh", "BT", "C"), c(0, 30, 70, 110), c(30, 70, 110, 150),
                                      clay_pct = c(18, 32, 30, 24), oc_pct = c(1.5, 0.9, 0.4, 0.2), bs_pct = c(80, 80, 85, 90),
                                      site = list(country = "RO", lat = 46.6, land_use = "cropland")),
                              "grisols_eluviques")$degree, "simple")
@@ -656,6 +670,10 @@ test_that("D2: a structureless surface layer is no Js; the fluviosols bruts on t
   d <- function(oc, st, gr = NA) .rp48_N(NULL, c(0, 30), c(30, 100), layer_origin = "fluvic", oc_pct = c(oc, 0.05),
                                 clay_pct = c(3, 2), sand_pct = c(85, 60), coarse_fragments_pct = c(10, 80),
                                 structure_type = c(st, "single grain"), structure_grade = c(gr, NA), rp = FALSE,
+                                # v0.9.495 (Hugo, 2026-12-08, audit C5, decision 14):
+                                # with no colour the G of a flooded alluvium is
+                                # undecided; the fixture records an oxidised colour
+                                munsell_hue_moist = "10YR", munsell_value_moist = 5, munsell_chroma_moist = 4,
                                 site = list(country = "FR", lat = 46, koppen_climate = "Cfb",
                                             valley_position = "minor bed", flood_frequency = "frequent"))
   for (oc in c(0.05, 0.3)) for (st in c("single grain", "massive")) {
@@ -675,6 +693,8 @@ test_that("D2: a structureless surface layer is no Js; the fluviosols bruts on t
   p <- .rp48_N(NULL, c(0, 10, 50), c(10, 50, 100), layer_origin = "fluvic", oc_pct = c(0.3, 0.2, 0.02),
                clay_pct = c(8, 6, NA), sand_pct = c(52, 64, NA), coarse_fragments_pct = c(0, 0, 85),
                structure_type = "single grain", rp = FALSE,
+               # v0.9.495 (Hugo, 2026-12-08, audit C5, decision 14): an oxidised colour recorded
+               munsell_hue_moist = "10YR", munsell_value_moist = 5, munsell_chroma_moist = 4,
                site = list(country = "FR", lat = 47, koppen_climate = "Cfb", valley_position = "minor bed",
                            flood_frequency = "frequent"))
   expect_identical(.rp_identify(p)$code, c("C", "C", "D"))

@@ -75,7 +75,9 @@
 #'   group where no subgroup is keyed yet), the order in
 #'   \code{rsg_or_order}, the classes of each level in \code{levels}, the key
 #'   trace, and \code{provisional_because} (classes before the assigned one
-#'   that could not be decided).
+#'   that could not be decided). Since 0.9.495 \code{missing_data} carries
+#'   an attribute \code{"by_class"}: for each undecided class
+#'   (\code{"<level>:<code>"}), the attributes its test names as missing.
 #' @references Manaaki Whenua - Landcare Research (2026). New Zealand Soil
 #'   Classification. 4th ed. \doi{10.7931/dl1-lrss-4-2026}.
 #' @seealso \code{\link{make_nzsc4_example}}, \code{\link{soilkey_systems}}.
@@ -100,6 +102,19 @@ classify_nzsc4 <- function(pedon, rules = NULL,
       "An overthickened A horizon (site$overthickened_a) with its base at 45 cm or more:",
       "the key was entered at Recent Soils, as the note to the Key to Soil Orders says."))
   }
+  # v0.9.495 (Hugo, 2026-12-08, audit C13): which attributes leave which
+  # class undecided. $missing_data lists every attribute the trace names
+  # (some read as absent when unrecorded); its attribute "by_class" gives,
+  # for each undecided class ("<level>:<code>"), the attributes its test
+  # names as missing.
+  by_class <- list()
+  for (lv in names(res$trace)) for (e in res$trace[[lv]]) {
+    if (is.list(e) && length(e$passed) == 1L && is.na(e$passed) && !is.null(e$code)) {
+      m <- e$missing %||% character(0)
+      by_class[[paste0(lv, ":", e$code)]] <- m[!grepl("^diagnostic_", m)]
+    }
+  }
+  attr(res$missing_data, "by_class") <- by_class
   if (inherits(pedon, "PedonRecord") &&
       all(is.na(pedon$horizons$designation %||% NA) | !nzchar(trimws(pedon$horizons$designation %||% "")))) {
     res$warnings <- c(res$warnings, paste(

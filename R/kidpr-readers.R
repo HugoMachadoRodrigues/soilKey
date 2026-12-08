@@ -96,8 +96,14 @@
   x$top <- if (n) suppressWarnings(as.numeric(h$top_cm)) else numeric(0)
   x$bot <- if (n) suppressWarnings(as.numeric(h$bottom_cm)) else numeric(0)
   x$thick <- ifelse(is.na(x$top) | is.na(x$bot), NA_real_, pmax(0, x$bot - x$top))
-  # depth order; layers with no top come last, in the input order
-  x$ord <- if (n) order(ifelse(is.na(x$top), Inf, x$top), seq_len(n)) else integer(0)
+  # depth order. v0.9.495 (Hugo, 2026-12-08, audit C1): a layer with no top
+  # depth no longer sorts last: it takes its place by its bottom, or with
+  # neither recorded stays after the layer before it in the input
+  x$ord <- if (n) {
+    key <- ifelse(is.na(x$top), x$bot - 1e-6, x$top)
+    for (k in seq_len(n)) if (is.na(key[k])) key[k] <- if (k == 1L) -Inf else key[k - 1L]
+    order(key, seq_len(n))
+  } else integer(0)
   x$rank <- match(seq_len(n), x$ord)
   x$des <- .kidpr_designations(if (n) h$designation else character(0), x$site)
   x$kidpr <- isTRUE(x$des$kidpr)
@@ -247,17 +253,23 @@
   if (is.na(value) || is.na(chroma)) NA else TRUE
 }
 
-# The gley colours (key 24, moist): the gley chart (N, and the hues GY, G,
-# BG, B, PB at chroma 1 or less, value 4-7) and the text's own set (2.5Y value
-# 5-6 chroma 3 or less; 7.5Y and 10Y value 5-6 chroma 1). "chart": the colour
-# suffices; "support": a 2.5Y at chroma 2-3 (or a gley hue at a higher
-# chroma), a G only with a massive or structureless structure or a recorded
-# redox sign (Hugo, 2026-11-02); FALSE: no gley colour.
+# The gley colours (key 24, moist): the text's own set (p. 54: 2.5Y value
+# 5-6 chroma 3 or less; 7.5Y and 10Y value 5-6 chroma 1; every GY and G at
+# value 5-6) and the gley chart for N, BG, B and PB (value 4-7, chroma 1 or
+# less). "chart": the colour suffices; "support": a 2.5Y at chroma 2-3 (or a
+# BG, B or PB at a higher chroma), a G only with a massive or structureless
+# structure or a recorded redox sign (Hugo, 2026-11-02); FALSE: no gley
+# colour.
 .kidpr_is_gley <- function(col) {
   f <- col$family; num <- col$number; v <- col$value; c <- col$chroma
   if (is.na(f) || is.na(v)) return(NA)
   if (f == "N") return(if (v >= 4 && v <= 7) "chart" else FALSE)
-  if (f %in% c("GY", "G", "BG", "B", "PB")) {
+  # v0.9.495 (Hugo, 2026-12-08, audit B6): the GY and G pages as p. 54
+  # prints them, every colour at value 5-6 (any chroma), none at another
+  # value; BG, B, PB and N keep the gley chart at value 4-7, chroma 1 or less
+  # (soilKey's reading, recorded in readings.yaml)
+  if (f %in% c("GY", "G")) return(if (v >= 5 && v <= 6) "chart" else FALSE)
+  if (f %in% c("BG", "B", "PB")) {
     if (!(v >= 4 && v <= 7)) return(FALSE)
     return(if (is.na(c)) NA else if (c <= 1) "chart" else "support")
   }
@@ -975,13 +987,26 @@
     }
     orig <- function(j) paste(.kidpr_txt(x, j, "layer_origin"), .kidpr_txt(x, j, "rock_origin"))
     strat <- function(j) { s <- .kidpr_txt(x, j, "stratification_pattern"); !is.na(s) && !grepl("^(none|no|absent)", s) }
-    rows <- integer(0)
+    # v0.9.495 (Hugo, 2026-12-08, audit B4): the layering itself is
+    # criterion 1 of key 8 (p. 14); layering recorded with no origin recorded
+    # (layer_origin, rock_origin) leaves the deposit undecided, an origin
+    # recorded that is no deposit rules it out
+    no_origin <- function(j) is.na(.kidpr_txt(x, j, "layer_origin")) && is.na(.kidpr_txt(x, j, "rock_origin"))
+    rows <- integer(0); unsure <- FALSE
     for (j in o) {
       if (isTRUE(.kidpr_org23(x, j)$passed) && !length(rows)) next
-      if (grepl(.KIDPR_DEPOSIT_ORIGIN, orig(j), perl = TRUE) && strat(j)) rows <- c(rows, j) else break
+      if (!strat(j)) break
+      if (grepl(.KIDPR_DEPOSIT_ORIGIN, orig(j), perl = TRUE)) rows <- c(rows, j)
+      else if (no_origin(j)) { rows <- c(rows, j); unsure <- TRUE }
+      else break
     }
     if (length(rows)) {
       th <- sum(x$thick[rows])
+      if (unsure)
+        return(list(rows = rows, thick = th, bottom = x$bot[rows[length(rows)]], passed = NA,
+                    missing = c("layer_origin", "rock_origin"),
+                    note = sprintf("%s cm of layered material at the surface, its origin not recorded: a deposit undecided (key 8, criterion 1)",
+                                   format(th))))
       return(list(rows = rows, thick = th, bottom = x$bot[rows[length(rows)]], passed = TRUE,
                   note = sprintf("%s cm of layered deposited material at the surface", format(th))))
     }

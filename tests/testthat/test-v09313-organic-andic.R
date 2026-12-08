@@ -109,7 +109,10 @@ test_that("Alox + 1/2 Feox >= 2 with pH NaF >= 9.5 is andic where bulk density i
   p <- function(naf, bd = NA_real_, caco3 = NA_real_)
     .v09313_pedon(top_cm = c(0, 40), bottom_cm = c(40, 100), designation = c("Ah", "Bw"),
                   al_ox_pct = c(2.5, 2.2), fe_ox_pct = c(1.0, 0.8), ph_naf = c(naf, naf),
-                  bulk_density_g_cm3 = c(bd, bd), caco3_pct = c(caco3, caco3))
+                  bulk_density_g_cm3 = c(bd, bd), caco3_pct = c(caco3, caco3),
+                  # v0.9.495 (Hugo, 2026-12-08): the P retention of 85 % is
+                  # required with the other two criteria (WRB 2022)
+                  phosphate_retention_pct = c(90, 90))
   a <- andic_properties(p(10.2))
   expect_true(isTRUE(a$passed))
   expect_identical(a$layers, 1:2)
@@ -122,7 +125,8 @@ test_that("Alox + 1/2 Feox >= 2 with pH NaF >= 9.5 is andic where bulk density i
   expect_true(isTRUE(andic_properties(p(10.2, bd = 0.8))$passed))
   expect_true(is.na(andic_properties(p(10.2, caco3 = 5))$passed))     # the test needs carbonate-free soil
   # the USDA andic soil properties do not read it
-  expect_false(isTRUE(soilKey:::andic_soil_properties_usda(p(10.2))$passed))
+  p0 <- p(10.2); p0$horizons$phosphate_retention_pct <- NA_real_
+  expect_false(isTRUE(soilKey:::andic_soil_properties_usda(p0)$passed))
 })
 
 test_that("ph_naf is a registered horizon attribute and the ISIS reader reads phnf", {
@@ -146,7 +150,9 @@ test_that("ph_naf is a registered horizon attribute and the ISIS reader reads ph
   .v09313_pedon(top_cm = top, bottom_cm = bottom, designation = desig,
                 al_ox_pct = ifelse(andic, 2.5, 0.3), fe_ox_pct = ifelse(andic, 1, 0.4),
                 bulk_density_g_cm3 = ifelse(andic, 0.7, 1.3), clay_pct = 20, silt_pct = 40,
-                sand_pct = 40, oc_pct = ifelse(andic, 5, 1), volcanic_glass_pct = 0, ...)
+                sand_pct = 40, oc_pct = ifelse(andic, 5, 1), volcanic_glass_pct = 0,
+                # v0.9.495: the P retention is required with the other criteria
+                phosphate_retention_pct = ifelse(andic, 90, 20), ...)
 }
 
 test_that("Andosols item 1a adds up every andic layer within 100 cm", {
@@ -168,6 +174,7 @@ test_that("Andosols item 1a adds up every andic layer within 100 cm", {
   # an undecided layer that could make the 30 cm leaves the gate undecided
   u <- .v09313_andic(c(0, 20), c(20, 80), c("Ah", "Bw"), c(TRUE, FALSE))
   u$horizons$al_ox_pct[2] <- NA; u$horizons$bulk_density_g_cm3[2] <- NA
+  u$horizons$phosphate_retention_pct[2] <- NA
   expect_true(is.na(andosol(u)$passed))
 })
 
@@ -198,6 +205,7 @@ test_that("an argic horizon of andic layers with no clay films does not exclude 
                      silt_pct = c(45, 35, 45), sand_pct = c(40, 30, 40),
                      al_ox_pct = c(2.5, 2.6, 0.5), fe_ox_pct = c(1, 1, 0.5),
                      bulk_density_g_cm3 = c(0.7, 0.8, 1.3), oc_pct = c(6, 2, 0.5),
+                     phosphate_retention_pct = c(90, 90, 20),  # v0.9.495
                      clay_films_amount = c("none", "none", "none"))
   expect_true(isTRUE(argic(p)$passed))
   a <- andosol(p)

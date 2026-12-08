@@ -40,7 +40,7 @@
 #' stops above 1500 mm leaves the longer forms undecided, so the shorter
 #' one is provisional. When no form passes and some are undecided, the
 #' name lists them in the order of the key, provisional (\code{"[Undecided
-#' in the South African soil classification (1991): Inanda ([Ia]), Arcadia
+#' in the South African soil classification (1991): Inanda (Ia), Arcadia
 #' (Ar), or not classified]"}, v0.9.402). The 500 mm rules of the form pages are tested too
 #' (Valsrivier, Sepane, Swartland, the podzol forms; Witbank, Dundee,
 #' Namib over a buried soil). A sequence no form has gives no form, with
@@ -130,6 +130,10 @@ classify_za1991 <- function(pedon, rules = NULL, on_missing = c("warn", "silent"
     res$provisional_because <- unique(c(res$provisional_because, "forms:Lc"))
     notes <- c(notes, paste("Lichtenburg is named by van Huyssteen (2020) but is not in the AGIS key of 1991",
                             "(Hugo's decision Q1): provisional, with no family."))
+    # v0.9.495 (Hugo, 2026-12-08, audit C8; decision 9): a provisional form
+    # outside the 1991 key has evidence grade C at most (undecided families
+    # keep the grade of their form)
+    if (isTRUE(res$evidence_grade %in% c("A", "B"))) res$evidence_grade <- "C"
   }
   if (is.na(form)) {
     und <- any(startsWith(res$provisional_because %||% character(0), "forms:"))
@@ -146,6 +150,20 @@ classify_za1991 <- function(pedon, rules = NULL, on_missing = c("warn", "silent"
       q$za_nearest <- nr
       notes <- c(notes, sprintf("No form of 1991 has the sequence %s (Q2); the nearest: %s.", seq_txt,
                                 paste(sprintf("%s (%s, %s)", nr$name, nr$code, nr$sequence), collapse = ", ")))
+      # v0.9.495 (Hugo, 2026-12-08, audit A7, C9): a profile no form takes
+      # is named so, with its nearest forms, not left with the name NA
+      res$name <- sprintf("[Not classified in the South African soil classification (1991): no form has the sequence %s; nearest %s]",
+                          seq_txt, paste(sprintf("%s (%s)", nr$name, nr$code), collapse = ", "))
+    } else if (isTRUE(grepl(", or not classified]$", res$name)) && isTRUE(.za_always_a_form(view))) {
+      # v0.9.495 (Hugo, 2026-12-08, audit A3): "or not classified" only
+      # when some completion of the undecided layers gives no form (reading
+      # of 0.9.402); when every completion gives one, the name lists the
+      # candidates only. The sequences are read; the 500 mm tests of the
+      # form pages are not (they choose between forms of one sequence).
+      cand <- sub(", or not classified]$", "", sub("^\\[Undecided in the [^:]*: ", "", res$name))
+      cand <- sub(", ([^,]*)$", " or \\1", cand)
+      res$name <- sprintf("[Undecided in the South African soil classification (1991): %s]", cand)
+      notes <- c(notes, "Every completion of the undecided layers gives a form of 1991: one of the candidates holds (A3).")
     }
   }
   tg <- unique(c(view$tags, unlist(fr$tags)))
@@ -167,4 +185,31 @@ classify_za1991 <- function(pedon, rules = NULL, on_missing = c("warn", "silent"
   }
   if (length(notes)) res$warnings <- c(res$warnings, notes)
   res
+}
+
+#' Does every completion of the undecided horizons of a view give a form of
+#' the key (v0.9.495, audit A3)? TRUE when each completion matches some form
+#' (its match TRUE, or NA for a description that stops above 1500 mm),
+#' FALSE when one matches none, NA when there are too many completions to
+#' enumerate. The 500 mm tests of the form pages are not read.
+#' @noRd
+.za_always_a_form <- function(view, max_completions = 500L) {
+  el <- view$elements
+  if (!length(el)) return(FALSE)
+  all_codes <- c(.za_tokens(), "")
+  opts <- lapply(el, function(e) if (length(e$codes)) e$codes else all_codes)
+  if (prod(lengths(opts)) > max_completions) return(NA)
+  fs <- .za_forms()
+  ix <- rep(1L, length(opts))
+  repeat {
+    v <- view
+    v$elements <- lapply(seq_along(el), function(k) { e <- el[[k]]; e$codes <- opts[[k]][ix[k]]; e })
+    hit <- FALSE
+    for (f in fs) if (!isFALSE(.za_match_form(v, f)$passed)) { hit <- TRUE; break }
+    if (!hit) return(FALSE)
+    k <- length(ix)
+    while (k > 0L) { if (ix[k] < length(opts[[k]])) { ix[k] <- ix[k] + 1L; break }; ix[k] <- 1L; k <- k - 1L }
+    if (k == 0L) break
+  }
+  TRUE
 }

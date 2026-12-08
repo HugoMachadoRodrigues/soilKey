@@ -267,89 +267,13 @@ folistic_epipedon_usda <- function(pedon,
 umbric_epipedon_usda <- function(pedon,
                                     max_bs     = 50,
                                     min_oc_pct = 0.6) {
-  h <- pedon$horizons
-  if (nrow(h) == 0L) {
-    return(DiagnosticResult$new(
-      name = "umbric_epipedon_usda", passed = FALSE, layers = integer(0),
-      evidence = list(reason = "empty horizons"),
-      missing = character(0),
-      reference = "Soil Survey Staff (2022), KST 13ed, Ch. 3, pp 18-20"
-    ))
-  }
-  ms_top <- .mineral_soil_surface_cm(h)
-  if (is.na(ms_top)) ms_top <- 0
-  cand <- which(!is.na(h$designation) & grepl("^A", h$designation) &
-                  !is.na(h$top_cm) & h$top_cm <= ms_top + 5)
-  if (length(cand) == 0L) {
-    return(DiagnosticResult$new(
-      name = "umbric_epipedon_usda", passed = FALSE, layers = integer(0),
-      evidence = list(reason = "no surface A horizon"),
-      missing = "designation",
-      reference = "Soil Survey Staff (2022), KST 13ed, Ch. 3"
-    ))
-  }
-  tests <- list()
-  tests$color          <- test_mollic_color(h, candidate_layers = cand)
-  tests$organic_carbon <- test_mollic_organic_carbon(h,
-                                                         min_pct = min_oc_pct,
-                                                         candidate_layers = cand)
-  # BS test inverted: pass when bs_pct < max_bs in some part.
-  bs_layers <- integer(0); bs_missing <- character(0); bs_undecided <- integer(0)
-  for (i in cand) {
-    bs <- h$bs_pct[i]
-    if (is.na(bs)) {
-      bs_missing <- c(bs_missing, "bs_pct"); bs_undecided <- c(bs_undecided, i)
-      next
-    }
-    if (bs < max_bs) bs_layers <- c(bs_layers, i)
-  }
-  bs_passed <- if (length(bs_layers) > 0L) TRUE
-               else if (length(cand) == length(bs_missing) &&
-                          length(bs_missing) > 0L) NA
-               else FALSE
-  tests$base_saturation_low <- list(
-    passed = bs_passed, layers = bs_layers, missing = unique(bs_missing),
-    undecided = bs_undecided
-  )
-
-  passing_so_far <- intersect(intersect(tests$color$layers,
-                                            tests$organic_carbon$layers),
-                                  bs_layers)
-  thk_threshold <- 18
-  if (length(passing_so_far) > 0L) {
-    sample_i <- passing_so_far[1]
-    sandy <- isTRUE(.is_finer_than_loamy_fine_sand(h$clay_pct[sample_i],
-                                                       h$silt_pct[sample_i],
-                                                       h$sand_pct[sample_i])) == FALSE
-    if (sandy) thk_threshold <- 25
-  }
-  # v0.9.486: layers left undecided by the colour, the OC or the BS count
-  # towards the thickness as possible ones, and the epipedon is undecided
-  # (it used to be absent) when only they make it.
-  possible_so_far <- Reduce(intersect, list(.subtest_possible(tests$color),
-                                            .subtest_possible(tests$organic_carbon),
-                                            sort(unique(c(bs_layers, bs_undecided)))))
-  tests$thickness <- .test_minimum_thickness_3v(h, min_cm = thk_threshold,
-    strict = passing_so_far, possible = possible_so_far, adjoining = FALSE,
-    missing = unique(c(tests$color$missing, tests$organic_carbon$missing, bs_missing)))
-  tests$structure <- test_mollic_structure(h, candidate_layers = cand)
-
-  parts <- list(tests$thickness$passed, tests$structure$passed)
-  passed <- if (any(vapply(parts, isFALSE, logical(1)))) FALSE
-            else if (all(vapply(parts, isTRUE, logical(1)))) TRUE
-            else NA
-  DiagnosticResult$new(
-    name = "umbric_epipedon_usda", passed = passed,
-    layers = if (isTRUE(passed)) tests$thickness$layers else integer(0),
-    evidence = c(tests, list(thickness_threshold_cm = thk_threshold,
-                                  candidate_layers = cand)),
-    missing = unique(c(tests$color$missing %||% character(0),
-                          tests$organic_carbon$missing %||% character(0),
-                          tests$base_saturation_low$missing %||% character(0),
-                          tests$thickness$missing %||% character(0),
-                          tests$structure$missing %||% character(0))),
-    reference = "Soil Survey Staff (2022), KST 13ed, Ch. 3, pp 18-20"
-  )
+  # v0.9.495 (Hugo, 2026-12-08): read with the mollic epipedon's code (see
+  # .mollic_epipedon_usda_uncached()): a dry value not recorded is no longer
+  # read as the moist value + 1 throughout, no colour is inferred from the
+  # organic carbon, and 10 cm suffice directly above a contact (item 7b).
+  .memo(pedon, "umbric_epipedon_usda", list(max_bs, min_oc_pct),
+        .mollic_epipedon_usda_uncached(pedon, min_bs = max_bs,
+                                       min_oc_pct = min_oc_pct, umbric = TRUE))
 }
 
 

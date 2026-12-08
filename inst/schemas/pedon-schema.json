@@ -554,6 +554,9 @@
           "weathered_fragments_pct": {
             "type": ["number", "null"]
           },
+          "coarse_fragments_noted": {
+            "type": ["string", "null"]
+          },
           "soluble_salts_pct": {
             "type": ["number", "null"]
           },

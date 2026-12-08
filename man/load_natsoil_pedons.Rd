@@ -94,7 +94,8 @@ them); the amount is NA when no segregation is recorded, and NaN when the
 recorded classes leave it on either side of 20 \% (50 \% for halite),
 which the key reads as undecided. Abundance classes of several
 records are added as ranges (each class strictly between its limits).
-Laboratory EC of a 1:5 extract gives \code{ec_1to5_dS_m}; the soil
+Laboratory EC of a 1:5 extract gives \code{ec_1to5_dS_m}, and since
+0.9.495 total gypsum (method 11A1) \code{caso4_pct}; the soil
 strength gives \code{strength_dry} or \code{strength_moist} by the moisture
 of its record; the size class of the first structure gives
 \code{ped_size_max_mm}. Since 0.9.292, for the families: \code{gravel_pct}

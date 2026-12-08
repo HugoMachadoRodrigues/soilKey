@@ -330,7 +330,11 @@ test_that("agric horizon and its phos-agric kind; evidence 5-10 cm", {
   expect_true(is.na(.cg(mk(mm = NA), "agric_horizon")$full[2]))
   # phos-agric: Olsen P 18 or more and twice the layer below
   p <- mk(pct = 0, mm = 0, p = c(60, 40, 10))
+  # v0.9.495 (audit B4): item 5 is read only through the phos-agric horizon
+  # (the Fimi-Orthic Anthrosols), not by the agric horizon itself
   g <- .cg(p, "agric_horizon")
+  expect_false(g$full[2])
+  g <- .cg(p, "phos_agric_horizon")
   expect_true(g$full[2]); expect_equal(g$r$kind[2], "phos-agric")
   expect_true(.cres(p, "phos_agric_horizon_cst")$passed)
   expect_false(.cres(mk(), "phos_agric_horizon_cst")$passed)
@@ -410,9 +414,14 @@ test_that("glossic horizon and its evidence (Table 3.1 widths)", {
                    tongue_width_mm = c(NA, w)))
   }
   expect_equal(.cg(mk(), "glossic_horizon")$full, c(FALSE, TRUE))
+  # v0.9.495 (audit B7; Table 3.1, p. 30): the evidence is narrow tonguing,
+  # under 15 % and narrower than the glossic width: 30 % at 8 mm and 10 % at
+  # 12 mm (clay loam, 10 mm) are neither
   g <- .cg(mk(w = 8), "glossic_horizon")
-  expect_equal(c(g$full[2], g$evid[2]), c(FALSE, TRUE))
+  expect_equal(c(g$full[2], g$evid[2]), c(FALSE, FALSE))
   g <- .cg(mk(vol = 10), "glossic_horizon")
+  expect_equal(c(g$full[2], g$evid[2]), c(FALSE, FALSE))
+  g <- .cg(mk(vol = 10, w = 6), "glossic_horizon")
   expect_equal(c(g$full[2], g$evid[2]), c(FALSE, TRUE))
   expect_false(.cg(mk(w = 1.5, vol = 10), "glossic_horizon")$evid[2])
   # clayey: 5 mm is enough
@@ -620,7 +629,8 @@ test_that("alkalic horizon: ESP 30 and pH 9.0 (the WRB natric takes ESP 15)", {
   expect_false(.cg(mk(esp = 4.9, esp_c = 4), "alkalic_horizon")$evid[2])        # no ESP 5 within 40 cm
   expect_false(.cg(mk(esp = 10, st = "blocky"), "alkalic_horizon")$evid[2])     # no alkalic structure
   expect_true(.cg(mk(esp = 4.9), "alkalic_horizon")$evid[2])                   # ESP 20 within 40 cm
-  expect_false(.cg(mk(esp = 10, st = NA), "alkalic_horizon")$evid[2])          # structure not recorded: absent
+  # v0.9.495 (audit B8, C2, decision 8): structure not recorded is undecided
+  expect_true(is.na(.cg(mk(esp = 10, st = NA), "alkalic_horizon")$evid[2]))
   expect_true(is.na(.cg(mk(esp = NA, esp_c = NA), "alkalic_horizon")$evid[2])) # ESP not measured: undecided
   expect_false(.cg(mk(esp = NA, esp_c = NA, st = "blocky"), "alkalic_horizon")$evid[2])
   # pH 8.9: not alkalic

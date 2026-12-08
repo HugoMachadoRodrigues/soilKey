@@ -173,12 +173,19 @@ test_that("glejes: 25 cm with the groundwater gley pattern and reductive conditi
   a <- .hm_mod("anthropogenic", list(designation = c("Au", "2Cu", "3Cr"), top_cm = c(0, 30, 70), bottom_cm = c(30, 70, 130),
                                      munsell_hue_moist = c("10YR", "10YR", "5Y"), munsell_chroma_moist = c(2, 3, 1)))
   expect_identical(.hm_name(a), "K\u00f6z\u00e9pm\u00e9lyen glejes Antropog\u00e9n talaj")
-  # within 100 cm of the mineral soil surface, under a litter layer
+  # within 100 cm of the mineral soil surface, under a litter layer;
+  # v0.9.495 (Hugo, 2026-12-08, audit B6, decision 11): only the part within that window
+  # counts, so a Cr from 105 cm (5 cm within 110) fails and one from 85 cm
+  # (25 cm) passes
   q <- .hm_mod("steppe", list(designation = c("O", "A", "Bk", "Cr"), top_cm = c(0, 10, 60, 105), bottom_cm = c(10, 60, 105, 140),
                               oc_pct = c(30, 2, 0.5, 0.3), munsell_hue_moist = c("10YR", "10YR", "10YR", "5Y"),
                               munsell_chroma_moist = c(2, 2, 3, 1)))
+  expect_false(.hm_p("glejes", q)$passed)
+  q <- .hm_mod("steppe", list(designation = c("O", "A", "Bk", "Cr"), top_cm = c(0, 10, 60, 85), bottom_cm = c(10, 60, 85, 140),
+                              oc_pct = c(30, 2, 0.5, 0.3), munsell_hue_moist = c("10YR", "10YR", "10YR", "5Y"),
+                              munsell_chroma_moist = c(2, 2, 3, 1)))
   r <- .hm_p("glejes", q)
-  expect_true(r$passed); expect_equal(r$top, 105)
+  expect_true(r$passed); expect_equal(r$top, 85)
 })
 
 # a clay-illuvial soil with a stagnic colour pattern in the E and the Bt,
@@ -226,11 +233,12 @@ test_that("pangovizes: reductive conditions and the stagnic pattern in 25 % of t
   # no mottles recorded: no pattern
   expect_false(.hm_p("pangovizes", make_hscs2024_example("clay_illuvial"))$passed)
   # a g suffix shows the reductive conditions of pangovizes (Hugo, 2026-10-30),
-  # not those of glejes
+  # not those of glejes; v0.9.495 (Hugo, 2026-12-08, audit A5, decision 5): nor are the
+  # mottles of a g row the groundwater pattern, so glejes fails
   q <- .hm_stagnic(childs_test = NA_character_, designation = c("A", "Eg", "Btg", "C"))
   r <- .hm_p("pangovizes", q)
   expect_true(r$passed); expect_equal(r$top, 20)
-  expect_true(is.na(.hm_p("glejes", q)$passed))
+  expect_false(.hm_p("glejes", q)$passed)
   q <- .hm_mod("clay_illuvial", list(designation = c("A", "E", "Btg", "C")))
   expect_true(.hm_p("pangovizes", q)$passed)
 })

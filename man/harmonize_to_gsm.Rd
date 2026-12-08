@@ -7,7 +7,7 @@
 harmonize_to_gsm(
   pedons,
   attributes = c("clay_pct", "silt_pct", "sand_pct", "ph_h2o", "oc_pct", "cec_cmol",
-    "base_saturation_pct", "munsell_value_moist", "munsell_chroma_moist",
+    "bs_pct", "munsell_value_moist", "munsell_chroma_moist",
     "redoximorphic_features_pct"),
   depths = GSM_DEPTHS,
   lam = 0.1,

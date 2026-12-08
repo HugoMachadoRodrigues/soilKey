@@ -360,10 +360,32 @@ classify_usda <- function(pedon,
     else if (on_missing == "error") rlang::abort(msg)
   }
 
+  # v0.9.495 (Hugo, 2026-12-08): orders undecided before the one the key
+  # reached keep the name the key reaches (it holds only if they all fail),
+  # with the grade C at most; the undecided orders are listed in
+  # $provisional_because, printed as "Provisional", and in a warning. A rule
+  # that stopped the name at the order level was measured first and left 824
+  # of 974 ISIS profiles without an order (Andisols, Aridisols and Spodosols
+  # undecided for lack of oxalate data, moisture regime or spodic tests), so
+  # Hugo chose to keep the name.
+  rsg_name <- order$name
+  ord_und <- und$by_level$orders %||% character(0)
+  if (!is.null(order) && length(ord_und)) {
+    nm_und <- vapply(ord_und, function(k) {
+      e <- Filter(function(x) is.list(x) && identical(x$code, k), key_result$trace)
+      as.character(if (length(e)) e[[1]]$name %||% k else k)
+    }, "")
+    if (!is.na(grade) && grade %in% c("A", "B")) grade <- "C"
+    warnings <- c(warnings, sprintf(paste0(
+      "Order provisional: %s undecided before %s; the name holds only if ",
+      "they all fail."), paste(nm_und, collapse = ", "), order$name))
+  }
+
   ClassificationResult$new(
     system         = "USDA Soil Taxonomy",
     name           = display_name,
-    rsg_or_order   = order$name,
+    rsg_or_order   = rsg_name,
+    provisional_because = und$before_assigned,
     qualifiers     = list(),
     trace          = trace_combined,
     ambiguities    = ambiguities,

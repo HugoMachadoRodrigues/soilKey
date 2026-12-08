@@ -17,10 +17,42 @@
 .HSCS_REF <- "Micheli et al. (2024). A diagnosztikus szemleletu hazai talajosztalyozasi rendszer, masodik kozelites."
 
 .hscs_result <- function(name, passed, layers = integer(0), evidence = list(),
-                         missing = character(0), where = "") {
+                         missing = character(0), where = "", x = NULL) {
+  # v0.9.495 (Hugo, 2026-12-08, audit C5): `missing` names what is not
+  # recorded and would decide the test: none when it is decided; else only
+  # the attributes some row lacks (.hscs_unrecorded())
+  missing <- if (!is.na(passed[1L])) character(0) else .hscs_unrecorded(x, missing)
   DiagnosticResult$new(name = name, passed = passed, layers = as.integer(layers),
                        evidence = evidence, missing = unique(missing),
                        reference = sprintf("%s %s", .HSCS_REF, where), notes = NA_character_)
+}
+
+# v0.9.495 (Hugo, 2026-12-08, audit C5): of the attributes `attrs` that
+# would decide an undecided test, those not recorded: a horizon attribute
+# that some row of soil material (not an R) lacks, or that the profile does
+# not have; a site attribute ("site$name") the site does not record. When
+# every one is recorded, what leaves the test undecided is the part of the
+# soil the description does not reach (or a gap in it): "bottom_cm". With no
+# profile (x NULL) the list is kept as given.
+.hscs_unrecorded <- function(x, attrs) {
+  attrs <- unique(as.character(attrs))
+  if (is.null(x) || !length(attrs)) return(attrs)
+  h <- x$h
+  soil <- !x$rock
+  keep <- vapply(attrs, function(a) {
+    if (startsWith(a, "site$")) {
+      v <- x$site[[sub("^site\\$", "", a)]]
+      return(is.null(v) || !length(v) || all(is.na(v)))
+    }
+    v <- h[[a]]
+    if (is.null(v)) return(TRUE)
+    v <- v[soil]
+    if (!length(v)) return(FALSE)
+    miss <- is.na(v) | (is.character(v) & !nzchar(trimws(ifelse(is.na(v), "", v))))
+    any(miss)
+  }, NA)
+  out <- attrs[keep]
+  if (!length(out)) "bottom_cm" else out
 }
 
 .hscs_txt <- function(v, n) {
@@ -100,13 +132,28 @@
 .hscs_horizons <- function(pedon) {
   h <- as.data.frame(pedon$horizons, stringsAsFactors = FALSE)
   n <- nrow(h)
-  des <- .hscs_designations(h$designation %||% rep(NA_character_, n))
+  # v0.9.495 (Hugo, 2026-12-08, audit C1, decision 13): the designations are
+  # read in the notation the site declares
+  des <- .hscs_designations(h$designation %||% rep(NA_character_, n),
+                            .hscs_notation(pedon$site %||% list()))
   role <- des$role
   top <- h$top_cm; bot <- h$bottom_cm
   ord <- order(top, na.last = NA)
   thick <- ifelse(is.na(top) | is.na(bot), NA_real_, pmax(0, bot - top))
   oc <- h$oc_pct
   rock <- role %in% "R"
+  # v0.9.495 (Hugo, 2026-12-08, audit C4, decision 12): a row with no
+  # designation and no recorded soil property may be rock (`rock3` NA); the
+  # rocky types read it so. Elsewhere such a row is read as before.
+  meta <- c("top_cm", "bottom_cm", "designation", "horizon_id", "id", "profile_id", "horizon_name")
+  rec_prop <- rep(FALSE, n)
+  for (k in setdiff(names(h), meta)) {
+    v <- h[[k]]
+    if (is.list(v)) next
+    rec_prop <- rec_prop | (!is.na(v) & (if (is.character(v)) nzchar(trimws(v)) else TRUE))
+  }
+  undesig <- is.na(role)
+  rock3 <- ifelse(rock, TRUE, ifelse(undesig & !rec_prop, NA, FALSE))
   # a recorded mineral texture or particle size shows mineral material
   ft <- .hscs_txt(h$field_texture, n)
   min_ev <- (!is.na(ft) & !grepl("peat|t\u0151zeg|tozeg", ft)) | !is.na(h$clay_pct) | !is.na(h$sand_pct)
@@ -138,7 +185,7 @@
   # site land use naming cropland
   at_top <- !is.na(top) & ((!is.na(surface) & abs(top - surface) <= 0.5) | (!is.na(ms) & abs(top - ms) <= 0.5))
   list(h = h, n = n, des = des, role = role, ord = ord, thick = thick,
-       organic = organic, rock = rock,
+       organic = organic, rock = rock, rock3 = rock3,
        # soil material, not rock: `mineral` for indexing (a row of unknown
        # material counts), `mineral3` three-valued
        mineral = !(organic %in% TRUE) & !rock,
@@ -176,7 +223,11 @@
 # thickness. A gap in the description ends a sure run, but what the gap holds
 # is unknown, so a possible run goes on through it (or starts in it); below a
 # description that does not end on rock the soil may go on likewise.
-.hscs_run <- function(x, ok, top_max = Inf, min_th = 0, below_open = TRUE) {
+.hscs_run <- function(x, ok, top_max = Inf, min_th = 0, below_open = TRUE, clip = FALSE) {
+  if (clip && is.finite(top_max)) {
+    cx <- .hscs_clip(x, top_max, ok, below_open = below_open)
+    x <- cx$x; ok <- cx$ok
+  }
   h <- x$h; r <- x$ord
   s_top <- NA; s_th <- 0; p_top <- NA; p_th <- 0; prev <- NA
   sure <- FALSE; poss <- FALSE
@@ -203,6 +254,31 @@
     p_th <- Inf; chk()
   }
   if (sure) TRUE else if (!poss) FALSE else NA
+}
+
+# v0.9.495 (Hugo, 2026-12-08, audit B6, decision 11): "within X cm, at
+# least Y cm thick" counts only the part of the layer above X. The profile
+# cut at `zb` for the runs: rows that begin at zb or below are left out, the
+# bottoms are capped at zb, and the part of the window below a description
+# that ends above zb (not on rock) is one row of unknown content (`ok` NA;
+# FALSE for a feature recorded when met, `below_open` FALSE). `some` is cut
+# alike. The cut profile has nothing below zb (ends_on_rock TRUE).
+.hscs_clip <- function(x, zb, ok, some = NULL, below_open = TRUE) {
+  h <- x$h
+  keep <- x$ord[!is.na(h$top_cm[x$ord]) & h$top_cm[x$ord] < zb - 0.25]
+  top <- h$top_cm[keep]; bot <- pmin(h$bottom_cm[keep], zb)
+  okk <- ok[keep]; sm <- if (is.null(some)) NULL else some[keep]
+  nk <- length(keep)
+  if (nk && !x$ends_on_rock && !is.na(bot[nk]) && bot[nk] < zb - 0.25) {
+    top <- c(top, bot[nk]); bot <- c(bot, zb)
+    okk <- c(okk, if (below_open) NA else FALSE)
+    if (!is.null(sm)) sm <- c(sm, if (below_open) NA else FALSE)
+  }
+  m <- length(top)
+  list(x = list(h = data.frame(top_cm = top, bottom_cm = bot), n = m, ord = seq_len(m),
+                thick = ifelse(is.na(bot), NA_real_, pmax(0, bot - top)), ends_on_rock = TRUE,
+                last = if (m) m else NA_integer_),
+       ok = okk, some = sm)
 }
 
 # Every part of the window [zt, zb] holds `ok`: FALSE when a row in it fails,
@@ -301,11 +377,15 @@
 # reduced colours (the matrix colour stands for the 90 % of the text), or
 # red mottling on 5 % or more, or an l or r suffix. Mottles not recorded
 # read as none.
+# v0.9.495 (Hugo, 2026-12-08, audit A5): the mottles of a g row (stagnic,
+# perched water; without l or r) are the perched pattern of p. 27 and do not
+# count; its reduced colours still do.
 .hscs_gw_gley_rows <- function(x) {
   h <- x$h
   red <- .hscs_reduced_colour(x)
   mot <- h$redoximorphic_features_pct
-  mott <- ifelse(is.na(mot), FALSE, mot >= 5)
+  perched <- x$des$g & !x$des$l & !x$des$r
+  mott <- ifelse(is.na(mot), FALSE, mot >= 5) & !perched
   ifelse(x$des$l | x$des$r | mott, TRUE, red)
 }
 
@@ -356,25 +436,27 @@
 }
 
 # Dark colour of the humic horizon: moist value and chroma 3 or less, and
-# (when recorded) dry value and chroma 5 or less.
+# dry value and chroma 5 or less (p. 24).
+# v0.9.495 (Hugo, 2026-12-08, audit A7): a dry colour not recorded is
+# undecided, as any colour not recorded (it no longer passes).
 .hscs_dark_rows <- function(x) {
   h <- x$h
   mv <- h$munsell_value_moist; mc <- h$munsell_chroma_moist
   dv <- h$munsell_value_dry; dc <- h$munsell_chroma_dry
   moist <- ifelse(is.na(mv) | is.na(mc), NA, mv <= 3 & mc <= 3)
-  dry <- ifelse(is.na(dv) & is.na(dc), TRUE,
-         ifelse(!is.na(dv) & dv > 5 | !is.na(dc) & dc > 5, FALSE, ifelse(is.na(dv) | is.na(dc), NA, TRUE)))
+  dry <- ifelse(!is.na(dv) & dv > 5 | !is.na(dc) & dc > 5, FALSE, ifelse(is.na(dv) | is.na(dc), NA, TRUE))
   .and3v(moist, dry)
 }
 
 # Rows of the humic horizon (humuszos talajszint) with organic carbon of
 # `oc_min` % or more: favourable structure, dark, base saturation 50 % or
-# more (`bs`: TRUE; FALSE for the umbric horizon, below 50 %).
+# more (`bs`: TRUE; FALSE for the umbric horizon, below 50 %; NA for
+# either, the humic or umbric horizon: v0.9.495, Hugo, 2026-12-08, audit B2).
 .hscs_humic_rows <- function(x, oc_min = 0.6, bs = TRUE) {
   oc <- x$h$oc_pct
   ocok <- ifelse(is.na(oc), NA, oc >= oc_min)
   bsr <- .hscs_bs50_rows(x)
-  bsok <- if (isTRUE(bs)) bsr else !bsr
+  bsok <- if (is.na(bs)) rep(TRUE, x$n) else if (isTRUE(bs)) bsr else !bsr
   .and3v(.and3v(.and3v(.and3v(.hscs_favourable_structure(x), .hscs_dark_rows(x)), ocok), bsok), x$mineral3)
 }
 
@@ -384,6 +466,32 @@
 .hscs_humic_horizon <- function(x, ok) {
   if (is.na(x$ms)) return(NA)
   .hscs_run(x, ok, top_max = x$ms + 0.5, min_th = 20)
+}
+
+# v0.9.495 (Hugo, 2026-12-08, audit B5): the rows of the surface humic or
+# umbric horizon (8.1, p. 24: a surface horizon): the run of humic rows (any
+# base saturation) from the mineral soil surface, 20 cm or more thick. TRUE
+# for the rows of a sure run, NA for the rows of a run that may be one,
+# FALSE otherwise.
+.hscs_surface_humic_rows <- function(x) {
+  out <- rep(FALSE, x$n)
+  if (is.na(x$ms)) return(out)
+  hum <- .hscs_humic_rows(x, bs = NA)
+  h <- x$h
+  r <- x$ord[!is.na(h$top_cm[x$ord]) & h$top_cm[x$ord] >= x$ms - 0.5]
+  sure <- integer(0); poss <- integer(0); s_on <- TRUE; prev <- x$ms
+  s_th <- 0; p_th <- 0
+  for (i in r) {
+    if (abs(h$top_cm[i] - prev) > 0.5 || hum[i] %in% FALSE) break
+    th <- x$thick[i]
+    if (s_on && hum[i] %in% TRUE) { sure <- c(sure, i); s_th <- s_th + (if (is.na(th)) 0 else th) } else s_on <- FALSE
+    poss <- c(poss, i); p_th <- p_th + (if (is.na(th)) Inf else th)
+    prev <- h$bottom_cm[i]
+    if (is.na(prev)) break
+  }
+  if (length(poss) && p_th >= 20 - 1e-9) out[poss] <- NA
+  if (length(sure) && s_th >= 20 - 1e-9) out[sure] <- TRUE
+  out
 }
 
 # ---- 8.2 subsurface horizons -------------------------------------------------------
@@ -400,8 +508,12 @@
   h <- x$h; n <- x$n; r <- x$ord
   base <- .and3v(.and3v(.and3v(.hscs_clay_at_least(x, 8), .hscs_not_sand_rows(x)), x$mineral3), x$sub3)
   films <- .hscs_txt(h$clay_films_amount, n)
+  # v0.9.495 (Hugo, 2026-12-08, audit A2): clay films are a field
+  # observation: not recorded on a designated row without t, they are
+  # absent (the designation states no illuviation seen); undecided only on a
+  # row with no designation
   film_ok <- ifelse(!is.na(films), grepl("common|many|continuous|abundant", films),
-             ifelse(x$des$t, TRUE, NA))
+             ifelse(x$des$t, TRUE, ifelse(x$des$known, FALSE, NA)))
   trunc <- .hscs_truthy(.hscs_site1(x, "anthropic_truncation")) %in% TRUE
   if (x$ploughed || trunc) return(.and3v(base, film_ok))
   cr <- .hscs_clay_range(x)
@@ -498,6 +610,12 @@
     j <- if (length(below)) below[1L] else NA_integer_
     struct <- if (is.na(j) || is.na(ped[i]) || is.na(ped[j])) NA else (ped[i] && !ped[j]) ||
       (!is.na(grade_n[i]) && !is.na(grade_n[j]) && grade_n[i] > grade_n[j])
+    # v0.9.495 (Hugo, 2026-12-08, audit A4): a B directly on continuous hard
+    # rock of the same material, with no C between: its structure is
+    # compared with the massive rock (pedal is more developed); the colour
+    # stays undecided
+    rb <- bel[i]
+    if (is.na(j) && !is.na(rb) && x$rock[rb] && x$des$prefix[rb] == x$des$prefix[i]) struct <- ped[i]
     colour <- if (is.na(j)) NA else {
       d <- c(abs(h$munsell_value_moist[i] - h$munsell_value_moist[j]),
              abs(h$munsell_chroma_moist[i] - h$munsell_chroma_moist[j]),
@@ -550,6 +668,12 @@
 # read as none.
 .hscs_artefacts_wmean <- function(x) {
   a <- x$h$artefacts_pct %||% rep(NA_real_, x$n)
+  # v0.9.495 (Hugo, 2026-12-08, audit A1): human-made material (8.4, p. 28)
+  # includes material dug up and spread elsewhere: a layer whose
+  # layer_origin names fill, terric material, spoil, dredged material,
+  # refuse or rubble counts 100 %
+  lo <- .hscs_txt(x$h$layer_origin, x$n)
+  a[!is.na(lo) & grepl("fill|terric|spoil|dredg|refuse|rubble", lo)] <- 100
   zt <- x$surface
   zb <- min(c(x$surface + 100, .hscs_rock_top(x)), na.rm = TRUE)
   if (is.na(zt) || !is.finite(zb) || zb <= zt) return(NA_real_)

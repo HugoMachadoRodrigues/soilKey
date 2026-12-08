@@ -163,7 +163,10 @@ test_that("umbric_epipedon_usda passes for low BS canonical surface", {
     munsell_value_dry = c(4, 6),
     oc_pct = c(2.5, 0.4),
     bs_pct = c(30, 25),  # < 50%
-    clay_pct = c(25, 20)
+    clay_pct = c(25, 20),
+    # v0.9.495: the umbric epipedon is read by the mollic test, which needs
+    # the structure recorded
+    structure_type = c("granular", "subangular blocky")
   )
   pr <- PedonRecord$new(
     site = list(id="umb", lat=40, lon=-100, country="US", parent_material="t"),

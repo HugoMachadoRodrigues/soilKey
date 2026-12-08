@@ -710,10 +710,15 @@ attributes:
   - name: weathered_fragments_pct
     section: "New Zealand system (NZSC 4th ed.)"
     unit: "%"
-    description: "Share of the coarse rock fragments that are weathered enough to break easily by hammer or spade; NZSC Weathered Aged-argillic Semiarid, Weathered-argillic Perch-gley, Mottled-weathered and Weathered Argillic Pallic Soils (the majority, more than 50 %). Recorded when met: not recorded reads as none."
+    description: "Share of the coarse rock fragments that are weathered enough to break easily by hammer or spade; NZSC Weathered Aged-argillic Semiarid, Weathered-argillic Perch-gley, Mottled-weathered and Weathered Argillic Pallic Soils (the majority, more than 50 %); since v0.9.495 also the order key (Ultic, Melanic, Granular). Recorded when met: not recorded reads as none."
     systems: [nzsc4]
     min: 0
     max: 100
+  - name: coarse_fragments_noted
+    section: "New Zealand system (NZSC 4th ed.)"
+    unit: "-"
+    description: "A stony, gravelly or bouldery texture word (or cobbly, rubbly, shingly) recorded for the horizon, written by read_nsd_pedons(): it shows coarse fragments of unknown amount, so a coarse_fragments_pct not recorded is undecided there instead of none (NZSC order key, v0.9.495, audit C7)."
+    systems: [nzsc4]
   - name: soluble_salts_pct
     section: "Hungarian system (HSCS 2024)"
     unit: "%"

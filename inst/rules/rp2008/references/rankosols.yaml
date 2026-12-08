@@ -60,6 +60,10 @@ references:
         - no_horizon_within_rp: {codes: [Alu, And, Aca, Ado, Aci, Amg, Sca, Sdo, Sci, Smg, K]}
         - none_of:
             - carbonate_reserve_rp: {}
+        # v0.9.495 (Hugo, 2026-12-08, audit A8): the A or LA is not
+        # carbonated (p. 276); forbidding the Aca, Ado codes let a carbonated
+        # A that is no Aca pass
+        - carbonated_rp: {codes: [A, L], carbonated: false, none_ok: true}
         - thickness_rp: {codes: [E], max: 5}
         - thickness_rp: {codes: [BT], max: 5}
         - thickness_rp: {codes: ["S=", Sca, Sci, Sdo, Smg, Sp, Sn, Snd, Slu, SV, FS], max: 5}

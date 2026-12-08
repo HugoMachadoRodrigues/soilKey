@@ -53,7 +53,13 @@
 # Top of the first run of adjacent rows (depth order) that surely hold `ok`,
 # start above `top_max` and are `min_th` cm or more thick: the depth for the
 # modifier of a layer property. NA when no such run is sure.
-.hscs_run_top <- function(x, ok, top_max = Inf, min_th = 0) {
+.hscs_run_top <- function(x, ok, top_max = Inf, min_th = 0, clip = FALSE) {
+  # v0.9.495 (Hugo, 2026-12-08, audit B6): `clip`, only the part above
+  # top_max counts (.hscs_clip())
+  if (clip && is.finite(top_max)) {
+    cx <- .hscs_clip(x, top_max, ok)
+    x <- cx$x; ok <- cx$ok
+  }
   h <- x$h; r <- x$ord
   s_top <- NA; s_th <- 0; prev <- NA
   for (i in r) {
@@ -87,7 +93,12 @@
 .hscs_eval_property <- function(id, x) {
   fn <- get0(paste0(".hscs_p_", id), envir = asNamespace("soilKey"), inherits = FALSE)
   if (is.null(fn)) return(.hscs_prop(NA, note = "not read by soilKey"))
-  tryCatch(fn(x), error = function(e) .hscs_prop(NA, note = paste("error:", conditionMessage(e))))
+  p <- tryCatch(fn(x), error = function(e) .hscs_prop(NA, note = paste("error:", conditionMessage(e))))
+  # v0.9.495 (Hugo, 2026-12-08, audit C5): `missing` names only what is not
+  # recorded (.hscs_unrecorded()), and nothing once the property is decided
+  p$missing <- if (!is.na(p$passed)) character(0)
+               else if (length(p$missing)) .hscs_unrecorded(x, p$missing) else character(0)
+  p
 }
 
 # The label of a property as it enters the name: depth modifier, intensity

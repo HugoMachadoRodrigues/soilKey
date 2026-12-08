@@ -1,4 +1,4 @@
-# soilKey -- recognised horizon attribute names (v0.9.476)
+# soilKey -- recognised horizon attribute names (v0.9.495)
 
 This is the authoritative list of the analytical and morphological attribute
 names that soilKey reads from a horizon table (CSV upload in soilKey Pro, or a
@@ -303,7 +303,8 @@ and do not warn.
 | `pore_coatings_hue_moist` | Munsell | character | Moist Munsell hue of the coatings on pores (not root linings), or of the gel-like masses bridging sand grains or coating coarse fragments; NZSC Acidic and Vitric-acidic Orthic Allophanic Soils (hue 7.5YR or redder, value 5 or less, chroma 3 or more). Recorded when met: not recorded reads as none. | - |
 | `pore_coatings_value_moist` | Munsell | numeric | Moist Munsell value of the coatings on pores or gel-like masses (see pore_coatings_hue_moist). | - |
 | `pore_coatings_chroma_moist` | Munsell | numeric | Moist Munsell chroma of the coatings on pores or gel-like masses (see pore_coatings_hue_moist). | - |
-| `weathered_fragments_pct` | % | numeric | Share of the coarse rock fragments that are weathered enough to break easily by hammer or spade; NZSC Weathered Aged-argillic Semiarid, Weathered-argillic Perch-gley, Mottled-weathered and Weathered Argillic Pallic Soils (the majority, more than 50 %). Recorded when met: not recorded reads as none. | - |
+| `weathered_fragments_pct` | % | numeric | Share of the coarse rock fragments that are weathered enough to break easily by hammer or spade; NZSC Weathered Aged-argillic Semiarid, Weathered-argillic Perch-gley, Mottled-weathered and Weathered Argillic Pallic Soils (the majority, more than 50 %); since v0.9.495 also the order key (Ultic, Melanic, Granular). Recorded when met: not recorded reads as none. | - |
+| `coarse_fragments_noted` | - | character | A stony, gravelly or bouldery texture word (or cobbly, rubbly, shingly) recorded for the horizon, written by read_nsd_pedons(): it shows coarse fragments of unknown amount, so a coarse_fragments_pct not recorded is undecided there instead of none (NZSC order key, v0.9.495, audit C7). | - |
 
 ## Hungarian system (HSCS 2024)
 
@@ -600,6 +601,7 @@ the last section are stored by the loaders and reports and read by no key.
 | `aspect_deg` | deg | numeric | Slope aspect in degrees clockwise from true north (0 to 360). Filled by the field-sheet extraction (VLM); no key reads it. | - | - |
 | `landform` | - | character | Landform, as text (the landform pattern in NatSoil). Read by the ASC Hydrosol settings (tidal, coastal, lake, playa and subaqueous landforms) and by the WRB Gilgaic and Escalic qualifiers (gilgai, built terraces). The Russian Field Guide of 2008 reads a river floodplain (floodplain, levee, backswamp, пойма) for its alluvial soils; a valley, an alluvial plain or a delta leaves them undecided, and a terrace (above the floodplain or not) or another landform recorded rules them out. | - | `wrb2022`, `asc3`, `scsj2017`, `cpcs1967`, `kidpr2008` |
 | `landform_element` | - | character | Landform element, as text (NatSoil). Read with landform by the ASC Hydrosol settings; a playa element on a plain pattern counts as a playa. Read with landform by the Russian Field Guide of 2008 (a river floodplain). | - | `asc3`, `cpcs1967`, `kidpr2008` |
+| `landform_genesis` | - | character | Genesis of the landform, as text (the New Zealand NSD writes it; read_nsd_pedons() keeps it). Read by the NZSC: a fluvial genesis is a fluvial landform for the Recent and Fluvial classes; glacio-fluvial is not (v0.9.495, audit C8). | - | `nzsc4` |
 | `microrelief_form` | - | character | Microrelief at the soil surface, as text (NatSoil writes its microrelief types); also a horizon column of the same name. Read by the WRB Gilgaic qualifier (a recorded microrelief that names no gilgai rules it out) and the Escalic qualifier (built terraces). | - | `wrb2022`, `cpcs1967` |
 | `patterned_ground` | - | character | Patterned ground of frost action at the site, as text: polygons (earth, stone, ice-wedge, low-centre), circles, nets, stripes, mud boils, ice-cored mounds, hummocks, thufurs, palsas, or none. Read by the CPCS groups of the cold-desert raw soils (I/22-23) and of the permafrost soils (II/11-14): a network of polygons, circles, stripes, mud boils or cracks is an organised form; hummocks, thufurs and palsas alone are not. Not recorded: the group is undecided. | - | `cpcs1967` |
 | `gilgai_presence` | - | logical | Gilgai microrelief present (TRUE) or absent (FALSE). Read first by the WRB Gilgaic qualifier (Vertisols only), before the relief texts. | - | `wrb2022` |
@@ -822,5 +824,5 @@ the last section are stored by the loaders and reports and read by no key.
 
 ---
 
-_Generated from `inst/schemas/horizon-attributes.yaml`, `inst/schemas/site-attributes.yaml`, `horizon_column_spec()` and `.horizon_name_aliases()` in soilKey v0.9.476._
+_Generated from `inst/schemas/horizon-attributes.yaml`, `inst/schemas/site-attributes.yaml`, `horizon_column_spec()` and `.horizon_name_aliases()` in soilKey v0.9.495._
 

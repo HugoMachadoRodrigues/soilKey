@@ -38,7 +38,7 @@ default \code{on_missing = "silent"} keeps a batch quiet, and the
 \code{missing} column reports what the keys did not find.}
 
 \item{...}{Other arguments forwarded to \code{\link{classify_all}}, such as
-\code{include_family}.}
+\code{include_family}, or \code{rules} for local rule sets.}
 }
 \value{
 A \code{data.frame} with one row per profile, in the order of

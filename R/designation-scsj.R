@@ -60,13 +60,67 @@
                            "cssc", "cssc3", "canadian", "canada", "nzsc", "nzsc4", "nz", "newzealand",
                            "nzlegacy")
 
+# v0.9.495 (Hugo, 2026-12-08, audit C1, C2, C3): declared values that name
+# the Japanese notation (with no declaration, the parser reads the Japanese
+# or the FAO/USDA letters, as before).
+.SCSJ_JP_NOTATIONS <- c("scsj", "scsj2017", "cscj", "cscj2011", "jsp", "jsp1997", "japan", "japanese",
+                        "jp", "soilsurveyhandbook")
+.SCSJ_UNDECLARED <- c("", "na", "none", "unknown", "nd", "null", "missing", "notrecorded")
+
+# v0.9.495 (Hugo, 2026-12-08, audit C4): the FAO notations of 1977 and
+# 1990, the ISRIC one and the HSCS (FAO 2006) write Cr for a strongly reduced
+# C, as the FAO 2006 does ("G is roughly Cr of the FAO/ISRIC notation",
+# p. 31; CSCJ p. 26).
+.scsj_fao_declared <- function(declared, key) {
+  .cssc_fao_declared(declared) || grepl("^(fao[0-9]{2,4}|isric|hscs)", key)
+}
+
+# v0.9.495 (Hugo, 2026-12-08, audit C1): the declared notations of other
+# systems whose letters the parser reads only where they mean what they
+# mean in the Japanese notation (as the HSCS decision 13): the masters H, A,
+# B, C and G (and E and R where they are eluvial and hard rock), the
+# suffixes t, s, h, k, p and g (o and r of a G). The conflicting ones are
+# left unread: KA5 R (deep-ploughed), E (Esch) and F (subaqueous); RP L and
+# O codes, S, BT, BP; CPCS A0, A00 and A2 (litter and the eluvial A) and s
+# (gypsum on a C); the Russian s (salts). The KA5 v (verbraunt) is the
+# weathered B the Japanese notation leaves unmarked.
+.scsj_partial_notation <- function(key) {
+  if (is.na(key)) return(NA_character_)
+  if (.ka5_key_is_ka5(key) || .ka5_key_is_ka6(key)) return("ka5")
+  if (.rp_key_is_rp(key)) return("rp")
+  if (.kidpr_key_is_ru(key)) return("kidpr")
+  if (key %in% gsub("[^a-z0-9]", "", .CPCS_DECLARED)) return("cpcs")
+  NA_character_
+}
+.SCSJ_PARTIAL_MASTERS <- list(ka5 = c("H", "A", "B", "C", "G"), rp = c("H", "A", "E", "B", "C", "G", "R"),
+                              kidpr = c("A", "E", "B", "C", "G", "H"), cpcs = c("H", "A", "E", "B", "C", "G", "R"))
+.SCSJ_PARTIAL_TOKENS <- list(ka5 = c("t", "s", "h", "k", "p", "g", "v"), rp = c("t", "s", "h", "k", "p", "g"),
+                             kidpr = c("t", "h", "k", "p", "g"), cpcs = c("t", "h", "k", "p", "g"))
+
+# Does the parse of a designation in a declared notation of another system
+# use only letters of the same meaning?
+.scsj_partial_ok <- function(p, d, kind) {
+  ms <- .SCSJ_PARTIAL_MASTERS[[kind]]
+  if (!(p$master %in% ms) || (nzchar(p$master2) && !(p$master2 %in% ms))) return(FALSE)
+  tk <- .SCSJ_PARTIAL_TOKENS[[kind]]
+  if (p$master %in% "G") tk <- c(tk, "o", "r")
+  if (!all(p$tokens %in% tk)) return(FALSE)
+  if (identical(kind, "cpcs") && grepl("^[IVX0-9]*A(0|2)", trimws(as.character(d)))) return(FALSE)
+  TRUE
+}
+
 .scsj_notation <- function(site = list()) {
   declared <- tolower(as.character(site$designation_system %||% NA)[1L])
   key <- gsub("[^a-z0-9]", "", declared)
   if (!is.na(declared) && (key %in% .SCSJ_OTHER_NOTATIONS || .asc_key_is_asc(key) || .nz_key_is_nz(key)))
-    return(list(ok = FALSE, fao = FALSE, why = sprintf("declared: %s", declared)))
-  list(ok = TRUE, fao = !is.na(declared) && .cssc_fao_declared(declared),
-       why = if (is.na(declared)) "Japanese or FAO/USDA notation" else sprintf("declared: %s", declared))
+    return(list(ok = FALSE, fao = FALSE, jp = FALSE, partial = NA_character_, why = sprintf("declared: %s", declared)))
+  undeclared <- is.na(declared) || key %in% .SCSJ_UNDECLARED
+  list(ok = TRUE, fao = !undeclared && .scsj_fao_declared(declared, key),
+       # v0.9.495: the Japanese notation, declared or not (L, F and A0 read
+       # as the forest floor only there)
+       jp = undeclared || key %in% .SCSJ_JP_NOTATIONS,
+       partial = if (undeclared) NA_character_ else .scsj_partial_notation(key),
+       why = if (undeclared) "Japanese or FAO/USDA notation" else sprintf("declared: %s", declared))
 }
 
 # The role and flags of each horizon. role: H, O, A, E, B, C, G, R, a
@@ -83,9 +137,23 @@
     tok[[i]] <- character(0)
     if (is.na(d[i]) || !nzchar(trimws(d[i]))) next
     p <- if (nota$ok) .parse_designation_scsj1(d[i]) else NULL
+    # v0.9.495 (Hugo, 2026-12-08, audit C1): in a declared notation of
+    # another system, only the letters of the same meaning are read
+    if (!is.null(p) && !is.na(nota$partial) && !.scsj_partial_ok(p, d[i], nota$partial)) p <- NULL
     if (is.null(p)) { role[i] <- "other"; next }
     m1 <- p$master
-    if (m1 %in% c("L", "F")) { lf[i] <- TRUE; m1 <- "O" }
+    if (m1 %in% c("L", "F")) {
+      # v0.9.495 (Hugo, 2026-12-08, audit C2): L and F are the forest floor
+      # only in the Japanese (or undeclared) notation; elsewhere an L is
+      # limnic (FAO, USDA) and an F subaqueous (KA5): not read
+      if (!nota$jp) { role[i] <- "other"; next }
+      lf[i] <- TRUE; m1 <- "O"
+    }
+    # v0.9.495 (Hugo, 2026-12-08, audit C3): A0 and A00 of the forest
+    # surveys are the forest floor (O), as the readings record, in the
+    # Japanese or undeclared notation
+    if (nota$jp && m1 %in% "A" && !nzchar(p$master2) && grepl("^0+$", p$digits) && !length(p$tokens))
+      m1 <- "O"
     role[i] <- if (nzchar(p$master2) && p$master2 != m1)
                  paste0(m1, if (p$intermingled) "/" else "", p$master2)
                else m1
@@ -97,10 +165,25 @@
   # the forest-floor notation: with L or F horizons recorded, an H above the
   # first mineral horizon is the humus layer of the floor (O), not peat
   # (Hugo, 2026-10-31)
+  # v0.9.495 (Hugo, 2026-12-08, audit C2): only L and F on top of the
+  # profile (under nothing but other L, F or O horizons) are the forest
+  # floor; an L or F under peat or a mineral horizon is not read, and only
+  # the H directly under the floor becomes O
+  ord <- if (is.null(top)) seq_len(n) else order(top, na.last = TRUE)
+  floor_lf <- rep(FALSE, n)
+  k <- 1L
+  while (k <= length(ord) && (lf[ord[k]] || role[ord[k]] %in% "O")) {
+    if (lf[ord[k]]) floor_lf[ord[k]] <- TRUE
+    k <- k + 1L
+  }
+  stray <- lf & !floor_lf
+  if (any(stray)) {
+    role[stray] <- "other"; master[stray] <- NA_character_; lith[stray] <- NA_integer_
+    for (i in which(stray)) tok[[i]] <- character(0)
+  }
+  lf <- floor_lf
   if (any(lf)) {
-    ord <- if (is.null(top)) seq_len(n) else order(top, na.last = TRUE)
-    for (i in ord) {
-      if (role[i] %in% c("O")) next
+    for (i in ord[seq_len(length(ord)) >= k]) {
       if (role[i] %in% "H") { role[i] <- "O"; master[i] <- "O"; next }
       break
     }

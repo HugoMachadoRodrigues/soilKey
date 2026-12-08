@@ -33,6 +33,31 @@
   }
 }
 
+# The soil kinds the material of a fill shows by its features, in the order
+# of the key (VIII; Hugo, 2026-11-01): peat (B, Organic soils), the kuroboku
+# feature (D, Andosols), the dark red colour, under 2 % carbon in an A
+# horizon (E, Dark Red soils), alluvial deposits (F, Lowland soils), the
+# red-yellow feature (G, Red-Yellow soils). `possible`: the kinds up to the
+# first that certainly applies, the undecided ones included; `hit`: whether
+# one certainly applies (none applies: possible empty, hit FALSE).
+# v0.9.495 (Hugo, 2026-12-08, audit B3): shared by the fill phase names and
+# the heterogeneous material of the Man-made soils.
+.cscj_fill_features <- function(x, rows) {
+  # a dark red colour in a humus-rich A horizon is not that of dark red soil
+  # material
+  a_row <- ifelse(is.na(x$role) | x$role %in% "other", NA, grepl("^A", x$role))
+  low_c <- ifelse(is.na(x$oc), NA, x$oc < 2)
+  dark_red <- .scsj_and(x$colour$dark_red, .scsj_or(low_c, .scsj_not(a_row)))
+  feats <- list(B = x$peat, D = x$kb, E = dark_red, F = x$orig$alluvial, G = .scsj_red_yellow_rows(x))
+  out <- character(0)
+  for (k in names(feats)) {
+    v <- .scsj_any(feats[[k]][rows])
+    if (isTRUE(v)) return(list(possible = c(out, k), hit = TRUE))
+    if (is.na(v)) out <- c(out, k)
+  }
+  list(possible = out, hit = FALSE)
+}
+
 #' @noRd
 man_made_soils_cscj <- .cscj_shared(function(p) man_made_soils_scsj(p), "man_made_soils_cscj", "V A, p. 28")
 #' @noRd

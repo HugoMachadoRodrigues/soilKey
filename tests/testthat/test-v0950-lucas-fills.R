@@ -237,7 +237,7 @@ test_that("benchmark_lucas_2018 synthesises a subsoil horizon when fill_subsoil_
 
 # ---- cfvo proxy lifts Leptosols ----------------------------------------
 
-test_that("cfvo >= 90 from SoilGrids unlocks Leptosols (leptic_features predicate)", {
+test_that("cfvo >= 90 from SoilGrids is filled; a 20 cm topsoil alone does not make Leptosols", {
   skip_on_cran()
   .skip_if_no_terra(); .skip_if_no_foreign()
   esdb <- .make_synth_esdb_root_v0950()
@@ -251,10 +251,11 @@ test_that("cfvo >= 90 from SoilGrids unlocks Leptosols (leptic_features predicat
                                   verbose = FALSE)
   hz <- pedons[[1L]]$horizons
   expect_equal(hz$coarse_fragments_pct[1L], 95)
-  # The classifier may now return Leptosols (unless other RSGs win first)
-  # We only verify that leptic_features fires on this horizon directly:
+  # v0.9.495 (Hugo, 2026-12-08): the Leptosols read the fine earth averaged
+  # over 75 cm (WRB 2022), so 95 % coarse fragments in a 20 cm topsoil no
+  # longer decide them; leptic_features() does not pass on this layer alone
   lf <- soilKey::leptic_features(pedons[[1L]])
-  expect_true(isTRUE(lf$passed))
+  expect_false(isTRUE(lf$passed))
 })
 
 

@@ -275,7 +275,11 @@ test_that("class X", {
   expect_identical(.g(.with_h(x3, oc_pct = c(2, 1.5, 1.2, 1.1), n_total_pct = c(0.18, 0.13, 0.11, 0.1))), "X/32")
   le <- .with_h(x3, clay_pct = c(30, 45, 60, 60), sand_pct = c(60, 45, 30, 30))
   expect_identical(.g(le), "X/36")
-  expect_identical(.g(.with_h(le, clay_films_amount = c(NA, "few", "few", "few"))), "X/33")
+  # v0.9.495 (Hugo, 2026-12-08, audit B2, decision 9): X/36 takes clay
+  # films in any amount (p. 70, "tres rares"); films recorded as none make
+  # X/33
+  expect_identical(.g(.with_h(le, clay_films_amount = c(NA, "few", "few", "few"))), "X/36")
+  expect_identical(.g(.with_h(le, clay_films_amount = c(NA, "none", "none", "none"))), "X/33")
   expect_identical(.g(.with_h(x3, layer_origin = c("colluvium", NA, NA, NA))), "X/34")
   expect_identical(.g(.with_h(x3, sand_amphibole_pct = c(NA, 15, NA, NA))), "X/35")
 })

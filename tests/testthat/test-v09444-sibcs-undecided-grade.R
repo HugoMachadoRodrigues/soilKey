@@ -91,8 +91,9 @@ test_that("the horizonte vertico does not ask for cracks where its features are 
     .g1(c("A", "Biv", "Cv"), c(0, 20, 60), c(20, 60, 120), clay_pct = clay,
         slickensides = c(NA, "Comum", "Comum"), cracks_width_cm = cracks)
   expect_true(soilKey:::horizonte_vertico(v())$passed)
-  # cracks recorded under the 1 cm of p. 73
-  expect_false(soilKey:::horizonte_vertico(v(cracks = 0.5))$passed)
+  # cracks recorded under the 1 cm of p. 73: undecided unless the COLE
+  # decides (v0.9.495, Hugo, 2026-12-08; until then they failed it)
+  expect_true(is.na(soilKey:::horizonte_vertico(v(cracks = 0.5))$passed))
   # the features with no clay recorded: undecided
   r <- soilKey:::horizonte_vertico(v(clay = c(40, NA, NA)))
   expect_true(is.na(r$passed))

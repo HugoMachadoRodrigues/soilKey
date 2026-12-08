@@ -218,6 +218,7 @@ horizon_column_spec <- function() {
     pore_coatings_chroma_moist    = "numeric",   # moist Munsell chroma of the same coatings
     # ---- v0.9.301: the Semiarid, Oxidic, Granular and Pallic subgroups ----
     weathered_fragments_pct       = "numeric",   # share of the coarse rock fragments weathered enough to break easily by hammer or spade, %; NZSC Weathered subgroups
+    coarse_fragments_noted        = "character", # v0.9.495: a stony, gravelly or bouldery texture word, fragments of unknown amount (read_nsd_pedons()); NZSC order key
     # ---- v0.9.305: the Hungarian diagnostic system (HSCS 2024) ----
     soluble_salts_pct             = "numeric",   # total water-soluble salts, % by mass (Hungarian method, from the EC of the saturated paste); HSCS solonchak horizon
     # ---- v0.9.316: the HSCS 2024 subtype and variety properties ----

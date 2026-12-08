@@ -69,6 +69,11 @@
 
 # First letters of the Russian masters no FAO (2006) master shares.
 .KIDPR_NON_FAO_INITIALS <- c("P", "S", "T", "M", "G", "Q", "F", "V", "X", "D")
+# v0.9.495 (Hugo, 2026-12-08, audit C2): the German KA5 horizons written in
+# capitals (SW, SD, SRW, GO, GR, GW, M, P, T and their numbered forms) share
+# those initials, so they never stand beside AH, AK, AO, BH or BF as proof of
+# the Russian notation.
+.KIDPR_KA5_CAPS_RE <- "^([0-9]+|[IVX]+)?(S[WD]+|SR[WD]|G[ORW]+|M|P|T)[0-9]*$"
 
 # The numbered tokens of the Soviet notation of 1977 (A0, A1, A2, A1A2, A2B,
 # B1, B2, the peaty AT, Ap and Apakh with a Cyrillic p).
@@ -908,7 +913,8 @@
   strong <- unique(c(m[m %in% .KIDPR_STRONG], sp[sign]))
   likely <- m[m %in% .KIDPR_LIKELY]
   ambig <- unique(m[m %in% .KIDPR_AMBIGUOUS])
-  non_fao <- any(substr(m[vapply(rp, function(z) z$known, NA)], 1L, 1L) %in% .KIDPR_NON_FAO_INITIALS, na.rm = TRUE)
+  ka5 <- grepl(.KIDPR_KA5_CAPS_RE, sp, perl = TRUE)
+  non_fao <- any(substr(m[vapply(rp, function(z) z$known, NA) & !ka5], 1L, 1L) %in% .KIDPR_NON_FAO_INITIALS, na.rm = TRUE)
   why <- function(codes, how) sprintf("%s: %s", paste(unique(codes), collapse = ", "), how)
   if (length(strong)) {
     return(list(ok = TRUE, caps = caps,
@@ -986,14 +992,30 @@
 #' BMK; r G; z on a B or C the feature s; k or ca on a C the feature ca; cs
 #' the feature cs; g the feature g; Oi, L litter in a run of 5 cm or less at
 #' the top, else T, H or O; Oe, Oa, H T, H or O by the
-#' decomposition; @ the feature @; f on an A or C permafrost.
+#' decomposition; @ the feature @; f on an A or C permafrost. With the
+#' notation declared (`notation`, from site$designation_system): FAO or WRB,
+#' f on any master permafrost (no iron B); Canadian, z permafrost (no salts).
 #' @noRd
-.kidpr_hint <- function(d, caps = FALSE) {
+.kidpr_hint <- function(d, caps = FALSE, notation = NA_character_) {
   cl <- .kidpr_clean(d)[[1L]] %||% list(s = NA_character_, notes = character(0))
-  .kidpr_hint_clean(cl, caps)
+  .kidpr_hint_clean(cl, caps, notation)
 }
 
-.kidpr_hint_clean <- function(cl, caps = FALSE) {
+# v0.9.495 (Hugo, 2026-12-08, audit C3): the letters of a declared notation
+# are read as that notation writes them: "fao" (FAO, WRB) f is frozen on any
+# master, never iron; "cssc" (Canadian) z is frozen, never salts, and f on a
+# B is the Canadian iron B. Undeclared, as before.
+.kidpr_hint_notation <- function(site) {
+  key <- .kidpr_declared_key(site)
+  if (is.na(key)) return(NA_character_)
+  if (grepl("^(cssc|canad|csc)", key)) return("cssc")
+  if (grepl("^(fao|wrb|isric|guidelines)", key)) return("fao")
+  NA_character_
+}
+
+.kidpr_hint_clean <- function(cl, caps = FALSE, notation = NA_character_) {
+  fao_f <- identical(notation, "fao")
+  cssc <- identical(notation, "cssc")
   r <- .kidpr_row(cl$s)
   r$notes <- cl$notes
   s <- cl$s
@@ -1070,27 +1092,28 @@
   } else if (m == "A") {
     if ("p" %in% l) hint(.KIDPR_HINT_GROUPS$agro, note = sprintf("%s: an agro horizon", s))
     else hint(.KIDPR_HINT_GROUPS$humus, note = sprintf("%s: a humus horizon", s))
-    if ("z" %in% l) hint("S", note = sprintf("%s: salts at the surface", s))
+    if ("z" %in% l && !cssc) hint("S", note = sprintf("%s: salts at the surface", s))
   } else if (m == "E") {
     hint(.KIDPR_HINT_GROUPS$eluvial, note = sprintf("%s: an eluvial horizon", s))
   } else if (m == "B") {
     if ("n" %in% l) hint(c("ASN", "BSN"), note = sprintf("%s: a solonetz horizon", s))
     else if ("t" %in% l) hint(c("BT", "BI"), note = sprintf("%s: clay illuviation", s))
     if (grepl("ss", low) || "i" %in% l) hint("V", note = sprintf("%s: slickensides", s))
-    if (any(c("s", "h", "f") %in% l)) hint("BHF", note = sprintf("%s: an illuvial Al-Fe-humus horizon", s))
+    if (any(c("s", "h", if (!fao_f) "f") %in% l)) hint("BHF", note = sprintf("%s: an illuvial Al-Fe-humus horizon", s))
     if ("k" %in% l) hint(c("BCA", "CAT"), note = sprintf("%s: carbonates", s))
     if ("w" %in% l) hint(c("BM", "BFM", "BMK"), note = sprintf("%s: a structural or colour B", s))
-    if ("z" %in% l) hint(character(0), "s", sprintf("%s: salts", s))
+    if ("z" %in% l && !cssc) hint(character(0), "s", sprintf("%s: salts", s))
     if (!length(r$hint) && !length(r$hint_features)) r$notes <- c(r$notes, sprintf("%s: a middle horizon", s))
   } else if (m %in% c("C", "R")) {
     r$notes <- c(r$notes, sprintf("%s: parent rock", s))
     if ("k" %in% l) hint(character(0), "ca", sprintf("%s: carbonates", s))
-    if ("z" %in% l) hint(character(0), "s", sprintf("%s: salts", s))
+    if ("z" %in% l && !cssc) hint(character(0), "s", sprintf("%s: salts", s))
   }
   if ("r" %in% l && m %in% c("B", "C")) hint("G", note = sprintf("%s: strong reduction", s))
   if ("g" %in% l) hint(character(0), "g", sprintf("%s: stagnic or gleyic mottling", s))
   if (grepl("@", s, fixed = TRUE)) hint(character(0), "@", sprintf("%s: cryoturbation", s))
-  if ("f" %in% l && m %in% c("A", "C")) hint(character(0), "\u22a5", sprintf("%s: frozen", s))
+  if ("f" %in% l && (m %in% c("A", "C") || (fao_f && m == "B"))) hint(character(0), "\u22a5", sprintf("%s: frozen", s))
+  if ("z" %in% l && cssc) hint(character(0), "\u22a5", sprintf("%s: frozen (the Canadian z)", s))
   r
 }
 
@@ -1116,12 +1139,13 @@
   s <- vapply(cl, function(z) z$s, "")
   rows <- lapply(cl, .kidpr_parse_clean, caps = FALSE, voc = voc)
   nt <- .kidpr_decide(s, rows, site)
+  hn <- .kidpr_hint_notation(site)
   if (nt$ok) {
     if (nt$caps) rows <- lapply(cl, .kidpr_parse_clean, caps = TRUE, voc = voc)
     rows <- lapply(seq_along(rows), function(i) {
       z <- rows[[i]]
       if (!z$known && !is.na(z$written)) {
-        h <- .kidpr_hint_clean(cl[[i]], caps = nt$caps)
+        h <- .kidpr_hint_clean(cl[[i]], caps = nt$caps, notation = hn)
         z$hint <- unique(c(z$hint, h$hint))
         z$hint_features <- h$hint_features
         z$notes <- unique(c(z$notes, h$notes))
@@ -1129,7 +1153,7 @@
       z
     })
   } else {
-    rows <- lapply(cl, .kidpr_hint_clean, caps = nt$caps)
+    rows <- lapply(cl, .kidpr_hint_clean, caps = nt$caps, notation = hn)
   }
   fields <- setdiff(names(.kidpr_row()), "single")
   lists <- c("features", "composition", "masters", "overlay", "notes", "hint", "hint_features")

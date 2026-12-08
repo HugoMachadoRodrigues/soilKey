@@ -134,9 +134,10 @@ test_that("v0.9.314 calcic: kept by the laboratory with no secondary carbonates 
   uni <- function(sc) .w14_ped(top_cm = c(0, 20, 40), bottom_cm = c(20, 40, 80),
                                designation = c("A", "C1", "C2"), caco3_pct = c(20, 20, 20),
                                secondary_carbonates_pct = sc)
-  # Hugo (2026-10-29): CaCO3 >= 15% meets criterion 2 when no secondary
-  # carbonates are recorded
-  expect_true(isTRUE(calcic(uni(c(NA, NA, NA)))$passed))
+  # Hugo (2026-10-29): CaCO3 >= 15% met criterion 2 when no secondary
+  # carbonates were recorded; v0.9.495 (Hugo, 2026-12-08): they are
+  # undecided unless the designation carries a k
+  expect_true(is.na(calcic(uni(c(NA, NA, NA)))$passed))
   # recorded secondary carbonates < 5 %: the deepest layer has nothing below it
   # to compare with, so criterion 2.b is still undecided there
   expect_true(is.na(calcic(uni(c(2, 2, 2)))$passed))

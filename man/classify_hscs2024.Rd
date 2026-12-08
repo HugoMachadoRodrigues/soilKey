@@ -52,7 +52,9 @@ The names are the Hungarian singular, as the text's naming example writes
 them; \code{levels$name_en} gives an English gloss. The key reads the FAO
 (2006) horizon notation the text adopts (an l or r suffix shows reductive
 conditions; i slickensides; k carbonates; n sodium; p ploughing; t clay
-accumulation; u artefacts; w a cambic horizon), moist and dry Munsell
+accumulation; u artefacts; w a cambic horizon; since v0.9.495, where
+\code{site$designation_system} declares another notation, its masters
+and only the suffixes of the same meaning), moist and dry Munsell
 colours, texture (Hungarian names of the USDA triangle the text prints,
 English names, or lab clay, silt and sand), organic carbon, bulk density,
 CaCO3, effervescence, secondary carbonates, base saturation, exchangeable

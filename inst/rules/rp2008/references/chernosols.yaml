@@ -32,6 +32,9 @@ typ_core: &typ_core
         - horizon_within_rp: {codes: [BTh]}
     - idt_rp: {upper: [Ach], lower: [S], max: 1.3}
     - attribute_rp: {attribute: oc_pct, threshold: 0.6, direction: min, open: true, codes: [S], position: first}
+    # v0.9.495 (Hugo, 2026-12-08, audit A6): the Ach and the Sh are not
+    # calcareous (p. 127); the 5 % CaCO3 of the Ach test is the hapliques'
+    - carbonated_rp: {codes: [Ach, LAh, S], carbonated: false}
 mel_core: &mel_core
   all_of:
     - *cher_scope
@@ -39,6 +42,9 @@ mel_core: &mel_core
     - idt_rp: {upper: [Ach], lower: [BT], min: 1.3, open: true}
     - thickness_rp: {codes: [BT], min: 40}
     - attribute_rp: {attribute: oc_pct, threshold: 0.6, direction: min, open: true, codes: [BT], position: first}
+    # v0.9.495 (Hugo, 2026-12-08, audit A6): the Ach and the BTh are not
+    # calcareous (p. 127)
+    - carbonated_rp: {codes: [Ach, LAh, BT], carbonated: false}
 references:
   - code: "chernosols_hapliques"
     ger: "chernosols"
@@ -104,8 +110,12 @@ references:
       all_of:
         - *mel_core
         - horizon_within_rp: {codes: [Ck, K], from: 100, depth: 160}
-        - attribute_rp: {attribute: bs, threshold: 75, direction: min, kind: bs, codes: [Ach, BT], layers: weighted}
-        - attribute_rp: {attribute: bs, threshold: 90, direction: max, kind: bs, codes: [Ach, BT], layers: weighted}
+        # v0.9.495 (Hugo, 2026-12-08, audit A7): S/CEC 75-90 % in the Ach and
+        # in the BTh, each (p. 127), not their mean
+        - attribute_rp: {attribute: bs, threshold: 75, direction: min, kind: bs, codes: [Ach], layers: weighted}
+        - attribute_rp: {attribute: bs, threshold: 90, direction: max, kind: bs, codes: [Ach], layers: weighted}
+        - attribute_rp: {attribute: bs, threshold: 75, direction: min, kind: bs, codes: [BT], layers: weighted}
+        - attribute_rp: {attribute: bs, threshold: 90, direction: max, kind: bs, codes: [BT], layers: weighted}
     imperfect:
       - criterion: "the Ck or K outside 100-160 cm or S/CEC outside 75-90 % (p. 127; default 21)"
         page: "127"

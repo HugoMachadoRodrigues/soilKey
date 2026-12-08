@@ -171,7 +171,7 @@ test_that("the 44 example profiles keep their WRB 2022 names", {
   expected <- c(
     acrisol_canonical = "Chromic Acrisol (Loamic, Cutanic, Differentic, Epic, Geric, Ochric, Profondic)",
     alisol_canonical = "Haplic Alisol (Loamic, Hyperalic, Cutanic, Differentic, Epic, Humic, Profondic)",
-    andosol_canonical = "Eutric Umbric Hydric Vitric Silandic Andosol (Loamic, Hyperhumic)",
+    andosol_canonical = "Eutric Umbric Vitric Silandic Andosol (Loamic, Hyperhumic)",  # v0.9.495: Hydric lost (andic needs P retention too)
     anthrosol_canonical = "Hortic Anthrosol (Loamic, Eutric)",
     arenosol_canonical = "Hypereutric Sideralic Arenosol (Claric, Ochric)",
     argissolo_canonical = "Ferralic Lixisol (Clayic, Cutanic, Differentic, Epic, Ochric, Profondic)",

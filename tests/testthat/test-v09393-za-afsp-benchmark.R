@@ -29,7 +29,7 @@ test_that("every form name is read in the three shapes, with its era", {
   expect_identical(m$form_code, f$code)
   expect_true(all(m$era == "form_only"))
   expect_identical(.m393(c("Hutton,", "Hutton Form"))$era, c("form_only", "form_only"))
-  expect_identical(soilKey:::.za_form_name(c("Hu", "[Ia]", "Zz")), c("Hutton", "Inanda", NA))
+  expect_identical(soilKey:::.za_form_name(c("Hu", "Ia", "Zz")), c("Hutton", "Inanda", NA))  # v0.9.495 audit A1: Inanda is Ia
 })
 
 test_that("every family is read from a 1991 label of its form, and only of its form", {
@@ -48,7 +48,7 @@ test_that("every family is read from a 1991 label of its form, and only of its f
   expect_true(is.na(m$family_code))
   expect_identical(m$family_unread, "Glenariff")
   m <- .m393("Inanda Form, Glenariff Family")
-  expect_identical(m$family_code, "[Ia]2200")
+  expect_identical(m$family_code, "Ia2200")  # v0.9.495 audit A1: Inanda is Ia
 })
 
 test_that("exact names only; the misspellings are tried only on an unread label, flagged", {
@@ -169,7 +169,7 @@ test_that("the benchmark runs end to end on synthetic profiles and labels", {
   expect_identical(sc$n[2:4], c(3L, 1L, 1L))
   fm <- b$family
   expect_identical(c(fm$labels_1991, fm$family_read, fm$sk_family, fm$agree), c(1L, 1L, 1L, 1L))
-  expect_true(any(b$confusion$label == "Hu" & b$confusion$soilKey == "[Ia]"))
+  expect_true(any(b$confusion$label == "Hu" & b$confusion$soilKey == "Ia"))  # v0.9.495 audit A1: Inanda is Ia
   md <- readLines(out)
   for (h in c("^## Labels read", "^## Form agreement", "^## Family agreement", "^## By form of the label",
               "^## Confusions"))

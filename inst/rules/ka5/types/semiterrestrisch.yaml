@@ -13,9 +13,8 @@ types:
       page: "pp. 254, 285"
       formula: "(z)(e)Ai/((z)(e)lC/)zeG"
       tests:
-        none_of:
-          - horizon_within_ka5: {masters: ["G"], max_cm: 20}
-      notes: "Mostly no G horizon under 2 dm."
+        default: true
+      notes: "Mostly ('meist', p. 254) no G horizon under 2 dm: typical, not required; the only type of the class, so the default (Hugo, 2026-12-08, audit A4); a G under 2 dm is noted."
   "M":
     - code: "MR"
       name: "Rohmarsch"

@@ -154,10 +154,16 @@ luvisol <- function(pedon, min_cec = 24, max_al_sat = 50) {
   missing <- character(0)
   if (is.na(passed)) {
     if ("cec" %in% names(tests) && is.na(tests$cec))
-      missing <- c(missing, tests$cec_detail$missing, "cec_cmol", "clay_pct")
-    if ("al" %in% names(tests) && is.na(tests$al))
-      missing <- c(missing, "al_cmol", "ca_cmol", "mg_cmol", "k_cmol", "na_cmol",
+      # v0.9.494: what the CEC-per-clay test names, not always clay too
+      missing <- c(missing, tests$cec_detail$missing %||% c("cec_cmol", "clay_pct"))
+    if ("al" %in% names(tests) && is.na(tests$al)) {
+      hh <- pedon$horizons
+      al_cols <- c("al_cmol", "ca_cmol", "mg_cmol", "k_cmol", "na_cmol",
                    "ph_h2o", "oc_pct")
+      gap <- al_cols[vapply(al_cols, function(k) is.null(hh[[k]]) || anyNA(hh[[k]]),
+                            logical(1))]
+      missing <- c(missing, if (length(gap)) gap else al_cols)
+    }
   }
   DiagnosticResult$new(
     name      = name,

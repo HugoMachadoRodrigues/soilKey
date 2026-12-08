@@ -29,7 +29,9 @@ test_that("v0.9.139: calcic() core is byte-identical when morphology is absent",
   uni <- mkh(data.frame(top_cm = c(0, 20, 40), bottom_cm = c(20, 40, 80),
                         designation = c("A", "C1", "C2"), caco3_pct = c(20, 20, 20)))
   expect_true(isTRUE(.calcic_impl(prh(uni))$passed))
-  expect_true(isTRUE(calcic(prh(uni))$passed))
+  # v0.9.495 (Hugo, 2026-12-08): secondary carbonates not recorded leave the
+  # WRB calcic undecided unless the designation carries a k
+  expect_true(is.na(calcic(prh(uni))$passed))
   # v0.9.142: the core now carries the refine-when-present enrichment sub-test.
   expect_named(.calcic_impl(make_calcisol_canonical())$evidence,
                c("caco3", "enrichment", "thickness"))

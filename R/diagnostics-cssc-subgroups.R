@@ -1387,7 +1387,8 @@ eluvial_horizon_cssc <- function(pedon, min_cm = 2) {
 #' HCl). A Bm (or a B that may be one) is calcareous by measured
 #' carbonates when they decide: 0.5 % CaCO3 equivalent or more passes (the
 #' level at which effervescence is visible, as in protocalcic_properties()),
-#' none fails; otherwise by a k in its designation.
+#' none fails, whatever the designation says (v0.9.495); otherwise by a k in
+#' its designation.
 #' @noRd
 calcareous_b_cssc <- function(pedon, min_cm = 5, min_caco3_pct = 0.5) {
   x <- .cssc_horizons(pedon); h <- x$h
@@ -1399,8 +1400,11 @@ calcareous_b_cssc <- function(pedon, min_cm = 5, min_caco3_pct = 0.5) {
                  ifelse(h$caco3_pct >= min_caco3_pct, TRUE,
                         ifelse(h$caco3_pct <= 0, FALSE, NA)))
   k <- .cssc_has_suffix(x$parsed, "k", weak = "any")
-  # the Canadian letter first, the CaCO3 where no letter is read (audit R34)
-  carb <- ifelse(!is.na(k), k, prop)
+  # v0.9.495 (Hugo, 2026-12-08): a measured CaCO3 that decides wins over the
+  # letter (a Bmk with 0 % is not calcareous, a Bm with 2 % is); the letter
+  # decides where the CaCO3 is not measured or is a trace (until then the
+  # Canadian letter came first, audit R34)
+  carb <- ifelse(!is.na(prop), prop, k)
   r <- .cssc_run_lo_hi(x, .cssc_and3v(cand, carb))
   passed <- .cssc_thick_test(r$lo, r$hi, min_cm, strict = FALSE)
   # not under a carbonate-free B of 5 cm (Ch 5, pp. 64-70; audit R33, the one

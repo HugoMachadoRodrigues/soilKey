@@ -27,10 +27,12 @@
            clay_pct = 8, silt_pct = 10, sand_pct = 82, oc_pct = 0.3),
   G = list(designation = "G", munsell_value_moist = 5, munsell_chroma_moist = 1, munsell_value_dry = 6, munsell_chroma_dry = 1,
            structure_type = "angular blocky", structure_grade = "moderate", clay_pct = 40, silt_pct = 25, sand_pct = 35),
+  # v0.9.495 (Hugo, 2026-12-08, audit C7; decision 8): the apedal B record
+  # their uniform colour, as variegation not recorded is now undecided
   RAB = list(designation = "B", munsell_hue_moist = "2.5YR", munsell_value_moist = 3, munsell_chroma_moist = 6,
-             munsell_hue_dry = "2.5YR", munsell_value_dry = 4, munsell_chroma_dry = 6, clay_pct = 25),
+             munsell_hue_dry = "2.5YR", munsell_value_dry = 4, munsell_chroma_dry = 6, variegated_colors = "none", clay_pct = 25),
   YAB = list(designation = "B", munsell_value_moist = 5, munsell_chroma_moist = 6, munsell_value_dry = 6, munsell_chroma_dry = 6,
-             clay_pct = 25),
+             variegated_colors = "none", clay_pct = 25),
   RSB = list(designation = "B", munsell_hue_moist = "2.5YR", munsell_value_moist = 3, munsell_chroma_moist = 4,
              munsell_hue_dry = "2.5YR", munsell_value_dry = 4, munsell_chroma_dry = 4, structure_type = "subangular blocky",
              structure_grade = "moderate", clay_pct = 45, silt_pct = 20, sand_pct = 35),
@@ -52,7 +54,9 @@
              redoximorphic_features_pct = 25, mottle_colors = "10YR 6/1; 7.5YR 5/8", clay_pct = 30),
   HPL = list(designation = "Bm", munsell_hue_moist = "7.5YR", munsell_value_moist = 5, munsell_chroma_moist = 8,
              cementation_class = "indurated", pan_type = "ferricrete", plinthite_pct = 60),
-  UMW = list(designation = "C", munsell_value_moist = 5, munsell_chroma_moist = 4, redoximorphic_features_pct = 10,
+  # v0.9.495 (Hugo, 2026-12-08, audit B7; decision 6): a grey matrix, as the
+  # wet unconsolidated material is now read by its matrix only
+  UMW = list(designation = "C", munsell_value_moist = 5, munsell_chroma_moist = 2, redoximorphic_features_pct = 10,
              mottle_colors = "10YR 6/2", clay_pct = 25),
   USW = list(designation = "C", munsell_value_moist = 5, munsell_chroma_moist = 2, munsell_value_dry = 6, munsell_chroma_dry = 2,
              clay_pct = 30),

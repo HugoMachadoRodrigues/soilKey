@@ -86,7 +86,16 @@
     whole = list(ly, sprintf("the %s", nm)),
     # the upper layer of the first B, as P defines the B1 (Q20; R5, Hugo,
     # 2026-11-06), whatever its designation
-    B1 = list(utils::head(ly, 1L), sprintf("the B1 of the %s", nm)),
+    B1 = {
+      b1 <- utils::head(ly, 1L)
+      # v0.9.495 (Hugo, 2026-12-08, audit C11; decision 11): a transitional
+      # layer (BA, AB, B/A) at the top of the B stays the B1 (R5), with a
+      # note: P defines the B1 as the uppermost part of the master B
+      d1 <- if (length(b1)) .za_des(x, b1) else NA_character_
+      tr <- isTRUE(grepl("^[0-9]*([AEB][AEB]|[AEB]/[AEB])", d1)) && !isTRUE(grepl("^[0-9]*B[a-z0-9]*$", d1))
+      list(b1, sprintf("the B1 of the %s%s", nm,
+                       if (tr) sprintf(", the transitional layer '%s' read as the B1 (R5; P: the B1 is the uppermost part of the master B)", d1) else ""))
+    },
     upper = list(utils::head(ly, 1L), sprintf("the upper layer of the %s", nm)),
     lower = list(utils::tail(ly, 1L), sprintf("the lower layer of the %s", nm)),
     below = list(utils::head(under, 1L), sprintf("the layer under the %s", nm)),
@@ -347,6 +356,17 @@
     note <- c(note, sprintf("EC %s dS/m: soluble salts may raise the S-value (default 10), flagged", format(ec)))
   }
   if (is.na(clay) || clay <= 0) return(.za_fc_rec(NA, cls, missing = "clay_pct", note = "clay of the B1 not recorded"))
+  # v0.9.495 (Hugo, 2026-12-08, audit C10; decision 10): with no
+  # exchangeable cation recorded, the S-value is the base saturation times
+  # the CEC, flagged, as the melanic and humic A read it (.za_base_ratio())
+  if (all(is.na(cat_))) {
+    bs <- .za_num(x, i, "bs_pct"); cec <- .za_num(x, i, "cec_cmol")
+    if (!is.na(bs) && !is.na(cec)) {
+      cat_ <- c(ca_cmol = bs * cec / 100, mg_cmol = 0, k_cmol = 0, na_cmol = 0)
+      tag <- c(tag, "bases_from_bs")
+      note <- c(note, "exchangeable cations not recorded: the S-value from the base saturation and the CEC, flagged (FC 8)")
+    }
+  }
   s <- sum(cat_, na.rm = TRUE)
   v <- s * 100 / clay
   lo <- .za_thv("dystrophic_max"); hi <- .za_thv("eutrophic_min")
@@ -391,6 +411,12 @@
   cb <- .za_num(x, i, "clay_pct")
   ae <- which(vapply(el[seq_len(w$k - 1L)], function(e) any(e$codes %in% c(.ZA_TOPSOILS, "E")), NA))
   above <- if (w$k > 1L) el[[w$k - 1L]] else NULL
+  # v0.9.495 (Hugo, 2026-12-08, audit C12; decision 12): the A supplied
+  # for a truncated profile has no layer, so the luvic B1 is undecided, with
+  # a note (K Knersvlakte note i is silent on it)
+  if (!is.null(above) && identical(above$flag, "truncated"))
+    return(.za_fc_rec(NA, cls,
+                      note = "a truncated profile: the A is supplied, with no layer, so the luvic B1 (FC 10) is undecided"))
   if (is.null(above) || !any(above$codes %in% c(.ZA_TOPSOILS, "E")) || !length(above$layers))
     return(.za_fc_rec(NA, cls, note = "no A or E described directly above the B1"))
   j <- utils::tail(above$layers, 1L)
@@ -625,13 +651,32 @@
   lim <- min(e$bottom + .za_thv("organic_rock_depth") / 10, .za_thv("diagnostic_depth") / 10)
   # every layer under the O (the part "below" names the first)
   under <- if (length(e$layers)) x$ord[which(x$rank > max(x$rank[e$layers]))] else integer(0)
-  ly <- under[which(!is.na(x$top[under]) & x$top[under] <= lim & x$top[under] < .za_thv("diagnostic_depth") / 10)]
+  # v0.9.495 (Hugo, 2026-12-08, audit C1): a layer whose top is not
+  # recorded is read in its place: within the limit when a layer below it
+  # starts within it, beyond when a layer above it starts beyond, else
+  # undecided (rock or saprolite there leaves the class undecided)
+  dl <- .za_thv("diagnostic_depth") / 10
+  inside <- vapply(seq_along(under), function(k) {
+    t <- x$top[under[k]]
+    if (!is.na(t)) return(t <= lim && t < dl)
+    after <- x$top[under[seq_along(under) > k]]; before <- x$top[under[seq_len(k - 1L)]]
+    if (any(!is.na(after) & after <= lim & after < dl)) return(TRUE)
+    if (any(!is.na(before) & (before > lim | before >= dl))) return(FALSE)
+    NA
+  }, NA)
+  ly <- under[!(inside %in% FALSE)]
   und <- FALSE; miss <- character(0)
   for (i in ly) {
-    if (.za_is_rock(x, i)) return(.za_fc_rec("rock_or_saprolite", note = sprintf("rock at %s cm, under the O", format(x$top[i]))))
+    sure <- isTRUE(inside[match(i, under)])
+    at <- if (is.na(x$top[i])) "an unrecorded depth" else sprintf("%s cm", format(x$top[i]))
+    if (.za_is_rock(x, i)) {
+      if (sure) return(.za_fc_rec("rock_or_saprolite", note = sprintf("rock at %s, under the O", at)))
+      und <- TRUE; miss <- c(miss, "top_cm"); next
+    }
     s <- .za_t_SAP(x, i)
-    if (isTRUE(s$passed)) return(.za_fc_rec("rock_or_saprolite", note = c(s$note, sprintf("saprolite at %s cm, under the O", format(x$top[i]))),
-                                            tag = s$tag))
+    if (isTRUE(s$passed) && sure) return(.za_fc_rec("rock_or_saprolite", note = c(s$note, sprintf("saprolite at %s, under the O", at)),
+                                                     tag = s$tag))
+    if (isTRUE(s$passed)) { und <- TRUE; miss <- c(miss, "top_cm") }
     if (is.na(s$passed)) { und <- TRUE; miss <- c(miss, s$missing) }
   }
   if (und) return(.za_fc_rec(NA, cls, missing = miss, note = "a layer under the O may be saprolite"))
@@ -798,6 +843,9 @@ family_class_za <- function(pedon, criterion, part = "whole", horizon = "-", cla
   cl <- texture_class_from_pct(v[["clay_pct"]], v[["silt_pct"]], v[["sand_pct"]])
   txt <- unname(.ZA_TEXTURE[cl])
   if (is.na(txt)) return(none)
+  # v0.9.495 (Hugo, 2026-12-08, audit C3): the general rules divide the sand
+  # class into pure sand (more than 95 % sand) and sand (85-95 %)
+  if (identical(cl, "S") && v[["sand_pct"]] > 95) txt <- "pure sand"
   sg <- unique(stats::na.omit(vapply(ly, function(i) .za_txt(x, i, "sand_grade"), "")))
   if (length(sg) == 1L && sg %in% c("fine", "medium", "coarse") && grepl("sand", txt)) txt <- paste(sg, txt)
   list(text = txt, note = NA_character_)

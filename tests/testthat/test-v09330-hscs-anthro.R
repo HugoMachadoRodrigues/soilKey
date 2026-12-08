@@ -221,8 +221,13 @@ test_that("the anthropogenic subtypes", {
   .hu_only_mine()
   p <- make_hscs2024_example("anthropogenic")
   expect_identical(.hu_name(p), "M\u0171term\u00e9kes, terrikus Antropog\u00e9n talaj (sek\u00e9lyen t\u00f6bbr\u00e9teg\u0171, v\u00e1lyog)")
-  # mutermekes: 9 % artefacts (the soil is anthropogenic by its fill)
+  # mutermekes: 9 % artefacts (the soil is anthropogenic by its u horizons);
+  # v0.9.495 (Hugo, 2026-12-08, audit A1, decision 1): a layer of fill counts 100 % as
+  # human-made material (8.4, p. 28), so the example's fill makes it
+  # mutermekes; with no layer origin recorded it is not
   q <- .hu_mod("anthropogenic", list(artefacts_pct = c(10, 10, 0)))
+  expect_true(.hu_p("mutermekes", q)$passed)
+  q <- .hu_mod("anthropogenic", list(artefacts_pct = c(10, 10, 0), layer_origin = NA_character_))
   expect_false(.hu_p("mutermekes", q)$passed)
   expect_identical(classify_hscs2024(q, on_missing = "silent")$levels$code[1], "ANT")
   # terrikus: the raised surface and the original one alike, or another

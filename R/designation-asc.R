@@ -47,14 +47,17 @@
 .parse_designation_asc1 <- function(d) {
   d <- .asc_clean_designation(d)
   if (is.na(d) || !nzchar(d)) return(NULL)
-  m <- regmatches(d, regexec("^([0-9]*)([OPABCDR])([0-9]*)(/?)([OPABCDR]?)([0-9]*)([a-z]*)([0-9]*)$", d))[[1]]
+  # v0.9.495 (Hugo, 2026-12-08, audit C9): suffix letters after the
+  # trailing digits (Bt1k, Bt2n, Ap1j, Ap2cc) are read with the others; up
+  # to 0.9.494 such a designation could not be read
+  m <- regmatches(d, regexec("^([0-9]*)([OPABCDR])([0-9]*)(/?)([OPABCDR]?)([0-9]*)([a-z]*)([0-9]*)([a-z]*)$", d))[[1]]
   if (length(m) == 0L) return(NULL)
   if (nzchar(m[5L]) && !nzchar(m[6L])) return(NULL)   # a slash with no second master
   list(prefix = m[2L], master = m[3L], digits = m[4L], intermingled = nzchar(m[5L]),
        master2 = m[6L], digits2 = m[7L], transition = nzchar(m[6L]),
        digit = if (nzchar(m[4L])) substr(m[4L], 1L, 1L) else "",
        digit2 = if (nzchar(m[7L])) substr(m[7L], 1L, 1L) else "",
-       subdiv = m[4L], suffixes = strsplit(gsub("ss", "", m[8L]), "")[[1]], trailing = m[9L])
+       subdiv = m[4L], suffixes = strsplit(gsub("ss", "", paste0(m[8L], m[10L])), "")[[1]], trailing = m[9L])
 }
 
 # The role of a parsed Australian designation.
@@ -132,6 +135,16 @@
     if (lamellae[i] && is.null(.parse_designation_asc1(d[i]))) {
       role[i] <- "lamellae"; sfx[[i]] <- character(0); next
     }
+    # v0.9.495 (Hugo, 2026-12-08, audit C9): suffix letters with no master
+    # (k, m, km): the master and so the role are unknown, but the suffixes
+    # say what the layer holds (carbonate, cementation) and are read
+    di0 <- sub("\\?+$", "", sub("[[:space:](].*$", "", di))
+    if (grepl("^[bcdefghjkmnpqrstwxyz]+$", di0)) {
+      # (the older cb and sb alone are bleaching, read so in .asc_horizons)
+      role[i] <- "other"; sfx[[i]] <- strsplit(gsub("ss|se", "", di0), "")[[1]]
+      buried[i] <- "b" %in% sfx[[i]]
+      next
+    }
     if (nota$ok) {
       p <- .parse_designation_asc1(d[i])
       if (is.null(p)) { role[i] <- "other"; sfx[[i]] <- character(0); next }
@@ -145,10 +158,11 @@
       # The ss of slickensides and the se of sulfides are not an s, and the
       # a, e and i of an O tell its decomposition, not a bleached horizon.
       di <- sub("\\?+$", "", sub("[[:space:](].*$", "", trimws(d[i])))
-      m <- regmatches(di, regexec("^([0-9]*)([OAEBCRHLW])(/?)([OAEBCRHLW]?)([a-z]*)", di))[[1]]
+      m <- regmatches(di, regexec("^([0-9]*)([OAEBCRHLW])(/?)([OAEBCRHLW]?)([a-z]*)[0-9]*([a-z]*)", di))[[1]]
       if (length(m) == 0L) { role[i] <- "other"; sfx[[i]] <- character(0); next }
       prefix[i] <- m[2L]
-      letters_s <- gsub("ss|se", "", m[6L])
+      # v0.9.495 (audit C9): suffixes after a vertical subdivision (Bt1k) too
+      letters_s <- gsub("ss|se", "", paste0(m[6L], m[7L]))
       s <- strsplit(letters_s, "")[[1]]
       a <- m[3L]; b <- m[5L]
       dec <- if (a == "O" && !nzchar(b)) intersect(s, c("a", "e", "i")) else character(0)

@@ -4,8 +4,8 @@
 # the order of van Huyssteen (2020), which follows the book's (V 9; Q6).
 # Written by data-raw/za1991_key.R; edit there.
 #
-#   code         SASRI (1999), else the 2018 code of the same name; [Ia] and
-#                [Py] are soilKey's (no code in any open source)
+#   code         SASRI (1999), else the 2018 code of the same name; [Py]
+#                is soilKey's (no code in any open source)
 #   name         as printed (Kimberly, Vilafontes; aliases as V and W write them)
 #   name_en      soilKey's gloss: the sequence of printed horizon names
 #   sequence     the tokens of horizons.yaml, from the top
@@ -55,17 +55,17 @@ forms:
     all_of:
     - form_sequence_za:
         form: Ma
-- code: '[Ia]'
+- code: Ia
   name: Inanda
   name_en: Humic A / Red apedal B
-  code_source: soilkey
+  code_source: sasri1999
   sequence: HA-RAB
   pages: K 6; V 5.4
   closed_on: []
   tests:
     all_of:
     - form_sequence_za:
-        form: '[Ia]'
+        form: Ia
 - code: Lu
   name: Lusiki
   name_en: Humic A / Pedocutanic B
@@ -230,7 +230,7 @@ forms:
 - code: Lo
   name: Longlands
   name_en: Orthic A / E horizon / Soft plinthic B
-  code_source: sat2018
+  code_source: sasri1999
   sequence: OA-E-SPL
   pages: K 20; V 5.19
   closed_on: []
@@ -374,7 +374,7 @@ forms:
 - code: Cf
   name: Cartref
   name_en: Orthic A / E horizon / Lithocutanic B
-  code_source: sat2018
+  code_source: sasri1999
   sequence: OA-E-LCU
   pages: K 31; V 5.30
   closed_on: []
@@ -898,7 +898,7 @@ forms:
 - code: Gs
   name: Glenrosa
   name_en: Orthic A / Lithocutanic B
-  code_source: sat2018
+  code_source: sasri1999
   sequence: OA-LCU
   pages: K 71-72; V 5.70
   closed_on: []

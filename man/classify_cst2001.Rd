@@ -30,7 +30,8 @@ A \code{\link{ClassificationResult}} with \code{system_id}
   \code{book_provisional}), the key trace with the horizon panel,
   \code{provisional_because}, and, when a class was assigned on a
   provisional reading, in \code{candidates} the class the key would
-  reach without it (\code{kind} "alternative").
+  reach without it (\code{kind} "alternative"; the grade is then C at
+  most, since v0.9.495).
 }
 \description{
 Keys a \code{\link{PedonRecord}} through the Chinese Soil Taxonomy
@@ -42,12 +43,14 @@ Ferrosols, Argosols, Cambosols and Primosols), their 39 suborders and
 their 138 groups (key 5.2), with soilKey's residuals \code{[E2] [Other
 Ferralosols]}, \code{[A1.4] [Other Permagelic Histosols]} and
 \code{[A2.5] [Other Orthic Histosols]} where the book prints none (the
-name stops there, with a note). Since v0.9.375 it keys the subgroups of
+name stops there, with a note; reached past a class of its level that
+the data leave undecided, it is named all the same, grade C at most, the
+undecided classes in \code{provisional_because} and a warning). Since v0.9.375 it keys the subgroups of
 orders A to G (176, with \code{[A1.3.x]} Lithic Hemi-Permagelic Histosols,
 listed in Appendix 1 only, at its Appendix position); their criteria are
 written as presets (\code{inst/rules/cst2001/presets.yaml}), expanded
-when the rules are loaded. The groups of orders H to N stop at the group,
-with a note, until their subgroups follow in a later release.
+when the rules are loaded. Since v0.9.376 it keys the 412 subgroups of
+orders H to N too, so all 588 subgroups of the book are keyed.
 }
 \details{
 The key is read in the book's order, the first class whose criteria pass

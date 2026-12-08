@@ -13,7 +13,9 @@
             munsell_chroma_moist = 4, munsell_hue_dry = "10YR", munsell_value_dry = 6,
             munsell_chroma_dry = 4, structure_type = "massive", structure_grade = "structureless",
             clay_pct = 20, silt_pct = 20, sand_pct = 60, oc_pct = 0.3, effervescence_class = "none",
-            clay_films_amount = "none")
+            clay_films_amount = "none", variegated_colors = "none")
+  # v0.9.495 (audit C7, decision 8): variegation not recorded is undecided,
+  # so the plain layer records its uniform colour, as it records no cutans
   a <- list(...)
   d[names(a)] <- a
   d
@@ -247,9 +249,11 @@ test_that("the position pass: the same grey layer is G, USW or UMW by what lies 
   p3 <- .za_P(.za_A(), pcu, g)
   expect_identical(.codes(p3), c("OA", "PCU", "UMW"))
   expect_true(unconsolidated_material_wet_za(p3)$passed)
-  # a C under a pedocutanic B: with mottles of wetness UMW, without UMN
+  # a C under a pedocutanic B: v0.9.495 (audit B7, decision 6) the wet
+  # unconsolidated material by a grey matrix only, so grey mottles in a brown
+  # matrix leave it UMN
   p4 <- .za_P(.za_A(), pcu, .za_L(60, 160, designation = "C", redoximorphic_features_pct = 10, mottle_colors = "10YR 6/2"))
-  expect_identical(.codes(p4), c("OA", "PCU", "UMW"))
+  expect_identical(.codes(p4), c("OA", "PCU", "UMN"))
   p5 <- .za_P(.za_A(), pcu, .za_L(60, 160, designation = "C"))
   expect_identical(.codes(p5), c("OA", "PCU", "UMN"))
   expect_true(unconsolidated_material_dry_za(p5)$passed)
@@ -461,9 +465,13 @@ test_that("R3: a B1 with mottles but no grey, over a soft plinthic B2, is apedal
                munsell_chroma_dry = 6, redoximorphic_features_pct = 25, mottle_colors = "10YR 6/1; 7.5YR 5/8", clay_pct = 30)
   p <- .za_P(.za_A(), .yabL(25, 60, designation = "B1", redoximorphic_features_pct = 12, mottle_colors = "7.5YR 5/8"), spl)
   expect_identical(soilKey:::.za_identify(p)$code, c("OA", "YAB", "SPL"))
-  # with grey mottles of its own the B1 is the soft plinthic B
-  p2 <- .za_P(.za_A(), .yabL(25, 60, designation = "B1", redoximorphic_features_pct = 12, mottle_colors = "10YR 6/1"), spl)
+  # with grey and other mottles of its own the B1 is the soft plinthic B;
+  # v0.9.495 (audit B3, decision 1): grey mottles alone do not count toward
+  # the 10 %, so with them only the B1 stays apedal
+  p2 <- .za_P(.za_A(), .yabL(25, 60, designation = "B1", redoximorphic_features_pct = 12, mottle_colors = "10YR 6/1; 7.5YR 5/8"), spl)
   expect_identical(soilKey:::.za_identify(p2)$code[2], "SPL")
+  p3 <- .za_P(.za_A(), .yabL(25, 60, designation = "B1", redoximorphic_features_pct = 12, mottle_colors = "10YR 6/1"), spl)
+  expect_identical(soilKey:::.za_identify(p3)$code[2], "YAB")
 })
 
 test_that("D5: the podzol B on the oxalate route needs 0.5 % organic carbon", {

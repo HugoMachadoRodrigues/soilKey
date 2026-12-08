@@ -502,7 +502,7 @@
 #'     horizon RJ, RY or RU.}
 #'   \item{\code{stratified_body_kidpr}}{A stratified humus body from the
 #'     surface, the agro horizons P and PU over RJ, RY or RU counted with them,
-#'     of \code{min_cm} or more (the stratozems, B.2; Q21).}
+#'     of more than \code{min_cm} (the stratozems, B.2; pp. 28, 39, 128).}
 #'   \item{\code{soil_horizon_within_kidpr}}{A soil horizon (of the profile
 #'     or of a buried soil) starts within \code{max_cm} of the ground (key 2.2,
 #'     step 1). A layer the data leave undecided between soil horizons is one;
@@ -642,10 +642,14 @@ directly_over_kidpr <- function(pedon, upper, lower, gap_cm = 0) {
       if (isFALSE(a)) next
       # layers with no diagnostic horizon passed over, up to gap_cm (one of
       # unknown thickness may or may not fit)
+      # v0.9.495 (Hugo, 2026-12-08, audit A1): a layer with no diagnostic
+      # horizon (key 2.1 position 66, p. 27) may be a transition, which has no
+      # diagnostic value (p. 36): it is passed over, and the answer is
+      # undecided when such a layer lies beyond gap_cm (it proves nothing).
       j <- i + 1L; g <- 0; unsure <- FALSE
-      while (gap_cm > 0 && j <= n && hz[[j]]$kind == "none") {
+      while (j <= n && hz[[j]]$kind == "none") {
         t <- hz[[j]]$thick
-        if (is.na(t)) unsure <- TRUE else if (g + t > gap_cm) break else g <- g + t
+        if (gap_cm > 0 && !is.na(t) && g + t <= gap_cm) g <- g + t else unsure <- TRUE
         j <- j + 1L
       }
       b <- if (j <= n) .kidpr_dv_isk(hz[[j]], lower) else FALSE
@@ -847,8 +851,11 @@ stratified_body_kidpr <- function(pedon, min_cm = 40) {
       break
     }
     rstar <- any(v$f$code[used] %in% .KIDPR_DV_RSTAR)
+    # v0.9.495 (Hugo, 2026-12-08, audit A3): a body of more than min_cm, as
+    # pp. 28, 39 and 128 print it (40 cm itself is the thin deposit of step 3,
+    # which the view and the type table already leave out)
     p <- if (!rstar) (if (open) NA else FALSE) else if (is.na(tot)) NA
-         else if (tot >= min_cm) TRUE else if (open) NA else FALSE
+         else if (tot > min_cm) TRUE else if (open) NA else FALSE
     .kidpr_dv_result("stratified_body_kidpr", p, if (isTRUE(p)) used,
                      list(body_cm = tot, min_cm = min_cm), if (is.na(p)) "designation", "(B.2; Q21)")
   })

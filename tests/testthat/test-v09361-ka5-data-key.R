@@ -208,7 +208,10 @@ test_that("one undesignated layer per master and main suffix", {
                          silt_pct = 30, munsell_hue_moist = c("10YR", "7.5YR", "10YR", "10YR"), munsell_value_moist = c(3, 4, 5, 5),
                          munsell_chroma_moist = c(2, 6, 4, 4), caco3_pct = 0, rock_diggable = c(NA, NA, NA, TRUE))))
   expect_identical(bv[1:2], c("Ah", "Bv"))
+  # v0.9.495 (audit B5): the Bfv is a Bv (p. 95), so the browning is recorded
   expect_identical(.codes(.mk5(list(top_cm = c(0, 15, 50), bottom_cm = c(15, 50, 90), oc_pct = c(2.5, 0.2, 0.1), clay_pct = 12,
+                                    munsell_hue_moist = c("10YR", "7.5YR", "10YR"), munsell_value_moist = c(3, 4, 5),
+                                    munsell_chroma_moist = c(2, 6, 4),
                                     bulk_density_g_cm3 = c(1.0, 0.7, 1.4), caco3_pct = 0, rock_diggable = c(NA, NA, TRUE))))[2], "Bfv")
   expect_identical(.codes(.mk5(list(top_cm = c(0, 15, 60), bottom_cm = c(15, 60, 100), oc_pct = c(3, 0.4, 0.2), clay_pct = c(40, 55, 50),
                                     slickensides = c(NA, "common", NA), structure_type = c("granular", "prismatic", "massive"),

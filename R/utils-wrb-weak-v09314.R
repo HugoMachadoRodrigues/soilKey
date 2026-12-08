@@ -271,7 +271,15 @@ cambisol <- function(pedon) {
   DiagnosticResult$new(
     name = "cambisol", passed = passed, layers = as.integer(layers),
     evidence = list(alternatives = alt, cambic = cb, mineral_surface_cm = ms),
-    missing = if (is.na(passed)) cb$missing %||% character(0) else character(0),
+    # v0.9.494: the missing data of every alternative left undecided, not
+    # only the cambic horizon's
+    missing = if (is.na(passed)) unique(c(
+      if (is.na(alt$cambic)) cb$missing,
+      if (is.na(alt$fragic_thionic_vertic))
+        unlist(lapply(list(fr, th, vt), function(r) if (!is.null(r) && is.na(r$passed)) r$missing)),
+      if (is.na(alt$andic_vitric))
+        unlist(lapply(list(an, vi), function(r) if (!is.null(r) && is.na(r$passed)) r$missing))))
+      else character(0),
     reference = "IUSS Working Group WRB (2022), Chapter 4, Cambisols (p. 122)")
 }
 
@@ -322,8 +330,8 @@ cambisol <- function(pedon) {
 #'   \item a thickness of >= 15 cm, of the adjoining layers that meet 1-3.
 #' }
 #' A layer whose criterion 2 is undecided (secondary carbonates not recorded,
-#' and the CaCO3 below it not measured or not lower) is undecided: carbonates
-#' that are not recorded stay unknown (Hugo, 2026-10-29). Until v0.9.314 such a
+#' and the CaCO3 below it not measured or not lower) is undecided unless its
+#' designation carries a k (Hugo, 2026-12-08). Until v0.9.314 such a
 #' layer was taken as calcic, and a layer over a layer with >= 40\% CaCO3
 #' passed criterion 2.b.
 #' @noRd
@@ -346,10 +354,16 @@ cambisol <- function(pedon) {
   c2b <- .wrb_caco3_2b(h, c1)
   c2 <- ifelse(c2a %in% TRUE | c2b %in% TRUE, TRUE,
                ifelse(c2a %in% FALSE & c2b %in% FALSE, FALSE, NA))
-  # Hugo (2026-10-29): with no secondary carbonates recorded, a layer with
-  # CaCO3 >= 15% keeps meeting criterion 2 by the laboratory, as before the
-  # 2022 reading; recorded secondary carbonates still decide it.
-  c2[is.na(c2) & is.na(sc[c1])] <- TRUE
+  # v0.9.495 (Hugo, 2026-12-08): with no secondary carbonates recorded and
+  # no comparison below, criterion 2 is undecided (it was taken as met since
+  # 2026-10-29), except where the designation carries a k (accumulation of
+  # secondary carbonates, WRB 2022 Ch 10.2, Table 10.2, p. 227), which the
+  # pedologist wrote from the field and which meets it.
+  if (length(c1)) {
+    d <- .desg_master(h$designation %||% rep(NA_character_, n), site = pedon$site)
+    k <- !is.na(d[c1]) & grepl("^[A-Z]+[a-z]*k", d[c1])
+    c2[is.na(c2) & is.na(sc[c1]) & k] <- TRUE
+  }
   tests$secondary <- .subtest_result(
     passed  = if (any(c2 %in% TRUE)) TRUE else if (anyNA(c2)) NA else FALSE,
     layers  = c1[c2 %in% TRUE],
@@ -393,8 +407,8 @@ cambisol <- function(pedon) {
   sc <- h$secondary_carbonates_pct %||% rep(NA_real_, n)
   d <- .desg_master(h$designation %||% rep(NA_character_, n), site = site)
   k <- !is.na(d) & grepl("^[A-Z]+[a-z]*k", d)
-  vapply(idx, function(i) if (k[i] || (!is.na(sc[i]) && sc[i] > 0)) TRUE
-                          else if (!is.na(sc[i])) FALSE else NA, NA)
+  # v0.9.495 (Hugo, 2026-12-08): a recorded amount decides over the letter
+  vapply(idx, function(i) if (!is.na(sc[i])) sc[i] > 0 else if (k[i]) TRUE else NA, NA)
 }
 
 # The same for secondary gypsum: visible gypsum of pedogenic origin
@@ -405,8 +419,8 @@ cambisol <- function(pedon) {
   gv <- h$gypsum_visible_pct %||% rep(NA_real_, n)
   d <- .desg_master(h$designation %||% rep(NA_character_, n), site = site)
   y <- !is.na(d) & grepl("^[A-Z]+[a-z]*y", d)
-  vapply(idx, function(i) if (y[i] || (!is.na(gv[i]) && gv[i] > 0)) TRUE
-                          else if (!is.na(gv[i])) FALSE else NA, NA)
+  # v0.9.495 (Hugo, 2026-12-08): a recorded amount decides over the letter
+  vapply(idx, function(i) if (!is.na(gv[i])) gv[i] > 0 else if (y[i]) TRUE else NA, NA)
 }
 
 #' The Gypsisols and Calcisols gates (WRB 2022 Ch 4, p. 116-117): a horizon of

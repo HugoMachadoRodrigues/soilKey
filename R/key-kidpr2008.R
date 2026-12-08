@@ -324,10 +324,16 @@ classify_kidpr2008 <- function(pedon, rules = NULL,
   res$levels <- rbind(lv[1:2, , drop = FALSE], row)
   rownames(res$levels) <- NULL
   res$name <- en
-  if (length(m$provisional_because) || again)
+  if (length(m$provisional_because) || again) {
     res$provisional_because <- unique(c(res$provisional_because,
                                         if (length(m$provisional_because)) paste0("original_soil:", m$provisional_because),
                                         if (again) "original_soil:divisions:CU"))
+    # v0.9.495 (Hugo, 2026-12-08, audit C4): the original soil named past
+    # classes the data leave undecided is inferred by elimination, so the
+    # grade of the chemozem is C at most, as the 0.9.487 cap does for the
+    # levels of the key (which runs before these entries are added)
+    if (!is.null(res$evidence_grade) && isTRUE(res$evidence_grade %in% c("A", "B"))) res$evidence_grade <- "C"
+  }
   res$missing_data <- unique(c(res$missing_data, m$missing_data, if (!length(pol)) "pollutants"))
   path <- paste(ml$code, collapse = "/")
   notes <- if (again) paste(
@@ -347,7 +353,7 @@ classify_kidpr2008 <- function(pedon, rules = NULL,
   res$trace[["chemozem"]] <- list(code = code, name = en, name_native = ru, passed = TRUE,
                                   missing = if (!length(pol)) "pollutants" else character(0),
                                   pollutants = pol, layers = hidx,
-                                  original = list(levels = ml, name = m$name, provisional_because = m$provisional_because,
+                                  original = list(levels = ml, name = m$name, provisional_because = m$provisional_because, trace = m$trace,
                                                   missing = m$missing_data, warnings = m$warnings))
   res
 }
@@ -437,7 +443,10 @@ make_kidpr2008_example <- function(division = c("AA", "AB", "BA", "BB", "BC", "D
                  bottom_cm = c(15, 30, 45, 80, 120, 150), oc_pct = c(2.5, 0.6, 0.4, 0.3, 0.2, 0.1),
                  clay_pct = c(14, 12, 18, 30, 32, 26), silt_pct = 55, sand_pct = c(31, 33, 27, 15, 13, 19),
                  ph_h2o = c(5.2, 5.0, 5.1, 5.3, 5.6, 6.0))),
-    CB = mk(list(designation = c("O", "E", "BHF", "C"), top_cm = c(0, 5, 15, 40), bottom_cm = c(5, 15, 40, 100),
+    # v0.9.495 (Hugo, 2026-12-08, audit C8): the BHF of 1.2 % carbon (humus
+    # under 3 %) is the ochre BF, now written so (p. 60); the BM of CJ with
+    # 1 % CaCO3 writes its carbonates (ca, p. 72)
+    CB = mk(list(designation = c("O", "E", "BF", "C"), top_cm = c(0, 5, 15, 40), bottom_cm = c(5, 15, 40, 100),
                  oc_pct = c(40, 0.4, 1.2, 0.1), clay_pct = c(NA, 3, 5, 3), sand_pct = c(NA, 90, 85, 92),
                  silt_pct = c(NA, 7, 10, 5), ph_h2o = c(3.9, 4.2, 4.6, 5.0))),
     CC = mk(list(designation = c("AO", "BFM", "C"), top_cm = c(0, 8, 50), bottom_cm = c(8, 50, 100),
@@ -460,7 +469,7 @@ make_kidpr2008_example <- function(division = c("AA", "AB", "BA", "BB", "BC", "D
     CI = mk(list(designation = c("AU1", "AU2", "BCA", "Cca"), top_cm = c(0, 25, 50, 100), bottom_cm = c(25, 50, 100, 150),
                  oc_pct = c(4.5, 3, 1, 0.4), caco3_pct = c(0, 0, 10, 12), clay_pct = 35, silt_pct = 45, sand_pct = 20,
                  ph_h2o = c(6.8, 7.0, 8.0, 8.2))),
-    CJ = mk(list(designation = c("AJ", "BM", "BCA", "Cca"), top_cm = c(0, 10, 30, 60), bottom_cm = c(10, 30, 60, 100),
+    CJ = mk(list(designation = c("AJ", "BMca", "BCA", "Cca"), top_cm = c(0, 10, 30, 60), bottom_cm = c(10, 30, 60, 100),
                  oc_pct = c(1, 0.6, 0.3, 0.2), caco3_pct = c(0, 1, 15, 12), ph_h2o = c(7.8, 8.0, 8.4, 8.5))),
     CK = mk(list(designation = c("AU", "SEL", "ASN", "BCAs,cs", "Cca,s"), top_cm = c(0, 12, 20, 45, 80),
                  bottom_cm = c(12, 20, 45, 80, 120), oc_pct = c(3.5, 1.5, 1.8, 0.6, 0.3),

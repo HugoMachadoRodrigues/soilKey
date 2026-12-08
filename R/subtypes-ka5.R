@@ -694,7 +694,9 @@
   for (i in rows) {
     car0 <- fr$carrying[i]
     if (isTRUE(fr$code[i] %in% deep)) { out <- c(out, sprintf("the layer of the %s not known on the data", fr$code[i])); next }
-    if (isTRUE(car0 %in% apart) && isTRUE(.ka5_num(v$x, i, "oc_pct") >= osmin)) {
+    # v0.9.495 (Hugo, 2026-12-08, audit B7): the Ah minimum by the row's
+    # texture (0.6, 0.9 or 1.2 %, p. 93), not the lowest of the three
+    if (isTRUE(car0 %in% apart) && !isFALSE(.ka5_ah_min(v$x, i)$passed) && isTRUE(.ka5_num(v$x, i, "oc_pct") >= osmin)) {
       out <- c(out, sprintf("the %s holds the humus of an Ah: an A part not built on the data", fr$code[i])); next
     }
     if (isTRUE(car0 %in% mpart) && (!is.na(.ka5_txt(v$x, i, "stratification_pattern")) ||

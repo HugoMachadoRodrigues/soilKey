@@ -82,20 +82,57 @@
   pb <- as.character(res$provisional_because %||% character(0))
   if (!length(pb)) return(NULL)
   tt <- tryCatch(.flatten_key_trace(res$trace), error = function(e) NULL)
-  level <- sub(":.*$", "", pb)
-  rest  <- sub("^[^:]*:", "", pb)
-  code  <- sub("^.*/", "", rest)
+  # v0.9.495 (Hugo, 2026-12-08, Russia audit C5): an entry of a profile keyed
+  # inside the key ("original_soil:divisions:CR", the original soil of a
+  # chemozem) is looked up in that profile's own trace, so the report shows
+  # the class's name and missing attributes instead of the raw code
+  sub_tt <- list()
+  for (nm in names(res$trace %||% list())) {
+    o <- res$trace[[nm]]
+    if (is.list(o) && is.list(o$original) && length(o$original$trace))
+      sub_tt[["original_soil"]] <- tryCatch(.flatten_key_trace(o$original$trace), error = function(e) NULL)
+  }
   rows <- lapply(seq_along(pb), function(i) {
-    hit <- if (!is.null(tt) && nrow(tt))
-      which(tt$code == code[i] &
-              (tt$phase == level[i] | startsWith(tt$phase, paste0(level[i], ", as a "))))
+    parts <- strsplit(pb[i], ":", fixed = TRUE)[[1L]]
+    src <- tt
+    if (length(parts) >= 3L && !is.null(sub_tt[[parts[1L]]])) {
+      src <- sub_tt[[parts[1L]]]
+      lvl <- parts[length(parts) - 1L]
+    } else lvl <- parts[1L]
+    code <- sub("^.*/", "", parts[length(parts)])
+    if (length(parts) < 3L || is.null(sub_tt[[parts[1L]]]))
+      code <- sub("^.*/", "", sub("^[^:]*:", "", pb[i]))
+    hit <- if (!is.null(src) && nrow(src))
+      which(src$code == code &
+              (src$phase == lvl | startsWith(src$phase, paste0(lvl, ", as a "))))
     else integer(0)
-    data.frame(level = level[i], code = code[i],
-               name = if (length(hit)) tt$name[hit[1]] else "",
-               missing = if (length(hit)) tt$missing[hit[1]] else "",
+    data.frame(level = parts[1L], code = code,
+               name = if (length(hit)) src$name[hit[1]] else "",
+               missing = if (length(hit)) src$missing[hit[1]] else "",
                stringsAsFactors = FALSE)
   })
   do.call(rbind, rows)
+}
+
+# v0.9.495: the alternative of a provisional reading ($candidates of kind
+# "alternative": the class reached if the reading of instead_of fails).
+.alternative_lines <- function(res) {
+  cd <- res$candidates
+  if (!.is_alternative_candidates(cd)) return(NULL)
+  sprintf(.report_msg("report.alternative_line"), cd$instead_of, cd$code, cd$name)
+}
+
+# v0.9.495 (Hugo, 2026-12-08, Japan audit C8): the soil phases of the
+# Japanese systems (temperature, man-made, forest; SCSJ 2017 chapter V, CSCJ
+# 2011), in English with the basis; they never change the class. NULL for a
+# result without them, and for the FAO-Unesco phases (status column), which
+# have their own section.
+.jp_phase_lines <- function(res) {
+  ph <- tryCatch(res$phases, error = function(e) NULL)
+  if (!is.data.frame(ph) || !nrow(ph) || "status" %in% names(ph) || !"name" %in% names(ph)) return(NULL)
+  bs <- if ("basis" %in% names(ph)) ph$basis else NA_character_
+  sprintf("%s (%s)%s", ph$name, ph$kind %||% "",
+          ifelse(is.na(bs) | !nzchar(bs), "", paste0(": ", bs)))
 }
 
 # The Hungarian subtype and variety properties to show: those the name
@@ -158,19 +195,24 @@
   lv <- res$levels
   if (is.data.frame(lv) && nrow(lv)) {
     has_en <- "name_en" %in% names(lv)
+    # v0.9.495 (Hugo, 2026-12-08, Japan audit C8): the names in the
+    # system's own script (Japanese, Russian), as the print shows them
+    has_nat <- "name_native" %in% names(lv) && any(!is.na(lv$name_native) & nzchar(lv$name_native))
     rows <- vapply(seq_len(nrow(lv)), function(i)
-      sprintf("<tr><td>%s</td><td><code>%s</code></td><td>%s</td>%s</tr>",
+      sprintf("<tr><td>%s</td><td><code>%s</code></td><td>%s</td>%s%s</tr>",
               .html_escape(.report_level_label(lv$level[i])),
               .html_escape(lv$code[i]), .html_escape(lv$name[i]),
-              if (has_en) sprintf("<td>%s</td>", .html_escape(lv$name_en[i])) else ""),
+              if (has_en) sprintf("<td>%s</td>", .html_escape(lv$name_en[i])) else "",
+              if (has_nat) sprintf("<td>%s</td>", .html_escape(ifelse(is.na(lv$name_native[i]), "", lv$name_native[i]))) else ""),
       character(1))
     out <- c(out, sprintf(
-      "<h3>%s</h3><table><thead><tr><th>%s</th><th>%s</th><th>%s</th>%s</tr></thead><tbody>%s</tbody></table>\n",
+      "<h3>%s</h3><table><thead><tr><th>%s</th><th>%s</th><th>%s</th>%s%s</tr></thead><tbody>%s</tbody></table>\n",
       .html_escape(.report_msg("report.levels")),
       .html_escape(.report_msg("report.level")),
       .html_escape(.report_msg("report.code")),
       .html_escape(.report_msg("report.name")),
       if (has_en) sprintf("<th>%s</th>", .html_escape(.report_msg("report.name_en"))) else "",
+      if (has_nat) sprintf("<th>%s</th>", .html_escape(.report_msg("report.name_native"))) else "",
       paste(rows, collapse = "\n")))
   }
   pd <- .provisional_detail(res)
@@ -190,6 +232,13 @@
                           .html_escape(.report_msg(.provisional_intro_key(res))),
                           paste(items, collapse = "\n")))
   }
+  # v0.9.495 (Hugo, 2026-12-08, China audit, report): the class the key
+  # reaches if a provisional reading fails, as the print shows it
+  alt <- .alternative_lines(res)
+  if (!is.null(alt))
+    out <- c(out, sprintf("<h3>%s</h3><ul>%s</ul>\n",
+                          .html_escape(.report_msg("report.alternative")),
+                          paste(sprintf("<li>%s</li>", .html_escape(alt)), collapse = "\n")))
   hp <- .hscs_property_table(res)
   if (!is.null(hp)) {
     rows <- vapply(seq_len(nrow(hp)), function(i)
@@ -216,6 +265,12 @@
                           .html_escape(.report_msg("report.cst_correlation")),
                           .html_escape(.report_msg("report.cst_correlation_desc")),
                           paste(sprintf("<li>%s</li>", .html_escape(cstc)), collapse = "\n")))
+  jph <- .jp_phase_lines(res)
+  if (!is.null(jph))
+    out <- c(out, sprintf("<h3>%s</h3><p class=\"muted\">%s</p><ul>%s</ul>\n",
+                          .html_escape(.report_msg("report.phases")),
+                          .html_escape(.report_msg("report.phases_desc")),
+                          paste(sprintf("<li>%s</li>", .html_escape(jph)), collapse = "\n")))
   fph <- .fao_phase_lines(res)
   if (!is.null(fph))
     out <- c(out, sprintf("<h3>%s</h3><p class=\"muted\">%s</p><ul>%s</ul>\n",
@@ -280,6 +335,10 @@
                           .report_msg(.provisional_intro_key(res))),
              paste(items, collapse = "\n"), "\n\n")
   }
+  alt <- .alternative_lines(res)
+  if (!is.null(alt))
+    out <- c(out, sprintf("### %s\n\n", .report_msg("report.alternative")),
+             paste0("- ", .md_escape_marks(alt), collapse = "\n"), "\n\n")
   hp <- .hscs_property_table(res)
   if (!is.null(hp)) {
     rows <- vapply(seq_len(nrow(hp)), function(i)
@@ -300,6 +359,11 @@
     out <- c(out, sprintf("### %s\n\n%s\n\n", .report_msg("report.cst_correlation"),
                           .report_msg("report.cst_correlation_desc")),
              paste0("- ", .md_escape_marks(cstc), collapse = "\n"), "\n\n")
+  jph <- .jp_phase_lines(res)
+  if (!is.null(jph))
+    out <- c(out, sprintf("### %s\n\n%s\n\n", .report_msg("report.phases"),
+                          .report_msg("report.phases_desc")),
+             paste0("- ", .md_escape_marks(jph), collapse = "\n"), "\n\n")
   fph <- .fao_phase_lines(res)
   if (!is.null(fph))
     out <- c(out, sprintf("### %s\n\n%s\n\n", .report_msg("report.fao_phases"),

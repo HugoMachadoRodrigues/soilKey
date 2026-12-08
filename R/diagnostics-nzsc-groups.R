@@ -250,6 +250,11 @@
 # the sand, more than 40 % (any source) or more than 10 % from an andesitic
 # or basaltic source. A recorded origin of another kind with no glass
 # recorded is not tephric.
+# v0.9.495 (Hugo, 2026-12-08, audit B2; p. 39): where volcanic glass is
+# measured it decides: 10 % or less is not tephric, more than 40 % is, and
+# between the two only on an andesitic or basaltic source or an origin naming
+# tephra; the origin decides alone only without glass. Until 0.9.494 an
+# origin word made a row tephric even with 0-10 % glass measured.
 .nzsc_tephric_rows <- function(pedon, x) {
   h <- x$h; n <- x$n
   own <- paste(.nzsc_txt(h$layer_origin, n), .nzsc_txt(h$rock_origin, n))
@@ -264,9 +269,8 @@
   known <- grepl("[a-z]", org)
   vg <- h$volcanic_glass_pct %||% rep(NA_real_, n)
   ab <- grepl("andesit|basalt", org)
-  out <- ifelse(word, TRUE,
-         ifelse(!is.na(vg), ifelse(vg > 40, TRUE, ifelse(vg > 10, ifelse(ab, TRUE, ifelse(known, FALSE, NA)), FALSE)),
-         ifelse(known, FALSE, NA)))
+  out <- ifelse(!is.na(vg), ifelse(vg > 40, TRUE, ifelse(vg > 10, ifelse(ab | word, TRUE, ifelse(known, FALSE, NA)), FALSE)),
+         ifelse(word, TRUE, ifelse(known, FALSE, NA)))
   ifelse(x$mineral, out, FALSE)
 }
 
@@ -303,6 +307,11 @@
   # the landforms the Diagnostics list
   site_fluvial <- grepl(paste0("flood|estuar|lacustr|alluvial fan|\\bfan\\b|levee|backplain|\\bbar\\b|",
                                "channel|delta|bench|outwash|swamp"), land)
+  # v0.9.495 (Hugo, 2026-12-08, audit C8): a landform of fluvial genesis
+  # (site$landform_genesis; glacio-fluvial is not read so) is a fluvial
+  # landform (p. 26)
+  gen <- tolower(as.character(.nzsc_site1(pedon, "landform_genesis") %|NA|% ""))
+  site_fluvial <- site_fluvial || (grepl("fluvi|alluvi", gen) && !grepl("glaci", gen))
   orig <- .nzsc_txt(h$layer_origin, n)
   # v0.9.319 (Hugo): a river deposit is fluvial, and alluvium is also read
   # in the spelling aluvium (both written so in NSD parent-rock notes)
@@ -860,7 +869,13 @@ aged_argillic_semiarid_nzsc <- function(pedon) {
   neutral <- grepl("^N", toupper(trimws(as.character(h$munsell_hue_moist))))
   red <- ifelse(neutral, FALSE, ifelse(is.na(hue), NA, ifelse(hue <= 17.5, TRUE,
          ifelse(abs(hue - 20) < 0.01, ifelse(is.na(ch), NA, ch >= 6), FALSE))))
-  .nzsc_group("aged_argillic_semiarid_nzsc", .nzsc_any(.and3v(a, red)), "S, SA",
+  # v0.9.495 (Hugo, 2026-12-08, audit B1): "in part" (p. 141) is read as the
+  # "in some part" of the Aged Argillic Pallic Soils (p. 110), a part 10 cm or
+  # more thick, as readings.yaml says PJA reads it; until 0.9.494 any row
+  # passed, however thin
+  arows <- which(!(a %in% FALSE) & !is.na(h$top_cm))
+  v <- if (!length(arows)) FALSE else .nzsc_some_part(x, arows, .and3v(a, red))
+  .nzsc_group("aged_argillic_semiarid_nzsc", v, "S, SA",
               missing = c("designation", "munsell_hue_moist", "munsell_chroma_moist"))
 }
 

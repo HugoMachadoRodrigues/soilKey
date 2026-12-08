@@ -538,6 +538,9 @@ qual_luvic <- function(pedon) .qual_argic_family(pedon, "Luvic", cec = "high", a
     } else {
       # mineral material -> exchangeable Al vs bases
       alc <- h$al_cmol[i]
+      # v0.9.494: exchangeable Al recorded as KCl-extractable Al (the WRB
+      # method, Annex 2) where al_cmol is not
+      if (is.na(alc) && !is.null(h$al_kcl_cmol)) alc <- h$al_kcl_cmol[i]
       bcmol <- c(h$ca_cmol[i], h$mg_cmol[i], h$k_cmol[i], h$na_cmol[i])
       als <- h$al_sat_pct[i]
       # v0.9.489: with a base not recorded the sum of the others is only a

@@ -16,7 +16,13 @@
 # the soil below a description that does not end on rock) may hold the layer
 # (.hscs_run); FALSE for a feature recorded when met, which is absent there
 # (readings.yaml, "Depths and the soil surface").
-.hscs_chem_run <- function(x, ok, top_max, min_th, open = TRUE) {
+# v0.9.495 (Hugo, 2026-12-08, audit B6, decision 11): `clip`, "within X cm
+# a layer at least Y cm thick" counts only the part above X (.hscs_clip()).
+.hscs_chem_run <- function(x, ok, top_max, min_th, open = TRUE, clip = FALSE) {
+  if (clip && is.finite(top_max)) {
+    cx <- .hscs_clip(x, top_max, ok, below_open = open)
+    x <- cx$x; ok <- cx$ok
+  }
   top <- .hscs_run_top(x, ok, top_max, min_th)
   if (!is.na(top)) return(list(passed = TRUE, top = top))
   if (open) return(list(passed = .hscs_run(x, ok, top_max, min_th), top = NA_real_))
@@ -120,11 +126,19 @@
 # felszintol szamitott 100 cm-en belul legalabb 15 cm vastag", p. 29-31). The
 # secondary carbonates of erosen are recorded when met, so the part not
 # described holds none.
+# v0.9.495 (Hugo, 2026-12-08, audit B1, decision 7): the 15 cm are of
+# material of that degree or a stronger one ("at least" of 8.4, p. 28; the
+# Mezosegi key's "legalabb gyengen karbonatos", p. 17), so a run mixing
+# degrees counts for the weakest of them; the row of degrees names the
+# strongest that reaches 15 cm. (B6, decision 11) only the part within 100 cm
+# counts.
+.HSCS_CARBONATE_DEGREES <- c("nyomokban", "gyengen", "kozepesen", "eros")
 .hscs_p_carbonate_degree <- function(x, degree) {
   miss <- c("caco3_pct", "effervescence_class", if (degree == "eros") "secondary_carbonates_pct")
   if (is.na(x$surface)) return(.hscs_prop(NA, missing = miss))
-  ok <- .hscs_carbonate_material_rows(x, degree)
-  r <- .hscs_chem_run(x, ok, x$surface + 100, 15, open = degree != "eros")
+  degs <- .HSCS_CARBONATE_DEGREES[match(degree, .HSCS_CARBONATE_DEGREES):length(.HSCS_CARBONATE_DEGREES)]
+  ok <- Reduce(.any3v, lapply(degs, function(d) .hscs_carbonate_material_rows(x, d)))
+  r <- .hscs_chem_run(x, ok, x$surface + 100, 15, open = degree != "eros", clip = TRUE)
   .hscs_prop(r$passed, top = r$top, layers = which(ok %in% TRUE),
              missing = if (is.na(r$passed)) miss else character(0))
 }
@@ -188,7 +202,8 @@
   .hscs_prop(v, missing = if (is.na(v)) c("bs_pct", "caco3_pct") else character(0))
 }
 
-# Savanyu: "A pH(H2O) 5,5 vagy alacsonyabb" (p. 32), with no depth. Read in
+# Savanyu: "A pH(H2O) 5,5 vagy alacsonyabb" (p. 31; v0.9.495, Hugo,
+# 2026-12-08, audit B7: the page was given as 32), with no depth. Read in
 # the window of the base status beside which the table lists it (the major
 # part of 20-100 cm, or to shallower rock or a cemented layer; a layer 5 cm
 # or more thick in a soil shallower than 20 cm).
@@ -196,7 +211,7 @@
   ph <- x$h$ph_h2o %||% rep(NA_real_, x$n)
   v <- .hscs_base_window(x, ifelse(is.na(ph), NA, ph <= 5.5))
   .hscs_prop(v, missing = if (is.na(v)) "ph_h2o" else character(0),
-             note = "read in the window of the base status (p. 32 gives no depth)")
+             note = "read in the window of the base status (p. 31 gives no depth)")
 }
 
 # ---- gypsum, magnesium (p. 29-30) ---------------------------------------------
@@ -213,7 +228,7 @@
   form <- function(thr, variant, name) {
     ok <- ifelse(!is.na(g), g >= thr, ifelse(!is.na(vis) & vis >= thr, TRUE, NA))
     ok[x$rock] <- FALSE
-    r <- .hscs_chem_run(x, ok, x$surface + 100, 15)
+    r <- .hscs_chem_run(x, ok, x$surface + 100, 15, clip = TRUE)
     c(r, list(variant = variant, layers = which(ok %in% TRUE), name = name))
   }
   .hscs_strongest_form(list(form(15, "eros", "er\u0151sen gipszes"), form(5, NULL, "gipszes")), miss)
@@ -227,7 +242,7 @@
   ca <- x$h$ca_cmol %||% rep(NA_real_, x$n); mg <- x$h$mg_cmol %||% rep(NA_real_, x$n)
   ok <- ifelse(is.na(ca) | is.na(mg), NA, ifelse(mg > 0, ca / mg < 1, ifelse(ca > 0, FALSE, NA)))
   ok[x$rock] <- FALSE
-  r <- .hscs_chem_run(x, ok, x$surface + 100, 30)
+  r <- .hscs_chem_run(x, ok, x$surface + 100, 30, clip = TRUE)
   .hscs_prop(r$passed, top = r$top, layers = which(ok %in% TRUE),
              missing = if (is.na(r$passed)) miss else character(0))
 }
@@ -248,7 +263,7 @@
   if (is.na(x$surface)) return(.hscs_prop(NA, missing = miss))
   s <- x$h$soluble_salts_pct %||% rep(NA_real_, x$n)
   form <- function(ok, variant, name) {
-    r <- .hscs_chem_run(x, ok, x$surface + 100, 15)
+    r <- .hscs_chem_run(x, ok, x$surface + 100, 15, clip = TRUE)
     c(r, list(variant = variant, layers = which(ok %in% TRUE), name = name))
   }
   plain <- .hscs_solonchak_rows(x)
@@ -275,7 +290,7 @@
   na6 <- ifelse(is.na(esp), NA, esp >= 6)
   form <- function(ok, variant, name) {
     ok[x$rock] <- FALSE
-    r <- .hscs_chem_run(x, ok, x$surface + 100, 15)
+    r <- .hscs_chem_run(x, ok, x$surface + 100, 15, clip = TRUE)
     c(r, list(variant = variant, layers = which(ok %in% TRUE), name = name))
   }
   .hscs_strongest_form(list(

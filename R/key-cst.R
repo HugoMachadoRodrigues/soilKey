@@ -24,9 +24,10 @@
 # R/key-cst-groups.R; the subgroups of orders A to G (v0.9.375) from
 # inst/rules/cst2001/subgroups/, their criteria written as presets
 # (presets.yaml, expanded at load time by R/rule-presets.R) on the
-# predicates of R/key-cst-subgroups.R; those of orders H to N follow in a
-# later part. Readings where the text is silent:
-# inst/rules/cst2001/readings.yaml.
+# predicates of R/key-cst-subgroups.R; those of orders H to N (v0.9.376)
+# on the predicates of R/key-cst-subgroups-hn.R, so all 588 subgroups are
+# keyed (v0.9.495, audit A1: this header said they would follow). Readings
+# where the text is silent: inst/rules/cst2001/readings.yaml.
 # =============================================================================
 
 .CST_REF_KEY <- "Chinese Soil Taxonomy (2001), 5.1 Key to soil orders, pp. 72-75; 5.2 Key to suborders"
@@ -427,9 +428,11 @@ humic_spodic_cst <- function(pedon) {
 
 #' A particle-size distribution coarser than silt loam, by the weighted
 #' average of the horizons within 100 cm of the mineral soil surface or above
-#' a shallower lithic contact (D2, p. 89): the texture class of the weighted
-#' clay, silt and sand is sand, loamy sand or sandy loam (Hugo,
-#' 2026-11-06; loam is not coarser than silt loam here).
+#' a shallower lithic or paralithic contact (D2, p. 89): the texture class of
+#' the weighted clay, silt and sand is sand, loamy sand or sandy loam (Hugo,
+#' 2026-11-06; loam is not coarser than silt loam here). v0.9.495 (Hugo,
+#' 2026-12-08, audit A6, decision 5): the text names the lithic contact
+#' only; the paralithic one is kept, the reading amended in readings.yaml.
 #' @noRd
 vitric_texture_cst <- function(pedon) {
   nm <- "vitric_texture_cst"
@@ -535,10 +538,15 @@ low_n_or_clay_cst <- function(pedon) {
 # --- irrigation and anthro-silting within 50 cm (M3, N1) -------------------------------------
 
 #' Irrigated land (M3, p. 146): site$irrigated, which flood_irrigated
-#' implies.
+#' implies; not recorded, absent (v0.9.495).
 #' @noRd
 irrigated_cst <- function(pedon) {
   ir <- .cst_irrigated(pedon$site %||% list())
+  # v0.9.495 (Hugo, 2026-12-08, audit A4, decision 3; p. 146): irrigation
+  # is a field observation: not recorded, absent, with a note
+  if (is.na(ir$value))
+    return(.cst_key_result("irrigated_cst", FALSE,
+                           notes = "irrigation not recorded (irrigated, flood_irrigated): read as absent", page = 146))
   .cst_key_result("irrigated_cst", ir$value, missing = ir$missing,
                   notes = if (!is.na(ir$source)) sprintf("read from %s", ir$source), page = 146)
 }
@@ -720,12 +728,14 @@ anthro_silting_within_cst <- function(pedon, top_max = 50) {
 #' their 138 groups (key 5.2), with soilKey's residuals \code{[E2] [Other
 #' Ferralosols]}, \code{[A1.4] [Other Permagelic Histosols]} and
 #' \code{[A2.5] [Other Orthic Histosols]} where the book prints none (the
-#' name stops there, with a note). Since v0.9.375 it keys the subgroups of
+#' name stops there, with a note; reached past a class of its level that
+#' the data leave undecided, it is named all the same, grade C at most, the
+#' undecided classes in \code{provisional_because} and a warning). Since v0.9.375 it keys the subgroups of
 #' orders A to G (176, with \code{[A1.3.x]} Lithic Hemi-Permagelic Histosols,
 #' listed in Appendix 1 only, at its Appendix position); their criteria are
 #' written as presets (\code{inst/rules/cst2001/presets.yaml}), expanded
-#' when the rules are loaded. The groups of orders H to N stop at the group,
-#' with a note, until their subgroups follow in a later release.
+#' when the rules are loaded. Since v0.9.376 it keys the 412 subgroups of
+#' orders H to N too, so all 588 subgroups of the book are keyed.
 #'
 #' The key is read in the book's order, the first class whose criteria pass
 #' assigned, as the book prescribes (each class lacks the properties of the
@@ -771,7 +781,8 @@ anthro_silting_within_cst <- function(pedon, top_max = 50) {
 #'   \code{book_provisional}), the key trace with the horizon panel,
 #'   \code{provisional_because}, and, when a class was assigned on a
 #'   provisional reading, in \code{candidates} the class the key would
-#'   reach without it (\code{kind} "alternative").
+#'   reach without it (\code{kind} "alternative"; the grade is then C at
+#'   most, since v0.9.495).
 #' @references Cooperative Research Group on Chinese Soil Taxonomy (2001).
 #'   Chinese Soil Taxonomy. Science Press, Beijing and New York.
 #' @seealso \code{\link{make_cst2001_example}}, \code{\link{identify_horizons}},
@@ -886,6 +897,14 @@ classify_cst2001 <- function(pedon, rules = NULL,
       }
     }
   }
+  # v0.9.495 (Hugo, 2026-12-08, audit C6, decision 11): a class assigned on
+  # an open reading with an alternative in $candidates holds only if that
+  # reading does, so its grade is C at most
+  if (is.data.frame(res$candidates) && any(res$candidates$kind %in% "alternative") &&
+      !is.na(res$evidence_grade) && res$evidence_grade %in% c("A", "B")) {
+    res$evidence_grade <- "C"
+    notes <- c(notes, "The name rests on an open reading with an alternative, so the evidence grade is at most C.")
+  }
   # a residual named for a regime (the udic one; the aquic one for the
   # Aqui-Orthic Halosols, v0.9.374), reached under another regime
   for (i in seq_len(nrow(lv))) {
@@ -903,10 +922,24 @@ classify_cst2001 <- function(pedon, rules = NULL,
   # soilKey's bracketed residual, where the book prints none (Q4): the name
   # stops there (v0.9.374)
   last <- ents[[nrow(lv)]]
-  if (isTRUE(last$bracketed))
+  if (isTRUE(last$bracketed)) {
     notes <- c(notes, sprintf(paste(
       "%s %s is soilKey's residual: the book prints no class for this soil at this level",
       "(Hugo's decision Q4); the name stops there."), lv$code[nrow(lv)], lv$name[nrow(lv)]))
+    # v0.9.495 (Hugo, 2026-12-08, audit A5, decision 4 as aligned with the
+    # USDA key): a residual reached past classes of its level that the data
+    # leave undecided keeps its name, grade C at most (the general cap of
+    # 0.9.487), the undecided classes in $provisional_because; the warning
+    # names them
+    L <- lv$level[nrow(lv)]
+    pb <- res$provisional_because
+    und <- sub("^[^:]+:", "", pb[startsWith(pb, paste0(L, ":"))])
+    if (length(und))
+      notes <- c(notes, sprintf(paste(
+        "The residual %s %s was reached past %s, which the data leave undecided: it holds only if",
+        "they fail (provisional, grade C at most)."), lv$code[nrow(lv)], lv$name[nrow(lv)],
+        paste(und, collapse = ", ")))
+  }
   # v0.9.375: a subgroup of Appendix 1 the key does not print ([A1.3.x],
   # Hugo's decision Q3)
   if (isTRUE(last$appendix_only))

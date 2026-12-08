@@ -82,9 +82,9 @@
 #' self-mulching surface the record does not show (or shows as weak) is read
 #' as absent. A surface crusty horizon is a surface crust in the site record,
 #' or a surface horizon 30 mm thick or less that is massive or weakly
-#' structured; the pedal clay of the Crusty great group is read under it. A
-#' peat at the surface, or no A horizon at the top, has no pedal or massive
-#' surface A.
+#' structured over a pedal A or clay (since 0.9.495); the pedal clay of
+#' the Crusty great group is read under it. A peat at the surface, or no A
+#' horizon at the top, has no pedal or massive surface A.
 #' @noRd
 vertosol_surface_asc <- function(pedon, kind = c("self_mulching", "epipedal", "crusty", "massive", "peaty")) {
   kind <- match.arg(kind)
@@ -117,10 +117,6 @@ vertosol_surface_asc <- function(pedon, kind = c("self_mulching", "epipedal", "c
   # horizon (30 mm or less) that is massive or weakly structured
   mineral_top <- length(top_i) > 0L && s$organic %in% FALSE
   thin_top <- mineral_top && !is.na(x$thick[top_i]) && x$thick[top_i] <= 3
-  crust_h <- if (!length(top_i) || s$organic %in% TRUE) FALSE
-             else if (is.na(s$organic) || is.na(x$thick[top_i])) NA
-             else if (!thin_top) FALSE else weak_or_massive[top_i]
-  crust <- .any3(c(crust_site, crust_h))
   # the pedal clay of a Crusty Vertosol lies under a thin surface horizon:
   # the rest of the A, or the horizon directly below when the A is no
   # thicker; under a surface crust of the site record, the A itself (or the
@@ -134,6 +130,16 @@ vertosol_surface_asc <- function(pedon, kind = c("self_mulching", "epipedal", "c
   }
   under <- under[!is.na(under)]
   major <- function(rows, ok) if (!length(rows)) NA else .asc_rows_major(x, rows, ok)
+  # v0.9.495 (Hugo, 2026-12-08, audit B4b): a thin (30 mm or less) massive
+  # or weakly structured top is a surface crusty horizon only over a pedal
+  # A or clay (Vertosols, great groups Crusty: a crust over pedal clay);
+  # over a massive or weakly structured A it is part of a Massive surface.
+  # Up to 0.9.494 it was a crust whatever lay under it, which ruled out
+  # Massive while Crusty then failed on the A below.
+  crust_h <- if (!length(top_i) || s$organic %in% TRUE) FALSE
+             else if (is.na(s$organic) || is.na(x$thick[top_i])) NA
+             else if (!thin_top) FALSE else .and3(weak_or_massive[top_i], major(under, pedal))
+  crust <- .any3(c(crust_site, crust_h))
   surface_a <- .and3(!s$organic, !s$no_a)
   passed <- switch(kind,
     self_mulching = mulch,

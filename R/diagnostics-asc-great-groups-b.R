@@ -278,10 +278,18 @@ natric_asc <- function(pedon, window = c("upper_b2t", "upper_b2")) {
 # clay is a field texture range.
 .asc_base_status <- function(x) {
   h <- x$h
-  s <- h$ca_cmol + h$mg_cmol + h$k_cmol + h$na_cmol
+  # v0.9.495 (Hugo, 2026-12-08, audit B1): a missing cation can only add to
+  # the sum (glossary, 'Base status'), so the known cations give a lower
+  # bound and the upper bound is open; up to 0.9.494 one missing cation
+  # left the horizon with no base status at all. No cation known: none.
+  cat <- cbind(h$ca_cmol, h$mg_cmol, h$k_cmol, h$na_cmol)
+  n_known <- rowSums(!is.na(cat))
+  s_lo <- ifelse(n_known == 0L, NA_real_, rowSums(cat, na.rm = TRUE))
+  s_full <- n_known == 4L
   cr <- x$clay
-  list(lo = ifelse(is.na(s) | is.na(cr$hi), NA, 100 * s / pmax(cr$hi, 1e-9)),
-       hi = ifelse(is.na(s) | is.na(cr$lo), NA, ifelse(cr$lo <= 0, Inf, 100 * s / cr$lo)))
+  list(lo = ifelse(is.na(s_lo) | is.na(cr$hi), NA, 100 * s_lo / pmax(cr$hi, 1e-9)),
+       hi = ifelse(is.na(s_lo) | is.na(cr$lo), NA,
+                   ifelse(!s_full | cr$lo <= 0, Inf, 100 * s_lo / cr$lo)))
 }
 
 #' Dystrophic, Mesotrophic and Eutrophic: the base status of the major part
@@ -310,7 +318,9 @@ base_status_asc <- function(pedon, class = c("dystrophic", "mesotrophic", "eutro
 
 #' ESP great groups of the Sodosols: Subnatric (6 to less than 15),
 #' Mesonatric (15 to 25), Hypernatric (more than 25) in the major part of the
-#' upper 0.2 m of the B2t; with `mottled`, that part mottled too
+#' upper 0.2 m of the B2t; with `mottled`, that part mottled too. When no
+#' class covers the major part, the class of the thickness-weighted ESP of
+#' that part (since 0.9.495).
 #' @noRd
 esp_great_group_asc <- function(pedon, class = c("subnatric", "mesonatric", "hypernatric"), mottled = FALSE) {
   class <- match.arg(class)
@@ -321,6 +331,33 @@ esp_great_group_asc <- function(pedon, class = c("subnatric", "mesonatric", "hyp
     subnatric = esp >= 6 & esp < 15, mesonatric = esp >= 15 & esp <= 25, hypernatric = esp > 25)))
   # one major part that is in the class and, for the Mottled ones, mottled
   passed <- .asc_b_major(pedon, x, if (isTRUE(mottled)) .and3v(ok, .asc_mottled_rows(h)) else ok, "upper_b2t")
+  # v0.9.495 (Hugo, 2026-12-08, audit B5): when the ESP of the upper 0.2 m
+  # of the B2t spreads over two classes and no class covers its major part,
+  # the class is that of the thickness-weighted ESP of that part (Sodosols,
+  # great groups); up to 0.9.494 such a soil fitted no great group and
+  # nothing was undecided. Every horizon of the part needs an ESP (a
+  # very-low-charge horizon is not sodic and has no class).
+  if (identical(passed, FALSE)) {
+    cls <- function(v) if (v >= 6 && v < 15) "subnatric" else if (v >= 15 && v <= 25) "mesonatric" else if (v > 25) "hypernatric" else "none"
+    by_mean <- .asc_b_verdict(pedon, x, "upper_b2t", function(w) {
+      known <- function(k) ifelse(e$low_charge, FALSE, ifelse(is.na(esp), NA, k))
+      maj <- vapply(c("subnatric", "mesonatric", "hypernatric"), function(k) {
+        okk <- known(switch(k, subnatric = esp >= 6 & esp < 15, mesonatric = esp >= 15 & esp <= 25, hypernatric = esp > 25))
+        .asc_major_part(x, w$rows, okk, w$top, w$bottom)
+      }, NA)
+      # a class covering the major part decides as above; an undecided one
+      # leaves it open
+      if (any(maj %in% TRUE) || anyNA(maj)) return(NA)
+      wt <- .asc_overlap(h$top_cm[w$rows], h$bottom_cm[w$rows], w$top, w$bottom)
+      keep <- !is.na(wt) & wt > 0
+      r <- w$rows[keep]; wt <- wt[keep]
+      if (!length(r) || anyNA(esp[r]) || any(e$low_charge[r]) || sum(wt) < (w$bottom - w$top) - 0.5) return(NA)
+      identical(cls(sum(esp[r] * wt) / sum(wt)), class)
+    })
+    if (isTRUE(by_mean) && isTRUE(mottled))
+      by_mean <- .and3(by_mean, .asc_b_major(pedon, x, .asc_mottled_rows(h), "upper_b2t"))
+    if (isTRUE(by_mean)) passed <- TRUE
+  }
   .asc_result(paste0("gg_", if (isTRUE(mottled)) "mottled_" else "", class), passed, integer(0), list(),
               if (is.na(passed)) c("na_cmol", "cec_cmol", "esp_pct", "redoximorphic_features_pct", "mottle_contrast")
               else character(0),

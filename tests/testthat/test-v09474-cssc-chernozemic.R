@@ -47,8 +47,10 @@ test_that("R33, R34: the Calcareous Chernozem", {
   expect_true(cb(c("Ah", "Bmk", "Ck")))
   # a carbonate-free Bm of 5 cm above it makes it Orthic
   expect_false(cb(c("Ah", "Bm", "Bmk", "Ck")))
-  # no k is no carbonate, whatever the CaCO3 says
-  expect_false(cb(c("Ah", "Bm", "Ck"), caco3_pct = c(0, 1, 10)))
+  # v0.9.495 (Hugo, 2026-12-08): a measured CaCO3 wins over the letter (until
+  # then no k was no carbonate, whatever the CaCO3 said)
+  expect_true(cb(c("Ah", "Bm", "Ck"), caco3_pct = c(0, 1, 10)))
+  expect_false(cb(c("Ah", "Bmk", "Ck"), caco3_pct = c(0, 0, 10)))
 })
 
 test_that("R35: an ABe is eluvial for the Chernozems", {

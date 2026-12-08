@@ -96,11 +96,12 @@
       return(.ka5_match1(fr$carrying[i], fr$master[i], fr$prefixes[[i]], fr$with[[i]], spec, dr,
                          fr$prefixes_na[[i]], isTRUE(fr$fossil[i]), isTRUE(fr$relict[i])))
     if (!length(v$cand[[i]])) return(FALSE)
-    m <- vapply(v$cand[[i]], function(cc) {
-      r <- .ka5_match1(cc$code, cc$master, cc$prefixes, character(0), spec, TRUE)
-      if (isTRUE(r)) NA else r
-    }, NA)
-    if (any(is.na(m))) NA else FALSE
+    m <- vapply(v$cand[[i]], function(cc) .ka5_match1(cc$code, cc$master, cc$prefixes, character(0), spec, TRUE), NA)
+    # v0.9.495 (Hugo, 2026-12-08, audits B8, C2): every candidate of the row
+    # matching makes it such a horizon (an Axh or an Ah is an A; an Hm or an
+    # Hv an H)
+    if (all(m %in% TRUE)) return(TRUE)
+    if (any(m %in% TRUE) || any(is.na(m))) NA else FALSE
   }, NA)
 }
 
@@ -315,13 +316,17 @@ subhydric_ka5 <- function(pedon, kind = NULL) {
                          else if (w == "tidal") "in the tidal zone" else "under inland water"))
 }
 
-# Tidal: a tm, tb, tp or z prefix on a row of the present solum (top under
+# Tidal: a tm, tb or tp prefix on a row of the present solum (top under
 # 4 dm, not buried: D2, D14), or the site in the tidal zone.
+# v0.9.495 (Hugo, 2026-12-08, audit A1): the salt prefix z is no tidal
+# evidence: it is the geogenic variety salzhaltig (Tab. 46 no. 11, p. 267;
+# zAh, zGo), found inland too; the Marschen and the Strand need the tidal
+# zone or tm, tb, tp (pp. 249, 254, 285).
 .ka5_tidal <- function(v, max_cm = 40) {
   fr <- v$frame
   rows <- .ka5_rows_from_gof(v)
   rows <- rows[!is.na(fr$top_gof[rows]) & fr$top_gof[rows] < max_cm]
-  pre <- any(vapply(rows, function(i) any(fr$prefixes[[i]] %in% c("tm", "tb", "tp", "z")), NA))
+  pre <- any(vapply(rows, function(i) any(fr$prefixes[[i]] %in% c("tm", "tb", "tp")), NA))
   if (pre) return(TRUE)
   tz <- .ka5_site_txt(v$x, "tidal_zone")
   if (isTRUE(tz %in% c("intertidal", "supratidal"))) return(TRUE)
@@ -329,9 +334,17 @@ subhydric_ka5 <- function(pedon, kind = NULL) {
 }
 
 # A floodplain soil: an aX horizon (prefix a), or the site in a floodplain.
-.ka5_auen <- function(v) {
+# v0.9.495 (Hugo, 2026-12-08, audit A2): only an aX row of the present solum
+# with its top under 4 dm (not buried), as the tidal rows (D14); a deeper aX
+# layer under another sediment (Ah/M/IIaM, a Kolluvisol, p. 234) does not
+# make the soil an Auenboden (class A from Holocene fluvial sediments, the
+# Auen formulas begin with the aX topsoil, pp. 238, 286). The floodplain
+# site record still counts.
+.ka5_auen <- function(v, max_cm = 40) {
   fr <- v$frame
-  any(vapply(fr$prefixes, function(p) "a" %in% p, NA)) ||
+  rows <- .ka5_rows_from_gof(v)
+  rows <- rows[!is.na(fr$top_gof[rows]) & fr$top_gof[rows] < max_cm]
+  any(vapply(rows, function(i) "a" %in% fr$prefixes[[i]], NA)) ||
     (nrow(fr) > 0L && .ka5_floodplain(v$x, v$ord[1L]))
 }
 
@@ -735,10 +748,13 @@ reductosol_ka5 <- function(pedon, max_cm = 40) {
 #' B(s)h, cemented or not), the podzol part reaching 1.5 dm when a B, M or E
 #' follows.
 #' @noRd
-podzol_ka5 <- function(pedon, min_cm = 15) {
+podzol_ka5 <- function(pedon, min_cm = 15, ae_top_below_cm = NULL) {
   v <- .ka5_view(pedon)
   fr <- v$frame
   ae <- .ka5_rows(v, list(codes = c("Ae", "Ahe", "Aeh")))
+  # v0.9.495 (audit A3): only a podzol whose Ae begins above a depth (the
+  # bottom of an anthropogenic body)
+  if (!is.null(ae_top_below_cm)) ae[!(fr$top_gof < ae_top_below_cm) %in% TRUE] <- FALSE
   bs <- .ka5_rows(v, list(pattern = "^B[hms]*(h|s)[hms]*$"))
   rows <- v$ord
   hit <- NA_integer_; und <- FALSE
@@ -793,7 +809,13 @@ anthropic_soil_ka5 <- function(pedon, max_cm = 40) {
   w$passed <- .kidpr_or(w$passed, r$passed); w$rows <- c(w$rows, if (isTRUE(r$passed)) r$rows)
   if (isFALSE(w$passed)) return(.ka5_p(FALSE, notes = "no M, E or R from under 4 dm to 4 dm"))
   sg <- .ka5_within(v, list(masters = c("S", "G")), max_cm = max_cm)
-  pz <- podzol_ka5(pedon)$passed
+  # v0.9.495 (Hugo, 2026-12-08, audit A3): only a podzol above or in the M,
+  # E or R body sends the soil to the Podsole (PP-YK, PP-YE above the M or E,
+  # pp. 234-235; the upper soil decides, p. 283); a podzol under the body
+  # (Ah/E/IIAe/IIBhs) is the covered soil (Tab. 51, p. 287)
+  body <- unique(c(if (isTRUE(w$passed) || length(w$rows)) w$rows, r$rows))
+  bb <- if (length(body)) suppressWarnings(max(v$frame$bottom_gof[body], na.rm = TRUE)) else -Inf
+  pz <- if (is.finite(bb)) podzol_ka5(pedon, ae_top_below_cm = bb)$passed else podzol_ka5(pedon)$passed
   .ka5_p(.kidpr_and(w$passed, !sg$passed, !pz), layers = w$rows, missing = .ka5_rows_missing(v, c(w$na_rows, sg$na_rows)),
          notes = c("an M, E or R reaching 4 dm", if (isTRUE(pz)) "a podzol sequence of 1.5 dm: the Podsole"))
 }
@@ -959,6 +981,30 @@ earthified_moor_ka5 <- function(pedon, min_cm = 10, pattern = NULL, prefixes = N
     }
   }
   p <- if (r$thickness >= min_cm) (if (r$undecided) NA else TRUE) else FALSE
+  # v0.9.495 (Hugo, 2026-12-08, audit C2): a peat at the top read on the
+  # data whose m or v suffix the data leave open (structure, moist value or
+  # von Post not recorded) leaves the Erd- and Mulm- types undecided
+  open_note <- character(0); open_miss <- character(0)
+  if (isFALSE(p)) {
+    fr <- v$frame
+    rows <- .ka5_rows_from_gof(v)
+    hr <- rows[.ka5_rows(v, list(masters = "H"))[rows] %in% TRUE]
+    h1 <- hr[1L]
+    if (!is.na(h1) && identical(fr$route[h1], "data") && isTRUE(fr$top_gof[h1] < .ka5_thr("ov_moor_cm")[3L])) {
+      dl <- .ka5_data_layer(v$x, h1)
+      alts <- dl$h_open %||% character(0)
+      pat <- pattern %||% spec$pattern
+      ok <- vapply(alts, function(a) grepl(pat, sub("^[a-z]*", "", a)) &&
+                     (is.null(prefixes) || any(startsWith(a, unlist(prefixes)))), NA)
+      if (any(ok) && !isTRUE(fr$bottom_gof[h1] - fr$top_gof[h1] < min_cm)) {
+        p <- NA
+        open_miss <- dl$h_missing
+        open_note <- sprintf("the suffix of the peat at the top left open by the data (%s): %s undecided",
+                             paste(alts, collapse = " or "), paste(alts[ok], collapse = " or "))
+        return(.ka5_p(NA, layers = h1, missing = open_miss, notes = open_note))
+      }
+    }
+  }
   # the types read the earthified topsoil itself (D10, pp. 260-262, 284):
   # its first row of the kind and moor prefix asked
   if (!is.null(pattern) || !is.null(prefixes)) {

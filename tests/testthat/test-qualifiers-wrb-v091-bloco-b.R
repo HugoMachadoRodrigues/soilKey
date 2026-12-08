@@ -94,13 +94,16 @@ test_that("GL canonical fixture resolves to an Oxygleyic Gleysol", {
   expect_match(cls$name, "Oxygleyic Gleysol")
 })
 
-test_that("AN canonical fixture resolves to a Silandic Hydric Andosol", {
+test_that("AN canonical fixture resolves to a Silandic Andosol", {
   skip_on_cran()
   pr  <- make_andosol_canonical()
   res <- resolve_wrb_qualifiers(pr, "AN")
   expect_true("Vitric"   %in% res$principal)
   expect_true("Silandic" %in% res$principal)
-  expect_true("Hydric"   %in% res$principal)
+  # v0.9.495 (Hugo, 2026-12-08): andic properties need Alox + 1/2 Feox,
+  # bulk density and P retention together; the Bw (Alox + 1/2 Feox 1.7 %)
+  # is no longer andic, so the 35 cm of Hydric are not reached
+  expect_false("Hydric"  %in% res$principal)
   expect_false("Melanic" %in% res$principal)   # not in WRB 2022 (v0.9.216)
   # Aluandic and Silandic are mutually exclusive -- AN fixture is Si-rich.
   expect_false("Aluandic" %in% res$principal)
@@ -112,7 +115,7 @@ test_that("AN canonical fixture resolves to a Silandic Hydric Andosol", {
   cls <- classify_wrb2022(pr, on_missing = "silent")
   expect_equal(cls$rsg_or_order, "Andosols")
   expect_match(cls$name, "Silandic")
-  expect_match(cls$name, "Hydric")
+  expect_false(grepl("Hydric", cls$name))
   expect_false(grepl("Melanic", cls$name))
 })
 
@@ -149,7 +152,9 @@ test_that("Hydric requires water_content_1500kpa in upper 100 cm", {
   hz <- data.table::data.table(
     top_cm = c(0, 30), bottom_cm = c(30, 80),
     designation = c("Ah", "Bw"),
-    al_ox_pct = c(2.0, 1.5), si_ox_pct = c(1.0, 0.8),
+    # v0.9.495: Alox + 1/2 Feox of the Bw raised to 2.2 % so that it stays
+    # andic now that the three criteria are required together
+    al_ox_pct = c(2.0, 1.8), si_ox_pct = c(1.0, 0.8),
     fe_ox_pct = c(1.0, 0.8), phosphate_retention_pct = c(95, 90),
     water_content_1500kpa = c(110, 80),
     bulk_density_g_cm3 = c(0.8, 0.9),

@@ -464,7 +464,8 @@ test_that("the limits of the definitions, the places of te, crm and [e-hf], and 
   expect_true(.ftv(.ftp("TO-te-TT"), "te"))
   expect_true(.ftv(.ftp("O-crm-BT-C"), "crm")); expect_false(.ftv(.ftp("AY-EL-BT-crm-C"), "crm"))
   expect_false(.ftv(.ftp("AY-BM-C-C", clay_films_amount = c(NA, "none", "none", "few")), "i"))
-  expect_false(.ftv(.ftp("AY-EL-BT-C", ferric_nodules_pct = c(0, 25, 0, 0)), "nn"))
+  # v0.9.495 (Hugo, 2026-12-08, audit B9): nn takes 10 % or more, so 25 % is nn
+  expect_true(.ftv(.ftp("AY-EL-BT-C", ferric_nodules_pct = c(0, 25, 0, 0)), "nn"))
   expect_false(.ftv(.ftp(c("Ah", "Bw", "C"), ru = FALSE, top = c(0, 1, 20), bot = c(1, 20, 50),
                          surface_crust_type = c("clay", NA, NA), polygonal_cracks_spacing_cm = c(10, NA, NA)), "tk"))
   expect_false(.ftv(.ftp("AY-BM-C", structure_type = c("platy", NA, NA), structure_size = c("fine", NA, NA)), "d"))

@@ -346,7 +346,9 @@ test_that("canonical fixtures that move with the KST lists", {
   expect_identical(nm(make_cambisol_canonical), "Dystric Fluventic Eutrudepts")
   expect_identical(nm(make_fluvisol_canonical), "Mollic Udifluvents")
   expect_identical(nm(make_gleysol_canonical), "Fluvaquentic Endoaquepts")
-  expect_identical(nm(make_umbrisol_canonical), "Fluventic Humudepts")
+  # v0.9.495: the umbric epipedon is read by the mollic test, which takes the
+  # Bw into it (70 cm), so the 50 cm of the Cumulic subgroup are met
+  expect_identical(nm(make_umbrisol_canonical), "Cumulic Humudepts")
 })
 
 test_that("the Spodic Psamments and Psammaquents read the depth rule of the Psamments (p. 184)", {

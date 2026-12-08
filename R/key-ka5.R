@@ -143,6 +143,100 @@ classify_ka5 <- function(pedon, rules = NULL, on_missing = c("warn", "silent", "
   # the varieties and subvarieties (v0.9.365; Tab. 46-50, Q1, Q14, Q21)
   res <- .ka5_variety_notes(res, pedon, rules, view)
   if (!is.null(core$through)) res$trace$semiterrestrial_attempt <- core$through
+  # v0.9.495 (Hugo, 2026-12-08, audits C4, C5): the name and the grade when
+  # the key stops on undecided classes, or a horizon rests on a lower grade
+  # of evidence
+  res <- .ka5_grade_and_name(res)
+  # v0.9.495 (Hugo, 2026-12-08, audit C7): the dots of the VV and VW names
+  res <- .ka5_fill_palaeosol_name(res, pedon, rules, view, on_missing)
+  res
+}
+
+# v0.9.495 (Hugo, 2026-12-08, audit C7): the types VV and VW print their
+# name as "... ueber Fersiallit (Ferrallit)", the dots for the soil of the
+# cover above the palaeosol (p. 226). The cover (the rows above the first
+# relict or fossil Bj, Bu or Bku) is keyed alone, without the class V, and
+# its type fills the dots; when it keys no type, the dots stay, with a
+# warning.
+.ka5_fill_palaeosol_name <- function(res, pedon, rules, view, on_missing = "silent") {
+  lv <- res$levels
+  if (!is.data.frame(lv) || !any(lv$level == "types" & lv$code %in% c("VV", "VW"))) return(res)
+  fr <- view$frame
+  m <- .ka5_rows(view, list(codes = c("Bj", "Bu", "Bku")), buried = TRUE)
+  i <- view$ord[m[view$ord] %in% TRUE][1L]
+  cover <- if (is.na(i)) integer(0) else which(!is.na(fr$top_gof) & fr$top_gof < fr$top_gof[i] & fr$layer < fr$layer[i])
+  cov_name <- NA_character_
+  if (length(cover)) {
+    p2 <- pedon$clone(deep = TRUE)
+    p2$horizons <- p2$horizons[sort(cover), , drop = FALSE]
+    r2 <- rules
+    r2$classes[["[terrestrisch]"]] <- Filter(function(e) !identical(e$code, "V"), rules$classes[["[terrestrisch]"]])
+    rc <- tryCatch(suppressWarnings(classify_ka5(p2, rules = r2, on_missing = "silent")), error = function(e) NULL)
+    lt <- if (!is.null(rc) && is.data.frame(rc$levels)) rc$levels[rc$levels$level == "types", , drop = FALSE] else NULL
+    if (!is.null(lt) && nrow(lt) == 1L) cov_name <- lt$name[1L]
+  }
+  if (is.na(cov_name)) {
+    res$warnings <- c(res$warnings, "The soil of the cover above the palaeosol keys to no type: the dots of the printed name stay (p. 226; audit C7).")
+    return(res)
+  }
+  k <- which(lv$code %in% c("VV", "VW") | lv$level %in% c("subtypes", "variety"))
+  lv$name[k] <- sub("...", cov_name, lv$name[k], fixed = TRUE)
+  res$levels <- lv
+  res$name <- sub("...", cov_name, res$name, fixed = TRUE)
+  res$warnings <- c(res$warnings, sprintf("The cover above the palaeosol keyed alone (without the class V) to the %s: it fills the dots of the printed name (p. 226; audit C7).", cov_name))
+  res
+}
+
+# v0.9.495 (Hugo, 2026-12-08, audit C4, alignment with USDA revised the
+# same day): when the classes under the level the key reaches are
+# undecided (none passed, some open), the name stays the class the key
+# reaches (no "stopped" name, no list of candidates in it); the undecided
+# classes are in $provisional_because (printed as "Provisional"), a warning
+# names them, and the grade is C at most: the name holds only by the
+# failure of every candidate. (classify_hierarchical() caps the grade only
+# when the top level is undecided; the KA5 does it for every level.) Audit C5: a horizon decided by a stand-in, or on a lower
+# grade of evidence (D13, the "horizons:" entries of provisional_because),
+# caps the grade at C as well.
+.ka5_grade_and_name <- function(res) {
+  lv <- res$levels
+  key_levels <- c("divisions", "classes", "types", "subtypes")
+  kl <- if (is.data.frame(lv)) lv[lv$level %in% key_levels, , drop = FALSE] else NULL
+  cap <- FALSE
+  if (!is.null(kl) && nrow(kl) >= 1L && nrow(kl) < length(key_levels)) {
+    nxt <- key_levels[nrow(kl) + 1L]
+    tr <- res$trace[[nxt]]
+    if (length(tr)) {
+      pas <- vapply(tr, function(e) { p <- e$passed; if (length(p) == 1L) as.logical(p) else NA }, NA)
+      if (!any(pas %in% TRUE) && any(is.na(pas))) {
+        und <- tr[is.na(pas)]
+        cands <- vapply(und, function(e) sprintf("%s (%s)", as.character(e$name %||% e$code), as.character(e$code)), "")
+        res$provisional_because <- unique(c(res$provisional_because, paste0(nxt, ":", vapply(und, function(e) as.character(e$code), ""))))
+        res$warnings <- c(res$warnings, sprintf(paste(
+          "The name is %s (%s), the class the key reaches: the data leave %d class(es) of the next level undecided (%s),",
+          "so it is provisional and the grade is C at most (audit C4)."), kl$name[nrow(kl)], kl$code[nrow(kl)], length(cands), paste(cands, collapse = ", ")))
+        cap <- TRUE
+      } else if (!any(pas %in% TRUE) && !any(is.na(pas))) {
+        # nothing passed under a level reached past undecided classes (the
+        # Terrestrische Boeden past an undecided Moore, no terrestrial class):
+        # the name stays the level reached, provisional on those candidates
+        lvl <- kl$level[nrow(kl)]
+        ut <- res$trace[[lvl]]
+        up <- vapply(ut, function(e) { p <- e$passed; if (length(p) == 1L) as.logical(p) else NA }, NA)
+        if (any(is.na(up))) {
+          und <- ut[is.na(up)]
+          cands <- vapply(und, function(e) sprintf("%s (%s)", as.character(e$name %||% e$code), as.character(e$code)), "")
+          res$provisional_because <- unique(c(res$provisional_because, paste0(lvl, ":", vapply(und, function(e) as.character(e$code), ""))))
+          res$warnings <- c(res$warnings, sprintf(paste(
+            "No class passed under %s (%s), reached past %d undecided class(es) (%s); the name is provisional",
+            "and the grade is C at most (audit C4)."), kl$name[nrow(kl)], kl$code[nrow(kl)], length(cands), paste(cands, collapse = ", ")))
+          cap <- TRUE
+        }
+      }
+    }
+  }
+  if (any(startsWith(res$provisional_because %||% character(0), "horizons:"))) cap <- TRUE
+  g <- res$evidence_grade
+  if (cap && length(g) == 1L && !is.na(g) && g %in% c("A", "B")) res$evidence_grade <- "C"
   res
 }
 
@@ -216,9 +310,20 @@ classify_ka5 <- function(pedon, rules = NULL, on_missing = c("warn", "silent", "
   if (length(prov)) res$provisional_because <- unique(c(res$provisional_because, prov))
   # no class: Tab. 51 row 14, only when every class failed (D16)
   cls <- tr$classes
+  # v0.9.495 (Hugo, 2026-12-08, audit A6): no class of Tab. 51 fits; the
+  # sentence of the last row (no horizon differentiation) only when the
+  # profile has no B, S, P, T, E or M horizon
   if (is.data.frame(lv) && nrow(lv) == 1L && identical(lv$code[1L], "[terrestrisch]") && length(cls) &&
-      all(vapply(cls, function(e) isFALSE(e$passed), NA)))
-    notes <- c(notes, "No class of the terrestrial soils passed: no horizon differentiation recognisable by the key (Tab. 51, p. 288): help needed, or a substrate.")
+      all(vapply(cls, function(e) isFALSE(e$passed), NA))) {
+    # (audit C4: not on a profile whose layers the data leave undecided, a
+    # peat whose H or O is open among them)
+    diff_rows <- .ka5_rows(view, list(masters = c("B", "S", "P", "T", "E", "M")))
+    notes <- c(notes, if (any(diff_rows %in% TRUE))
+      "No class of Tab. 51 fits (p. 288): the profile has differentiated horizons, but no class of the terrestrial soils passed: help needed."
+    else if (any(is.na(fr$code) & !(fr$buried > 0L)))
+      "No class of Tab. 51 fits (p. 288): some layers are left undecided by the data, so the key cannot tell."
+    else "No class of Tab. 51 fits (p. 288): no horizon differentiation recognisable by the key: help needed, or a substrate.")
+  }
   rt <- fr$route
   if (any(rt %in% "data"))
     notes <- c(notes, paste("Some layers are not written in the KA5 notation: their horizons come from soilKey's order",
@@ -227,6 +332,23 @@ classify_ka5 <- function(pedon, rules = NULL, on_missing = c("warn", "silent", "
   if (length(und))
     notes <- c(notes, sprintf("Layer(s) %s left undecided by the data (candidates: %s).", paste(und, collapse = ", "),
                               paste(vapply(und, function(i) paste(fr$candidates[[i]], collapse = "/"), ""), collapse = "; ")))
+  # v0.9.495 (Hugo, 2026-12-08, audit C8): a conflict of the notation and
+  # the data found by a class or type test (the Fahlerde's clay difference,
+  # C13; the Axh colour, Q17) is reported, not only traced
+  cn <- unique(unlist(lapply(c("classes", "types"), function(L) lapply(tr[[L]], function(e)
+    unlist(lapply(e$evidence, function(z) grep("a conflict of the (notation|designation) and the data", z$notes, value = TRUE)))))))
+  if (length(cn)) notes <- c(notes, sprintf("Conflict of the notation and the data: %s.", cn))
+  # v0.9.495 (Hugo, 2026-12-08, audit B14): a Bt written in the notation
+  # whose measured clay refutes the clay difference of p. 97 is read on the
+  # data (.ka5_identify()); the conflict is reported
+  rf <- which(!is.na(fr$refuted))
+  if (length(rf))
+    notes <- c(notes, sprintf("Conflict of the notation and the data: %s; the data read %s.", fr$refuted[rf],
+                              ifelse(is.na(fr$code[rf]), "no decided horizon", fr$code[rf])))
+  # v0.9.495 (Hugo, 2026-12-08, audit A4): the Strand mostly has no G under
+  # 2 dm (p. 254); one that has is still the Strand, with a note
+  if (is.data.frame(lv) && any(lv$code %in% "\u00dcA") && isTRUE(.ka5_within(view, list(masters = "G"), max_cm = 20)$passed))
+    notes <- c(notes, "A G horizon under 2 dm: the Strand mostly has none (p. 254), a typical feature, not required (audit A4).")
   fl <- .ka5_figure_flags(view, lv)
   if (nrow(fl)) notes <- c(notes, sprintf("Consistency with the figures: %s", fl$note))
   if (length(notes)) res$warnings <- c(res$warnings, notes)

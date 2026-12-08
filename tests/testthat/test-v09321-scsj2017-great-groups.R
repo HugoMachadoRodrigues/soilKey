@@ -369,11 +369,12 @@ test_that("review of PR 129: paddy iron thickness, pairs inside one material, a 
   expect_false(soilKey:::.scsj_impermeable_within(soilKey:::.scsj_profile(mm), 30))
 })
 
-test_that("Red-Yellow soils: the 25 cm are those of one horizon (Hugo, 2026-11-01)", {
+test_that("Red-Yellow soils: the 25 cm added up to about 1 m (audit A5, A3, 2026-12-08)", {
   skip_on_cran()
   p <- make_scsj2017_example("red_yellow")
   expect_true(red_yellow_soils_scsj(p)$passed)
-  # a 15 cm red argic horizon within 50 cm and another one far below: not 25 cm of one horizon
+  # a 15 cm red argic layer within 50 cm and another one below 1 m: the 25 cm
+  # are added up (audit A5) but only to about 1 m (audit A3), so 15 cm only
   h <- list(designation = c("A", "Bt1", "BC", "Bt2", "C"), top_cm = c(0, 30, 45, 150, 170),
             bottom_cm = c(30, 45, 150, 170, 200), oc_pct = c(3, 0.6, 0.3, 0.3, 0.2),
             munsell_hue_moist = c("10YR", "2.5YR", "10YR", "2.5YR", "10YR"), munsell_value_moist = c(3, 4, 5, 4, 5),
