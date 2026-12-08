@@ -611,8 +611,12 @@ test_that("undesignated twins reach their division and type through the key to h
     CM = list("[CM01]", .ck_P(.ck_AU(0, 30, designation = "Ah"), .ck_moist(30, 70, "5Y", 5, 3, designation = "Bg"),
                               .ck_moist(70, 120, "5Y", 5, 3, designation = "Cg"))),
     CN = list("[CN01]", .ck_P(.ck_AY(0, 20, designation = "Ah"), .ck_L(20, 80, designation = "C"))),
-    CO = list("[CO07]", .ck_P(.ck_AY(0, 15, designation = "Ah"), .ck_E(15, 35, designation = "E", oc_pct = 0.4),
-                              .ck_L(35, 100, designation = "2C"))),
+    # v0.9.495 (Hugo, 2026-12-08, audit B2): 49a is for sand to light loam,
+    # so the E and the 2C are sandy loam (light loam); the silt loam E over
+    # loam of 0.9.339 is E or EL undecided
+    CO = list("[CO07]", .ck_P(.ck_AY(0, 15, designation = "Ah"),
+                              .ck_E(15, 35, designation = "E", oc_pct = 0.4, clay_pct = 10, silt_pct = 25, sand_pct = 65),
+                              .ck_L(35, 100, designation = "2C", clay_pct = 10, silt_pct = 25, sand_pct = 65))),
     CP = list("[CP05]", .ck_P(.ck_AY(0, 18, designation = "Ah"), .ck_L(18, 40, designation = "R", rock_origin = "granite"))),
     CQ = list("[CQ04]", .ck_P(.ck_B(0, 40, designation = "Bw", munsell_hue_dry = "10YR", munsell_chroma_dry = 4, oc_pct = 0.4),
                               .ck_L(40, 100, designation = "C"), site = list(anthropic_truncation = TRUE))),

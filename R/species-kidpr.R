@@ -83,19 +83,28 @@
 # organic horizons O and T (with TO, TE, TJ) that start the profile, since the
 # litter-peat O does not count (p. 136; Hugo, 2026-11-03); the species of the
 # peat itself measure the peat. With no mineral layer, the bottom of the
-# organic ones; with its top not recorded, the ground.
+# organic ones; a depth not recorded leaves it undecided (NA).
+# v0.9.495 (Hugo, 2026-12-08, audits C1, C6): the ground not recorded (the
+# first layer with no top depth) leaves every depth undecided, no longer read
+# as 0 cm; and the mineral surface is the top of the first layer under the
+# organic horizons, small horizons (e, [e-hf], ao) included (p. 136 leaves
+# out only the litter-peat O; p. 60 writes e and [e-hf] as mineral).
 .kidpr_sp_surface <- function(ctx) {
   if (!is.null(ctx$memo$sp_surface)) return(ctx$memo$sp_surface)
   g <- .kidpr_ground(ctx$x)
-  if (is.na(g)) g <- 0
   org <- c("O", "T", "TO", "TE", "TJ")
   m <- ctx$main
   k <- 1L
   while (k <= length(m) && isTRUE(.kidpr_ft_is_host(ctx, m[k], org))) k <- k + 1L
   v <- if (k == 1L) g
        else if (k > length(m)) ctx$x$bot[m[length(m)]]
-       else ctx$x$top[m[k]]
-  if (is.na(v)) v <- g
+       else {
+         # the first layer, small or main, under the last organic horizon
+         o <- ctx$ord
+         at <- match(m[k - 1L], o)
+         nx <- if (!is.na(at) && at < length(o)) o[at + 1L] else m[k]
+         ctx$x$top[nx]
+       }
   assign("sp_surface", v, envir = ctx$memo)
   v
 }
@@ -334,7 +343,11 @@
 # mineral surface; organic layers and hard rock left out. A layer whose
 # gleying is undecided is read both ways: the class is named when every
 # reading gives it.
-.kidpr_sp_gley_class <- function(p, top, hum, tab) {
+# v0.9.495 (Hugo, 2026-12-08, book exercises): the whole layer is read, not
+# only its top: a gleyed layer that starts above 50 cm and reaches below it
+# carries gleying below 50 cm, so a BTg of 45-80 cm is not surface-gleyed
+# (with its bottom not recorded, undecided).
+.kidpr_sp_gley_class <- function(p, top, hum, tab, bot = rep(NA_real_, length(top))) {
   cls <- stats::setNames(tab$classes, vapply(tab$classes, `[[`, "", "id"))
   sc <- cls$surface; dc <- cls$deep
   lim_s <- sc$under %||% 50
@@ -342,7 +355,11 @@
   if (!any(p)) return("")
   k <- which(p)[1L]
   if (top[k] < lim_s && all(p[k:length(p)]) && all(hum[seq_len(k - 1L)]) && length(p) >= 2L) return("profile")
-  if (top[k] < lim_s && !any(p[top >= lim_s])) return("surface")
+  if (top[k] < lim_s && !any(p[top >= lim_s])) {
+    upper <- p & top < lim_s
+    if (any(upper & is.na(bot))) return(NA_character_)
+    if (!any(upper & bot > lim_s)) return("surface")
+  }
   if (!any(p[top < (dc$from %||% 100)]) && any(p & vapply(top, function(t) isTRUE(.kidpr_sp_in(t, dc)), NA))) return("deep")
   ""
 }
@@ -353,6 +370,7 @@
   gv <- lapply(m, function(j) .kidpr_sp_gley(ctx, j))
   p <- vapply(gv, function(v) v$passed, NA)
   top <- .kidpr_sp_depth(ctx, ctx$x$top[m])
+  bot <- .kidpr_sp_depth(ctx, ctx$x$bot[m])
   hum <- vapply(m, function(j) isTRUE(.kidpr_ft_is_host(ctx, j, c(.KIDPR_FT_GROUPS$humus, .KIDPR_FT_GROUPS$agro))), NA)
   na <- which(is.na(p))
   gl <- m[p %in% TRUE]
@@ -362,7 +380,7 @@
                               missing = c("top_cm", "bottom_cm")))
   ids <- if (length(na) > 8L) NA_character_ else {
     combos <- if (length(na)) as.matrix(expand.grid(rep(list(c(FALSE, TRUE)), length(na)))) else matrix(logical(0), 1L, 0L)
-    unique(apply(combos, 1L, function(z) { q <- p; q[na] <- z; .kidpr_sp_gley_class(q, top, hum, tab) }))
+    unique(apply(combos, 1L, function(z) { q <- p; q[na] <- z; .kidpr_sp_gley_class(q, top, hum, tab, bot) }))
   }
   id <- if (length(ids) == 1L) ids else NA_character_
   miss <- unique(unlist(lapply(gv[is.na(p)], `[[`, "missing")))
@@ -530,6 +548,13 @@
     if (!isTRUE(ci$decided) && length(ci$candidates))
       r$evidence <- c(r$evidence, sprintf("the class undecided between %s",
                                           paste(ifelse(nzchar(ci$candidates), ci$candidates, "none"), collapse = " and ")))
+    # v0.9.495 (Hugo, 2026-12-08, audit C, decision 14): a measure past the
+    # printed classes (an AY or AJ over 30 cm, p. 37 allows up to 50; the
+    # table stops at 20-30, p. 135) names no species, and the trace says so
+    if (identical(id, ""))
+      r$evidence <- c(r$evidence, sprintf("%s: no class of the table (p. %s) holds it, no species is named",
+                                          if (isTRUE(r$lo == r$hi)) sprintf("%s %s", format(r$lo), tab$unit %||% "")
+                                          else "the measure", tab$page))
   }
   out <- list(table = tab$id, id = id, passed = if (is.na(id)) NA else nzchar(id),
               lo = r$lo %||% NA_real_, hi = r$hi %||% NA_real_, layers = r$layers %||% integer(0),
