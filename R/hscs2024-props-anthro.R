@@ -609,16 +609,20 @@
   zb <- s + 100
   if (isFALSE(.hscs_stratified(x, s, zb))) return(list(passed = FALSE, top = NA_real_, rows = integer(0)))
   ok <- .and3v(origin, x$mineral3)
+  # v0.9.495 (Hugo, 2026-12-08, audit B6, decision 11): only the part of the
+  # layer within 100 cm counts toward its thickness
+  thc <- pmax(0, pmin(h$bottom_cm, zb) - h$top_cm)
   for (r in .hscs_segments(x, ok %in% TRUE)) {
-    if (h$top_cm[r[1L]] >= zb - 0.25 || sum(x$thick[r], na.rm = TRUE) < min_th - 1e-9) next
+    if (h$top_cm[r[1L]] >= zb - 0.25 || sum(thc[r], na.rm = TRUE) < min_th - 1e-9) next
     if (isTRUE(.hscs_strat_layer(x, r))) return(list(passed = TRUE, top = h$top_cm[r[1L]], rows = r))
   }
   poss <- .hscs_open_above(x, zb)
   for (r in .hscs_segments(x, !(ok %in% FALSE))) {
     if (poss) break
     if (h$top_cm[r[1L]] >= zb - 0.25) next
-    th <- sum(ifelse(is.na(x$thick[r]), Inf, x$thick[r]))
-    if (identical(r[length(r)], x$last) && !x$ends_on_rock) th <- Inf
+    th <- sum(ifelse(is.na(thc[r]), Inf, thc[r]))
+    lb <- h$bottom_cm[x$last]
+    if (identical(r[length(r)], x$last) && !x$ends_on_rock && !is.na(lb)) th <- th + max(0, zb - lb)
     if (th >= min_th - 1e-9 && !isFALSE(.hscs_strat_layer(x, r))) poss <- TRUE
   }
   list(passed = if (poss) NA else FALSE, top = NA_real_, rows = integer(0))

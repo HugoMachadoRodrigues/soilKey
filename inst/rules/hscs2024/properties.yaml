@@ -61,10 +61,10 @@ properties:
   rendzina:              {name: "rendzina", en: "on calcareous rock", kind: soil, page: 31}
   rostos_tozeges:        {name: "rostostőzeges", en: "fibric peat", kind: soil, page: 31, only_in: [LAP]}
   rozsdabarna:           {name: "rozsdabarna", en: "rust-brown", kind: layer, page: 31}
-  savanyu:               {name: "savanyú", en: "acid", kind: soil, page: 32}
-  sekely:                {name: "sekély", en: "shallow", kind: soil, page: 32, only_in: [LAP]}
-  szaraztozeges:         {name: "száraztőzeges", en: "with a litter layer", kind: surface, page: 32, not_in: [LAP]}
-  szennyezett:           {name: "szennyezett", en: "contaminated", kind: layer, page: 32, only_in: [ANT]}
+  savanyu:               {name: "savanyú", en: "acid", kind: soil, page: 31}
+  sekely:                {name: "sekély", en: "shallow", kind: soil, page: 31, only_in: [LAP]}
+  szaraztozeges:         {name: "száraztőzeges", en: "with a litter layer", kind: surface, page: 31, not_in: [LAP]}
+  szennyezett:           {name: "szennyezett", en: "contaminated", kind: layer, page: 31, only_in: [ANT]}
   szologyos:             {name: "szologyos", en: "solodic", kind: layer, page: 32, only_in: [SZN, SZK]}
   szoloncsakos:          {name: "szoloncsákos", en: "salic", kind: layer, page: 32, variants: [gyengén, erősen]}
   szolonyeces:           {name: "szolonyeces", en: "sodic", kind: layer, page: 32, variants: [gyengén, erősen]}
@@ -96,7 +96,7 @@ properties:
   tomodott:              {name: "tömődött", en: "compacted", kind: layer, page: 35}
   voros:                 {name: "vörös", en: "red", kind: layer, page: 35}
   textura:               {name: "textúra", en: "texture class", kind: soil, page: 35}
-  textura_feku:          {name: "textúra (fekü)", en: "texture of the substratum", kind: soil, page: 35, only_in: [LAP]}
+  textura_feku:          {name: "textúra (fekü)", en: "texture of the substratum", kind: soil, page: 8, only_in: [LAP]}
 
 # The degree rows (`one_of`), in priority order (strongest first).
 rows:
