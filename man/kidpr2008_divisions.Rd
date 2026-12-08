@@ -141,7 +141,7 @@ are features; a W of 5 cm or less over another horizon is the feature w).
     horizon RJ, RY or RU.}
   \item{\code{stratified_body_kidpr}}{A stratified humus body from the
     surface, the agro horizons P and PU over RJ, RY or RU counted with them,
-    of \code{min_cm} or more (the stratozems, B.2; Q21).}
+    of more than \code{min_cm} (the stratozems, B.2; pp. 28, 39, 128).}
   \item{\code{soil_horizon_within_kidpr}}{A soil horizon (of the profile
     or of a buried soil) starts within \code{max_cm} of the ground (key 2.2,
     step 1). A layer the data leave undecided between soil horizons is one;

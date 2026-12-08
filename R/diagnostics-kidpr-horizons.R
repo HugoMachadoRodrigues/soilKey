@@ -102,12 +102,15 @@
     fm <- .kidpr_is_first_mineral(x, i)
     if (isTRUE(fm)) return(TRUE)
     dep <- .kidpr_deposit(x)
-    if (length(dep$rows) && identical(.kidpr_next(x, dep$rows[length(dep$rows)]), i)) return(TRUE)
+    after_dep <- length(dep$rows) && identical(.kidpr_next(x, dep$rows[length(dep$rows)]), i)
+    if (after_dep && isTRUE(dep$passed)) return(TRUE)
+    # v0.9.495 (audit B4): under a deposit left undecided, undecided
+    und <- if (after_dep && is.na(dep$passed)) NA else FALSE
     p <- .kidpr_prev(x, i)
-    if (is.na(p)) return(fm)
+    if (is.na(p)) return(.kidpr_or(fm, und))
     ap <- .kidpr_agro(x, p)$passed; ai <- .kidpr_agro(x, i)$passed
     under_agro <- .kidpr_and(ap, .kidpr_not(ai))
-    .kidpr_or(fm, under_agro)
+    .kidpr_or(fm, under_agro, und)
   })
 }
 
@@ -338,13 +341,15 @@
 }
 
 # 6: a heterogeneous mixture of mechanically mixed fragments of several
-# horizons: foreign_fragments_pct 80 % or more (the undisturbed part under
+# horizons: foreign_fragments_pct over 80 % (the undisturbed part under
 # 20 %, p. 53); not recorded, a layer within the site's mixing depth,
 # flagged; neither, no (a field observation).
 .kidpr_mixed <- function(x, i) {
   .kidpr_memo(x, sprintf("mixed_%d", i), function() {
     ff <- .kidpr_num(x, i, "foreign_fragments_pct")
-    if (!is.na(ff)) return(.kidpr_r(ff >= 80, note = sprintf("fragments of other horizons %s %%", format(ff))))
+    # v0.9.495 (Hugo, 2026-12-08, audit B8): over 80 %, the untouched part
+    # under 20 % (p. 53); 80 % itself is not mixed
+    if (!is.na(ff)) return(.kidpr_r(ff > 80, note = sprintf("fragments of other horizons %s %%", format(ff))))
     d <- suppressWarnings(as.numeric(.kidpr_site(x, "mechanical_mixing_depth_cm")))
     g <- .kidpr_ground(x)
     if (!is.na(d) && !is.na(x$top[i]) && !is.na(g)) {
@@ -394,7 +399,7 @@
 # 8-9: a deposited layer at the surface, and the layer is in it.
 .kidpr_q08 <- function(x, i) {
   d <- .kidpr_deposit(x)
-  .kidpr_r(d$passed, note = d$note, tag = d$tag %||% character(0))
+  .kidpr_r(d$passed, missing = d$missing %||% character(0), note = d$note, tag = d$tag %||% character(0))
 }
 .kidpr_q09 <- function(x, i) {
   d <- .kidpr_deposit(x)
@@ -618,8 +623,17 @@
       a$value > b$value || (a$value == b$value && isTRUE(a$chroma <= b$chroma - 2))
     }
     la <- vapply(above, function(j) lighter(.kidpr_colour(x, j, "dry"), col), NA)
-    ln <- if (is.na(nx) || .kidpr_hard_rock(x, nx)) NA else lighter(col, .kidpr_colour(x, nx, "dry"))
-    lightest <- if (is.na(nx) || .kidpr_hard_rock(x, nx)) FALSE
+    # v0.9.495 (Hugo, 2026-12-08, audit B3): a layer directly on hard rock is
+    # the lightest when no layer above is lighter (22.1, p. 18); the rock is
+    # no horizon to compare with, so the layer must also be whitish, the
+    # colour of E and EL in chapter 3 (dry value 7 or more, chroma 2 or
+    # less, p. 43), lest a dark humus layer on rock be read light. A last
+    # layer with nothing described below stays not the lightest.
+    rock_below <- !is.na(nx) && .kidpr_hard_rock(x, nx)
+    ln <- if (is.na(nx)) NA
+          else if (rock_below) .kidpr_is_whitish(col$value, col$chroma)
+          else lighter(col, .kidpr_colour(x, nx, "dry"))
+    lightest <- if (is.na(nx)) FALSE
                 else if (is.na(col$value)) NA
                 else if (any(la %in% TRUE) || isFALSE(ln)) FALSE
                 else if (anyNA(la) || is.na(ln)) NA else TRUE
@@ -876,8 +890,10 @@
   .kidpr_r(NA, missing = "peat_moor_type")
 }
 # 44, 45: in the upper part of the peat body (TO, TE) or deeper (TT): a layer
-# starting within the upper 50 cm of the body (Q22, reading the key's 0-30 cm
-# as the start of the layer).
+# starting within the upper 50 cm of the body (Q22; pp. 42 and 74 give 50 cm,
+# the key prints 0-30 cm on p. 23).
+# v0.9.495 (Hugo, 2026-12-08, audit B11): comment corrected to the 50 cm the
+# code reads.
 .kidpr_q44 <- function(x, i) {
   b <- .kidpr_peat_body(x, i)
   d <- x$top[i] - b$top
@@ -919,17 +935,42 @@
 # 49: the texture of the light horizon equal to the middle horizon below it
 # (the first layer under it that is not light, past a BEL) (50), or lighter
 # by one gradation or more (51).
+# A transition between them (Russian, or FAO and WRB: EB, BE, E/B) is passed
+# over: transitions have no diagnostic value (p. 36).
+.kidpr_transition_row <- function(x, j) {
+  if (x$kidpr && isTRUE(x$des$known[j])) return(isTRUE(x$des$transitional[j]))
+  isTRUE(.kidpr_dv_fao_transition(.kidpr_v(x, j, "designation")))
+}
 .kidpr_q49 <- function(x, i) {
   r <- .kidpr_light_run(x, i)
   j <- .kidpr_next(x, r$rows[length(r$rows)])
   # the first middle horizon: past the light layers under the run (a BEL)
-  while (!is.na(j) && isTRUE(.kidpr_q22(x, j)$passed)) j <- .kidpr_next(x, j)
+  # v0.9.495 (Hugo, 2026-12-08, audit B1): and past transitions (p. 36), so
+  # that the EB of an FAO profile is not taken for the middle horizon
+  while (!is.na(j) && (isTRUE(.kidpr_q22(x, j)$passed) || .kidpr_transition_row(x, j))) j <- .kidpr_next(x, j)
+  g <- .kidpr_grad(x, i)
+  # v0.9.495 (Hugo, 2026-12-08, audits B2, B3): 49a is printed for sand,
+  # loamy sand and light loam (Kachinsky gradations 1 to 3, p. 24; E sand
+  # to light loam, p. 43); a heavier light horizon of the same texture as
+  # the middle horizon, or one on hard rock, is E or EL undecided
+  light_tex <- if (is.na(g$step)) NA else g$step <= 3
+  if (!is.na(j) && .kidpr_hard_rock(x, j)) {
+    p <- if (isTRUE(light_tex)) TRUE else NA
+    return(.kidpr_r(p, missing = if (is.na(light_tex)) .KIDPR_TEXTURE_MISSING else character(0), tag = g$tag,
+                    note = c(if (isTRUE(p)) "on hard rock, texture sand to light loam (49a)"
+                             else "on hard rock: E or EL undecided (49a is for sand to light loam)", g$note)))
+  }
   if (is.na(j)) return(.kidpr_r(NA, missing = .KIDPR_TEXTURE_MISSING, note = "no horizon below"))
   d <- .kidpr_grad_diff(x, i, j)
   p <- if (is.na(d$diff)) NA else d$diff > -1
-  .kidpr_r(p, missing = if (is.na(p)) .KIDPR_TEXTURE_MISSING else character(0), tag = d$tag,
+  heavy <- isTRUE(p) && isFALSE(light_tex)
+  if (heavy) p <- NA
+  .kidpr_r(p, missing = if (is.na(p) && !heavy) .KIDPR_TEXTURE_MISSING else character(0), tag = d$tag,
            note = c(if (!is.na(p)) sprintf("texture %s the horizon below (%s)", if (p) "the same as" else "lighter than",
-                                           .kidpr_des_text(x, j)), d$note))
+                                           .kidpr_des_text(x, j)),
+                    if (heavy) sprintf("texture the same as the horizon below (%s), heavier than light loam: E or EL undecided (49a is for sand to light loam)",
+                                       .kidpr_des_text(x, j)),
+                    d$note))
 }
 # 50, 52: the thickness of the light horizon.
 .kidpr_q50 <- function(x, i) .kidpr_run_over(.kidpr_light_run(x, i), 2, "light horizon")
@@ -1060,9 +1101,11 @@
 # 58: the solonetz structure (59) or prismatic, nutty-prismatic with cutans
 # (60). 59: dark grey or black (ASN) or brown to dark brown (BSN), moist.
 .kidpr_q58 <- function(x, i) .kidpr_columnar(x, i)
+# v0.9.495 (Hugo, 2026-12-08, audit B7): ASN at a value under 3, as chapter
+# 3 prints it (p. 52); the key's words (p. 25) say only dark grey to black.
 .kidpr_q59 <- function(x, i) {
   col <- .kidpr_colour(x, i, "moist")
-  p <- if (!is.na(col$value) && col$value > 3) FALSE else if (!is.na(col$chroma) && col$chroma > 2) FALSE
+  p <- if (!is.na(col$value) && col$value >= 3) FALSE else if (!is.na(col$chroma) && col$chroma > 2) FALSE
        else if (is.na(col$value) || is.na(col$chroma)) NA else TRUE
   .kidpr_colour_word(col, p, "dark grey or black")
 }

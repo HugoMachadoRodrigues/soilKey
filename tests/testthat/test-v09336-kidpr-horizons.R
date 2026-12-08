@@ -552,7 +552,13 @@ test_that("the fallbacks are flagged: dry from moist, USDA texture, EC for salts
   expect_identical(f$code[2], "EL")
   expect_false("usda_texture" %in% f$fallbacks[[2]])
   # same texture by Kachinsky: E, not EL
+  # v0.9.495 (Hugo, 2026-12-08, audit B2): 49a is for sand to light loam
+  # only, so the same heavy loam (45 %) is E or EL undecided; light loam is E
   p$horizons$phys_clay_pct[2] <- 45
+  f <- .ru_id(p)
+  expect_true(is.na(f$code[2]))
+  expect_setequal(f$candidates[[2]], c("E", "EL"))
+  p$horizons$phys_clay_pct[2:3] <- 25
   expect_identical(.ru_id(p)$code[2], "E")
   # the EC of chapter 9 for the salts
   f <- .ru_id(.ru_P(.ru_L(0, 10, ec_dS_m = 20, munsell_value_dry = 6, munsell_chroma_dry = 2, ph_h2o = 8, structure_type = "crumb"),

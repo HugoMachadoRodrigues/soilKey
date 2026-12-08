@@ -93,11 +93,11 @@ trunks:
         - all_of:
             - has_horizon_kidpr: {codes: ["BAN"]}
         # BC (B.2b): a humified deposit over 40 cm (step 4a), or a
-        # stratified humus body of 40 cm or more (P and PU counted)
+        # stratified humus body of more than 40 cm (P and PU counted)
         - any_of:
             - surface_deposit_kidpr: {min_cm: 40, humified: true}
             - stratified_body_kidpr: {min_cm: 40}
-    notes: "A humified deposit over 40 cm (RJ, RY or RU); or, by Hugo's decision Q21, a soil one of the divisions of the trunk takes: within a river floodplain on modern alluvium (BA), the ochre horizon BAN, which is formed in volcanic ash (BB; Hugo, 2026-11-02), a stratified humus body of 40 cm or more (BC). Other layering stays in trunk C."
+    notes: "A humified deposit over 40 cm (RJ, RY or RU); or, by Hugo's decision Q21, a soil one of the divisions of the trunk takes: within a river floodplain on modern alluvium (BA), the ochre horizon BAN, which is formed in volcanic ash (BB; Hugo, 2026-11-02), a stratified humus body of more than 40 cm (BC). Other layering stays in trunk C."
 
   - code: "C"
     name: "Postlithogenic soils"

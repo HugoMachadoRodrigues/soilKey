@@ -226,8 +226,10 @@ test_that("the species follow the subtypes in the name, in English and in Russia
   expect_identical(lv$level, c("trunks", "divisions", "types", "subtype", "species", "species"))
   expect_identical(lv$name_native[lv$level == "species"], r$qualifiers$species_native)
   # the sod-pale-podzolic gleyic soil of p. 60, with its species
+  # v0.9.495 (Hugo, 2026-12-08, book exercises): the whole layer is read,
+  # and the BTg of 45-85 cm carries gleying below 50 cm: not surface-gleyed
   r <- .sp_of(c("AY:15", "ELf:15", "BEL:15", "BTg:40", "C:30"))
-  expect_identical(r$name, "Sod-podzolic pale-podzolic, gleyic, medium-thick, surface-gleyed, deep-eluvial")
+  expect_identical(r$name, "Sod-podzolic pale-podzolic, gleyic, medium-thick, deep-eluvial")
   # species = FALSE, and subtypes = FALSE, stop before them
   r0 <- classify_kidpr2008(make_kidpr2008_example("CA"), on_missing = "silent", species = FALSE)
   expect_identical(r0$name, "Sod-podzolic [typical]")
@@ -368,7 +370,12 @@ test_that("gleying by its continuity (Hugo, 2026-11-03)", {
   # the class reader on its own: an undecided layer read both ways
   tab <- .sp_tab("gley_place")
   expect_identical(soilKey:::.kidpr_sp_gley_class(c(FALSE, TRUE, TRUE), c(0, 20, 60), c(TRUE, FALSE, FALSE), tab), "profile")
-  expect_identical(soilKey:::.kidpr_sp_gley_class(c(FALSE, TRUE, FALSE), c(0, 20, 60), c(TRUE, FALSE, FALSE), tab), "surface")
+  # v0.9.495 (book exercises): the bottoms are read too; a gleyed layer of
+  # 20-40 cm is surface, one of 20-60 cm is not
+  expect_identical(soilKey:::.kidpr_sp_gley_class(c(FALSE, TRUE, FALSE), c(0, 20, 40), c(TRUE, FALSE, FALSE), tab,
+                                                  c(20, 40, 100)), "surface")
+  expect_identical(soilKey:::.kidpr_sp_gley_class(c(FALSE, TRUE, FALSE), c(0, 20, 60), c(TRUE, FALSE, FALSE), tab,
+                                                  c(20, 60, 100)), "")
   expect_identical(soilKey:::.kidpr_sp_gley_class(c(FALSE, FALSE, TRUE), c(0, 60, 110), c(TRUE, FALSE, FALSE), tab), "deep")
 })
 

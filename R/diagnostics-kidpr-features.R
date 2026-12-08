@@ -615,10 +615,13 @@
 .kidpr_ft_fn <- function(ctx, i) .kidpr_ft_nota("fn")
 
 # nn: abundant (10-20 %) Fe concretions in the eluvial horizon.
+# v0.9.495 (Hugo, 2026-12-08, audit B9): 10 % or more; the 10-20 % of p. 66
+# describes abundance, and more concretions are no reason to drop the
+# feature (25 % is nn).
 .kidpr_ft_nn <- function(ctx, i) {
   fn <- .kidpr_num(ctx$x, i, "ferric_nodules_pct")
   if (is.na(fn)) return(.kidpr_fd(NA, said = FALSE, missing = "ferric_nodules_pct", note = "iron concretions not recorded"))
-  .kidpr_fd(fn >= 10 && fn <= 20, note = sprintf("iron concretions %s %% (the feature: 10-20 %%)", format(fn)))
+  .kidpr_fd(fn >= 10, note = sprintf("iron concretions %s %% (the feature: 10 %% or more)", format(fn)))
 }
 
 # cf: from the notation (soilKey's reading).
