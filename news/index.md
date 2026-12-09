@@ -1,5 +1,23 @@
 # Changelog
 
+## soilKey 0.9.498
+
+- KA5
+  ([`classify_ka5()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_ka5.md)):
+  the Al follows the Bt (Hugo, 2026-12-08). When the measured clay
+  refutes a written Bt (audit B14, 0.9.495), the Al or Ael of the
+  notation directly above it is read on the data as well, instead of an
+  Al kept over no Bt. The LL example with the Bt clay set to 15, 17 or
+  19 % now keys to the Normregosol (grade C), as on the data route, not
+  to the Terrestrische Boeden with grade A. A Bt run the data still
+  confirm keeps its Al. The other 750 KA5 example profiles (types, near
+  misses, subtypes, varieties, both routes) keep their names and grades.
+- KA5: when no class formula of Tab. 51 fits (the fallback of p. 288),
+  the name of the division is provisional (`classes:none`) and the grade
+  is C at most, never A. On the 24 German ISIS profiles no name changes;
+  one grade goes from A to C (a Terrestrische Boeden reached by this
+  fallback).
+
 ## soilKey 0.9.497
 
 - The readings file of the CPCS 1967 key

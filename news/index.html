@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.497</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.498</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,6 +52,11 @@
       <small>Source: <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.498" id="soilkey-09498">soilKey 0.9.498<a class="anchor" aria-label="anchor" href="#soilkey-09498"></a></h2>
+<ul><li>KA5 (<code><a href="../reference/classify_ka5.html">classify_ka5()</a></code>): the Al follows the Bt (Hugo, 2026-12-08). When the measured clay refutes a written Bt (audit B14, 0.9.495), the Al or Ael of the notation directly above it is read on the data as well, instead of an Al kept over no Bt. The LL example with the Bt clay set to 15, 17 or 19 % now keys to the Normregosol (grade C), as on the data route, not to the Terrestrische Boeden with grade A. A Bt run the data still confirm keeps its Al. The other 750 KA5 example profiles (types, near misses, subtypes, varieties, both routes) keep their names and grades.</li>
+<li>KA5: when no class formula of Tab. 51 fits (the fallback of p. 288), the name of the division is provisional (<code>classes:none</code>) and the grade is C at most, never A. On the 24 German ISIS profiles no name changes; one grade goes from A to C (a Terrestrische Boeden reached by this fallback).</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.497" id="soilkey-09497">soilKey 0.9.497<a class="anchor" aria-label="anchor" href="#soilkey-09497"></a></h2>
 <ul><li>The readings file of the CPCS 1967 key (<code>inst/rules/cpcs1967/readings.yaml</code>) parses again: the reading of the groups of the brunified soils (VII), added in 0.9.495, quoted the French text in double quotes inside a double-quoted string, so <code><a href="https://yaml.r-lib.org/reference/read_yaml.html" class="external-link">yaml::read_yaml()</a></code> stopped on the file. The SiBCS diagnostics index (a missing space after a key) and the USDA diagnostics index (the kandic horizon listed twice) parse too. No key reads these files, so no name changes. A new test reads every YAML file the package installs.</li>
