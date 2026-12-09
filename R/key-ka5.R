@@ -230,6 +230,15 @@ classify_ka5 <- function(pedon, rules = NULL, on_missing = c("warn", "silent", "
             "No class passed under %s (%s), reached past %d undecided class(es) (%s); the name is provisional",
             "and the grade is C at most (audit C4)."), kl$name[nrow(kl)], kl$code[nrow(kl)], length(cands), paste(cands, collapse = ", ")))
           cap <- TRUE
+        } else if (identical(nxt, "classes")) {
+          # v0.9.498 (Hugo, 2026-12-08): no class formula of Tab. 51 fits
+          # (the fallback of p. 288, every class failed): the name of the
+          # division is never grade A; it is provisional, grade C at most
+          res$provisional_because <- unique(c(res$provisional_because, "classes:none"))
+          res$warnings <- c(res$warnings, sprintf(paste(
+            "No class formula of Tab. 51 fits under %s (%s): the name is the division alone, provisional,",
+            "and the grade is C at most (p. 288)."), kl$name[nrow(kl)], kl$code[nrow(kl)]))
+          cap <- TRUE
         }
       }
     }
