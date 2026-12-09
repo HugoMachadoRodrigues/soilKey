@@ -501,7 +501,9 @@ aridisol_usda <- function(pedon) {
 #' evidence says so (audit reading L18: it is usually higher, so less than 35
 #' by NH4OAc is less than 35 by sum of cations). A profile that ends above the
 #' depth takes the base saturation of its deepest sampled horizon, recorded
-#' as an inference that lowers the evidence grade to C (reading L19). Values
+#' as an inference that lowers the evidence grade to C (reading L19; it also
+#' covers horizons described below it but not sampled: v0.9.499, Hugo,
+#' 2026-12-09, item B1). Values
 #' are rounded to the precision of the limit (L24).
 #'
 #' @param pedon A \code{\link{PedonRecord}}.
