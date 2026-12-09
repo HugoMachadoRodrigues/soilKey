@@ -46,7 +46,6 @@ diagnostics:
 
   # ----- planned v0.8.x -----
   kandic:                       { status: planned, target_version: v0.8 }
-  kandic:                       { status: planned, target_version: v0.8 }
   spodic_usda:                  { status: planned, target_version: v0.8 }
   cambic_horizon_usda:          { function: cambic_horizon_usda, status: implemented, file: R/diagnostics-inceptisols-usda.R, since: v0.9.419, reference: "KST 13th ed. Ch 3, pp 22-23" }
   calcic_usda:                  { status: planned, target_version: v0.8 }

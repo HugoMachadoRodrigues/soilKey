@@ -94,7 +94,7 @@ diagnostics:
   carater_hidromorfico_rq:      { function: carater_hidromorfico_rq, status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.9.458 }
   carater_lamelas_rq:           { function: carater_lamelas_rq, status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.9.458 }
   carater_latossolico_rq:       { function: carater_latossolico_rq, status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.9.458 }
-  carater_b_plintossolo_concrecionario:{ function: carater_b_plintossolo_concrecionario, status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.9.458 }
+  carater_b_plintossolo_concrecionario: { function: carater_b_plintossolo_concrecionario, status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.9.458 }
   carater_carbonatico_litolico: { function: carater_carbonatico_litolico, status: implemented, file: R/diagnostics-atributos-sibcs.R, since: v0.9.458 }
 
   # ----- v0.7.5.D SiBCS Cap 8 Espodossolos Grandes Grupos -----
