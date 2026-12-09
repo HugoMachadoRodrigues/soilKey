@@ -292,6 +292,9 @@ classify_kidpr2008 <- function(pedon, rules = NULL,
   # the level the original soil stops at, undecided below it, or not
   # provided by the Field Guide
   pb <- m$provisional_because %||% character(0)
+  # v0.9.499 (Hugo, 2026-12-09, item 8): "<level>:none" records a level that
+  # stops with nothing undecided; it is not an undecided class
+  pb <- pb[!grepl(":none$", pb)]
   und <- if (again) "soil"
          else if (k == 2L && any(startsWith(pb, "types:"))) "type"
          else if (k == 1L && any(startsWith(pb, "divisions:"))) "division"
@@ -372,7 +375,9 @@ classify_kidpr2008 <- function(pedon, rules = NULL,
       "surface formation, TPO), or a deposit over 40 cm that is not humified over a buried soil. The",
       "groups of technogenic surface formations (chapter 8) are not keyed."))
   }
-  undecided <- any(startsWith(res$provisional_because %||% character(0), "divisions:"))
+  # v0.9.499 (item 8): "divisions:none" is the stop itself, not a class left
+  # undecided
+  undecided <- any(startsWith(setdiff(res$provisional_because %||% character(0), "divisions:none"), "divisions:"))
   if (nrow(lv) == 1L && !identical(trunk, "E") && !undecided) {
     rock <- tryCatch(rock_within_kidpr(view, max_cm = 30)$passed, error = function(e) NA)
     notes <- c(notes, if (identical(trunk, "C") && isTRUE(rock)) paste(

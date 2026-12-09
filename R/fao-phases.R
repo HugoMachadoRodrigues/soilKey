@@ -487,6 +487,8 @@
     u <- lv$code[lv$level == "units"][1L]
   }
   pb <- as.character(res$provisional_because %||% character(0))
+  # v0.9.499 (item 8): "<level>:none" marks a level that stops, not a candidate
+  pb <- pb[!grepl(":none$", pb)]
   cg <- sub("^major_groups:", "", pb[startsWith(pb, "major_groups:")])
   cu <- sub("^units:", "", pb[startsWith(pb, "units:")])
   if (is.na(g)) {

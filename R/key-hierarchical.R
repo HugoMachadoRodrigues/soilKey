@@ -183,7 +183,9 @@
 #'   not classified]", since v0.9.402), or \code{NA} when every one failed;
 #'   \code{levels} the class assigned at each level, \code{trace} one phase
 #'   per level tested, and \code{provisional_because} the undecided classes
-#'   tested before the assigned ones.
+#'   tested before the assigned ones, and "<level>:none" for a level below
+#'   the top where no class passed and none was undecided (the name stops
+#'   above it; also in \code{ambiguities}, since v0.9.499).
 #' @noRd
 classify_hierarchical <- function(system, pedon, rules = NULL,
                                   on_missing = c("warn", "silent", "error"),
@@ -213,6 +215,14 @@ classify_hierarchical <- function(system, pedon, rules = NULL,
   # as a <class>" walk that count (those that could lead to another list),
   # for $ambiguities
   from_undecided <- character(0)
+  # v0.9.499 (Hugo, 2026-12-09, item 8): a level below the top where no class
+  # passed and none was left undecided (the name stops at the level above):
+  # "<level>:none" in $provisional_because and an entry in $ambiguities, so
+  # that the result shows where and why the name stops. The grade is not
+  # changed: nothing was left undecided, so the name is right as far as it
+  # goes. Up to 0.9.498 only a warning said so.
+  stops <- character(0)
+  stop_amb <- list()
   parent <- NULL
   path <- character(0)
   levels <- sys$levels
@@ -236,6 +246,12 @@ classify_hierarchical <- function(system, pedon, rules = NULL,
       }
       if (length(k$taxa) == 0L) {
         stopped <- c(stopped, k$note)
+        # v0.9.499 (item 8): the walk stopped with no class and nothing
+        # undecided, so no list was found for this level
+        if (length(k$note)) {
+          stops <- c(stops, paste0(lvl, ":none"))
+          stop_amb <- c(stop_amb, list(.hier_stop_entry(lvl, k$note)))
+        }
         break
       }
       taxa <- k$taxa
@@ -267,6 +283,11 @@ classify_hierarchical <- function(system, pedon, rules = NULL,
         stopped <- sprintf(
           "No class of the %s list under %s passed, so the name stops at %s.",
           lvl, parent$code, parent$name)
+        # v0.9.499 (item 8): recorded in $provisional_because and $ambiguities
+        stops <- c(stops, paste0(lvl, ":none"))
+        stop_amb <- c(stop_amb, list(.hier_stop_entry(lvl, sprintf(
+          "No class of the %s list under %s passed and none was left undecided: the name stops at %s.",
+          lvl, parent$code, parent$name))))
       }
       break
     }
@@ -284,6 +305,13 @@ classify_hierarchical <- function(system, pedon, rules = NULL,
     parent <- r$assigned
     path <- c(path, r$assigned$code)
   }
+
+  # v0.9.499 (Hugo, 2026-12-09, item 7): for a system whose diagnostics
+  # return fixed lists of what an undecided test needs (registry field
+  # `missing_filter: recorded`, the ASC), the attributes the profile records
+  # on every horizon, or on the site, are dropped from those lists, in the
+  # trace and so in $ambiguities and $missing_data
+  if (identical(sys$missing_filter, "recorded")) trace <- .hier_filter_recorded(trace, pedon)
 
   levels <- data.frame(
     level = as.character(names(chosen)),
@@ -321,8 +349,8 @@ classify_hierarchical <- function(system, pedon, rules = NULL,
   # list, as in provisional_because. Up to 0.9.495 only the top level was
   # read, so the undecided suborders, great groups, subgroups and families
   # were in provisional_because only.
-  ambiguities  <- .hier_ambiguities(trace, sys$levels, lapply(chosen, function(x) x$code),
-                                    from_undecided)
+  ambiguities  <- c(.hier_ambiguities(trace, sys$levels, lapply(chosen, function(x) x$code),
+                                      from_undecided), stop_amb)
   grade        <- compute_evidence_grade(pedon, top_trace)
   # v0.9.487 (Hugo, 2026-12-06): a name reached past a class the data leave
   # undecided holds only if that class fails, so it is inferred by
@@ -382,8 +410,49 @@ classify_hierarchical <- function(system, pedon, rules = NULL,
     warnings       = warnings,
     system_id      = id,
     levels         = levels,
-    provisional_because = provisional
+    provisional_because = c(provisional, stops)
   )
+}
+
+
+# v0.9.499 (Hugo, 2026-12-09, item 8): the $ambiguities entry of a level that
+# stops with no class and nothing undecided. `stop = TRUE` marks it, so that
+# a wrapper that rebuilds $ambiguities from the trace (CSSC, FAO) keeps it
+# (.hier_stop_ambiguities()).
+.hier_stop_entry <- function(level, reason) {
+  list(rsg_code = "none", rsg_name = NA_character_, reason = reason, level = level, stop = TRUE)
+}
+
+# v0.9.499 (Hugo, 2026-12-09, item 7): the trace with the attributes the
+# profile records on every horizon (non-empty in each row) or on the site
+# dropped from each entry's `missing`. `designation` is kept: a designation
+# can be recorded and still not be read. An entry of an undecided class whose
+# list this empties is marked `recorded_undecided`: everything it names is
+# recorded, and the recorded values themselves do not decide it (a field
+# texture whose clay range straddles a limit, a tie, rows of unknown role);
+# its $ambiguities entry says so.
+.hier_filter_recorded <- function(trace, pedon) {
+  h <- pedon$horizons
+  filled <- function(v) length(v) > 0L && all(!is.na(v) & nzchar(trimws(as.character(v))))
+  rec <- if (is.data.frame(h) && nrow(h)) names(h)[vapply(h, filled, NA)] else character(0)
+  site <- pedon$site %||% list()
+  rec_site <- names(site)[vapply(site, function(v) length(v) > 0L && !is.list(v) &&
+                                   any(!is.na(v) & nzchar(trimws(as.character(v)))), NA)]
+  drop <- setdiff(c(rec, rec_site), "designation")
+  if (!length(drop)) return(trace)
+  one <- function(e) {
+    if (!is.list(e) || !length(e$missing)) return(e)
+    keep <- e$missing[!(e$missing %in% drop)]
+    if (!length(keep) && length(e$passed) == 1L && is.na(e$passed)) e$recorded_undecided <- TRUE
+    e$missing <- keep
+    e
+  }
+  lapply(trace, function(ph) if (is.list(ph)) lapply(ph, one) else ph)
+}
+
+# The stop entries of a result's $ambiguities (v0.9.499, item 8).
+.hier_stop_ambiguities <- function(res) {
+  Filter(function(a) is.list(a) && isTRUE(a$stop), res$ambiguities %||% list())
 }
 
 
