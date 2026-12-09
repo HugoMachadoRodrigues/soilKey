@@ -263,7 +263,23 @@ qual_hydragric  <- function(pedon) .q_presence("Hydragric",  hydragric(pedon),  
 #' Anthraquic qualifier (aq): anthraquic horizon (puddled-rice surface).
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
-qual_anthraquic <- function(pedon) .q_presence("Anthraquic", anthraquic(pedon), 50, pedon)
+# v0.9.496 (Hugo, 2026-12-08, wrbpaddy): WRB 2022 Ch 5 (p. 128) reads
+# "having an anthraquic horizon and no hydragric horizon"; the hydragric
+# horizon was not read (the Hydragric/Anthraquic order of the lists hid it
+# only where Hydragric passed).
+qual_anthraquic <- function(pedon) {
+  r <- .q_presence("Anthraquic", anthraquic(pedon), 50, pedon)
+  if (isFALSE(r$passed)) return(r)
+  hg <- hydragric(pedon)
+  if (isTRUE(hg$passed)) {
+    r$passed <- FALSE; r$layers <- integer(0)
+  } else if (is.na(hg$passed)) {
+    r$passed <- NA; r$layers <- integer(0)
+    r$missing <- unique(c(r$missing, hg$missing))
+  }
+  r$evidence$hydragric <- hg
+  r
+}
 
 
 # ---------- TECHNIC-FAMILY PRINCIPAL QUALIFIERS -----------------------------

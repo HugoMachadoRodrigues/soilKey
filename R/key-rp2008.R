@@ -144,6 +144,16 @@
 .rp_eval_reference <- function(ref, pedon, tol) {
   d <- .evaluate_degree(pedon, ref$tests, tol, system = .RP_SYSTEM)
   d$alt <- NULL
+  # v0.9.496 (Hugo, 2026-12-08, decision 1): the qualifiers a reference
+  # names on a simple attachment (calcimagnesique for Ca/Mg 2 to 5 in the
+  # rendisols and calcisols, pp. 120-123), each held strictly
+  d$qualifiers <- character(0)
+  if (identical(d$degree, "simple") && length(ref$qualifiers)) {
+    for (q in ref$qualifiers) {
+      a <- .evaluate_degree(pedon, q$tests, tol, system = .RP_SYSTEM)
+      if (identical(a$degree, "simple")) d$qualifiers <- c(d$qualifiers, q$qualifier)
+    }
+  }
   if (!length(ref$imperfect)) return(d)
   # imperfect within tolerance: the imperfect case of the chapter whose test
   # holds names it (calcosol leptique at [A + Sca] 32 cm; the review's D1)
@@ -334,6 +344,7 @@ classify_rp2008 <- function(pedon, rules = NULL,
       ref <- rules$ref_by_code[[cd]]; d <- evals[[cd]]
       label <- ref$name_singular
       if (!is.null(d$alt$qualifier) && d$degree == "imperfect") label <- paste(label, d$alt$qualifier)
+      if (length(d$qualifiers) && d$degree == "simple") label <- paste(c(label, d$qualifiers), collapse = " ")
       list(code = cd, name = ref$name_singular, label = label, group = ref$ger, degree = d$degree,
            strict = d$strict, failed = d$failed, imperfect_by = d$imperfect_by,
            undecided_by = d$undecided_by, distance = d$distance)
@@ -489,7 +500,8 @@ classify_rp2008 <- function(pedon, rules = NULL,
     lab <- function(cd) {
       d <- evals[[cd]]
       nm <- ref_field(cd, "name_singular")
-      if (!is.null(d$alt$qualifier) && d$degree == "imperfect") paste(nm, d$alt$qualifier) else nm
+      if (!is.null(d$alt$qualifier) && d$degree == "imperfect") paste(nm, d$alt$qualifier)
+      else if (length(d$qualifiers) && d$degree == "simple") paste(c(nm, d$qualifiers), collapse = " ") else nm
     }
     levels <- data.frame(
       level = "references", code = members,

@@ -229,7 +229,8 @@ test_that("a value inside a tolerance band attaches imperfectly; a failing twin 
   expect_match(r$candidates$imperfect_by[r$candidates$code == "calcosols"], "leptique (p. 111)", fixed = TRUE)
   # a value within the tolerance gives imperfect, never simple (Q4): the
   # brunisol at S/CEC 47 % is a dystric one, the eutric imperfect beside it
-  r <- .rp46_cl(.rp46_edit(ex("brunisols_eutriques"), 2, bs_pct = 47))
+  # (v0.9.496, decision 2: the dystrique S also records pH and Al3+)
+  r <- .rp46_cl(.rp46_edit(ex("brunisols_eutriques"), 2, bs_pct = 47, ph_h2o = 5.8, al_kcl_cmol = 0.5))
   expect_identical(r$name, "brunisol dystrique")
   expect_identical(r$candidates$degree[r$candidates$code == "brunisols_eutriques"], "imperfect")
 })
@@ -529,6 +530,12 @@ test_that("the readings of this release are Hugo's decisions; none waits for con
     h$biogenic_aggregates_pct <- ifelse(ia, 60, NA_real_)
     h$biogenic_aggregate_size <- ifelse(ia, "macro", NA_character_)
   }
+  # v0.9.496 (Hugo, 2026-12-08, decision 2): the S of a brunisol dystrique
+  # needs a pH over 5.0 and Al3+ under 2 cmol+/kg (pp. 103, 107); the S rows
+  # of these fixtures record pH 5.8 and Al3+ 0.5 unless they give them
+  is_s <- trimws(sub("^[IVX]+ ?", "", h$designation)) %in% "S"
+  if (!"ph_h2o" %in% names(h)) h$ph_h2o <- ifelse(is_s, 5.8, NA_real_)
+  if (!"al_kcl_cmol" %in% names(h)) h$al_kcl_cmol <- ifelse(is_s, 0.5, NA_real_)
   s <- utils::modifyList(list(id = "n", country = "FR", designation_system = "rp2008", lat = 46,
                               koppen_climate = "Cfb"), site)
   PedonRecord$new(site = s, horizons = ensure_horizon_schema(data.table::as.data.table(h)))

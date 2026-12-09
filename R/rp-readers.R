@@ -314,11 +314,15 @@
     loi <- .rp_num(x, i, "loi_pct")
     oc <- .rp_num(x, i, "oc_pct")
     if (!is.na(loi)) {
+      # v0.9.496 (Hugo, 2026-12-08, France A unmeasured): the ash must be
+      # under 50 % (p. 205), a strict limit with no tolerance on p. 64, so a
+      # loss on ignition of exactly 50 % (ash 50 %) is not holorganic
+      hol <- loi > 50
       # a carbon that contradicts the loss on ignition is flagged (the review's m3)
-      contra <- (loi < 50 && isTRUE(oc >= 25)) || (loi >= 50 && isTRUE(oc < 17))
-      return(.rp_r(loi >= 50, tag = if (contra) "loi_oc_contradiction",
+      contra <- (!hol && isTRUE(oc >= 25)) || (hol && isTRUE(oc < 17))
+      return(.rp_r(hol, tag = if (contra) "loi_oc_contradiction",
                    note = c(sprintf("loss on ignition %s %% (ash %s %%): %s", format(loi), format(100 - loi),
-                                    if (loi >= 50) "holorganic, ash under 50 %" else "ash 50 % or more, not holorganic"),
+                                    if (hol) "holorganic, ash under 50 %" else "ash 50 % or more, not holorganic"),
                             if (contra) sprintf("the organic carbon %s %% contradicts it: the loss on ignition decides, flagged", format(oc)))))
     }
     if (!is.na(oc)) return(.rp_tol(oc, 30, "min", .RP_TOL$oc30, "organic carbon (g/100 g)", "oc_pct"))
@@ -842,7 +846,16 @@
     lo <- .rp_txt(x, i, "layer_origin"); pm <- .rp_site_txt(x, "parent_material")
     volcanic <- isTRUE(grepl("tephr|volcan|pyrocl|ash|pumic|cinder|basalt", paste(lo, pm)))
     alo <- .rp_num(x, i, "al_ox_pct"); feo <- .rp_num(x, i, "fe_ox_pct")
-    if (!is.na(alo) && !is.na(feo) && alo + feo / 2 < 2 && !isTRUE(.rp_num(x, i, "volcanic_glass_pct") >= 5))
+    glass <- .rp_num(x, i, "volcanic_glass_pct")
+    # v0.9.496 (Hugo, 2026-12-08, France A unmeasured): Alox + 1/2 Feox from
+    # 0.4 to 2 % is the range of the Avi (pp. 77, 79). With the glass not
+    # recorded such a layer may still be an Avi: undecided, and vitric if
+    # anything (so never an And, Alu, Snd or Slu). Until v0.9.495 it was
+    # outside the andosol domain.
+    if (!is.na(alo) && !is.na(feo) && alo + feo / 2 < 2 && is.na(glass) && alo + feo / 2 >= 0.4)
+      return(.rp_r(NA, missing = "volcanic_glass_pct", value = "vitric",
+                   note = sprintf("Alox + 1/2 Feox %s %%: under 2 %%, not andic; the volcanic glass is not recorded, so an Avi is undecided", format(alo + feo / 2))))
+    if (!is.na(alo) && !is.na(feo) && alo + feo / 2 < 2 && !isTRUE(glass >= 5))
       return(.rp_r(FALSE, note = sprintf("Alox + 1/2 Feox %s %%: under 2 %%, outside the andosol domain", format(alo + feo / 2))))
     if (!any(rec) && !volcanic) return(.rp_r(FALSE, note = "no andic measurement and no volcanic material recorded"))
     a <- .kidpr_wrb_layer(x, "andic_properties", i)

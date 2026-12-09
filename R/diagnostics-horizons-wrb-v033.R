@@ -1140,62 +1140,340 @@ chernic <- function(pedon, min_thickness = 30) {
 # Common helper: detect the anthropogenic horizons via designation pattern
 # OR via structured agronomic indicators (P_mehlich-3, structure).
 
-#' Anthraquic horizon (WRB 2022): puddled-rice / paddy plough layer.
-#' v0.3.3 detects via designation pattern \code{Apl|Ap|Hh}.
-#' @param pedon A \code{\link{PedonRecord}}.
-#' @param min_thickness Numeric threshold or option (see Details).
-#' @param max_top_cm Numeric threshold or option (see Details).
-#' @return A \code{\link{DiagnosticResult}} recording whether the diagnostic is present, the qualifying layers, and the supporting evidence.
-#' @export
-anthraquic <- function(pedon, min_thickness = 20, max_top_cm = 50) {
-  h <- pedon$horizons
-  tests <- list()
-  # v0.9.491: Ahg (a gleyed A, common in natural Gleysols) no longer counts
-  tests$designation <- test_pattern_match(h, "designation", "Apl|Apg|Hh")
-  tests$top         <- test_starts_within(h, max_top_cm = max_top_cm,
-                                            candidate_layers = tests$designation$layers)
-  tests$thickness   <- test_minimum_thickness(h, min_cm = min_thickness,
-                                                candidate_layers = tests$top$layers)
-  agg <- aggregate_subtests(tests)
-  DiagnosticResult$new(
-    name = "anthraquic", passed = agg$passed, layers = agg$layers,
-    evidence = tests, missing = agg$missing,
-    reference = "IUSS Working Group WRB (2022), Chapter 3.1, Anthraquic horizon"
-  )
+# v0.9.496 (Hugo, 2026-12-08, wrbpaddy): the anthraquic (WRB 2022 Ch 3.1.2,
+# p. 35) and hydragric (Ch 3.1.17, pp. 49-50) horizons are read from the data
+# the text names. Until v0.9.495 both read designations only (Apl, Apg, Hh;
+# Bg, Brg, Bdg under them) and asked 20 cm, where the text asks a puddled
+# layer with set colours over a plough pan (platy or massive, 10 % denser,
+# oximorphic features on biopore walls), 15 cm in all, and a hydragric
+# horizon of 10 cm. Each criterion is TRUE, FALSE or NA (its data not
+# recorded); the old designations decide a criterion only where its data
+# are missing (Hugo, 2026-12-08: a measured value that contradicts the letter
+# wins), flagged "stand_in:designation".
+
+.AQ_LETTER <- "Apl|Apg|Hh"
+.HG_LETTER <- "^Bg|^Brg|^Bdg"
+
+# Scalar three-valued helpers.
+.aq_and <- function(...) { x <- c(...); if (any(x %in% FALSE)) FALSE else if (length(x) && all(x %in% TRUE)) TRUE else NA }
+.aq_or  <- function(...) { x <- c(...); if (any(x %in% TRUE)) TRUE else if (anyNA(x) || !length(x)) NA else FALSE }
+
+# The colours of the mottles of layer j ("10YR 5/6; 2.5Y 6/1") as hue units
+# (.munsell_hue_units: R, YR, Y only), value and chroma; NULL when none are
+# recorded.
+.aq_mottles <- function(h, j) {
+  mc <- if (is.null(h$mottle_colors)) NA_character_ else as.character(h$mottle_colors[j])
+  if (is.na(mc) || !nzchar(trimws(mc))) return(NULL)
+  p <- trimws(strsplit(mc, ";", fixed = TRUE)[[1]]); p <- p[nzchar(p)]
+  if (!length(p)) return(NULL)
+  data.frame(h = .munsell_hue_units(sub(" .*", "", p)),
+             v = suppressWarnings(as.numeric(sub(".* ([0-9.]+)/.*", "\\1", p))),
+             c = suppressWarnings(as.numeric(sub(".*/([0-9.]+).*", "\\1", p))))
 }
 
-#' Hydragric horizon (WRB 2022): subsoil hydric horizon under anthraquic.
-#' v0.3.3 detects via designation pattern \code{Bg|Brg} immediately below
-#' an anthraquic-like topsoil.
+.aq_num <- function(h, v, j) if (is.null(h[[v]])) NA_real_ else suppressWarnings(as.numeric(h[[v]][j]))
+.aq_chr <- function(h, v, j) if (is.null(h[[v]])) NA_character_ else tolower(trimws(as.character(h[[v]][j])))
+
+# Amount of the redox features of layer j, % of the exposed area: the
+# recorded redoximorphic_features_pct; 0 where mottles_present is FALSE.
+.aq_redox_pct <- function(h, j) {
+  rx <- .aq_num(h, "redoximorphic_features_pct", j)
+  if (is.na(rx) && !is.null(h$mottles_present) && isFALSE(as.logical(h$mottles_present[j]))) rx <- 0
+  rx
+}
+
+# Oximorphic features of layer j as the anthraquic plough pan (2c, >= 5 %)
+# and the hydragric horizon (2b, 2c, >= 15 %) ask them: the amount, a
+# recorded mottle colour with a hue >= 2.5 units redder and a chroma >= 1
+# unit higher than the moist matrix, and where they lie
+# (redox_segregations_location: voids, ped faces or skeletans are biopore
+# walls and aggregate surfaces; within peds is inside the aggregates; matrix
+# is neither). TRUE / FALSE / NA.
+.aq_oximorphic <- function(h, j, min_pct, where = c("walls", "inside")) {
+  where <- match.arg(where)
+  rx <- .aq_redox_pct(h, j)
+  amount <- if (is.na(rx)) NA else rx >= min_pct
+  if (isFALSE(amount)) return(FALSE)
+  m <- .aq_mottles(h, j)
+  mh <- .munsell_hue_units(.aq_chr(h, "munsell_hue_moist", j))
+  mcr <- .aq_num(h, "munsell_chroma_moist", j)
+  contrast <- if (is.null(m)) NA
+              else .aq_or(vapply(seq_len(nrow(m)), function(k)
+                     .aq_and(mh - m$h[k] >= 2.5, m$c[k] - mcr >= 1), NA))
+  loc <- .aq_chr(h, "redox_segregations_location", j)
+  place <- if (is.na(loc) || !nzchar(loc)) NA
+           else if (where == "walls") loc %in% c("voids", "ped faces", "skeletans")
+           else loc %in% "within peds"
+  .aq_and(amount, contrast, place)
+}
+
+# Criterion 1 of the anthraquic horizon for layer j: moist colours, in >= 80 %
+# of the exposed area, of a hue of 7.5YR or yellower with a value <= 4 and a
+# chroma <= 2 (a), or of a hue of GY, B or BG with a value <= 4 (b). The
+# matrix colour is the colour of the layer unless more than 20 % redox
+# features are recorded. Hues the text does not list (N, G, PB, redder than
+# 7.5YR) fail.
+.aq_puddled_colour <- function(h, j) {
+  hue <- toupper(gsub("\\s", "", .aq_chr(h, "munsell_hue_moist", j)))
+  v <- .aq_num(h, "munsell_value_moist", j); cr <- .aq_num(h, "munsell_chroma_moist", j)
+  rx <- .aq_redox_pct(h, j)
+  if (!is.na(rx) && rx > 20) return(FALSE)
+  if (is.na(hue) || !nzchar(hue)) return(if (isTRUE(v > 4)) FALSE else NA)
+  if (grepl("^[0-9.]*(GY|BG|B)$", hue)) return(if (is.na(v)) NA else v <= 4)
+  u <- .munsell_hue_units(hue)
+  if (is.na(u)) return(FALSE)
+  .aq_and(u >= .munsell_hue_units("7.5YR"), v <= 4, cr <= 2)
+}
+
+# Criterion 2 of the hydragric horizon for layer j: reductimorphic features
+# of a moist value >= 4 and chroma <= 2 around biopore walls (a), >= 15 %
+# oximorphic features inside the aggregates (b) or on the biopore walls (c),
+# or Fe-dith >= 1.5 times the weighted average of the puddled layer (d; the
+# Mn of item d has no column, so a lower Fe leaves d undecided).
+.hg_layer <- function(h, j, fe_puddled) {
+  m <- .aq_mottles(h, j)
+  rx <- .aq_redox_pct(h, j)
+  loc <- .aq_chr(h, "redox_segregations_location", j)
+  grey <- if (!is.null(m)) .aq_or(m$v >= 4 & m$c <= 2) else if (isTRUE(rx == 0)) FALSE else NA
+  a <- if (isFALSE(grey)) FALSE
+       else .aq_and(grey, if (is.na(loc) || !nzchar(loc)) NA else loc %in% c("voids", "ped faces", "skeletans"))
+  b <- .aq_oximorphic(h, j, 15, "inside")
+  cc <- .aq_oximorphic(h, j, 15, "walls")
+  fe <- .aq_num(h, "fe_dcb_pct", j)
+  d <- if (is.na(fe) || is.na(fe_puddled)) NA else if (fe >= 1.5 * fe_puddled) TRUE else NA
+  list(passed = .aq_or(a, b, cc, d), items = c(a = a, b = b, c = cc, d = d))
+}
+
+# Thickness-weighted mean of v over the layers idx (NA when any is missing).
+.aq_wmean <- function(h, v, idx) {
+  x <- vapply(idx, function(j) .aq_num(h, v, j), 0)
+  w <- h$bottom_cm[idx] - h$top_cm[idx]
+  if (anyNA(x) || anyNA(w) || sum(w) <= 0) NA_real_ else sum(x * w) / sum(w)
+}
+
+# The candidate readings of the anthraquic horizon. The puddled layer is the
+# run of the first k mineral layers from the mineral soil surface (tops above
+# max_top_cm); the plough pan is the layer directly below it (nothing
+# described below is no plough pan). A designated surface layer (Apl, Apg,
+# Hh) whose plough pan is not described apart is read by the letter as
+# before (the pan inside it). Returns a list of candidates with the status
+# of each criterion.
+.aq_candidates <- function(pedon, min_thickness = 15, max_top_cm = 50, paddy_site = TRUE) {
+  h <- pedon$horizons
+  n <- nrow(h)
+  if (!n) return(list())
+  ord <- order(h$top_cm)
+  des <- if (is.null(h$designation)) rep(NA_character_, n) else as.character(h$designation)
+  oc <- .aq_num(h, "oc_pct", seq_len(n))
+  org <- (!is.na(oc) & oc >= 20) | (is.na(oc) & !is.na(des) & grepl("^[0-9]*O", des))
+  rock <- !is.na(des) & grepl(.WRB_ROCK_DESIGNATION, des)
+  min_layers <- ord[!org[ord] & !rock[ord]]
+  if (!length(min_layers)) return(list())
+  letter <- !is.na(des) & grepl(.AQ_LETTER, des)
+  # v0.9.496 (Hugo, 2026-12-08, D1): a recorded paddy site (flood_irrigated,
+  # or a land use that names paddy or irrigated rice, read as the CST key
+  # reads it, .cst_paddy()) stands in for the plough-pan items (2a-2c) whose
+  # data are MISSING, never over a measured value; flagged "paddy_site".
+  paddy <- isTRUE(paddy_site) && isTRUE(.cst_paddy(pedon$site %||% list())$value)
+  pud <- if (is.null(h$puddled)) rep(NA, n) else as.logical(h$puddled)
+  # the surface run: adjoining mineral layers from the mineral soil surface
+  run <- min_layers[1L]
+  for (j in min_layers[-1L]) {
+    last <- run[length(run)]
+    if (is.na(h$top_cm[j]) || is.na(h$bottom_cm[last]) || abs(h$top_cm[j] - h$bottom_cm[last]) > 0.5) break
+    run <- c(run, j)
+  }
+  run_top <- h$top_cm[run]
+  K <- sum(!is.na(run_top) & run_top < max_top_cm)
+  out <- list()
+  si_flag <- function(x, ok) if (is.na(x) && ok) TRUE else x
+  for (k in seq_len(K)) {
+    P <- run[seq_len(k)]
+    if (any(pud[P] %in% FALSE)) next
+    col <- vapply(P, function(j) {
+      x <- .aq_puddled_colour(h, j)
+      if (is.na(x) && letter[j]) TRUE else x
+    }, NA)
+    col_si <- any(vapply(P, function(j) is.na(.aq_puddled_colour(h, j)) && letter[j], NA))
+    c1 <- .aq_and(col)
+    top <- h$top_cm[P[1L]]
+    # (A) the plough pan is the layer directly below the puddled layer
+    if (k < length(run)) {
+      j <- run[k + 1L]
+      st <- .aq_chr(h, "structure_type", j)
+      c2a <- if (is.na(st) || !nzchar(st)) NA else grepl("plat|massive", st)
+      bdp <- .aq_wmean(h, "bulk_density_g_cm3", P); bdj <- .aq_num(h, "bulk_density_g_cm3", j)
+      c2b <- if (is.na(bdp) || is.na(bdj)) NA else bdj >= 1.1 * bdp
+      c2c <- .aq_oximorphic(h, j, 5, "walls")
+      raw <- c(c2a, c2b, c2c)
+      pan <- vapply(raw, si_flag, NA, ok = letter[j] || paddy)
+      c3 <- (h$bottom_cm[j] - top) >= min_thickness
+      out[[length(out) + 1L]] <- list(
+        puddled = P, pan = j, layers = c(P, j),
+        criteria = c(puddled_colour = c1, pan_structure = pan[1], pan_bulk_density = pan[2],
+                     pan_oximorphic = pan[3], thickness = c3),
+        stand_in = col_si || (letter[j] && anyNA(raw)),
+        stand_in_paddy = !letter[j] && paddy && anyNA(raw),
+        missing = c(if (anyNA(col)) c("munsell_hue_moist", "munsell_value_moist", "munsell_chroma_moist"),
+                    if (is.na(pan[1])) "structure_type",
+                    if (is.na(pan[2])) "bulk_density_g_cm3",
+                    if (is.na(pan[3])) c("redoximorphic_features_pct", "mottle_colors", "redox_segregations_location")))
+    }
+    # (B) by the letter: a single designated layer whose plough pan is not
+    # described apart (a pan described below is read as in (A))
+    if (k == 1L && letter[P]) {
+      c3 <- (h$bottom_cm[P[k]] - top) >= min_thickness
+      out[[length(out) + 1L]] <- list(
+        puddled = P, pan = NA_integer_, layers = P,
+        criteria = c(puddled_colour = c1, pan_structure = TRUE, pan_bulk_density = TRUE,
+                     pan_oximorphic = TRUE, thickness = c3),
+        stand_in = TRUE,
+        missing = if (anyNA(col)) c("munsell_hue_moist", "munsell_value_moist", "munsell_chroma_moist") else character(0))
+    }
+  }
+  for (i in seq_along(out)) out[[i]]$passed <- .aq_and(out[[i]]$criteria)
+  out
+}
+
+# The hydragric reading under one anthraquic candidate: the run of mineral
+# layers directly below it that meet criterion 2 (the designations Bg, Brg,
+# Bdg decide a layer whose data leave it undecided), >= min_thickness cm.
+.hg_under <- function(pedon, cand, min_thickness = 10) {
+  h <- pedon$horizons
+  n <- nrow(h)
+  des <- if (is.null(h$designation)) rep(NA_character_, n) else as.character(h$designation)
+  rock <- !is.na(des) & grepl(.WRB_ROCK_DESIGNATION, des)
+  oc <- .aq_num(h, "oc_pct", seq_len(n))
+  org <- !is.na(oc) & oc >= 20
+  bottom <- max(h$bottom_cm[cand$layers])
+  fe_p <- .aq_wmean(h, "fe_dcb_pct", cand$puddled)
+  below <- which(!is.na(h$top_cm) & h$top_cm >= bottom - 0.5)
+  ok <- rep(FALSE, n); si <- rep(FALSE, n); items <- list()
+  for (j in below) {
+    if (rock[j] || org[j]) next
+    r <- .hg_layer(h, j, fe_p)
+    items[[as.character(j)]] <- r$items
+    ok[j] <- r$passed
+    if (is.na(r$passed) && !is.na(des[j]) && grepl(.HG_LETTER, des[j])) { ok[j] <- TRUE; si[j] <- TRUE }
+  }
+  ru <- .adjoining_runs(h, ok, min_cm = min_thickness, max_top_cm = bottom + 0.5)
+  miss <- if (is.na(ru$passed)) c("redoximorphic_features_pct", "mottle_colors", "redox_segregations_location", "fe_dcb_pct")
+          else character(0)
+  list(passed = ru$passed, layers = ru$layers, items = items,
+       stand_in = any(si[ru$layers]), missing = miss)
+}
+
+# The candidate that decides: the first that passes, else the first
+# undecided one, else the first.
+.aq_pick <- function(cands, status) {
+  i <- which(status %in% TRUE)
+  if (!length(i)) i <- which(is.na(status))
+  if (!length(i)) i <- 1L
+  i[1L]
+}
+
+#' Anthraquic horizon (WRB 2022, Ch 3.1.2, p. 35)
+#'
+#' A surface horizon of mineral material, from wet-field cultivation, made of
+#' a puddled layer and a plough pan: (1) the puddled layer has moist colours
+#' of a hue of 7.5YR or yellower with a value of 4 or less and a chroma of 2
+#' or less, or of a hue of GY, B or BG with a value of 4 or less; (2) the
+#' plough pan below it has a platy or massive structure, a bulk density 10 \%
+#' (relative) or more higher than the puddled layer, and 5 \% or more
+#' oximorphic features on the biopore walls, 2.5 hue units redder and 1
+#' chroma unit higher than the matrix; (3) 15 cm or more in all.
+#'
+#' Since v0.9.496 the criteria are read from the colours, structure_type,
+#' bulk_density_g_cm3, redoximorphic_features_pct, mottle_colors and
+#' redox_segregations_location; a criterion whose data are not recorded is
+#' undecided. The designations Apl, Apg and Hh (the reading of v0.3.3 to
+#' v0.9.495) decide a criterion only where its data are missing (flagged in
+#' \code{evidence$stand_in}); a layer recorded as not puddled
+#' (\code{puddled = FALSE}) is no puddled layer. On a recorded paddy site
+#' (\code{site$flood_irrigated}, or a \code{site$land_use} naming paddy or
+#' irrigated rice) the plough-pan items whose data are missing are read as
+#' met, never over a measured value (flagged \code{"paddy_site"}; Hugo,
+#' 2026-12-08, D1).
 #' @param pedon A \code{\link{PedonRecord}}.
-#' @param min_thickness Numeric threshold or option (see Details).
+#' @param min_thickness Minimum thickness of the horizon, cm (15, criterion 3).
+#' @param max_top_cm The layers read as the puddled layer start above this
+#'   depth (cm).
+#' @param paddy_site Read a recorded paddy site as standing in for the
+#'   plough-pan items that are missing (TRUE, Hugo's decision D1). The CST
+#'   key, which reads the paddy record itself, calls it with FALSE.
 #' @return A \code{\link{DiagnosticResult}} recording whether the diagnostic is present, the qualifying layers, and the supporting evidence.
 #' @export
-hydragric <- function(pedon, min_thickness = 20) {
-  h <- pedon$horizons
-  tests <- list()
-  # v0.9.217: WRB 2022 Ch 3.1, Hydragric horizon, criterion 1: it "is
-  # overlain by an anthraquic horizon". Until now any Bg/Brg/Bdg horizon of
-  # 20 cm passed, so every gleyed Gleysol or Stagnosol B was "hydragric" and
-  # the soil was named Hydragric. Only layers below an anthraquic horizon count.
-  aq <- anthraquic(pedon)
-  aq_bottom <- if (isTRUE(aq$passed) && length(aq$layers))
-                 max(h$bottom_cm[aq$layers], na.rm = TRUE) else NA_real_
-  below <- if (is.finite(aq_bottom))
-             which(!is.na(h$top_cm) & h$top_cm >= aq_bottom - 1e-6) else integer(0)
-  tests$under_anthraquic <- .subtest_result(
-    passed = if (isTRUE(aq$passed)) length(below) > 0L else aq$passed,
-    layers = below, missing = aq$missing %||% character(0))
-  tests$designation <- test_pattern_match(h, "designation", "^Bg|^Brg|^Bdg")
-  tests$thickness   <- test_minimum_thickness(h, min_cm = min_thickness,
-                                                candidate_layers = intersect(
-                                                  tests$designation$layers, below))
-  agg <- aggregate_subtests(tests)
+anthraquic <- function(pedon, min_thickness = 15, max_top_cm = 50, paddy_site = TRUE) {
+  cands <- .aq_candidates(pedon, min_thickness = min_thickness, max_top_cm = max_top_cm,
+                          paddy_site = paddy_site)
+  ref <- "IUSS Working Group WRB (2022), Chapter 3.1.2, Anthraquic horizon (p. 35)"
+  if (!length(cands))
+    return(DiagnosticResult$new(name = "anthraquic", passed = FALSE, reference = ref,
+                                notes = "no mineral surface layer over a plough pan"))
+  st <- vapply(cands, function(z) z$passed, NA)
+  passed <- .aq_or(st)
+  best <- cands[[.aq_pick(cands, st)]]
   DiagnosticResult$new(
-    name = "hydragric", passed = agg$passed, layers = agg$layers,
-    evidence = tests, missing = agg$missing,
-    reference = "IUSS Working Group WRB (2022), Chapter 3.1, Hydragric horizon"
-  )
+    name = "anthraquic", passed = passed,
+    layers = if (isFALSE(passed)) integer(0) else best$layers,
+    evidence = list(puddled_layer = best$puddled, plough_pan = best$pan,
+                    criteria = best$criteria,
+                    stand_in = c(if (isTRUE(best$stand_in)) "designation",
+                                 if (isTRUE(best$stand_in_paddy)) "paddy_site"),
+                    candidates = cands),
+    missing = if (is.na(passed)) unique(unlist(lapply(cands[is.na(st)], `[[`, "missing"))) else character(0),
+    reference = ref,
+    notes = if (!isFALSE(passed) && isTRUE(best$stand_in_paddy))
+              "plough-pan items not recorded read as met on the recorded paddy site (Hugo, 2026-12-08, D1)"
+            else NA_character_)
+}
+
+#' Hydragric horizon (WRB 2022, Ch 3.1.17, pp. 49-50)
+#'
+#' A subsurface horizon of mineral material, from wet-field cultivation,
+#' directly under an anthraquic horizon (\code{\link{anthraquic}}), each of
+#' whose subhorizons has (a) grey reductimorphic features (moist value 4 or
+#' more, chroma 2 or less) around the biopore walls, (b) 15 \% or more
+#' oximorphic features inside the aggregates, (c) 15 \% or more on the
+#' biopore walls (both 2.5 hue units redder and 1 chroma unit higher than the
+#' matrix), or (d) a dithionite Fe 1.5 times or more the weighted average of
+#' the puddled layer; 10 cm or more thick.
+#'
+#' Since v0.9.496 the items are read from mottle_colors,
+#' redoximorphic_features_pct, redox_segregations_location and fe_dcb_pct
+#' (Mn-dith has no column, so a lower Fe leaves item d undecided). The
+#' designations Bg, Brg and Bdg decide a layer only where its data leave it
+#' undecided (flagged in \code{evidence$stand_in}).
+#' @param pedon A \code{\link{PedonRecord}}.
+#' @param min_thickness Minimum thickness, cm (10, criterion 3).
+#' @param paddy_site Passed to the anthraquic reading (see
+#'   \code{\link{anthraquic}}).
+#' @return A \code{\link{DiagnosticResult}} recording whether the diagnostic is present, the qualifying layers, and the supporting evidence.
+#' @export
+hydragric <- function(pedon, min_thickness = 10, paddy_site = TRUE) {
+  ref <- "IUSS Working Group WRB (2022), Chapter 3.1.17, Hydragric horizon (pp. 49-50)"
+  cands <- .aq_candidates(pedon, paddy_site = paddy_site)
+  st_aq <- vapply(cands, function(z) z$passed, NA)
+  keep <- which(!(st_aq %in% FALSE))
+  if (!length(keep))
+    return(DiagnosticResult$new(name = "hydragric", passed = FALSE, reference = ref,
+                                notes = "no anthraquic horizon above"))
+  hg <- lapply(cands[keep], .hg_under, pedon = pedon, min_thickness = min_thickness)
+  st <- vapply(seq_along(keep), function(i) .aq_and(st_aq[keep[i]], hg[[i]]$passed), NA)
+  passed <- .aq_or(st)
+  b <- .aq_pick(hg, st)
+  best <- hg[[b]]
+  DiagnosticResult$new(
+    name = "hydragric", passed = passed,
+    layers = if (isFALSE(passed)) integer(0) else best$layers,
+    evidence = list(anthraquic_layers = cands[[keep[b]]]$layers,
+                    anthraquic_passed = st_aq[keep[b]], items = best$items,
+                    stand_in = if (isTRUE(best$stand_in)) "designation" else character(0)),
+    missing = if (is.na(passed))
+                unique(c(unlist(lapply(cands[keep][is.na(st)], `[[`, "missing")),
+                         unlist(lapply(hg[is.na(st)], `[[`, "missing"))))
+              else character(0),
+    reference = ref)
 }
 
 #' Hortic horizon (WRB 2022): garden / kitchen-midden topsoil. Diagnostic

@@ -339,9 +339,11 @@ test_that("the other codes: M, Mt, OHta, Femp, OXm, OXc, ND, BP, BTss, Snd, OX, 
   expect_identical(.rp_identify(bb)$code[3], "BT\u00df")
   # Snd: the silandic S below an And
   an <- .fr_A(0, 30, oc_pct = 8, munsell_value_moist = 2, munsell_chroma_moist = 2, ph_h2o = 5.5, al_pyro_pct = 0.5,
-              si_ox_pct = 1.5, al_ox_pct = 4, fe_ox_pct = 2, bulk_density_g_cm3 = 0.7, phosphate_retention_pct = 90)
+              si_ox_pct = 1.5, al_ox_pct = 4, fe_ox_pct = 2, bulk_density_g_cm3 = 0.7, phosphate_retention_pct = 90,
+              al_cmol = 0.2)
+  # v0.9.496 (France A unmeasured): the And and Snd need Al3+ under 1 cmol+/kg (pp. 78-79)
   snd <- .fr_S(30, 80, oc_pct = 1.5, ph_h2o = 5.8, al_pyro_pct = 0.4, al_ox_pct = 3, fe_ox_pct = 2, si_ox_pct = 1.2,
-               bulk_density_g_cm3 = 0.8, phosphate_retention_pct = 88)
+               bulk_density_g_cm3 = 0.8, phosphate_retention_pct = 88, al_cmol = 0.2)
   expect_identical(.fr_code(.fr_P(an, snd, .fr_C(80, 120)), 30), "Snd")
   # OX: oxides over 60 % of the clay, a pH KCl at or above the pH in water
   ox <- .fr_S(20, 150, munsell_hue_moist = "10R", munsell_value_moist = 3, munsell_chroma_moist = 3, clay_pct = 10,
@@ -376,7 +378,7 @@ test_that("F, OX and the other intertropical horizons only in the intertropical 
   skip_on_cran()
   f <- .fr_S(20, 150, munsell_hue_moist = "2.5YR", munsell_value_moist = 4, munsell_chroma_moist = 6, clay_pct = 45,
              cec_cmol = 4, ph_h2o = 5.0, sio2_sulfuric_pct = 15, al2o3_sulfuric_pct = 25, structure_type = "granular",
-             structure_grade = "weak")
+             structure_grade = "weak", ph_kcl = 4.3)  # v0.9.496: the F pH water over pH KCl (pp. 150-151)
   trop <- .fr_P(.fr_A(0, 20, clay_pct = 40), f, site = list(lat = -15, koppen_climate = "Aw"))
   expect_identical(.fr_code(trop, 20), "F")
   temp <- .fr_P(.fr_A(0, 20, clay_pct = 40), f)
@@ -395,7 +397,8 @@ test_that("F, OX and the other intertropical horizons only in the intertropical 
 test_that("the andosol horizons only with andic or vitric properties", {
   skip_on_cran()
   an <- function(...) .fr_A(0, 30, oc_pct = 8, munsell_value_moist = 2, munsell_chroma_moist = 2,
-                            al_ox_pct = 4, fe_ox_pct = 2, bulk_density_g_cm3 = 0.7, phosphate_retention_pct = 90, ...)
+                            al_ox_pct = 4, fe_ox_pct = 2, bulk_density_g_cm3 = 0.7, phosphate_retention_pct = 90,
+                            al_cmol = 0.2, ...)  # v0.9.496: Al3+ of the And (pp. 78-79)
   sub <- .fr_S(30, 80, al_ox_pct = 3, fe_ox_pct = 2, bulk_density_g_cm3 = 0.8, phosphate_retention_pct = 88)
   expect_identical(.fr_code(.fr_P(an(ph_h2o = 5.5, al_pyro_pct = 0.5, si_ox_pct = 1.5), sub, .fr_C(80, 120)), 0), "And")
   expect_identical(.fr_code(.fr_P(an(ph_h2o = 4.2, al_pyro_pct = 3, si_ox_pct = 0.3), sub, .fr_C(80, 120)), 0), "Alu")
@@ -556,8 +559,11 @@ test_that("the fixes of the review (D1-D13, d1-d7, m1-m5) and Hugo's decision d3
                               structure_type = NA, structure_grade = NA))
   r <- .fr_row(.rp_identify(.fr_P(.fr_A(0, 30, designation = "Ah"), gg, .fr_C(80, 120, designation = "C"))), 30)
   expect_true("G" %in% r$candidates[[1]] || r$code %in% c("G", "Gr", "Go"))
-  # D11: a measured Alox + 1/2 Feox under 2 % closes the andosol domain
-  expect_false(.rp_andic(.rp_profile(.fr_P(.fr_A(0, 20, al_ox_pct = 0.3, fe_ox_pct = 0.4), .fr_S(20, 60))), 1)$passed)
+  # D11: a measured Alox + 1/2 Feox under 2 % closes the andosol domain;
+  # v0.9.496 (France A unmeasured): from 0.4 to 2 % with no glass recorded an
+  # Avi stays possible (pp. 77, 79), so the test uses 0.3 %
+  expect_false(.rp_andic(.rp_profile(.fr_P(.fr_A(0, 20, al_ox_pct = 0.2, fe_ox_pct = 0.2), .fr_S(20, 60))), 1)$passed)
+  expect_true(is.na(.rp_andic(.rp_profile(.fr_P(.fr_A(0, 20, al_ox_pct = 0.3, fe_ox_pct = 0.4), .fr_S(20, 60))), 1)$passed))
   # D12: no Na on a massive layer with little sodium, none undecided on a C
   na <- .fr_L(20, 60, structure_type = "massive", ph_h2o = 5, cec_cmol = 3, ca_cmol = 0.2, mg_cmol = 0.1, k_cmol = 0.1, na_cmol = 0.1)
   r <- .fr_row(.rp_identify(.fr_P(.fr_A(0, 20), na)), 20)

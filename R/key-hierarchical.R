@@ -209,6 +209,10 @@ classify_hierarchical <- function(system, pedon, rules = NULL,
   # assigned, i.e. those keyed before the name (the grade rests on them)
   before_assigned <- character(0)
   stopped <- character(0)
+  # v0.9.496 (Hugo, 2026-12-08, ASC audit C1): the classes of a "<level>,
+  # as a <class>" walk that count (those that could lead to another list),
+  # for $ambiguities
+  from_undecided <- character(0)
   parent <- NULL
   path <- character(0)
   levels <- sys$levels
@@ -225,6 +229,7 @@ classify_hierarchical <- function(system, pedon, rules = NULL,
     if (length(from)) {
       k <- .key_from(pedon, rules, levels, li, from)
       trace <- c(trace, k$trace)
+      from_undecided <- c(from_undecided, sub("^[^/]*/", "", k$undecided))
       if (length(k$undecided)) {
         provisional <- c(provisional, paste0(lvl, ":", k$undecided))
         if (length(k$taxa)) before_assigned <- c(before_assigned, paste0(lvl, ":", k$undecided))
@@ -308,8 +313,16 @@ classify_hierarchical <- function(system, pedon, rules = NULL,
   if (length(top_und$code)) name <- .undecided_name(sys, top_und)
 
   top_trace    <- trace[[top]]
-  ambiguities  <- find_ambiguities(top_trace,
-                                   current = top_class$code %||% NA_character_)
+  # v0.9.496 (Hugo, 2026-12-08, ASC audit C1): every class of every level
+  # tested before the one assigned (every class tested, where none was) whose
+  # result is NA is in $ambiguities with its `level`, in the shape of the
+  # USDA (0.9.415), FAO (0.9.435), SiBCS and Canadian (0.9.472) keys; a class
+  # of a "<level>, as a <class>" walk counts when it could lead to another
+  # list, as in provisional_because. Up to 0.9.495 only the top level was
+  # read, so the undecided suborders, great groups, subgroups and families
+  # were in provisional_because only.
+  ambiguities  <- .hier_ambiguities(trace, sys$levels, lapply(chosen, function(x) x$code),
+                                    from_undecided)
   grade        <- compute_evidence_grade(pedon, top_trace)
   # v0.9.487 (Hugo, 2026-12-06): a name reached past a class the data leave
   # undecided holds only if that class fails, so it is inferred by
@@ -373,6 +386,27 @@ classify_hierarchical <- function(system, pedon, rules = NULL,
   )
 }
 
+
+# The $ambiguities of a hierarchical result (v0.9.496, ASC audit C1): the
+# undecided classes of each level of `main` (.usda_undecided_by_level(): the
+# classes tested before the one assigned, every one tested where none was),
+# and those of the "<level>, as a <class>" walks whose codes are in
+# `from_codes`, with the phase as their level, in the order of the trace.
+.hier_ambiguities <- function(trace, main, assigned, from_codes = character(0)) {
+  out <- list()
+  for (ph in names(trace)) {
+    if (ph %in% main) {
+      tr <- stats::setNames(list(trace[[ph]]), ph)
+      out <- c(out, .usda_undecided_by_level(tr, assigned[ph])$ambiguities)
+    } else if (length(from_codes) && is.list(trace[[ph]])) {
+      tr <- Filter(function(e) is.list(e) && as.character(e$code %||% "") %in% from_codes,
+                   trace[[ph]])
+      if (length(tr))
+        out <- c(out, .usda_undecided_by_level(stats::setNames(list(tr), ph), list())$ambiguities)
+    }
+  }
+  out
+}
 
 # The classes of a level left undecided, in the order of the key (the trace
 # keeps it): their codes and names. v0.9.402.

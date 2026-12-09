@@ -176,6 +176,15 @@ thresholds:
     unit: "hues redder than the listed ones (5R, 2.5R, the RP hues) read as red"
     source: "soilkey"
     stand_in: true
+  red_open_chroma:
+    value: 2
+    op: "<="
+    basis: moist
+    unit: "Munsell chroma, moist: a red hue with this chroma or less (and not grey, low_chroma) is undecided between red and not red"
+    source: "soilkey"
+    decision: "Hugo, 2026-12-08, text of 1991 not on disk"
+    stand_in: true
+    note: "The 1991 text defining the colours of the red and yellow-brown apedal B is not on disk. The yellow-brown apedal B asks a moist chroma above low_chroma; a red B read on its hue alone would pass a 2.5YR 3/2 B as red. Until the text is checked, such a B is left undecided between the red apedal B and its alternatives, its colour listed as the open reading. A moist chroma not recorded leaves red undecided."
   red_greater_part:
     value: 50
     op: ">"

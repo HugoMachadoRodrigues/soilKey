@@ -18,6 +18,10 @@
             sand_pct = sand, silt_pct = 100 - clay - sand, oc_pct = oc, ph_h2o = ph, cec_cmol = cec, ca_cmol = ca,
             mg_cmol = 0.4, k_cmol = 0.1, na_cmol = 0.05, structure_type = st, structure_grade = gr,
             clay_films_amount = films, redoximorphic_features_pct = 0, ...)
+  # v0.9.496 (Hugo, 2026-12-08, France A unmeasured): the F needs a pH in
+  # water above the pH KCl (pp. 150-151); the probes record a pH KCl 0.6
+  # below the pH in water unless they give one
+  if (is.null(a$ph_kcl)) a$ph_kcl <- ph - 0.6
   for (k in names(a)) h[[k]] <- rep_len(a[[k]], nrow(h))
   s <- utils::modifyList(list(id = "t50", country = "BF", lat = 11.2, lon = -4.3, koppen_climate = "Aw"), site)
   old <- options(soilKey.warn_unrecognised = FALSE)

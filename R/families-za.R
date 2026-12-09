@@ -290,7 +290,7 @@
     if (isTRUE(dark)) return(list(class = "dark", note = sprintf("%s: dark", .za_col_text(m))))
     if (is.na(dark)) return(list(class = NA_character_, missing = c("munsell_value_moist", "munsell_chroma_moist", "munsell_hue_moist"),
                                  note = "moist colour not recorded: dark undecided"))
-    r <- .za_red(x, i)
+    r <- .za_red(x, i, open = FALSE)  # v0.9.496: FC 5 and FC 9 keep the hue reading
     list(class = if (is.na(r$passed)) NA_character_ else if (r$passed) "red" else "other",
          missing = r$missing, note = c(sprintf("%s: not dark", .za_col_text(m)), r$note), tag = r$tag)
   }, c("dark", "red"), "other", share = TRUE)
@@ -392,7 +392,7 @@
 .za_fc09 <- function(view, w) {
   x <- view$x
   .za_fc_major(x, w$layers, function(i) {
-    r <- .za_red(x, i)
+    r <- .za_red(x, i, open = FALSE)  # v0.9.496: FC 5 and FC 9 keep the hue reading
     list(class = if (is.na(r$passed)) NA_character_ else if (r$passed) "red" else "non_red", missing = r$missing, note = r$note, tag = r$tag)
   }, "red", "non_red")
 }

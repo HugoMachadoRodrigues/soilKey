@@ -760,6 +760,10 @@ retic_properties <- function(pedon, pattern = "glossic|retic|albeluvic") {
   }
   if (ds %in% c("cssc", "cssc3", "canadian", "canada")) return(cssc_pat)
   if (.kidpr_is_declared(ds)) return("\u22a5|\uf05e|[Pp][Ee][Rr][Mm][Aa]")
+  # v0.9.496 (Hugo, 2026-12-08, France C3): in the RP notation f is fibric
+  # (Hf, Annex 5 p. 384), not frozen. A frozen horizon is written -* (H*,
+  # C*) and the permafrost layer P (RP 2008 pp. 27 and 139).
+  if (.rp_is_declared(ds)) return("\\*|^(I|II|III|IV|V|VI)?P[0-9]*$|[Pp][Ee][Rr][Mm][Aa]")
   key <- .notation_key(ds)
   if (.nz_key_is_nz(key) || .asc_key_is_asc(key)) return("[Pp][Ee][Rr][Mm][Aa]")
   "^[A-Z][a-z]*f($|[0-9])|^Cf|[Pp][Ee][Rr][Mm][Aa]"

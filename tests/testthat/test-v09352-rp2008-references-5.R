@@ -153,7 +153,8 @@ test_that("the readings of part 8 are Hugo's decisions of 2026-11-04; none waits
   expect_true(all(grepl("(Hugo, 2026-11-04).", txt[match(c(mine, dec), tp)], fixed = TRUE)))
   expect_length(tp[grepl("to confirm", txt, fixed = TRUE)], 0L)
   expect_true(all(nzchar(vapply(rd[match(c(mine, dec), tp)], `[[`, "", "page"))))
-  expect_true(all(grepl("\\(Hugo, 2026-11-0[234]\\)\\.?$", txt)))
+  # v0.9.496: and the decisions of 2026-12-08 (France)
+  expect_true(all(grepl("\\(Hugo, 2026-(11-0[234]|12-08)\\)\\.?$", txt)))
 })
 
 

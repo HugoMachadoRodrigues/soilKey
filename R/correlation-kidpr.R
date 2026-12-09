@@ -112,3 +112,47 @@
     paste(pages, collapse = ", "), body))
   res
 }
+
+# v0.9.496 (Hugo, 2026-12-08, Russia audit C7): the other way round, the
+# types of 2008 whose row of chapter 6 (pp. 139-161) names a unit of 1977:
+# the rows whose analogues carry that name (as the table prints it, in
+# Russian), optionally in a given 1977 type and at a given level. A unit of
+# 1977 often stands in several rows (the podzolic subtype in CA01, CB07, CB09
+# and, partly, in CD06 and CO01), so the answer is a set of candidates with
+# the table's extent, never one type; the table names subtypes, types,
+# species, genera, groups and literature names only where it needs them
+# (the genera of 1977, such as the illuvial-humus podzolic soils, are mostly
+# absent), so a name it does not print gives no row. Case, the letter yo and
+# hyphens are not told apart (the table writes temnokashtanovye in one word,
+# the 1977 book with a hyphen). The table is a note of the result, never used
+# to classify (Hugo's decision Q1, 2026-11-02): this serves benchmarks
+# against names of 1977. Returns a data frame (type, row, page, name, level,
+# in_type, extent, distinguished), with no rows when nothing matches.
+.kidpr_c77_norm <- function(x) {
+  x <- tolower(trimws(as.character(x)))
+  x <- gsub("\u0451", "\u0435", x)
+  gsub("[- ]+", "", x)
+}
+
+.kidpr_c77_types_of <- function(name, in_type = NULL, level = NULL) {
+  want <- .kidpr_c77_norm(name)
+  out <- list()
+  for (r in .kidpr_c77_rules()) {
+    for (a in r$analogues %||% list()) {
+      if (!identical(.kidpr_c77_norm(a$name), want)) next
+      it <- as.character(a$in_type %||% NA_character_)
+      lev <- as.character(a$level %||% NA_character_)
+      if (!is.null(in_type) && !identical(.kidpr_c77_norm(it), .kidpr_c77_norm(in_type))) next
+      if (!is.null(level) && !(lev %in% level)) next
+      out[[length(out) + 1L]] <- data.frame(
+        type = as.character(r$type %||% NA_character_), row = as.integer(r$row), page = as.integer(r$page),
+        name = as.character(a$name), level = lev, in_type = it,
+        extent = as.character(a$extent %||% NA_character_), distinguished = !isFALSE(r$distinguished),
+        stringsAsFactors = FALSE)
+    }
+  }
+  if (!length(out)) return(data.frame(type = character(0), row = integer(0), page = integer(0), name = character(0),
+                                      level = character(0), in_type = character(0), extent = character(0),
+                                      distinguished = logical(0), stringsAsFactors = FALSE))
+  do.call(rbind, out)
+}
