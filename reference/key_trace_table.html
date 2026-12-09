@@ -23,7 +23,7 @@ HTML and PDF reports, the Shiny app) can render the trace uniformly."><meta prop
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.495</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.496</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -105,7 +105,11 @@ taken from one.</p></dd>
 <dd><p>Taxon or attribute code.</p></dd>
 
     <dt><code>name</code></dt>
-<dd><p>Taxon or attribute name (or attribute value).</p></dd>
+<dd><p>Taxon or attribute name (or attribute value). A
+      class that passed on a reading the text leaves open (the Chinese
+      key; its alternative is in <code>$candidates</code>) has
+      <code>"(provisional: passed on an open reading)"</code> after its name
+      (since v0.9.496).</p></dd>
 
     <dt><code>status</code></dt>
 <dd><p>One of <code>"passed"</code>, <code>"failed"</code>,

@@ -1388,17 +1388,10 @@ Benchmark drivers and KSSL/NASIS label normalisers.
   : Protovertic horizon (WRB 2022 Ch 3.1)
 
 - [`anthraquic()`](https://hugomachadorodrigues.github.io/soilKey/reference/anthraquic.md)
-  :
-
-  Anthraquic horizon (WRB 2022): puddled-rice / paddy plough layer.
-  v0.3.3 detects via designation pattern `Apl|Ap|Hh`.
+  : Anthraquic horizon (WRB 2022, Ch 3.1.2, p. 35)
 
 - [`hydragric()`](https://hugomachadorodrigues.github.io/soilKey/reference/hydragric.md)
-  :
-
-  Hydragric horizon (WRB 2022): subsoil hydric horizon under anthraquic.
-  v0.3.3 detects via designation pattern `Bg|Brg` immediately below an
-  anthraquic-like topsoil.
+  : Hydragric horizon (WRB 2022, Ch 3.1.17, pp. 49-50)
 
 - [`hortic()`](https://hugomachadorodrigues.github.io/soilKey/reference/hortic.md)
   : Hortic horizon (WRB 2022): garden / kitchen-midden topsoil.

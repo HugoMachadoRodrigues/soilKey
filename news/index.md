@@ -1,5 +1,242 @@
 # Changelog
 
+## soilKey 0.9.496
+
+The open items left by the audits of 0.9.495, settled with Hugo’s
+decisions of 2026-12-08: the WRB 2022 anthraquic and hydragric horizons
+read from their data, the French RP 2008 key, the South African red
+apedal B, the Russian ISIS local names, and the undecided classes of the
+ordered national keys.
+
+### WRB 2022: anthraquic and hydragric horizons
+
+- [`anthraquic()`](https://hugomachadorodrigues.github.io/soilKey/reference/anthraquic.md)
+  reads the WRB 2022 anthraquic horizon from the data the text names (Ch
+  3.1.2, p. 35): a puddled layer at the mineral soil surface with moist
+  colours of 7.5YR or yellower, value 4 or less and chroma 2 or less (or
+  GY, B, BG with value 4 or less) in 80 % or more of the area, over a
+  plough pan with a platy or massive structure, a bulk density 10 %
+  (relative) or more higher than the puddled layer and 5 % or more
+  oximorphic features on the biopore walls (2.5 hue units redder, 1
+  chroma unit higher than the matrix), 15 cm or more in all (was 20 cm,
+  designations only). A criterion whose data are not recorded is
+  undecided. The designations Apl, Apg and Hh decide a criterion only
+  where its data are missing (flagged `stand_in`); a measured value that
+  contradicts them wins. Organic layers (an Hh peat) are no longer
+  anthraquic; a layer recorded as not puddled is no puddled layer. On a
+  recorded paddy site (`site$flood_irrigated`, or a `site$land_use`
+  naming paddy or irrigated rice) the plough-pan items whose data are
+  missing are read as met, never over a measured value, flagged
+  `paddy_site` with a note (Hugo, 2026-12-08, D1); the colours of the
+  puddled layer are never read from the site. New argument `paddy_site`
+  (default TRUE) of
+  [`anthraquic()`](https://hugomachadorodrigues.github.io/soilKey/reference/anthraquic.md)
+  and
+  [`hydragric()`](https://hugomachadorodrigues.github.io/soilKey/reference/hydragric.md);
+  the CST anthrostagnic epipedon and hydragric horizon, which read the
+  paddy record themselves, call the WRB stand-ins with
+  `paddy_site = FALSE`, so the CST results do not change. Where the
+  mottles lie is not recorded: undecided (D2).
+- [`hydragric()`](https://hugomachadorodrigues.github.io/soilKey/reference/hydragric.md)
+  reads the hydragric horizon from its data (Ch 3.1.17, pp. 49-50): the
+  layers directly under the anthraquic horizon with grey reductimorphic
+  features around the biopore walls, 15 % or more oximorphic features
+  inside the aggregates or on the biopore walls, or a dithionite Fe 1.5
+  times or more that of the puddled layer; 10 cm or more (was 20 cm).
+  Mn-dith has no column, so a lower Fe leaves item d undecided. The
+  designations Bg, Brg and Bdg decide a layer only where its data leave
+  it undecided. Under an undecided anthraquic horizon the hydragric
+  horizon and the Anthrosols item 2 (p. 96) are undecided, no longer
+  absent.
+- The Anthraquic qualifier asks no hydragric horizon, as Ch 5 prints it
+  (p. 128).
+- Effect (classify_wrb2022() on 1346 package examples of all systems and
+  974 ISIS profiles): 26 examples change name, all to Hydragric
+  Anthrosol: the CST paddy example B1 (“Eutric Cambisol (Loamic, Humic)”
+  before, now “Hydragric Anthrosol (Loamic, Eutric)”, as the CST
+  correlation says) and its 25 group and subgroup variants (Loamic or
+  Clayic, Eutric or Calcaric); 27 examples change grade. Anthraquic
+  horizon: examples 2 TRUE / 1344 FALSE before (the 2 were Hh peat
+  layers of KA5 examples), 26 TRUE / 209 NA / 1111 FALSE after; ISIS 3 /
+  39 / 932 before, 1 / 76 / 897 after. ISIS (no profile records a paddy
+  site that changes a result): 1 profile leaves the Anthrosols (its Apg
+  has 27.5 % redox features, so the puddled colours cover less than 80
+  %), 1 profile changes grade to C; Hydragric in 1 name (was 2).
+
+### France (RP 2008)
+
+- Frozen layers in a profile declared in the RP notation: `f` is fibric
+  (Hf, Annex 5 p. 384), not frozen. A frozen horizon is written `-*`
+  (H*, C*) and the permafrost layer is written P (RP 2008 pp. 27, 139).
+  The shared `.frozen_designation_pattern()` now has an RP branch.
+  Before this, the RP histosols fibriques and composites keyed as Fibric
+  Cryic Histosols in WRB (and as Gelisols in USDA), and the cryosols
+  minéraux (C\*) as Protic Regosols. They now key as Fibric Histosols
+  and a Protic Cryosol (France C3).
+- The H horizon: the ash must be under 50 % (p. 205), and p. 64 gives
+  this limit no tolerance. A loss on ignition of exactly 50 % is no
+  longer holorganic.
+- Andosol horizons (pp. 77-80):
+  - Avi: when Alox + 1/2 Feox is from 0.4 to 2 % and the glass is not
+    recorded, the Avi is now undecided. Before, the layer was put
+    outside the andosol domain.
+  - Avi: it now needs more than 20 % glass, a CEC under 20 cmol+/kg and
+    Alox + 1/2 Feox under 2 % when these are recorded. A CEC that is not
+    recorded leaves the Avi undecided.
+  - And and Snd: they now need Al3+ (KCl) under 1 cmol+/kg or Al3+/CEC
+    under 1 % (pp. 78-79). With neither recorded, the test is undecided.
+  - Slu: it now needs Siox under 0.6 %, as the Alu does.
+- Aca: redox mottles now rule it out, and it needs S/CEC over 95 %
+  (p. 12). As with the Sca, a calcareous layer with no S/CEC recorded is
+  read as saturated.
+- Anthroposols lithiques: an artificial hard layer within 50 cm now
+  counts (concrete, asphalt, technic hard material, or anthropic
+  material that is very hard; p. 95). This is the new predicate
+  `hard_layer_rp()`. Before, only an R counted.
+- F, OX and FS: these horizons can now be found at the surface when the
+  first layer holds no A material (“A (facultatif)”, pp. 157-161, 178,
+  181).
+- F: the pH in water must be above the pH KCl (pp. 150-151). With either
+  not recorded, the F is undecided.
+- OXm and OXc: when no cementation class is recorded, a rupture
+  resistance of very hard or more now makes the OXm (p. 152). With
+  neither recorded, an accumulation of oxides leaves the OXm and OXc
+  undecided. Before, it was not found.
+- Ferric nodules in the intertropical domain no longer make an Fe, which
+  took the layer before the F, OX, RT and OXc tests. There they are the
+  -nod suffix, an ND or a cemented OXc or OXm (pp. 151-154). Where the
+  domain is undecided, the Fe from nodules is undecided.
+- Decision 1: Ca/Mg from 2 to 5 is now a full Aci or Sci. The rendisols
+  and calcisols attach simply and are named calcimagnésique (pp. 12,
+  120-123). Before, they attached imperfectly. Reference rules gain a
+  `qualifiers` field: qualifiers named on a simple attachment.
+- Decision 2: the S of the brunisols dystriques needs a pH in water over
+  5.0 (+/- 0.2) and exchangeable Al3+ (KCl) under 2 cmol+/kg (pp. 103,
+  107). Either not recorded leaves the reference undecided.
+- Decision 3: a G or an H starting at exactly 50 cm stays allowed in a
+  fluviosol (réductique, bathyhistique) and makes no réductisol
+  (pp. 184, 279, 281). The code is unchanged; the reading is recorded in
+  readings.yaml.
+- The Aca reading (a calcareous layer with no S/CEC recorded counts as
+  saturated, as the Sca) is recorded in readings.yaml.
+- Effect (0.9.495 -\> 0.9.496), measured on 1140 profiles: 110 RP
+  examples, 12 CPCS examples, 44 canonical profiles and 974 ISIS
+  profiles.
+  - RP key:
+    - The 110 RP examples, the CPCS examples and the canonical profiles
+      do not change.
+    - ISIS: the name changes in 6 profiles, and \[non rattaché\] goes
+      from 534 to 538. Grade A goes from 130 to 129 and grade C from 809
+      to 810. The CPCS key does not change.
+    - Of these, decisions 1 and 2 account for 1 name and 1 grade: the
+      one ISIS brunisol dystrique becomes undecided. No ISIS profile or
+      example is a rendisol or calcisol with Ca/Mg from 2 to 5.
+  - WRB and USDA on the 110 RP examples: 3 names change in each (the
+    frozen notation). Cryic and Cryosol names go from 3 to 2, and
+    Gelisols from 3 to 2. Nothing changes on ISIS.
+
+### South Africa (1991)
+
+- South Africa (za1991): a B with a red hue (5YR, 2.5YR, 10R, 7.5R or
+  redder) and a moist chroma of 1 or 2 that is not grey (D5) is no
+  longer read as red. The 1991 text that defines the colours of the red
+  apedal B and the yellow-brown apedal B is not on disk, and the
+  yellow-brown apedal B already asks a moist chroma above 2, so such a B
+  is left undecided between the red apedal B and its alternatives (not
+  passed, not failed). The result is provisional and lists the colour as
+  the open reading in `$warnings`. A red hue with no moist chroma
+  recorded is undecided too, the chroma listed in `$missing_data`. New
+  threshold `red_open_chroma` (2, flagged as soilKey’s stand-in) and a
+  new entry in `inst/rules/za1991/readings.yaml` (Hugo, 2026-12-08, text
+  of 1991 not on disk). The red structured, pedocutanic and neocutanic B
+  read red the same way; the family criteria FC 5 and FC 9 keep the hue
+  reading. Example: the Bainsvlei example with a 2.5YR 3/2 B was
+  “Bainsvlei, Bv1100” with grade A and is now undecided between
+  Westleigh and Bainsvlei, with grade C.
+- Effect (0.9.495 -\> 0.9.496): the 74 form examples and the 404 family
+  examples give the same names and grades (their red B have a moist
+  chroma of 4 or more); 1 provisional example before and after. On the
+  649 South African AfSP profiles no name changes and no benchmark
+  figure moves (44 decided, 597 undecided, 616 provisional before and
+  after); 7 profiles already undecided now list the open reading. On the
+  20 South African ISIS profiles no name changes (19 provisional before
+  and after), none lists the open reading.
+
+### Russia: ISIS local names and the 1977 correlation
+
+- [`read_isis()`](https://hugomachadorodrigues.github.io/soilKey/reference/read_isis.md)
+  and
+  [`isis_profile_to_pedon()`](https://hugomachadorodrigues.github.io/soilKey/reference/isis_profile_to_pedon.md)
+  now keep the local (national) name ISIS gives a profile, as ISIS
+  writes it, in `site$reference_local`, with `reference_local_common`,
+  `reference_local_system` and `reference_local_edition` where ISIS
+  records them (ISIS records no system and no year for any of them). The
+  live query asks ISIS for `localClassifications`. No key reads the name
+  (Russia audit C7).
+- New internal `.kidpr_c77_types_of()`: the correlation of chapter 6 of
+  the Field Guide of 2008 (pp. 139-161, `correlation_1977.yaml`) read
+  the other way round, from a unit of 1977 (its Russian name as the
+  table prints it, optionally its 1977 type and level) to the types of
+  2008 whose row names it, with the table’s extent (full, mostly,
+  partly, approximately) and whether the soils were distinguished
+  in 1977. A unit stands in several rows (the podzolic subtype in CA01,
+  CB07, CB09 and partly CD06, CO01), so the answer is a set of
+  candidates. Still a note and a benchmark aid, never used to classify
+  (decision Q1).
+- Effect: of 974 ISIS profiles, 691 carry a local name; 0 kept it on the
+  pedon before, 691 now. Of the 12 Russian profiles, 5 carry a local
+  name, now kept. The KIDPR 2008 comparison stays at the trunk for all
+  12 (12 of 12 trunk C, grade C, 158 undecided entries, before and
+  after): the ISIS names are in English and chapter 6 gives the 1977
+  units in Russian only, so no name is matched to a type until an
+  English-Russian list of the 1977 names is decided.
+
+### Ordered national keys: ambiguities and trace
+
+- **Undecided classes of every level in `$ambiguities` (ordered national
+  keys).** `classify_hierarchical()`, the engine of the Australian, New
+  Zealand, Chinese, German, Hungarian, Japanese (SCSJ and CSCJ),
+  Romanian, South African and French keys, now lists in `$ambiguities`
+  every class tested before the one assigned (every class tested, where
+  none was) whose result is NA, at every level (suborders, great groups,
+  groups, subgroups, forms, families, as each key has them), with its
+  `level`, in the shape of the USDA, FAO, SiBCS and Canadian keys
+  (`rsg_code`, `rsg_name`, `reason`, `level`). A class of a “, as a ”
+  walk (the Rudosolic Hydrosols) counts when it could lead to another
+  list, as in `provisional_because`. Up to 0.9.495 only the top level
+  was read, so an undecided suborder, great group or subgroup reached
+  `provisional_because` and the warning only, and many provisional names
+  had an empty `$ambiguities` (ASC audit C1). Names, levels and grades
+  are unchanged (the grade has been C at most past an undecided class
+  since 0.9.487). The Canadian and FAO keys already filled
+  `$ambiguities` themselves and are unchanged.
+- **The trace marks a class passed on an open reading.** In
+  [`key_trace_table()`](https://hugomachadorodrigues.github.io/soilKey/reference/key_trace_table.md)
+  (and so in [`print()`](https://rdrr.io/r/base/print.html), the reports
+  and the app), a class of the Chinese key assigned on a reading the
+  book leaves open (gley colours without a ferrous-iron test, cracks
+  without their duration, an argic increase without fine clay, …) keeps
+  the status “passed” with “(provisional: passed on an open reading)”
+  after its name, as the horizon panel marks a provisional layer. Since
+  0.9.495 such a class has grade C at most and its alternative in
+  `$candidates` (CST audit C6, decision 11); up to now the trace showed
+  it as an ordinary pass. Example: the J3.1.1 example without the Childs
+  test keys to the Gleyosols (I), now marked, with the alternative
+  J3.1.1 Albic Stagni-Udic Isohumosols.
+- **Effect on the package examples** (301 results of the example makers
+  of eleven ordered keys, the CST near-miss variants included): 33
+  results gain entries in `$ambiguities` (61 entries in all, 2 before):
+  ASC 5 of 15 (23 entries: 3 great groups, 20 subgroups), NZSC 8 of 15
+  (9: 4 groups, 5 subgroups), CST 18 of 53 (23: 8 groups, 15 subgroups),
+  South Africa 2 of 78 (4 families); the 2 entries of the South African
+  “undecided” example (no form passed) now carry `level = "forms"`.
+  Every one of the 34 results that had undecided classes in
+  `provisional_because` but an empty `$ambiguities` now lists them,
+  except the South African Lichtenburg form, whose own assignment is
+  provisional (no class before it is undecided). Japan (SCSJ, CSCJ),
+  Germany, Hungary, Romania, France and Canada: no change on their
+  examples. No name or grade changes.
+
 ## soilKey 0.9.495
 
 Reading decisions taken by Hugo on 2026-12-08 after the book’s

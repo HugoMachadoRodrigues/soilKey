@@ -379,20 +379,16 @@ res_wrb$trace
 #> ── DiagnosticResult: anthraquic
 #> Status: failed
 #> Sub-tests:
-#> [fail] designation
-#> [fail] top
-#> [fail] thickness
-#> Reference: IUSS Working Group WRB (2022), Chapter 3.1, Anthraquic horizon
+#> Reference: IUSS Working Group WRB (2022), Chapter 3.1.2, Anthraquic horizon (p.
+#> 35)
 #> 
 #> $AT$evidence[[2]]$evidence$hydragric
 #> 
 #> ── DiagnosticResult: hydragric
 #> Status: failed
-#> Sub-tests:
-#> [fail] under_anthraquic
-#> [fail] designation
-#> [fail] thickness
-#> Reference: IUSS Working Group WRB (2022), Chapter 3.1, Hydragric horizon
+#> Reference: IUSS Working Group WRB (2022), Chapter 3.1.17, Hydragric horizon
+#> (pp. 49-50)
+#> Notes: no anthraquic horizon above
 #> 
 #> $AT$evidence[[2]]$evidence$combined_cm
 #> [1] NA

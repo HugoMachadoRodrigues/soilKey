@@ -41,7 +41,10 @@ A `data.frame` with one row per trace step and columns:
 
 - `name`:
 
-  Taxon or attribute name (or attribute value).
+  Taxon or attribute name (or attribute value). A class that passed on a
+  reading the text leaves open (the Chinese key; its alternative is in
+  `$candidates`) has `"(provisional: passed on an open reading)"` after
+  its name (since v0.9.496).
 
 - `status`:
 

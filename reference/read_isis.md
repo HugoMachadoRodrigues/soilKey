@@ -73,7 +73,10 @@ are returned with a warning. Each pedon gives ISRIC's latest WRB name in
 both together in `site$reference_wrb_cited`, and every edition in
 `site$reference_wrb_all`. ISRIC's FAO-Unesco labels are in
 `site$reference_fao74` (Legend of 1974) and `site$reference_fao88`
-(Revised Legend, stored by ISIS under 1997).
+(Revised Legend, stored by ISIS under 1997). The local (national) name
+ISIS gives, as ISIS writes it, is in `site$reference_local` (with
+`reference_local_common`, `reference_local_system` and
+`reference_local_edition` where ISIS records them); no key reads it.
 
 ## Examples
 
