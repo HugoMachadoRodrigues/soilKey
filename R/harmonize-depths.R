@@ -62,7 +62,12 @@ GSM_DEPTHS <- c(0, 5, 15, 30, 60, 100, 200)
 #' character columns in the horizon schema) cannot be splined.
 #' Instead, for each target GSM interval, we pick the modal value
 #' weighted by the depth-overlap fraction with the input horizons.
-#' Ties broken by uppermost-input-horizon precedence.
+#' Ties broken by uppermost-input-horizon precedence. Since v0.9.499 the
+#' horizons that record no value count as one more value, "not recorded":
+#' the leading value is taken only when its overlap exceeds theirs, and the
+#' slice is \code{NA} otherwise (absent for a field observation such as
+#' clay films, undecided for a colour or a structure). The depth of a slice
+#' below the deepest horizon is not counted, as for the numeric attributes.
 #'
 #' @param pedons A list of \code{\link{PedonRecord}} objects.
 #' @param attributes Character vector of numeric horizon column names
@@ -227,6 +232,13 @@ harmonize_to_gsm <- function(pedons,
 
 
 #' Modal categorical value by depth-overlap fraction
+#'
+#' v0.9.499 (Hugo, 2026-12-09, item 13): "not recorded" competes as a value.
+#' Over the part of the slice the horizons cover, the value with the largest
+#' overlap is taken only if that overlap exceeds the overlap of the horizons
+#' that record nothing; otherwise the slice is \code{NA}. The depth below the
+#' deepest horizon is ignored, as for the numeric columns. A tie between two
+#' values goes to the one of the uppermost horizon (item 3).
 #' @noRd
 .modal_by_overlap <- function(values, top, bottom, depths) {
   intervals_top    <- depths[-length(depths)]
@@ -235,11 +247,30 @@ harmonize_to_gsm <- function(pedons,
   for (j in seq_along(intervals_top)) {
     it <- intervals_top[j]; ib <- intervals_bottom[j]
     overlap <- pmax(0, pmin(bottom, ib) - pmax(top, it))
+    overlap[is.na(overlap)] <- 0
     keep <- overlap > 0 & !is.na(values) & nzchar(values)
     if (!any(keep)) { out[j] <- NA_character_; next }
     vals <- values[keep]; w <- overlap[keep]
     tab <- tapply(w, vals, sum, na.rm = TRUE)
-    out[j] <- names(tab)[which.max(tab)]
+    # v0.9.499 (Hugo, 2026-12-09, item 13): the horizons of the slice with
+    # nothing recorded count as one more value, "not recorded" (option G-a of
+    # the decision sheet). A field observation not recorded (clay films,
+    # mottles) is absent there and a colour or structure undecided, so a value
+    # recorded on a small part of the slice no longer covers all of it: the
+    # 100-200 cm slice of a profile whose Bt2 enters it by 5 cm and whose C,
+    # with no clay films recorded, by 45 cm has no clay films. Depth below the
+    # deepest horizon is not counted, as for the numeric columns.
+    not_recorded <- sum(overlap) - sum(tab)
+    lead <- max(tab)
+    if (!(lead > not_recorded + 1e-9)) { out[j] <- NA_character_; next }
+    # v0.9.499 (Hugo, 2026-12-09, item 3): a tie goes to the value of the
+    # uppermost horizon, as the documentation says; which.max() over the
+    # table gave it to the alphabetically first value.
+    tied <- names(tab)[abs(tab - lead) <= 1e-9]
+    if (length(tied) > 1L) {
+      first_top <- vapply(tied, function(v) min(top[keep][vals == v]), 0)
+      out[j] <- tied[which.min(first_top)]
+    } else out[j] <- tied
   }
   out
 }

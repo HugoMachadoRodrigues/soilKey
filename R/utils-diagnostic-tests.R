@@ -97,13 +97,22 @@ is_sandy_loam_or_finer <- function(sand, silt, clay) {
 
 #' Texture predicate: "loamy sand or finer"
 #'
-#' Boundary: \code{silt + 2 * clay >= 15}. Returns
-#' \code{TRUE}/\code{FALSE}/\code{NA}.
+#' WRB 2022 Table 8.39 (Annex 1, p. 182): a sand has
+#' \code{silt + 1.5 * clay < 15}, so a loamy sand or finer has
+#' \code{silt + 1.5 * clay >= 15}. Returns \code{TRUE}/\code{FALSE}/\code{NA}.
 #'
 #' @noRd
 is_loamy_sand_or_finer <- function(sand, silt, clay) {
-  if (is.na(sand) || is.na(silt) || is.na(clay)) return(NA)
-  silt + 2 * clay >= 15
+  # v0.9.499 (Hugo, 2026-12-09, item 3): the limit of Table 8.39 (p. 182) is
+  # silt + 1.5 clay >= 15; it was silt + 2 clay >= 15. As for the sandy loam,
+  # 10 % clay or 15 % silt meet it alone, and a missing silt is
+  # 100 - sand - clay.
+  if (!is.na(clay) && clay >= 10) return(TRUE)
+  if (!is.na(silt) && silt >= 15) return(TRUE)
+  if (is.na(silt) && !is.na(sand) && !is.na(clay))
+    silt <- max(0, 100 - sand - clay)
+  if (is.na(silt) || is.na(clay)) return(NA)
+  silt + 1.5 * clay >= 15
 }
 
 # v0.9.416: the texture class of the fine earth as the field records it
@@ -144,7 +153,9 @@ is_loamy_sand_or_finer <- function(sand, silt, clay) {
 #' recognised, or a sand of no known grade where the grade decides):
 #' \describe{
 #'   \item{\code{sandy_loam_or_finer}}{neither a sand nor a loamy sand (WRB
-#'     argic, cambic and ferralic horizons).}
+#'     cambic and ferralic horizons).}
+#'   \item{\code{loamy_sand_or_finer}}{not a sand (WRB argic and natric
+#'     horizons, criterion 1).}
 #'   \item{\code{vfs_or_finer}}{very fine sand, loamy very fine sand or finer
 #'     (KST 13th ed., cambic horizon, p. 22).}
 #'   \item{\code{lfs_or_coarser}}{loamy fine sand or coarser (KST 13th ed.,
@@ -161,10 +172,14 @@ is_loamy_sand_or_finer <- function(sand, silt, clay) {
   coarse_grade <- c("COS", "MS", "FS", "LS", "LCOS", "LFS")
   no_grade <- c("S", "US")
   slf <- ifelse(is.na(k), NA, !k %in% sandy)
+  # v0.9.499 (Hugo, 2026-12-09, item 1): loamy sand or finer, the texture of
+  # the WRB argic horizon (criterion 1, p. 36): any class but the sands.
+  lsf <- ifelse(is.na(k), NA, !k %in% c("S", "COS", "MS", "FS", "VFS", "US"))
   vfs <- ifelse(is.na(k) | k %in% no_grade, NA, !k %in% coarse_grade)
   lfs <- ifelse(is.na(k) | k %in% no_grade, NA, k %in% coarse_grade)
   data.frame(class = k, sandy_loam_or_finer = slf, vfs_or_finer = vfs,
-             lfs_or_coarser = lfs, stringsAsFactors = FALSE)
+             lfs_or_coarser = lfs, loamy_sand_or_finer = lsf,
+             stringsAsFactors = FALSE)
 }
 
 # The field texture class of layer i, read only where clay and sand are not
@@ -655,6 +670,50 @@ test_texture_argic <- function(h, candidate_layers = NULL) {
     details = details,
     undecided = undecided
   )
+}
+
+#' Test loamy-sand-or-finer texture (the WRB 2022 argic horizon)
+#'
+#' WRB 2022 Ch 3.1.3, criterion 1 (p. 36): "a texture class of loamy sand or
+#' finer", the classes of Table 8.39 (p. 182). Read with
+#' \code{is_loamy_sand_or_finer()}, or the field texture class where neither
+#' clay nor sand is measured.
+#' @param h Horizons table.
+#' @param candidate_layers Layers to test (all when \code{NULL}).
+#' @noRd
+test_texture_loamy_sand_or_finer <- function(h, candidate_layers = NULL) {
+  # v0.9.499 (Hugo, 2026-12-09, item 1): the WRB argic horizon asks a loamy
+  # sand or finer (criterion 1, p. 36); test_texture_argic() asks a sandy loam
+  # or finer, which the cambic and ferralic horizons and the other systems
+  # keep.
+  cl <- .candidate_layers(h, candidate_layers)
+  if (length(cl) == 0L) {
+    return(.subtest_result(passed = FALSE, layers = integer(0)))
+  }
+  passing <- integer(0); missing <- character(0); undecided <- integer(0)
+  details <- list()
+  for (i in cl) {
+    s <- is_loamy_sand_or_finer(h$sand_pct[i], h$silt_pct[i], h$clay_pct[i])
+    ft <- .field_texture_fallback(h, i)
+    if (!is.null(ft)) s <- ft$loamy_sand_or_finer
+    details[[as.character(i)]] <- list(
+      idx = i, sand = h$sand_pct[i], silt = h$silt_pct[i],
+      clay = h$clay_pct[i], result = s)
+    if (!is.null(ft)) details[[as.character(i)]]$texture_class_usda <- ft$class
+    if (is.na(s)) {
+      missing <- c(missing, c("sand_pct", "silt_pct", "clay_pct")[
+        is.na(c(h$sand_pct[i], h$silt_pct[i], h$clay_pct[i]))])
+      undecided <- c(undecided, i)
+    } else if (s) {
+      passing <- c(passing, i)
+    }
+  }
+  evaluated <- sum(!vapply(details, function(d) is.na(d$result), logical(1)))
+  passed <- if (length(passing) > 0L) TRUE
+            else if (evaluated == 0L && length(missing) > 0L) NA
+            else FALSE
+  .subtest_result(passed = passed, layers = passing, missing = missing,
+                  details = details, undecided = undecided)
 }
 
 # ========================================================= ferralic sub-tests ====

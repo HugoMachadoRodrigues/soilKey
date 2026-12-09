@@ -56,10 +56,9 @@ A \code{\link{DiagnosticResult}}.
 Tests whether any horizon meets the argic horizon criteria per Chapter
 3 of the WRB 2022 (4th edition). Argic is a subsurface horizon with
 distinctly higher clay content than the overlying horizon, qualified by
-three depth-conditional clay-increase rules; it must also have texture
-of sandy loam or finer, satisfy a minimum thickness, and not exhibit
-albeluvic glossic features (which would direct the profile to the
-Retisol path).
+three depth-conditional clay-increase rules; it must also have a texture
+of loamy sand or finer (WRB) and a minimum thickness, and (WRB, criterion
+3.a) not form part of a natric horizon.
 }
 \details{
 Sub-tests called (each a list with \code{passed}, \code{layers},
@@ -70,7 +69,8 @@ Sub-tests called (each a list with \code{passed}, \code{layers},
   \item \code{test_minimum_thickness} -- thickness >= 7.5 cm
         (configurable via \code{min_thickness}).
   \item \code{test_texture_argic} -- texture of sandy loam or
-        finer (\code{silt + 2 * clay >= 30}).
+        finer (\code{silt + 2 * clay >= 30}); for \code{system =
+        "wrb2022"} loamy sand or finer since v0.9.499 (see below).
 }
 Until v0.9.219 a glossic, albeluvic or retic designation anywhere
 voided the argic horizon (the WRB 2014 Albeluvisol logic); in WRB 2022
@@ -95,6 +95,23 @@ v0.9.310, for \code{system = "wrb2022"} (WRB 2022 Ch 3.1.3, p. 35-36):
         without a clay increase;
   \item a subsurface horizon: the layer at the mineral soil surface and
         the A horizons are not part of it.
+}
+v0.9.499 (Hugo, 2026-12-09), for \code{system = "wrb2022"}:
+\itemize{
+  \item criterion 1: a texture class of loamy sand or finer (Table 8.39,
+        p. 182: silt + 1.5 clay \eqn{\ge} 15), no longer sandy loam or
+        finer;
+  \item criterion 4: the thickness is that of the horizon, a run of
+        adjoining layers that meet the other criteria (Ch 2.1, rule 7,
+        p. 23; an undescribed depth between two layers breaks the run):
+        \eqn{\ge} 7.5 cm (\code{min_thickness}) if it is sandy loam or
+        finer, \eqn{\ge} 15 cm otherwise (4.b), and one tenth or more of the
+        thickness of the overlying mineral material. Lamellae are not read;
+  \item criterion 3.a: the layers of a natric horizon
+        (\code{\link{natric_horizon}}) that passes are not part of the
+        argic horizon; an undecided natric horizon leaves the argic layers
+        as they are. The natric horizon and the stand-ins of the other
+        systems read the argic test without this criterion.
 }
 The USDA argillic and order keys and the SiBCS B textural keep the earlier
 reading.

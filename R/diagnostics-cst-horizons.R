@@ -358,8 +358,11 @@
     if (!length(pos)) next
     ans$full[pos] <- TRUE
     ans$evid[pos] <- TRUE
-    ans$stand_in[pos] <- f$fn
-    ans$flags <- unique(c(ans$flags, sprintf("stand_in:%s", f$fn)))
+    # v0.9.499 (Hugo, 2026-12-09, item 2): a stand-in may be flagged by a name
+    # other than its function (.argic_core as "argic").
+    tag <- f$tag %||% f$fn
+    ans$stand_in[pos] <- tag
+    ans$flags <- unique(c(ans$flags, sprintf("stand_in:%s", tag)))
     eligible[pos] <- FALSE
     if (!any(eligible %in% TRUE)) break
   }
@@ -1266,7 +1269,9 @@
                                                                                "na_cmol", "cec_cmol", "top_cm", "bottom_cm")),
                      sub = list(natro_layers = x$idx[natro]))
   ans$natro <- natro
-  ans <- .cst_stand_in(x, ans, list(list(fn = "argic"), list(fn = "argillic_usda")),
+  # v0.9.499 (Hugo, 2026-12-09, item 2): the core WRB argic test, natric layers
+  # included (argic() now takes them out, WRB 2022 Ch 3.1.3 criterion 3.a).
+  ans <- .cst_stand_in(x, ans, list(list(fn = ".argic_core", tag = "argic"), list(fn = "argillic_usda")),
                        eligible = (is.na(full_strict) | (full_strict %in% FALSE & !A$films$recorded & is.na(A$incr) &
                                                            seq_len(x$n) > (x$first_min %||% x$n))) &
                          !is.na(sodic) & !is.na(alk))
