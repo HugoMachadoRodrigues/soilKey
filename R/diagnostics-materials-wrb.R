@@ -354,64 +354,299 @@ arenic_texture <- function(pedon, max_top_cm = 100, engine = NULL) {
 }
 
 
-#' Technic features (WRB 2022)
+#' Technic features (WRB 2022): the Technosols key
 #'
-#' Tests for any of three WRB 2022 alternative qualifying conditions
-#' for Technosols:
-#' \enumerate{
-#'   \item Artefacts >= \code{artefacts_min_pct} (default 20\%) by
-#'         volume within the upper \code{max_top_cm} (default 100 cm).
-#'   \item A continuous geomembrane (\code{geomembrane_present == TRUE})
-#'         within the upper 100 cm.
-#'   \item Technic hard material (concrete, asphalt, mine spoil) with
-#'         \code{technic_hardmaterial_pct >= hardmaterial_min_pct}
-#'         (default 95\%) at the surface (top_cm <=
-#'         \code{hardmaterial_max_top_cm}, default 5).
+#' The key to the Technosols of WRB 2022 Chapter 4 (p. 97), as worded since
+#' v0.9.500. A soil passes with item 1 (1.a, 1.b and 1.c together) or
+#' item 2:
+#' \describe{
+#'   \item{1.a}{one or both of: (i) \eqn{\ge} \code{artefacts_min_pct}
+#'         (20\%) artefacts by volume, weighted average, in the upper
+#'         \code{max_top_cm} (100 cm) or to a limiting layer, whichever is
+#'         shallower; (ii) a layer \eqn{\ge} \code{layer_min_thickness_cm}
+#'         (10 cm) thick starting \eqn{\le} \code{layer_max_top_cm} (50 cm)
+#'         with \eqn{\ge} \code{layer_min_pct} (80\%) artefacts, weighted
+#'         average;}
+#'   \item{1.b}{no layer containing artefacts that qualifies as an argic,
+#'         duric, ferralic, ferric, fragic, hydragric, natric, nitic,
+#'         petrocalcic, petroduric, petrogypsic, petroplinthic,
+#'         pisoplinthic, plinthic, spodic or vertic horizon starting
+#'         \eqn{\le} 100 cm, unless buried (designation suffix \code{b});}
+#'   \item{1.c}{no limiting layer starting \eqn{\le}
+#'         \code{limiting_max_top_cm} (10 cm), unless it consists of
+#'         artefacts (technic hard material);}
+#'   \item{2}{a continuous geomembrane (\code{geomembrane_present}) or
+#'         technic hard material (\code{technic_hardmaterial_pct} \eqn{\ge}
+#'         \code{hardmaterial_min_pct}, 95\%, or an asphalt or concrete
+#'         designation, \code{\link{technic_hard_material}}) starting
+#'         \eqn{\le} \code{hardmaterial_max_top_cm} (100 cm).}
 #' }
-#' Either path qualifies.
+#' Artefacts, technic hard material and geomembranes are field
+#' observations: where they are not recorded they are read as absent, and
+#' \code{notes} says so. Until v0.9.499 only 1.a.i, the geomembrane and
+#' technic hard material starting \eqn{\le} 5 cm (the WRB 2014/2015 rule)
+#' were tested.
 #'
 #' @param pedon A \code{\link{PedonRecord}}.
-#' @param artefacts_min_pct Minimum artefact percent (default 20).
-#' @param max_top_cm Maximum top depth (cm) for the artefact and
-#'        geomembrane paths (default 100).
-#' @param hardmaterial_min_pct Minimum hard-material coverage (\%)
-#'        for the technic-hard-material path (default 95).
-#' @param hardmaterial_max_top_cm Surface depth window (cm) for the
-#'        technic-hard-material path (default 5).
-#' @return A \code{\link{DiagnosticResult}}.
-#' @references IUSS Working Group WRB (2022), Chapter 5, Technosols.
+#' @param artefacts_min_pct Minimum weighted-average artefacts of criterion
+#'        1.a.i (default 20).
+#' @param max_top_cm Depth (cm) of the window of criterion 1.a.i and of the
+#'        geomembrane (default 100).
+#' @param hardmaterial_min_pct Minimum cover (\%) of technic hard material
+#'        (default 95: continuous, or free space < 5\% of its horizontal
+#'        extension, Ch 3.3.18).
+#' @param hardmaterial_max_top_cm Maximum upper limit (cm) of technic hard
+#'        material (default 100; 5 until v0.9.499).
+#' @param layer_min_pct,layer_min_thickness_cm,layer_max_top_cm Criterion
+#'        1.a.ii: artefacts (default 80\%), thickness (10 cm) and upper limit
+#'        (50 cm) of the layer.
+#' @param limiting_max_top_cm Criterion 1.c: upper limit (cm) of a limiting
+#'        layer that excludes the soil (default 10).
+#' @return A \code{\link{DiagnosticResult}}; \code{evidence$criteria} holds
+#'         the answer of each criterion (\code{NA} where not evaluated
+#'         because the outcome was already settled).
+#' @references IUSS Working Group WRB (2022), Chapter 4, Technosols (p. 97).
 #' @export
 technic_features <- function(pedon,
                                 artefacts_min_pct       = 20,
                                 max_top_cm              = 100,
                                 hardmaterial_min_pct    = 95,
-                                hardmaterial_max_top_cm = 5) {
+                                hardmaterial_max_top_cm = 100,
+                                layer_min_pct           = 80,
+                                layer_min_thickness_cm  = 10,
+                                layer_max_top_cm        = 50,
+                                limiting_max_top_cm     = 10) {
+  # v0.9.500 (Hugo, 2026-12-09): the Technosols key of WRB 2022 Ch 4 (p. 97)
+  # as worded: criteria 1.a.ii, 1.b and 1.c are new, 1.a.i stops at a
+  # limiting layer, and technic hard material counts starting <= 100 cm
+  # (it was <= 5 cm, the WRB 2014/2015 rule).
   h <- pedon$horizons
+  n <- nrow(h)
+  ref <- "IUSS Working Group WRB (2022), Chapter 4, Technosols (p. 97)"
+  top <- suppressWarnings(as.numeric(h$top_cm %||% rep(NA_real_, n)))
 
-  paths <- list()
-  paths$artefacts <- list(
-    artefacts = test_artefacts_concentration(
-                  h, min_pct = artefacts_min_pct, max_top_cm = max_top_cm)
-  )
-  paths$geomembrane <- list(
-    geomembrane = test_geomembrane_within_depth(h, max_top_cm = max_top_cm)
-  )
-  paths$hardmaterial <- list(
-    hardmaterial = test_technic_hardmaterial_at_surface(
-                     h, min_pct    = hardmaterial_min_pct,
-                        max_top_cm = hardmaterial_max_top_cm)
-  )
+  # v0.9.500 (Hugo, 2026-12-09): artefacts are a field observation, so an
+  # amount not recorded is read as none. Technic hard material and
+  # geomembranes "also fulfil the diagnostic criteria of artefacts" (Ch 3.3.2,
+  # p. 85), so the same reading applies to them. The layers so read are named
+  # in `notes`.
+  art <- suppressWarnings(as.numeric(h$artefacts_pct %||% rep(NA_real_, n)))
+  thm_pct <- suppressWarnings(as.numeric(h$technic_hardmaterial_pct %||% rep(NA_real_, n)))
+  gm <- as.logical(h$geomembrane_present %||% rep(NA, n))
+  in_win <- !is.na(top) & top <= max(max_top_cm, hardmaterial_max_top_cm)
+  read_absent <- list(artefacts_pct = which(is.na(art) & in_win),
+                      technic_hardmaterial_pct = which(is.na(thm_pct) & in_win),
+                      geomembrane_present = which(is.na(gm) & in_win))
+  read_absent <- Filter(length, read_absent)
+  art[is.na(art)] <- 0
+  thm_pct[is.na(thm_pct)] <- 0
+  gm[is.na(gm)] <- FALSE
+  hf <- data.table::copy(h)
+  hf$artefacts_pct <- art
+  hf$technic_hardmaterial_pct <- thm_pct
+  hf$geomembrane_present <- gm
 
-  agg <- aggregate_alternatives(paths)
+  # Item 2: "a continuous, very slowly permeable to impermeable, constructed
+  # geomembrane of any thickness or technic hard material starting <= 100 cm
+  # from the soil surface". Technic hard material (Ch 3.3.18, p. 93) "is
+  # continuous or has free space covering < 5% of its horizontal extension":
+  # technic_hardmaterial_pct >= 95, or an asphalt / concrete designation as
+  # technic_hard_material() reads it.
+  geomembrane <- test_geomembrane_within_depth(hf, max_top_cm = max_top_cm)
+  hardmaterial <- test_technic_hardmaterial_at_surface(
+    hf, min_pct = hardmaterial_min_pct, max_top_cm = hardmaterial_max_top_cm)
+  th <- technic_hard_material(pedon)
+  thm_desg <- if (isTRUE(th$passed))
+    intersect(th$evidence$by_designation %||% integer(0),
+              which(!is.na(top) & top <= hardmaterial_max_top_cm))
+    else integer(0)
+  hard_layers <- sort(unique(c(geomembrane$layers, hardmaterial$layers, thm_desg)))
+  item2 <- length(hard_layers) > 0L
+
+  # Limiting layers (Ch 2.1, rule 8, p. 23): continuous rock, technic hard
+  # material, petro- horizons and other cemented layers.
+  lim <- tryCatch(.wrb_limiting_layers(pedon), error = function(e) integer(0))
+  lim <- lim[!is.na(top[lim])]
+  lim_top <- if (length(lim)) min(top[lim]) else Inf
+
+  # Item 1.a.i: ">= 20% ... artefacts in the upper 100 cm from the soil
+  # surface or to a limiting layer, whichever is shallower". A limiting layer
+  # at the surface leaves nothing to average.
+  win_bottom <- min(max_top_cm, lim_top)
+  a_i <- if (win_bottom > 0)
+    test_artefacts_concentration(hf, min_pct = artefacts_min_pct,
+                                 max_top_cm = win_bottom)
+    else .subtest_result(passed = FALSE, layers = integer(0),
+                         details = list(reason = "limiting layer at the soil surface"))
+  # Item 1.a.ii: "a layer, >= 10 cm thick and starting <= 50 cm from the soil
+  # surface, with >= 80% ... artefacts" (weighted average).
+  a_ii <- .wrb_artefact_layer(hf, min_pct = layer_min_pct,
+                              min_thickness = layer_min_thickness_cm,
+                              max_top = layer_max_top_cm)
+  item1a <- .wrb_any3(list(a_i$passed, a_ii$passed))
+
+  # Item 1.c: "not having a limiting layer, unless consisting of artefacts,
+  # starting <= 10 cm from the soil surface". A limiting layer consists of
+  # artefacts when it is technic hard material (.q_technic_hard(): >= 95%
+  # cover, an asphalt / concrete / cement designation, or a cemented layer
+  # with >= 95% artefacts).
+  art_hard <- tryCatch(.q_technic_hard(pedon)$layers, error = function(e) integer(0))
+  natural_lim <- setdiff(lim[top[lim] <= limiting_max_top_cm], c(art_hard, hard_layers))
+  item1c <- length(natural_lim) == 0L
+
+  # Item 1.b: diagnostic horizons in layers that contain artefacts. Only
+  # evaluated when 1.a and 1.c do not already settle the soil.
+  item1b <- NA
+  b_eval <- NULL
+  if (!item2 && !isFALSE(item1a) && item1c) {
+    b_eval <- .wrb_technosol_horizons_with_artefacts(pedon, art)
+    item1b <- b_eval$passed
+  }
+
+  item1 <- .and3(item1a, item1b, item1c)
+  passed <- if (item2) TRUE else item1
+  layers <- if (item2) hard_layers
+            else if (isTRUE(item1)) sort(unique(c(a_i$layers, a_ii$layers)))
+            else integer(0)
+  missing <- character(0)
+  if (is.na(passed)) missing <- unique(c(a_i$missing, b_eval$missing))
+
+  notes <- NA_character_
+  if (length(read_absent))
+    notes <- paste0(
+      "Not recorded, read as absent (artefacts are a field observation; ",
+      "Hugo, 2026-12-09): ",
+      paste(sprintf("%s in layer(s) %s", names(read_absent),
+                    vapply(read_absent, paste, "", collapse = ",")),
+            collapse = "; "), ".")
 
   DiagnosticResult$new(
     name      = "technic_features",
-    passed    = agg$passed,
-    layers    = agg$layers,
-    evidence  = paths,
-    missing   = agg$missing,
-    reference = "IUSS Working Group WRB (2022), Chapter 5, Technosols"
+    passed    = passed,
+    layers    = layers,
+    evidence  = list(
+      criteria = list(item1a_i = a_i$passed, item1a_ii = a_ii$passed,
+                      item1b = item1b, item1c = item1c, item2 = item2),
+      artefacts = a_i, artefact_layer = a_ii,
+      horizons_with_artefacts = b_eval,
+      limiting_layers = lim, natural_limiting_layers_10cm = natural_lim,
+      geomembrane = geomembrane, hardmaterial = hardmaterial,
+      hardmaterial_by_designation = thm_desg,
+      read_as_absent = read_absent),
+    missing   = missing,
+    reference = ref,
+    notes     = notes
   )
+}
+
+# v0.9.500 (Hugo, 2026-12-09): buried layers of WRB 2022 (Annex 3, Table
+# 10.2: suffix b, "Buried horizon", for H, O, A, E and B), read from the
+# designation: every part of it (Bt/Eb) carries a lowercase b among its
+# suffixes (Ab, 2Btb, Btb1, Bhsb). A layer without a designation is not
+# buried. TRUE / FALSE per layer.
+.wrb_buried_layers <- function(h) {
+  d <- as.character(h$designation %||% rep(NA_character_, nrow(h)))
+  vapply(d, function(x) {
+    if (is.na(x) || !nzchar(trimws(x))) return(FALSE)
+    parts <- trimws(strsplit(x, "/", fixed = TRUE)[[1]])
+    parts <- parts[nzchar(parts)]
+    length(parts) > 0L &&
+      all(grepl("^[0-9]*[A-Z]+'*[a-z]*b[a-z]*[0-9]*'*$", parts))
+  }, logical(1), USE.NAMES = FALSE)
+}
+
+# v0.9.500 (Hugo, 2026-12-09): criterion 1.a.ii of the Technosols (WRB 2022
+# Ch 4, p. 97): "a layer, >= 10 cm thick and starting <= 50 cm from the soil
+# surface, with >= 80% (by volume, weighted average, related to the whole
+# soil) artefacts". The layer may span several horizons or part of one
+# (horizons are read as uniform): every depth interval of at least
+# `min_thickness` cm that starts <= `max_top` cm and is described throughout
+# is tried, its ends on the horizon boundaries or `min_thickness` cm from the
+# other end, where the largest averages lie. `h$artefacts_pct` has no NA
+# (not recorded is none).
+.wrb_artefact_layer <- function(h, min_pct = 80, min_thickness = 10, max_top = 50) {
+  top <- suppressWarnings(as.numeric(h$top_cm))
+  bot <- suppressWarnings(as.numeric(h$bottom_cm))
+  art <- h$artefacts_pct
+  ok <- which(!is.na(top) & !is.na(bot) & bot > top)
+  if (!length(ok))
+    return(.subtest_result(passed = NA, layers = integer(0),
+                           missing = c("top_cm", "bottom_cm")))
+  bnd <- sort(unique(c(top[ok], bot[ok])))
+  starts <- unique(c(bnd, bnd - min_thickness, max_top))
+  starts <- starts[starts <= max_top & starts >= min(top[ok])]
+  best <- NULL
+  for (s in starts) {
+    ends <- unique(c(s + min_thickness, bnd[bnd > s + min_thickness]))
+    for (e in ends) {
+      ov <- pmax(0, pmin(bot[ok], e) - pmax(top[ok], s))
+      if (abs(sum(ov) - (e - s)) > 1e-6) next      # not described throughout
+      m <- sum(ov * art[ok]) / (e - s)
+      if (m >= min_pct) {
+        best <- list(top_cm = s, bottom_cm = e, mean_pct = m, layers = ok[ov > 0])
+        break
+      }
+    }
+    if (!is.null(best)) break
+  }
+  .subtest_result(passed = !is.null(best),
+                  layers = if (is.null(best)) integer(0) else best$layers,
+                  details = best)
+}
+
+# v0.9.500 (Hugo, 2026-12-09): criterion 1.b of the Technosols (WRB 2022
+# Ch 4, p. 97): "not having a layer containing artefacts that qualifies as an
+# argic, duric, ferralic, ferric, fragic, hydragric, natric, nitic,
+# petrocalcic, petroduric, petrogypsic, petroplinthic, pisoplinthic,
+# plinthic, spodic or vertic horizon starting <= 100 cm from the soil
+# surface, unless buried". `art` is artefacts_pct with not recorded read as
+# none; buried layers are .wrb_buried_layers(). A horizon present in a
+# not-buried layer with artefacts, in a horizon starting <= 100 cm, makes the
+# criterion FALSE. An undecided horizon leaves it undecided only if the
+# layers it could be in hold artefacts (Hugo, 2026-12-09): the layers it
+# names, or else every layer starting <= 100 cm.
+.WRB_TECHNOSOL_EXCLUDED <- c(
+  argic = "argic", duric = "duric_horizon", ferralic = "ferralic",
+  ferric = "ferric", fragic = "fragic", hydragric = "hydragric",
+  natric = "natric_horizon", nitic = "nitic_horizon",
+  petrocalcic = "petrocalcic", petroduric = "petroduric",
+  petrogypsic = "petrogypsic", petroplinthic = "petroplinthic",
+  pisoplinthic = "pisoplinthic", plinthic = "plinthic", spodic = "spodic",
+  vertic = "vertic_horizon")
+
+.wrb_technosol_horizons_with_artefacts <- function(pedon, art, max_top = 100) {
+  h <- pedon$horizons
+  top <- suppressWarnings(as.numeric(h$top_cm))
+  with_art <- which(art > 0 & !.wrb_buried_layers(h))
+  if (!length(with_art))
+    return(list(passed = TRUE, present = character(0), undecided = character(0),
+                missing = character(0), layers_with_artefacts = integer(0)))
+  shallow <- which(!is.na(top) & top <= max_top)
+  present <- character(0); undecided <- character(0); missing <- character(0)
+  for (nm in names(.WRB_TECHNOSOL_EXCLUDED)) {
+    fn <- get(.WRB_TECHNOSOL_EXCLUDED[[nm]], envir = asNamespace("soilKey"))
+    d <- tryCatch(fn(pedon), error = function(e) NULL)
+    if (is.null(d)) {
+      if (any(with_art %in% shallow)) undecided <- c(undecided, nm)
+      next
+    }
+    if (isTRUE(d$passed)) {
+      runs <- .q_layer_runs(h, d$layers)
+      hit <- any(vapply(runs, function(r)
+        !is.na(r$top) && r$top <= max_top && any(r$layers %in% with_art), logical(1)))
+      if (hit) present <- c(present, nm)
+    } else if (is.na(d$passed)) {
+      cand <- if (length(d$layers)) d$layers else shallow
+      if (any(cand %in% intersect(with_art, shallow))) {
+        undecided <- c(undecided, nm)
+        missing <- c(missing, d$missing)
+      }
+    }
+  }
+  passed <- if (length(present)) FALSE else if (length(undecided)) NA else TRUE
+  list(passed = passed, present = present, undecided = undecided,
+       missing = if (is.na(passed)) unique(missing) else character(0),
+       layers_with_artefacts = with_art)
 }
 
 

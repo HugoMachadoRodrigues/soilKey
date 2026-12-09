@@ -1586,7 +1586,19 @@ make_technosol_canonical <- function() {
     # rubble fill of this description should carry.
     artefacts_pct              = c(35,   25,   3),
     duripan_pct                = c(0,    0,    0),
-    bulk_density_g_cm3         = c(1.55, 1.65, 1.70)
+    # v0.9.500 (Hugo, 2026-12-09): the Technosols key of WRB 2022 (Ch 4,
+    # p. 97, item 1.b) excludes a soil whose layers with artefacts qualify
+    # as one of 16 diagnostic horizons. The fill had a bulk density of 1.65
+    # and 1.70 below 35 cm, which with its massive structure read as a
+    # fragic horizon, so it is now the looser 1.55 and 1.60 of a rubble
+    # fill; and the values that decide the other horizons (carbonates,
+    # gypsum, ferric nodules, oxalate Fe and Al) are recorded.
+    bulk_density_g_cm3         = c(1.55, 1.55, 1.60),
+    caco3_pct                  = c(0,    0,    0),
+    caso4_pct                  = c(0,    0,    0),
+    ferric_nodules_pct         = c(0,    0,    0),
+    fe_ox_pct                  = c(0.3,  0.2,  0.2),
+    al_ox_pct                  = c(0.1,  0.1,  0.1)
   )
 
   hz <- ensure_horizon_schema(hz)

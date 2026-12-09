@@ -295,7 +295,22 @@ qual_anthraquic <- function(pedon) {
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 qual_technic <- function(pedon) {
-  tf <- technic_features(pedon)
+  # v0.9.500 (Hugo, 2026-12-09): technic_features() is now the Technosols key
+  # of WRB 2022 Ch 4 (p. 97), whose criteria 1.a.ii, 1.b and 1.c are not part
+  # of this qualifier, so the qualifier keeps its own three paths, as read
+  # until v0.9.499: artefacts >= 20% (weighted average) in the upper 100 cm,
+  # a geomembrane starting <= 100 cm, technic hard material starting <= 5 cm.
+  h <- pedon$horizons
+  paths <- list(
+    artefacts = list(artefacts = test_artefacts_concentration(h, min_pct = 20,
+                                                               max_top_cm = 100)),
+    geomembrane = list(geomembrane = test_geomembrane_within_depth(h, max_top_cm = 100)),
+    hardmaterial = list(hardmaterial = test_technic_hardmaterial_at_surface(
+                          h, min_pct = 95, max_top_cm = 5)))
+  agg <- aggregate_alternatives(paths)
+  tf <- DiagnosticResult$new(name = "technic_qualifier_paths", passed = agg$passed,
+                             layers = agg$layers, evidence = paths,
+                             missing = agg$missing)
   th <- technic_hard_material(pedon)
   in_upper <- function(d) intersect(d$layers %||% integer(0), .in_upper(pedon, 100))
   layers <- union(in_upper(tf), in_upper(th))
