@@ -1323,9 +1323,6 @@
   ok <- x$ka5
   buried <- .ka5_buried_rows(ok, d$layer, d$fossil)
   for (i in x$ord) {
-    k <- .ka5_data_layer(x, i)
-    fr$data_code[i] <- k$code
-    dn <- if (identical(i, x$gof_row) || (is.na(x$gof_row) && identical(i, x$ord[1L]))) x$gof_note else character(0)
     # v0.9.495 (Hugo, 2026-12-08, audit B14 and the general decision of the
     # day): a Bt written in the notation whose measured clay refutes the
     # clay difference of p. 97 against the eluvial horizon above the Bt run
@@ -1343,6 +1340,31 @@
         fr$refuted[i] <- sprintf("the %s written (%s), but the measured clay refutes its clay difference against the %s above (%s; p. 97): the data decide",
                                  d$code[i], fr$designation[i], if (isTRUE(d$known[pv])) d$code[pv] else "horizon", paste(cdb$note, collapse = "; "))
     }
+  }
+  # v0.9.498 (Hugo, 2026-12-08): the Al follows the Bt. An eluvial horizon
+  # of the notation (Al, Ael) needs the Bt below it (p. 95): when the data
+  # refute the written Bt, the Al (Ael) run directly above the Bt run is
+  # read on the data as well, so that the profile keys as on the data route
+  # and not on an Al over no Bt. Only when no row of the Bt run stands: a
+  # Bt1 the data confirm, a Btv or a Bt-Sg (not tested) keeps the Al above.
+  in_run <- function(j) isTRUE(d$known[j]) && any(grepl("^B[^s]*t[^s]*$", c(d$code[j], unlist(d$parts[[j]]))))
+  for (i in x$ord[!is.na(fr$refuted[x$ord])]) {
+    top <- i
+    repeat { pv <- .ka5_prev(x, top); if (is.na(pv) || !in_run(pv)) break; top <- pv }
+    run <- top
+    repeat { nx <- .ka5_next(x, run[length(run)]); if (is.na(nx) || !in_run(nx)) break; run <- c(run, nx) }
+    if (any(is.na(fr$refuted[run]))) next
+    al <- .ka5_prev(x, top)
+    while (!is.na(al) && isTRUE(d$known[al]) && isTRUE(grepl("^Ae?l$", d$code[al])) && is.na(fr$refuted[al]) && !isTRUE(buried[al] > 0L)) {
+      fr$refuted[al] <- sprintf("the %s written (%s), an eluvial horizon over the %s, but the data refute that %s (p. 95): the %s follows the Bt, the data decide",
+                                d$code[al], fr$designation[al], d$code[i], d$code[i], d$code[al])
+      al <- .ka5_prev(x, al)
+    }
+  }
+  for (i in x$ord) {
+    k <- .ka5_data_layer(x, i)
+    fr$data_code[i] <- k$code
+    dn <- if (identical(i, x$gof_row) || (is.na(x$gof_row) && identical(i, x$ord[1L]))) x$gof_note else character(0)
     if (ok && isTRUE(d$known[i]) && is.na(fr$refuted[i])) {
       rr <- list(known = TRUE, code = d$code[i], parts = d$parts[[i]], part_prefixes = d$part_prefixes[[i]],
                  joiners = d$joiners[[i]], prefixes = d$prefixes[[i]], bs_mark = d$bs_mark[i])
