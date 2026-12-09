@@ -1,5 +1,17 @@
 # Changelog
 
+## soilKey 0.9.497
+
+- The readings file of the CPCS 1967 key
+  (`inst/rules/cpcs1967/readings.yaml`) parses again: the reading of the
+  groups of the brunified soils (VII), added in 0.9.495, quoted the
+  French text in double quotes inside a double-quoted string, so
+  [`yaml::read_yaml()`](https://yaml.r-lib.org/reference/read_yaml.html)
+  stopped on the file. The SiBCS diagnostics index (a missing space
+  after a key) and the USDA diagnostics index (the kandic horizon listed
+  twice) parse too. No key reads these files, so no name changes. A new
+  test reads every YAML file the package installs.
+
 ## soilKey 0.9.496
 
 The open items left by the audits of 0.9.495, settled with Hugo’s

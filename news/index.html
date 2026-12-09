@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.496</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.497</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,6 +52,10 @@
       <small>Source: <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.497" id="soilkey-09497">soilKey 0.9.497<a class="anchor" aria-label="anchor" href="#soilkey-09497"></a></h2>
+<ul><li>The readings file of the CPCS 1967 key (<code>inst/rules/cpcs1967/readings.yaml</code>) parses again: the reading of the groups of the brunified soils (VII), added in 0.9.495, quoted the French text in double quotes inside a double-quoted string, so <code><a href="https://yaml.r-lib.org/reference/read_yaml.html" class="external-link">yaml::read_yaml()</a></code> stopped on the file. The SiBCS diagnostics index (a missing space after a key) and the USDA diagnostics index (the kandic horizon listed twice) parse too. No key reads these files, so no name changes. A new test reads every YAML file the package installs.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.496" id="soilkey-09496">soilKey 0.9.496<a class="anchor" aria-label="anchor" href="#soilkey-09496"></a></h2>
 <p>The open items left by the audits of 0.9.495, settled with Hugo’s decisions of 2026-12-08: the WRB 2022 anthraquic and hydragric horizons read from their data, the French RP 2008 key, the South African red apedal B, the Russian ISIS local names, and the undecided classes of the ordered national keys.</p>
