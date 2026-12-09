@@ -22,28 +22,39 @@
 
 #' WRB 2006 RSG code -> 2022 RSG name
 #'
-#' AfSP ships WRB 2006 RSG codes (2-letter, e.g.\ LV, AC, AR). The
-#' 2-letter codes are stable across WRB editions (2006 -> 2022); only
-#' a handful of qualifier names changed. This helper maps the codes
-#' to the WRB 2022 RSG names that \code{classify_wrb2022} emits.
+#' AfSP ships WRB 2006 RSG codes (2-letter, e.g.\ LV, AC, AR). The two-letter
+#' codes of the Reference Soil Groups are stable across WRB editions; what a
+#' group covers is not. This helper gives, for each code, the default WRB 2022
+#' group of the correspondence tables (\code{\link{translate_wrb_label}}),
+#' in the singular, as \code{classify_wrb2022} names them.
+#'
+#' Since v0.9.501 the answer comes from the WRB 2006 table of
+#' \code{inst/extdata/wrb_correspondence/} (the 2006 code read as 2006, then
+#' the 2006-2007 step and the later ones). The return is unchanged for every
+#' code, but a default is not the only possibility: AB (Albeluvisols) has
+#' conditional targets in WRB 2014 and later. Its default is the Retisols; it
+#' may also become a Stagnosol, Planosol, Umbrisol or Gleysol, and many other
+#' groups have candidates too. Use \code{translate_wrb_label(code, from =
+#' "2006")} for the candidates, their conditions and the flags.
 #'
 #' @param code Character vector of WRB 2006 codes.
-#' @return Character vector of singular WRB 2022 RSG names; \code{NA}
-#'   for unrecognised codes.
+#' @return Character vector of singular WRB 2022 RSG names (the default
+#'   target); \code{NA} for unrecognised codes.
+#' @seealso \code{\link{translate_wrb_label}}
+#' @examples
+#' wrb06_code_to_rsg(c("AB", "LV", "vr", "XX"))
+#' translate_wrb_label("AB", from = "2006")$rsg_candidates
 #' @export
 wrb06_code_to_rsg <- function(code) {
-  m <- c(
-    AC = "Acrisol",     AL = "Alisol",      AN = "Andosol",     AR = "Arenosol",
-    AT = "Anthrosol",   CH = "Chernozem",   CL = "Calcisol",    CM = "Cambisol",
-    CR = "Cryosol",     DU = "Durisol",     FL = "Fluvisol",    FR = "Ferralsol",
-    GL = "Gleysol",     GY = "Gypsisol",    HS = "Histosol",    KS = "Kastanozem",
-    LP = "Leptosol",    LV = "Luvisol",     LX = "Lixisol",     NT = "Nitisol",
-    PH = "Phaeozem",    PL = "Planosol",    PT = "Plinthosol",  PZ = "Podzol",
-    RG = "Regosol",     SC = "Solonchak",   SN = "Solonetz",    ST = "Stagnosol",
-    TC = "Technosol",   UM = "Umbrisol",    VR = "Vertisol",    RT = "Retisol",
-    # Albeluvisols (WRB 2006) merged into Retisols (WRB 2014/2022)
-    AB = "Retisol"
-  )
+  # v0.9.501 (Hugo, 2026-12-09, corr items 1, 2 and 7): the default target of
+  # the WRB 2006 correspondence table; until v0.9.500 a fixed list that sent
+  # every AB to Retisols with no condition.
+  t <- .wrbc_tables()
+  r <- t$rsg[t$rsg$from_edition == "2006" & t$rsg$is_default, , drop = FALSE]
+  m <- stats::setNames(sub("s$", "", r$to_name), r$from_code)
+  # a WRB 2014/2022 code (RT) reads as itself, as before v0.9.501
+  m22 <- stats::setNames(sub("s$", "", t$rsg22$to_name), t$rsg22$to_code)
+  m <- c(m, m22[setdiff(names(m22), names(m))])
   out <- m[toupper(trimws(as.character(code)))]
   unname(out)
 }
@@ -414,6 +425,11 @@ wrb06_code_to_rsg <- function(code) {
       country                  = as.character(profile_row$Country),
       reference_wrb            = wrb06_code_to_rsg(profile_row$WRB06rg),
       reference_wrb06_full     = as.character(profile_row$WRB06),
+      # v0.9.501 (Hugo, 2026-12-09, corr items 5 and 7): the labels are WRB
+      # 2006 ("WRB06", read as 2006 and then the 2006-2007 step); with the code
+      # as recorded, a benchmark can tell an edition change from a key error
+      reference_wrb06_code     = as.character(profile_row$WRB06rg),
+      reference_wrb_edition    = "2006",
       reference_fao88          = as.character(profile_row$FAO88),
       reference_usda           = as.character(profile_row$USDA),
       reference_source         = "ISRIC AfSP v1.2 (Leenaars et al. 2014)",
@@ -608,7 +624,14 @@ load_afsp_sample <- function() {
 #' @param verbose Print progress.
 #'
 #' @return List with \code{accuracy}, \code{n_compared}, \code{confusion},
-#'   \code{per_class_recall}.
+#'   \code{per_class_recall}. Since v0.9.501 also \code{edition} (\code{"2006"},
+#'   the edition of the AfSP labels) and \code{disagreement}, one value per
+#'   profile: \code{"agree"}; \code{"edition_change"}, soilKey's group differs
+#'   from the reference (the default WRB 2022 group of the 2006 code) but is
+#'   among the WRB 2022 candidates of the AfSP label
+#'   (\code{\link{translate_wrb_label}}, the full name where it can be read,
+#'   else the code); \code{"key_or_data"}, it is not among them; \code{NA},
+#'   not compared. \code{n_edition_change} counts the second kind.
 #' @export
 benchmark_afsp <- function(pedons, verbose = TRUE) {
   pedons <- .afsp_as_pedons(pedons)
@@ -640,10 +663,52 @@ benchmark_afsp <- function(pedons, verbose = TRUE) {
   )
   per_class$recall <- per_class$n_correct / per_class$n
 
-  if (isTRUE(verbose))
+  # v0.9.501 (Hugo, 2026-12-09, corr item 5): a disagreement whose soilKey
+  # group is among the WRB 2022 candidates of the AfSP label is an edition
+  # change, not a key error. The label: the full WRB06 name where its group
+  # can be read, else the code (older snapshots: the 2006 group of the
+  # reference, the only 2006 group whose default it is).
+  lab <- .afsp_wrb06_labels(pedons, refs)
+  cand <- rep(list(character(0)), length(pedons))
+  ok <- !is.na(lab)
+  if (any(ok)) {
+    tr <- translate_wrb_label(lab[ok], from = "2006")
+    cand[ok] <- strsplit(ifelse(is.na(tr$rsg_candidates), "", tr$rsg_candidates), "; ", fixed = TRUE)
+  }
+  in_cand <- mapply(function(p, cc) !is.na(p) && any(tolower(c(p, paste0(p, "s"))) %in% tolower(cc)),
+                    preds, cand, USE.NAMES = FALSE)
+  disagreement <- ifelse(!in_scope, NA_character_,
+                         ifelse(refs == preds, "agree",
+                                ifelse(in_cand, "edition_change", "key_or_data")))
+  n_ed <- sum(disagreement %in% "edition_change")
+
+  if (isTRUE(verbose)) {
     cat(sprintf("[afsp] accuracy = %.1f%% on n = %d\n", 100 * acc, n_total))
+    cat(sprintf("[afsp] of the %d disagreements, %d are among the WRB 2022 candidates of the WRB 2006 label (edition change)\n",
+                n_total - n_correct, n_ed))
+  }
 
   list(accuracy = acc, n_compared = n_total, n_total = length(pedons),
        confusion = conf, per_class_recall = per_class,
-       refs = refs, preds = preds)
+       refs = refs, preds = preds, edition = "2006",
+       disagreement = unname(disagreement), n_edition_change = n_ed)
+}
+
+# The WRB 2006 label of each AfSP pedon for translate_wrb_label(): the full
+# name when its group can be read, else the code, else the 2006 group whose
+# default is the reference (pedons of older snapshots).
+.afsp_wrb06_labels <- function(pedons, refs) {
+  t <- .wrbc_tables()
+  r06 <- t$rsg[t$rsg$from_edition == "2006" & t$rsg$is_default, , drop = FALSE]
+  inv <- stats::setNames(r06$from_code, sub("s$", "", r06$to_name))
+  vapply(seq_along(pedons), function(i) {
+    s <- pedons[[i]]$site
+    full <- s$reference_wrb06_full %||% NA_character_
+    code <- s$reference_wrb06_code %||% NA_character_
+    if (!is.na(full) && nzchar(full) && full != "NA" &&
+        !is.na(.wrbc_parse(full, "2006", t)$rsg)) return(full)
+    if (!is.na(code) && nzchar(code) && code != "NA") return(code)
+    if (!is.na(refs[i]) && refs[i] %in% names(inv)) return(unname(inv[refs[i]]))
+    NA_character_
+  }, character(1))
 }

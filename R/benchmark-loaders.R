@@ -155,6 +155,11 @@ load_lucas_pedons <- function(lucas_csv, head = NULL, verbose = TRUE) {
         country         = r$NUTS_0  %||% r$country %||% NA_character_,
         reference_wrb   = r$WRB     %||% r$wrb_rsg %||%
                           r$reference_wrb %||% NA_character_,
+        # v0.9.501 (Hugo, 2026-12-09, corr item 5): the WRB edition of the
+        # label, when the CSV records it (the ESDB names are older than WRB
+        # 2022); NA otherwise. translate_wrb_label() reads it.
+        reference_wrb_edition = as.character(r$WRB_edition %||% r$wrb_edition %||%
+                                             NA_character_),
         reference_source = "LUCAS-ESDB"
       ),
       horizons = hz

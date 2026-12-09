@@ -1290,7 +1290,12 @@ read_isis <- function(profile_codes = NULL, country = NULL, max_profiles = 100L,
 #' @param quiet If \code{TRUE}, no message.
 #' @return A data frame, one row per profile, with ISRIC's and soilKey's names,
 #'   \code{wrb_agree} and \code{usda_order_agree} (\code{NA} where ISRIC gives
-#'   no comparable name) and the number of close calls of each key. The
+#'   no comparable name) and the number of close calls of each key. Since
+#'   v0.9.501, for a profile whose latest ISRIC name is of an older edition,
+#'   \code{isric_wrb_candidates_2022} gives the WRB 2022 groups that name can
+#'   stand for (\code{\link{translate_wrb_label}}) and
+#'   \code{wrb_edition_compatible} whether soilKey's group is among them (an
+#'   edition change rather than a key error); both are \code{NA} otherwise. The
 #'   attribute \code{"wrb_editions"} is a data frame with one row per edition of
 #'   ISRIC's latest name: the profiles, those soilKey named, those with the same
 #'   Reference Soil Group, and whether the edition is scored. The counts of the
@@ -1325,6 +1330,20 @@ benchmark_isis <- function(pedons, quiet = FALSE) {
   })
   out <- do.call(rbind, rows)
   rownames(out) <- NULL
+  # v0.9.501 (Hugo, 2026-12-09, corr item 5): ISRIC's latest name of an older
+  # edition is translated into its WRB 2022 candidates, so an edition change
+  # (soilKey's group among them) is told from a key error (not among them).
+  out$isric_wrb_candidates_2022 <- NA_character_
+  out$wrb_edition_compatible <- NA
+  old <- !is.na(out$isric_wrb) & out$isric_wrb_edition %in% .WRBC_EDITIONS
+  if (any(old)) {
+    tr <- translate_wrb_label(out$isric_wrb[old], from = out$isric_wrb_edition[old])
+    out$isric_wrb_candidates_2022[old] <- tr$rsg_candidates
+    cand <- strsplit(ifelse(is.na(tr$rsg_candidates), "", tr$rsg_candidates), "; ", fixed = TRUE)
+    sk <- out$soilkey_rsg[old]
+    out$wrb_edition_compatible[old] <- ifelse(is.na(sk) | is.na(tr$rsg_candidates), NA,
+      mapply(function(s, cc) tolower(s) %in% tolower(cc), sk, cand, USE.NAMES = FALSE))
+  }
   ed <- ifelse(is.na(out$isric_wrb_edition), "none", out$isric_wrb_edition)
   named <- !is.na(out$isric_rsg) & !is.na(out$soilkey_rsg)
   same <- named & tolower(out$isric_rsg) == tolower(out$soilkey_rsg)
@@ -1342,6 +1361,9 @@ benchmark_isis <- function(pedons, quiet = FALSE) {
                     n, nrow(out), ok, if (n) sprintf(" (%.1f %%)", 100 * ok / n) else "",
                     if (nrow(old)) paste0(" Not scored, by the edition of ISRIC's latest name: ",
                                           paste(sprintf("%s (%d)", old$edition, old$profiles), collapse = ", "), ".") else ""))
+    k <- sum(!is.na(out$wrb_edition_compatible))
+    if (k) message(sprintf("WRB: of the %d profiles with an older ISRIC name, %d have soilKey's group among its WRB 2022 candidates.",
+                           k, sum(out$wrb_edition_compatible %in% TRUE)))
   }
   out
 }

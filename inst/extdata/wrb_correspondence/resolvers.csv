@@ -1,0 +1,20 @@
+edition,from_codes,qualifiers,to_code,basis
+1998,PH AL AC LV LX UM CM RG,Stagnic,ST,1998 Stagnic = stagnic properties within 50 cm; the 2006 Stagnosols take the former Epistagnic subunits (2006 p15); rsg_1998_2006 rows to Stagnosols
+1998,PH AL AC LV LX UM CM RG,Epistagnic,ST,as Stagnic
+1998 2006 2007,AB,Stagnic,ST,"Stagnic Albeluvisol -> Stagnosols (DECISOES item 2, Hugo's example); rsg_2007_2014 split row"
+1998 2006 2007,AB,Epistagnic,ST,as Stagnic
+1998 2006 2007,AB,Abruptic+Stagnic,PL,abrupt textural change and stagnic properties: the 2014 Planosol test (rsg_2007_2014 split row); Planosols key before Stagnosols
+1998,LV AC LX AL AB PZ PL FR PT CM,Epigleyic,GL,gleyic properties within 50 cm with a horizon 1998 Gleysols excluded -> 2006 Gleysols (rsg_1998_2006 rows)
+2006 2007,AB,Epigleyic,GL,gleyic layer within 50 cm: rsg_2007_2014 split row to Gleysols
+1998 2006 2007,AB,Umbric,UM,umbric horizon: rsg_2007_2014 split row to Umbrisols
+1998 2006 2007,AB,Mollic,UM,mollic horizon: rsg_2007_2014 split row to Umbrisols
+2006 2007,AL AC LV LX DU GY CL,Umbric,UM,"umbric or mollic horizon -> Umbrisols, keyed before these groups in 2014 (rsg_2007_2014 rows)"
+2006 2007,AL AC LV LX DU GY CL,Mollic,UM,as Umbric
+2006 2007,CM,Hortic,UM,hortic horizon moved from Cambisols to Umbrisols in 2014 (rsg_2007_2014 row)
+2014 2015,LP,Technolithic,TC,technic hard material within 25 cm: 2015 Technolithic/Technoleptic Leptosols -> 2022 Technosols (rsg_2015_2022 row)
+2014 2015,LP,Technoleptic,TC,as Technolithic
+1998 2006 2007 2014 2015,NT FR PL ST CH KS PH UM DU GY CL AB RT AC LX AL LV CM AR FL RG,Plinthic,PT,plinthic horizon starting within 100 cm: the 2022 Plinthosols take any such horizon (rsg_2015_2022 rows); Plinthosols key before the other candidates
+1998 2006 2007 2014 2015,NT FR PL ST CH KS PH UM DU GY CL AB RT AC LX AL LV CM AR FL RG,Pisoplinthic,PT,as Plinthic
+1998 2006 2007 2014 2015,NT FR PL ST CH KS PH UM DU GY CL AB RT AC LX AL LV CM AR FL RG,Petroplinthic,PT,as Plinthic
+2015,CL GY CH,Lithic,LP,"continuous rock within 10 cm meets the Leptosol test, which no longer excludes calcic, gypsic or chernic horizons in 2022 (rsg_2015_2022 rows)"
+2015,CL GY CH,Hyperskeletic,LP,as Lithic (less than 20 percent fine earth to 75 cm)
