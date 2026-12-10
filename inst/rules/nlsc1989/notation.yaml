@@ -1,0 +1,34 @@
+# v0.9.504 (Hugo, 2026-12-09, nl_bodem items 15, 17, 18, 19): the Dutch
+# horizon notation as soilKey reads it (89 pp. 60-64; 24 pp. 23-26,
+# table 2.4), and what each letter stands for in the key when the property
+# itself is not recorded. A measured value always beats the letter. Letters
+# marked cap: true limit the evidence grade to C (item 18 and its
+# companions 15 and 19); the others leave a note only.
+notation:
+  masters:
+    O: "organic surface layer (litter and its decomposition), above the mineral soil; rows wholly above 0 cm are dropped"
+    A: "topsoil with incorporated organic matter; an A of moerig material is read as an earthified (veraard) layer"
+    E: "eluvial horizon"
+    B: "illuvial or weathered subsoil"
+    C: "little altered parent material"
+    R: "consolidated rock"
+  prefixes:
+    digit: "lithological discontinuity (2C, 3C); a higher digit ends a cover (dek)"
+  letters:
+    - {letter: p, on: A, meaning: "plough layer; a moerig Ap is a moerige eerdlaag of any thickness", cap: false}
+    - {letter: h, on: "A, B", meaning: "Ah: humous A; Bh: illuvial humus (distinct podzol B when colour is not recorded; humus podzol B)", cap: true}
+    - {letter: s, on: B, meaning: "illuvial sesquioxides (distinct podzol B when colour is not recorded)", cap: true}
+    - {letter: w, on: B, meaning: "Bw: weakly developed (moder) B; a Bw makes a xerozandvaag a vorstvaag (item 21)", cap: true}
+    - {letter: t, on: B, meaning: "clay illuviation (textural B, briklaag candidate; structure and clay films are still required)", cap: false}
+    - {letter: g, on: "E, B, C", meaning: "rust mottles (gleyed); Eg is a grey E; in zavel or klei, rust in a low-chroma matrix", cap: true}
+    - {letter: r, on: C, meaning: "reduced (Cr): hydromorphic criterion (a) of the earth and vague soils", cap: false}
+    - {letter: i, on: C, meaning: "unripe: half ripened or less (ripening ranks 1 to 3); a C without i is read as bijna gerijpt or gerijpt", cap: true}
+    - {letter: y, on: "B, C", meaning: "iron coatings on the sand grains present", cap: true}
+    - {letter: e, on: "B, C", meaning: "iron coatings absent (Bhe: no iron under the Bh)", cap: true}
+    - {letter: u, on: "B, C", meaning: "iron coatings unknown: undecided", cap: false}
+    - {letter: b, on: any, meaning: "buried horizon; ends a cover (dek)", cap: false}
+  rules:
+    - "A slash (C/Bt) is a mixed horizon; a C/Bt within 120 cm is a banded B (banden-B)."
+    - "A transitional horizon (AC, BC) is not read as its master, except where the key says so (B and BC of criterion 3 of the podzol B)."
+    - "A designation with a capital other than O, A, E, B, C or R is not read; a row with no designation may be any horizon."
+    - "A and B horizons of mineral material are read as ripe; a C of sand is ripe (89 p. 81)."

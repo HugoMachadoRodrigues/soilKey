@@ -21,7 +21,9 @@ test_that("the examples key to a decided great group", {
   for (o in names(want)) {
     r <- classify_asc3(make_asc3_example(o), on_missing = "silent")
     expect_identical(r$levels$name[r$levels$level == "great_groups"], want[[o]], info = o)
-    expect_length(r$provisional_because, 0L)
+    # v0.9.505 (Hugo, 2026-12-09, item 18, "and/or"): a horizon with Na 0.3
+    # or less leaves the sodic subgroups undecided; nothing above them is
+    expect_length(grep("^subgroups:", r$provisional_because, value = TRUE, invert = TRUE), 0L)
   }
 })
 

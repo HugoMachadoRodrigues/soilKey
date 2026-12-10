@@ -1,0 +1,91 @@
+# The key of the Polish soil classification (Systematyka gleb Polski, 6th ed.,
+# 2019; SGP6), chapter 4, pp. 55-70: the orders (rzedy), in the order of the
+# key (it differs from the official list of chapter 2, footnote p. 55), each
+# with its types in types/<order>.yaml. The key is eliminative: the first
+# order whose criteria hold. Names as printed (Polish, with the letters
+# written as such); criteria paraphrased. Gates: R/key-sgp6.R.
+
+version: "SGP6 2019"
+source: "Systematyka gleb Polski, wyd. 6 (2019), pp. 55-70"
+
+orders:
+
+  - code: "O"
+    name: "Gleby organiczne"
+    name_en: "Organic soils"
+    page: "p. 55"
+    tests:
+      all_of:
+        - organic_order_sgp6: {}
+    notes: "Organic material starting within 30 cm of the soil surface and 30 cm thick in total within 60 cm; or 10 cm thick at the surface directly on rock or on rock fragments filled with organic material."
+
+  - code: "A"
+    name: "Gleby antropogeniczne"
+    name_en: "Anthropogenic soils"
+    page: "p. 57"
+    tests:
+      all_of:
+        - anthropogenic_order_sgp6: {}
+    notes: "An antrik or hortik 50 cm thick; a technic hard layer or geomembrane within 100 cm; deep fill, deep mixing, or fill and a mixed layer together over 50 cm; or 20 % artefacts (10 % reactive) on average to 100 cm."
+
+  - code: "W"
+    name: "Gleby pęczniejące"
+    name_en: "Swelling soils"
+    page: "p. 59"
+    tests:
+      all_of:
+        - swelling_order_sgp6: {}
+    notes: "A wertik starting within 100 cm and 30 % clay in every layer from the surface to it."
+
+  - code: "C"
+    name: "Gleby czarnoziemne"
+    name_en: "Chernozemic soils"
+    page: "p. 59"
+    tests:
+      all_of:
+        - chernozemic_order_sgp6: {}
+    notes: "A mollik, umbrik or arenimurszik 30 cm thick."
+
+  - code: "P"
+    name: "Gleby płowoziemne"
+    name_en: "Luvisolic soils"
+    page: "p. 62"
+    tests:
+      all_of:
+        - argik_order_sgp6: {}
+    notes: "An argik starting within 100 cm."
+
+  - code: "L"
+    name: "Gleby bielicoziemne"
+    name_en: "Podzolic soils"
+    page: "p. 63"
+    tests:
+      all_of:
+        - spodik_order_sgp6: {}
+    notes: "A spodik starting within 100 cm, or within 75 cm under coarse material from the surface."
+
+  - code: "G"
+    name: "Gleby glejoziemne"
+    name_en: "Gleyic soils"
+    page: "p. 64"
+    tests:
+      all_of:
+        - gley_order_sgp6: {}
+    notes: "Groundwater gley from 30 cm; or stagnic gley over 50 % of the area of a layer from 25 cm directly over groundwater gley, or 50 cm thick, or 25 cm over rock or a slowly permeable layer."
+
+  - code: "B"
+    name: "Gleby brunatnoziemne"
+    name_en: "Brown soils"
+    page: "p. 65"
+    tests:
+      all_of:
+        - brown_order_sgp6: {}
+    notes: "A kambik, siderik or rubik, or a B meeting the kambik but for its texture, partly sandy."
+
+  - code: "S"
+    name: "Gleby słabo ukształtowane"
+    name_en: "Weakly developed soils"
+    page: "p. 67"
+    tests:
+      default: true
+    notes: "The other soils."

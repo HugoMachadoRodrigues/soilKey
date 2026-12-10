@@ -197,9 +197,10 @@ lower_b_sodic_asc <- function(pedon, part = c("b", "b2")) {
     else if (length(below)) { if (all(c(v, sod[below]) %in% FALSE)) FALSE else if (all(c(v, sod[below]) %in% TRUE)) TRUE else NA }
     else v
   }
-  .asc_result("sg_lower_b_sodic", passed, integer(0), list(part = part),
-              if (is.na(passed)) c("na_cmol", "cec_cmol", "ecec_cmol", "esp_pct", "designation") else character(0),
-              "Subgroups Sodic; glossary 'Sodic'")
+  r <- .asc_result("sg_lower_b_sodic", passed, integer(0), list(part = part),
+                   if (is.na(passed)) c("na_cmol", "cec_cmol", "ecec_cmol", "esp_pct", "designation") else character(0),
+                   "Subgroups Sodic; glossary 'Sodic'")
+  .asc_low_charge_flag(r, h)   # v0.9.505 (item 18)
 }
 
 #' Mottled and Haplic subgroups: the major part of the B2t (or B2) mottled,

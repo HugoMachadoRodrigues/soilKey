@@ -23,7 +23,10 @@ test_that("the examples key to a subgroup, named on the great group", {
   for (o in names(want)) {
     r <- classify_asc3(make_asc3_example(o), on_missing = "silent")
     expect_identical(r$name, want[[o]], info = o)
-    expect_length(r$provisional_because, 0L)
+    # v0.9.505 (Hugo, 2026-12-09, item 18, "and/or"): the Calcarosol's
+    # horizons with Na 0.3 or less leave its sodic subgroups (BR, BP) undecided
+    if (o == "calcarosols") expect_identical(r$provisional_because, c("subgroups:BR", "subgroups:BP"))
+    else expect_length(r$provisional_because, 0L)
   }
 })
 

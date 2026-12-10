@@ -80,7 +80,9 @@ solum_part_asc <- function(pedon, prop = c("acid", "calcareous", "mottled", "who
   ok <- switch(prop,
     acid = .asc_strongly_acid(h), calcareous = .asc_calcareous(x),
     mottled = .asc_mottled_rows(h), whole_coloured = !.asc_mottled_rows(h),
-    hypersodic = { e <- .asc_esp(h); ifelse(e$low_charge, FALSE, ifelse(is.na(e$esp), NA, e$esp >= 15)) })
+    # v0.9.505 (Hugo, 2026-12-09, item 18): no ESP where the charge is very
+    # low (glossary 'ESP', p. 129): undecided, no longer 'not hypersodic'
+    hypersodic = { e <- .asc_esp(h); ifelse(e$low_charge, NA, ifelse(is.na(e$esp), NA, e$esp >= 15)) })
   one <- function(rows, bot) {
     if (!length(rows)) return(FALSE)
     x$h$bottom_cm <- bot; h <- x$h
@@ -99,21 +101,25 @@ solum_part_asc <- function(pedon, prop = c("acid", "calcareous", "mottled", "who
   bv <- .asc_bottom_variants(h)
   passed <- if (is.null(sets) || anyNA(sets) || is.null(bv)) NA
             else .asc_agree(unlist(lapply(sets, function(r) vapply(bv, function(b) one(r, b), NA))))
-  .asc_result(paste("sg_solum", part, prop, how, sep = "_"), passed, integer(0),
-              list(prop = prop, part = part, how = how),
-              if (is.na(passed)) c("ph_h2o", "ph_cacl2", "effervescence_class", "na_cmol", "cec_cmol",
-                                   "redoximorphic_features_pct", "designation") else character(0),
-              "Vertosols and Calcarosols, subgroups (upper 0.5 m of the solum, solum below 0.5 m)")
+  r <- .asc_result(paste("sg_solum", part, prop, how, sep = "_"), passed, integer(0),
+                   list(prop = prop, part = part, how = how),
+                   if (is.na(passed)) c("ph_h2o", "ph_cacl2", "effervescence_class", "na_cmol", "cec_cmol",
+                                        "redoximorphic_features_pct", "designation") else character(0),
+                   "Vertosols and Calcarosols, subgroups (upper 0.5 m of the solum, solum below 0.5 m)")
+  if (prop == "hypersodic") .asc_low_charge_flag(r, h) else r   # v0.9.505 (item 18)
 }
 
 #' Episodic subgroups (Vertosols): the upper 0.1 m of the solum sodic, read
 #' as its weighted average ESP (glossary 'Weighted average') of 6 or more; a
-#' horizon of low charge counts as not sodic (ESP 0), and a part of unknown
+#' horizon of low charge has no ESP (since 0.9.505), and a part of unknown
 #' ESP may hold any value.
 #' @noRd
 episodic_asc <- function(pedon) {
   x <- .asc_horizons(pedon); h <- x$h
-  e <- .asc_esp(h); esp <- ifelse(e$low_charge, 0, e$esp)
+  # v0.9.505 (Hugo, 2026-12-09, item 18): a horizon of very low charge has no
+  # ESP (glossary 'ESP', p. 129), so it may hold any value; up to 0.9.499 it
+  # counted as ESP 0
+  e <- .asc_esp(h); esp <- ifelse(e$low_charge, NA_real_, e$esp)
   one <- function(rows, b) {
     if (!length(rows)) return(FALSE)
     st <- min(h$top_cm[rows])
@@ -138,9 +144,10 @@ episodic_asc <- function(pedon) {
   bv <- .asc_bottom_variants(h)
   passed <- if (is.null(sets) || anyNA(sets) || is.null(bv)) NA
             else .asc_agree(unlist(lapply(sets, function(r) vapply(bv, function(b) one(r, b), NA))))
-  .asc_result("sg_episodic", passed, integer(0), list(),
-              if (is.na(passed)) c("na_cmol", "cec_cmol", "ecec_cmol", "esp_pct") else character(0),
-              "Vertosols, subgroups Episodic; glossary 'Sodic', 'Weighted average'")
+  r <- .asc_result("sg_episodic", passed, integer(0), list(),
+                   if (is.na(passed)) c("na_cmol", "cec_cmol", "ecec_cmol", "esp_pct") else character(0),
+                   "Vertosols, subgroups Episodic; glossary 'Sodic', 'Weighted average'")
+  .asc_low_charge_flag(r, h)   # v0.9.505 (item 18)
 }
 
 #' Strongly and weakly coherent B horizons (Podosol subgroups Parapanic and

@@ -151,6 +151,11 @@ benchmark_bdsolos <- function(pedons,
   if (!is.null(max_n) && length(pedons) > max_n) {
     pedons <- pedons[seq_len(max_n)]
   }
+  # v0.9.500 (Hugo, 2026-12-09): profiles without horizons are skipped and
+  # counted in config$n_no_horizons (R/benchmark-no-horizons.R).
+  nh <- .benchmark_drop_no_horizons(pedons); pedons <- nh$pedons
+  if (isTRUE(verbose) && nh$n_no_horizons)
+    message(.benchmark_no_horizons_note("bdsolos", nh$n_no_horizons))
 
   ref_field <- c(wrb2022 = "reference_wrb",
                   sibcs   = "reference_sibcs",
@@ -309,6 +314,7 @@ benchmark_bdsolos <- function(pedons,
     coverage   = out_coverage,
     config     = list(
       n_pedons        = length(pedons),
+      n_no_horizons   = nh$n_no_horizons,
       systems         = systems,
       sibcs_level     = sibcs_level,
       sampling_type   = sampling_type,
