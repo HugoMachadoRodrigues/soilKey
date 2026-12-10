@@ -597,13 +597,13 @@ hydrosol_gg_asc <- function(pedon, kind = c("histic", "faunic", "epicalcareous",
                                             "chromosolic")) {
   kind <- match.arg(kind)
   if (kind %in% c("sodosolic", "chromosolic")) {
-    r <- if (kind == "sodosolic")
-           .asc_textural_gate(pedon, "gg_sodosolic",
-                              function(x) list(sodic_not_strongly_acid = .and3v(.asc_sodic(x$h), !.asc_strongly_acid(x$h))),
-                              "Hydrosols, great group Sodosolic")
-         else .asc_textural_gate(pedon, "gg_chromosolic", function(x) list(strongly_acid = .asc_strongly_acid(x$h)),
-                                 "Hydrosols, great group Chromosolic", negate = "strongly_acid")
-    return(r)
+    # v0.9.505 (item 18): an undecided Sodosolic of very low charge says why
+    if (kind == "sodosolic") return(.asc_low_charge_flag(
+      .asc_textural_gate(pedon, "gg_sodosolic",
+                         function(x) list(sodic_not_strongly_acid = .and3v(.asc_sodic(x$h), !.asc_strongly_acid(x$h))),
+                         "Hydrosols, great group Sodosolic"), .asc_horizons(pedon)$h))
+    return(.asc_textural_gate(pedon, "gg_chromosolic", function(x) list(strongly_acid = .asc_strongly_acid(x$h)),
+                              "Hydrosols, great group Chromosolic", negate = "strongly_acid"))
   }
   x <- .asc_horizons(pedon); h <- x$h
   passed <- switch(kind,

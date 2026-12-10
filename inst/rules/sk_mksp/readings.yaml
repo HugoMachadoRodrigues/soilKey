@@ -1,0 +1,51 @@
+# The readings soilKey makes of the Morphogenetic Soil Classification System
+# of Slovakia (MKSP). The edition in force is MKSP 2014 (SPS, Morfogeneticky
+# klasifikacny system pod Slovenska. Bazalna referencna taxonomia, 2nd revised
+# edition, NPPC-VUPOP, Bratislava, 2014); its book is not in hand. soilKey
+# reads its labels with translate_sk_mksp_label() (R/sk-mksp-labels.R) from
+# the tables of inst/extdata/sk_mksp/; this folder holds no system.yaml, so
+# the system is not in the keying registry. Decided by Hugo Rodrigues on
+# 2026-12-09 (addendum of the reading of sk_mksp). Sources: SF 2017 = Saksa
+# and Fulajtar (2017), Vedecke prace VUPOP 39: 53-73 (printed pages); MKSP
+# 2000 = Saly et al. (2000), VUPOP, Bratislava (printed page = PDF page).
+readings:
+  - topic: "Nature of the product (item 1)"
+    page: "SF 2017 p. 56; addendum sections 2 and 4"
+    version: "0.9.508"
+    reading: "A label reader, not a key: the 2014 criteria are not in hand, and only an edition in force becomes a key. MKSP 2000 is not keyed under the 2014 names. No classify_ function and no registry entry. When the 2014 book is obtained, a key can be read from it (Hugo, 2026-12-09)."
+  - topic: "The 2014 classes (item 2)"
+    page: "SF 2017 Table 1, pp. 65-71"
+    version: "0.9.508"
+    reading: "The 14 groups, 24 types, 141 subtypes and 67 mandatory varieties (per type) of MKSP 2014 are those of SF 2017 Table 1, transcribed by hand (names are facts). The order of groups and types is the order of the table, not a key order. The table gives no codes and no criteria."
+  - topic: "The correspondence (item 3)"
+    page: "SF 2017 pp. 57-71"
+    version: "0.9.508"
+    reading: "The WRB 2015 names of SF 2017 Table 1 are kept as candidates, flagged by source: a paper by two VUPOP authors, published but not the official comparison table that the 2014 book holds (p. 56), which gives only the most representative analogies (p. 64). Each name is converted to WRB 2022 with the edition tables of soilKey 0.9.501 (translate_wrb_label(from = '2015'), branch feat/wrb-correspondence-0501, commit 41b21647d) and the result stored in mksp2014_wrb.csv (data-raw/sk_mksp_wrb2022.R). Two candidates named only in the prose are added at the type and flagged 'sf2017_prose': Calcisols and Regosols for the Fluvizem (p. 58), Cambisols for the Pararendzina (p. 59)."
+  - topic: "Alternatives and the level of the correspondence (item 4)"
+    page: "SF 2017 Table 1"
+    version: "0.9.508"
+    reading: "Names printed as alternatives ('Arenosol/Regosol', 'Chernic/Mollic', two names on separate lines) become one row each, with the condition the prose gives where it gives one (paraphrased, with the page); no default is chosen among them. The correspondence of a label comes from the deepest level read that has a proposal: the variety, else the subtype, else the type, else the group; a printed '-' (no WRB equivalent found by the authors) passes to the level above, with a note."
+  - topic: "Codes (item 5)"
+    page: "MKSP 2000 pp. 33-38"
+    version: "0.9.508"
+    reading: "SF 2017 prints no code. The only codes in hand are those of MKSP 2000 (two letters for the type, one case-sensitive letter per subtype); a code is read with the 2000 list and mapped like a 2000 label, flagged code_read_as_2000 when the edition is 2014. The types new in 2014 (Umbrizem, Hortizem, Technozem) and the new subtypes have no code. Letters after the subtype (variety, form or combined subtype, p. 38 notes 1 and 3) and the substrate and texture after a space or '/' are not read, with a note."
+  - topic: "Labels of MKSP 2000 (item 6)"
+    page: "MKSP 2000 pp. 31-37; SF 2017 Table 1"
+    version: "0.9.508"
+    reading: "A 2000 group, type or subtype goes to the 2014 class of the same name in the same type (all 21 types continue; Smonica moves to the vertic group, Organozem to the organic group, Kultizem and Antrozem to the two new anthropic groups). A 2000 subtype absent from the 2014 list (rubifikovany in six types, Kambizem podzolova, Cernozem luvizemna, kambizemna and ciernicova, Antrozem modalna and prekryvna) gets no target and is read to its type (status subtype_not_in_2014). The 2000 groups E (hnedych) and F (andozemnych) are read as the renamed kambickych and andickych, whose single types continue. The 2000 group J (antropickych) gives both 2014 groups (status ambiguous). Varieties and forms of 2000 are not mapped. Same name is taken as the same class: the 2014 criteria cannot be compared."
+  - topic: "Misprints and layout of SF 2017 Table 1 (item 7)"
+    page: "SF 2017 pp. 65-68"
+    version: "0.9.508"
+    reading: "'Hyperskeltic' (Ranker modalny, p. 65) is read as Hyperskeletic and 'Dytric' (Kambizem nenasytena and dystricka, p. 68) as Dystric, flagged misprint_read. In the Cernozem modalna cell (p. 66) '(Bathycalcic)' goes with the Phaeozem, as the prose of p. 60 says; footnote 1 (Kastanozem when only the mollic criteria are met) becomes its condition. 'Leptic (Skeletic) Umbrisol' (p. 67) and 'Dolomitic/Calcaric (Chromic) Leptic Cambisol' (p. 68) are read with the bracketed qualifier as supplementary."
+  - topic: "Name of the hydromorphic group (item 8)"
+    page: "SF 2017 pp. 61, 63, 69; MKSP 2000 p. 32"
+    version: "0.9.508"
+    reading: "Table 1 prints 'hygromorfnych' (p. 69, also in the prose of p. 61); MKSP 2000 (p. 32) and the heading of SF 2017 p. 63 say 'hydromorfnych'. The table's name is kept and both are read (flag name_variant for the second) until the 2014 book settles it."
+  - topic: "MKSP 2000 text (item 9)"
+    page: "MKSP 2000 pp. 31-37"
+    version: "0.9.508"
+    reading: "The text layer of MKSP 2000 drops s-caron, z-caron and t-caron and writes c-caron, l-caron and d-caron as other Latin-1 letters. The names were transcribed from it with the letters restored and checked word by word against an OCR of the page images (macOS Vision, 2026-12-09); the d-caron of 'solodovy' was confirmed on the page image."
+  - topic: "Writing of labels (item 10)"
+    page: "-"
+    version: "0.9.508"
+    reading: "Names are matched without diacritics and without the gender ending of the subtype or variety (modalna, modalny, modalne are one subtype). Labels in Windows-1250 read as Latin-1 (E-grave for C-caron, as the MKSP 2000 text layer shows) are recoded, flagged recoded_cp1250. Inflected type names (plurals, cases) are not read."

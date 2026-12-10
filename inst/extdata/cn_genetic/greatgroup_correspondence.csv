@@ -1,0 +1,61 @@
+code,name_zh,name_en,wrb2022_candidates,wrb2022_default,cst2001_candidates,cst2001_default,basis,source
+A11,砖红壤,Latosols,,,,,,none yet
+A12,赤红壤,Lateritic red earths,,,,,,none yet
+A13,红壤,Red earths,,,,,,none yet
+A21,黄壤,Yellow earths,,,,,,none yet
+B11,黄棕壤,Yellow-brown earths,,,,,,none yet
+B12,黄褐土,Yellow-cinnamon soils,,,,,,none yet
+B21,棕壤,Brown earths,,,,,,none yet
+B31,暗棕壤,Dark brown earths,,,,,,none yet
+B32,白浆土,Bleached Baijiang soils,,,,,,none yet
+B41,棕色针叶林土,Brown coniferous forest soils,,,,,,none yet
+B42,灰化土,Podzolic soils,,,,,,none yet
+C11,燥红土,Dry red soils,,,,,,none yet
+C21,褐土,Cinnamon soils,,,,,,none yet
+C31,灰褐土,Grey-cinnamon soils,,,,,,none yet
+C32,黑土,Black soils,,,,,,none yet
+C33,灰色森林土,Grey forest soils,,,,,,none yet
+D11,黑钙土,Chernozems,,,,,,none yet
+D21,栗钙土,Chestnut soils,,,,,,none yet
+D31,栗褐土,Chestnut-cinnamon soils,,,,,,none yet
+D32,黑垆土,Dark loessial soils,,,,,,none yet
+E11,棕钙土,Brown calcic soils,,,,,,none yet
+E21,灰钙土,Sierozems,,,,,,none yet
+F11,灰漠土,Grey desert soils,,,,,,none yet
+F12,灰棕漠土,Grey-brown desert soils,,,,,,none yet
+F21,棕漠土,Brown desert soils,,,,,,none yet
+G11,黄绵土,Loessial soils,,,,,,none yet
+G12,红粘土,Red clay soils,,,,,,none yet
+G13,新积土,New alluvial soils,,,,,,none yet
+G14,龟裂土,Takyr soils,,,,,,none yet
+G15,风沙土,Aeolian sandy soils,,,,,,none yet
+G21,石灰(岩)土,Limestone soils,,,,,,none yet
+G22,火山灰土,Volcanic soils,,,,,,none yet
+G23,紫色土,Purple soils,,,,,,none yet
+G24,磷质石灰土,Phospho-calcic soils,,,,,,none yet
+G25,粗骨土,Skeletal soils,,,,,,none yet
+G26,石质土,Lithosols,,,,,,none yet
+H11,草甸土,Meadow soils,,,,,,none yet
+H21,潮土,Fluvo-aquic soils,,,,,,none yet
+H22,砂姜黑土,Shajiang black soils,,,,,,none yet
+H23,林灌草甸土,Forest-shrub meadow soils,,,,,,none yet
+H24,山地草甸土,Mountain meadow soils,,,,,,none yet
+J11,沼泽土,Bog soils,,,,,,none yet
+J21,泥炭土,Peat soils,,,,,,none yet
+K11,草甸盐土,Meadow solonchaks,,,,,,none yet
+K12,滨海盐土,Coastal solonchaks,,,,,,none yet
+K13,酸性硫酸盐土,Acid sulphate soils,,,,,,none yet
+K14,漠境盐土,Desert solonchaks,,,,,,none yet
+K15,寒原盐土,Frigid plateau solonchaks,,,,,,none yet
+K20,碱土,Solonetzes,,,,,,none yet
+L11,水稻土,Paddy soils,,,,,,none yet
+L21,灌淤土,Irrigation-silted soils,,,,,,none yet
+L22,灌漠土,Irrigated desert soils,,,,,,none yet
+M11,草毡土,Felty soils,,,,,,none yet
+M12,黑毡土,Dark felty soils,,,,,,none yet
+M21,寒钙土,Frigid calcic soils,,,,,,none yet
+M22,冷钙土,Cold calcic soils,,,,,,none yet
+M23,冷棕钙土,Cold brown calcic soils,,,,,,none yet
+M31,寒漠土,Frigid desert soils,,,,,,none yet
+M32,冷漠土,Cold desert soils,,,,,,none yet
+M41,寒冻土,Frigid frozen soils,,,,,,none yet

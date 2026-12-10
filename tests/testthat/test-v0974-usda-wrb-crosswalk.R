@@ -155,7 +155,7 @@ test_that("v0.9.74: benchmark_wrb_vs_usda() runs end-to-end on bundled KSSL samp
   s <- load_kssl_sample()
   # Run on first 20 pedons (full 100 takes longer)
   res <- benchmark_wrb_vs_usda(s$pedons[1:20], verbose = FALSE)
-  expect_named(res, c("accuracy", "n_compared", "n_total",
+  expect_named(res, c("accuracy", "n_compared", "n_total", "n_no_horizons",
                         "confusion", "per_class_recall", "refs", "preds"),
                 ignore.order = TRUE)
   expect_true(res$n_total == 20L)

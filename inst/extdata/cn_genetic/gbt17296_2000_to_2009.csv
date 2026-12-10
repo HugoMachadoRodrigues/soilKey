@@ -1,0 +1,371 @@
+table,change,level,code_2000,name_2000,code_2009,name_2009,remark,page
+A.1,new_in_2009,subgroup,,,A113,砖红壤性土,,113
+A.1,new_in_2009,subgroup,,,B315,灰化暗棕壤,,113
+A.2,new_in_2009,family,,,A11215,泥质黄色砖红壤,,113
+A.2,new_in_2009,family,,,A11311,暗泥质砖红壤性土,,113
+A.2,new_in_2009,family,,,A11312,麻砂质砖红壤性土,,113
+A.2,new_in_2009,family,,,A11313,砂泥质砖红壤性土,,113
+A.2,new_in_2009,family,,,A12117,紫土质赤红壤,,113
+A.2,new_in_2009,family,,,A12118,灰泥质赤红壤,,113
+A.2,new_in_2009,family,,,A12214,硅质黄色赤红壤,,113
+A.2,new_in_2009,family,,,A12311,麻砂质赤红壤性土,,113
+A.2,new_in_2009,family,,,A12312,砂泥质赤红壤性土,,113
+A.2,new_in_2009,family,,,A12313,泥砂质赤红壤性土,,113
+A.2,new_in_2009,family,,,A13119,紫土质红壤,,113
+A.2,new_in_2009,family,,,A21311,砂泥质表潜黄壤,,113
+A.2,new_in_2009,family,,,B11115,泥砂质黄棕壤,,113
+A.2,new_in_2009,family,,,B12311,黄土质白浆化黄褐土,,113
+A.2,new_in_2009,family,,,B21121,红泥质棕壤,,113
+A.2,new_in_2009,family,,,B21415,砂泥质棕壤性土,,113
+A.2,new_in_2009,family,,,B21416,暗泥质棕壤性土,,113
+A.2,new_in_2009,family,,,B21417,灰泥质棕壤性土,,113
+A.2,new_in_2009,family,,,B32111,黄土质白浆土,,113
+A.2,new_in_2009,family,,,B32211,黄土质草甸白浆土,,113
+A.2,new_in_2009,family,,,B32212,泥砂质草甸白浆土,,113
+A.2,new_in_2009,family,,,B32311,黄土质潜育白浆土,,113
+A.2,new_in_2009,family,,,B32312,泥砂质潜育白浆土,,113
+A.2,new_in_2009,family,,,B41113,泥质棕色针叶林土,,113
+A.2,new_in_2009,family,,,C21115,复钙褐土,,113
+A.2,new_in_2009,family,,,C21316,砂泥质淋溶褐土,,113
+A.2,new_in_2009,family,,,C21612,泥砂质燥褐土,,113
+A.2,new_in_2009,family,,,C21716,砂泥质褐土性土,,113
+A.2,new_in_2009,family,,,C21717,堆垫褐土性土,,113
+A.2,new_in_2009,family,,,C32411,黄土质表潜黑土,,114
+A.2,new_in_2009,family,,,D11611,苏打盐化黑钙土,,114
+A.2,new_in_2009,family,,,D21118,暗泥质栗钙土,,114
+A.2,new_in_2009,family,,,D21119,灰泥质栗钙土,,114
+A.2,new_in_2009,family,,,D21217,暗泥质暗栗钙土,,114
+A.2,new_in_2009,family,,,D21711,麻砂质栗钙土性土,,114
+A.2,new_in_2009,family,,,D21712,暗泥质栗钙土性土,,114
+A.2,new_in_2009,family,,,D21713,泥质栗钙土性土,,114
+A.2,new_in_2009,family,,,D21714,硅质栗钙土性土,,114
+A.2,new_in_2009,family,,,D21715,灰泥质栗钙土性土,,114
+A.2,new_in_2009,family,,,D31113,麻砂质栗褐土,,114
+A.2,new_in_2009,family,,,D31114,暗泥质栗褐土,,114
+A.2,new_in_2009,family,,,D31115,泥质栗褐土,,114
+A.2,new_in_2009,family,,,D31116,硅质栗褐土,,114
+A.2,new_in_2009,family,,,D31117,灰泥质栗褐土,,114
+A.2,new_in_2009,family,,,E11611,黄土质棕钙土性土,,114
+A.2,new_in_2009,family,,,F11211,泥砂质钙质灰漠土,,114
+A.2,new_in_2009,family,,,G15413,滨海流动风沙土,,114
+A.2,new_in_2009,family,,,G24311,盐渍磷质珊瑚砂土,,114
+A.2,new_in_2009,family,,,G25215,砂泥质中性粗骨土,,114
+A.2,new_in_2009,family,,,G25314,砂泥质钙质粗骨土,,114
+A.2,new_in_2009,family,,,G26214,砂泥质中性石质土,,114
+A.2,new_in_2009,family,,,G26312,砂泥质钙质石质土,,114
+A.2,new_in_2009,family,,,H21216,灰潮粘土,,114
+A.2,new_in_2009,family,,,H22311,氯化物盐化砂姜黑土,,114
+A.2,new_in_2009,family,,,H23211,硫酸盐盐化林灌草甸土,,114
+A.2,new_in_2009,family,,,H23212,氯化物盐化林灌草甸土,,114
+A.2,new_in_2009,family,,,H23213,苏打盐化林灌草甸土,,114
+A.2,new_in_2009,family,,,K14111,氯化物漠境盐土,,114
+A.2,new_in_2009,family,,,K14211,氯化物干旱盐土,,114
+A.2,new_in_2009,family,,,K14212,硫酸盐干旱盐土,,114
+A.2,new_in_2009,family,,,L11229,浅黄土田,,114
+A.2,new_in_2009,family,,,L11328,渗黄土田,,114
+A.2,new_in_2009,family,,,L11425,泥炭土田,,114
+A.2,new_in_2009,family,,,L11615,漂涂泥田,,114
+A.3,new_in_2009,species,,,A1111415,麻胶园土,province: 云南,114
+A.3,new_in_2009,species,,,A1121511,砖黄泥胶园土,province: 云南,114
+A.3,new_in_2009,species,,,A1131111,澄迈暗泥质含砾红砖土,province: 海南,114
+A.3,new_in_2009,species,,,A1131211,澄迈麻砂质含砾红砖土,province: 海南,114
+A.3,new_in_2009,species,,,A1131311,澄迈砂泥质含砾红砖土,province: 海南,115
+A.3,new_in_2009,species,,,A1211115,赤厚红土,province: 云南,115
+A.3,new_in_2009,species,,,A1211323,红河赤砂泥土,province: 云南,115
+A.3,new_in_2009,species,,,A1211412,墨江赤砂泥土,province: 云南,115
+A.3,new_in_2009,species,,,A1211711,赤紫末香土,province: 云南,115
+A.3,new_in_2009,species,,,A1211712,江城赤紫红土,province: 云南,115
+A.3,new_in_2009,species,,,A1211811,澜沧赤红胶土,province: 云南,115
+A.3,new_in_2009,species,,,A1221112,元阳赤黄砂泥土,province: 云南,115
+A.3,new_in_2009,species,,,A1221312,赤黄泥土,province: 云南,115
+A.3,new_in_2009,species,,,A1221411,墨江赤黄砂泥土,province: 云南,115
+A.3,new_in_2009,species,,,A1231111,云浮片蚀麻赤土,province: 广东,115
+A.3,new_in_2009,species,,,A1231112,云浮崩岗麻赤土,province: 广东,115
+A.3,new_in_2009,species,,,A1231211,云浮片蚀页赤土,province: 广东,115
+A.3,new_in_2009,species,,,A1231212,云浮沟蚀页赤土,province: 广东,115
+A.3,new_in_2009,species,,,A1231213,云浮崩岗页赤土,province: 广东,115
+A.3,new_in_2009,species,,,A1231311,德庆泥砂质赤土,province: 广东,115
+A.3,new_in_2009,species,,,A1311331,夹砂山红土,province: 云南,115
+A.3,new_in_2009,species,,,A1311332,红香面土,province: 云南,115
+A.3,new_in_2009,species,,,A1311417,山砂红土,province: 云南,115
+A.3,new_in_2009,species,,,A1311418,小红土,province: 云南,115
+A.3,new_in_2009,species,,,A1311716,山棕油红土,province: 云南,115
+A.3,new_in_2009,species,,,A1311717,山棕红土,province: 云南,115
+A.3,new_in_2009,species,,,A1311816,砾红砂泥,province: 广东,115
+A.3,new_in_2009,species,,,A1311911,紫红香面土,province: 云南,115
+A.3,new_in_2009,species,,,A1321422,黄红砂泥土,province: 云南,115
+A.3,new_in_2009,species,,,A1321516,小黄红土,province: 云南,115
+A.3,new_in_2009,species,,,A1321517,小红砂土,province: 云南,115
+A.3,new_in_2009,species,,,A2111716,镇雄棕黄泥土,province: 云南,115
+A.3,new_in_2009,species,,,A2111717,彝良小黄泥土,province: 云南,115
+A.3,new_in_2009,species,,,A2131111,大明山表潜黄壤,province: 广西,115
+A.3,new_in_2009,species,,,A2141113,鱼眼砂黄泥土,province: 四川,115
+A.3,new_in_2009,species,,,B1111511,巫山黄棕泥土,province: 重庆,115
+A.3,new_in_2009,species,,,B1111512,泸定黄棕砂泥土,province: 四川,115
+A.3,new_in_2009,species,,,B1111513,黄棕砂泥土,province: 西藏,115
+A.3,new_in_2009,species,,,B1111514,黄棕泥土,province: 西藏,115
+A.3,new_in_2009,species,,,B1231111,泗洪岗白土,province: 江苏,115
+A.3,new_in_2009,species,,,B1231112,高淳白刚土,province: 江苏,115
+A.3,new_in_2009,species,,,B1231115,汝南白浆粘黄土,province: 河南,115
+A.3,new_in_2009,species,,,B2111314,暗灰汤土,province: 云南,115
+A.3,new_in_2009,species,,,B2112111,厚灰汤土,province: 云南,115
+A.3,new_in_2009,species,,,B2141511,硅泥坡堰土,province: 山东,115
+A.3,new_in_2009,species,,,B2141611,暗坡堰土,province: 山东,115
+A.3,new_in_2009,species,,,B2141711,涞源薄灰石渣土,province: 河北,115
+A.3,new_in_2009,species,,,B3161213,石子黑汤土,province: 云南,116
+A.3,new_in_2009,species,,,B4111311,德钦黑灰土,province: 云南,116
+A.3,new_in_2009,species,,,C2111511,丰宁砂黄土,province: 河北,116
+A.3,new_in_2009,species,,,C2111512,平泉黄钙土,province: 河北,116
+A.3,new_in_2009,species,,,C2111513,滦平灰胶泥土,province: 河北; 2009 name as Table 1 prints it (Annex A text layer: 栾平灰胶泥土),116
+A.3,new_in_2009,species,,,C2131611,硅砂泥土,province: 山东,116
+A.3,new_in_2009,species,,,C2131612,硅泥土,province: 山东,116
+A.3,new_in_2009,species,,,C2161112,石渣灰褐泥土,province: 四川,116
+A.3,new_in_2009,species,,,C2161113,理县灰褐泥土,province: 四川,116
+A.3,new_in_2009,species,,,C2161211,得荣燥黄土,province: 四川,116
+A.3,new_in_2009,species,,,C2161212,丹巴燥砂土,province: 四川,116
+A.3,new_in_2009,species,,,C2161213,得荣灰砂土,province: 四川,116
+A.3,new_in_2009,species,,,C2171611,硅泥坡黄土,province: 山东,116
+A.3,new_in_2009,species,,,C2171711,褐垫土,province: 河南,116
+A.3,new_in_2009,species,,,D1161111,中度苏打盐化黑黄土,province: 吉林,116
+A.3,new_in_2009,species,,,D2111811,黑渣垆土,province: 河北,116
+A.3,new_in_2009,species,,,D2111812,厚黑渣垆土,province: 河北,116
+A.3,new_in_2009,species,,,D2111911,灰渣垆土,province: 河北,116
+A.3,new_in_2009,species,,,D2121711,黑渣土,province: 河北,116
+A.3,new_in_2009,species,,,D2121712,厚黑渣土,province: 河北,116
+A.3,new_in_2009,species,,,D2160011,尚义轻马尿碱土,province: 河北,116
+A.3,new_in_2009,species,,,D2160012,沽源白干重碱土,province: 河北,116
+A.3,new_in_2009,species,,,D2171111,麻渣薄黑土,province: 河北,116
+A.3,new_in_2009,species,,,D2171211,薄黑渣土,province: 河北,116
+A.3,new_in_2009,species,,,D2171311,片石黑土,province: 河北,116
+A.3,new_in_2009,species,,,D2171411,白渣黑土,province: 河北,116
+A.3,new_in_2009,species,,,D2171511,灰渣黑土,province: 河北,116
+A.3,new_in_2009,species,,,D3111311,花渣灰黄土,province: 河北,116
+A.3,new_in_2009,species,,,D3111312,厚花渣灰黄土,province: 河北,116
+A.3,new_in_2009,species,,,D3111411,黑渣灰黄土,province: 河北,116
+A.3,new_in_2009,species,,,D3111412,厚黑渣灰黄土,province: 河北,116
+A.3,new_in_2009,species,,,D3111511,片石灰黄土,province: 河北,116
+A.3,new_in_2009,species,,,D3111611,白石渣灰黄土,province: 河北,116
+A.3,new_in_2009,species,,,D3111711,灰渣灰黄土,province: 河北,116
+A.3,new_in_2009,species,,,D3111712,厚灰渣灰黄土,province: 河北,116
+A.3,new_in_2009,species,,,D3230011,底锈黑垆土,province: 宁夏,116
+A.3,new_in_2009,species,,,F1111112,灰漠黄土,province: 新疆,116
+A.3,new_in_2009,species,,,F1121111,石嘴山钙漠土,province: 宁夏,116
+A.3,new_in_2009,species,,,F1130011,底锈灰漠黄土,province: 新疆,116
+A.3,new_in_2009,species,,,F1130012,杭锦底锈灰漠土,province: 内蒙古,116
+A.3,new_in_2009,species,,,G1311313,泥骨基,province: 广东,116
+A.3,new_in_2009,species,,,G1311314,泥质基,province: 广东,116
+A.3,new_in_2009,species,,,G1311315,砂质基,province: 广东,117
+A.3,new_in_2009,species,,,G1541311,儋州流动海沙土,province: 海南,117
+A.3,new_in_2009,species,,,G2140021,石子黄泥土,province: 四川,117
+A.3,new_in_2009,species,,,G2311322,宣威红紫砂土,province: 云南,117
+A.3,new_in_2009,species,,,G2321114,牟定羊肝土,province: 云南,117
+A.3,new_in_2009,species,,,G2431111,盐磷珊瑚土,,117
+A.3,new_in_2009,species,,,G2521511,岭砂土,province: 山东,117
+A.3,new_in_2009,species,,,G2521512,石砾岭砂土,province: 山东,117
+A.3,new_in_2009,species,,,G2531411,麻页土,province: 山东,117
+A.3,new_in_2009,species,,,G2531412,石砾麻页土,province: 山东,117
+A.3,new_in_2009,species,,,G2541112,白粉泥土,province: 广西,117
+A.3,new_in_2009,species,,,G2621411,石皮土,province: 山东,117
+A.3,new_in_2009,species,,,G2631211,灰性石皮土,province: 山东,117
+A.3,new_in_2009,species,,,H2231111,盐黑土,province: 江苏,117
+A.3,new_in_2009,species,,,H2321111,轻度硫酸盐林甸土,province: 新疆,117
+A.3,new_in_2009,species,,,H2321211,轻度氯化物林甸土,province: 新疆,117
+A.3,new_in_2009,species,,,H2321311,重度苏打林甸土,province: 新疆,117
+A.3,new_in_2009,species,,,H2411115,亮兵台山黑土,province: 河北,117
+A.3,new_in_2009,species,,,J1120015,雅安泛酸土,province: 四川,117
+A.3,new_in_2009,species,,,J1130024,红原厚洼炭土,province: 四川,117
+A.3,new_in_2009,species,,,J1140024,红原厚洼甸土,province: 四川,117
+A.3,new_in_2009,species,,,J2120011,汤洪岭林炭土,province: 黑龙江,117
+A.3,new_in_2009,species,,,K1141212,马尿碱盐土,province: 山东,117
+A.3,new_in_2009,species,,,K1211215,卤盐土,province: 山东,117
+A.3,new_in_2009,species,,,K1211216,粘卤盐土,province: 山东,117
+A.3,new_in_2009,species,,,K1411111,伽师洪积盐土,province: 新疆,117
+A.3,new_in_2009,species,,,K1421111,莎音呼都格旱盐土,province: 内蒙古,117
+A.3,new_in_2009,species,,,K1421211,苏图海旱盐土,province: 内蒙古,117
+A.3,new_in_2009,species,,,K2020011,锡林浩特栗碱土,province: 内蒙古,117
+A.3,new_in_2009,species,,,K2020012,苏尼特右旗棕碱土,province: 内蒙古,117
+A.3,new_in_2009,species,,,L1112228,暗紫泥田,province: 云南,117
+A.3,new_in_2009,species,,,L1112432,暗红砂泥田,province: 云南,117
+A.3,new_in_2009,species,,,L1112433,暗红胶泥田,province: 云南,117
+A.3,new_in_2009,species,,,L1121513,江涂砂田,province: 浙江,117
+A.3,new_in_2009,species,,,L1141148,盈江青砂泥田,province: 云南,117
+A.3,new_in_2009,species,,,L1142511,泥炭土田,province: 广东,117
+A.3,new_in_2009,species,,,L1142512,泥炭底田,province: 广东,117
+A.3,new_in_2009,species,,,L1161511,徐闻砂质白鳝泥底田,province: 广东,117
+A.3,new_in_2009,species,,,L1181115,重咸酸田,province: 广东,117
+A.3,new_in_2009,species,,,L1181116,重反酸田,province: 广东,117
+A.3,new_in_2009,species,,,M4100016,泥质冻土,province: 云南,117
+A.4,deleted_in_2009,family,L11229,浅黑泥田,,,,118
+A.4,deleted_in_2009,family,L11231,浅棕泥田,,,,118
+A.4,deleted_in_2009,family,L11232,浅暗棕泥田,,,,118
+A.4,deleted_in_2009,family,L11233,浅甸泥田,,,,118
+A.4,deleted_in_2009,family,L11234,浅白浆田,,,,118
+A.4,deleted_in_2009,family,L11327,渗姜黑土田,,,,118
+A.4,deleted_in_2009,family,L11328,渗褐泥田,,,,118
+A.5,deleted_in_2009,species,H1111219,底潜甸泥砂土,,,duplicate of H1141111,118
+A.5,deleted_in_2009,species,L1151127,黄斑青紫泥田,,,duplicate of L1151112,118
+A.6,code_cancelled,family,A12300,赤红壤性土,,,code cancelled: the class is subdivided in 2009,118
+A.6,code_cancelled,family,A21300,表潜黄壤,,,code cancelled: the class is subdivided in 2009,118
+A.6,code_cancelled,family,B12300,白浆化黄褐土,,,code cancelled: the class is subdivided in 2009,118
+A.6,code_cancelled,family,C32400,表潜黑土,,,code cancelled: the class is subdivided in 2009,118
+A.6,code_cancelled,family,D11600,盐化黑钙土,,,code cancelled: the class is subdivided in 2009,118
+A.6,code_cancelled,family,D21700,栗钙土性土,,,code cancelled: the class is subdivided in 2009,118
+A.6,code_cancelled,family,E11600,棕钙土性土,,,code cancelled: the class is subdivided in 2009,118
+A.6,code_cancelled,family,F11200,钙质灰漠土,,,code cancelled: the class is subdivided in 2009,118
+A.6,code_cancelled,family,G24300,盐渍磷质石灰土,,,code cancelled: the class is subdivided in 2009,118
+A.6,code_cancelled,family,H22300,盐化砂姜黑土,,,code cancelled: the class is subdivided in 2009,118
+A.6,code_cancelled,family,H23200,盐化林灌草甸土,,,code cancelled: the class is subdivided in 2009,118
+A.6,code_cancelled,family,K14100,典型漠境盐土,,,code cancelled: the class is subdivided in 2009,118
+A.6,code_cancelled,family,K14200,干旱盐土,,,code cancelled: the class is subdivided in 2009,118
+A.7,code_cancelled,species,A1230000,赤红壤性土,,,code cancelled: the class is subdivided in 2009,118
+A.7,code_cancelled,species,A2130000,表潜黄壤,,,code cancelled: the class is subdivided in 2009,118
+A.7,code_cancelled,species,B1230000,白浆化黄褐土,,,code cancelled: the class is subdivided in 2009,118
+A.7,code_cancelled,species,C3240000,表潜黑土,,,code cancelled: the class is subdivided in 2009,118
+A.7,code_cancelled,species,D1160000,盐化黑钙土,,,code cancelled: the class is subdivided in 2009,118
+A.7,code_cancelled,species,D2160000,碱化栗钙土,,,code cancelled: the class is subdivided in 2009,118
+A.7,code_cancelled,species,D2170000,栗钙土性土,,,code cancelled: the class is subdivided in 2009,118
+A.7,code_cancelled,species,D3230000,潮黑垆土,,,code cancelled: the class is subdivided in 2009,118
+A.7,code_cancelled,species,E1160000,棕钙土性土,,,code cancelled: the class is subdivided in 2009,118
+A.7,code_cancelled,species,F1120000,钙质灰漠土,,,code cancelled: the class is subdivided in 2009,118
+A.7,code_cancelled,species,F1130000,草甸灰漠土,,,code cancelled: the class is subdivided in 2009,119
+A.7,code_cancelled,species,G2430000,盐渍磷质石灰土,,,code cancelled: the class is subdivided in 2009,119
+A.7,code_cancelled,species,H2230000,盐化砂姜黑土,,,code cancelled: the class is subdivided in 2009,119
+A.7,code_cancelled,species,H2320000,盐化林灌草甸土,,,code cancelled: the class is subdivided in 2009,119
+A.7,code_cancelled,species,K1410000,典型漠境盐土,,,code cancelled: the class is subdivided in 2009,119
+A.7,code_cancelled,species,K1420000,干旱盐土,,,code cancelled: the class is subdivided in 2009,119
+A.7,code_cancelled,species,K2020000,草原碱土,,,code cancelled: the class is subdivided in 2009,119
+A.7,code_cancelled,species,J2120000,中位泥炭土,,,code cancelled: the class is subdivided in 2009,119
+A.8,moved_great_group,species,H2121519,砂泥基,G1311316,砂泥基,,119
+A.8,moved_great_group,species,H2121521,泥肉基,G1311312,泥肉基,,119
+A.9,moved_subgroup,species,B1221117,舒城白黄土,B1231113,舒城白黄土,,119
+A.9,moved_subgroup,species,B1221118,夏岗白黄土,B1231114,夏岗白黄土,,119
+A.9,moved_subgroup,species,B1221126,白岗黄土,B1231116,白岗黄土,,119
+A.9,moved_subgroup,species,B3111911,灰馅砾石土,B3151111,灰馅砾石土,,119
+A.9,moved_subgroup,species,B3112111,灰馅粗山泥土,B3151211,灰馅粗山泥土,,119
+A.9,moved_subgroup,species,B3112211,灰馅暗麻砂土,B3151311,灰馅暗麻砂土,,119
+A.9,moved_subgroup,species,B3112212,灰馅麻砂土,B3151312,灰馅麻砂土,,119
+A.9,moved_subgroup,species,B3112213,灰暗麻砂土,B3151313,灰暗麻砂土,,119
+A.9,moved_subgroup,species,B3112311,灰馅片石土,B3151411,灰馅片石土,,119
+A.9,moved_subgroup,species,B3112411,灰馅灰泥土,B3151511,灰馅灰泥土,,119
+A.9,moved_subgroup,species,C3211121,水岗黑土,C3241111,水岗黑土,,120
+A.9,moved_subgroup,species,E1111111,沟里棕黄土,E1161111,沟里棕黄土,,120
+A.10,moved_family,species,B3220013,太平锈白馅土,B3221211,太平锈白馅土,,120
+A.10,moved_family,species,B3230015,尚志潜白馅土,B3231211,尚志潜白馅土,,120
+A.10,moved_family,species,H1111219,潜甸泥砂土,H1111323,绥棱甸泥土,,120
+A.10,moved_family,species,H2121319,灰淤土,H2121611,灰淤土,,120
+A.10,moved_family,species,L1123311,黑淤田,L1121122,黑淤田,,120
+A.10,moved_family,species,L1123312,粘淤田,L1121123,粘淤田,,120
+A.10,moved_family,species,L1123313,河淤田,L1121124,河淤田,,120
+A.10,moved_family,species,L1123314,草甸田,L1121125,草甸田,,120
+A.10,moved_family,species,L1123315,河淤草甸田,L1121126,河淤草甸田,,120
+A.10,moved_family,species,L1123316,洼泥草甸田,L1121127,洼泥草甸田,,120
+A.10,moved_family,species,L1123411,白浆田,L1121128,白浆田,,120
+A.10,moved_family,species,L1123211,暗泥田,L1121213,暗泥田,,120
+A.10,moved_family,species,L1121415,江涂泥田,L1121512,江涂泥田,,120
+A.10,moved_family,species,L1122711,山黄泥田,L1121821,山黄泥田,,120
+A.10,moved_family,species,L1123111,黄土田,L1122914,黄土田,,120
+A.10,moved_family,species,L1131513,粉夹砂,L1131134,小粉土田,,120
+A.10,moved_family,species,L1132711,黑粘土田,L1131313,黑粘土田,,120
+A.10,moved_family,species,L1142313,低泥炭格田,L1142513,低泥炭格田,,120
+A.11,renamed,family,C21611,燥褐泥土,C21611,硅质燥褐土,,121
+A.11,renamed,family,L11112,潮砂泥田,L11112,潮泥砂田,,121
+A.11,renamed,family,L11212,浅潮砂泥田,L11212,浅潮泥砂田,,121
+A.11,renamed,family,L11312,渗潮砂泥田,L11312,渗潮泥砂田,,121
+A.12,renamed,species,A1121211,黄砖土,A1121211,徐闻黄砖土,,121
+A.12,renamed,species,A1311411,黄砂泥,A1311411,安福黄砂泥,,121
+A.12,renamed,species,A1341411,红泥,A1341411,宜良红泥土,,121
+A.12,renamed,species,B1111414,灰黄泥,B1111414,勉县灰黄泥,,121
+A.12,renamed,species,B2111813,黑泡土,B2111813,棕黑泡土,,121
+A.12,renamed,species,B3211123,粉白馅土,B3211123,粘白馅土,,121
+A.12,renamed,species,C2111112,屯留垆土,C2111112,屯留绵垆土,,121
+A.12,renamed,species,C2111213,吕都褐泥砂土,C2111213,昌都褐泥砂土,,121
+A.12,renamed,species,C2141211,灰黄土,C2141211,通县灰黄土,,121
+A.12,renamed,species,C2141218,蒙金黄,C2141218,蒙金潮黄土,,121
+A.12,renamed,species,C2151111,黑紫土,C2151111,黑紫塿土,,121
+A.12,renamed,species,C2151112,红油土,C2151112,红油塿土,,121
+A.12,renamed,species,C2151113,杜曲黑油土,C2151113,杜曲黑油塿土,,121
+A.12,renamed,species,C2151114,红紫土,C2151114,红紫塿土,,121
+A.12,renamed,species,C3211116,破皮黑土,C3211116,长春破皮黄土,,121
+A.12,renamed,species,D1170011,碱黑黄土,D1170011,中度碱化黑黄土,,121
+A.12,renamed,species,D2121215,刚察栗黄土,D2121215,暗栗黄泥砂土,,121
+A.12,renamed,species,D3111112,褐栗黄土,D3111112,绵栗黄土,,121
+A.12,renamed,species,E1150011,托里棕黄土,E1150011,托里弱碱化棕黄土,,121
+A.12,renamed,species,G1101212,土间绵砂土,G1101212,墹绵砂土,"2009 name as Table 1 prints it (Annex A text layer: ""绵砂土)",121
+A.12,renamed,species,G1511112,定漠沙土,G1511112,石河子漠沙土,,121
+A.12,renamed,species,G2120019,黑岩泥土,G2120019,黄平岩泥土,,121
+A.12,renamed,species,G2140019,灰黄泡土,G2140019,石灰黄泡土,,121
+A.12,renamed,species,G2231213,鸡粪土,G2231213,嘉山鸡粪土,,121
+A.12,renamed,species,G2311416,藤县酸紫泥土,G2311416,藤县酸紫粘土,,121
+A.12,renamed,species,G2511111,酸石渣土,G2511111,麻石渣土,,121
+A.12,renamed,species,G2611113,马牙砂土,G2611113,胶南马牙砂土,,121
+A.12,renamed,species,H1111315,甸泥砂土,H1111315,绥芬河甸泥土,,121
+A.12,renamed,species,H1111316,黑甸泥砂土,H1111316,黑甸泥土,,121
+A.12,renamed,species,H1111317,油甸泥砂土,H1111317,油甸泥土,,121
+A.12,renamed,species,H1111318,粉甸泥砂土,H1111318,粉甸泥土,,121
+A.12,renamed,species,H1151111,盐化甸土,H1151111,中盐甸土,,121
+A.12,renamed,species,H2111554,潮黄土,H2111554,下潮黄土,,122
+A.12,renamed,species,H2121225,淡潮砂泥土,H2121225,余庆潮砂泥土,,122
+A.12,renamed,species,H2131216,鄢陵脱潮泥,H2131216,鄢陵脱潮两合土,,122
+A.12,renamed,species,J1140012,密山洼甸土,J1140012,呼和浩特洼甸土,,122
+A.12,renamed,species,J1140015,兴凯洼甸土,J1140015,密山洼甸土,,122
+A.12,renamed,species,J2111211,西泡子草炭土,J2111211,新金草炭土,,122
+A.12,renamed,species,K1231113,钦州滩涂砂,K1231113,钦州涂砂土,,122
+A.12,renamed,species,K2041311,白卤碱,K2041311,白卤碱土,,122
+A.12,renamed,species,L1111111,黄松土,L1111111,黄松土田,,122
+A.12,renamed,species,L1111112,红砂土,L1111112,红砂土田,,122
+A.12,renamed,species,L1111113,黄乌土,L1111113,黄乌土田,,122
+A.12,renamed,species,L1111114,河淤土,L1111114,河淤土田,,122
+A.12,renamed,species,L1111144,暗灰泥田,L1111144,牟定泥田,,122
+A.12,renamed,species,L1111311,青黄土,L1111311,湖黄土田,,122
+A.12,renamed,species,L1111312,青黄泥,L1111312,湖黄泥田,,122
+A.12,renamed,species,L1111313,缠脚土,L1111313,缠脚土田,,122
+A.12,renamed,species,L1111511,潮泥,L1111511,嘉定潮泥田,,122
+A.12,renamed,species,L1111512,沟干潮泥,L1111512,沟干潮泥田,,122
+A.12,renamed,species,L1111513,沟干泥,L1111513,沟干泥田,,122
+A.12,renamed,species,L1111514,泥肉田,L1111514,南海泥肉田,,122
+A.12,renamed,species,L1112217,粉紫砂泥田,L1112217,灰紫砂泥田,,122
+A.12,renamed,species,L1112611,黄泥土,L1112611,黄泥土田,,122
+A.12,renamed,species,L1112612,乌黄泥土,L1112612,乌黄泥土田,,122
+A.12,renamed,species,L1112613,铁质黄泥土,L1112613,铁质黄泥土田,,122
+A.12,renamed,species,L1112614,镇江马肝土,L1112614,镇江马肝土田,,122
+A.12,renamed,species,L1112615,江宁灰马肝土,L1112615,江宁灰马肝土田,,122
+A.12,renamed,species,L1112616,六合黄马肝土,L1112616,六合黄马肝土田,,122
+A.12,renamed,species,L1121117,陆川浅潮泥田,L1121117,陆川浅潮砂田,,122
+A.12,renamed,species,L1121916,双牌黄砂泥田,L1121916,浅黄砂泥田,,122
+A.12,renamed,species,L1121918,板砂泥田,L1121918,化州浅砂泥田,,122
+A.12,renamed,species,L1122321,浅紫泥田,L1122321,藤县浅紫粘田,,122
+A.12,renamed,species,L1131113,油泥土,L1131113,油泥土田,,122
+A.12,renamed,species,L1131114,河沙土,L1131114,河沙土田,,122
+A.12,renamed,species,L1131115,乌松土,L1131115,乌松土田,,122
+A.12,renamed,species,L1131311,湖砂土,L1131311,湖砂土田,,122
+A.12,renamed,species,L1131312,湖白土,L1131312,湖白土田,,122
+A.12,renamed,species,L1131511,黄潮泥,L1131511,黄潮泥田,,122
+A.12,renamed,species,L1131512,黄夹砂,L1131512,黄夹砂田,,122
+A.12,renamed,species,L1132315,富四川紫砂田,L1132315,富川紫砂田,,122
+A.12,renamed,species,L1132316,古蔺酸紫泥,L1132316,古蔺酸紫泥田,,122
+A.12,renamed,species,L1132611,板浆白土,L1132611,板浆白土田,,122
+A.12,renamed,species,L1132612,黄白土,L1132612,渗黄白土田,,122
+A.12,renamed,species,L1141117,乌底青泥土,L1141117,乌底青泥土田,,122
+A.12,renamed,species,L1141118,烘泥土,L1141118,烘泥土田,,123
+A.12,renamed,species,L1141126,岳西青潮砂,L1141126,岳西青潮砂田,,123
+A.12,renamed,species,L1141717,粉紫砂泥田,L1141717,楚雄灰紫砂泥田,,123
+A.12,renamed,species,L1142111,青泥条,L1142111,青泥条田,,123
+A.12,renamed,species,L1151111,青紫泥,L1151111,青紫泥田,,123
+A.12,renamed,species,L1151112,黄斑青紫泥,L1151112,黄斑青紫泥田,,123
+A.12,renamed,species,L1151113,勤粘土,L1151113,勤粘土田,,123
+A.12,renamed,species,L1151114,勤泥土,L1151114,勤泥土田,,123
+A.12,renamed,species,L1151115,芦粟勤粘土,L1151115,芦粟勤粘土田,,123
+A.12,renamed,species,L1151116,乌栅土,L1151116,乌栅土田,,123
+A.12,renamed,species,L1151117,乌土,L1151117,乌土田,,123
+A.12,renamed,species,L1151118,灰芦土,L1151118,灰芦土田,,123
+A.12,renamed,species,L1151119,乌泥土,L1151119,乌泥土田,,123
+A.12,renamed,species,L1151121,高邮乌沙土,L1151121,高邮乌沙土田,,123
+A.12,renamed,species,L1151122,桐罗青紫泥,L1151122,桐罗青紫泥田,,123
+A.12,renamed,species,L1151123,灰杂土,L1151123,灰杂土田,,123
+A.12,renamed,species,L1151212,青紫土,L1151212,青紫土田,,123
+A.12,renamed,species,L1151213,黄斑青紫土,L1151213,黄斑青紫土田,,123
+A.12,renamed,species,L1151214,青紫头,L1151214,青紫头田,,123
+A.12,renamed,species,L1161111,名山白鳝泥,L1161111,名山白鳝泥田,,123
+A.12,renamed,species,L1161418,西乡白泥田,L1161418,西乡白散泥田,,123
+A.12,renamed,species,L2111222,灰淤泥,L2111222,库车灰淤土,,123
+A.12,renamed,species,M1211211,洛隆黑毡泥土,M1211211,洛隆黑毡砾泥土,,123

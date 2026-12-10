@@ -90,6 +90,17 @@ pro_fixture_catalog <- function() {
             "Granular Soils" = "granular", "Pallic Soils" = "pallic",
             "Brown Soils" = "brown", "Anthropic Soils" = "anthropic",
             "Recent Soils" = "recent", "Raw Soils" = "raw"),
+  sgp6 = c("Gleby organiczne" = "organiczne", "Gleby antropogeniczne" = "antropogeniczne",
+           "Gleby p\u0119czniej\u0105ce" = "peczniejace", "Gleby czarnoziemne" = "czarnoziemne",
+           "Gleby p\u0142owoziemne" = "plowoziemne", "Gleby bielicoziemne" = "bielicoziemne",
+           "Gleby glejoziemne" = "glejoziemne", "Gleby brunatnoziemne" = "brunatnoziemne",
+           "Gleby s\u0142abo ukszta\u0142towane" = "slabo_uksztaltowane", "Gleby rdzawe" = "rdzawe"),
+  cu2015 = c("Tecnosoles" = "tecnosol", "Antrosoles" = "antrosol", "Histosoles" = "histosol",
+             "Halom\u00f3rficos" = "halomorfico", "Gleysoles" = "gleysol", "Vertisoles" = "vertisol",
+             "Fluvisoles" = "fluvisol", "Al\u00edticos" = "alitico", "Ferr\u00edticos" = "ferritico",
+             "Ferral\u00edticos" = "ferralitico", "Ferr\u00e1licos" = "ferralico",
+             "Fersial\u00edticos" = "fersialitico", "Pardos Sial\u00edticos" = "pardo",
+             "H\u00famico Sial\u00edticos" = "humico_sialitico", "Poco Evolucionados" = "poco_evolucionado"),
   hscs2024 = stats::setNames(
     c("peat", "anthropogenic", "rocky_skeletal", "rock_influenced", "solonetz", "solonchak",
       "swelling_clay", "meadow", "carbonate", "steppe", "clay_illuvial", "sandy",
@@ -113,6 +124,13 @@ pro_fixture_catalog <- function() {
                "Sols brunifi\u00e9s" = "brunified", "Sols podzolis\u00e9s" = "podzolised",
                "Sols \u00e0 sesquioxydes de fer et mangan\u00e8se" = "sesquioxide", "Sols ferrallitiques" = "ferrallitic",
                "Sols hydromorphes" = "hydromorphic", "Sols sodiques" = "sodic"),
+  # the Romanian examples, one per class of the SRTS 2012 key
+  ro_srts2012 = c("Histisoluri" = "histisoluri", "Antrisoluri" = "antrisoluri",
+                  "Vertisoluri" = "vertisoluri", "Protisoluri" = "protisoluri",
+                  "Salsodisoluri" = "salsodisoluri", "Spodisoluri" = "spodisoluri",
+                  "Andisoluri" = "andisoluri", "Hidrisoluri" = "hidrisoluri",
+                  "Cernisoluri" = "cernisoluri", "Umbrisoluri" = "umbrisoluri",
+                  "Luvisoluri" = "luvisoluri", "Cambisoluri" = "cambisoluri"),
   # the Russian examples, one per division, labelled by the division (its
   # English gloss, the name the result gives)
   kidpr2008 = c("Peat soils" = "AA", "Peatozems" = "AB", "Alluvial soils" = "BA",
@@ -251,6 +269,12 @@ pro_fixture_catalog <- function() {
              "Trawal" = "trawal", "Augrabies" = "augrabies", "Brandvlei" = "brandvlei", "Coega" = "coega",
              "Knersvlakte" = "knersvlakte", "Glenrosa" = "glenrosa", "Mispah" = "mispah",
              "Dundee" = "dundee", "Namib" = "namib", "Witbank" = "witbank"),
+  # v0.9.504: the Dutch examples, one per order and ten subgroups (De Bakker and Schelling 1989)
+  nlsc1989 = c("Veengronden" = "veen", "Podzolgronden" = "podzol", "Brikgronden" = "brik",
+               "Eerdgronden" = "eerd", "Vaaggronden" = "vaag", "Meerveengronden" = "meer",
+               "Moerpodzolgronden" = "moer", "Veldpodzolgronden" = "veld", "Beemdbrikgronden" = "beemd",
+               "Tuineerdgronden" = "tuin", "Akkereerdgronden" = "akker", "Slikvaaggronden" = "slik",
+               "Duinvaaggronden" = "duin", "Vorstvaaggronden" = "vorst", "Ooivaaggronden" = "ooi"),
   # the German examples of the KA5 (2005), one per type of Tab. 51, labelled by
   # the type as printed
   ka5 = c("Erdniedermoor" = "KV", "Mulmniedermoor" = "KM", "Erdhochmoor" = "KH", "Hochmoor" = "HH",
@@ -266,6 +290,28 @@ pro_fixture_catalog <- function() {
           "Haftpseudogley" = "SH", "Pseudogley" = "SS", "Podsol" = "PP", "Fahlerde" = "LF",
           "Parabraunerde" = "LL", "Braunerde" = "BB", "Terra rossa" = "CR", "Terra fusca" = "CF",
           "Pelosol" = "DD", "... \u00fcber Fersiallit" = "VV", "... \u00fcber Ferrallit" = "VW"),
+  # v0.9.503 (Hugo, 2026-12-09, at_oebs): the Austrian types (OeBS 2011)
+  oebs2011 = c(
+               "Grobmaterial-Rohboden" = "grobmaterial_rohboden",
+               "Feinmaterial-Rohboden" = "feinmaterial_rohboden", "Rendzina" = "rendzina",
+               "Kalklehm-Rendzina" = "kalklehm_rendzina", "Pararendzina" = "pararendzina",
+               "Ranker" = "ranker", "Tschernosem" = "tschernosem", "Paratschernosem" = "paratschernosem",
+               "Braunerde" = "braunerde", "Parabraunerde" = "parabraunerde", "Semipodsol" = "semipodsol",
+               "Podsol" = "podsol", "Staupodsol" = "staupodsol", "Kalkbraunlehm" = "kalkbraunlehm",
+               "Kalkrotlehm" = "kalkrotlehm", "Farb-Substratboden" = "farb_substratboden",
+               "Textur-Substratboden" = "textur_substratboden", "Frostmusterboden" = "frostmusterboden",
+               "Kolluvisol" = "kolluvisol", "Kultur-Rohboden" = "kultur_rohboden",
+               "Gartenboden" = "gartenboden", "Rigolboden" = "rigolboden",
+               "Sch\u00fcttungsboden" = "schuettungsboden", "Deponieboden" = "deponieboden",
+               "Typischer Pseudogley" = "typischer_pseudogley", "Stagnogley" = "stagnogley",
+               "Hangpseudogley" = "hangpseudogley", "Haftn\u00e4sse-Pseudogley" = "haftnaesse_pseudogley",
+               "Reliktpseudogley" = "reliktpseudogley", "Auboden" = "auboden", "Augley" = "augley",
+               "Schwemmboden" = "schwemmboden", "Rohauboden" = "rohauboden", "Gley" = "gley",
+               "Nassgley" = "nassgley", "Hanggley" = "hanggley", "Solontschak" = "solontschak",
+               "Solonetz" = "solonetz", "Solontschak-Solonetz" = "solontschak_solonetz",
+               "Hochmoor" = "hochmoor", "Niedermoor" = "niedermoor", "Anmoor" = "anmoor",
+               "Feuchtschwarzerde" = "feuchtschwarzerde", "Dy" = "dy", "Gyttja" = "gyttja",
+               "Sapropel" = "sapropel"),
   # the Irish examples (Irish SIS 2014), one per Great Soil Group, labelled
   # by the great group
   ie_sis2014 = c("Ombrotrophic Peat" = "ombrotrophic", "Minerotrophic Peat" = "minerotrophic",

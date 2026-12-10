@@ -1,0 +1,10 @@
+# The type of the podzolic soils (p. 63).
+types:
+  "L":
+    - code: "LA"
+      name: "Gleby bielicowe"
+      name_en: "Podzolic soils"
+      page: "p. 63"
+      tests:
+        default: true
+      notes: "All soils of the order."

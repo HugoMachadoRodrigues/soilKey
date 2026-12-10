@@ -182,6 +182,20 @@ reference:
       - classify_cpcs1967
       - make_cpcs1967_example
 
+  - title: "Cuban soil classification 2015 (experimental)"
+    desc: >
+      The 15 agrupamientos, 40 genetic types and 193 subtypes of the
+      Clasificacion de los Suelos de Cuba 2015 (Ediciones INCA), named in
+      Spanish as printed, and the part of the genus the data decide
+      (carbonate leaching, eutric or dystric). The text gives no key: the
+      agrupamientos are keyed in an order built from its statements of
+      precedence. Reads the CEC of the clay, Al saturation, free and total
+      iron, the colour and structure of the B, and writes the
+      diagnostic-profile formula of the book.
+    contents:
+      - classify_cu2015
+      - make_cu2015_example
+
   - title: "Russian soil classification, Field Guide 2008 (experimental)"
     desc: >
       The five trunks and 27 divisions of the Field Guide of Russian soils
@@ -192,6 +206,16 @@ reference:
     contents:
       - classify_kidpr2008
       - make_kidpr2008_example
+
+  - title: "Romanian soil taxonomy, SRTS 2012 (experimental)"
+    desc: >
+      The 12 classes and 29 types of the Romanian soil taxonomy (SRTS 2012,
+      ICPA), named in Romanian as printed, with the subtype given as the set
+      of qualifiers of the type's list that apply. Reads the Romanian
+      horizon notation when it is declared or shown by its own symbols.
+    contents:
+      - classify_ro_srts2012
+      - make_ro_srts2012_example
 
   - title: "Irish Soil Classification, Irish SIS 2014 (experimental)"
     desc: >
@@ -253,6 +277,7 @@ reference:
     contents:
       - classify_cst2001
       - make_cst2001_example
+      - translate_cn_genetic_label
 
   - title: "FAO-Unesco soil legend (experimental)"
     desc: >
@@ -268,6 +293,15 @@ reference:
       - classify_fao1974
       - make_fao_example
       - fao_crosswalk
+
+  - title: "Slovak soil classification MKSP 2014 (label reader)"
+    desc: >
+      Names and codes of the Morphogenetic Soil Classification System of
+      Slovakia (2014, and the 2000 edition), read to their class with the
+      WRB names proposed by Saksa and Fulajtar (2017), converted to WRB 2022.
+      No key: the 2014 criteria are not in hand.
+    contents:
+      - translate_sk_mksp_label
 
   - title: "Interoperability"
     desc: >
@@ -773,6 +807,7 @@ reference:
       - load_afsp_sample
       - benchmark_afsp
       - wrb06_code_to_rsg
+      - translate_wrb_label
 
   - title: "LUCAS Soil 2018 (v0.9.49 -- v0.9.50)"
     contents:

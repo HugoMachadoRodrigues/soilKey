@@ -189,6 +189,8 @@ horizon_column_spec <- function() {
     heavy_minerals_pct            = "numeric",   # visible heavy or opaque minerals (wet panning), %; ASC Gravic Arenosols (> 3 %)
     pan_type                      = "character", # kind of pan in the horizon (Field Handbook: red-brown hardpan, calcrete, ferricrete, thin ironpan, silcrete ...; "none")
     esp_pct                       = "numeric",   # exchangeable sodium percentage as the laboratory reports it (read when Na or the CEC is not given); ASC sodic
+    ph_saturation_extract         = "numeric",   # v0.9.502: pH of the saturation extract (pHe); SGP6 salinity and sodicity (pp. 51-52)
+    sar                           = "numeric",   # v0.9.502: sodium adsorption ratio of the saturation extract (SARe); SGP6 salinity and sodicity (pp. 51-52)
     soil_water_status             = "character", # moisture of the horizon when described (Field Handbook): 'dry' / 'moderately moist' / 'moist' / 'wet'; ASC Vertosols ('unless too moist')
     effervescence_class           = "character", # field reaction of the fine earth with 1 M HCl: 'none' / 'slight' / 'moderate' / 'strong' / 'very strong' (NatSoil: non / slightly / moderately / highly / very highly calcareous); ASC calcareous
     # ---- v0.9.292: the ASC families ----
@@ -460,7 +462,14 @@ horizon_column_spec <- function() {
     retractile_present            = "logical",   # the SiBCS caracter retratil observed in the field: marked shrinkage of the soil mass on drying, with pronounced vertical cracks and large prisms (p. 38)
     # ---- v0.9.458: SiBCS intergrades (audit D11, reading R23 a) ----
     weatherable_minerals_visible_pct = "numeric", # weatherable primary minerals visible to the eye or with a 10x lens, % estimated in the description; the SiBCS cambissolicos (>= 4 %)
-    rock_fragments_described_pct  = "numeric"    # fragments of rock the description records in the horizon, % by volume (not the gravel fraction of any material); the SiBCS cambissolicos (>= 5 %)
+    rock_fragments_described_pct  = "numeric",   # fragments of rock the description records in the horizon, % by volume (not the gravel fraction of any material); the SiBCS cambissolicos (>= 5 %)
+    # ---- v0.9.504: Dutch soil classification (De Bakker and Schelling 1989) ----
+    organic_matter_class_nl       = "character", # Dutch organic-matter class (veen, venige klei, humusrijk, matig humeus ...; 89 fig. 16, 24 fig. 2.1)
+    texture_class_nl              = "character", # Dutch texture class (zand, leemarm zand, zavel, lichte klei, leem ...; 89 figs 14-15, 24 figs 2.3-2.4)
+    ripening_class_nl             = "character", # Dutch field ripening class (geheel ongerijpt ... gerijpt; 89 table 7, 24 table 2.9)
+    iron_coatings_nl              = "logical",   # iron coatings on the sand grains (TRUE) or none (FALSE); the y and e of the notation
+    podzol_b_humus_nl             = "character", # humus form of the podzol B: amorphous (humuspodzol-B) or moder (moderpodzol-B), 89 pp. 74-75
+    disturbed_layer               = "logical"    # the horizon is a disturbed (vergraven, dug or deep-ploughed) layer; not recorded, not disturbed
   )
 }
 

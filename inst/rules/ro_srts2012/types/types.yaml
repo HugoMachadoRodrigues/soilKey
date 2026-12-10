@@ -1,0 +1,238 @@
+# The types of the Romanian soil taxonomy (SRTS 2012), Tables 6.2.1-6.2.12
+# (pp. 80-88), under the code of their class, in the order of each key. Names
+# and codes as printed; criteria paraphrased. Gates: R/key-srts.R.
+types:
+  "HIS":
+    - code: "TB"
+      name: "Histosol"
+      name_en: "Histosol"
+      page: "p. 83"
+      tests:
+        default: true
+      notes: "All the Histisoluri: a T horizon."
+  "ANT":
+    - code: "AT"
+      name: "Antrosol"
+      name_en: "Anthrosol"
+      page: "p. 80"
+      tests:
+        all_of:
+          - antrosol_srts: {}
+      notes: "An anthropedogenic horizon (hortic, anthraquic) 50 cm thick, deep loosening over 50 cm, or a soil decapitated by strong erosion or stripping (B, C, or an AC or AB under 20 cm at the surface)."
+    - code: "TT"
+      name: "Tehnosol"
+      name_en: "Technosol"
+      page: "p. 80"
+      tests:
+        default: true
+      notes: "The other Antrisoluri, forming on anthropogenic material 50 cm thick (30 cm when skeletal)."
+  "VER":
+    - code: "VS"
+      name: "Vertosol"
+      name_en: "Vertosol"
+      page: "p. 88"
+      tests:
+        all_of:
+          - vertosol_srts: {}
+      notes: "A Bzy and a dark, deep humus horizon (chroma 2 or less)."
+    - code: "PE"
+      name: "Pelosol"
+      name_en: "Pelosol"
+      page: "p. 88"
+      tests:
+        default: true
+      notes: "The other Vertisoluri."
+  "PRO":
+    - code: "LS"
+      name: "Litosol"
+      name_en: "Lithosol"
+      page: "p. 85"
+      tests:
+        all_of:
+          - litosol_srts: {}
+      notes: "Hard rock (Rn, Rp), skeletal material over 51 % coarse fragments, or calcareous skeletal material over 40 % CaCO3, starting within 25 cm (item 9)."
+    - code: "AS"
+      name: "Aluviosol"
+      name_en: "Alluviosol"
+      page: "p. 85"
+      tests:
+        all_of:
+          - aluviosol_srts: {}
+      notes: "On recent alluvial (fluvic) parent material (item 29)."
+    - code: "PS"
+      name: "Psamosol"
+      name_en: "Psammosol"
+      page: "p. 85"
+      tests:
+        all_of:
+          - psamosol_srts: {}
+      notes: "On coarse (clay 12 % or less) aeolian reworked material (item 29)."
+    - code: "RS"
+      name: "Regosol"
+      name_en: "Regosol"
+      page: "p. 85"
+      tests:
+        default: true
+      notes: "On other unconsolidated material."
+  "SAL":
+    - code: "SN"
+      name: "Soloneţ"
+      name_en: "Solonetz"
+      page: "p. 86"
+      tests:
+        all_of:
+          - solonet_srts: {}
+      notes: "A Btna, or a natric horizon within 50 cm."
+    - code: "SC"
+      name: "Solonceac"
+      name_en: "Solonchak"
+      page: "p. 86"
+      tests:
+        all_of:
+          - solonceac_srts: {}
+      notes: "A salic horizon within 50 cm."
+  "SPO":
+    - code: "EP"
+      name: "Prepodzol"
+      name_en: "Prepodzol"
+      page: "p. 87"
+      tests:
+        all_of:
+          - prepodzol_srts: {}
+      notes: "A Bs or Bcp without an Es, or with a discontinuous Es (item 18: any spodic B without a continuous Es)."
+    - code: "PD"
+      name: "Podzol"
+      name_en: "Podzol"
+      page: "p. 87"
+      tests:
+        default: true
+      notes: "A Bs or Bhs and a continuous Es of 1 cm or more."
+  "AND":
+    - code: "AN"
+      name: "Andosol"
+      name_en: "Andosol"
+      page: "p. 80"
+      tests:
+        default: true
+      notes: "All the Andisoluri."
+  "HID":
+    - code: "LM"
+      name: "Limnosol"
+      name_en: "Limnosol"
+      page: "p. 83"
+      tests:
+        all_of:
+          - limnosol_srts: {}
+      notes: "Submerged, with an A limnic or a T."
+    - code: "GS"
+      name: "Gleiosol"
+      name_en: "Gleysol"
+      page: "p. 83"
+      tests:
+        all_of:
+          - gleiosol_srts: {}
+      notes: "A Gr within 50 cm."
+    - code: "SG"
+      name: "Stagnosol"
+      name_en: "Stagnosol"
+      page: "p. 83"
+      tests:
+        all_of:
+          - stagnosol_srts: {}
+      notes: "A W within 50 cm, 50 cm thick (item 4), without the abrupt textural change of the Planosols."
+  "CER":
+    - code: "RZ"
+      name: "Rendzină"
+      name_en: "Rendzina"
+      page: "p. 82"
+      tests:
+        all_of:
+          - rendzina_srts: {}
+      notes: "On limestone or calcareous material appearing between 25 and 75 cm, without secondary CaCO3 accumulations."
+    - code: "KZ"
+      name: "Kastanoziom"
+      name_en: "Kastanozem"
+      page: "p. 82"
+      tests:
+        all_of:
+          - kastanoziom_srts: {}
+      notes: "An Am with chroma above 2 and a Cca or secondary carbonate concentrations within 125 cm."
+    - code: "CZ"
+      name: "Cernoziom"
+      name_en: "Chernozem"
+      page: "p. 82"
+      tests:
+        all_of:
+          - cernoziom_srts: {}
+      notes: "An Am with chroma 2 or less (under 3 in coarse texture) and a Cca or secondary carbonate concentrations within 125 cm (200 cm in coarse texture); or an Amf and a Cca from 60-90 cm."
+    - code: "FZ"
+      name: "Faeoziom"
+      name_en: "Phaeozem"
+      page: "p. 82"
+      tests:
+        default: true
+      notes: "The other Cernisoluri."
+  "UMB":
+    - code: "HS"
+      name: "Humosiosol"
+      name_en: "Humosiosol"
+      page: "p. 87"
+      tests:
+        all_of:
+          - humosiosol_srts: {}
+      notes: "Segregable humified organic matter in the Au (item 20)."
+    - code: "NS"
+      name: "Nigrosol"
+      name_en: "Nigrosol"
+      page: "p. 87"
+      tests:
+        default: true
+      notes: "Organic matter intimately mixed with the mineral part in the Au."
+  "LUV":
+    - code: "AL"
+      name: "Alosol"
+      name_en: "Alosol"
+      page: "p. 84"
+      tests:
+        all_of:
+          - alosol_srts: {}
+      notes: "Clay CEC above 24 me/100 g clay and V below 53 % at least in the upper part of the Bt within 100 cm (item 16)."
+    - code: "PL"
+      name: "Planosol"
+      name_en: "Planosol"
+      page: "p. 84"
+      tests:
+        all_of:
+          - planosol_srts: {}
+      notes: "An abrupt textural change between E and Bt."
+    - code: "EL"
+      name: "Preluvosol"
+      name_en: "Preluvosol"
+      page: "p. 84"
+      tests:
+        all_of:
+          - preluvosol_srts: {}
+      notes: "No E."
+    - code: "LV"
+      name: "Luvosol"
+      name_en: "Luvosol"
+      page: "p. 84"
+      tests:
+        default: true
+      notes: "The other Luvisoluri (with an E)."
+  "CAM":
+    - code: "EC"
+      name: "Eutricambosol"
+      name_en: "Eutricambosol"
+      page: "p. 81"
+      tests:
+        all_of:
+          - eutricambosol_srts: {}
+      notes: "Eutric properties at least in the Bv (item 30)."
+    - code: "DC"
+      name: "Districambosol"
+      name_en: "Districambosol"
+      page: "p. 81"
+      tests:
+        default: true
+      notes: "The other Cambisoluri (dystric)."
