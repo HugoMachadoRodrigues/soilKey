@@ -437,7 +437,9 @@ test_that("the new attributes are documented, naming the RP", {
   # (0.9.346 and 0.9.348: 2026-11-03; 0.9.349, 0.9.350 and 0.9.351:
   # 2026-11-04; 0.9.352 confirmed on 2026-11-04, test-v09352)
   # v0.9.496: and the decisions of 2026-12-08 (France)
-  expect_true(all(grepl("\\(Hugo, 2026-(11-0[234]|12-08)\\)\\.?\"?$", vapply(rd, `[[`, "", "reading"))))
+  # v0.9.499 (Hugo, 2026-12-09, item 10): and those of 2026-12-09 (an Ae
+  # with no clay in the contrast index)
+  expect_true(all(grepl("\\(Hugo, 2026-(11-0[234]|12-0[89])\\)\\.?\"?$", vapply(rd, `[[`, "", "reading"))))
 })
 
 test_that("the fixes of the review (D1-D7 and the technical points)", {

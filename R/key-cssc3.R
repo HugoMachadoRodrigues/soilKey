@@ -152,7 +152,9 @@ classify_cssc3 <- function(pedon, rules = NULL,
   traces <- res$trace[intersect(names(.CSSC_LEVEL_LABEL), names(res$trace))]
   assigned <- as.list(stats::setNames(lv$code, lv$level))
   und <- .usda_undecided_by_level(traces, assigned)
-  res$ambiguities <- und$ambiguities
+  # v0.9.499 (Hugo, 2026-12-09, item 8): the engine's entry for a level that
+  # stops with no class and nothing undecided is kept
+  res$ambiguities <- c(und$ambiguities, .hier_stop_ambiguities(res))
   grade <- res$evidence_grade
   w <- res$warnings
   # the engine's own sentence counts the classes of a level where none was

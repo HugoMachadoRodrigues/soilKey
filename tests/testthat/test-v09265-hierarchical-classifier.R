@@ -45,7 +45,9 @@ test_that("a class is assigned only when its tests pass", {
   expect_identical(r$levels$code, "B")
   expect_identical(r$name, "Class B")
   expect_named(r$trace, c("orders", "suborders"))
-  expect_length(r$provisional_because, 0L)
+  # v0.9.499 (Hugo, 2026-12-09, item 8): the stop is recorded (up to 0.9.498
+  # provisional_because was empty)
+  expect_identical(r$provisional_because, "suborders:none")
 
   # nothing passes at the top: not classified, with a warning
   rules$orders <- .toy(.taxon("A", .F), .taxon("B", .F))
