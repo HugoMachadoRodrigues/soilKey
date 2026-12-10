@@ -1,0 +1,10 @@
+# The type of the luvisolic soils (p. 62).
+types:
+  "P":
+    - code: "PP"
+      name: "Gleby płowe"
+      name_en: "Lessive soils"
+      page: "p. 62"
+      tests:
+        default: true
+      notes: "All soils of the order."
