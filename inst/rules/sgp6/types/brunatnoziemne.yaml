@@ -1,0 +1,42 @@
+# The types of the brown soils (pp. 65-67).
+types:
+  "B":
+    - code: "BH"
+      name: "Gleby ochrowe"
+      name_en: "Ochre soils"
+      page: "p. 65"
+      tests:
+        all_of:
+          - rubik_type_sgp6: {}
+      notes: "A rubik."
+    - code: "BF"
+      name: "Mady brunatne"
+      name_en: "Brown alluvial soils"
+      page: "p. 65"
+      tests:
+        all_of:
+          - mady_sgp6: {}
+      notes: "On a Holocene river terrace, polder or flat sea or lake coast, with fluvial material in the profile."
+    - code: "BR"
+      name: "Rędziny brunatne"
+      name_en: "Brown rendzinas"
+      page: "p. 66"
+      tests:
+        all_of:
+          - redziny_sgp6: {rock_cm: 40, variant: B}
+      notes: "Carbonate or gypsum rock within 40 cm, or carbonates with 10 % carbonate fragments or concretions in 30-60 cm."
+    - code: "BB"
+      name: "Gleby brunatne"
+      name_en: "Brown soils"
+      page: "p. 66"
+      tests:
+        all_of:
+          - kambik_type_sgp6: {}
+      notes: "A kambik."
+    - code: "BV"
+      name: "Gleby rdzawe"
+      name_en: "Rusty soils"
+      page: "p. 67"
+      tests:
+        default: true
+      notes: "The other soils of the order."

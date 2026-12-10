@@ -579,9 +579,22 @@ attributes:
     section: "Australian system (ASC 3rd ed.)"
     unit: "%"
     description: "Exchangeable sodium percentage as the laboratory reports it, read when exchangeable Na or the CEC is not given; ASC sodic."
-    systems: [asc3, cpcs1967]
+    systems: [asc3, cpcs1967, sgp6]
     min: 0
     max: 100
+  - name: ph_saturation_extract
+    section: "Polish system (SGP6)"
+    unit: "pH"
+    description: "pH of the saturation extract (pHe). Polish SGP6 (sgp6): salinity (zasolenie) and salinity with sodicity ask for pHe below 8.5, sodicity (sodyfikacja) for 8.5 or more (pp. 51-52). Not recorded: those properties are undecided."
+    systems: [sgp6]
+    min: 0
+    max: 14
+  - name: sar
+    section: "Polish system (SGP6)"
+    unit: "-"
+    description: "Sodium adsorption ratio of the saturation extract (SARe). Polish SGP6 (sgp6): sodicity is SARe 13 or more (or ESP 15 % or more, pp. 51-52). Not recorded: esp_pct is read."
+    systems: [sgp6]
+    min: 0
   - name: soil_water_status
     section: "Australian system (ASC 3rd ed.)"
     unit: "-"
