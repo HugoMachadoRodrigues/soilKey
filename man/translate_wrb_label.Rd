@@ -31,6 +31,7 @@ A data frame, one row per label: \code{label}, \code{edition},
   its lists hold; a provisional name, since 2022 qualifiers that need data
   are not added), \code{qualifiers_2022} (the default reading of each old
   qualifier, "-" for none), \code{ambiguous}, \code{inferred},
+  \code{inferred_from_isis},
   \code{unresolved}, \code{notes}; with \code{pedon} also
   \code{soilkey_rsg} and \code{compatible} (\code{"compatible"}, the 2022
   group of the profile is among the candidates; \code{"not compatible"};
@@ -63,16 +64,24 @@ qualifier of that edition, otherwise the label is ambiguous and the
 candidates are named. A name of another edition is read in the nearest
 edition that has it, with a note.
 
-The full old name resolves a group that splits where it can: a Stagnic
-Albeluvisol points to the Stagnosols, an Umbric one to the Umbrisols, a
-Technolithic Leptosol of 2015 to the Technosols (\code{resolvers.csv}).
-Without such a qualifier the default is the target the texts indicate (the
-Retisols for the Albeluvisols).
+The full old name resolves a group that splits where it can: an Abruptic
+Stagnic Albeluvisol points to the Planosols, an Umbric one to the
+Umbrisols, a Technolithic Leptosol of 2015 to the Technosols
+(\code{resolvers.csv}). A resolver changes only the default: the other
+candidates, the old group among them, stay listed. Without such a qualifier
+the default is the target the texts indicate (the Retisols for the
+Albeluvisols, Stagnic ones included: ISRIC named all three Stagnic
+Albeluvisols of ISIS Retisols in 2022).
 
 Flags: \code{ambiguous}, the group has more than one 2022 candidate (which
 one needs the profile data); \code{inferred}, the default rests on a
 target the texts do not state (inferred from the order of the keys and
-their exclusion lists); \code{unresolved}, the group could not be read, or
+their exclusion lists); \code{inferred_from_isis}, the default rests on
+a 2015-2022 row added after a check against ISIS profiles that ISRIC named
+in an older edition and in 2022 (the Plinthosols that take a plinthic,
+pisoplinthic or petroplinthic horizon of any group keyed after them; the
+Ferralsols that become argic groups), so not an independent result;
+\code{unresolved}, the group could not be read, or
 a qualifier has no 2022 reading (a qualifier dropped without equivalent,
 such as Hyperochric or Solodic, a name printed without a definition, or the
 1998 Dystric and Eutric, which need the base saturation by depth). Since
@@ -80,7 +89,7 @@ v0.9.501 (decisions of 2026-12-09).
 }
 \examples{
 translate_wrb_label("Haplic Albeluvisol (Ferric)", from = "2006")
-translate_wrb_label("Stagnic Albeluvisol", from = "2006")[, c("rsg_default", "resolved_by")]
+translate_wrb_label("Abruptic Stagnic Albeluvisol", from = "2006")[, c("rsg_default", "resolved_by")]
 x <- translate_wrb_label(c("Calcari-Gleyic Luvisols", "Hyperochric Calcisol", "AB"),
                          from = c("1998", "2006", "2007"))
 x[, c("label", "rsg_default", "n_candidates", "ambiguous", "unresolved")]

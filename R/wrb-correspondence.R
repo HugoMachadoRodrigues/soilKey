@@ -29,7 +29,7 @@
     x <- utils::read.csv(file.path(dir, f), stringsAsFactors = FALSE,
                          colClasses = "character", na.strings = character(0))
     for (k in intersect(names(x), c("is_default", "ambiguous", "inferred",
-                                     "unresolved", "unique")))
+                                     "inferred_from_isis", "unresolved", "unique")))
       x[[k]] <- x[[k]] == "TRUE"
     x
   }
@@ -317,7 +317,7 @@
               name_default = NA_character_,
               qualifiers_2022 = if (is.null(qdef)) "" else
                 paste(ifelse(nzchar(qdef$to_name), qdef$to_name, "-"), collapse = "; "),
-              ambiguous = FALSE, inferred = FALSE,
+              ambiguous = FALSE, inferred = FALSE, inferred_from_isis = FALSE,
               unresolved = is.na(p$rsg) || any(qdef$unresolved %in% TRUE),
               details = list(rsg = NULL, qualifiers = qd))
   if (!is.null(qd)) {
@@ -361,11 +361,16 @@
   out$n_candidates <- nrow(rr)
   out$ambiguous <- nrow(rr) > 1L
   out$inferred <- isTRUE(rr$inferred[rr$is_default][1])
+  # v0.9.501 (Hugo, 2026-12-09, corr follow-up 3): rows added after the ISIS
+  # check are flagged apart from those inferred from the texts
+  out$inferred_from_isis <- isTRUE(rr$inferred_from_isis[rr$is_default][1])
   if (out$ambiguous)
     notes <- c(notes, sprintf("%s (WRB %s) has %d WRB 2022 candidates; which one needs the data",
                               p$rsg, p$rsg_edition, nrow(rr)))
   if (out$inferred)
     notes <- c(notes, sprintf("the default %s rests on a target inferred from the keys", def))
+  if (out$inferred_from_isis)
+    notes <- c(notes, sprintf("the default %s rests on a row added after the ISIS check of 2026-12-09 (inferred_from_isis)", def))
   dc <- rr$to_code[rr$is_default][1]
   q22 <- if (is.null(qdef)) character(0) else qdef$to_name
   nm <- .wrbc_name_2022(def, dc, q22)
@@ -377,7 +382,8 @@
     notes <- c(notes, sprintf("not in the WRB 2022 lists of the %s: %s", def,
                               paste(nm$dropped, collapse = ", ")))
   out$details$rsg <- rr[, c("from_edition", "from_name", "from_code", "to_name", "to_code",
-                            "is_default", "inferred", "path", "conditions", "changed_criteria",
+                            "is_default", "inferred", "inferred_from_isis", "path", "conditions",
+                            "changed_criteria",
                             "pages")]
   out$notes <- paste(unique(notes), collapse = "; ")
   out
@@ -407,16 +413,24 @@
 #' candidates are named. A name of another edition is read in the nearest
 #' edition that has it, with a note.
 #'
-#' The full old name resolves a group that splits where it can: a Stagnic
-#' Albeluvisol points to the Stagnosols, an Umbric one to the Umbrisols, a
-#' Technolithic Leptosol of 2015 to the Technosols (\code{resolvers.csv}).
-#' Without such a qualifier the default is the target the texts indicate (the
-#' Retisols for the Albeluvisols).
+#' The full old name resolves a group that splits where it can: an Abruptic
+#' Stagnic Albeluvisol points to the Planosols, an Umbric one to the
+#' Umbrisols, a Technolithic Leptosol of 2015 to the Technosols
+#' (\code{resolvers.csv}). A resolver changes only the default: the other
+#' candidates, the old group among them, stay listed. Without such a qualifier
+#' the default is the target the texts indicate (the Retisols for the
+#' Albeluvisols, Stagnic ones included: ISRIC named all three Stagnic
+#' Albeluvisols of ISIS Retisols in 2022).
 #'
 #' Flags: \code{ambiguous}, the group has more than one 2022 candidate (which
 #' one needs the profile data); \code{inferred}, the default rests on a
 #' target the texts do not state (inferred from the order of the keys and
-#' their exclusion lists); \code{unresolved}, the group could not be read, or
+#' their exclusion lists); \code{inferred_from_isis}, the default rests on
+#' a 2015-2022 row added after a check against ISIS profiles that ISRIC named
+#' in an older edition and in 2022 (the Plinthosols that take a plinthic,
+#' pisoplinthic or petroplinthic horizon of any group keyed after them; the
+#' Ferralsols that become argic groups), so not an independent result;
+#' \code{unresolved}, the group could not be read, or
 #' a qualifier has no 2022 reading (a qualifier dropped without equivalent,
 #' such as Hyperochric or Solodic, a name printed without a definition, or the
 #' 1998 Dystric and Eutric, which need the base saturation by depth). Since
@@ -438,6 +452,7 @@
 #'   its lists hold; a provisional name, since 2022 qualifiers that need data
 #'   are not added), \code{qualifiers_2022} (the default reading of each old
 #'   qualifier, "-" for none), \code{ambiguous}, \code{inferred},
+#'   \code{inferred_from_isis},
 #'   \code{unresolved}, \code{notes}; with \code{pedon} also
 #'   \code{soilkey_rsg} and \code{compatible} (\code{"compatible"}, the 2022
 #'   group of the profile is among the candidates; \code{"not compatible"};
@@ -449,7 +464,7 @@
 #'   \code{system.file("extdata", "wrb_correspondence", "README.md", package = "soilKey")}.
 #' @examples
 #' translate_wrb_label("Haplic Albeluvisol (Ferric)", from = "2006")
-#' translate_wrb_label("Stagnic Albeluvisol", from = "2006")[, c("rsg_default", "resolved_by")]
+#' translate_wrb_label("Abruptic Stagnic Albeluvisol", from = "2006")[, c("rsg_default", "resolved_by")]
 #' x <- translate_wrb_label(c("Calcari-Gleyic Luvisols", "Hyperochric Calcisol", "AB"),
 #'                          from = c("1998", "2006", "2007"))
 #' x[, c("label", "rsg_default", "n_candidates", "ambiguous", "unresolved")]
@@ -488,7 +503,7 @@ translate_wrb_label <- function(label, from = c("1998", "2006", "2007", "2014", 
   res <- one[match(key, uk)]
   cols <- c("label", "edition", "rsg_read", "rsg_default", "rsg_candidates", "n_candidates",
             "resolved_by", "name_default", "qualifiers_2022", "ambiguous", "inferred",
-            "unresolved", "notes")
+            "inferred_from_isis", "unresolved", "notes")
   df <- as.data.frame(lapply(stats::setNames(cols, cols), function(k)
     unlist(lapply(res, function(r) r[[k]] %||% NA))), stringsAsFactors = FALSE)
   df$n_candidates <- as.integer(df$n_candidates)
@@ -505,4 +520,15 @@ translate_wrb_label <- function(label, from = c("1998", "2006", "2007", "2014", 
   }
   attr(df, "details") <- lapply(res, function(r) r$details)
   df
+}
+
+# v0.9.501 (Hugo, 2026-12-09, corr follow-up 4): the default WRB 2022 target
+# of a group code of an older edition (AB -> RT), for readers of legacy maps
+# and tables. A code the table does not know is returned as NA.
+.wrbc_default_target <- function(code, edition = "2006", what = c("code", "name")) {
+  what <- match.arg(what)
+  t <- .wrbc_tables()
+  r <- t$rsg[t$rsg$from_edition == .wrbc_edition(edition) & t$rsg$is_default, , drop = FALSE]
+  v <- if (what == "code") r$to_code else r$to_name
+  unname(stats::setNames(v, r$from_code)[toupper(trimws(as.character(code)))])
 }

@@ -154,8 +154,11 @@ test_that(".WRB_LV1_NAME_BY_CODE covers the 30 active WRB 2022 RSGs", {
   expect_true("FR" %in% names(m))
   expect_equal(unname(m["FL"]), "Fluvisols")
   expect_equal(unname(m["FR"]), "Ferralsols")
-  # Legacy AB (Albeluvisols) -> NA
+  # Legacy AB (Albeluvisols) has no 2022 name in the table; v0.9.501 (corr
+  # follow-up 4): benchmark_lucas_2018() reads it through the WRB 1998
+  # correspondence table instead
   expect_true(is.na(unname(m["AB"])))
+  expect_identical(soilKey:::.wrbc_default_target("AB", "1998", what = "name"), "Retisols")
 })
 
 

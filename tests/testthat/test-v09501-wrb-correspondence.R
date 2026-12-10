@@ -51,10 +51,12 @@ test_that("v0.9.501 item 2: the full name resolves a split", {
                              "Abruptic Stagnic Albeluvisol", "Technolithic Leptosol (Calcaric)",
                              "Plinthic Cambisol (Eutric)"),
                            from = c("2006", "2007", "2006", "2015", "2015"))
-  expect_identical(x$rsg_default, c("Stagnosols", "Umbrisols", "Planosols", "Technosols",
+  # corr follow-up 1: Stagnic alone does not resolve the Albeluvisols
+  expect_identical(x$rsg_default, c("Retisols", "Umbrisols", "Planosols", "Technosols",
                                     "Plinthosols"))
-  expect_identical(x$resolved_by, c("Stagnic", "Umbric", "Abruptic+Stagnic", "Technolithic",
+  expect_identical(x$resolved_by, c(NA, "Umbric", "Abruptic+Stagnic", "Technolithic",
                                     "Plinthic"))
+  expect_true("Stagnosols" %in% strsplit(x$rsg_candidates[1], "; ")[[1]])
   # without the qualifier the default stays
   expect_identical(translate_wrb_label("Leptosol", from = "2015")$rsg_default, "Leptosols")
 })
@@ -189,4 +191,30 @@ test_that("v0.9.501 item 5: AfSP edition note and benchmark split", {
   b <- benchmark_afsp(list(p), verbose = FALSE)
   expect_identical(b$edition, "2006")
   expect_identical(b$disagreement, "agree")
+})
+
+test_that("v0.9.501 follow-ups 2 and 3: resolvers keep the old group; rows from ISIS flagged", {
+  x <- translate_wrb_label(c("Cutanic Pisoplinthic Alisol (Profondic, Chromic)",
+                             "Pisoplinthic Ferralsol (Xanthic)"), from = "2006")
+  expect_identical(x$rsg_default, c("Plinthosols", "Plinthosols"))
+  expect_true("Alisols" %in% strsplit(x$rsg_candidates[1], "; ")[[1]])
+  expect_true("Ferralsols" %in% strsplit(x$rsg_candidates[2], "; ")[[1]])
+  expect_identical(x$inferred_from_isis, c(TRUE, TRUE))
+  expect_false(any(x$inferred))
+  s <- .corr_tab("steps_rsg.csv")
+  fi <- s[s$flag == "inferred_from_isis", ]
+  expect_equal(nrow(fi), 21L)
+  expect_true(all(fi$step == "2015-2022" & fi$inferred_from_isis == "TRUE" & fi$inferred == "FALSE"))
+  # the Cambisols row is stated by the text, not added from ISIS
+  cm <- s[s$step == "2015-2022" & s$from_name == "Cambisols" & s$to_name == "Plinthosols", ]
+  expect_identical(cm$inferred_from_isis, "FALSE")
+})
+
+test_that("v0.9.501 follow-up 4: SoilGrids and LUCAS read AB through the table", {
+  lut <- soilgrids_wrb_lut()
+  expect_identical(unname(lut["1"]), "RT")
+  expect_identical(unname(lut[c("0", "22", "29")]), c("AC", "PT", "VR"))
+  expect_identical(unname(soilKey:::.soilgrids_wrb_name_codes()["albeluvisols"]), "RT")
+  expect_identical(soilKey:::.wrbc_default_target(c("AB", "LV", "XX"), "1998", "name"),
+                   c("Retisols", "Luvisols", NA))
 })

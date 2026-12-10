@@ -324,9 +324,10 @@ def clean(work):
         nr = dict(tpl, from_name=frm, from_code=code, from_page=own["from_page"],
                   condition="plinthic, pisoplinthic or petroplinthic horizon starting > 50 and <= 100 cm "
                             "(a plinthic one without a stagnic layer above it) -> Plinthosols",
-                  note="Inferred from the widened 2022 Plinthosol test (Plinthosols row). Added after the "
-                       "ISIS measurement of 2026-12-09: 2006 Pisoplinthic and Plinthic Acrisols named "
-                       "Plinthosols in ISRIC's 2022 labels.")
+                  note="Read from the widened 2022 Plinthosol test (Plinthosols row), not stated by the "
+                       "text. Added after the ISIS measurement of 2026-12-09: 2006 Pisoplinthic and "
+                       "Plinthic Acrisols named Plinthosols in ISRIC's 2022 labels.",
+                  flag="inferred_from_isis")
         r22.insert(pos, nr)
         pos += 1
     L("rsg 2015-2022", "rows <group> -> Plinthosols added for 17 groups keyed after the Plinthosols "
@@ -343,11 +344,20 @@ def clean(work):
                                        "horizon that met the 2015 exception only through geric properties "
                                        f"(ECEC 1.5 cmolc/kg clay or less) and has delta pH below 0 -> {tn} "
                                        f"({cond})",
-                             note="Inferred: the 2022 argic exception uses delta pH >= 0 instead of geric "
-                                  "properties (Ferralsols row). Added after the ISIS measurement of "
-                                  "2026-12-09: 1998 and 2006 Ferralsols named Acrisols by ISRIC in 2022."))
+                             note="Not stated by the text: the 2022 argic exception uses delta pH >= 0 "
+                                  "instead of geric properties (Ferralsols row). Added after the ISIS "
+                                  "measurement of 2026-12-09: 1998 and 2006 Ferralsols named Acrisols by "
+                                  "ISRIC in 2022.",
+                             flag="inferred_from_isis"))
         pos += 1
     L("rsg 2015-2022", "rows Ferralsols -> Acrisols/Lixisols/Alisols/Luvisols added (ISIS measurement, item 8)")
+
+    # ---- follow-up 1 (Hugo, 2026-12-09): Stagnic Albeluvisols -------------------
+    st = find(tables[("rsg", "2007", "2014")], "Albeluvisols", "Stagnosols")[0]
+    add_note(st, "Stagnic in a 2006/2007 name does not decide this split: the default stays Retisols "
+                 "(Hugo, 2026-12-09; ISIS: ISRIC named all 3 Stagnic Albeluvisols Retisols in 2022). "
+                 "The DECISOES item 2 example is withdrawn.")
+    L("rsg 2007-2014", "Albeluvisols -> Stagnosols: Stagnic no longer resolves the split (follow-up 1)")
 
     # ---- item 4: Ombric and Rheic of 1998 ----------------------------------
     for nm in ("Ombric", "Rheic"):
@@ -404,10 +414,13 @@ def clean(work):
             txt = (r["note"] + " " + r["condition"]).lower()
             r["inferred"] = "TRUE" if (r["relation"] not in IDENTITY + ("new",)
                                        and "inferred" in txt) else "FALSE"
+            # v0.9.501 (Hugo, 2026-12-09, corr follow-up 3): rows added after the
+            # ISIS check are told apart from targets inferred from the texts
+            r["inferred_from_isis"] = "TRUE" if r.get("flag") == "inferred_from_isis" else "FALSE"
 
     for (kind, a, b), rows in tables.items():
         ascii_check(rows, f"{kind}_{a}_{b}")
-        write(os.path.join(work, f"{kind}_{a}_{b}.csv"), rows, COLS + ["inferred", "flag"])
+        write(os.path.join(work, f"{kind}_{a}_{b}.csv"), rows, COLS + ["inferred", "inferred_from_isis", "flag"])
     with open(os.path.join(work, "CLEANING_LOG.txt"), "w") as f:
         f.write(f"Cleaning of the step tables, {DECISIONS} (DECISOES.md items 2-6).\n")
         f.write(f"Item 6 changes: {n6}\n")
@@ -532,7 +545,7 @@ def compose(tables, kind, ed, name):
             if ex is None:
                 r = {"from_name": cur, "to_name": "", "relation": "unresolved", "condition": "",
                      "from_page": "", "to_page": "", "note": f"{cur} not found in the {a} list",
-                     "inferred": "FALSE", "flag": "not_found"}
+                     "inferred": "FALSE", "inferred_from_isis": "FALSE", "flag": "not_found"}
                 new.append(("", rows + [(a, b, r)], isdef))
                 continue
             for (tn, r, d) in ex:
@@ -547,6 +560,7 @@ def summarise(ed, name, code, paths, kind):
         rels = [r["relation"] for (_, _, r) in rows]
         nonid = sum(1 for x in rels if x not in IDENTITY)
         inferred = any(r.get("inferred") == "TRUE" for (_, _, r) in rows)
+        from_isis = any(r.get("inferred_from_isis") == "TRUE" for (_, _, r) in rows)
         flags = sorted(set(r.get("flag", "") for (_, _, r) in rows if r.get("flag")))
         unresolved = (tn == "" or any(r["relation"] == "unresolved" for (_, _, r) in rows)
                       or "unresolved_without_data" in flags)
@@ -559,12 +573,13 @@ def summarise(ed, name, code, paths, kind):
                 changed.append(f"{a}>{b}")
         pages = [f"{rows[0][0]} p{rows[0][2].get('from_page') or '?'}"] + \
                 [f"{b} p{r.get('to_page') or '-'}" for (a, b, r) in rows]
-        rank = (0 if isdef else 1, 1 if inferred else 0, nonid)
+        rank = (0 if isdef else 1, 1 if (inferred or from_isis) else 0, nonid)
         rec = dict(from_edition=ed, from_name=name, from_code=code, to_name=tn,
                    to_code=next((r.get("to_code", "") for (_, _, r) in rows[::-1]), ""),
                    is_default="TRUE" if isdef else "FALSE",
                    path=">".join(REL_LETTER.get(x, "?") for x in rels),
                    inferred="TRUE" if inferred else "FALSE",
+                   inferred_from_isis="TRUE" if from_isis else "FALSE",
                    unresolved="TRUE" if unresolved else "FALSE",
                    flags=";".join(flags),
                    conditions=" | ".join(conds),
@@ -590,7 +605,7 @@ def summarise(ed, name, code, paths, kind):
 
 
 DIRECT_COLS = ["from_edition", "from_name", "from_code", "to_name", "to_code", "is_default",
-               "n_candidates", "ambiguous", "inferred", "unresolved", "flags", "path",
+               "n_candidates", "ambiguous", "inferred", "inferred_from_isis", "unresolved", "flags", "path",
                "conditions", "changed_criteria", "pages", "n_paths"]
 
 
@@ -623,9 +638,9 @@ RESOLVERS = [
      "1998 Stagnic = stagnic properties within 50 cm; the 2006 Stagnosols take the former Epistagnic "
      "subunits (2006 p15); rsg_1998_2006 rows to Stagnosols"),
     ("1998", "PH AL AC LV LX UM CM RG", "Epistagnic", "ST", "as Stagnic"),
-    ("1998 2006 2007", "AB", "Stagnic", "ST",
-     "Stagnic Albeluvisol -> Stagnosols (DECISOES item 2, Hugo's example); rsg_2007_2014 split row"),
-    ("1998 2006 2007", "AB", "Epistagnic", "ST", "as Stagnic"),
+    # v0.9.501 (Hugo, 2026-12-09, corr follow-up 1): no Stagnic resolver for the
+    # Albeluvisols. ISIS: ISRIC named all 3 Stagnic Albeluvisols Retisols in
+    # 2022, so the default stays Retisols and Stagnosols stay a candidate.
     ("1998 2006 2007", "AB", "Abruptic+Stagnic", "PL",
      "abrupt textural change and stagnic properties: the 2014 Planosol test (rsg_2007_2014 split row); "
      "Planosols key before Stagnosols"),
@@ -647,7 +662,8 @@ RESOLVERS = [
     ("1998 2006 2007 2014 2015", "NT FR PL ST CH KS PH UM DU GY CL AB RT AC LX AL LV CM AR FL RG",
      "Plinthic", "PT",
      "plinthic horizon starting within 100 cm: the 2022 Plinthosols take any such horizon "
-     "(rsg_2015_2022 rows); Plinthosols key before the other candidates"),
+     "(rsg_2015_2022 rows, inferred_from_isis for all groups but the Cambisols); Plinthosols key "
+     "before the other candidates, and the old group stays a candidate"),
     ("1998 2006 2007 2014 2015", "NT FR PL ST CH KS PH UM DU GY CL AB RT AC LX AL LV CM AR FL RG",
      "Pisoplinthic", "PT", "as Plinthic"),
     ("1998 2006 2007 2014 2015", "NT FR PL ST CH KS PH UM DU GY CL AB RT AC LX AL LV CM AR FL RG",
@@ -703,7 +719,7 @@ def main():
     os.makedirs(outdir, exist_ok=True)
     tables, log = clean(work)
     rsg, qual = build_direct(tables)
-    steps_cols = ["step"] + COLS + ["inferred", "flag"]
+    steps_cols = ["step"] + COLS + ["inferred", "inferred_from_isis", "flag"]
     for kind, fn in (("rsg", "steps_rsg.csv"), ("qual", "steps_qualifier.csv")):
         rows = []
         for (k, a, b), rr in tables.items():

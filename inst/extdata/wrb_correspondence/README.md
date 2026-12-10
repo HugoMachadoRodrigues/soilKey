@@ -46,8 +46,12 @@ decision sheet accepted) and applied when the tables were built
    (`codes.csv`).
 2. A class that splits keeps every target with its condition and a default
    (the target the text indicates; Retisols for Albeluvisols). The full old
-   name resolves a split where it can (`resolvers.csv`: a Stagnic Albeluvisol
-   points to Stagnosols).
+   name resolves a split where it can (`resolvers.csv`: an Abruptic Stagnic
+   Albeluvisol points to Planosols). A resolver changes only the default; the
+   other candidates, the old group among them, stay listed. Stagnic alone
+   does not resolve the Albeluvisols: the default stays Retisols and
+   Stagnosols stay a candidate (Hugo, 2026-12-09; ISRIC named all 3 Stagnic
+   Albeluvisols of ISIS Retisols in 2022).
 3. No invented equivalents: Hyperochric, Hyperferric, Solodic (not Columnic)
    and Ecotoxic have no 2022 name; 1998 Dystric and Eutric (some part of
    20-100 cm) against 2006 (the major part) are not resolved without data.
@@ -70,8 +74,13 @@ decision sheet accepted) and applied when the tables were built
    take any plinthic, pisoplinthic or petroplinthic horizon starting
    <= 100 cm), and Ferralsols may become Acrisols, Lixisols, Alisols or
    Luvisols (the argic exception now tests delta pH instead of geric
-   properties). Both are marked `inferred`, and the Plinthic, Pisoplinthic
-   and Petroplinthic resolvers rest on them.
+   properties). These rows are flagged `inferred_from_isis`, apart from
+   `inferred` (from the texts), and the Plinthic, Pisoplinthic and
+   Petroplinthic resolvers of the groups other than the Cambisols rest on
+   them. Because they were added after the check, the independent result of
+   the check is the one before them: ISRIC's 2022 group among the candidates
+   for 741 of 756 older labels (98.0 %); after them 754 (99.7 %), an
+   in-sample figure.
 
 ## Files
 
@@ -81,7 +90,8 @@ step between consecutive editions (`step` = `1998-2006`, `2006-2007`,
 `to_name`, `to_code`, `relation`, `condition` (what decides the target, for
 splits and moved parts), `from_page`, `to_page`, `note` (paraphrase),
 `inferred` (the target comes from comparing the keys, not from a stated
-change), `flag` (`misprint_read`, `undefined_name`, `meaning_read_as_2006`,
+change), `inferred_from_isis` (a row added after the ISIS check, item 8),
+`flag` (`inferred_from_isis`, `misprint_read`, `undefined_name`, `meaning_read_as_2006`,
 `unresolved_without_data`, `no_equivalent`).
 
 `relation`: `same` (same name, criteria materially unchanged),
@@ -97,7 +107,9 @@ translation to WRB 2022 for each source edition (1998, 2006, 2007, 2014,
 `from_name`, `from_code` (`from_codes` lists every code the edition gives
 the qualifier), `kind` (qualifier or specifier), `to_name` (empty: no 2022
 name), `to_code`, `is_default`, `n_candidates`, `ambiguous` (more than one
-candidate), `inferred` (a step of the path is inferred), `unresolved` (no
+candidate), `inferred` (a step of the path is inferred from the texts),
+`inferred_from_isis` (a step of the path is a row added after the ISIS
+check), `unresolved` (no
 2022 name, an undefined old name, or a step that needs data), `flags`,
 `path` (one letter per step: S same, C same name with changed criteria, R
 renamed, X split, M merged, P moved part, D removed, U unresolved),

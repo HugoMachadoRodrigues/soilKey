@@ -11,7 +11,9 @@ The ESDB \code{WRBLV1.tif} raster encodes RSGs as 2-letter codes
 (e.g. \code{"FL"} for Fluvisols). \code{\link{classify_wrb2022}}
 returns the English plural name (e.g. \code{"Fluvisols"}). This
 table maps between the two. Codes follow IUSS Working Group WRB
-(2022); the legacy \code{"AB"} (Albeluvisols, WRB 2006) is mapped
-to \code{NA} as it does not exist in WRB 2022.
+(2022); the legacy \code{"AB"} (Albeluvisols) has no 2022 name here.
+Since v0.9.501 \code{benchmark_lucas_2018()} reads AB, and any code the
+table lacks, through the WRB 1998 correspondence table (the ESDB names
+follow WRB 1998): AB is read as its default target, the Retisols.
 }
 \keyword{internal}
