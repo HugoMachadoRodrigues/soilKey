@@ -57,7 +57,8 @@ Sub-tests called:
         under \code{engine = "aqp"}) cmol_c/kg clay. Until v0.9.212 a
         value equal to the limit passed; WRB 2022 Ch 3.1.10 criterion 3
         is "< 16 cmolc kg-1 clay".
-  \item \code{test_ferralic_thickness} -- thickness >= 30 cm.
+  \item \code{test_ferralic_thickness} -- thickness >= 30 cm (of the
+        horizon since v0.9.310).
 }
 
 v0.3.1 alignment with WRB 2022 Ch 3.1.10 (p. 44): the older
@@ -72,10 +73,21 @@ are unambiguously Latossolos by every other criterion. The
 redefining the WRB threshold itself; users targeting strict
 WRB 2022 fidelity should keep \code{engine = "soilkey"}.
 
-The weatherable-mineral test (<= 10\% by volume),
-water-dispersible-clay test, and stratification / rock-structure
-exclusions remain deferred (they need mineralogical data outside
-the canonical horizon schema) and are refinements rather than gates.
+v0.9.499 (Hugo, 2026-12-09): the other criteria of WRB 2022 Ch 3.1.10
+(p. 44) are read in each layer: \eqn{\ge} 8\% clay (criterion 1; a
+measurement, undecided when not recorded unless the field texture class is
+a clay-rich one); < 80\% coarse fragments (criterion 2; a field
+observation, absent when not recorded); < 10\% weatherable minerals in the
+0.05-0.2 mm fraction (criterion 4; \code{weatherable_minerals_pct}, which
+hardly any data set records: not recorded is read as met, as the USDA oxic
+horizon reads it, and the notes say so); no andic or vitric properties
+(criterion 5; a layer that \code{\link{andic_properties}} or the vitric
+test finds so is not ferralic, an undecided one is not excluded). The
+thickness is that of the run of adjoining layers that meet them all.
+Water-dispersible clay is not a criterion of the ferralic horizon: the
+Ferralsols key reads it (Ch 4, p. 110, in \code{\link{ferralsol}}), and
+the horizon normally has < 10\% of it (additional information). Rock
+structure is not a criterion of the WRB 2022 ferralic horizon at all.
 }
 \references{
 IUSS Working Group WRB (2022). \emph{World Reference Base

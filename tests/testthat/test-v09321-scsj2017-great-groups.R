@@ -55,7 +55,10 @@ test_that("the kuroboku feature: coefficient first, then substitutes, then the f
   expect_false(kb(phosphate_absorption_coef = 1400, phosphate_retention_pct = 95))
   expect_true(kb(phosphate_retention_pct = 90))
   expect_true(kb(phosphate_retention_pct = 60, al_ox_pct = 2.0, fe_ox_pct = 0.4))
-  expect_false(kb(phosphate_retention_pct = 60))
+  # v0.9.499 (item 10): one failing substitute with the other not measured
+  # is undecided; both measured and failing is not the feature
+  expect_true(is.na(kb(phosphate_retention_pct = 60)))
+  expect_false(kb(phosphate_retention_pct = 60, al_ox_pct = 1.0, fe_ox_pct = 0.4))
   expect_true(kb(active_al_test = "2+"))
   expect_false(kb(active_al_test = "+-"))
   expect_true(is.na(kb(active_al_test = "+")))

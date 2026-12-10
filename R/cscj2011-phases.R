@@ -136,7 +136,9 @@
   rules$great_groups <- Filter(function(t) !identical(t$code, "A"), rules$great_groups)
   rules$subgroups <- NULL; rules$series_groups <- NULL
   r <- classify_hierarchical("cscj2011", .cscj_marked(p), rules = rules, on_missing = "silent")
-  if (length(r$provisional_because) || nrow(r$levels) < 2L) return(c(NA_character_, NA_character_))
+  # v0.9.499 (Hugo, 2026-12-09, item 8 follow-up): a level that stops
+  # ("<level>:none") is decided
+  if (length(.hier_undecided(r$provisional_because)) || nrow(r$levels) < 2L) return(c(NA_character_, NA_character_))
   c(r$levels$name[2L], r$levels$name_native[2L])
 }
 

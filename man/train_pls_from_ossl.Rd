@@ -31,7 +31,11 @@ to 20.}
 
 \item{validation}{One of \code{"CV"} (default, k-fold),
 \code{"LOO"} (leave-one-out, slow), \code{"none"} (uses
-\code{ncomp_max} components without selection).}
+\code{ncomp_max} components without selection). The
+cross-validated RMSE at the chosen number of components is the
+width of the prediction interval (see
+\code{\link{predict.soilKey_pls_model}}); with \code{"none"}
+there is none, and the predictions have no interval.}
 
 \item{segments}{Number of CV segments when
 \code{validation = "CV"}. Default 10.}
@@ -50,8 +54,15 @@ summary on completion.}
 \value{
 A named list of \code{soilKey_pls_model} objects, one per
         successfully trained property. Carries
-        \code{trained_at}, \code{soilKey_version} and
-        \code{preprocess} attributes for provenance.
+        \code{trained_at}, \code{soilKey_version},
+        \code{preprocess} and \code{library_source} attributes for
+        provenance. \code{library_source} (also stored in each model)
+        names the training library, from its \code{metadata}: e.g.
+        \code{"OSSL v1.2 south_america"} for a
+        \code{\link{download_ossl_subset}} library, the
+        \code{source_label} of \code{\link{read_spectral_library}},
+        or \code{"user library"}; \code{\link{fill_from_spectra}}
+        writes it in the provenance note of each predicted value.
 }
 \description{
 Iterates over \code{properties} and fits one PLSR model per target
