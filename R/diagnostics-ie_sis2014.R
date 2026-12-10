@@ -157,6 +157,12 @@
   x$redox <- as.numeric(g("redoximorphic_features_pct"))
   x$mottles_present <- as.logical(g("mottles_present"))
   x$mottle_colors <- as.character(g("mottle_colors"))
+  # contrast of the mottles: recorded, else the word in the mottle description
+  x$contrast <- tolower(trimws(as.character(g("mottle_contrast"))))
+  w <- is.na(x$contrast) & !is.na(x$mottle_colors)
+  x$contrast[w] <- ifelse(grepl("prominent", tolower(x$mottle_colors[w])), "prominent",
+                   ifelse(grepl("distinct", tolower(x$mottle_colors[w])), "distinct",
+                   ifelse(grepl("faint", tolower(x$mottle_colors[w])), "faint", NA)))
   x$redox_loc <- tolower(trimws(as.character(g("redox_segregations_location"))))
   x$bleached <- as.logical(g("bleached_ped_coatings"))
   x$childs <- tolower(trimws(as.character(g("childs_test"))))
@@ -180,7 +186,45 @@
 # chroma 1 or less; 10YR or yellower with chroma 2 or less; N, GY, G, BG or B
 # at any chroma; 5YR or redder only with a g in the designation and mottles
 # recorded. The dominant (matrix) moist colour.
-.ie_gley_colour <- function(x, i) {
+.ie_gley_colour <- function(x, i) .ie_or(.ie_gley_hue(x, i), .ie_bg_colour(x, i))
+
+# v0.9.510 (Hugo, 2026-12-09, ie_sis2014 item 9): the colour requirements of
+# the Bg horizon (TR10 p. 23, printed; text p. 22), read as a second way to a
+# gleyed horizon: moist chroma 1 or less; chroma 2 or less with distinct or
+# prominent mottles; value 5 and chroma 3, or value 6 or more and chroma 4 or
+# less, with common or many (5 % or more) prominent mottles; hue 5YR or redder
+# with common or many distinct or prominent mottles. A contrast or an
+# abundance not recorded is read as absent (Hugo's standing rule: a field
+# observation not recorded is absent). The other Bg requirements (peds, clay
+# or CaCO3 against the horizon below) are not asked.
+.ie_bg_colour <- function(x, i) {
+  ch <- x$chr[i]; va <- x$val[i]
+  if (is.na(ch)) return(.ie_tv(NA, "munsell_chroma_moist"))
+  if (ch <= 1) return(.ie_tv(TRUE))
+  con <- x$contrast[i]
+  prom <- !is.na(con) && grepl("prominent", con)
+  dist <- prom || (!is.na(con) && grepl("distinct", con))
+  ab <- x$redox[i]
+  common <- !is.na(ab) && ab >= 5
+  mot <- x$mottles[i]
+  if (isFALSE(mot)) return(.ie_tv(FALSE))
+  if (ch <= 2) {
+    if (dist) return(.ie_tv(TRUE))
+    if (is.na(mot)) return(.ie_tv(NA, c("redoximorphic_features_pct", "mottle_contrast")))
+    return(.ie_tv(FALSE))
+  }
+  pale <- !is.na(va) && ((va == 5 && ch == 3) || (va >= 6 && ch <= 4))
+  hn <- .nzsc_hue_num(toupper(gsub("[[:space:]]", "", x$hue[i])))
+  red <- !is.na(hn) && hn <= 15
+  if (!pale && !red) {
+    if (is.na(va) && ch <= 4) return(.ie_tv(NA, "munsell_value_moist"))
+    return(.ie_tv(FALSE))
+  }
+  if (is.na(mot)) return(.ie_tv(NA, c("redoximorphic_features_pct", "mottle_contrast")))
+  .ie_tv(common && ((pale && prom) || (red && dist)))
+}
+
+.ie_gley_hue <- function(x, i) {
   hue <- toupper(gsub("[[:space:]]", "", x$hue[i]))
   if (is.na(hue) || !nzchar(hue)) return(.ie_tv(NA, "munsell_hue_moist"))
   if (grepl("^N", hue)) return(.ie_tv(TRUE))
@@ -299,11 +343,14 @@
   f$ombrotrophic <- if (!length(ph_rows)) .ie_tv(NA, c("ph_cacl2", "ph_h2o")) else do.call(.ie_and, ph_rows)
 
   # v0.9.510 (Hugo, 2026-12-09, ie_sis2014 item 6): 3. shallow (pp. 35-36): R or Cr, or a layer of 80 % or more
-  # coarse fragments, starting above 30 cm
+  # coarse fragments, starting at or above 30 cm.
+  # v0.9.510 (Hugo, 2026-12-09, ie_sis2014 item 6, revised): 30 cm exactly is
+  # shallow: the contact lies "at or above 30 cm" (p. 35) and the deeper
+  # soils over lithoskeletal material have a depth "> 30 cm" (p. 13)
   contact <- which(x$rock | (!is.na(x$cf) & x$cf >= 80))
   ctop <- if (length(contact)) x$top[contact[1L]] else Inf
   x$contact_top <- ctop
-  if (is.finite(ctop) && ctop < 30) {
+  if (is.finite(ctop) && ctop <= 30) {
     f$shallow <- .ie_tv(TRUE)
   } else {
     up <- which(x$top < 30)
@@ -321,7 +368,11 @@
   calc_row <- function(i) {
     if (!is.na(x$caco3[i])) return(.ie_tv(x$caco3[i] >= 2.0))
     e <- x$eff[i]
-    if (is.na(e) || !nzchar(e)) return(.ie_tv(NA, c("caco3_pct", "effervescence_class")))
+    # v0.9.510 (Hugo, 2026-12-09, ie_sis2014 item 21, revised): no CaCO3 and
+    # no reaction recorded is no effervescence (Hugo's standing rule: a field
+    # observation not recorded is absent), with a note
+    if (is.na(e) || !nzchar(e))
+      return(.ie_tv(FALSE, notes = "item 21: no CaCO3 and no reaction to HCl recorded in a horizon, read as not calcareous"))
     if (grepl("slight|^no|none|non-?calc|^n$", e)) return(.ie_tv(FALSE))
     if (grepl("moderat|strong|high|very|extrem|violent|visible", e)) return(.ie_tv(TRUE))
     .ie_tv(NA, c("caco3_pct", "effervescence_class"))

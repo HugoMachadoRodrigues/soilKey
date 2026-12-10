@@ -24,11 +24,11 @@ readings:
   - item: 5
     topic: "Ombrotrophic versus minerotrophic"
     page: "p. 34; Reference Section p. 10"
-    reading: "pH in CaCl2 below 4.0 (in water below 4.5 where CaCl2 is not recorded) in every horizon of the Reference Section of peat soils (40-80 cm, or the 40 cm above a shallower mineral substratum) is ombrotrophic; 4.0 or more (4.5 in water) in any horizon is minerotrophic, so 4.0 exactly is minerotrophic. A horizon of the section with no pH, and none at 4.0 or more, leaves the group undecided."
+    reading: "pH in CaCl2 below 4.0 (in water below 4.5 where CaCl2 is not recorded) in every horizon of the Reference Section of peat soils (40-80 cm, or the 40 cm above a shallower mineral substratum) is ombrotrophic; 4.0 or more (4.5 in water) in any horizon is minerotrophic, so 4.0 exactly is minerotrophic. A horizon of the section with no pH, and none at 4.0 or more, leaves the group undecided. Confirmed 2026-12-09 (coordinator, with Hugo's standing rules): the text tests the peat body, the Reference Section of 40 to 80 cm (p. 10, text page 9: 'from 40 to 80 cm below the surface'), not the surface, so a limed, cultivated or drained surface above 40 cm is not read; a limed peat whose body is 4.0 or more in CaCl2 (4.5 in water) stays minerotrophic."
   - item: 6
     topic: "Profile less than 30 cm"
     page: "Figure 5; pp. 13, 35-36"
-    reading: "The top of R or Cr, or of a layer with coarse_fragments_pct 80 or more, above 30 cm (30 cm exactly is not shallow). The lithoskeletal rule of p. 13 is a substrate rule for series and is not used. Coarse fragments not recorded in a horizon designated other than R or Cr are read as below 80 %, with a note. The Rendzina series Seafield (sandy stoneless drift) and Crush (over gravel) of Table 4 cannot pass this test: anomalies of Table 4."
+    reading: "The top of R or Cr, or of a layer with coarse_fragments_pct 80 or more, at or above 30 cm: 30 cm exactly is shallow (revised 2026-12-09 by the coordinator with Hugo's standing rules: the contact lies 'at or above 30 cm', p. 35, and the deeper soils over lithoskeletal material have a depth '> 30 cm', p. 13; TR9 prints Cr at 30 cm as Rendzina). The lithoskeletal rule of p. 13 is a substrate rule for series and is not used. Coarse fragments not recorded in a horizon designated other than R or Cr are read as below 80 %, with a note. The Rendzina series Seafield (sandy stoneless drift) and Crush (over gravel) of Table 4 cannot pass this test: anomalies of Table 4."
   - item: 7
     topic: "Rendzina test"
     page: "Figure 5; pp. 35, 82"
@@ -39,8 +39,8 @@ readings:
     reading: "A gleyed horizon (item 9) starting within 40 cm, or alluvium recorded as parent material whatever the drainage, so that the Drained Alluvial soils (05.7.x) are reachable. Gleying at 40-80 cm in the other groups is the gleyic feature (item 22). With no gleying within 40 cm and no record of the parent material, the question is undecided."
   - item: 9
     topic: "Gley colours"
-    page: "pp. 23, 29, 37"
-    reading: "The dominant moist matrix colour of a subsurface horizon at least 5 cm thick: hue 7.5YR with chroma 1 or less; 10YR or yellower with chroma 2 or less; N, GY, G, BG or B at any chroma; 5YR or redder only with a g in the designation and mottles recorded. A, O, R, T and E horizons without g (Ea, pale from eluviation, p. 22) are not read. A positive dipyridyl test (childs_test) is support only, never enough."
+    page: "pp. 23, 29, 37 (text pages 22, 28, 36)"
+    reading: "The dominant moist matrix colour of a subsurface horizon at least 5 cm thick: hue 7.5YR with chroma 1 or less; 10YR or yellower with chroma 2 or less; N, GY, G, BG or B at any chroma; 5YR or redder only with a g in the designation and mottles recorded. A, O, R, T and E horizons without g (Ea, pale from eluviation, p. 22) are not read. A positive dipyridyl test (childs_test) is support only, never enough. Revised 2026-12-09 (coordinator, with Hugo's standing rules: follow the text): the colour requirements of the Bg horizon on p. 23 are read as a second way, for any of these rows: 'Moist chroma 1 or less dominant on ped faces, or in the matrix'; chroma 2 or less with distinct or prominent mottles; moist value 5 and chroma 3, or value 6 or more and chroma 4 or less, with 'common or many prominent mottles' (5 % or more); hue 5YR or redder with common or many distinct or prominent mottles. The contrast is read from mottle_contrast, else from the words of mottle_colors; a contrast or abundance not recorded is absent. The other Bg requirements (peds, more clay or less CaCO3 than below) are not asked. An ochreous matrix with value below 5 (as 7.5YR 4/4) and grey mottles stays not gleyed: p. 23 requires a pale or grey dominant colour."
   - item: 10
     topic: "Stratified by fluvial transport"
     page: "Figure 5; p. 46"
@@ -88,7 +88,7 @@ readings:
   - item: 21
     topic: "Calcareous feature"
     page: "p. 30; Annex I, p. 82"
-    reading: "A subsurface horizon (not the A, not organic) starting within 40 cm with CaCO3 of 2.0 % or more or, not measured, visible effervescence. Formation in calcareous parent material is not tested."
+    reading: "A subsurface horizon (not the A, not organic) starting within 40 cm with CaCO3 of 2.0 % or more or, not measured, visible effervescence. Neither CaCO3 nor a reaction to HCl recorded is read as no effervescence, with a note (revised 2026-12-09, Hugo's standing rule: a field observation not recorded is absent); this applies to the Rendzina test (item 7) as well. Formation in calcareous parent material is not tested."
   - item: 22
     topic: "Gleyic and stagnic features"
     page: "pp. 29-30"

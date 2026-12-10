@@ -94,12 +94,12 @@ test_that("40 cm of peat within 80 cm make a peat soil, summed (item 4)", {
   expect_false(ie_crit(one(30), "organic"))
 })
 
-test_that("rock at 29 cm is shallow, at 30 cm not (item 6)", {
+test_that("rock at 30 cm is shallow, at 31 cm not (item 6)", {
   sh <- function(r) ie_pedon(list(designation = c("A", "R"), top_cm = c(0, r), bottom_cm = c(r, r + 20),
                                   clay_pct = c(20, NA), oc_pct = c(3, NA), caco3_pct = c(0, NA),
                                   coarse_fragments_pct = c(10, NA)))
-  expect_true(ie_crit(sh(29), "shallow"))
-  expect_false(ie_crit(sh(30), "shallow"))
+  expect_true(ie_crit(sh(30), "shallow"))
+  expect_false(ie_crit(sh(31), "shallow"))
 })
 
 test_that("CaCO3 2.0 % makes the Rendzina, 1.9 % the Lithosol (item 7)", {
@@ -122,6 +122,28 @@ test_that("Bw(g) is not gleyed; Bg within 40 cm is (items 9, 23)", {
   expect_false(ie_crit(p, "gley40"))
   p <- ie_with("brown_earth", designation = c("Ap", "Bg", "C"), munsell_chroma_moist = c(3, 2, 4))
   expect_true(ie_crit(p, "gley40"))
+})
+
+test_that("the Bg colours of p. 23: pale matrix with common prominent mottles (item 9)", {
+  bg <- function(hue, val, chroma, pct, contrast)
+    ie_with("brown_earth", designation = c("Ap", "B", "C"), munsell_hue_moist = c("10YR", hue, "10YR"),
+            munsell_value_moist = c(3, val, 5), munsell_chroma_moist = c(3, chroma, 4),
+            redoximorphic_features_pct = c(0, pct, 0), mottle_contrast = c(NA, contrast, NA))
+  expect_true(ie_crit(bg("10YR", 6, 4, 10, "prominent"), "gley40"))
+  expect_false(ie_crit(bg("10YR", 6, 4, 10, "distinct"), "gley40"))
+  expect_false(ie_crit(bg("10YR", 6, 4, 3, "prominent"), "gley40"))   # few mottles
+  expect_false(ie_crit(bg("7.5YR", 4, 4, 25, "prominent"), "gley40")) # ochreous matrix
+  expect_true(ie_crit(bg("7.5YR", 4, 2, 5, "distinct"), "gley40"))    # chroma 2, distinct
+  expect_false(ie_crit(bg("7.5YR", 4, 2, 5, NA), "gley40"))           # contrast not recorded
+  expect_true(ie_crit(bg("5YR", 4, 4, 10, "distinct"), "gley40"))     # reddish parent material
+})
+
+test_that("no CaCO3 and no reaction recorded is not calcareous, with a note (item 21)", {
+  p <- ie_with("brown_earth", caco3_pct = NA_real_)
+  expect_false(ie_crit(p, "calcareous"))
+  r <- classify_ie_sis2014(p, on_missing = "silent")
+  expect_identical(r$levels$code[2], "11.0.0")
+  expect_true(any(grepl("item 21", r$warnings)))
 })
 
 test_that("groundwater and slowly permeable layers part the gleys (items 8, 11)", {
