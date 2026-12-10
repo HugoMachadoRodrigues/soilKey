@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.500</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.501</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -81,7 +81,14 @@ with "$ operator is invalid for atomic vectors").</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>List with <code>accuracy</code>, <code>n_compared</code>, <code>confusion</code>,
-  <code>per_class_recall</code>.</p>
+  <code>per_class_recall</code>. Since v0.9.501 also <code>edition</code> (<code>"2006"</code>,
+  the edition of the AfSP labels) and <code>disagreement</code>, one value per
+  profile: <code>"agree"</code>; <code>"edition_change"</code>, soilKey's group differs
+  from the reference (the default WRB 2022 group of the 2006 code) but is
+  among the WRB 2022 candidates of the AfSP label
+  (<code><a href="translate_wrb_label.html">translate_wrb_label</a></code>, the full name where it can be read,
+  else the code); <code>"key_or_data"</code>, it is not among them; <code>NA</code>,
+  not compared. <code>n_edition_change</code> counts the second kind.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

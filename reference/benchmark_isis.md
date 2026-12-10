@@ -30,11 +30,17 @@ benchmark_isis(pedons, quiet = FALSE)
 
 A data frame, one row per profile, with ISRIC's and soilKey's names,
 `wrb_agree` and `usda_order_agree` (`NA` where ISRIC gives no comparable
-name) and the number of close calls of each key. The attribute
-`"wrb_editions"` is a data frame with one row per edition of ISRIC's
-latest name: the profiles, those soilKey named, those with the same
-Reference Soil Group, and whether the edition is scored. The counts of
-the editions before 2022 are for information only. Profiles with no
+name) and the number of close calls of each key. Since v0.9.501, for a
+profile whose latest ISRIC name is of an older edition,
+`isric_wrb_candidates_2022` gives the WRB 2022 groups that name can
+stand for
+([`translate_wrb_label`](https://hugomachadorodrigues.github.io/soilKey/reference/translate_wrb_label.md))
+and `wrb_edition_compatible` whether soilKey's group is among them (an
+edition change rather than a key error); both are `NA` otherwise. The
+attribute `"wrb_editions"` is a data frame with one row per edition of
+ISRIC's latest name: the profiles, those soilKey named, those with the
+same Reference Soil Group, and whether the edition is scored. The counts
+of the editions before 2022 are for information only. Profiles with no
 horizons (no layers, or sample rows only) cannot be classified and are
 left out of the table; the attribute `"n_no_horizons"` gives their
 number and `"no_horizons"` their codes.

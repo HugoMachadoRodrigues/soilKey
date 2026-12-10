@@ -2498,6 +2498,8 @@ Cambisol/Histosol (100%) and Ferralsol/Solonetz (80%) recall.
   : Benchmark soilKey WRB predictions against AfSP ground truth
 - [`wrb06_code_to_rsg()`](https://hugomachadorodrigues.github.io/soilKey/reference/wrb06_code_to_rsg.md)
   : WRB 2006 RSG code -\> 2022 RSG name
+- [`translate_wrb_label()`](https://hugomachadorodrigues.github.io/soilKey/reference/translate_wrb_label.md)
+  : Translate a WRB label of an older edition into WRB 2022
 
 ## LUCAS Soil 2018 (v0.9.49 – v0.9.50)
 
