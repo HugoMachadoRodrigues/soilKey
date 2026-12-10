@@ -1,0 +1,18 @@
+# The types of the anthropogenic soils (pp. 57-59).
+types:
+  "A":
+    - code: "AK"
+      name: "Gleby kulturoziemne"
+      name_en: "Cultivated soils"
+      page: "p. 57"
+      tests:
+        all_of:
+          - kulturoziemne_sgp6: {}
+      notes: "A hortik or antrik 50 cm thick, or deep mixing by agriculture, horticulture or forestry with less than 20 % artefacts; and no geomembrane or technic hard layer within 100 cm."
+    - code: "AX"
+      name: "Gleby technogeniczne"
+      name_en: "Technogenic soils"
+      page: "p. 58"
+      tests:
+        default: true
+      notes: "The other anthropogenic soils."

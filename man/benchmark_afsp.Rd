@@ -17,7 +17,14 @@ with "$ operator is invalid for atomic vectors").}
 }
 \value{
 List with \code{accuracy}, \code{n_compared}, \code{confusion},
-  \code{per_class_recall}.
+  \code{per_class_recall}. Since v0.9.501 also \code{edition} (\code{"2006"},
+  the edition of the AfSP labels) and \code{disagreement}, one value per
+  profile: \code{"agree"}; \code{"edition_change"}, soilKey's group differs
+  from the reference (the default WRB 2022 group of the 2006 code) but is
+  among the WRB 2022 candidates of the AfSP label
+  (\code{\link{translate_wrb_label}}, the full name where it can be read,
+  else the code); \code{"key_or_data"}, it is not among them; \code{NA},
+  not compared. \code{n_edition_change} counts the second kind.
 }
 \description{
 Benchmark soilKey WRB predictions against AfSP ground truth

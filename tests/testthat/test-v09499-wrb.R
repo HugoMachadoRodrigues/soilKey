@@ -184,6 +184,7 @@ test_that("the WRB readings file holds the readings of 2026-12-09", {
   f <- system.file("rules", "wrb2022", "readings.yaml", package = "soilKey")
   expect_true(nzchar(f))
   y <- yaml::read_yaml(f)$readings
-  expect_length(y, 4L)
+  # v0.9.500: the Technosols readings follow the four of 0.9.499
+  expect_gte(length(y), 4L)
   expect_true(any(grepl("weatherable minerals", vapply(y, `[[`, "", "topic"))))
 })

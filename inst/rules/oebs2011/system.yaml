@@ -1,0 +1,38 @@
+# Registry entry for this classification system (read by R/systems-registry.R).
+# v0.9.503 (Hugo, 2026-12-09, at_oebs): order 19 leaves 18 to the Polish key
+# in flight (0.9.502) and 20 to the Dutch one (0.9.504).
+id: oebs2011
+order: 19
+aliases: [oebs, at_oebs, oebs2000, austria]
+legacy: false
+default: false
+status: experimental
+namespace: oebs
+classifier: classify_oebs2011
+result_slot: oebs2011
+top_level: orders
+# the orders, classes and types in key.yaml (the types reached through the
+# flat list of exits, key:), the subtypes in subtypes/subtypes.yaml
+levels: [orders, classes, types, subtypes]
+display:
+  en: "Austrian soil classification (OeBS 2000, revised 2011)"
+  pt: "Classificação austríaca de solos (ÖBS 2000, revisão de 2011)"
+  native: "Österreichische Bodensystematik 2000 in der revidierten Fassung von 2011"
+  result: "OeBS 2011"
+edition: "Österreichische Bodensystematik 2000, revidierte Fassung von 2011 (Mitt. Österr. Bodenkundl. Ges. 79, Wien 2011)"
+citation: >
+  Nestroy O., Aust G., Blum W.E.H., Englisch M., Hager H., Herzberger E.,
+  Kilian W., Nelhiebel P., Ortner G., Pecina E., Pehamberger A., Schneider W.
+  and Wagner J. (2011). Systematische Gliederung der Böden Österreichs.
+  Österreichische Bodensystematik 2000 in der revidierten Fassung von 2011.
+  Mitteilungen der Österreichischen Bodenkundlichen Gesellschaft 79, Wien.
+  Key order from: Wagner J., Huber S., Nelhiebel P., Pecina E. and Schneider
+  W. (2002). Schlüssel zur Bestimmung der Böden Österreichs. Mitteilungen der
+  Österreichischen Bodenkundlichen Gesellschaft 67, Wien.
+citation_short: "Nestroy et al. (2011). Österreichische Bodensystematik 2000 in der revidierten Fassung von 2011. Mitt. Österr. Bodenkundl. Ges. 79."
+version: "Revision of 2011 (Heft 79), keyed in the couplet order of the key of 2002 (Heft 67) rewired to the classes and thresholds of 2011"
+implementation_status: "soilKey v0.9.503 -- the 2 orders, 13 classes and 46 types of 2011, keyed by the 61 couplets of 2002 written as 71 exits, and the 73 subtypes where their criterion is measured or recorded; the varieties are open lists and are not keyed. The OeBS notation is read where it is declared; other profiles are read through the KA5 recogniser, whose numbers stand in where the OeBS prints none (provisional)."
+source: |
+  Heft 79 (2011): the classes, types, subtypes and thresholds in force; Heft
+  67 (2002): the only key, its couplets 1-61 (pp. 23-43). The 35 differences
+  between them and the 24 decisions of the sheet are in readings.yaml.

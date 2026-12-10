@@ -189,6 +189,8 @@ horizon_column_spec <- function() {
     heavy_minerals_pct            = "numeric",   # visible heavy or opaque minerals (wet panning), %; ASC Gravic Arenosols (> 3 %)
     pan_type                      = "character", # kind of pan in the horizon (Field Handbook: red-brown hardpan, calcrete, ferricrete, thin ironpan, silcrete ...; "none")
     esp_pct                       = "numeric",   # exchangeable sodium percentage as the laboratory reports it (read when Na or the CEC is not given); ASC sodic
+    ph_saturation_extract         = "numeric",   # v0.9.502: pH of the saturation extract (pHe); SGP6 salinity and sodicity (pp. 51-52)
+    sar                           = "numeric",   # v0.9.502: sodium adsorption ratio of the saturation extract (SARe); SGP6 salinity and sodicity (pp. 51-52)
     soil_water_status             = "character", # moisture of the horizon when described (Field Handbook): 'dry' / 'moderately moist' / 'moist' / 'wet'; ASC Vertosols ('unless too moist')
     effervescence_class           = "character", # field reaction of the fine earth with 1 M HCl: 'none' / 'slight' / 'moderate' / 'strong' / 'very strong' (NatSoil: non / slightly / moderately / highly / very highly calcareous); ASC calcareous
     # ---- v0.9.292: the ASC families ----

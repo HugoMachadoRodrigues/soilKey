@@ -1,0 +1,253 @@
+# How soilKey reads the Polish soil classification (Systematyka gleb Polski,
+# 6th ed., 2019; SGP6) where the text is silent or leaves a choice: the 41
+# items of the reading sheet, all accepted by Hugo on 2026-12-09 (v0.9.502),
+# and the 8 follow-up questions of the implementation (items 42-49).
+# Summarised in soilKey's own words; the text is the authors'.
+readings:
+  - item: 1
+    topic: "Diagnostics of SGP6, not of WRB 2022"
+    page: "p. 22, p. 215"
+    decided: "Hugo, 2026-12-09"
+    reading: "SGP6 takes its diagnostics from WRB 2015 and changes several. soilKey gives them functions of their own (R/diagnostics-sgp6*.R) that reuse its WRB layer readers (the redox reading of the WRB gleyic and stagnic properties, the vertic layer status, Munsell hue units, the texture triangle), not the WRB 2022 diagnostics as they are."
+  - item: 2
+    topic: "Levels"
+    page: "pp. 10-12, 15-16, 73-77"
+    decided: "Hugo, 2026-12-09"
+    reading: "The key goes to the order and the type; the subtypes follow with the naming rules of pp. 15-16; the computable varieties are an additive level (as in the KA5 key). Genus (rodzaj) and species (gatunek) are not given."
+  - item: 3
+    topic: "Undecided classes"
+    page: "Key, pp. 55-70"
+    decided: "Hugo, 2026-12-09"
+    reading: "A class the key leaves undecided does not stop it: the key goes on to the first class that passes and the name is provisional (evidence grade C), listing the undecided classes."
+  - item: 4
+    topic: "Colliding subtypes"
+    page: "p. 16"
+    decided: "Hugo, 2026-12-09"
+    reading: "The subtypes that cannot be combined are the pairs of the table 'exclusive' in subtypes.yaml, read from their definitions (fi/he/sa; to, ml, mu against mt and tf; w, wy, b, kw; pa/li; dw/ll; er against br, rd and b; pm/gg; wy/ck; lu against sk, rs, rr, rm). When both hold, the later one in the type's list is dropped. Prepared for Hugo's approval."
+  - item: 5
+    topic: "Brown soils, subtypes b and kw"
+    page: "p. 66"
+    decided: "Hugo, 2026-12-09"
+    reading: "The subtype b (zbielicowane) contains kw (kwasne): where both hold only zbielicowane is named."
+  - item: 6
+    topic: "Variety symbols printed twice"
+    page: "pp. 73-77"
+    decided: "Hugo, 2026-12-09"
+    reading: "The symbols or (orsztynowe, no. 6; ornitogeniczne, no. 22) and zr (zrekultywowane, no. 34; soligeniczne, no. 51) are each printed twice: soilKey gives them distinct ids (or / orn, zr / zrz), prints the Polish name, and records the doubles as a misprint. 60 varieties are counted (entries 3-62); the English summary says 61."
+  - item: 7
+    topic: "Buried soils"
+    page: "pp. 16-17, 74"
+    decided: "Hugo, 2026-12-09"
+    reading: "The whole profile is classified. A mineral cover of more than 10 and at most 50 cm over a buried soil is the variety pz (przykryte); in anthropogenic and deluvial soils the buried soil is the variety bxx, b followed by the type code of the buried part keyed on its own."
+  - item: 8
+    topic: "Depths"
+    page: "p. A22 (258)"
+    decided: "Hugo, 2026-12-09"
+    reading: "Depths are counted from the mineral soil surface (organic layers above it lie at negative depths), except in the test of the organic order, counted from the soil surface; organic soils are measured from the surface of the organic soil (below a mineral cover)."
+  - item: 9
+    topic: "Horizon notation"
+    page: "pp. 19-22, A17-A21"
+    decided: "Hugo, 2026-12-09"
+    reading: "The Polish meanings (M muck, L limnic with Lc gyttja, Ll muck/mud, Lm lake marl, Au muck in a mineral horizon, g stagnic and gg groundwater gley, o rubik red, q coarse material, a artefacts on C or R, # anthropogenic barrier, pl placic) are read when site$designation_system declares the notation (pl_sgp6, sgp, ptg) or, with nothing declared, when a designation carries a sign only the Polish notation writes (gg, Lc, Ll, Lm, Au, Bo, Ofh, pl, @, ^, #). A profile that also carries a sign only another notation writes (an H master, a KA5 master, a lower-case prefix, ss, j) is mixed: those readings are undecided. Never inferred from the country. The meanings shared with FAO are read under any notation."
+  - item: 10
+    topic: "Organic material, 12 or 20 % Corg"
+    page: "p. 34"
+    decided: "Hugo, 2026-12-09"
+    reading: "12 % Corg where the material is saturated with water 30 days a year or more, 20 % otherwise. A measured water_saturation_days decides; else peat, gyttja, muck and mursz (Oi, Oe, Oa, H, M, Lc, Ll) count as saturated and forest or meadow litter (Ol, Of, Ofh, Oh) as not, as the text suggests (flagged where it decides)."
+  - item: 11
+    topic: "Peat classes and murszik"
+    page: "pp. 23, 35"
+    decided: "Hugo, 2026-12-09"
+    reading: "Data first: unrubbed fibre on the 0.15 mm sieve (more than 66 % fibric, 16-66 % hemic, 16 % or less sapric), then von Post (H1-3, H4-6, H7-10); without them the designation Oi, Oe, Oa. Murszik material: sapric organic material of 12 % Corg or more with aggregate structure; without the data an M designation (Polish notation) with 12 % Corg or more (flagged). Lc is gyttja, Ll muck (mul), Lm lake marl."
+  - item: 12
+    topic: "Mollik and umbrik"
+    page: "pp. 26-27"
+    decided: "Hugo, 2026-12-09"
+    reading: "The horizon is the continuous run of humus (A) rows from the mineral surface that meet the colour; Corg and pHw are thickness-weighted over 0-30 cm from the mineral surface (over the horizon where it is thinner). For the subtypes 'h' (20 cm) the means are those of the horizon itself."
+  - item: 13
+    topic: "Base saturation without pH"
+    page: "pp. 26-27"
+    decided: "Hugo, 2026-12-09"
+    reading: "SGP6 separates mollik and umbrik by pHw 5.5. With only base saturation recorded (no pH) the choice is undecided; the chernozemic order (mollik or umbrik) does not need it."
+  - item: 14
+    topic: "Dry colour not recorded"
+    page: "pp. 26-28"
+    decided: "Hugo, 2026-12-09"
+    reading: "Read as in soilKey's WRB reading: dry value = moist value + 1 (and the moist chroma) for mollik, umbrik, albik and eluwik; flagged."
+  - item: 15
+    topic: "Structure not recorded"
+    page: "pp. 26, 30-32"
+    decided: "Hugo, 2026-12-09"
+    reading: "A structure not recorded does not block a mollik or umbrik (only a massive and hard horizon fails); it leaves undecided the horizons that require a structure (kambik, siderik, murszik, arenimurszik)."
+  - item: 16
+    topic: "Arenimurszik criteria 3-4"
+    page: "p. 25"
+    decided: "Hugo, 2026-12-09"
+    reading: "uncoated_grains_pct 10 or more, or an Au (Apu) designation in the Polish notation, is the evidence of the uncoated grains and of the organic matter that separates on rubbing (flagged when read from the designation); with neither the horizon is absent."
+  - item: 17
+    topic: "Arenimurszik that is also an antrik"
+    page: "p. 25"
+    decided: "Hugo, 2026-12-09"
+    reading: "The soil stays in the murszowate (CU) and the antrik (30-50 cm) is the variety kz."
+  - item: 18
+    topic: "Antrik and hortik: fauna and phosphorus"
+    page: "pp. 24-26"
+    decided: "Hugo, 2026-12-09"
+    reading: "Traces of soil fauna not recorded (worm_holes_pct, biogenic_aggregates_pct) leave both undecided. Citric P is p2o5_citric_mg_kg x 0.4364 (650 mg P = about 1490 mg P2O5). Lime lumps are not recorded."
+  - item: 19
+    topic: "Humus horizon (poziom prochniczny)"
+    page: "pp. 58-70"
+    decided: "Hugo, 2026-12-09"
+    reading: "A rows by the designation (A, Ah, Ap, Au, AE, AB, not buried); without a designation, Corg 0.6 % or more with a moist value of 4 or less. Measured data beat the letter."
+  - item: 20
+    topic: "Argik criterion 2b"
+    page: "p. 28"
+    decided: "Hugo, 2026-12-09"
+    reading: "The clay increase is compared with the eluvial layer directly above the illuvial run (E, AE, EB; without an E, the A), with the same discontinuity number. Without a preserved eluvial layer only the morphological evidence counts."
+  - item: 21
+    topic: "Clay films"
+    page: "p. 28"
+    decided: "Hugo, 2026-12-09"
+    reading: "Clay films 'many' or more (or micromorphological argillans of 20 %, or clay bridges) are the 20 % of the text. A Bt with neither clay nor film data is undecided."
+  - item: 22
+    topic: "Texture classes"
+    page: "p. A24 (260)"
+    decided: "Hugo, 2026-12-09"
+    reading: "The PTG 2008 classes from the digitised triangle: USDA fractions; sand split into pl (silt + 2 clay below 10) and ps; loamy sand pg; sandy loam split into gl (7-20 % clay, 52-65 % sand) and gp; silt loam pyg (below 12 % clay) and pyi; silty clay and clay ic from 60 % clay. A field symbol or Polish class name is read first, then the laboratory fractions, then the USDA name."
+  - item: 23
+    topic: "Fragik in the kambik exclusions"
+    page: "p. 31"
+    decided: "Hugo, 2026-12-09"
+    reading: "Read as fragipan."
+  - item: 24
+    topic: "Parent-rock colour"
+    page: "pp. 31-32"
+    decided: "Hugo, 2026-12-09"
+    reading: "The nearest C or BC row below with the same discontinuity number; undecided where none is described."
+  - item: 25
+    topic: "Rubik, two steps redder"
+    page: "p. 31"
+    decided: "Hugo, 2026-12-09"
+    reading: "Two hue pages (5 Munsell hue units, 10YR to 5YR)."
+  - item: 26
+    topic: "Order 8, a B meeting the kambik except for texture"
+    page: "p. 65"
+    decided: "Hugo, 2026-12-09"
+    reading: "B rows meeting kambik criteria 2-5, partly sandy (pl, ps, pg) and partly gp or finer, 15 cm thick."
+  - item: 27
+    topic: "Spodik: cultivated soils and continuity"
+    page: "p. 32"
+    decided: "Hugo, 2026-12-09"
+    reading: "Cultivated soil = a site land use naming arable land or an Ap present (the pH criterion is then waived). The 85 % continuity is assumed unless the horizon is recorded as patchy, its lateral cover is below 85 % or its boundary is broken."
+  - item: 28
+    topic: "Albik and eluwik criteria 3-4"
+    page: "pp. 27-29"
+    decided: "Hugo, 2026-12-09"
+    reading: "Data where measured (uncoated grains, Corg or Feo, clay compared with the layer below); otherwise an E designation (Es, Et, AE, EB) is the evidence (flagged)."
+  - item: 29
+    topic: "Czarnoziemy, secondary carbonates"
+    page: "p. 61"
+    decided: "Hugo, 2026-12-09"
+    reading: "secondary_carbonates_pct (or carbonate_soft_pct) above 0, or a k suffix. A description that ends above 150 cm without them is undecided."
+  - item: 30
+    topic: "Wertik"
+    page: "p. 33"
+    decided: "Hugo, 2026-12-09"
+    reading: "soilKey's WRB vertic layer status, with slickensides 'common' or more read as 10 % of the volume and wedge aggregates as 20 %."
+  - item: 31
+    topic: "Gley and stagnic gley"
+    page: "pp. 49-51"
+    decided: "Hugo, 2026-12-09"
+    reading: "Hugo's WRB 2022 reading: the gleyic and stagnic layers of .wrb_redox_layers(); in the Polish notation a gg suffix marks groundwater gley and g stagnic gley where the data leave them undecided."
+  - item: 32
+    topic: "Area of the features"
+    page: "pp. 51, 64"
+    decided: "Hugo, 2026-12-09"
+    reading: "The area soilKey computes for the WRB redox reading (mottle %, a grey matrix counted as 100 %)."
+  - item: 33
+    topic: "Slowly permeable layer and reducing conditions"
+    page: "pp. 63-65"
+    decided: "Hugo, 2026-12-09"
+    reading: "Slowly permeable: an argik, fragipan, cemented layer, bulk density 1.5 or more, continuous rock, a technic hard layer, or a d, x or m suffix. Reducing conditions: soilKey's WRB reading (redox features, reduced matrix, sulfides), a positive dipyridyl test, or a g or gg suffix."
+  - item: 34
+    topic: "Subtypes pm"
+    page: "pp. 59-62"
+    decided: "Hugo, 2026-12-09"
+    reading: "The water table within 100 cm, at least periodically: site groundwater_depth_cm. No record is undecided; a deeper record, or 'none observed', is FALSE."
+  - item: 35
+    topic: "Czarne ziemie: pHw predominant"
+    page: "p. 61"
+    decided: "Hugo, 2026-12-09"
+    reading: "pHw 5.5 or more over more than 50 % of the thickness 0-100 cm."
+  - item: 36
+    topic: "Mady: Holocene setting"
+    page: "pp. 60, 65, 68"
+    decided: "Hugo, 2026-12-09"
+    reading: "A landform, landform element or genesis recorded as floodplain, low or river terrace, valley floor, polder, delta, coastal or lake plain (or poldered), plus fluvial material (river, sea or lake origin with stratification or an irregular Corg rise); otherwise undecided."
+  - item: 37
+    topic: "Deluvial material"
+    page: "pp. 39-40"
+    decided: "Hugo, 2026-12-09"
+    reading: "layer_origin or rock_origin colluvial (deluvial, slope wash); or the data criteria (an irregular Corg rise, or a uniform Corg over a buried A) with a footslope or valley position or a buried A below; otherwise undecided where the position could be a footslope."
+  - item: 38
+    topic: "Rendzinas"
+    page: "pp. 60, 66, 68"
+    decided: "Hugo, 2026-12-09"
+    reading: "Carbonates in the fine earth = caco3_pct above 0 or effervescence recorded (or a k suffix). Rock fragments by volume are accepted as by weight (flagged). The lithology of rock and fragments from rock_origin, else the site's parent_material."
+  - item: 39
+    topic: "Artefacts and anthropogenic layers"
+    page: "pp. 42-47, 57-58"
+    decided: "Hugo, 2026-12-09"
+    reading: "Reactive artefacts = artefacts_industrial_pct + artefacts_coal_combustion_pct + artefacts_synthetic_gypsum_pct + artefacts_organic (whose share is not recorded: between none and all the artefacts of the row, so a threshold it may decide is undecided). 'Part of a building' is the new site field technic_layer_building, absent when not recorded. A mound of 150 cm is not recorded and does not count."
+  - item: 40
+    topic: "Salinity and sodicity"
+    page: "pp. 51-52"
+    decided: "Hugo, 2026-12-09"
+    reading: "The new horizon attributes ph_saturation_extract (pHe) and sar (SARe); without them the properties are undecided; ESP (esp_pct) stands in where SAR is missing."
+  - item: 41
+    topic: "Varieties without data"
+    page: "pp. 73-77"
+    decided: "Hugo, 2026-12-09"
+    reading: "Not implemented: the SIG trophic varieties (dy, ol, me, eu), ornitogeniczne (orn), toksyczne (tx), pomielerzowe (ml, charcoal), odwodnione and zawodnione (drainage or flooding history), zaburzone, zrekultywowane, antropoweglowe, antroposiarczkowe, mieszane, the forest varieties (lp, la, ls, ly, lz), soligeniczne, basenowe and stokowe, and the rule of a subtype of another type with an x suffix."
+  # Follow-up questions of the implementation, settled by Hugo on 2026-12-09
+  # (the coordinator's recommendations): 1-7 accepted as implemented, 8 changed.
+  - item: 42
+    topic: "Follow-up 1: the subtypes that cannot be combined"
+    page: "p. 16 (and the subtype definitions, pp. 55-70)"
+    decided: "Hugo, 2026-12-09"
+    reading: "The table 'exclusive' of subtypes.yaml is approved as the list of pairs that cannot be combined: fi/he/sa; to, ml, mu against mt and tf (and ml/mt, ml/tf, mt/tf); w, wy, b, kw (every pair); pa/li; dw/ll; er against br, rd and b; pm/gg; wy/ck; lu against sk, rs, rr and rm. When both hold, the later one in the type's list is dropped."
+  - item: 43
+    topic: "Follow-up 2: variety symbols printed twice, and the count"
+    page: "pp. 73-77"
+    decided: "Hugo, 2026-12-09"
+    reading: "The symbols or (no. 6 orsztynowe, no. 22 ornitogeniczne) and zr (no. 34 zrekultywowane, no. 51 soligeniczne) are each printed twice: a misprint of the text. soilKey keeps distinct ids (or / orn, zr / zrz) and prints the Polish name. The list holds 60 varieties (entries 3-62); the English summary's 61 is read as a miscount."
+  - item: 44
+    topic: "Follow-up 3: a priority subtype counts as one of the two"
+    page: "pp. 15-16"
+    decided: "Hugo, 2026-12-09"
+    reading: "A priority subtype (marked * in the key) replaces the type name and counts as one of the two subtypes a name may show; a third and further subtypes go to the varieties in brackets."
+  - item: 45
+    topic: "Follow-up 4: the order of the subtypes of OT, and wy against ck"
+    page: "pp. 16, 55-56, 66"
+    decided: "Hugo, 2026-12-09"
+    reading: "In the peat soils (OT) the dominant peat class over 0-100 cm from the organic surface (fi, he or sa) is named first, then murszowe, gytiowe and mulowe where they hold, then a second peat class 30 cm thick or more; the priority subtype nt replaces the type name. The subtypes wyługowane (wy) and ck are not combined (the pair wy/ck of the exclusive table)."
+  - item: 46
+    topic: "Follow-up 5: the varieties slg and slo"
+    page: "p. 74"
+    decided: "Hugo, 2026-12-09"
+    reading: "The weak gley varieties slg (slabo gruntowo-glejowe) and slo (slabo opadowo-glejowe) are not given when a deeper gley variety (sgg, ggg, sog, gog) holds: the redox mottles are then already named by it."
+  - item: 47
+    topic: "Follow-up 6: the buried soil variety bxx"
+    page: "pp. 16-17, 74"
+    decided: "Hugo, 2026-12-09"
+    reading: "The xx of bxx is the type code of the buried part, keyed again on its own rows with the b suffix of their designations dropped (one level deep: the buried soil's own buried soils are not keyed)."
+  - item: 48
+    topic: "Follow-up 7: torfiaste (tf)"
+    page: "pp. 34-35, 63"
+    decided: "Hugo, 2026-12-09"
+    reading: "torfiaste needs peat recorded in a mineral surface layer 20 cm thick or more (peat_botanical_composition, or a layer_origin or field_texture naming peaty material or peat lumps), with no organic layer at the surface; peaty plant fragments or peat lumps that are not recorded do not make it (absent, not undecided)."
+  - item: 49
+    topic: "Follow-up 8: salinity not measured"
+    page: "pp. 51-52"
+    decided: "Hugo, 2026-12-09"
+    reading: "Salinity and sodicity are measurements: where ECe (and pHe and SARe or ESP, where the criterion needs them) is not recorded, the varieties zasolone, slono-sodowe and sodowo-alkaliczne are undecided, not absent, unless a measured value already decides them (ECe below 4 rules out the saline ones). This replaces the reading of absence first implemented."
