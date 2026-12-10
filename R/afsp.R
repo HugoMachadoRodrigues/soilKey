@@ -613,8 +613,13 @@ load_afsp_sample <- function() {
 benchmark_afsp <- function(pedons, verbose = TRUE) {
   pedons <- .afsp_as_pedons(pedons)
   if (length(pedons) == 0L) stop("Empty pedon list.")
-  if (isTRUE(verbose))
+  # v0.9.500 (Hugo, 2026-12-09): profiles without horizons are skipped and
+  # counted in n_no_horizons (R/benchmark-no-horizons.R).
+  nh <- .benchmark_drop_no_horizons(pedons); pedons <- nh$pedons
+  if (isTRUE(verbose)) {
     cat(sprintf("[afsp] benchmarking %d pedons\n", length(pedons)))
+    if (nh$n_no_horizons) cat(.benchmark_no_horizons_note("afsp", nh$n_no_horizons), "\n")
+  }
 
   preds <- vapply(pedons, function(pr) {
     res <- tryCatch(classify_wrb2022(pr, on_missing = "silent"),
@@ -644,6 +649,7 @@ benchmark_afsp <- function(pedons, verbose = TRUE) {
     cat(sprintf("[afsp] accuracy = %.1f%% on n = %d\n", 100 * acc, n_total))
 
   list(accuracy = acc, n_compared = n_total, n_total = length(pedons),
+       n_no_horizons = nh$n_no_horizons,
        confusion = conf, per_class_recall = per_class,
        refs = refs, preds = preds)
 }

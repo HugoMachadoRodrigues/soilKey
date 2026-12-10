@@ -227,7 +227,7 @@ test_that("benchmark_lucas_2018 runs end-to-end on a tiny synthetic stack", {
   expect_type(bench, "list")
   expect_named(bench, c("predictions", "confusion", "accuracy",
                           "per_rsg", "n_in_scope", "n_total",
-                          "n_errors", "errors", "config"))
+                          "n_no_horizons", "n_errors", "errors", "config"))
   expect_s3_class(bench$predictions, "data.frame")
   expect_equal(nrow(bench$predictions), length(pedons))
   expect_true(all(c("predicted", "reference_code", "reference_name",

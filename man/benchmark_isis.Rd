@@ -18,7 +18,10 @@ A data frame, one row per profile, with ISRIC's and soilKey's names,
   attribute \code{"wrb_editions"} is a data frame with one row per edition of
   ISRIC's latest name: the profiles, those soilKey named, those with the same
   Reference Soil Group, and whether the edition is scored. The counts of the
-  editions before 2022 are for information only.
+  editions before 2022 are for information only. Profiles with no horizons
+  (no layers, or sample rows only) cannot be classified and are left out of
+  the table; the attribute \code{"n_no_horizons"} gives their number and
+  \code{"no_horizons"} their codes.
 }
 \description{
 Classifies each pedon read by \code{\link{read_isis}} with the WRB 2022 and

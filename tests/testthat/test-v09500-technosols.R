@@ -159,7 +159,7 @@ test_that("buried layers are read from the designation suffix b", {
   expect_identical(b, c(TRUE, TRUE, TRUE, TRUE, TRUE, FALSE, FALSE, FALSE, FALSE, FALSE))
 })
 
-test_that("the Technic qualifier keeps its own reading", {
+test_that("the Technic qualifier is >= 10 % artefacts to 100 cm or a limiting layer (p. 148)", {
   expect_true(isTRUE(qual_technic(make_technosol_canonical())$passed))
   # Criterion 1.b of the Technosols is not part of the qualifier: a fill
   # whose layers with artefacts are a fragic horizon is not a Technosol but
@@ -167,12 +167,37 @@ test_that("the Technic qualifier keeps its own reading", {
   p <- tc5_set(make_technosol_canonical(), "bulk_density_g_cm3", c(1.55, 1.70, 1.75))
   expect_false(isTRUE(technic_features(p)$passed))
   expect_true(isTRUE(qual_technic(p)$passed))
-  # 1.a.ii alone (12 cm of 90 %, 10.8 % in 100 cm) is not the qualifier.
+  # 12 cm of 90 % is 10.8 % in the upper 100 cm: Technic since 0.9.500
+  # (the 20 % of WRB 2014/2015 failed it).
   p2 <- tc5_ped(list(top_cm = c(0, 12, 35, 80), bottom_cm = c(12, 35, 80, 150),
                      designation = c("Au1", "Au2", "C1", "C2"),
                      artefacts_pct = c(90, 0, 0, 0)))
   expect_true(isTRUE(technic_features(p2)$passed))
-  expect_false(isTRUE(qual_technic(p2)$passed))
+  tq <- qual_technic(p2)
+  expect_true(isTRUE(tq$passed))
+  expect_equal(tq$evidence$artefacts$details$summary$weighted_mean_pct, 10.8)
+  # 9.9 % is not; 5 % passes at the Prototechnic threshold.
+  p3 <- tc5_set(p2, "artefacts_pct", c(82.5, 0, 0, 0))
+  expect_false(isTRUE(qual_technic(p3)$passed))
+  expect_true(isTRUE(qual_technic(p3, min_pct = 5)$passed))
+  # A limiting layer shortens the window: 10 cm of 15 % over rock at 40 cm
+  # is 3.75 % of 40 cm, not Technic; with 45 % it is 11.25 %.
+  p4 <- tc5_ped(list(top_cm = c(0, 10, 40), bottom_cm = c(10, 40, 60),
+                     designation = c("Au", "C", "R"),
+                     artefacts_pct = c(45, 0, NA)))
+  t4 <- qual_technic(p4)
+  expect_equal(t4$evidence$window_cm, c(0, 40))
+  expect_true(isTRUE(t4$passed))
+  expect_false(isTRUE(qual_technic(tc5_set(p4, "artefacts_pct", c(15, 0, NA)))$passed))
+  # Geomembrane and technic hard material are not paths of their own.
+  p5 <- tc5_set(p2, "artefacts_pct", c(0, 0, 0, 0))
+  expect_false(isTRUE(qual_technic(tc5_set(p5, "geomembrane_present",
+                                           c(FALSE, TRUE, FALSE, FALSE)))$passed))
+  # Artefacts not recorded are read as none, and the note says so.
+  p6 <- tc5_set(p2, "artefacts_pct", c(NA, NA, 0, 0))
+  t6 <- qual_technic(p6)
+  expect_false(t6$passed)
+  expect_match(paste(t6$notes, collapse = " "), "artefacts_pct in layer\\(s\\) 1,2")
 })
 
 test_that("Luvisols list Neocambic/Neobrunic between Aric and Columnic (p. 122)", {
@@ -201,4 +226,35 @@ test_that("Leptosols do not read technic hard material; Technosols take it first
   expect_false(isTRUE(leptic_features(p)$passed))
   expect_true(isTRUE(technic_features(p)$passed))
   expect_equal(classify_wrb2022(p, on_missing = "silent")$rsg_or_order, "Technosols")
+})
+
+# v0.9.500 (Hugo, 2026-12-09): the benchmarks skip the profiles that have no
+# horizons and count them in n_no_horizons; classify_*() keeps its error.
+tc5_empty <- function(id = "EMPTY1") {
+  p <- make_technosol_canonical()$clone(deep = TRUE)
+  p$horizons <- data.table::copy(p$horizons)[0L, ]
+  p$site$id <- id
+  p
+}
+
+test_that("profiles without horizons are counted apart by the benchmarks", {
+  e <- tc5_empty()
+  expect_error(classify_wrb2022(e, on_missing = "silent"), class = "soilKey_no_horizons")
+  d <- .benchmark_drop_no_horizons(list(make_technosol_canonical(), e, tc5_empty("EMPTY2")))
+  expect_identical(d$n_no_horizons, 2L)
+  expect_identical(d$ids, c("EMPTY1", "EMPTY2"))
+  expect_length(d$pedons, 1L)
+  expect_identical(.benchmark_drop_no_horizons(list())$n_no_horizons, 0L)
+
+  ok <- make_technosol_canonical()
+  ok$site$reference_wrb <- "Technosols"
+  r <- benchmark_run_classification(list(ok, e), system = "wrb2022", boot_n = 10L)
+  expect_identical(r$n_no_horizons, 1L)
+  expect_identical(r$n_evaluated, 1L)
+
+  ok$site$reference_wrb_edition <- "2022"
+  b <- benchmark_isis(list(ok, e), quiet = TRUE)
+  expect_identical(nrow(b), 1L)
+  expect_identical(attr(b, "n_no_horizons"), 1L)
+  expect_identical(attr(b, "no_horizons"), "EMPTY1")
 })

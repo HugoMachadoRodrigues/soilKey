@@ -901,6 +901,9 @@ benchmark_natsoil <- function(pedons, cores = 1L, verbose = TRUE, family = FALSE
     row
   }
   cores <- if (.Platform$OS.type == "windows") 1L else max(1L, as.integer(cores))
+  # v0.9.500 (Hugo, 2026-12-09): profiles without horizons are skipped and
+  # counted in n_no_horizons (R/benchmark-no-horizons.R).
+  nh <- .benchmark_drop_no_horizons(pedons); pedons <- nh$pedons
   rows <- if (cores > 1L) parallel::mclapply(pedons, one, mc.cores = cores) else lapply(pedons, one)
   res <- do.call(rbind, rows)
   res <- res[res$reference %in% names(.ASC_ORDER_CODES), , drop = FALSE]
@@ -938,7 +941,8 @@ benchmark_natsoil <- function(pedons, cores = 1L, verbose = TRUE, family = FALSE
   }))
   lev <- names(.ASC_ORDER_CODES)
   out <- list(
-    n = nrow(res), accuracy = pct(res$agree), accuracy_edition = pct(res$agree_edition),
+    n = nrow(res), n_no_horizons = nh$n_no_horizons,
+    accuracy = pct(res$agree), accuracy_edition = pct(res$agree_edition),
     decided = sum(res$decided), decided_accuracy = pct(res$agree[res$decided]),
     decided_accuracy_edition = pct(res$agree_edition[res$decided]),
     by_confidence = by_conf,
@@ -956,6 +960,7 @@ benchmark_natsoil <- function(pedons, cores = 1L, verbose = TRUE, family = FALSE
                           "Arenosols as Tenosols or Rudosols); %d decided, %.1f %% (%.1f %%)"),
                     out$n, out$accuracy, out$accuracy_edition, out$decided,
                     out$decided_accuracy, out$decided_accuracy_edition))
+    if (nh$n_no_horizons) message(.benchmark_no_horizons_note("natsoil", nh$n_no_horizons))
   }
   out
 }

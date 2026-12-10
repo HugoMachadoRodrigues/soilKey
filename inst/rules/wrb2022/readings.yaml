@@ -1,0 +1,24 @@
+# How soilKey reads the World Reference Base for Soil Resources (4th ed.,
+# 2022, IUSS Working Group WRB) where the text is silent or leaves a choice.
+# Pages are those of the 2022 edition (18 December 2022). Started in 0.9.500
+# with the Technosols and the Technic qualifier; other readings of the WRB
+# key are still in the comments of the code.
+readings:
+  - topic: "Artefacts, technic hard material and geomembranes not recorded"
+    page: "Ch 3.3.2 (Artefacts), p. 85; Ch 4, Technosols, p. 97; Ch 5, Technic, p. 148"
+    reading: "Artefacts are a field observation, and technic hard material and geomembranes 'also fulfil the diagnostic criteria of artefacts' (p. 85). A layer with no amount of artefacts recorded (artefacts_pct), no cover of technic hard material (technic_hardmaterial_pct) or no record of a geomembrane (geomembrane_present) is read as having none, for the Technosols key and the Technic qualifier alike, so a profile with nothing recorded is not a Technosol and not Technic rather than undecided. The layers so read are named in the notes of the result (Hugo's decision, 2026-12-09). Asphalt and concrete designations still count as technic hard material."
+  - topic: "Technosols, item 1.a"
+    page: "Ch 4, Technosols, p. 97"
+    reading: "1.a.i is the weighted average of artefacts_pct over the upper 100 cm or down to the top of the shallowest limiting layer (Ch 2.1, rule 8: continuous rock, technic hard material, petro- horizons and other cemented layers), whichever is shallower; a limiting layer at the surface leaves nothing to average and 1.a.i fails. 1.a.ii is any depth window at least 10 cm thick, starting at or above 50 cm and described throughout, whose weighted average of artefacts is 80 % or more, so a layer may be made of several horizons."
+  - topic: "Technosols, item 1.b"
+    page: "Ch 4, Technosols, p. 97"
+    reading: "A 'layer containing artefacts' is a horizon with artefacts_pct above 0 that is not buried. One of the sixteen horizons named excludes the Technosols when it passes in a run of layers starting at or above 100 cm that contains such a layer. A horizon that is undecided (NA) in layers that may contain artefacts within 100 cm leaves 1.b, and so the Technosols, undecided, with the missing columns listed; the key then goes on and the grade is capped (Hugo's decision, 2026-12-09). Buried means that every part of the designation carries the suffix b (Ab, 2Btb, Btb1, Btb/Eb; not Bt/Eb), as Ch 2.4 and the designation guidelines use it; a layer with no designation is not buried."
+  - topic: "Technosols, item 1.c"
+    page: "Ch 4, Technosols, p. 97"
+    reading: "'Not having a limiting layer, unless consisting of artefacts, starting <= 10 cm': a limiting layer that is technic hard material (a cover of 95 % or more, an asphalt or concrete designation, or a cemented layer of 95 % or more artefacts) is 'consisting of artefacts' and does not exclude the Technosols; any other limiting layer starting at or above 10 cm does (Hugo's decision, 2026-12-09)."
+  - topic: "Technosols, item 2"
+    page: "Ch 4, Technosols, p. 97; Ch 3.3.18, p. 93"
+    reading: "A geomembrane (geomembrane_present) or technic hard material starting at or above 100 cm passes on its own. Technic hard material is a cover of 95 % or more (technic_hardmaterial_pct), as the material 'is continuous or has free space covering < 5 % of its horizontal extension', or an asphalt or concrete designation. The 2014/2015 limit of 5 cm for technic hard material is that of the Ekranic qualifier, not of the key."
+  - topic: "Technic qualifier"
+    page: "Ch 5, Technic, p. 148"
+    reading: "The weighted average of artefacts_pct over the upper 100 cm or to the top of the shallowest limiting layer, whichever is shallower, must be 10 % or more; a limiting layer at the surface leaves nothing to average and the qualifier fails. The definition names neither geomembranes nor technic hard material, so neither is a path of its own (until 0.9.499 a geomembrane within 100 cm or technic hard material within 5 cm gave Technic): technic hard material is a limiting layer and ends the window, and a geomembrane counts only through the artefacts recorded in its layer (Hugo's decision, 2026-12-09). Hypertechnic (20 %) and Prototechnic (5 %) have the same wording; qual_technic() takes the threshold as min_pct."

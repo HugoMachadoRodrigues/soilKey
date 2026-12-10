@@ -645,6 +645,11 @@ benchmark_lucas_2018 <- function(pedons,
   if (!is.null(max_n) && length(pedons) > max_n) {
     pedons <- pedons[seq_len(as.integer(max_n))]
   }
+  # v0.9.500 (Hugo, 2026-12-09): profiles without horizons are skipped and
+  # counted in n_no_horizons (R/benchmark-no-horizons.R).
+  nh <- .benchmark_drop_no_horizons(pedons); pedons <- nh$pedons
+  if (isTRUE(verbose) && nh$n_no_horizons)
+    cli::cli_alert_info(.benchmark_no_horizons_note("lucas-2018", nh$n_no_horizons))
 
   # 1. Reference labels via lookup_esdb
   coords <- t(vapply(pedons, function(p) {
@@ -842,6 +847,7 @@ benchmark_lucas_2018 <- function(pedons,
     per_rsg     = per_rsg,
     n_in_scope  = sum(in_scope),
     n_total     = nrow(comparison),
+    n_no_horizons = nh$n_no_horizons,
     n_errors    = length(errors),
     errors      = errors,
     config = list(
