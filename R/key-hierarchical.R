@@ -450,6 +450,17 @@ classify_hierarchical <- function(system, pedon, rules = NULL,
   lapply(trace, function(ph) if (is.list(ph)) lapply(ph, one) else ph)
 }
 
+# v0.9.499 (Hugo, 2026-12-09, item 8 follow-up): the undecided entries of
+# $provisional_because. A level that stops with nothing undecided
+# ("<level>:none") gives a final name, decided; benchmarks and reports that
+# ask whether a result is provisional read only these entries. KA5's
+# "classes:none" (no class formula of Tab. 51 fits, the fallback of p. 288)
+# stays provisional, as Hugo decided on 2026-12-08.
+.hier_undecided <- function(pb) {
+  pb <- as.character(pb %||% character(0))
+  pb[!grepl(":none$", pb) | pb == "classes:none"]
+}
+
 # The stop entries of a result's $ambiguities (v0.9.499, item 8).
 .hier_stop_ambiguities <- function(res) {
   Filter(function(a) is.list(a) && isTRUE(a$stop), res$ambiguities %||% list())

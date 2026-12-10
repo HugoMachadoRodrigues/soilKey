@@ -150,6 +150,29 @@ test_that("item 8: the KIDPR notes still see a stop as nothing undecided", {
   expect_true(any(grepl("not provided by the Field Guide", r$warnings)))
 })
 
+test_that("item 8 follow-up: a stop is decided in the benchmarks and the print", {
+  skip_on_cran()
+  # v0.9.499 (Hugo, 2026-12-09, item 8 follow-up): a level that stops is a
+  # final name; KA5's "classes:none" (p. 288) stays provisional
+  expect_identical(.hier_undecided(c("great_groups:none", "suborders:BA")), "suborders:BA")
+  expect_identical(.hier_undecided("classes:none"), "classes:none")
+  expect_identical(.hier_undecided(NULL), character(0))
+  p <- make_ferralsol_canonical()
+  rules <- list(orders = list(.tx499("A", .F499), .tx499("B", .T499)),
+                suborders = list(B = list(.tx499("BA", .F499))))
+  r <- classify_hierarchical("usda", p, rules = rules, on_missing = "silent")
+  out <- paste(cli::cli_fmt(r$print()), collapse = "\n")
+  expect_match(out, "Stops: no class passed at suborders")
+  expect_false(grepl("Provisional:", out))
+  # benchmark_natsoil() reads the stop as decided
+  q <- make_asc3_example("vertosols")
+  q$site$reference_asc_order <- "VE"
+  b <- with_mocked_bindings(benchmark_natsoil(list(q), verbose = FALSE),
+                            classify_asc3 = function(...) r, .package = "soilKey")
+  expect_identical(as.character(unname(b$results$provisional_suborder)), "")
+  expect_identical(as.character(unname(b$results$provisional)), "")
+})
+
 # ---- item 14 ------------------------------------------------------------------
 
 test_that("item 14: a B2t split between base-status classes takes the weighted mean", {

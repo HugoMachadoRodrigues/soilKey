@@ -100,8 +100,9 @@
   k <- if (is.data.frame(lv)) which(lv$level == "types") else integer(0)
   list(code = if (length(k)) lv$code[k[1L]] else NA_character_,
        # v0.9.499 (Hugo, 2026-12-09, item 8): "<level>:none" (a level that
-       # stops with nothing undecided) does not make the type provisional
-       provisional = any(!grepl(":none$", res$provisional_because %||% character(0))))
+       # stops with nothing undecided) does not make the type provisional;
+       # KA5's own "classes:none" (p. 288) still does
+       provisional = length(.hier_undecided(res$provisional_because)) > 0L)
 }
 
 # A mineral cover on a Moor (Q7).
