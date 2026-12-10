@@ -1,0 +1,58 @@
+# The readings soilKey makes of the genetic soil classification of China as
+# fixed by GB/T 17296-2009 (Classification and codes for Chinese soil, SAC,
+# issued 2009-05-06, in force 2009-11-01; it replaces GB/T 17296-2000). The
+# standard is a code table, not a key: soilKey reads its labels with
+# translate_cn_genetic_label() (R/cn-genetic-labels.R) from the tables of
+# inst/extdata/cn_genetic/; this folder holds no system.yaml, so the system
+# is not in the keying registry. Every entry is a decision of Hugo Rodrigues
+# of 2026-12-09 (all recommendations of the reading sheet accepted). Pages
+# are the printed pages of the standard (PDF page = printed + 4).
+readings:
+  - topic: "Nature of the text (item 1)"
+    page: "pp. 1-2"
+    version: "0.9.507"
+    reading: "The standard gives the names and codes of six levels (12 orders, 30 suborders, 60 great groups, 229 subgroups, 639 families, 3237 soil species) and no horizon, property, threshold or key order. No key is built; the product is a label reader with a correspondence, as for the older WRB editions. A key from the 1998 book on the soils of China stays possible only if that book is obtained, and then only for orders and great groups (Hugo, 2026-12-09)."
+  - topic: "Level of the correspondence (item 2)"
+    page: "pp. 2-112"
+    version: "0.9.507"
+    reading: "The correspondence to WRB 2022 and CST 2001 is kept at the great group (60 rows); the levels below are only read (code to lineage). The subgroup name serves as a hint (salinity for the salinised subgroups, gleying for the gleyed ones ...), flagged as inferred from the name, never as a correspondence row (Hugo, 2026-12-09)."
+  - topic: "Form in the package (item 3)"
+    page: "-"
+    version: "0.9.507"
+    reading: "Tables gbt17296_2009.csv (code, level, parent, Chinese and English name, page, flags), gbt17296_2000_to_2009.csv (Annex A) and greatgroup_correspondence.csv; translate_cn_genetic_label(label, edition) returns the lineage at six levels, the correspondence candidates and the flags. Site columns reference_cn_genetic, reference_cn_genetic_code and reference_cn_genetic_edition are read when a pedon is given. With profile data soilKey classifies in CST 2001 and WRB 2022 and only says whether its result is among the candidates; an undecided result or an empty correspondence is 'not tested', never 'not compatible' (Hugo, 2026-12-09)."
+  - topic: "Source of the correspondence (item 4)"
+    page: "-"
+    version: "0.9.507"
+    reading: "WRB from Shi et al. 2010 (Geoderma 155), converted from WRB 2006 to 2022 with the edition correspondence tables; CST from a published cross-reference table if one is obtained, otherwise measured on the typical profiles of the provincial soil-species volumes and flagged 'measured'. The two-step route genetic -> WRB -> CST through an inverted correlation.yaml is rejected. Until a source is in hand the candidate columns stay empty (source 'none yet'); nothing is guessed (Hugo, 2026-12-09)."
+  - topic: "Homonyms and the duplicate code (item 5)"
+    page: "p. 30"
+    version: "0.9.507"
+    reading: "A name used at two levels with different codes (11 names, such as the subgroup C112 and the soil species C2111411) returns every candidate, flagged ambiguous, unless the level is given; the lineage columns are filled only where the candidates agree. The code C2131122, printed twice on p. 30, returns both soil species, flagged as a duplicate code in the standard; the lineage above is the same. The zero-padded copies of a class not subdivided are the class itself, not homonyms (Hugo, 2026-12-09)."
+  - topic: "English names (item 6)"
+    page: "-"
+    version: "0.9.507"
+    reading: "Option b: English names for orders, suborders and great groups (102), and for the subgroups composed from the modifier and the great group (Typic, Salinized, Gleyed ...; 203 of the 229; the others, which are not a modifier plus the great-group name, stay without one). Families and soil species keep their Chinese names. The names of orders, suborders and great groups are working translations (name_en_source 'working') to be replaced by those of a published source (Shi et al. 2010; Krasilnikov et al. 2009) when in hand (Hugo, 2026-12-09)."
+  - topic: "Editions (item 7)"
+    page: "pp. 113-123"
+    version: "0.9.507"
+    reading: "Codes and names of 2000 and 2009 are read; a 2000 code goes through Annex A: moved species (Tables A.8 to A.10) to their 2009 code, renamed classes (A.11, A.12) by their old name, deleted classes (A.4, A.5) and codes cancelled by the subdivision (A.6, A.7) to the status 'deleted in 2009' or 'code cancelled' with only the classes above them, never an invented target. Labels of 1998 or of the survey volumes are read by name, flagged 'edition not given' (Hugo, 2026-12-09)."
+  - topic: "Spelling variants (item 8)"
+    page: "-"
+    version: "0.9.507"
+    reading: "An explicit list (variants.csv), every use flagged 'variant'; no generic tolerance of misspellings. It holds the traditional characters of the characters used in the table, the great group G21 written without its bracket, and what the Guangxi soil-species database showed (2026-12-09): 沙 written for 砂, the word 土属 after a family name, the subgroup G254 written without 岩. Full-width letters, digits and brackets and spaces are a normalisation of the writing, not a variant (Hugo, 2026-12-09)."
+  - topic: "Errors of the standard (item 9)"
+    page: "pp. 6, 16, 23, 35-36, 38, 54-55, 90, 104, 106-107"
+    version: "0.9.507"
+    reading: "A1221499, printed without 其他 (p. 6), is read as the catch-all 其他硅质黄色赤红壤, flagged misprint. Glyphs the text layer maps wrongly are recorded as the page images show them, flagged glyph_corrected: 塿 for 觩 (subgroup C215 and its families and species), 菴 (B2111428), 滃 (L1142213), 湴 (L1142218), and 墡 for the glyph the text layer leaves unmapped in 20 names (G11013, G11014 and their species, C21515, L1111137, L1141141, L1141142, L1151223); two species whose first glyph is lost are read from the images (墡灰黑土 C3141111; 墹绵砂土 G1101212, which Annex A Table A.12 confirms by its 2000 name 土间绵砂土). 鳑皮土 (A1351414) stays flagged uncertain until a second source (Hugo, 2026-12-09)."
+  - topic: "Truncated codes and extensions (item 10)"
+    page: "p. II; 3.3.1, 3.3.3, pp. 1-2"
+    version: "0.9.507"
+    reading: "A code cut at any level is read to that level. A species code not in the list whose family exists returns the family, flagged 'user extension, outside the standard'; a code ending in 99 whose family has no printed catch-all is read as that catch-all. A code whose family (or any higher class) does not exist is not read (Hugo, 2026-12-09)."
+  - topic: "ISIS China labels are CSTC 1991 (item 11)"
+    page: "-"
+    version: "0.9.507"
+    reading: "The first part of the local classification of the ISIS profiles CN001 to CN051 ('Haplic latored soil', 'Haplic Lou soil') is the name of the Chinese Soil Taxonomic Classification of 1991 (the first proposal of the CST), not a name of the genetic classification: CN001 says so and the ISSAS 1995 sheets print the same names under 'CSTC (1991)'. The comments of the CST benchmark are corrected; the scores do not change, and the CSTC 1991 names are not scored (another edition, which would need a 1991 to 2001 table) (Hugo, 2026-12-09)."
+  - topic: "The code table in the package (item 12)"
+    page: "p. 1"
+    version: "0.9.507"
+    reading: "Option a: the whole table (codes and names, which are facts) is shipped, citing the standard; its declared use is a coding table for information systems (scope, p. 1) (Hugo, 2026-12-09)."

@@ -3,9 +3,14 @@
 # ISIS reference profiles from China (v0.9.378).
 #
 # ISRIC's ISIS holds 51 profiles from China (CN001-CN051). Their local
-# classification gives the genetic name of the profile (the Genetic Soil
-# Classification of China) and, beside it, a name in the Chinese Soil
-# Taxonomy ("<genetic name>; Hapli-Udic Ferrosol"), mostly at group level. The labels were given by ISSAS, probably on the Chinese
+# classification gives the name of the profile in the Chinese Soil Taxonomic
+# Classification of 1991 (CSTC 1991, the first proposal of the CST; CN001
+# says so and the ISSAS 1995 sheets print these names under "CSTC (1991)")
+# and, beside it, a name in the Chinese Soil Taxonomy ("Haplic latored soil;
+# Hapli-Udic Ferrosol"), mostly at group level. v0.9.507 (Hugo, 2026-12-09,
+# cn_genetic item 11): the first part is not a name of the genetic
+# classification (GB/T 17296); it is not scored. The labels were given by
+# ISSAS, probably on the Chinese
 # edition, so the group is the fair target; soilKey keys the English edition
 # of 2001 (classify_cst2001()).
 #
