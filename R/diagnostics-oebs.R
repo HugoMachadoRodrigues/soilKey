@@ -490,24 +490,38 @@ columnar_b_oebs <- function(pedon, ...) {
 # thick within the upper 70 cm (79 p. 67; D33). Technogenic: a tec suffix
 # (or the KA5 prefix y), an anthropic material recorded as technological, or
 # artefacts 50 % or more of the volume (between 0 and 50 % undecided).
+# v0.9.503 (Hugo, 2026-12-09, at_oebs follow-up 1): artefacts of 50 % or more
+# make a layer technogenic: soilKey's line, not the text's; a verdict that
+# rests on it is provisional (grade C at most). Returns TRUE, FALSE or NA per
+# row, with attr "by_artefacts" for the rows decided by that line.
 .oebs_techno_rows <- function(v) {
   fr <- v$frame
-  vapply(seq_len(nrow(fr)), function(i) {
+  by_a <- logical(nrow(fr))
+  out <- vapply(seq_len(nrow(fr)), function(i) {
     if ("technogenic" %in% fr$flags[[i]]) return(TRUE)
     am <- .oebs_chr(v$h, i, "anthropic_material")
     if (!is.na(am) && grepl("techno", am)) return(TRUE)
     a <- .oebs_num(v$h, i, "artefacts_pct")
     if (is.na(a) || a <= 0) return(FALSE)
-    if (a >= .oebs_thr("technogenic_artefacts_pct")) TRUE else NA
+    if (a >= .oebs_thr("technogenic_artefacts_pct")) { by_a[i] <<- TRUE; TRUE } else NA
   }, NA)
+  attr(out, "by_artefacts") <- by_a
+  out
 }
 deponie_oebs <- function(pedon, ...) {
   v <- .oebs_view(pedon)
   m <- .oebs_techno_rows(v)
+  by_a <- attr(m, "by_artefacts")
   th <- .oebs_th(v, m, from = 0, to = .oebs_thr("deponie_within_cm"))
   ok <- .oebs_ge(th, .oebs_thr("deponie_min_cm"))
+  # did the verdict need the rows read by the 50 % line?
+  m2 <- m; m2[by_a] <- FALSE
+  ok2 <- .oebs_ge(.oebs_th(v, m2, from = 0, to = .oebs_thr("deponie_within_cm")), .oebs_thr("deponie_min_cm"))
+  rests <- isTRUE(ok) && !isTRUE(ok2)
   .oebs_p(ok, layers = which(m %in% TRUE), missing = if (is.na(ok)) "artefacts_pct" else character(0),
-          notes = if (is.na(ok)) "artefacts under 50 % of the volume: a technogenic layer or not, undecided")
+          provisional = rests,
+          notes = c(if (is.na(ok)) "artefacts under 50 % of the volume: a technogenic layer or not, undecided",
+                    if (rests) "technogenic layer read from artefacts of 50 % or more, soilKey's line, not the text's"))
 }
 
 # Frostmusterboden (79 p. 61; item 7): a frost pattern of the surface
@@ -743,22 +757,22 @@ kultur_rohboden_oebs <- function(pedon, ...) {
        so4_missing = any(!is.na(carb) & is.na(so4)),
        ka5 = intersect(c("rock_c", "rock_e", "rock_i"), fl), lith = lith, rows = rows)
 }
+# v0.9.503 (Hugo, 2026-12-09, at_oebs follow-up 2): CaSO4 is a measurement;
+# not measured, a carbonate of 75 % or less leaves the purity undecided (it
+# may be sulphate rock), unless the lithology or a KA5 prefix speaks.
 rock_pure_carbonate_oebs <- function(pedon, ...) {
   rc <- .oebs_rock_carbonate(pedon)
   lim <- .oebs_thr("pure_carbonate_rock_min_pct")
   if (!is.na(rc$value) && rc$value > lim) return(.oebs_p(TRUE, layers = rc$rows))
   if (grepl("dolomit|gyps", rc$lith)) return(.oebs_p(TRUE, provisional = TRUE,
     notes = "pure carbonate rock read from the lithology (dolomite or gypsum rock; item 10)"))
-  if (!is.na(rc$value)) {
-    # a sulphate not measured is read as none: gypsum rock is named in the
-    # lithology (soilKey's reading, flagged)
-    return(.oebs_p(FALSE, layers = rc$rows, assumed = rc$so4_missing,
-      notes = if (rc$so4_missing) "CaSO4 of the rock or substrate not measured, read as none: not pure carbonate rock (item 10)"))
-  }
+  if (!is.na(rc$value) && !rc$so4_missing) return(.oebs_p(FALSE, layers = rc$rows))
   if (length(rc$ka5)) return(.oebs_p("rock_c" %in% rc$ka5 && !any(c("rock_e", "rock_i") %in% rc$ka5), provisional = TRUE,
     notes = "the purity of the rock is read from the KA5 prefix written (c: 75 % carbonate or more)"))
   if (grepl("granit|gneis", rc$lith)) return(.oebs_p(FALSE, provisional = TRUE,
     notes = "not pure carbonate rock: read from the lithology (granite or gneiss; item 10)"))
+  if (!is.na(rc$value)) return(.oebs_p(NA, layers = rc$rows, missing = "caso4_pct",
+    notes = "carbonate of the rock or substrate 75 % or less, CaSO4 not measured: pure carbonate (or sulphate) rock or not, undecided (item 10)"))
   .oebs_p(NA, missing = "carbonate_whole_soil_pct",
           notes = "the carbonate of the rock is not measured: over 75 % or not, undecided (item 10)")
 }

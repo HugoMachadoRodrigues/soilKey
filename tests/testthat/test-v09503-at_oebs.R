@@ -86,10 +86,17 @@ test_that("carbonate-free is under 0.5 %; pure carbonate rock is over 75 %", {
   cf <- function(x) .oebs_test_p(c("A", "C"), c(0, 30), c(30, 100), oc_pct = c(2, 0.2), caco3_pct = x)
   expect_true(.oebs_passed(carbonate_free_100_oebs, cf(0.49)))
   expect_false(.oebs_passed(carbonate_free_100_oebs, cf(0.5)))
-  rk <- function(x) .oebs_test_p(c("A", "Cn"), c(0, 20), c(20, 50), oc_pct = c(5, 0.1),
-                                 carbonate_whole_soil_pct = c(NA, x))
+  rk <- function(x, so4 = 0) .oebs_test_p(c("A", "Cn"), c(0, 20), c(20, 50), oc_pct = c(5, 0.1),
+                                           carbonate_whole_soil_pct = c(NA, x), caso4_pct = c(NA, so4))
   expect_false(.oebs_passed(rock_pure_carbonate_oebs, rk(75)))
   expect_true(.oebs_passed(rock_pure_carbonate_oebs, rk(75.1)))
+  expect_true(.oebs_passed(rock_pure_carbonate_oebs, rk(60, so4 = 20)))
+  # CaSO4 is a measurement: not measured, 75 % carbonate or less is undecided
+  expect_true(is.na(.oebs_passed(rock_pure_carbonate_oebs, rk(75, so4 = NA))))
+  expect_true(.oebs_passed(rock_pure_carbonate_oebs, rk(80, so4 = NA)))
+  # a loose C counts as the substrate
+  lc <- .oebs_test_p(c("A", "Cv"), c(0, 20), c(20, 80), oc_pct = c(3, 0.2), caco3_pct = c(NA, 0), caso4_pct = c(NA, 0))
+  expect_false(.oebs_passed(rock_pure_carbonate_oebs, lc))
 })
 
 test_that("the Pseudogley gate: P of 10 cm or Agd + P of 20 cm, within 50 cm", {
@@ -144,6 +151,15 @@ test_that("the Deponieboden: 20 cm of technogenic material within 70 cm", {
   expect_true(.oebs_passed(deponie_oebs, p(50, 70)))
   expect_false(.oebs_passed(deponie_oebs, p(51, 70)))
   expect_false(.oebs_passed(deponie_oebs, p(70, 100)))
+  # a layer technogenic only by soilKey's 50 % line: provisional, grade C
+  a <- .oebs_test_p(c("A", "C", "C"), c(0, 10, 40), c(10, 40, 100), oc_pct = c(3, 1, 0.1),
+                    artefacts_pct = c(0, 60, 0), caco3_pct = 0, caso4_pct = 0)
+  expect_true(.oebs_passed(deponie_oebs, a))
+  expect_true(deponie_oebs(a)$provisional)
+  ra <- classify_oebs2011(a, on_missing = "silent")
+  expect_identical(ra$levels$code[ra$levels$level == "types"], "deponieboden")
+  expect_identical(ra$evidence_grade, "C")
+  expect_false(deponie_oebs(p(50, 70))$provisional)
   # artefacts between 0 and 50 % leave the layer undecided
   q <- .oebs_test_p(c("A", "C"), c(0, 10), c(10, 60), oc_pct = c(3, 0.3), artefacts_pct = c(0, 30), caco3_pct = 0)
   expect_true(is.na(.oebs_passed(deponie_oebs, q)))
@@ -173,6 +189,11 @@ test_that("an undeclared Austrian profile is read through the KA5 recogniser, pr
       bottom_cm = c(10, 50, 100), oc_pct = c(4, 0.6, 0.1), caco3_pct = 0,
       munsell_hue_moist = c("10YR", "10YR", "2.5Y"), munsell_value_moist = c(3, 5, 6),
       munsell_chroma_moist = c(2, 6, 3)))))
+  # without CaSO4 on the C, pure carbonate rock is undecided (follow-up 2)
+  r0 <- classify_oebs2011(p, on_missing = "silent")
+  expect_match(r0$name, "kalkbraunlehm"); expect_match(r0$name, "braunerde")
+  expect_true("caso4_pct" %in% r0$missing_data)
+  p$horizons$caso4_pct <- c(NA, NA, 0)
   r <- classify_oebs2011(p, on_missing = "silent")
   expect_identical(r$levels$code[r$levels$level == "types"], "braunerde")
   expect_true(r$evidence_grade %in% c("C", "D"))
@@ -204,4 +225,12 @@ test_that("KA6 item 19: Dh is the KA5 Ex; a bare E or M stays unread in a KA6 pr
   expect_identical(d5$code[2:3], c("E", "M"))
   # Au stays unread until the KA6 book
   expect_true(is.na(.ka5_designations(c("Au", "Bv"), site = list(designation_system = "KA6"))$code[1L]))
+})
+
+test_that("the KA5-route cap applies only to exits that test horizons (follow-up 5)", {
+  for (t in c("dy", "gyttja", "sapropel")) {
+    r <- classify_oebs2011(make_oebs2011_example(t), on_missing = "silent")
+    expect_identical(r$evidence_grade, "A", info = t)
+    expect_false(any(grepl("KA5 recogniser", r$warnings)), info = t)
+  }
 })

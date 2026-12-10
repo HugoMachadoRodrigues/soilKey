@@ -131,7 +131,13 @@ classify_oebs2011 <- function(pedon, rules = NULL, on_missing = c("warn", "silen
   prov_notes <- .oebs_provisional_notes(trace)
   # v0.9.503 (Hugo, 2026-12-09, at_oebs item 12 b): horizons read through the
   # KA5 recogniser stand in for the OeBS ones: the result is provisional
-  if ((length(prov_notes) || any(view$frame$route == "ka5")) && !is.na(grade) && grade %in% c("A", "B")) grade <- "C"
+  # v0.9.503 (Hugo, 2026-12-09, at_oebs follow-up 5): only where the decision
+  # rests on recognised horizons; an exit decided by site and sediment alone
+  # (Dy, Gyttja, Sapropel) keeps its grade
+  horizon_free <- !is.null(r$assigned) &&
+    all(.oebs_exit_predicates(r$assigned$tests) %in% .OEBS_HORIZON_FREE)
+  ka5_cap <- any(view$frame$route == "ka5") && !horizon_free
+  if ((length(prov_notes) || ka5_cap) && !is.na(grade) && grade %in% c("A", "B")) grade <- "C"
   missing_data <- collect_missing_attributes(do.call(c, unname(trace)))
   ambiguities <- .hier_ambiguities(trace, c("types", "subtypes"),
                                    list(types = r$assigned$code, subtypes = NULL))
@@ -151,7 +157,7 @@ classify_oebs2011 <- function(pedon, rules = NULL, on_missing = c("warn", "silen
       "they fail, so it is inferred by elimination and the evidence grade is at most C."),
       length(r$undecided), paste(r$undecided, collapse = ", ")))
   warnings <- c(warnings, prov_notes, .oebs_provisional_notes(trace, "assumed"))
-  if (any(view$frame$route == "ka5"))
+  if (ka5_cap)
     warnings <- c(warnings, paste("Some layers are not written in a declared OeBS notation: their horizons come",
                                   "from the KA5 recogniser, mapped to the OeBS horizons (items 12, 20)."))
   if (length(view$notes)) warnings <- c(warnings, paste0("OeBS notation: ", view$notes, "."))
@@ -189,6 +195,20 @@ classify_oebs2011 <- function(pedon, rules = NULL, on_missing = c("warn", "silen
                           order = o$code, order_name = o$name, code_2002 = t$code_2002 %||% NA_character_)
   }
   out
+}
+
+# Predicates that read no horizon (the site and the sediment named).
+.OEBS_HORIZON_FREE <- c("subaqueous_oebs", "sediment_oebs")
+.oebs_exit_predicates <- function(tests) {
+  if (!is.list(tests)) return(character(0))
+  nm <- names(tests)
+  out <- character(0)
+  for (k in seq_along(tests)) {
+    key <- if (is.null(nm)) "" else nm[k]
+    if (key %in% c("all_of", "any_of", "none_of") || !nzchar(key)) out <- c(out, .oebs_exit_predicates(tests[[k]]))
+    else out <- c(out, key)
+  }
+  unique(out)
 }
 
 # The notes of the predicates that passed on a stand-in.

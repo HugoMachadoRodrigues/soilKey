@@ -173,6 +173,12 @@ make_oebs2011_example <- function(type = "braunerde") {
     sapropel = { site_add$subaqueous <- TRUE; site_add$sulfide_odour <- TRUE
       H(c(NA, NA), c(0, 30), c(30, 60), oc_pct = c(10, 4), layer_origin = c("sapropel", NA)) }
   )
+  # v0.9.503 (Hugo, 2026-12-09, at_oebs follow-up 2): CaSO4 is a measurement;
+  # these profiles record it (none) on their C, so the purity of the substrate
+  # is decided
+  if (type %in% c("pararendzina", "ranker", "tschernosem", "paratschernosem", "braunerde", "feuchtschwarzerde")) {
+    h$caso4_pct <- ifelse(grepl("^C", h$designation), 0, NA_real_)
+  }
   PedonRecord$new(site = c(site, site_add),
                   horizons = ensure_horizon_schema(data.table::as.data.table(h)))
 }
