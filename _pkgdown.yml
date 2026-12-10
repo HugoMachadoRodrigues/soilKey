@@ -245,6 +245,16 @@ reference:
       - classify_ka5
       - make_ka5_example
 
+  - title: "Polish soil classification, SGP6 2019 (experimental)"
+    desc: >
+      The 9 orders and 30 types of the Systematyka gleb Polski (6th edition,
+      2019), named in Polish as printed, with up to two subtypes by the rules
+      of the book and the computable varieties. Reads the Polish horizon
+      notation when it is declared or shown by its own signs.
+    contents:
+      - classify_sgp6
+      - make_sgp6_example
+
   - title: "Chinese Soil Taxonomy 2001 (experimental)"
     desc: >
       The 14 orders and 39 suborders of the Chinese Soil Taxonomy (Cooperative
