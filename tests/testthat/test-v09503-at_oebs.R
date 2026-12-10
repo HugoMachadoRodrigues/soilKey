@@ -91,9 +91,26 @@ test_that("carbonate-free is under 0.5 %; pure carbonate rock is over 75 %", {
   expect_false(.oebs_passed(rock_pure_carbonate_oebs, rk(75)))
   expect_true(.oebs_passed(rock_pure_carbonate_oebs, rk(75.1)))
   expect_true(.oebs_passed(rock_pure_carbonate_oebs, rk(60, so4 = 20)))
-  # CaSO4 is a measurement: not measured, 75 % carbonate or less is undecided
-  expect_true(is.na(.oebs_passed(rock_pure_carbonate_oebs, rk(75, so4 = NA))))
+  # gypsum as a field observation (follow-up 2 b): nothing recorded, CaSO4
+  # absent with a note; a sign of gypsum not measured, undecided
+  r0 <- rock_pure_carbonate_oebs(rk(75, so4 = NA))
+  expect_false(r0$passed)
+  expect_true(r0$assumed)
+  expect_match(r0$notes, "no gypsum recorded")
   expect_true(.oebs_passed(rock_pure_carbonate_oebs, rk(80, so4 = NA)))
+  gv <- .oebs_test_p(c("A", "Cn"), c(0, 20), c(20, 50), oc_pct = c(5, 0.1), carbonate_whole_soil_pct = c(NA, 60),
+                     gypsum_visible_pct = c(NA, 5))
+  r1 <- rock_pure_carbonate_oebs(gv)
+  expect_true(is.na(r1$passed))
+  expect_true("caso4_pct" %in% r1$missing)
+  gs <- .oebs_test_p(c("A", "Cn,cs"), c(0, 20), c(20, 50), oc_pct = c(5, 0.1), carbonate_whole_soil_pct = c(NA, 60))
+  expect_true(is.na(.oebs_passed(rock_pure_carbonate_oebs, gs)))
+  gl <- .oebs_test_p(c("A", "Cn"), c(0, 20), c(20, 50), oc_pct = c(5, 0.1), carbonate_whole_soil_pct = c(NA, 60),
+                     site = list(parent_material = "Anhydrit"))
+  expect_true(is.na(.oebs_passed(rock_pure_carbonate_oebs, gl)))
+  # a measured CaSO4 always decides
+  expect_false(.oebs_passed(rock_pure_carbonate_oebs, .oebs_test_p(c("A", "Cn,cs"), c(0, 20), c(20, 50),
+    oc_pct = c(5, 0.1), carbonate_whole_soil_pct = c(NA, 60), caso4_pct = c(NA, 10))))
   # a loose C counts as the substrate
   lc <- .oebs_test_p(c("A", "Cv"), c(0, 20), c(20, 80), oc_pct = c(3, 0.2), caco3_pct = c(NA, 0), caso4_pct = c(NA, 0))
   expect_false(.oebs_passed(rock_pure_carbonate_oebs, lc))
@@ -189,12 +206,9 @@ test_that("an undeclared Austrian profile is read through the KA5 recogniser, pr
       bottom_cm = c(10, 50, 100), oc_pct = c(4, 0.6, 0.1), caco3_pct = 0,
       munsell_hue_moist = c("10YR", "10YR", "2.5Y"), munsell_value_moist = c(3, 5, 6),
       munsell_chroma_moist = c(2, 6, 3)))))
-  # without CaSO4 on the C, pure carbonate rock is undecided (follow-up 2)
-  r0 <- classify_oebs2011(p, on_missing = "silent")
-  expect_match(r0$name, "kalkbraunlehm"); expect_match(r0$name, "braunerde")
-  expect_true("caso4_pct" %in% r0$missing_data)
-  p$horizons$caso4_pct <- c(NA, NA, 0)
+  # no gypsum recorded: CaSO4 absent, with a note (follow-up 2 b)
   r <- classify_oebs2011(p, on_missing = "silent")
+  expect_true(any(grepl("no gypsum recorded", r$warnings)))
   expect_identical(r$levels$code[r$levels$level == "types"], "braunerde")
   expect_true(r$evidence_grade %in% c("C", "D"))
   expect_true(any(grepl("KA5 recogniser", r$warnings)))

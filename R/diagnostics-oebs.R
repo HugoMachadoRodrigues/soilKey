@@ -737,9 +737,39 @@ kultur_rohboden_oebs <- function(pedon, ...) {
   m <- .oebs_rows(v, .oc_C)
   which(m %in% TRUE)
 }
-# The carbonate (and sulphate) of the rock or the substrate: measured on a C
-# (carbonate_whole_soil_pct, else caco3_pct; a loose C is the substrate of
-# 79 p. 12 as a solid one is the rock), plus CaSO4 where measured.
+# v0.9.503 (Hugo, 2026-12-09, at_oebs follow-up 2 b): gypsum is read as a
+# field observation. A sign of gypsum anywhere in the profile: visible
+# gypsum or synthetic gypsum recorded, gypsum measured above zero, a gypsum
+# suffix written (cs in the declared OeBS notation, 79 Tab. 2 pp. 18-19; y
+# after a master in a row not written in it; the KA5 field code Sgb), or an
+# evaporite named in the lithology (gypsum, anhydrite, Haselgebirge). Returns
+# TRUE or FALSE, with the signs found.
+.oebs_gypsum_signs <- function(pedon) {
+  v <- .oebs_view(pedon)
+  h <- v$h; fr <- v$frame
+  found <- character(0)
+  for (i in seq_len(nrow(fr))) {
+    for (col in c("gypsum_visible_pct", "artefacts_synthetic_gypsum_pct", "gypsum_lt20mm_pct", "caso4_pct")) {
+      x <- .oebs_num(h, i, col)
+      if (!is.na(x) && x > 0) found <- c(found, sprintf("%s in layer %d", col, i))
+    }
+    d <- fr$designation[i]
+    if (fr$route[i] == "oebs") {
+      if (any(vapply(fr$codes[[i]], function(x) "cs" %in% .oc_sfx(x), NA))) found <- c(found, sprintf("suffix cs in %s", d))
+    } else if (!is.na(d) && (grepl("^(I{1,3}|IV|VI{0,3}|V|[0-9]+)?[A-Z]{1,2}[a-z]*y[a-z]*[0-9]*$", d) || grepl("Sgb", d, fixed = TRUE))) {
+      found <- c(found, sprintf("a gypsum mark in %s", d))
+    }
+  }
+  lith <- .oebs_lithology(pedon)
+  if (grepl("gyps|anhydrit|evaporit|haselgebirge", lith)) found <- c(found, "an evaporite named in the lithology")
+  list(any = length(found) > 0L, signs = unique(found))
+}
+
+# The carbonate (and sulphate) of the rock or the substrate: measured on a C,
+# solid (the rock) or loose (the substrate of 79 p. 12; follow-up 3):
+# carbonate_whole_soil_pct, else caco3_pct; plus CaSO4 (caso4_pct, else
+# gypsum_lt20mm_pct). CaSO4 not measured: absent when no sign of gypsum is
+# recorded (noted), undecided otherwise (follow-up 2 b).
 .oebs_rock_carbonate <- function(pedon) {
   v <- .oebs_view(pedon)
   h <- v$h
@@ -748,31 +778,38 @@ kultur_rohboden_oebs <- function(pedon, ...) {
     w <- .oebs_num(h, i, "carbonate_whole_soil_pct")
     if (!is.na(w)) w else .oebs_num(h, i, "caco3_pct")
   }, 0)
-  so4 <- vapply(rows, function(i) .oebs_num(h, i, "caso4_pct"), 0)
-  tot <- ifelse(is.na(carb), NA_real_, carb + ifelse(is.na(so4), 0, so4))
+  so4 <- vapply(rows, function(i) {
+    x <- .oebs_num(h, i, "caso4_pct")
+    if (!is.na(x)) x else .oebs_num(h, i, "gypsum_lt20mm_pct")
+  }, 0)
+  gy <- .oebs_gypsum_signs(pedon)
+  so4_missing <- !is.na(carb) & is.na(so4)
+  assumed <- any(so4_missing) && !gy$any
+  so4_use <- ifelse(is.na(so4), if (gy$any) NA_real_ else 0, so4)
+  tot <- carb + so4_use
   fl <- unlist(v$frame$flags[rows])
-  lith <- .oebs_lithology(pedon)
   list(carbonate = if (any(!is.na(carb))) max(carb, na.rm = TRUE) else NA_real_,
        value = if (any(!is.na(tot))) max(tot, na.rm = TRUE) else NA_real_,
-       so4_missing = any(!is.na(carb) & is.na(so4)),
-       ka5 = intersect(c("rock_c", "rock_e", "rock_i"), fl), lith = lith, rows = rows)
+       undecided_so4 = any(so4_missing) && gy$any, assumed = assumed, gypsum = gy,
+       ka5 = intersect(c("rock_c", "rock_e", "rock_i"), fl), lith = .oebs_lithology(pedon), rows = rows)
 }
-# v0.9.503 (Hugo, 2026-12-09, at_oebs follow-up 2): CaSO4 is a measurement;
-# not measured, a carbonate of 75 % or less leaves the purity undecided (it
-# may be sulphate rock), unless the lithology or a KA5 prefix speaks.
 rock_pure_carbonate_oebs <- function(pedon, ...) {
   rc <- .oebs_rock_carbonate(pedon)
   lim <- .oebs_thr("pure_carbonate_rock_min_pct")
   if (!is.na(rc$value) && rc$value > lim) return(.oebs_p(TRUE, layers = rc$rows))
   if (grepl("dolomit|gyps", rc$lith)) return(.oebs_p(TRUE, provisional = TRUE,
     notes = "pure carbonate rock read from the lithology (dolomite or gypsum rock; item 10)"))
-  if (!is.na(rc$value) && !rc$so4_missing) return(.oebs_p(FALSE, layers = rc$rows))
+  if (!is.na(rc$value) && !rc$undecided_so4) {
+    return(.oebs_p(FALSE, layers = rc$rows, assumed = rc$assumed,
+      notes = if (rc$assumed) "CaSO4 not measured and no gypsum recorded (no visible gypsum, gypsum suffix or evaporite): read as absent; not pure carbonate rock (item 10)"))
+  }
   if (length(rc$ka5)) return(.oebs_p("rock_c" %in% rc$ka5 && !any(c("rock_e", "rock_i") %in% rc$ka5), provisional = TRUE,
     notes = "the purity of the rock is read from the KA5 prefix written (c: 75 % carbonate or more)"))
   if (grepl("granit|gneis", rc$lith)) return(.oebs_p(FALSE, provisional = TRUE,
     notes = "not pure carbonate rock: read from the lithology (granite or gneiss; item 10)"))
-  if (!is.na(rc$value)) return(.oebs_p(NA, layers = rc$rows, missing = "caso4_pct",
-    notes = "carbonate of the rock or substrate 75 % or less, CaSO4 not measured: pure carbonate (or sulphate) rock or not, undecided (item 10)"))
+  if (rc$undecided_so4) return(.oebs_p(NA, layers = rc$rows, missing = "caso4_pct",
+    notes = sprintf("gypsum recorded (%s) but CaSO4 not measured: pure carbonate (or sulphate) rock or not, undecided (item 10)",
+                    paste(rc$gypsum$signs, collapse = "; "))))
   .oebs_p(NA, missing = "carbonate_whole_soil_pct",
           notes = "the carbonate of the rock is not measured: over 75 % or not, undecided (item 10)")
 }
