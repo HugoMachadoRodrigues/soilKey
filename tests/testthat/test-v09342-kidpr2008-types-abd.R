@@ -6,6 +6,11 @@
 # Russian notation, except the undesignated twins, which go through the key
 # to horizons on the data.
 
+# v0.9.499 (Hugo, 2026-12-09, item 8): a level that stops with no class and
+# nothing undecided is recorded as "<level>:none" in provisional_because; the
+# checks below that nothing was left undecided leave it out.
+.undecided499 <- function(pb) pb[!grepl(":none$", pb)]
+
 # --- builders ------------------------------------------------------------------------
 
 .ab_ped <- function(tokens, site = list(), ...) {
@@ -98,7 +103,7 @@
 .ab_q15 <- function(r, div, near = character(0)) {
   expect_identical(r$levels$code[2L], div)
   expect_identical(nrow(r$levels), 2L)
-  expect_length(r$provisional_because, 0L)
+  expect_length(.undecided499(r$provisional_because), 0L)
   w <- grep("Combination not provided by the Field Guide of 2008", r$warnings, value = TRUE)
   expect_length(w, 1L)
   expect_true(all(near %in% names(r$trace$types_nearest)))
@@ -183,7 +188,7 @@ test_that("every formula of trunks A, B and D, as a profile in the Russian notat
     r <- do.call(.ab_of, c(list(tk, site = if (d == "BA") .ab_fp else list()), rk))
     info <- paste(k, paste(tk, collapse = " "))
     expect_identical(r$levels$code, c(substr(k, 1L, 1L), if (d == "DA") "[DA]" else d, sprintf("[%s]", k)), info = info)
-    expect_length(r$provisional_because, 0L)
+    expect_length(.undecided499(r$provisional_because), 0L)
     expect_false(any(grepl("not provided|undecided", r$warnings)), info = info)
     ev <- r$trace$types[[sprintf("[%s]", k)]]$evidence[[1L]]$evidence
     expect_identical(as.character(ev$intergrades), if (k %in% names(inter)) inter[[k]] else character(0), info = info)
@@ -199,7 +204,7 @@ test_that("the example of each division of trunks A, B and D reaches its type", 
   for (d in names(ex)) {
     r <- .ab_class(make_kidpr2008_example(d))
     expect_identical(paste(r$levels$code, collapse = "/"), ex[[d]], info = d)
-    expect_length(r$provisional_because, 0L)
+    expect_length(.undecided499(r$provisional_because), 0L)
   }
 })
 
@@ -228,7 +233,7 @@ test_that("Q14: the buried soil within 100 cm, the substrate of trunk D, the roc
   expect_identical(.ab_codes(c("TJ:40", "TT:30", "R:30")), "A/AA/[AA05]")
   r <- .ab_of(c("TJ:40", "TT:30", "C:30"))
   expect_identical(r$levels$code, c("A", "AA", "[AA05]"))
-  expect_length(r$provisional_because, 0L)
+  expect_length(.undecided499(r$provisional_because), 0L)
   expect_identical(.ab_codes(c("TJ:40", "TT:30", "C~~:30")), "A/AA/[AA05]")
   .ab_q15(.ab_of(c("TJ:40", "TT:60")), "AA", "[AA05]")
   # loose rock under the peat closes no other formula
@@ -302,7 +307,7 @@ test_that("the peat of trunk A: TT below the upper 50 cm of the body; a T is TO 
   # one layer of TO across the line is TO above it and TT below
   r <- .ab_of(c("TO:120"))
   expect_identical(r$levels$code, c("A", "AA", "[AA01]"))
-  expect_length(r$provisional_because, 0L)
+  expect_length(.undecided499(r$provisional_because), 0L)
   expect_identical(.ab_codes(c("TE:30", "TE:90", "G:20")), "A/AA/[AA04]")
   # under PT the peat T starts within 50 cm: TT below the line
   expect_identical(.ab_codes(c("PT:25", "T:100")), "A/AB/[AB01]")
@@ -344,7 +349,7 @@ test_that("the substrate of trunk D: no horizon is loose rock, the mark from the
   expect_identical(rk(rock_origin = "gypsum")$levels$code[3L], "[DA09]")
   r <- rk(rock_origin = "granite")
   expect_identical(r$levels$code[3L], "[DA05]")
-  expect_length(r$provisional_because, 0L)
+  expect_length(.undecided499(r$provisional_because), 0L)
   r <- rk()
   expect_identical(r$levels$code[3L], "[DA05]")
   expect_true("types:[DA09]" %in% r$provisional_because)
@@ -386,7 +391,7 @@ test_that("undesignated twins reach their division and type through the key to h
     expect_true(all(identify_horizons(p, "kidpr2008")$route == "data"), info = k)
     r <- .ab_class(p)
     expect_identical(paste(r$levels$code, collapse = "/"), k, info = k)
-    expect_length(r$provisional_because, 0L)
+    expect_length(.undecided499(r$provisional_because), 0L)
     expect_true(any(grepl("key 2.1 run on", r$warnings)), info = k)
   }
 })
@@ -405,7 +410,7 @@ test_that("a chemozem is named by its pollutants and the soil it was, keyed with
     "\u0437\u0430\u0433\u0440\u044f\u0437\u043d\u0435\u043d\u043d\u044b\u0435 Cu, Ni, Co, ",
     "\u043f\u043e \u0438\u0441\u0445\u043e\u0434\u043d\u043e\u0439 \u043f\u043e\u0447\u0432\u0435: ",
     "\u0414\u0435\u0440\u043d\u043e\u0432\u043e-\u043f\u043e\u0434\u0437\u043e\u043b\u0438\u0441\u0442\u044b\u0435"))
-  expect_length(r$provisional_because, 0L)
+  expect_length(.undecided499(r$provisional_because), 0L)
   expect_identical(paste(r$trace$chemozem$original$levels$code, collapse = "/"), "C/CA/[CA04]")
   expect_identical(r$trace$chemozem$pollutants, c("Cu", "Ni", "Co"))
   expect_true(any(grepl("^Chemozem .*C/CA/\\[CA04\\]", r$warnings)))
@@ -418,7 +423,7 @@ test_that("a chemozem is named by its pollutants and the soil it was, keyed with
   expect_identical(r$levels$code[3L], "[CU:CA04]")
   expect_identical(r$name, "Chemozems, pollutants not recorded; original soil: Sod-podzolic")
   expect_true("pollutants" %in% r$missing_data)
-  expect_length(r$provisional_because, 0L)
+  expect_length(.undecided499(r$provisional_because), 0L)
   # the masked soil undecided at its type: the name provisional
   r <- .ab_of(c("O:10", "AY+X:10", "EL:15", "BT:40", "C:30"), pollutants = c(NA, "Cd", NA, NA, NA),
               contamination_hazard = c(NA, "extremely hazardous", NA, NA, NA))
@@ -502,7 +507,7 @@ test_that("D6: on the data route the floodplain surface over a buried humus hori
                allu(75, 120), site = .ab_fp)
     r <- .ab_class(p)
     expect_identical(r$levels$code, c("B", "BA", "[BA02]"), info = b)
-    expect_length(r$provisional_because, 0L)
+    expect_length(.undecided499(r$provisional_because), 0L)
   }
   p <- .ab_P(.ab_AY(0, 15), allu(15, 50), .ab_AY(50, 60, designation = "Ab"), gley(60, 120, layer_origin = "alluvium"),
              site = .ab_fp)
@@ -532,7 +537,7 @@ test_that("D1, D5 and the minor fixes of the chemozem name", {
   # a bare X layer leaves the masked profile
   r <- .ab_of(c("X:5", "AY:15", "EL:15", "BT:40", "C:30"), contamination_hazard = c("extremely hazardous", NA, NA, NA, NA))
   expect_identical(r$levels$code, c("C", "CU", "[CU:CA04]"))
-  expect_length(r$provisional_because, 0L)
+  expect_length(.undecided499(r$provisional_because), 0L)
   # the trace of the chemozem is an assigned step
   r <- .ab_class(make_kidpr2008_example("CU"))
   expect_true(isTRUE(r$trace$chemozem$passed))

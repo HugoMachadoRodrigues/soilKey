@@ -481,9 +481,11 @@ test_that("oxic B: 30 cm, retention and CEC per 100 g clay, traces, texture, bou
   r <- oxic_b_fao74(ox(two = TRUE, bnd = "abrupt"))
   expect_true(.ok(r))
   expect_identical(as.integer(r$layers), 2L)
+  # v0.9.499 (item 4): with no internal boundary recorded the two layers
+  # together are undecided; Bo1 (30 cm) still passes alone
   r <- oxic_b_fao74(ox(two = TRUE, bnd = NA))
   expect_true(.ok(r))
-  expect_true("oxic_internal_boundaries_not_recorded" %in% r$evidence$flags)
+  expect_identical(as.integer(r$layers), 2L)
   # rock structure below 5 %
   expect_false(.ok(oxic_b_fao74(ox(rock_structure_pct = 5))))
   # NH4Cl retention 10 or less: criterion read with cec_method nh4cl

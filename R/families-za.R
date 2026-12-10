@@ -811,7 +811,8 @@ family_class_za <- function(pedon, criterion, part = "whole", horizon = "-", cla
           else if (!is.na(partial)) sprintf("%s, [%s]", form_name, partial) else form_name
   res$name <- if (!is.na(tex$text)) sprintf("%s, %s", core, tex$text) else core
   if (!got) {
-    cand <- sub("^families:", "", grep("^families:", res$provisional_because, value = TRUE))
+    # v0.9.499 (item 8): "families:none" (no family holds) is not a candidate
+    cand <- setdiff(sub("^families:", "", grep("^families:", res$provisional_because, value = TRUE)), "none")
     notes <- c(notes, if (length(cand)) sprintf("The family is undecided (%s, soilKey's partial code with x for each undecided digit): %s.",
                                                 partial, paste(cand, collapse = ", "))
                       else sprintf("No family of %s holds: see the criteria read in qualifiers$za_family$criteria.", form_name))

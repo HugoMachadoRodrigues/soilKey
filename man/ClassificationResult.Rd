@@ -65,8 +65,13 @@ are in \code{trace}.}
 that could not be decided for lack of data, tested
 before the one assigned, makes the assignment
 provisional; these are those classes, as
-\code{"<level>:<code>"}. Empty when the assignment
-is firm or the classifier does not report it.}
+\code{"<level>:<code>"}. A level where no class
+passed and none was undecided, so that the name
+stops at the level above, is listed as
+\code{"<level>:none"} (since v0.9.499; also in
+\code{ambiguities}, with code \code{"none"}).
+Empty when the assignment is firm or the classifier
+does not report it.}
 
     \item{\code{phases}}{Soil phases of the systems that have them (the SCSJ
 2017: temperature, man-made and forest phases; the
