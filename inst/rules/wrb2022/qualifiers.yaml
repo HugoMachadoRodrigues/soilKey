@@ -350,12 +350,13 @@ rsg_qualifiers:
                 Vertic, Rhodic/Chromic, Nudiargic, Lamellic, Albic, Ferric,
                 Gypsic, Calcic, Yermic/Takyric, Skeletic, Dolomitic/Calcaric,
                 Haplic]
-    supplementary: [Arenic/Clayic/Loamic/Siltic, Andic, Aric, Columnic,
-                    Cutanic, Densic, Differentic, Epidystric/Hypereutric,
-                    Epic/Endic, Escalic, Fluvic, Fractic, Gelic, Humic/Ochric,
-                    Magnesic, Nechic, Nitic, Novic, Oxyaquic, Profondic,
-                    Pyric, Raptic, Sodic, Solimovic, Technic/Kalaic, Toxic,
-                    Transportic, Turbic, Vitric]
+    supplementary: [Arenic/Clayic/Loamic/Siltic, Andic, Aric,
+                    Neocambic/Neobrunic, Columnic, Cutanic, Densic,
+                    Differentic, Epidystric/Hypereutric, Epic/Endic, Escalic,
+                    Fluvic, Fractic, Gelic, Humic/Ochric, Magnesic, Nechic,
+                    Nitic, Novic, Oxyaquic, Profondic, Pyric, Raptic, Sodic,
+                    Solimovic, Technic/Kalaic, Toxic, Transportic, Turbic,
+                    Vitric]
 
   CM:   # Cambisols (WRB 2022 Ch 4, p. 123)
     principal: [Fragic, Thionic,

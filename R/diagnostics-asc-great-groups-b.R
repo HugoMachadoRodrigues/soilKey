@@ -255,9 +255,11 @@ magnesic_asc <- function(pedon, window = c("b2t", "b2", "b"), natric = FALSE,
                   ifelse(h$mg_cmol <= 0, FALSE, h$ca_cmol / h$mg_cmol < 0.1))
   mg <- .asc_b_major(pedon, x, ratio, window)
   passed <- if (isTRUE(natric)) .and3(mg, .asc_b_major(pedon, x, .asc_sodic(h), natric_window)) else mg
-  .asc_result(if (isTRUE(natric)) "gg_magnesic_natric" else "gg_magnesic", passed, integer(0), list(window = window),
-              if (is.na(passed)) c("ca_cmol", "mg_cmol", "na_cmol", "cec_cmol") else character(0),
-              "Great groups Magnesic, Magnesic-Natric")
+  r <- .asc_result(if (isTRUE(natric)) "gg_magnesic_natric" else "gg_magnesic", passed, integer(0), list(window = window),
+                   if (is.na(passed)) c("ca_cmol", "mg_cmol", "na_cmol", "cec_cmol") else character(0),
+                   "Great groups Magnesic, Magnesic-Natric")
+  # v0.9.505 (item 18): an undecided sodic part of very low charge says why
+  if (isTRUE(natric)) .asc_low_charge_flag(r, h) else r
 }
 
 #' Natric (Kurosols): sodic in the major part of the upper 0.2 m of the B2t
@@ -268,9 +270,10 @@ natric_asc <- function(pedon, window = c("upper_b2t", "upper_b2")) {
   passed <- .asc_b_major(pedon, x, .asc_sodic(x$h), window)
   # no B2 at all (the order reads the B2 as absent): no upper part of it
   if (window == "upper_b2" && is.na(passed) && identical(.asc_b2_rows(x), integer(0))) passed <- FALSE
-  .asc_result("gg_natric", passed, integer(0), list(),
-              if (is.na(passed)) c("na_cmol", "cec_cmol", "esp_pct") else character(0),
-              "Great groups Natric; glossary 'Sodic'")
+  r <- .asc_result("gg_natric", passed, integer(0), list(),
+                   if (is.na(passed)) c("na_cmol", "cec_cmol", "esp_pct") else character(0),
+                   "Great groups Natric; glossary 'Sodic'")
+  .asc_low_charge_flag(r, x$h)   # v0.9.505 (item 18)
 }
 
 # The base status of each horizon (glossary): exchangeable Ca, Mg, K and Na
@@ -294,40 +297,37 @@ natric_asc <- function(pedon, window = c("upper_b2t", "upper_b2")) {
 
 #' Dystrophic, Mesotrophic and Eutrophic: the base status of the major part
 #' of the B2t (or B2) below 5, from 5 to 15, or above 15 cmol(+)/kg clay;
-#' Eutrophic also needs B and BC horizons that are not calcareous. When no
-#' class covers the major part, the class of the thickness-weighted base
-#' status of the window (since 0.9.499).
+#' Eutrophic also needs B and BC horizons that are not calcareous, except in
+#' the Kurosols (`calcareous_clause = FALSE`, since 0.9.505). When no class
+#' covers the major part, none holds (the name stops above).
 #' @noRd
-base_status_asc <- function(pedon, class = c("dystrophic", "mesotrophic", "eutrophic"), window = c("b2t", "b2")) {
+base_status_asc <- function(pedon, class = c("dystrophic", "mesotrophic", "eutrophic"), window = c("b2t", "b2"),
+                            calcareous_clause = TRUE) {
   class <- match.arg(class); window <- match.arg(window)
   x <- .asc_horizons(pedon)
   bs <- .asc_base_status(x)
-  oks <- .asc_base_status_classes(bs)
-  ok <- oks[[class]]
+  ok <- .asc_base_status_classes(bs)[[class]]
+  # v0.9.505 (Hugo, 2026-12-09, item 16): the class is the one over the major
+  # part of the window ('more than half the specified thickness', glossary
+  # 'Major part', p. 135). When the base status of the window spreads over
+  # the classes and none covers its major part, none holds: the text gives no
+  # class for it, and a great group (or subgroup) that is 'not applied' is
+  # code ZZ, 'no appropriate class available' ('Operation and nomenclature',
+  # step 5 and the codes, pp. 8-9; Appendix 1, p. 155), so the name stops
+  # above and the stop is recorded (item 8).
+  # This withdraws the thickness-weighted mean of 0.9.499 (item 14; Hugo,
+  # 2026-12-09: item 16 prevails over item 14): the
+  # glossary's 'Weighted average' is a term of its own, used only where the
+  # text prints it.
   maj <- .asc_b_major(pedon, x, ok, window)
-  # v0.9.499 (Hugo, 2026-12-09, item 14): when the base status of the window
-  # spreads over two or three classes and none covers its major part (all
-  # three FALSE), the class is that of the thickness-weighted base status of
-  # the window, as Hugo decided for the ESP classes of the Sodosols on
-  # 2026-12-08 (audit B5). The window is unchanged (the whole B2t, or the
-  # B2; whether the text reads the upper 0.2 m is item 15, open). Every
-  # horizon of the window needs a base status; the lower and the upper bounds
-  # are weighted, and the class holds only when both fall in it (otherwise
-  # undecided). Up to 0.9.498 such a soil fitted no great group (or
-  # subgroup) and nothing was undecided.
-  split <- FALSE
-  if (identical(maj, FALSE)) {
-    all_false <- TRUE
-    for (k in setdiff(names(oks), class)) {
-      if (!identical(.asc_b_major(pedon, x, oks[[k]], window), FALSE)) { all_false <- FALSE; break }
-    }
-    if (all_false) {
-      split <- TRUE
-      maj <- .asc_base_status_by_mean(pedon, x, bs, window, class)
-    }
-  }
+  # v0.9.505 (Hugo, 2026-12-09): the Kurosols' Eutrophic is 'the major part
+  # of the B2t horizon is eutrophic' with no clause on calcareous B and BC
+  # horizons (Kurosols, great groups, p. 75; the other orders print the
+  # clause); the text is followed. Up to 0.9.499 the clause was read in the
+  # Kurosols too.
+  check_calc <- class == "eutrophic" && isTRUE(calcareous_clause)
   not_calc <- NA
-  passed <- if (class == "eutrophic") {
+  passed <- if (check_calc) {
     calc <- .asc_calcareous(x); b <- .asc_b_rows(x)
     not_calc <- if (!length(b)) NA else if (any(calc[b] %in% TRUE)) FALSE else if (all(calc[b] %in% FALSE)) TRUE else NA
     .and3(maj, not_calc)
@@ -339,16 +339,13 @@ base_status_asc <- function(pedon, class = c("dystrophic", "mesotrophic", "eutro
   # window itself is open. Up to 0.9.498 it always named the four cations
   # and clay, never the carbonate record.
   missing <- if (!is.na(passed)) character(0) else c(
-    if (is.na(maj)) .asc_base_status_missing(pedon, x, bs, ok, window, split),
-    if (class == "eutrophic" && is.na(not_calc) && !identical(maj, FALSE))
+    if (is.na(maj)) .asc_base_status_missing(pedon, x, bs, ok, window),
+    if (check_calc && is.na(not_calc) && !identical(maj, FALSE))
       .asc_calcareous_missing(x, .asc_b_rows(x)))
   .asc_result(paste0("gg_", class), passed, integer(0),
-              list(window = window, split_by_mean = split),
+              list(window = window, calcareous_clause = check_calc),
               missing,
-              sprintf("Great groups %s; glossary 'Base status'", tools::toTitleCase(class)),
-              notes = if (split) paste("No base-status class covers the major part of the window: the class is",
-                                       "that of its thickness-weighted base status (v0.9.499, item 14).")
-                      else NA_character_)
+              sprintf("Great groups %s; glossary 'Base status'", tools::toTitleCase(class)))
 }
 
 # The three base-status classes of each horizon (TRUE, FALSE, NA), from the
@@ -361,43 +358,6 @@ base_status_asc <- function(pedon, class = c("dystrophic", "mesotrophic", "eutro
     eutrophic = ifelse(!is.na(bs$lo) & bs$lo > 15, TRUE, ifelse(!is.na(bs$hi) & bs$hi <= 15, FALSE, NA)))
 }
 
-# v0.9.499 (item 14): `class` for the thickness-weighted base status of the
-# window: the B2t window of .asc_b_verdict() (each row weighed by its part
-# inside the window, the whole window covered), or the B2 rows of
-# .asc_b2_rows() weighed by their thickness, with every way the rows of
-# unknown role that may be B2 horizons can be in or out (up to 8); TRUE or
-# FALSE only when all agree. A row with no base status, or of unknown
-# thickness, leaves it undecided.
-.asc_base_status_by_mean <- function(pedon, x, bs, window, class) {
-  h <- x$h
-  verdict <- function(rows, wt) {
-    keep <- !is.na(wt) & wt > 0
-    if (anyNA(wt)) return(NA)
-    rows <- rows[keep]; wt <- wt[keep]
-    if (!length(rows) || anyNA(bs$lo[rows]) || anyNA(bs$hi[rows])) return(NA)
-    lo <- sum(bs$lo[rows] * wt) / sum(wt)
-    hi <- if (any(!is.finite(bs$hi[rows]))) Inf else sum(bs$hi[rows] * wt) / sum(wt)
-    switch(class,
-      dystrophic = if (hi < 5) TRUE else if (lo >= 5) FALSE else NA,
-      mesotrophic = if (lo >= 5 && hi <= 15) TRUE else if (hi < 5 || lo > 15) FALSE else NA,
-      eutrophic = if (lo > 15) TRUE else if (hi <= 15) FALSE else NA)
-  }
-  if (window == "b2") {
-    rows <- .asc_b2_rows(x)
-    if (is.null(rows) || !length(rows)) return(NA)
-    maybe <- .asc_b2_maybe(x)
-    if (length(maybe) > 8L) return(NA)
-    subsets <- lapply(seq_len(2^length(maybe)) - 1L, function(k) maybe[bitwAnd(k, 2^(seq_along(maybe) - 1L)) > 0])
-    ans <- vapply(subsets, function(extra) { r <- c(rows, extra); verdict(r, x$thick[r]) }, NA)
-    return(if (all(ans %in% TRUE)) TRUE else if (all(ans %in% FALSE)) FALSE else NA)
-  }
-  .asc_b_verdict(pedon, x, window, function(w) {
-    wt <- .asc_overlap(h$top_cm[w$rows], h$bottom_cm[w$rows], w$top, w$bottom)
-    if (anyNA(wt) || sum(wt) < (w$bottom - w$top) - 0.5) return(NA)
-    verdict(w$rows, wt)
-  })
-}
-
 # v0.9.499 (Hugo, 2026-12-09, item 7): what leaves a base-status test open.
 # The rows that may be in the window (the B2 horizons, from the textural B
 # down for the B2t, and the rows of unknown role that may be B2 horizons):
@@ -405,9 +365,8 @@ base_status_asc <- function(pedon, class = c("dystrophic", "mesotrophic", "eutro
 # (lab clay, and the field texture when neither is recorded; lab clay alone
 # when a field texture range straddles a limit). Where the class of every
 # row is known, what is left open is the window: unknown depths, rows of
-# unknown role (designation), the textural B that starts the B2t. A window
-# split between classes (`split`) needs the base status of every row of it.
-.asc_base_status_missing <- function(pedon, x, bs, ok, window, split = FALSE) {
+# unknown role (designation), the textural B that starts the B2t.
+.asc_base_status_missing <- function(pedon, x, bs, ok, window) {
   h <- x$h
   if (!x$any_known) return("designation")
   cand <- which(x$b2 %in% TRUE)
@@ -420,7 +379,7 @@ base_status_asc <- function(pedon, class = c("dystrophic", "mesotrophic", "eutro
   }
   maybe <- .asc_b2_maybe(x)
   rows <- sort(unique(c(cand, maybe)))
-  open <- rows[if (split) is.na(bs$lo[rows]) | is.na(bs$hi[rows]) else is.na(ok[rows])]
+  open <- rows[is.na(ok[rows])]
   out <- character(0)
   if (length(open)) {
     cats <- c("ca_cmol", "mg_cmol", "k_cmol", "na_cmol")
@@ -456,49 +415,32 @@ base_status_asc <- function(pedon, class = c("dystrophic", "mesotrophic", "eutro
 #' ESP great groups of the Sodosols: Subnatric (6 to less than 15),
 #' Mesonatric (15 to 25), Hypernatric (more than 25) in the major part of the
 #' upper 0.2 m of the B2t; with `mottled`, that part mottled too. When no
-#' class covers the major part, the class of the thickness-weighted ESP of
-#' that part (since 0.9.495).
+#' class covers the major part, none holds (since 0.9.505).
 #' @noRd
 esp_great_group_asc <- function(pedon, class = c("subnatric", "mesonatric", "hypernatric"), mottled = FALSE) {
   class <- match.arg(class)
   x <- .asc_horizons(pedon); h <- x$h
   e <- .asc_esp(h)
   esp <- e$esp
-  ok <- ifelse(e$low_charge, FALSE, ifelse(is.na(esp), NA, switch(class,
+  # v0.9.505 (Hugo, 2026-12-09, item 18): a horizon of very low charge has no
+  # ESP (glossary 'ESP', p. 129): its class is undecided (it had none)
+  ok <- ifelse(e$low_charge, NA, ifelse(is.na(esp), NA, switch(class,
     subnatric = esp >= 6 & esp < 15, mesonatric = esp >= 15 & esp <= 25, hypernatric = esp > 25)))
   # one major part that is in the class and, for the Mottled ones, mottled
+  # v0.9.505 (Hugo, 2026-12-09, item 16, review of audit B5): read as the
+  # base status is: the class over 'the major part of the upper 0.2 m of the
+  # B2t horizon' (Sodosols, great groups, p. 101; glossary 'Major part',
+  # p. 135); an upper B2t whose ESP spreads over the classes with none over
+  # its major part fits none (code ZZ: the name stops at the suborder and the
+  # stop is recorded), and one left open by a horizon of unknown ESP is
+  # undecided. This withdraws the thickness-weighted ESP of 0.9.495 (audit
+  # B5, 2026-12-08).
   passed <- .asc_b_major(pedon, x, if (isTRUE(mottled)) .and3v(ok, .asc_mottled_rows(h)) else ok, "upper_b2t")
-  # v0.9.495 (Hugo, 2026-12-08, audit B5): when the ESP of the upper 0.2 m
-  # of the B2t spreads over two classes and no class covers its major part,
-  # the class is that of the thickness-weighted ESP of that part (Sodosols,
-  # great groups); up to 0.9.494 such a soil fitted no great group and
-  # nothing was undecided. Every horizon of the part needs an ESP (a
-  # very-low-charge horizon is not sodic and has no class).
-  if (identical(passed, FALSE)) {
-    cls <- function(v) if (v >= 6 && v < 15) "subnatric" else if (v >= 15 && v <= 25) "mesonatric" else if (v > 25) "hypernatric" else "none"
-    by_mean <- .asc_b_verdict(pedon, x, "upper_b2t", function(w) {
-      known <- function(k) ifelse(e$low_charge, FALSE, ifelse(is.na(esp), NA, k))
-      maj <- vapply(c("subnatric", "mesonatric", "hypernatric"), function(k) {
-        okk <- known(switch(k, subnatric = esp >= 6 & esp < 15, mesonatric = esp >= 15 & esp <= 25, hypernatric = esp > 25))
-        .asc_major_part(x, w$rows, okk, w$top, w$bottom)
-      }, NA)
-      # a class covering the major part decides as above; an undecided one
-      # leaves it open
-      if (any(maj %in% TRUE) || anyNA(maj)) return(NA)
-      wt <- .asc_overlap(h$top_cm[w$rows], h$bottom_cm[w$rows], w$top, w$bottom)
-      keep <- !is.na(wt) & wt > 0
-      r <- w$rows[keep]; wt <- wt[keep]
-      if (!length(r) || anyNA(esp[r]) || any(e$low_charge[r]) || sum(wt) < (w$bottom - w$top) - 0.5) return(NA)
-      identical(cls(sum(esp[r] * wt) / sum(wt)), class)
-    })
-    if (isTRUE(by_mean) && isTRUE(mottled))
-      by_mean <- .and3(by_mean, .asc_b_major(pedon, x, .asc_mottled_rows(h), "upper_b2t"))
-    if (isTRUE(by_mean)) passed <- TRUE
-  }
-  .asc_result(paste0("gg_", if (isTRUE(mottled)) "mottled_" else "", class), passed, integer(0), list(),
-              if (is.na(passed)) c("na_cmol", "cec_cmol", "esp_pct", "redoximorphic_features_pct", "mottle_contrast")
-              else character(0),
-              "Sodosols, great groups; glossary 'ESP', 'Mottled horizon'")
+  r <- .asc_result(paste0("gg_", if (isTRUE(mottled)) "mottled_" else "", class), passed, integer(0), list(),
+                   if (is.na(passed)) c("na_cmol", "cec_cmol", "esp_pct", "redoximorphic_features_pct", "mottle_contrast")
+                   else character(0),
+                   "Sodosols, great groups; glossary 'ESP', 'Mottled horizon'")
+  .asc_low_charge_flag(r, h)   # v0.9.505 (item 18)
 }
 
 #' Effervescent (Sodosols): the fine earth of every horizon of the solum

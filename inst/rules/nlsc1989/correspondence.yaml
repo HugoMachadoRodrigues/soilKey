@@ -1,0 +1,78 @@
+# v0.9.504 (Hugo, 2026-12-09, nl_bodem item 24): correspondence of the
+# subgroups of the Dutch soil classification with the codes used elsewhere,
+# as a documented table; it is never used to classify. Columns:
+#   point_code: the subgroup part of the standard point code (24 pp. 63-75),
+#     also returned by classify_nlsc1989() in levels$point_code;
+#   map_units: the main units of the 1:50 000 soil map legend whose
+#     definition names the subgroup (24 sec. 4.3.1, pp. 97-110). The map
+#     units are many-to-many: they also use criteria outside the key
+#     (groundwater class, lime, texture, the amendments of sec. 4.3.12-13),
+#     so a unit is a hint, not an equivalence. Empty: no main unit named;
+#   wrb: the Reference Soil Groups of the WRB table 2.12 (24 pp. 42-43) for
+#     the subgroup's code; empty where the table gives none (it gives no code
+#     for Phaeozems, Umbrisols or Chernozems; vergraving F, H, G, A leads to
+#     Technosols and the additions t, x to Stagnosols or Planosols, which
+#     the subgroup alone does not show).
+# The krijteerdgronden (4q of 2024) are not keyed (item 3); 4q appears in
+# the WRB table under Leptosols.
+correspondence:
+  - {subgroup: "1.1.1.1", point_code: "1c", map_units: "hEV", wrb: "Histosols"}
+  - {subgroup: "1.1.1.2", point_code: "1d", map_units: "hV", wrb: "Histosols"}
+  - {subgroup: "1.1.2.1", point_code: "1g", map_units: "aEV", wrb: "Histosols"}
+  - {subgroup: "1.1.2.2", point_code: "1h", map_units: "aV, iV", wrb: "Histosols"}
+  - {subgroup: "1.2.1.1", point_code: "1k", map_units: "Vo", wrb: "Histosols"}
+  - {subgroup: "1.2.2.1", point_code: "1r", map_units: "pV", wrb: "Histosols"}
+  - {subgroup: "1.2.2.2", point_code: "1s", map_units: "kV", wrb: "Histosols"}
+  - {subgroup: "1.2.2.3", point_code: "1t", map_units: "zV, uV, iV", wrb: "Histosols"}
+  - {subgroup: "1.2.2.4", point_code: "1v", map_units: "V", wrb: "Histosols"}
+  - {subgroup: "2.1.1.1", point_code: "2c", map_units: "Y", wrb: "Podzols"}
+  - {subgroup: "2.1.1.2", point_code: "2d", map_units: "cY", wrb: "Podzols"}
+  - {subgroup: "2.1.1.3", point_code: "2g", map_units: "", wrb: "Podzols"}
+  - {subgroup: "2.1.1.4", point_code: "2h", map_units: "Y..b", wrb: "Podzols"}
+  - {subgroup: "2.1.1.5", point_code: "2i", map_units: "Y", wrb: "Podzols"}
+  - {subgroup: "2.2.1.1", point_code: "2k", map_units: "kWp", wrb: "Podzols"}
+  - {subgroup: "2.2.1.2", point_code: "2l", map_units: "vWp, uWp, iWp", wrb: "Podzols"}
+  - {subgroup: "2.2.1.3", point_code: "2m", map_units: "zWp, iWp", wrb: "Podzols; Gleysols"}
+  - {subgroup: "2.2.1.4", point_code: "2n", map_units: "vWp, uWp, iWp", wrb: "Podzols; Gleysols"}
+  - {subgroup: "2.2.2.1", point_code: "2o", map_units: "Hn", wrb: "Podzols"}
+  - {subgroup: "2.2.2.2", point_code: "2p", map_units: "Hn", wrb: "Podzols"}
+  - {subgroup: "2.2.2.3", point_code: "2q", map_units: "cHn", wrb: "Podzols"}
+  - {subgroup: "2.2.2.4", point_code: "2r", map_units: "Hn", wrb: "Podzols"}
+  - {subgroup: "2.3.1.1", point_code: "2v", map_units: "Hd", wrb: "Podzols"}
+  - {subgroup: "2.3.1.2", point_code: "2w", map_units: "cHd", wrb: "Podzols"}
+  - {subgroup: "2.3.1.3", point_code: "2x", map_units: "", wrb: "Podzols"}
+  - {subgroup: "2.3.1.4", point_code: "2z", map_units: "Hd", wrb: "Podzols"}
+  - {subgroup: "3.1.1.1", point_code: "3b", map_units: "BZn", wrb: "Retisols; Luvisols"}
+  - {subgroup: "3.1.1.2", point_code: "3c", map_units: "BLn, BKn", wrb: "Retisols; Luvisols"}
+  - {subgroup: "3.2.1.1", point_code: "3d", map_units: "BLb", wrb: "Retisols; Luvisols"}
+  - {subgroup: "3.2.1.2", point_code: "3f", map_units: "BZh", wrb: "Retisols; Luvisols"}
+  - {subgroup: "3.2.1.3", point_code: "3g", map_units: "BZd", wrb: "Retisols; Luvisols"}
+  - {subgroup: "3.2.1.4", point_code: "3h", map_units: "BLh, BKh", wrb: "Retisols; Luvisols"}
+  - {subgroup: "3.2.1.5", point_code: "3i", map_units: "BLd, BKd", wrb: "Retisols; Luvisols"}
+  - {subgroup: "4.1.1.1", point_code: "4r", map_units: "EZg, bEZ", wrb: "Anthrosols"}
+  - {subgroup: "4.1.1.2", point_code: "4s", map_units: "EZg, zEZ", wrb: "Anthrosols"}
+  - {subgroup: "4.1.2.1", point_code: "4w", map_units: "EL, EK", wrb: "Anthrosols"}
+  - {subgroup: "4.2.1.1", point_code: "4c", map_units: "Wo", wrb: ""}
+  - {subgroup: "4.2.1.2", point_code: "4d", map_units: "kWz, zWz, vWz, uWz, iWz, Wg", wrb: ""}
+  - {subgroup: "4.2.2.1", point_code: "4h", map_units: "pZg", wrb: ""}
+  - {subgroup: "4.2.2.2", point_code: "4i", map_units: "pZn", wrb: "Gleysols"}
+  - {subgroup: "4.2.2.3", point_code: "4k", map_units: "pZg", wrb: "Gleysols"}
+  - {subgroup: "4.2.3.1", point_code: "4m", map_units: "pMv, pRv", wrb: ""}
+  - {subgroup: "4.2.3.2", point_code: "4n", map_units: "pMo", wrb: ""}
+  - {subgroup: "4.2.3.3", point_code: "4o", map_units: "pMn, pKRn, pLn, pRn, KX, KT", wrb: ""}
+  - {subgroup: "4.2.3.4", point_code: "4p", map_units: "pMn, pKRn, pLn, pRn, KX, KT", wrb: ""}
+  - {subgroup: "4.3.1.1", point_code: "4t", map_units: "cZd", wrb: ""}
+  - {subgroup: "4.3.1.2", point_code: "4v", map_units: "tZd", wrb: ""}
+  - {subgroup: "4.3.2.1", point_code: "4x", map_units: "pRn", wrb: ""}
+  - {subgroup: "5.1.1.1", point_code: "5d", map_units: "MOb", wrb: ""}
+  - {subgroup: "5.1.1.2", point_code: "5f", map_units: "MOo", wrb: ""}
+  - {subgroup: "5.2.1.1", point_code: "5k", map_units: "Zn, Sn, M., F.", wrb: "Arenosols"}
+  - {subgroup: "5.2.1.2", point_code: "5h", map_units: "", wrb: "Arenosols"}
+  - {subgroup: "5.2.2.1", point_code: "5m", map_units: "Mv, Rv", wrb: "Fluvisols"}
+  - {subgroup: "5.2.2.2", point_code: "5n", map_units: "Mo, Ro", wrb: ""}
+  - {subgroup: "5.2.2.3", point_code: "5p", map_units: "Mn, Rn, KRn, Ln, KX, KT, M., F., K.", wrb: "Cambisols; Fluvisols"}
+  - {subgroup: "5.3.1.1", point_code: "5q", map_units: "K.", wrb: "Leptosols"}
+  - {subgroup: "5.3.2.1", point_code: "5t", map_units: "Zd", wrb: "Arenosols"}
+  - {subgroup: "5.3.2.2", point_code: "5v", map_units: "Zb", wrb: "Arenosols"}
+  - {subgroup: "5.3.3.1", point_code: "5x", map_units: "Rd, KRd, Lh, Ld, M.", wrb: "Cambisols; Fluvisols"}
+  - {subgroup: "", point_code: "4q", map_units: "K.", wrb: "Leptosols"}

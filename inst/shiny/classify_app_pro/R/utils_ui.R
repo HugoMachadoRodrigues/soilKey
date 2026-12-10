@@ -90,6 +90,11 @@ pro_fixture_catalog <- function() {
             "Granular Soils" = "granular", "Pallic Soils" = "pallic",
             "Brown Soils" = "brown", "Anthropic Soils" = "anthropic",
             "Recent Soils" = "recent", "Raw Soils" = "raw"),
+  sgp6 = c("Gleby organiczne" = "organiczne", "Gleby antropogeniczne" = "antropogeniczne",
+           "Gleby p\u0119czniej\u0105ce" = "peczniejace", "Gleby czarnoziemne" = "czarnoziemne",
+           "Gleby p\u0142owoziemne" = "plowoziemne", "Gleby bielicoziemne" = "bielicoziemne",
+           "Gleby glejoziemne" = "glejoziemne", "Gleby brunatnoziemne" = "brunatnoziemne",
+           "Gleby s\u0142abo ukszta\u0142towane" = "slabo_uksztaltowane", "Gleby rdzawe" = "rdzawe"),
   cu2015 = c("Tecnosoles" = "tecnosol", "Antrosoles" = "antrosol", "Histosoles" = "histosol",
              "Halom\u00f3rficos" = "halomorfico", "Gleysoles" = "gleysol", "Vertisoles" = "vertisol",
              "Fluvisoles" = "fluvisol", "Al\u00edticos" = "alitico", "Ferr\u00edticos" = "ferritico",
@@ -257,6 +262,12 @@ pro_fixture_catalog <- function() {
              "Trawal" = "trawal", "Augrabies" = "augrabies", "Brandvlei" = "brandvlei", "Coega" = "coega",
              "Knersvlakte" = "knersvlakte", "Glenrosa" = "glenrosa", "Mispah" = "mispah",
              "Dundee" = "dundee", "Namib" = "namib", "Witbank" = "witbank"),
+  # v0.9.504: the Dutch examples, one per order and ten subgroups (De Bakker and Schelling 1989)
+  nlsc1989 = c("Veengronden" = "veen", "Podzolgronden" = "podzol", "Brikgronden" = "brik",
+               "Eerdgronden" = "eerd", "Vaaggronden" = "vaag", "Meerveengronden" = "meer",
+               "Moerpodzolgronden" = "moer", "Veldpodzolgronden" = "veld", "Beemdbrikgronden" = "beemd",
+               "Tuineerdgronden" = "tuin", "Akkereerdgronden" = "akker", "Slikvaaggronden" = "slik",
+               "Duinvaaggronden" = "duin", "Vorstvaaggronden" = "vorst", "Ooivaaggronden" = "ooi"),
   # the German examples of the KA5 (2005), one per type of Tab. 51, labelled by
   # the type as printed
   ka5 = c("Erdniedermoor" = "KV", "Mulmniedermoor" = "KM", "Erdhochmoor" = "KH", "Hochmoor" = "HH",
@@ -271,7 +282,29 @@ pro_fixture_catalog <- function() {
           "Plaggenesch" = "YE", "Rigosol" = "YY", "Treposol" = "YU", "Hortisol" = "YO", "Stagnogley" = "SG",
           "Haftpseudogley" = "SH", "Pseudogley" = "SS", "Podsol" = "PP", "Fahlerde" = "LF",
           "Parabraunerde" = "LL", "Braunerde" = "BB", "Terra rossa" = "CR", "Terra fusca" = "CF",
-          "Pelosol" = "DD", "... \u00fcber Fersiallit" = "VV", "... \u00fcber Ferrallit" = "VW")
+          "Pelosol" = "DD", "... \u00fcber Fersiallit" = "VV", "... \u00fcber Ferrallit" = "VW"),
+  # v0.9.503 (Hugo, 2026-12-09, at_oebs): the Austrian types (OeBS 2011)
+  oebs2011 = c(
+               "Grobmaterial-Rohboden" = "grobmaterial_rohboden",
+               "Feinmaterial-Rohboden" = "feinmaterial_rohboden", "Rendzina" = "rendzina",
+               "Kalklehm-Rendzina" = "kalklehm_rendzina", "Pararendzina" = "pararendzina",
+               "Ranker" = "ranker", "Tschernosem" = "tschernosem", "Paratschernosem" = "paratschernosem",
+               "Braunerde" = "braunerde", "Parabraunerde" = "parabraunerde", "Semipodsol" = "semipodsol",
+               "Podsol" = "podsol", "Staupodsol" = "staupodsol", "Kalkbraunlehm" = "kalkbraunlehm",
+               "Kalkrotlehm" = "kalkrotlehm", "Farb-Substratboden" = "farb_substratboden",
+               "Textur-Substratboden" = "textur_substratboden", "Frostmusterboden" = "frostmusterboden",
+               "Kolluvisol" = "kolluvisol", "Kultur-Rohboden" = "kultur_rohboden",
+               "Gartenboden" = "gartenboden", "Rigolboden" = "rigolboden",
+               "Sch\u00fcttungsboden" = "schuettungsboden", "Deponieboden" = "deponieboden",
+               "Typischer Pseudogley" = "typischer_pseudogley", "Stagnogley" = "stagnogley",
+               "Hangpseudogley" = "hangpseudogley", "Haftn\u00e4sse-Pseudogley" = "haftnaesse_pseudogley",
+               "Reliktpseudogley" = "reliktpseudogley", "Auboden" = "auboden", "Augley" = "augley",
+               "Schwemmboden" = "schwemmboden", "Rohauboden" = "rohauboden", "Gley" = "gley",
+               "Nassgley" = "nassgley", "Hanggley" = "hanggley", "Solontschak" = "solontschak",
+               "Solonetz" = "solonetz", "Solontschak-Solonetz" = "solontschak_solonetz",
+               "Hochmoor" = "hochmoor", "Niedermoor" = "niedermoor", "Anmoor" = "anmoor",
+               "Feuchtschwarzerde" = "feuchtschwarzerde", "Dy" = "dy", "Gyttja" = "gyttja",
+               "Sapropel" = "sapropel")
 )
 
 # Resolve a make_*_canonical() name, or a national example written

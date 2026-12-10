@@ -76,7 +76,10 @@ jp_isis_benchmark <- function(cache = NULL, out = NULL, verbose = TRUE) {
   one <- function(i, system) {
     p <- tryCatch(soilKey::isis_profile_to_pedon(jp[[i]]), error = function(e) NULL)
     fn <- if (system == "scsj2017") soilKey::classify_scsj2017 else soilKey::classify_cscj2011
-    r <- if (is.null(p)) NULL else
+    # v0.9.500 (Hugo, 2026-12-09): a profile with no horizons is counted
+    # apart (no_horizons), not as an error; the scores do not change
+    nh <- !is.null(p) && (is.null(p$horizons) || !nrow(p$horizons))
+    r <- if (is.null(p) || nh) NULL else
       tryCatch(suppressWarnings(fn(p, on_missing = "silent")), error = function(e) NULL)
     lv <- if (!is.null(r) && is.data.frame(r$levels)) r$levels else NULL
     gg <- if (!is.null(lv) && nrow(lv)) lv$code[1L] else NA_character_
@@ -86,6 +89,7 @@ jp_isis_benchmark <- function(cache = NULL, out = NULL, verbose = TRUE) {
                provisional = !is.null(r) && length(r$provisional_because) > 0L,
                grade = if (is.null(r)) NA_character_ else as.character(r$evidence_grade %||% NA),
                agree = if (is.na(target)) NA else !is.na(gg) && gg == target,
+               no_horizons = nh, error = is.null(r) && !nh,
                stringsAsFactors = FALSE)
   }
   d <- do.call(rbind, lapply(c("scsj2017", "cscj2011"), function(s) do.call(rbind, lapply(seq_along(jp), one, system = s))))
@@ -94,7 +98,10 @@ jp_isis_benchmark <- function(cache = NULL, out = NULL, verbose = TRUE) {
     data.frame(system = z$system[1L], profiles = nrow(z), scored = sum(s), agree = sum(z$agree[s]),
                provisional = sum(z$provisional), stringsAsFactors = FALSE)
   }))
-  res <- list(profiles = d, score = score, version = as.character(utils::packageVersion("soilKey")),
+  res <- list(profiles = d, score = score,
+              n_no_horizons = tapply(d$no_horizons, d$system, sum),
+              n_error = tapply(d$error, d$system, sum),
+              version = as.character(utils::packageVersion("soilKey")),
               cache = basename(path))
   md <- .jp_isis_report(res)
   if (!is.null(out)) {
@@ -115,6 +122,9 @@ jp_isis_benchmark <- function(cache = NULL, out = NULL, verbose = TRUE) {
   for (i in seq_len(nrow(sc)))
     lines <- c(lines, sprintf("| %s | %d | %d | %d | %d |", sc$system[i], sc$profiles[i], sc$scored[i],
                               sc$agree[i], sc$provisional[i]))
+  for (sy in names(res$n_no_horizons))
+    lines <- c(lines, "", sprintf("%s: profiles with no horizons, not classified: %d. Classification errors: %d.",
+                                  sy, res$n_no_horizons[[sy]], res$n_error[[sy]]))
   lines <- c(lines, "", "| System | Profile | Label | Target | soilKey | Agrees | Provisional |",
              "|---|---|---|---|---|---|---|")
   for (i in seq_len(nrow(d)))

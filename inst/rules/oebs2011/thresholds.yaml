@@ -1,0 +1,53 @@
+# v0.9.503 (Hugo, 2026-12-09, at_oebs): the numbers of the Austrian key, read
+# by .oebs_thr() (R/diagnostics-oebs.R). "79" is Heft 79 (2011), "67" Heft 67
+# (2002); the item numbers are those of the decision sheet (readings.yaml).
+# Hard limits (item 17): a minimum written "at least" is inclusive, a limit
+# written "more than" is not; a depth window "within X cm" is top < X.
+thresholds:
+  om_factor: {value: 1.72, page: "79 p. 14", what: "organic matter = Corg x 1.72"}
+  organic_min_om_pct: {value: 35, page: "79 pp. 15-16; D7", what: "organic horizons (L, F, H, M, T): 35 % OM or more (Corg 20 %); 67 had 30 %"}
+  ai_om_max_pct: {value: [0.6, 1.2], page: "79 p. 17; item 11", what: "the Ai: OM 0.6 % or less (Schwereklassen I-II) or 1.2 % or less (III-V); between them undecided, the classes are not printed"}
+  ai_floor_max_cm: {value: 2, page: "67 p. 24; 79 p. 33", what: "the forest floor (F, H) of a raw soil: 2 cm or less (5 cm where patchy, not recorded)"}
+  g_rust_pct: {value: [5, 10], page: "79 p. 80; item 5", what: "Gr under 5 % rust mottles, Go over 10 %; 5 to 10 % has no name: the kind of G is undecided"}
+  gor_reduction_min_pct: {value: 50, page: "KA5 p. 105; item 5", what: "Go,r: rust over 10 % and reduction colours 50 % or more (the Gor of the KA5, borrowed)"}
+  carbonate_free_max_pct: {value: 0.5, page: "79 p. 12", what: "carbonate-free: under 0.5 % CaCO3 or no reaction with HCl"}
+  carbonate_depth_cm: {value: 100, page: "79 pp. 33-90; D20", what: "the carbonate subtypes read the upper 100 cm"}
+  pure_carbonate_rock_min_pct: {value: 75, page: "79 pp. 12, 36; D30", what: "pure carbonate rock: over 75 % carbonate plus sulphate"}
+  peat_min_cm: {value: 30, page: "79 p. 87; D10", what: "a peat soil: a sum of T horizons of 30 cm or more"}
+  anmoor_om_pct: {value: [10, 35], page: "79 pp. 24, 89; D8, item 21", what: "anmoor humus: 10 to under 35 % OM (always 10 %, not the 5 % of arable land)"}
+  anmoor_min_cm: {value: 30, page: "79 p. 89; item 22", what: "an Anmoor: more than 30 cm (30 cm exactly is the anmoorig subtype)"}
+  a_deep_cm: {value: 30, page: "67 p. 30; 79 pp. 45-47; item 8", what: "the humus horizon of the Tschernoseme more than 30 cm; 30 cm or less goes to the Ranker, Pararendzina or Rumpf branch"}
+  fse_mull_cm: {value: 25, page: "79 p. 90; D34", what: "the Feuchtschwarzerde: the upper 25 cm of the humus are mull"}
+  fse_mull_om_max_pct: {value: 10, page: "67 p. 84; 79 p. 90", what: "... with 10 % OM or less"}
+  salt_min_pct: {value: 0.3, page: "79 p. 84", what: "Solontschak: soluble salts over 0.3 %"}
+  ec_sat_min_dS_m: {value: 4, page: "79 p. 84; item 23", what: "or an EC of the saturation extract over 4000 uS/cm (4 dS/m)"}
+  na_sat_min_pct: {value: 15, page: "79 pp. 85-86", what: "Na saturation over 15 %"}
+  mg_sat_min_pct: {value: 30, page: "79 pp. 85-86", what: "Mg saturation over 30 %"}
+  sodic_ph_min: {value: 8.5, page: "79 pp. 85-86", what: "pH over 8.5"}
+  deponie_within_cm: {value: 70, page: "79 p. 67; D33", what: "the technogenic (and the placed) layer lies within the upper 70 cm"}
+  deponie_min_cm: {value: 20, page: "79 pp. 61, 67; D33", what: "a technogenic layer 20 cm or more"}
+  technogenic_artefacts_pct: {value: 50, page: "soilKey reading", what: "a layer is technogenic material when artefacts make 50 % or more of it (no number in the text); between 0 and 50 % undecided"}
+  placed_min_cm: {value: 40, page: "79 pp. 61, 66", what: "placed natural material 40 cm or more (Schuettungsboden)"}
+  trenched_min_cm: {value: 40, page: "79 p. 65", what: "trenching deeper than 40 cm (Rigolboden)"}
+  colluvial_min_cm: {value: 40, page: "79 p. 62", what: "colluvial material 40 cm or more (Kolluvisol)"}
+  augley_g_within_cm: {value: 100, page: "67 p. 39; D19", what: "the Augley: a G within 100 cm (read from 67, flagged)"}
+  b_min_cm: {value: 10, page: "67 pp. 26, 32; 79 p. 49", what: "a B soil: B (with AB and BC) 10 cm or more ..."}
+  b_min_solum_share: {value: 15, page: "67 pp. 26, 32; 79 p. 49", what: "... or 15 % of the solum (mineral top to the top of the C, item 22)"}
+  kultur_om_max_pct: {value: [1.5, 1.7], page: "79 p. 63; D32, item 11", what: "Kultur-Rohboden: OM under 1.5 % (1.7 % in heavy material); between them undecided"}
+  coarse_min_pct: {value: 40, page: "67 pp. 25, 30; 79 p. 33", what: "coarse material: over 40 % by volume of fragments over 2 mm"}
+  fine_cover_cm: {value: 30, page: "67 p. 30; 79 p. 33", what: "a fine cover over 30 cm counts as the substrate"}
+  bt_clay_min_pct: {value: 25, page: "79 p. 51; D21", what: "the Bt of the Parabraunerde: over 25 % clay ..."}
+  bt_clay_increase_pct: {value: 15, page: "79 p. 51; D21", what: "... and 15 % (relative) more than the topsoil or more"}
+  ae_podsol_min_cm: {value: 3, page: "79 pp. 53-54; D22", what: "an Ae of 3 cm or more (or an E) makes a Podsol; less, a Semipodsol"}
+  p_within_cm: {value: 50, page: "79 pp. 69-70; D13, item 4", what: "the P of a Pseudogley begins within the upper 50 cm of the mineral soil"}
+  p_min_cm: {value: 10, page: "79 p. 72; D14", what: "a P of 10 cm or more ..."}
+  agd_p_min_cm: {value: 20, page: "79 p. 72; D14", what: "... or Agd + P of 20 cm or more"}
+  g_within_cm: {value: 80, page: "79 p. 80; D12", what: "a Gr or Go,r beginning within 80 cm"}
+  slope_min_pct: {value: 8.75, page: "79 pp. 71, 82; item 20", what: "5 degrees = 8.75 % (the KA5 rounds it to 9 %)"}
+  slope_water_within_cm: {value: 40, page: "67 pp. 37, 39; 79 pp. 71, 82", what: "Hangpseudogley: the S within 40 cm; Hanggley: the water-bearing horizon within 40 cm"}
+  moder_lf_cm: {value: [2, 15], page: "79 pp. 22, 38; item 24", what: "Moder: L + F of 2 to 15 cm; Tangel: over 15 cm"}
+  fah_a_max_cm: {value: 2, page: "79 pp. 39, 44; 67 p. 29", what: "the Fels-Auflagehumusboden has no A (a coating of a few mm; under 2 cm)"}
+  proto_a_max_cm: {value: 5, page: "79 p. 37", what: "the Proto- subtypes: an A under 5 cm"}
+  brown_a_chroma_max: {value: 3, page: "79 p. 46; D29", what: "the Brauner Tschernosem: the A browner than 10YR 3/3 (chroma over 3)"}
+  brown_gley_min_cm: {value: 40, page: "79 p. 81; item 3", what: "the Brauner Gley: A + BG 40 cm or more (40 exactly is Brauner)"}
+  anmoor_agp_cm: {value: [10, 35], page: "79 p. 71; D16", what: "the Anmooriger Stagnogley: an AgP of 10 to 35 cm"}

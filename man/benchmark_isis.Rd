@@ -14,11 +14,19 @@ benchmark_isis(pedons, quiet = FALSE)
 \value{
 A data frame, one row per profile, with ISRIC's and soilKey's names,
   \code{wrb_agree} and \code{usda_order_agree} (\code{NA} where ISRIC gives
-  no comparable name) and the number of close calls of each key. The
+  no comparable name) and the number of close calls of each key. Since
+  v0.9.501, for a profile whose latest ISRIC name is of an older edition,
+  \code{isric_wrb_candidates_2022} gives the WRB 2022 groups that name can
+  stand for (\code{\link{translate_wrb_label}}) and
+  \code{wrb_edition_compatible} whether soilKey's group is among them (an
+  edition change rather than a key error); both are \code{NA} otherwise. The
   attribute \code{"wrb_editions"} is a data frame with one row per edition of
   ISRIC's latest name: the profiles, those soilKey named, those with the same
   Reference Soil Group, and whether the edition is scored. The counts of the
-  editions before 2022 are for information only.
+  editions before 2022 are for information only. Profiles with no horizons
+  (no layers, or sample rows only) cannot be classified and are left out of
+  the table; the attribute \code{"n_no_horizons"} gives their number and
+  \code{"no_horizons"} their codes.
 }
 \description{
 Classifies each pedon read by \code{\link{read_isis}} with the WRB 2022 and

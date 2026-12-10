@@ -776,6 +776,7 @@ reference:
       - load_afsp_sample
       - benchmark_afsp
       - wrb06_code_to_rsg
+      - translate_wrb_label
 
   - title: "LUCAS Soil 2018 (v0.9.49 -- v0.9.50)"
     contents:
