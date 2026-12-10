@@ -1,3 +1,81 @@
+# soilKey 0.9.501
+
+Correspondence tables between the WRB editions and the label reader
+`translate_wrb_label()`, with the decisions of 2026-12-09.
+
+## WRB editions: correspondence tables and `translate_wrb_label()` (Hugo, 2026-12-09)
+
+* New tables in `inst/extdata/wrb_correspondence/` (CSV, with a README):
+  the steps 1998-2006, 2006-2007, 2007-2014, 2014-2015 and 2015-2022 for the
+  Reference Soil Groups and the qualifiers, and the direct tables from each
+  of WRB 1998, 2006, 2007, 2014 and 2015 to WRB 2022. Each direct row gives
+  a WRB 2022 candidate, whether it is the default, the conditions along the
+  path, the flags `ambiguous`, `inferred` (from the texts),
+  `inferred_from_isis` and `unresolved`, and the page of
+  every step. `resolvers.csv` lists the qualifiers of an old name that point
+  to one candidate, `aliases.csv` the misprints read, `codes.csv` the codes
+  of each edition and whether each is unique. Built by
+  `data-raw/wrb_correspondence_build.py` from the work tables.
+* Cleaning of the work tables (corr items 4 to 6): the duplicate
+  Albeluvisols -> Gleysols row dropped; Leptosols -> Kastanozems and
+  Calcisols added for 1998; Aricic, Hypogyspic and Thaptic read as
+  misprints; Petroferric read as Petroplinthic; Hypoduric and Endoduric left
+  unresolved (not defined in 1998); 2006 Lixic read with CEC < 24; Ombric and
+  Rheic of 1998 read with the 2006 meaning and flagged; the 1998 Dystric and
+  Eutric left unresolved (both candidates); Solodic not translated to
+  Columnic; 179 qualifiers whose name stayed but whose diagnostic changed
+  now `same_name_changed_criteria`, with the diagnostic named.
+* 21 rows of the 2015-2022 step added after the ISIS check, flagged
+  `inferred_from_isis` (apart from `inferred`, which marks targets inferred
+  from the texts): every group keyed after the Plinthosols may become a
+  Plinthosol (WRB 2022 p106, any plinthic, pisoplinthic or petroplinthic
+  horizon starting <= 100 cm), and Ferralsols may become Acrisols, Lixisols,
+  Alisols or Luvisols (2022 p110, delta pH replaces geric properties in the
+  argic exception). The Plinthic, Pisoplinthic and Petroplinthic resolvers
+  rest on them; a resolver changes only the default, and the old group stays
+  among the candidates (a Pisoplinthic Alisol: Plinthosols by default,
+  Alisols a candidate).
+* New `translate_wrb_label(label, from, pedon = NULL)`: reads a name of WRB
+  1998, 2006 (also "WRB06"), 2007, 2014 or 2015 in that edition's syntax
+  (prefix forms such as "Calcari-", suffixes or supplementary qualifiers in
+  brackets, specifiers, RSG codes, qualifier codes when unique in the
+  edition, misprints, group names glued to a qualifier), and returns the WRB
+  2022 candidates, the default, the qualifier that chose it, a WRB 2022 name
+  built from the default group's lists, the flags and notes. A split is
+  resolved from the full name: Abruptic Stagnic Albeluvisol -> Planosols,
+  Umbric Albeluvisol -> Umbrisols, Technolithic Leptosol (2015) ->
+  Technosols. Stagnic alone does not resolve the Albeluvisols: the default
+  stays Retisols, with Stagnosols a candidate (ISRIC named all 3 Stagnic
+  Albeluvisols of ISIS Retisols in 2022). With `pedon`, it classifies the profile with
+  `classify_wrb2022()` and reports "compatible", "not compatible" or
+  "undecided". Vectorised and cached by label.
+* `wrb06_code_to_rsg()` reads the WRB 2006 table; the return is unchanged
+  (the default target, singular names, NA for unknown codes). Its help now
+  says AB has conditional targets (Retisols by default; Stagnosols,
+  Planosols, Umbrisols or Gleysols).
+* Benchmarks tell an edition change from a key error: AfSP sites carry
+  `reference_wrb_edition = "2006"` and `reference_wrb06_code`;
+  `benchmark_afsp()` returns `edition`, `disagreement` per profile ("agree",
+  "edition_change", "key_or_data") and `n_edition_change`;
+  `benchmark_isis()` returns `isric_wrb_candidates_2022` and
+  `wrb_edition_compatible` for profiles whose latest ISRIC name is older than
+  2022; LUCAS sites carry `reference_wrb_edition` when the CSV records it.
+* `benchmark_lucas_2018()` reads the ESDB code AB (Albeluvisols), and any
+  code its table lacks, through the WRB 1998 table (the Retisols) instead of
+  dropping it; `soilgrids_wrb_lut()` and the SoilGrids class names read the
+  2006 Albeluvisols through the 2006 table instead of a hard-coded RT.
+* Effect, ISIS (756 older labels of the 481 profiles ISRIC also named in
+  2022). Independent result, the tables as built from the texts: ISRIC's
+  2022 group is among the candidates for 741 (98.0 %) and equals the default
+  for 715 (94.6 %); reading the old group name as the 2022 name, as before
+  this version, matches 708 (93.7 %). With the rows and the Stagnic decision
+  that this check led to, 754 (99.7 %) and 735 (97.2 %), an in-sample figure
+  on the same profiles. AfSP: of 3360 WRB06 names, 3348 have their group
+  read; a qualifier of the name decides the default in 139; 93 defaults rest
+  on `inferred_from_isis` rows. LUCAS 2018: 400 of 18984 points on ESDB AB
+  had no reference and now have one (Retisols): 18389 -> 18789 points with a
+  reference group. SoilGrids: the class table is unchanged.
+
 # soilKey 0.9.500
 
 The Technosols key of WRB 2022 as worded, with the Technic, Hypertechnic
