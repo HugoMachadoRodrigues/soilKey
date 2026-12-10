@@ -585,6 +585,11 @@
 # failing; otherwise the field active-aluminium test (vivid red within a
 # minute, 2+ or more: yes; none or +-: no). Fibre not recorded is read as
 # under a sixth except in H and O horizons.
+# v0.9.499 (Hugo, 2026-12-09, item 10; IV.2, p. 25): the substitutes fail
+# together only when both are measured (P retention, and Alo + 1/2 Feo where
+# the edition reads it); one failing substitute with the other not measured
+# goes on to the field test, else stays undecided. Until 0.9.498 one failing
+# substitute decided.
 .scsj_kuroboku_rows <- function(h, des, oc, orig = NULL, edition = "scsj2017") {
   pac <- .scsj_col(h, "phosphate_absorption_coef")
   pr <- .scsj_col(h, "phosphate_retention_pct")
@@ -598,12 +603,16 @@
   # more volcanic ejecta by the phosphate absorption coefficient or the P
   # retention only (IV.5, flow chart p. 25, step B2 p. 26); Alo + 1/2 Feo
   # stands in only outside them
+  af_read <- rep(TRUE, length(pac))
   if (identical(edition, "cscj2011") && !is.null(orig)) {
     ej <- orig$ejecta %in% TRUE
     af[ej] <- NA_real_; af_lo[ej] <- NA_real_
+    af_read[ej] <- FALSE
   }
   sub_pass <- (!is.na(pr) & pr >= 85) | (!is.na(af_lo) & af_lo >= 2.0)
-  sub_known <- !is.na(pr) | !is.na(af)
+  # v0.9.499 (item 10): both substitutes measured (Alo + 1/2 Feo only where
+  # it is read) before they fail together
+  sub_known <- !is.na(pr) & (!is.na(af) | !af_read)
   field <- .scsj_active_al(.scsj_col(h, "active_al_test", NA_character_))
   p_crit <- ifelse(!is.na(pac), pac >= 1500,
             ifelse(sub_pass, TRUE, ifelse(sub_known, FALSE,
@@ -644,10 +653,15 @@
   # missing already puts Alo + 1/2 Feo above the range (IV.2, p. 27)
   af_lo <- .scsj_af_lower(alo, feo)
   # the CSCJ (IV.2) gives P retention as the only substitute
-  if (identical(edition, "cscj2011")) { af <- rep(NA_real_, length(pac)); af_lo <- af }
+  cscj <- identical(edition, "cscj2011")
+  if (cscj) { af <- rep(NA_real_, length(pac)); af_lo <- af }
+  # v0.9.499 (Hugo, 2026-12-09, item 10; IV.2, p. 27): out of the range only
+  # when every substitute the edition reads is known to be out of it; until
+  # 0.9.498 one known substitute out of the range decided
+  af_known <- cscj | !is.na(af) | (!is.na(af_lo) & af_lo >= 2.0)
   mid <- ifelse(!is.na(pac), pac >= 300 & pac < 1500,
          ifelse((!is.na(pr) & pr >= 25 & pr < 85) | (!is.na(af) & af >= 0.4 & af < 2.0), TRUE,
-         ifelse(!is.na(pr) | !is.na(af) | (!is.na(af_lo) & af_lo >= 2.0), FALSE, NA)))
+         ifelse(!is.na(pr) & af_known, FALSE, NA)))
   c3 <- ifelse(is.na(oc), NA, oc >= 3)
   crit3 <- .scsj_or(mid, c3)
   cf <- .scsj_col(h, "coarse_fragments_pct")
