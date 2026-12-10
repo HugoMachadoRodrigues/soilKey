@@ -198,6 +198,9 @@ fao_isis_benchmark <- function(cache = NULL, out = NULL, verbose = TRUE, pedons 
   # classify each profile once per edition it is labelled in
   todo <- unique(d[c("idx", "edition")])
   res <- vector("list", nrow(todo))
+  # v0.9.500 (Hugo, 2026-12-09): a profile with no horizons is counted apart
+  # (no_horizons), not as an error; it is not scored, as before
+  no_hz <- logical(nrow(todo))
   peds <- list()
   for (j in seq_len(nrow(todo))) {
     i <- todo$idx[j]
@@ -205,15 +208,17 @@ fao_isis_benchmark <- function(cache = NULL, out = NULL, verbose = TRUE, pedons 
     key <- as.character(i)
     if (is.null(peds[[key]])) peds[[key]] <- pedon_of(i)
     p <- peds[[key]]
+    no_hz[j] <- !identical(p, NA) && !is.null(p) && (is.null(p$horizons) || !nrow(p$horizons))
     # res[j] <- list(): assigning NULL with [[ ]] would drop the element
-    res[j] <- list(if (identical(p, NA)) NULL else
+    res[j] <- list(if (identical(p, NA) || no_hz[j]) NULL else
       tryCatch(suppressWarnings(soilKey::classify_fao(p, edition = todo$edition[j], on_missing = "silent")),
                error = function(e) NULL))
   }
   rk <- paste(todo$idx, todo$edition)
   dk <- paste(d$idx, d$edition)
   st <- do.call(rbind, lapply(res, function(r) as.data.frame(.fao_isis_result(r), stringsAsFactors = FALSE)))
-  st$error <- vapply(res, is.null, NA)
+  st$error <- vapply(res, is.null, NA) & !no_hz
+  st$no_horizons <- no_hz
   d <- cbind(d, st[match(dk, rk), , drop = FALSE])
   d$agree_group <- ifelse(is.na(d$group_code), NA, !is.na(d$sk_group) & d$sk_group == d$group_code)
   d$agree_unit <- ifelse(is.na(d$unit_code), NA, !is.na(d$sk_unit) & d$sk_unit == d$unit_code)
@@ -242,7 +247,7 @@ fao_isis_benchmark <- function(cache = NULL, out = NULL, verbose = TRUE, pedons 
   score <- do.call(rbind, lapply(editions, function(e) {
     # a profile soilKey could not run (no horizons in the record) is
     # reported apart, not scored
-    x <- d[d$edition == e & !is.na(d$group_code) & !d$error %in% TRUE, , drop = FALSE]
+    x <- d[d$edition == e & !is.na(d$group_code) & !d$error %in% TRUE & !d$no_horizons %in% TRUE, , drop = FALSE]
     one <- function(level, a, prov, stdin, sub = rep(TRUE, length(a))) {
       s <- !is.na(a) & sub
       k <- sum(a[s]); n <- sum(s); ci <- .fao_isis_wilson(k, n)
@@ -265,7 +270,8 @@ fao_isis_benchmark <- function(cache = NULL, out = NULL, verbose = TRUE, pedons 
     data.frame(edition = e, labels = nrow(x), read_group = sum(!is.na(x$group_code)),
                read_unit = sum(!is.na(x$unit_code)), with_subunit = sum(!is.na(x$subunit)),
                with_phase = sum(nzchar(x$phases)), nitosol_nitisol = sum(grepl("nitosol_nitisol", x$flags)),
-               variant = sum(x$matched_by %in% "variant"), error = sum(x$error %in% TRUE),
+               variant = sum(x$matched_by %in% "variant"), no_horizons = sum(x$no_horizons %in% TRUE),
+               error = sum(x$error %in% TRUE),
                classified = sum(x$fall_through %in% "no"),
                undecided = sum(x$fall_through %in% "undecided"),
                not_classified = sum(x$fall_through %in% "not_classified"),
@@ -286,7 +292,7 @@ fao_isis_benchmark <- function(cache = NULL, out = NULL, verbose = TRUE, pedons 
     }))
   }))
   confusion <- lapply(stats::setNames(editions, editions), function(e) {
-    x <- d[d$edition == e & !is.na(d$group_code) & !d$error %in% TRUE, , drop = FALSE]
+    x <- d[d$edition == e & !is.na(d$group_code) & !d$error %in% TRUE & !d$no_horizons %in% TRUE, , drop = FALSE]
     table(label = x$group_code, soilKey = ifelse(is.na(x$sk_group), "[none]", x$sk_group))
   })
   undecided <- lapply(stats::setNames(editions, editions), function(e) {
@@ -321,15 +327,15 @@ fao_isis_benchmark <- function(cache = NULL, out = NULL, verbose = TRUE, pedons 
                  res$cache, res$n_profiles, nrow(res$records)),
     "Each label is compared with soilKey's class in the same edition. 95 % intervals are Wilson intervals.",
     "A fall-through (no grouping passed; no residual group, Q5) counts as a disagreement.",
-    "A profile soilKey could not run (no horizons in the record: Not run) is not scored.", "",
+    "A profile with no horizons in the record (No horizons), or that soilKey could not run (Not run), is not scored.", "",
     "## Labels read", "",
-    "| Edition | Labels | Grouping read | Unit read | With ISRIC subunit | With phase | Nitosol/Nitisol | Variant | Not run | Classified | Undecided | Not classified | Provisional grouping | Stand-in grouping |",
-    "|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|")
+    "| Edition | Labels | Grouping read | Unit read | With ISRIC subunit | With phase | Nitosol/Nitisol | Variant | No horizons | Not run | Classified | Undecided | Not classified | Provisional grouping | Stand-in grouping |",
+    "|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|")
   for (i in seq_len(nrow(st)))
-    lines <- c(lines, sprintf("| %s | %d | %d | %d | %d | %d | %d | %d | %d | %d | %d | %d | %d | %d |",
+    lines <- c(lines, sprintf("| %s | %d | %d | %d | %d | %d | %d | %d | %d | %d | %d | %d | %d | %d | %d |",
                               ed_name[[st$edition[i]]], st$labels[i], st$read_group[i], st$read_unit[i],
                               st$with_subunit[i], st$with_phase[i], st$nitosol_nitisol[i], st$variant[i],
-                              st$error[i], st$classified[i], st$undecided[i], st$not_classified[i],
+                              st$no_horizons[i], st$error[i], st$classified[i], st$undecided[i], st$not_classified[i],
                               st$provisional_group[i], st$stand_in_group[i]))
   lines <- c(lines, "", "## Agreement", "",
              "| Edition | Level | n | Agree | % | 95 % CI | Firm n | Agree among firm | % firm | Provisional (classified) | Stand-in (classified) | Fall-through |",

@@ -361,6 +361,9 @@ benchmark_run_classification <- function(pedons,
                        usda    = function(p) classify_usda(p,
                                                               on_missing = "silent"))
 
+  # v0.9.500 (Hugo, 2026-12-09): profiles without horizons are skipped and
+  # counted in n_no_horizons (R/benchmark-no-horizons.R).
+  nh <- .benchmark_drop_no_horizons(pedons); pedons <- nh$pedons
   rows <- vector("list", length(pedons))
   for (i in seq_along(pedons)) {
     p <- pedons[[i]]
@@ -380,7 +383,8 @@ benchmark_run_classification <- function(pedons,
   rows <- rows[!vapply(rows, is.null, logical(1))]
   if (length(rows) == 0L)
     return(list(accuracy_top1 = NA_real_, accuracy_ci = c(NA_real_, NA_real_),
-                  confusion = NULL, per_pedon = data.frame()))
+                  confusion = NULL, per_pedon = data.frame(),
+                  n_no_horizons = nh$n_no_horizons))
   per_pedon <- do.call(rbind, lapply(rows, as.data.frame))
 
   # Choose comparison column + normalisation per level. v0.9.22:
@@ -522,6 +526,7 @@ benchmark_run_classification <- function(pedons,
     confusion     = conf,
     per_pedon     = per_pedon,
     n_evaluated   = nrow(per_pedon),
+    n_no_horizons = nh$n_no_horizons,
     system        = system,
     level         = level
   )

@@ -1299,9 +1299,15 @@ read_isis <- function(profile_codes = NULL, country = NULL, max_profiles = 100L,
 #'   attribute \code{"wrb_editions"} is a data frame with one row per edition of
 #'   ISRIC's latest name: the profiles, those soilKey named, those with the same
 #'   Reference Soil Group, and whether the edition is scored. The counts of the
-#'   editions before 2022 are for information only.
+#'   editions before 2022 are for information only. Profiles with no horizons
+#'   (no layers, or sample rows only) cannot be classified and are left out of
+#'   the table; the attribute \code{"n_no_horizons"} gives their number and
+#'   \code{"no_horizons"} their codes.
 #' @export
 benchmark_isis <- function(pedons, quiet = FALSE) {
+  # v0.9.500 (Hugo, 2026-12-09): profiles without horizons are skipped and
+  # counted apart (R/benchmark-no-horizons.R); classify_*() still refuses them.
+  nh <- .benchmark_drop_no_horizons(pedons); pedons <- nh$pedons
   rows <- lapply(pedons, function(p) {
     s <- p$site
     w <- tryCatch(classify_wrb2022(p, on_missing = "silent"), error = function(e) NULL)
@@ -1354,6 +1360,8 @@ benchmark_isis <- function(pedons, quiet = FALSE) {
                     same_rsg = vapply(eds, function(e) sum(same[ed == e]), 0L, USE.NAMES = FALSE),
                     scored = eds == "2022", stringsAsFactors = FALSE)
   attr(out, "wrb_editions") <- tab
+  attr(out, "n_no_horizons") <- nh$n_no_horizons
+  attr(out, "no_horizons") <- nh$ids
   if (!isTRUE(quiet)) {
     n <- sum(!is.na(out$wrb_agree)); ok <- sum(out$wrb_agree %in% TRUE)
     old <- tab[!tab$scored, , drop = FALSE]
@@ -1364,6 +1372,8 @@ benchmark_isis <- function(pedons, quiet = FALSE) {
     k <- sum(!is.na(out$wrb_edition_compatible))
     if (k) message(sprintf("WRB: of the %d profiles with an older ISRIC name, %d have soilKey's group among its WRB 2022 candidates.",
                            k, sum(out$wrb_edition_compatible %in% TRUE)))
+    if (nh$n_no_horizons)
+      message(sprintf("%d profile(s) without horizons skipped (attribute n_no_horizons).", nh$n_no_horizons))
   }
   out
 }

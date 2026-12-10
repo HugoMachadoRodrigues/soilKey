@@ -283,30 +283,92 @@ qual_anthraquic <- function(pedon) {
 
 
 # ---------- TECHNIC-FAMILY PRINCIPAL QUALIFIERS -----------------------------
-# WRB 2022 Ch 5: Technic ("artefacts >= 20% within 100 cm OR continuous
-# geomembrane within 100 cm OR technic hard material >= 95% within 5 cm").
+# WRB 2022 Ch 5 (p. 148): Technic, ">= 10% (by volume, weighted average,
+# related to the whole soil) artefacts in the upper 100 cm from the soil
+# surface or to a limiting layer, whichever is shallower".
 # Hyperartefactic / Urbic / Spolic / Garbic / Ekranic / Linic are
 # semantic refinements: they check the artefact subtype.
 # Only `artefacts_pct` and `artefacts_urbic_pct` are first-class schema
 # columns today; the rest fall back to a designation-pattern proxy.
 
-#' Technic qualifier (tc): >= 20\% artefacts in upper 100 cm OR equivalent
-#' geomembrane / technic-hard cover.
+#' Technic qualifier (te): >= 10\% artefacts (weighted average) in the
+#' upper 100 cm or to a limiting layer, whichever is shallower.
 #' @param pedon A \code{\link{PedonRecord}}.
+#' @param min_pct Threshold in \% (10; Hypertechnic would be 20 and
+#'   Prototechnic 5, with the same wording).
 #' @noRd
-qual_technic <- function(pedon) {
-  tf <- technic_features(pedon)
-  th <- technic_hard_material(pedon)
-  in_upper <- function(d) intersect(d$layers %||% integer(0), .in_upper(pedon, 100))
-  layers <- union(in_upper(tf), in_upper(th))
-  passed <- (isTRUE(tf$passed) || isTRUE(th$passed)) && length(layers) > 0L
+qual_technic <- function(pedon, min_pct = 10) {
+  # v0.9.500 (Hugo, 2026-12-09): the qualifier as worded in WRB 2022 Ch 5
+  # (p. 148): >= 10% artefacts, weighted average, in the upper 100 cm or to
+  # a limiting layer, whichever is shallower. Until v0.9.499 it was the WRB
+  # 2014/2015 reading: >= 20%, or a geomembrane starting <= 100 cm, or
+  # technic hard material starting <= 5 cm. The 2022 definition names neither
+  # of the last two, so they are no longer paths of their own: technic hard
+  # material is a limiting layer and ends the window (a soil with it near
+  # the surface keys to Technosols by item 2 and takes Ekranic), and a
+  # geomembrane counts only through the artefacts recorded in its layer.
+  # Artefacts not recorded are read as none, as in technic_features(); the
+  # layers so read are named in `notes`.
+  h <- pedon$horizons
+  n <- nrow(h)
+  top <- suppressWarnings(as.numeric(h$top_cm %||% rep(NA_real_, n)))
+  lim <- tryCatch(.wrb_limiting_layers(pedon), error = function(e) integer(0))
+  lim <- lim[!is.na(top[lim])]
+  win_bottom <- min(100, if (length(lim)) min(top[lim]) else Inf)
+  art <- suppressWarnings(as.numeric(h$artefacts_pct %||% rep(NA_real_, n)))
+  read_absent <- which(is.na(art) & !is.na(top) & top < win_bottom)
+  art[is.na(art)] <- 0
+  hf <- data.table::copy(h)
+  hf$artefacts_pct <- art
+  t <- if (win_bottom > 0)
+    test_artefacts_concentration(hf, min_pct = min_pct, max_top_cm = win_bottom)
+    else .subtest_result(passed = FALSE, layers = integer(0),
+                         details = list(reason = "limiting layer at the soil surface"))
+  passed <- t$passed
   DiagnosticResult$new(
     name = "Technic", passed = passed,
-    layers = if (passed) layers else integer(0),
-    evidence = list(artefacts = tf, hard = th),
-    missing = unique(c(tf$missing, th$missing)),
-    reference = "WRB (2022) Ch 5, Technic"
+    layers = if (isTRUE(passed)) t$layers else integer(0),
+    evidence = list(artefacts = t, window_cm = c(0, win_bottom),
+                    limiting_layers = lim, min_pct = min_pct),
+    missing = t$missing %||% character(0),
+    reference = "WRB (2022) Ch 5, Technic (p. 148)",
+    notes = if (length(read_absent))
+      paste0("Not recorded, read as absent (artefacts are a field observation; ",
+             "Hugo, 2026-12-09): artefacts_pct in layer(s) ",
+             paste(read_absent, collapse = ","))
+      else character(0)
   )
+}
+
+# v0.9.500 (Hugo, 2026-12-09): the subqualifiers of Technic given in WRB 2022
+# Ch 5 (p. 148), with the wording of Technic and other thresholds.
+# Hypertechnic (>= 20 %) fulfils every criterion of Technic, so it is an
+# optional subqualifier (Ch 2.3, rule 1, p. 26) and may replace Technic
+# (.wrb_optional_subqualifiers). Prototechnic (>= 5 %) deviates from it, so
+# it is a mandatory subqualifier (Ch 2.3, rule 3; Ch 2.3.2, p. 29): it takes
+# the place of Technic, which is a supplementary qualifier in every list of
+# Ch 4 ("Technic/Kalaic"), where Technic does not apply.
+
+#' Hypertechnic subqualifier (jt): >= 20\% artefacts (weighted average) in
+#' the upper 100 cm or to a limiting layer, whichever is shallower.
+#' @param pedon A \code{\link{PedonRecord}}.
+#' @noRd
+qual_hypertechnic <- function(pedon) {
+  r <- qual_technic(pedon, min_pct = 20)
+  r$name <- "Hypertechnic"
+  r$reference <- "WRB (2022) Ch 5, Hypertechnic (p. 148)"
+  r
+}
+
+#' Prototechnic subqualifier (qt): >= 5\% artefacts (weighted average) in
+#' the upper 100 cm or to a limiting layer, whichever is shallower.
+#' @param pedon A \code{\link{PedonRecord}}.
+#' @noRd
+qual_prototechnic <- function(pedon) {
+  r <- qual_technic(pedon, min_pct = 5)
+  r$name <- "Prototechnic"
+  r$reference <- "WRB (2022) Ch 5, Prototechnic (p. 148)"
+  r
 }
 
 #' Hyperartefactic qualifier (yr): >= 80\% artefacts (any type) in the
