@@ -615,7 +615,7 @@ Benchmark drivers and KSSL/NASIS label normalisers.
   via `rock_origin == "colluvial"` OR `layer_origin == "solimovic"`.
 
 - [`technic_features()`](https://hugomachadorodrigues.github.io/soilKey/reference/technic_features.md)
-  : Technic features (WRB 2022)
+  : Technic features (WRB 2022): the Technosols key
 
 - [`tephric_material()`](https://hugomachadorodrigues.github.io/soilKey/reference/tephric_material.md)
   : Tephric material (WRB 2022 Ch 3.3.19): \\= 30% volcanic glass in
@@ -1040,7 +1040,7 @@ plus auxiliaries) used in the test suite.
   : Planic features (WRB 2022)
 
 - [`technic_features()`](https://hugomachadorodrigues.github.io/soilKey/reference/technic_features.md)
-  : Technic features (WRB 2022)
+  : Technic features (WRB 2022): the Technosols key
 
 - [`andic_properties()`](https://hugomachadorodrigues.github.io/soilKey/reference/andic_properties.md)
   : Andic properties (WRB 2022)

@@ -417,7 +417,7 @@ res_wrb$trace
 #> [1] "Technosols"
 #> 
 #> $TC$passed
-#> [1] NA
+#> [1] FALSE
 #> 
 #> $TC$evidence
 #> $TC$evidence[[1]]
@@ -425,116 +425,201 @@ res_wrb$trace
 #> [1] "technic_features"
 #> 
 #> $TC$evidence[[1]]$passed
-#> [1] NA
+#> [1] FALSE
 #> 
 #> $TC$evidence[[1]]$layers
 #> integer(0)
 #> 
 #> $TC$evidence[[1]]$missing
-#> [1] "artefacts_pct"            "geomembrane_present"     
-#> [3] "technic_hardmaterial_pct"
+#> character(0)
 #> 
 #> $TC$evidence[[1]]$evidence
-#> $TC$evidence[[1]]$evidence$artefacts
-#> $TC$evidence[[1]]$evidence$artefacts$artefacts
-#> $TC$evidence[[1]]$evidence$artefacts$artefacts$passed
+#> $TC$evidence[[1]]$evidence$criteria
+#> $TC$evidence[[1]]$evidence$criteria$item1a_i
+#> [1] FALSE
+#> 
+#> $TC$evidence[[1]]$evidence$criteria$item1a_ii
+#> [1] FALSE
+#> 
+#> $TC$evidence[[1]]$evidence$criteria$item1b
 #> [1] NA
 #> 
-#> $TC$evidence[[1]]$evidence$artefacts$artefacts$layers
+#> $TC$evidence[[1]]$evidence$criteria$item1c
+#> [1] TRUE
+#> 
+#> $TC$evidence[[1]]$evidence$criteria$item2
+#> [1] FALSE
+#> 
+#> 
+#> $TC$evidence[[1]]$evidence$artefacts
+#> $TC$evidence[[1]]$evidence$artefacts$passed
+#> [1] FALSE
+#> 
+#> $TC$evidence[[1]]$evidence$artefacts$layers
 #> integer(0)
 #> 
-#> $TC$evidence[[1]]$evidence$artefacts$artefacts$missing
-#> [1] "artefacts_pct"
+#> $TC$evidence[[1]]$evidence$artefacts$missing
+#> character(0)
 #> 
-#> $TC$evidence[[1]]$evidence$artefacts$artefacts$details
-#> $TC$evidence[[1]]$evidence$artefacts$artefacts$details$summary
-#> $TC$evidence[[1]]$evidence$artefacts$artefacts$details$summary$weighted_mean_pct
-#> [1] NA
+#> $TC$evidence[[1]]$evidence$artefacts$details
+#> $TC$evidence[[1]]$evidence$artefacts$details$`1`
+#> $TC$evidence[[1]]$evidence$artefacts$details$`1`$idx
+#> [1] 1
 #> 
-#> $TC$evidence[[1]]$evidence$artefacts$artefacts$details$summary$lower_bound_pct
+#> $TC$evidence[[1]]$evidence$artefacts$details$`1`$artefacts_pct
 #> [1] 0
 #> 
-#> $TC$evidence[[1]]$evidence$artefacts$artefacts$details$summary$upper_bound_pct
-#> [1] 100
+#> $TC$evidence[[1]]$evidence$artefacts$details$`1`$thickness_cm
+#> [1] 15
 #> 
-#> $TC$evidence[[1]]$evidence$artefacts$artefacts$details$summary$window_cm
+#> 
+#> $TC$evidence[[1]]$evidence$artefacts$details$`2`
+#> $TC$evidence[[1]]$evidence$artefacts$details$`2`$idx
+#> [1] 2
+#> 
+#> $TC$evidence[[1]]$evidence$artefacts$details$`2`$artefacts_pct
+#> [1] 0
+#> 
+#> $TC$evidence[[1]]$evidence$artefacts$details$`2`$thickness_cm
+#> [1] 50
+#> 
+#> 
+#> $TC$evidence[[1]]$evidence$artefacts$details$`3`
+#> $TC$evidence[[1]]$evidence$artefacts$details$`3`$idx
+#> [1] 3
+#> 
+#> $TC$evidence[[1]]$evidence$artefacts$details$`3`$artefacts_pct
+#> [1] 0
+#> 
+#> $TC$evidence[[1]]$evidence$artefacts$details$`3`$thickness_cm
+#> [1] 35
+#> 
+#> 
+#> $TC$evidence[[1]]$evidence$artefacts$details$summary
+#> $TC$evidence[[1]]$evidence$artefacts$details$summary$weighted_mean_pct
+#> [1] 0
+#> 
+#> $TC$evidence[[1]]$evidence$artefacts$details$summary$lower_bound_pct
+#> [1] 0
+#> 
+#> $TC$evidence[[1]]$evidence$artefacts$details$summary$upper_bound_pct
+#> [1] 0
+#> 
+#> $TC$evidence[[1]]$evidence$artefacts$details$summary$window_cm
 #> [1]   0 100
 #> 
-#> $TC$evidence[[1]]$evidence$artefacts$artefacts$details$summary$thickness_evaluated_cm
-#> [1] 0
-#> 
-#> $TC$evidence[[1]]$evidence$artefacts$artefacts$details$summary$thickness_unmeasured_cm
+#> $TC$evidence[[1]]$evidence$artefacts$details$summary$thickness_evaluated_cm
 #> [1] 100
 #> 
-#> $TC$evidence[[1]]$evidence$artefacts$artefacts$details$summary$threshold
+#> $TC$evidence[[1]]$evidence$artefacts$details$summary$thickness_unmeasured_cm
+#> [1] 0
+#> 
+#> $TC$evidence[[1]]$evidence$artefacts$details$summary$threshold
 #> [1] 20
 #> 
 #> 
 #> 
-#> $TC$evidence[[1]]$evidence$artefacts$artefacts$notes
+#> $TC$evidence[[1]]$evidence$artefacts$notes
 #> [1] NA
 #> 
-#> $TC$evidence[[1]]$evidence$artefacts$artefacts$undecided
+#> $TC$evidence[[1]]$evidence$artefacts$undecided
 #> integer(0)
 #> 
 #> 
+#> $TC$evidence[[1]]$evidence$artefact_layer
+#> $TC$evidence[[1]]$evidence$artefact_layer$passed
+#> [1] FALSE
 #> 
-#> $TC$evidence[[1]]$evidence$geomembrane
-#> $TC$evidence[[1]]$evidence$geomembrane$geomembrane
-#> $TC$evidence[[1]]$evidence$geomembrane$geomembrane$passed
-#> [1] NA
-#> 
-#> $TC$evidence[[1]]$evidence$geomembrane$geomembrane$layers
+#> $TC$evidence[[1]]$evidence$artefact_layer$layers
 #> integer(0)
 #> 
-#> $TC$evidence[[1]]$evidence$geomembrane$geomembrane$missing
-#> [1] "geomembrane_present"
+#> $TC$evidence[[1]]$evidence$artefact_layer$missing
+#> character(0)
 #> 
-#> $TC$evidence[[1]]$evidence$geomembrane$geomembrane$details
+#> $TC$evidence[[1]]$evidence$artefact_layer$details
 #> NULL
 #> 
-#> $TC$evidence[[1]]$evidence$geomembrane$geomembrane$notes
+#> $TC$evidence[[1]]$evidence$artefact_layer$notes
 #> [1] NA
 #> 
-#> $TC$evidence[[1]]$evidence$geomembrane$geomembrane$undecided
+#> $TC$evidence[[1]]$evidence$artefact_layer$undecided
 #> integer(0)
 #> 
+#> 
+#> $TC$evidence[[1]]$evidence$horizons_with_artefacts
+#> NULL
+#> 
+#> $TC$evidence[[1]]$evidence$limiting_layers
+#> integer(0)
+#> 
+#> $TC$evidence[[1]]$evidence$natural_limiting_layers_10cm
+#> integer(0)
+#> 
+#> $TC$evidence[[1]]$evidence$geomembrane
+#> $TC$evidence[[1]]$evidence$geomembrane$passed
+#> [1] FALSE
+#> 
+#> $TC$evidence[[1]]$evidence$geomembrane$layers
+#> integer(0)
+#> 
+#> $TC$evidence[[1]]$evidence$geomembrane$missing
+#> character(0)
+#> 
+#> $TC$evidence[[1]]$evidence$geomembrane$details
+#> NULL
+#> 
+#> $TC$evidence[[1]]$evidence$geomembrane$notes
+#> [1] NA
+#> 
+#> $TC$evidence[[1]]$evidence$geomembrane$undecided
+#> integer(0)
 #> 
 #> 
 #> $TC$evidence[[1]]$evidence$hardmaterial
-#> $TC$evidence[[1]]$evidence$hardmaterial$hardmaterial
-#> $TC$evidence[[1]]$evidence$hardmaterial$hardmaterial$passed
-#> [1] NA
+#> $TC$evidence[[1]]$evidence$hardmaterial$passed
+#> [1] FALSE
 #> 
-#> $TC$evidence[[1]]$evidence$hardmaterial$hardmaterial$layers
+#> $TC$evidence[[1]]$evidence$hardmaterial$layers
 #> integer(0)
 #> 
-#> $TC$evidence[[1]]$evidence$hardmaterial$hardmaterial$missing
-#> [1] "technic_hardmaterial_pct"
+#> $TC$evidence[[1]]$evidence$hardmaterial$missing
+#> character(0)
 #> 
-#> $TC$evidence[[1]]$evidence$hardmaterial$hardmaterial$details
+#> $TC$evidence[[1]]$evidence$hardmaterial$details
 #> NULL
 #> 
-#> $TC$evidence[[1]]$evidence$hardmaterial$hardmaterial$notes
+#> $TC$evidence[[1]]$evidence$hardmaterial$notes
 #> [1] NA
 #> 
-#> $TC$evidence[[1]]$evidence$hardmaterial$hardmaterial$undecided
+#> $TC$evidence[[1]]$evidence$hardmaterial$undecided
 #> integer(0)
 #> 
+#> 
+#> $TC$evidence[[1]]$evidence$hardmaterial_by_designation
+#> integer(0)
+#> 
+#> $TC$evidence[[1]]$evidence$read_as_absent
+#> $TC$evidence[[1]]$evidence$read_as_absent$artefacts_pct
+#> [1] 1 2 3
+#> 
+#> $TC$evidence[[1]]$evidence$read_as_absent$technic_hardmaterial_pct
+#> [1] 1 2 3
+#> 
+#> $TC$evidence[[1]]$evidence$read_as_absent$geomembrane_present
+#> [1] 1 2 3
 #> 
 #> 
 #> 
 #> $TC$evidence[[1]]$reference
-#> [1] "IUSS Working Group WRB (2022), Chapter 5, Technosols"
+#> [1] "IUSS Working Group WRB (2022), Chapter 4, Technosols (p. 97)"
 #> 
 #> $TC$evidence[[1]]$notes
-#> [1] NA
+#> [1] "Not recorded, read as absent (artefacts are a field observation; Hugo, 2026-12-09): artefacts_pct in layer(s) 1,2,3; technic_hardmaterial_pct in layer(s) 1,2,3; geomembrane_present in layer(s) 1,2,3."
 #> 
 #> 
 #> 
 #> $TC$missing
-#> [1] "artefacts_pct"            "geomembrane_present"     
-#> [3] "technic_hardmaterial_pct"
+#> character(0)
 #> 
 #> $TC$notes
 #> NULL

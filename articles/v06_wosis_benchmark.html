@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.499</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.500</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -231,21 +231,21 @@ every fixture – i.e. top-1 agreement is 100% on this set.</p>
 <td align="left">Cryosols</td>
 <td align="left">Cryosols</td>
 <td align="left">TRUE</td>
-<td align="left">C</td>
+<td align="left">A</td>
 </tr>
 <tr class="odd">
 <td align="left">LP</td>
 <td align="left">Leptosols</td>
 <td align="left">Leptosols</td>
 <td align="left">TRUE</td>
-<td align="left">C</td>
+<td align="left">A</td>
 </tr>
 <tr class="even">
 <td align="left">SN</td>
 <td align="left">Solonetz</td>
 <td align="left">Solonetz</td>
 <td align="left">TRUE</td>
-<td align="left">C</td>
+<td align="left">A</td>
 </tr>
 <tr class="odd">
 <td align="left">VR</td>
@@ -436,12 +436,12 @@ every fixture – i.e. top-1 agreement is 100% on this set.</p>
 <span>             <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">bench</span><span class="op">$</span><span class="va">grade</span> <span class="op">==</span> <span class="st">"A"</span><span class="op">)</span>,</span>
 <span>             <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">bench</span><span class="op">$</span><span class="va">grade</span> <span class="op">==</span> <span class="st">"B"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt;               metric       value</span></span>
-<span><span class="co">#&gt; 1         n_profiles 31.00000000</span></span>
-<span><span class="co">#&gt; 2     top1_agreement  1.00000000</span></span>
-<span><span class="co">#&gt; 3 indeterminate_rate  0.00000000</span></span>
-<span><span class="co">#&gt; 4   evidence_grade_A  0.06451613</span></span>
-<span><span class="co">#&gt; 5   evidence_grade_B  0.00000000</span></span></code></pre></div>
+<span><span class="co">#&gt;               metric      value</span></span>
+<span><span class="co">#&gt; 1         n_profiles 31.0000000</span></span>
+<span><span class="co">#&gt; 2     top1_agreement  1.0000000</span></span>
+<span><span class="co">#&gt; 3 indeterminate_rate  0.0000000</span></span>
+<span><span class="co">#&gt; 4   evidence_grade_A  0.1612903</span></span>
+<span><span class="co">#&gt; 5   evidence_grade_B  0.0000000</span></span></code></pre></div>
 <p>Confusion matrix on the mini set:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span>target <span class="op">=</span> <span class="va">bench</span><span class="op">$</span><span class="va">target</span>, assigned <span class="op">=</span> <span class="va">bench</span><span class="op">$</span><span class="va">assigned</span><span class="op">)</span></span>

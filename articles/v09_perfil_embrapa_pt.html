@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.499</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.500</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -159,7 +159,7 @@ sedimentos argilosos do Terciario.</p>
 <span><span class="co">#&gt;  $ ph_h2o     : num  5.5 5.3 5 5 5.1</span></span>
 <span><span class="co">#&gt;  $ clay_pct   : num  18 28 45 42 38</span></span>
 <span><span class="co">#&gt;  $ bs_pct     : num  35 25 20 18 20</span></span>
-<span><span class="co">#&gt;  - attr(*, ".internal.selfref")=&lt;pointer: 0x6449b64f01b0&gt;</span></span></code></pre></div>
+<span><span class="co">#&gt;  - attr(*, ".internal.selfref")=&lt;pointer: 0x5bdbf70021b0&gt;</span></span></code></pre></div>
 <p>Construindo o <code>PedonRecord</code> (R6 com <code>site</code> +
 <code>horizons</code>):</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
@@ -332,8 +332,6 @@ Subordem <strong>Vermelho-Amarelo</strong>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ── Ambiguities</span></span>
 <span><span class="co">#&gt; - AT: Indeterminate -- missing 1 attribute(s): p_mehlich3_mg_kg</span></span>
-<span><span class="co">#&gt; - TC: Indeterminate -- missing 3 attribute(s): artefacts_pct,</span></span>
-<span><span class="co">#&gt; geomembrane_present, technic_hardmaterial_pct</span></span>
 <span><span class="co">#&gt; - CR: Indeterminate -- missing 1 attribute(s): permafrost_temp_C</span></span>
 <span><span class="co">#&gt; - LP: Indeterminate -- missing 1 attribute(s): coarse_fragments_pct</span></span>
 <span><span class="co">#&gt; - SC: Indeterminate -- missing 1 attribute(s): ec_dS_m</span></span>
@@ -349,21 +347,21 @@ Subordem <strong>Vermelho-Amarelo</strong>
 <span><span class="co">#&gt; - CL: Indeterminate -- missing 1 attribute(s): caco3_pct</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ── Missing data that would refine result</span></span>
-<span><span class="co">#&gt; p_mehlich3_mg_kg, artefacts_pct, geomembrane_present, technic_hardmaterial_pct,</span></span>
-<span><span class="co">#&gt; permafrost_temp_C, coarse_fragments_pct, ec_dS_m, redoximorphic_features_pct,</span></span>
-<span><span class="co">#&gt; al_ox_pct, fe_ox_pct, plinthite_pct, ferric_nodules_pct, pan_type,</span></span>
-<span><span class="co">#&gt; cementation_class, structure_type, structure_grade, structure_type_secondary,</span></span>
-<span><span class="co">#&gt; pressure_faces, fe_dcb_pct, water_dispersible_clay_pct, duripan_pct, caso4_pct,</span></span>
-<span><span class="co">#&gt; caco3_pct, munsell_value_dry, Rhodic</span></span>
+<span><span class="co">#&gt; p_mehlich3_mg_kg, permafrost_temp_C, coarse_fragments_pct, ec_dS_m,</span></span>
+<span><span class="co">#&gt; redoximorphic_features_pct, al_ox_pct, fe_ox_pct, plinthite_pct,</span></span>
+<span><span class="co">#&gt; ferric_nodules_pct, pan_type, cementation_class, structure_type,</span></span>
+<span><span class="co">#&gt; structure_grade, structure_type_secondary, pressure_faces, fe_dcb_pct,</span></span>
+<span><span class="co">#&gt; water_dispersible_clay_pct, duripan_pct, caso4_pct, caco3_pct,</span></span>
+<span><span class="co">#&gt; munsell_value_dry, Rhodic</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ── Warnings</span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> The name was reached past 13 undecided test(s) (AT, TC, CR, LP, SC, PZ, PT, NT, FR, UM, DU, GY, CL): it holds only if they fail, so it is inferred by elimination and the evidence grade is at most C. See $ambiguities and $missing_data.</span></span>
+<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> The name was reached past 12 undecided test(s) (AT, CR, LP, SC, PZ, PT, NT, FR, UM, DU, GY, CL): it holds only if they fail, so it is inferred by elimination and the evidence grade is at most C. See $ambiguities and $missing_data.</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ── Key trace</span></span>
 <span><span class="co">#&gt; (26 RSGs tested before assignment)</span></span>
 <span><span class="co">#&gt; 1. HS Histosols -- failed</span></span>
 <span><span class="co">#&gt; 2. AT Anthrosols -- undecided (1 attrs missing)</span></span>
-<span><span class="co">#&gt; 3. TC Technosols -- undecided (3 attrs missing)</span></span>
+<span><span class="co">#&gt; 3. TC Technosols -- failed</span></span>
 <span><span class="co">#&gt; 4. CR Cryosols -- undecided (1 attrs missing)</span></span>
 <span><span class="co">#&gt; 5. LP Leptosols -- undecided (1 attrs missing)</span></span>
 <span><span class="co">#&gt; 6. SN Solonetz -- failed</span></span>

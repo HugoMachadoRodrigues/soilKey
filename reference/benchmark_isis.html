@@ -17,7 +17,7 @@ not scored)."><meta property="og:image" content="https://hugomachadorodrigues.gi
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.499</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.500</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -97,7 +97,10 @@ not scored).</p>
   attribute <code>"wrb_editions"</code> is a data frame with one row per edition of
   ISRIC's latest name: the profiles, those soilKey named, those with the same
   Reference Soil Group, and whether the edition is scored. The counts of the
-  editions before 2022 are for information only.</p>
+  editions before 2022 are for information only. Profiles with no horizons
+  (no layers, or sample rows only) cannot be classified and are left out of
+  the table; the attribute <code>"n_no_horizons"</code> gives their number and
+  <code>"no_horizons"</code> their codes.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>

@@ -34,7 +34,10 @@ name) and the number of close calls of each key. The attribute
 `"wrb_editions"` is a data frame with one row per edition of ISRIC's
 latest name: the profiles, those soilKey named, those with the same
 Reference Soil Group, and whether the edition is scored. The counts of
-the editions before 2022 are for information only.
+the editions before 2022 are for information only. Profiles with no
+horizons (no layers, or sample rows only) cannot be classified and are
+left out of the table; the attribute `"n_no_horizons"` gives their
+number and `"no_horizons"` their codes.
 
 ## Details
 

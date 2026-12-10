@@ -98,9 +98,9 @@ knitr::kable(bench[, c("fixture", "target", "assigned", "match", "grade")])
 | HS      | Histosols   | Histosols   | TRUE  | A     |
 | AT      | Anthrosols  | Anthrosols  | TRUE  | A     |
 | TC      | Technosols  | Technosols  | TRUE  | C     |
-| CR      | Cryosols    | Cryosols    | TRUE  | C     |
-| LP      | Leptosols   | Leptosols   | TRUE  | C     |
-| SN      | Solonetz    | Solonetz    | TRUE  | C     |
+| CR      | Cryosols    | Cryosols    | TRUE  | A     |
+| LP      | Leptosols   | Leptosols   | TRUE  | A     |
+| SN      | Solonetz    | Solonetz    | TRUE  | A     |
 | VR      | Vertisols   | Vertisols   | TRUE  | C     |
 | SC      | Solonchaks  | Solonchaks  | TRUE  | C     |
 | GL      | Gleysols    | Gleysols    | TRUE  | C     |
@@ -141,12 +141,12 @@ data.frame(
              mean(bench$grade == "A"),
              mean(bench$grade == "B"))
 )
-#>               metric       value
-#> 1         n_profiles 31.00000000
-#> 2     top1_agreement  1.00000000
-#> 3 indeterminate_rate  0.00000000
-#> 4   evidence_grade_A  0.06451613
-#> 5   evidence_grade_B  0.00000000
+#>               metric      value
+#> 1         n_profiles 31.0000000
+#> 2     top1_agreement  1.0000000
+#> 3 indeterminate_rate  0.0000000
+#> 4   evidence_grade_A  0.1612903
+#> 5   evidence_grade_B  0.0000000
 ```
 
 Confusion matrix on the mini set:

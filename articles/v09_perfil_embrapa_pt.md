@@ -68,7 +68,7 @@ str(horizontes[, .(designation, top_cm, bottom_cm, ph_h2o, clay_pct, bs_pct)])
 #>  $ ph_h2o     : num  5.5 5.3 5 5 5.1
 #>  $ clay_pct   : num  18 28 45 42 38
 #>  $ bs_pct     : num  35 25 20 18 20
-#>  - attr(*, ".internal.selfref")=<pointer: 0x6449b64f01b0>
+#>  - attr(*, ".internal.selfref")=<pointer: 0x5bdbf70021b0>
 ```
 
 Construindo o `PedonRecord` (R6 com `site` + `horizons`):
@@ -248,8 +248,6 @@ print(res$wrb)
 #> 
 #> ── Ambiguities
 #> - AT: Indeterminate -- missing 1 attribute(s): p_mehlich3_mg_kg
-#> - TC: Indeterminate -- missing 3 attribute(s): artefacts_pct,
-#> geomembrane_present, technic_hardmaterial_pct
 #> - CR: Indeterminate -- missing 1 attribute(s): permafrost_temp_C
 #> - LP: Indeterminate -- missing 1 attribute(s): coarse_fragments_pct
 #> - SC: Indeterminate -- missing 1 attribute(s): ec_dS_m
@@ -265,21 +263,21 @@ print(res$wrb)
 #> - CL: Indeterminate -- missing 1 attribute(s): caco3_pct
 #> 
 #> ── Missing data that would refine result
-#> p_mehlich3_mg_kg, artefacts_pct, geomembrane_present, technic_hardmaterial_pct,
-#> permafrost_temp_C, coarse_fragments_pct, ec_dS_m, redoximorphic_features_pct,
-#> al_ox_pct, fe_ox_pct, plinthite_pct, ferric_nodules_pct, pan_type,
-#> cementation_class, structure_type, structure_grade, structure_type_secondary,
-#> pressure_faces, fe_dcb_pct, water_dispersible_clay_pct, duripan_pct, caso4_pct,
-#> caco3_pct, munsell_value_dry, Rhodic
+#> p_mehlich3_mg_kg, permafrost_temp_C, coarse_fragments_pct, ec_dS_m,
+#> redoximorphic_features_pct, al_ox_pct, fe_ox_pct, plinthite_pct,
+#> ferric_nodules_pct, pan_type, cementation_class, structure_type,
+#> structure_grade, structure_type_secondary, pressure_faces, fe_dcb_pct,
+#> water_dispersible_clay_pct, duripan_pct, caso4_pct, caco3_pct,
+#> munsell_value_dry, Rhodic
 #> 
 #> ── Warnings
-#> ! The name was reached past 13 undecided test(s) (AT, TC, CR, LP, SC, PZ, PT, NT, FR, UM, DU, GY, CL): it holds only if they fail, so it is inferred by elimination and the evidence grade is at most C. See $ambiguities and $missing_data.
+#> ! The name was reached past 12 undecided test(s) (AT, CR, LP, SC, PZ, PT, NT, FR, UM, DU, GY, CL): it holds only if they fail, so it is inferred by elimination and the evidence grade is at most C. See $ambiguities and $missing_data.
 #> 
 #> ── Key trace
 #> (26 RSGs tested before assignment)
 #> 1. HS Histosols -- failed
 #> 2. AT Anthrosols -- undecided (1 attrs missing)
-#> 3. TC Technosols -- undecided (3 attrs missing)
+#> 3. TC Technosols -- failed
 #> 4. CR Cryosols -- undecided (1 attrs missing)
 #> 5. LP Leptosols -- undecided (1 attrs missing)
 #> 6. SN Solonetz -- failed
