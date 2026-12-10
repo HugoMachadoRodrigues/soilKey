@@ -1,9 +1,24 @@
-# How soilKey reads the World Reference Base for Soil Resources (4th ed.,
-# 2022, IUSS Working Group WRB) where the text is silent or leaves a choice.
-# Pages are those of the 2022 edition (18 December 2022). Started in 0.9.500
-# with the Technosols and the Technic qualifier; other readings of the WRB
-# key are still in the comments of the code.
+# The readings soilKey makes of the WRB 2022 (IUSS Working Group WRB, 4th
+# edition) where the text is silent on data that are not recorded, or where
+# a criterion needs a reading to be tested at all. Pages are those of the
+# 2022 edition. An entry ending "(Hugo, <date>)" is a decision of the owner,
+# in soilKey's words. The criteria are paraphrased; no text of the edition is
+# shipped. Started in 0.9.499 with the decisions of 2026-12-09; 0.9.500
+# adds the Technosols and the Technic qualifiers. The earlier WRB readings
+# are written in the code and its documentation.
 readings:
+  - topic: "Ferralic horizon: weatherable minerals not recorded"
+    page: "Ch 3.1.10, criterion 4, p. 44"
+    reading: "The grain count of weatherable minerals in the 0.05-0.2 mm fraction (weatherable_minerals_pct) is a measurement that hardly any data set records. Not recorded, criterion 4 (less than 10 %) is read as met, as the USDA oxic horizon reads it (audit reading L21), and the notes of ferralic() say so for the layers of the horizon; a recorded value is tested. Read strictly (undecided), it left the ferralic horizon of every ISIS profile undecided and took all 115 Ferralsols out of their group (271 to 216 of 481 ISRIC 2022 names) (item 11) (Hugo, 2026-12-09)."
+  - topic: "Ferralic horizon: coarse fragments, andic and vitric properties"
+    page: "Ch 3.1.10, criteria 2 and 5, p. 44"
+    reading: "Coarse fragments (criterion 2, less than 80 % by volume) are a field observation: not recorded, absent, so the criterion is met. A layer that andic_properties() or the vitric test finds andic or vitric is not part of the ferralic horizon; a layer where they are undecided is not excluded. Both readings are named in the subtests of ferralic(), and in its notes when the horizon uses them. Water-dispersible clay and rock structure are not criteria of the ferralic horizon: water-dispersible clay is read where the Ferralsols key asks for it (Ch 4, p. 110) (item 3) (Hugo, 2026-12-09)."
+  - topic: "Argic horizon: thickness of the horizon, gaps between layers"
+    page: "Ch 3.1.3, criterion 4, pp. 35-36; Ch 2.1, rule 7, p. 23"
+    reading: "The thickness of criterion 4 is that of the horizon: a run of adjoining layers that meet every other criterion, at least 7.5 cm if it is sandy loam or finer in every layer, 15 cm otherwise (4.b), and one tenth or more of the depth of its top below the mineral soil surface. An undescribed depth between two layers (a layer ending at 115 cm and the next starting at 120 cm) breaks the run. Lamellae are not read (item 1) (Hugo, 2026-12-09)."
+  - topic: "Argic horizon: not part of a natric horizon"
+    page: "Ch 3.1.3, criterion 3.a, pp. 36-37"
+    reading: "argic() takes out the layers of a natric horizon that passes. An undecided natric horizon leaves the argic layers as they are, so a profile without sodium data or structure keeps its argic horizon. The natric horizon itself, and the stand-ins of the other systems that read the WRB argic horizon as evidence of illuvial clay (KA5, RP, KiDPR, ZA, CST), read the argic test without criterion 3.a (item 2) (Hugo, 2026-12-09)."
   - topic: "Artefacts, technic hard material and geomembranes not recorded"
     page: "Ch 3.3.2 (Artefacts), p. 85; Ch 4, Technosols, p. 97; Ch 5, Technic, p. 148"
     reading: "Artefacts are a field observation, and technic hard material and geomembranes 'also fulfil the diagnostic criteria of artefacts' (p. 85). A layer with no amount of artefacts recorded (artefacts_pct), no cover of technic hard material (technic_hardmaterial_pct) or no record of a geomembrane (geomembrane_present) is read as having none, for the Technosols key and the Technic qualifier alike, so a profile with nothing recorded is not a Technosol and not Technic rather than undecided. The layers so read are named in the notes of the result (Hugo's decision, 2026-12-09). Asphalt and concrete designations still count as technic hard material."

@@ -1101,7 +1101,9 @@ solonchak_solonetz_cpcs <- function(pedon, kind) {
   # as the text defines no other subgroup (Hugo, 2026-11-01)
   if (inherits(pedon, "PedonRecord") && !is.null(lv) && nrow(lv) == 3L &&
       length(rules$subgroups[[lv$code[3L]]] %||% list()) &&
-      !any(grepl("^subgroups:", res$provisional_because)))
+      # v0.9.499 (item 8): "subgroups:none" is the stop itself, not a class
+      # left undecided
+      !any(grepl("^subgroups:", setdiff(res$provisional_because, "subgroups:none"))))
     res$warnings <- c(grep("^No class of the subgroups list", res$warnings, value = TRUE, invert = TRUE), sprintf(
       "Sous-groupe non d\u00e9fini par le texte: no subgroup of %s fits, so the name stops at the group.", lv$code[3L]))
   if (!inherits(pedon, "PedonRecord") || is.null(lv) || nrow(lv) < 4L) return(res)

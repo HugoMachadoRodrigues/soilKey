@@ -31,8 +31,12 @@ test_that("A1: Alo alone decides Alo + 1/2 Feo when it passes and Feo is missing
   expect_true(is.na(kb2[1L]))
   expect_true(.scsj_kuroboku_rows(h, des, c(5, 5), list(ejecta = c(FALSE, FALSE)), "cscj2011")[1L])
   # the immature kuroboku range: Alo of 2.0 % already above it
+  # v0.9.499 (item 10): out of the range by Alo + 1/2 Feo, but the P
+  # retention is not measured and could fall in it: undecided
   ik <- .scsj_immature_kuroboku_rows(h, des, c(1, 1), list(ejecta = c(TRUE, TRUE)))
-  expect_false(ik[1L])
+  expect_true(is.na(ik[1L]))
+  h2 <- h; h2$phosphate_retention_pct <- 90
+  expect_false(.scsj_immature_kuroboku_rows(h2, des, c(1, 1), list(ejecta = c(TRUE, TRUE)))[1L])
   # the Andic subgroups at 1.2 %
   b <- make_scsj2017_example("brown_forest")
   b <- .set(b, phosphate_absorption_coef = NA_real_, phosphate_retention_pct = NA_real_,

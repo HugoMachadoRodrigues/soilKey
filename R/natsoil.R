@@ -870,6 +870,9 @@ benchmark_natsoil <- function(pedons, cores = 1L, verbose = TRUE, family = FALSE
   one <- function(p) {
     ref <- toupper(as.character(p$site$reference_asc_order %||% NA))
     r <- tryCatch(classify_asc3(p, on_missing = "silent", include_family = family), error = function(e) NULL)
+    # v0.9.499 (Hugo, 2026-12-09, item 8 follow-up): a level that stops
+    # ("<level>:none") is a final name, so it counts as decided
+    if (!is.null(r)) r$provisional_because <- .hier_undecided(r$provisional_because)
     pred <- if (is.null(r)) NA_character_ else (r$levels$code[r$levels$level == "orders"][1L] %|NA|% NA_character_)
     prov <- if (is.null(r)) NA_character_
             else paste(sub("^orders:", "", grep("^orders:", r$provisional_because, value = TRUE)), collapse = ",")

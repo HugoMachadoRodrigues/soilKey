@@ -1497,6 +1497,9 @@ qual_isolatic <- function(pedon) {
   win <- if (identical(part, "epi")) c(20, 50) else c(50, bot)
   fp <- .wrb_acidity_fracs(pedon, win[1], win[2], factor = 1)
   ff <- .wrb_acidity_fracs(pedon, 20, bot, factor = 1)
+  # v0.9.499 (Hugo, 2026-12-09, A6, kept): ">= 0.5" for Dystric ("half or
+  # more") and "> 0.5" for Eutric ("the major part"), WRB 2022 Ch 2.3.1, rule
+  # 3 (p. 28); see .wrb_base_status_result().
   dys <- function(f) if (f$total == 0) NA else if (f$dystric >= 0.5) TRUE
                      else if (f$dystric + f$na < 0.5) FALSE else NA
   eut <- function(f) if (f$total == 0) NA else if (f$eutric > 0.5) TRUE

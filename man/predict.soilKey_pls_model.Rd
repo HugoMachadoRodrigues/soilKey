@@ -22,6 +22,22 @@ A data.frame with columns \code{value}, \code{pi95_low},
 \description{
 S3 method that applies a trained PLSR model from
 \code{\link{train_pls_from_ossl}} to a (pre-processed) numeric
-matrix and returns predictions plus a 95% prediction interval
+matrix and returns predictions plus a 95\% prediction interval
 built from the cross-validated training RMSE.
+}
+\details{
+The interval is a normal one of fixed width:
+\eqn{\hat{y} \pm 1.96\,\mathrm{RMSE_{CV}}}{yhat +/- 1.96 RMSE_CV},
+where \eqn{\mathrm{RMSE_{CV}}}{RMSE_CV} is the cross-validated error of
+the model at its chosen number of components (\code{rmse_train}). It is
+the same for every sample and every horizon: it does not depend on how
+far a spectrum lies from the training library or on the predicted value.
+Its coverage is therefore about right on average but not for each
+sample: on held-out profiles (the soilKey book, ISIS profiles) it was
+near 95\% overall, at or above it for the middle half of the values, and
+80 to 93\% for the highest quarter of values, depending on the property. \code{\link{predict_ossl_pretrained}}
+then clips the value and both ends to the physical limits of the
+property, which is the only thing that narrows it. A model trained with
+\code{validation = "none"} has no \code{rmse_train}, and the interval
+is \code{NA}.
 }

@@ -577,7 +577,9 @@ benchmark_npdb <- function(pedons, level = c("order", "great_group", "subgroup")
     rs <- lapply(vs, function(v) tryCatch(classify_cssc3(v, on_missing = "silent"),
                                           error = function(e) NULL))
     preds <- vapply(rs, name_of, character(1))
-    prov <- vapply(rs, function(r) !is.null(r) && any(grepl(above, r$provisional_because)),
+    # v0.9.499 (Hugo, 2026-12-09, item 8 follow-up): a level that stops
+    # ("<level>:none") is decided
+    prov <- vapply(rs, function(r) !is.null(r) && any(grepl(above, .hier_undecided(r$provisional_because))),
                    logical(1))
     split <- length(unique(preds)) > 1L
     ref <- p$site[[ref_field]] %||% NA_character_

@@ -168,10 +168,17 @@
 #'        auto-detection, e.g. \code{property_map = list(clay_pct = "ARGILA")}.
 #' @param normalize One of \code{"auto"} (divide by 100 when values look like
 #'        percent), \code{"percent"}, or \code{"none"}.
+#' @param source_label Name of the library, written as \code{metadata$source}
+#'        and from there in the provenance note of every value predicted with
+#'        it (\code{\link{fill_from_spectra}}) or with models trained on it
+#'        (\code{\link{train_pls_from_ossl}}). Default \code{"user library"};
+#'        give the real source when there is one, e.g. \code{"OSSL ICRAF-ISRIC"}
+#'        for OSSL files read here.
 #' @param verbose Print a one-line summary (default \code{TRUE}).
 #' @return A list with \code{Xr} (numeric reflectance matrix), \code{Yr} (data
 #'         frame of mapped properties + labels + \code{lat}/\code{lon}), and
-#'         \code{metadata} (provenance). Ready to pass as \code{ossl_library=}.
+#'         \code{metadata} (provenance, with \code{source = source_label}).
+#'         Ready to pass as \code{ossl_library=}.
 #' @seealso \code{\link{pedons_from_spectral_table}},
 #'   \code{\link{benchmark_spectral_fill}}, \code{\link{fill_from_spectra}}
 #' @export
@@ -179,10 +186,14 @@ read_spectral_library <- function(reflectance, metadata, id_col = "id",
                                   wavelengths = NULL, resample_to = NULL,
                                   property_map = NULL, label_map = NULL,
                                   normalize = c("auto", "none", "percent"),
+                                  source_label = "user library",
                                   verbose = TRUE) {
   normalize <- match.arg(normalize)
   if (!is.data.frame(metadata))
     rlang::abort("read_spectral_library(): `metadata` must be a data.frame.")
+  if (!is.character(source_label) || length(source_label) != 1L ||
+        is.na(source_label) || !nzchar(source_label))
+    rlang::abort("read_spectral_library(): `source_label` must be one non-empty string.")
   if (!id_col %in% names(metadata))
     rlang::abort(sprintf("read_spectral_library(): id_col '%s' not in metadata.",
                          id_col))
@@ -225,7 +236,10 @@ read_spectral_library <- function(reflectance, metadata, id_col = "id",
       properties  = names(pcols),
       labels      = names(lcols),
       normalize   = normalize,
-      source      = "read_spectral_library"
+      # v0.9.499 (Hugo, 2026-12-09, item 9): the name of the library, written
+      # in the provenance note of every value predicted with it (was the
+      # constant "read_spectral_library", and the notes said "OSSL").
+      source      = source_label
     )
   )
   if (isTRUE(verbose))

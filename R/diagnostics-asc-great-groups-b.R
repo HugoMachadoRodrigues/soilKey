@@ -294,26 +294,163 @@ natric_asc <- function(pedon, window = c("upper_b2t", "upper_b2")) {
 
 #' Dystrophic, Mesotrophic and Eutrophic: the base status of the major part
 #' of the B2t (or B2) below 5, from 5 to 15, or above 15 cmol(+)/kg clay;
-#' Eutrophic also needs B and BC horizons that are not calcareous
+#' Eutrophic also needs B and BC horizons that are not calcareous. When no
+#' class covers the major part, the class of the thickness-weighted base
+#' status of the window (since 0.9.499).
 #' @noRd
 base_status_asc <- function(pedon, class = c("dystrophic", "mesotrophic", "eutrophic"), window = c("b2t", "b2")) {
   class <- match.arg(class); window <- match.arg(window)
   x <- .asc_horizons(pedon)
   bs <- .asc_base_status(x)
-  ok <- switch(class,
-    dystrophic = ifelse(is.na(bs$hi), ifelse(!is.na(bs$lo) & bs$lo >= 5, FALSE, NA), ifelse(bs$hi < 5, TRUE, ifelse(bs$lo >= 5, FALSE, NA))),
-    mesotrophic = ifelse(!is.na(bs$lo) & !is.na(bs$hi) & bs$lo >= 5 & bs$hi <= 15, TRUE,
-                         ifelse((!is.na(bs$hi) & bs$hi < 5) | (!is.na(bs$lo) & bs$lo > 15), FALSE, NA)),
-    eutrophic = ifelse(!is.na(bs$lo) & bs$lo > 15, TRUE, ifelse(!is.na(bs$hi) & bs$hi <= 15, FALSE, NA)))
+  oks <- .asc_base_status_classes(bs)
+  ok <- oks[[class]]
   maj <- .asc_b_major(pedon, x, ok, window)
+  # v0.9.499 (Hugo, 2026-12-09, item 14): when the base status of the window
+  # spreads over two or three classes and none covers its major part (all
+  # three FALSE), the class is that of the thickness-weighted base status of
+  # the window, as Hugo decided for the ESP classes of the Sodosols on
+  # 2026-12-08 (audit B5). The window is unchanged (the whole B2t, or the
+  # B2; whether the text reads the upper 0.2 m is item 15, open). Every
+  # horizon of the window needs a base status; the lower and the upper bounds
+  # are weighted, and the class holds only when both fall in it (otherwise
+  # undecided). Up to 0.9.498 such a soil fitted no great group (or
+  # subgroup) and nothing was undecided.
+  split <- FALSE
+  if (identical(maj, FALSE)) {
+    all_false <- TRUE
+    for (k in setdiff(names(oks), class)) {
+      if (!identical(.asc_b_major(pedon, x, oks[[k]], window), FALSE)) { all_false <- FALSE; break }
+    }
+    if (all_false) {
+      split <- TRUE
+      maj <- .asc_base_status_by_mean(pedon, x, bs, window, class)
+    }
+  }
+  not_calc <- NA
   passed <- if (class == "eutrophic") {
     calc <- .asc_calcareous(x); b <- .asc_b_rows(x)
     not_calc <- if (!length(b)) NA else if (any(calc[b] %in% TRUE)) FALSE else if (all(calc[b] %in% FALSE)) TRUE else NA
     .and3(maj, not_calc)
   } else maj
-  .asc_result(paste0("gg_", class), passed, integer(0), list(window = window),
-              if (is.na(passed)) c("ca_cmol", "mg_cmol", "k_cmol", "na_cmol", "clay_pct") else character(0),
-              sprintf("Great groups %s; glossary 'Base status'", tools::toTitleCase(class)))
+  # v0.9.499 (Hugo, 2026-12-09, item 7): the missing list names only what
+  # leaves the test open: the cations and clay of the window's horizons that
+  # have no class, the carbonate record of the B horizons that leave the
+  # calcareous test open (Eutrophic), the depths and designations where the
+  # window itself is open. Up to 0.9.498 it always named the four cations
+  # and clay, never the carbonate record.
+  missing <- if (!is.na(passed)) character(0) else c(
+    if (is.na(maj)) .asc_base_status_missing(pedon, x, bs, ok, window, split),
+    if (class == "eutrophic" && is.na(not_calc) && !identical(maj, FALSE))
+      .asc_calcareous_missing(x, .asc_b_rows(x)))
+  .asc_result(paste0("gg_", class), passed, integer(0),
+              list(window = window, split_by_mean = split),
+              missing,
+              sprintf("Great groups %s; glossary 'Base status'", tools::toTitleCase(class)),
+              notes = if (split) paste("No base-status class covers the major part of the window: the class is",
+                                       "that of its thickness-weighted base status (v0.9.499, item 14).")
+                      else NA_character_)
+}
+
+# The three base-status classes of each horizon (TRUE, FALSE, NA), from the
+# range of .asc_base_status().
+.asc_base_status_classes <- function(bs) {
+  list(
+    dystrophic = ifelse(is.na(bs$hi), ifelse(!is.na(bs$lo) & bs$lo >= 5, FALSE, NA), ifelse(bs$hi < 5, TRUE, ifelse(bs$lo >= 5, FALSE, NA))),
+    mesotrophic = ifelse(!is.na(bs$lo) & !is.na(bs$hi) & bs$lo >= 5 & bs$hi <= 15, TRUE,
+                         ifelse((!is.na(bs$hi) & bs$hi < 5) | (!is.na(bs$lo) & bs$lo > 15), FALSE, NA)),
+    eutrophic = ifelse(!is.na(bs$lo) & bs$lo > 15, TRUE, ifelse(!is.na(bs$hi) & bs$hi <= 15, FALSE, NA)))
+}
+
+# v0.9.499 (item 14): `class` for the thickness-weighted base status of the
+# window: the B2t window of .asc_b_verdict() (each row weighed by its part
+# inside the window, the whole window covered), or the B2 rows of
+# .asc_b2_rows() weighed by their thickness, with every way the rows of
+# unknown role that may be B2 horizons can be in or out (up to 8); TRUE or
+# FALSE only when all agree. A row with no base status, or of unknown
+# thickness, leaves it undecided.
+.asc_base_status_by_mean <- function(pedon, x, bs, window, class) {
+  h <- x$h
+  verdict <- function(rows, wt) {
+    keep <- !is.na(wt) & wt > 0
+    if (anyNA(wt)) return(NA)
+    rows <- rows[keep]; wt <- wt[keep]
+    if (!length(rows) || anyNA(bs$lo[rows]) || anyNA(bs$hi[rows])) return(NA)
+    lo <- sum(bs$lo[rows] * wt) / sum(wt)
+    hi <- if (any(!is.finite(bs$hi[rows]))) Inf else sum(bs$hi[rows] * wt) / sum(wt)
+    switch(class,
+      dystrophic = if (hi < 5) TRUE else if (lo >= 5) FALSE else NA,
+      mesotrophic = if (lo >= 5 && hi <= 15) TRUE else if (hi < 5 || lo > 15) FALSE else NA,
+      eutrophic = if (lo > 15) TRUE else if (hi <= 15) FALSE else NA)
+  }
+  if (window == "b2") {
+    rows <- .asc_b2_rows(x)
+    if (is.null(rows) || !length(rows)) return(NA)
+    maybe <- .asc_b2_maybe(x)
+    if (length(maybe) > 8L) return(NA)
+    subsets <- lapply(seq_len(2^length(maybe)) - 1L, function(k) maybe[bitwAnd(k, 2^(seq_along(maybe) - 1L)) > 0])
+    ans <- vapply(subsets, function(extra) { r <- c(rows, extra); verdict(r, x$thick[r]) }, NA)
+    return(if (all(ans %in% TRUE)) TRUE else if (all(ans %in% FALSE)) FALSE else NA)
+  }
+  .asc_b_verdict(pedon, x, window, function(w) {
+    wt <- .asc_overlap(h$top_cm[w$rows], h$bottom_cm[w$rows], w$top, w$bottom)
+    if (anyNA(wt) || sum(wt) < (w$bottom - w$top) - 0.5) return(NA)
+    verdict(w$rows, wt)
+  })
+}
+
+# v0.9.499 (Hugo, 2026-12-09, item 7): what leaves a base-status test open.
+# The rows that may be in the window (the B2 horizons, from the textural B
+# down for the B2t, and the rows of unknown role that may be B2 horizons):
+# for those whose class is undecided, the cations not recorded and the clay
+# (lab clay, and the field texture when neither is recorded; lab clay alone
+# when a field texture range straddles a limit). Where the class of every
+# row is known, what is left open is the window: unknown depths, rows of
+# unknown role (designation), the textural B that starts the B2t. A window
+# split between classes (`split`) needs the base status of every row of it.
+.asc_base_status_missing <- function(pedon, x, bs, ok, window, split = FALSE) {
+  h <- x$h
+  if (!x$any_known) return("designation")
+  cand <- which(x$b2 %in% TRUE)
+  tb <- NULL
+  if (window == "b2t") {
+    tb <- textural_b_asc(pedon)
+    if (!isTRUE(tb$passed)) return(unique(c(tb$missing, "designation")))
+    from <- h$top_cm[tb$layers[1L]]
+    cand <- cand[!is.na(h$top_cm[cand]) & h$top_cm[cand] >= from - 0.5]
+  }
+  maybe <- .asc_b2_maybe(x)
+  rows <- sort(unique(c(cand, maybe)))
+  open <- rows[if (split) is.na(bs$lo[rows]) | is.na(bs$hi[rows]) else is.na(ok[rows])]
+  out <- character(0)
+  if (length(open)) {
+    cats <- c("ca_cmol", "mg_cmol", "k_cmol", "na_cmol")
+    for (k in cats) if (any(is.na((h[[k]] %||% rep(NA_real_, x$n))[open]))) out <- c(out, k)
+    no_clay <- is.na(h$clay_pct[open])
+    if (any(no_clay)) {
+      out <- c(out, "clay_pct")
+      tx <- x$clay$texture
+      if (any(no_clay & is.na(tx$clay_lo[open]))) out <- c(out, "field_texture")
+    }
+  }
+  if (any(is.na(h$top_cm[rows]))) out <- c(out, "top_cm")
+  if (any(is.na(h$bottom_cm[rows]))) out <- c(out, "bottom_cm")
+  if (length(maybe) || (window == "b2" && is.null(.asc_b2_rows(x)))) out <- c(out, "designation")
+  unique(out)
+}
+
+# v0.9.499 (item 7): what leaves the calcareous test of `rows` open: the
+# carbonate record (effervescence, lab CaCO3, segregations) and the pH that
+# reads a soil with no record as not calcareous.
+.asc_calcareous_missing <- function(x, rows) {
+  if (!length(rows)) return("designation")
+  calc <- .asc_calcareous(x)
+  open <- rows[is.na(calc[rows])]
+  if (!length(open)) return(character(0))
+  h <- x$h
+  out <- c("effervescence_class", "caco3_pct")
+  if (any(is.na((h$secondary_carbonates_pct %||% rep(NA_real_, x$n))[open]))) out <- c(out, "secondary_carbonates_pct")
+  if (any(is.na((h$ph_h2o %||% rep(NA_real_, x$n))[open]))) out <- c(out, "ph_h2o")
+  out
 }
 
 #' ESP great groups of the Sodosols: Subnatric (6 to less than 15),
