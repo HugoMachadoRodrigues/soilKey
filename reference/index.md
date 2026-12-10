@@ -237,6 +237,18 @@ identified from the data. Subtypes and varieties come later.
 - [`make_ka5_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_ka5_example.md)
   : Example pedons for the types of the German KA5 soil systematics
 
+## Polish soil classification, SGP6 2019 (experimental)
+
+The 9 orders and 30 types of the Systematyka gleb Polski (6th edition,
+2019), named in Polish as printed, with up to two subtypes by the rules
+of the book and the computable varieties. Reads the Polish horizon
+notation when it is declared or shown by its own signs.
+
+- [`classify_sgp6()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_sgp6.md)
+  : Classify a profile in the Polish soil classification (SGP6, 2019)
+- [`make_sgp6_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_sgp6_example.md)
+  : Example pedons for the Polish soil classification (SGP6)
+
 ## Chinese Soil Taxonomy 2001 (experimental)
 
 The 14 orders and 39 suborders of the Chinese Soil Taxonomy (Cooperative
@@ -1815,4 +1827,4 @@ pública curada.
 - [`soilKey`](https://hugomachadorodrigues.github.io/soilKey/reference/soilKey-package.md)
   [`soilKey-package`](https://hugomachadorodrigues.github.io/soilKey/reference/soilKey-package.md)
   : soilKey: Soil Profile Classification under WRB 2022, USDA, SiBCS and
-  14 Other Systems
+  15 Other Systems

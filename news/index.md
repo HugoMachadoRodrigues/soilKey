@@ -1,5 +1,117 @@
 # Changelog
 
+## soilKey 0.9.502
+
+The Polish soil classification (Systematyka gleb Polski, 6th edition,
+2019) as the eighteenth system, with the readings Hugo accepted on
+2026-12-09.
+
+### Polish soil classification: Systematyka gleb Polski, 6th ed. (2019), `classify_sgp6()` (Hugo, 2026-12-09)
+
+- New system `sgp6` (aliases `pl_sgp6`, `sgp`, `poland`, `polish`,
+  `systematyka`; order 18 in the registry, experimental):
+  [`classify_sgp6()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_sgp6.md)
+  keys a pedon to the 9 orders and 30 types of chapter 4 (pp. 55-70),
+  then names the subtypes of the type with the rules of pp. 15-16 and
+  adds the computable varieties of chapter 5 (pp. 73-77) as an additive
+  level (as the KA5 key does). The genus (rodzaj) and species (gatunek)
+  are not given (pl_sgp6 item 2).
+  [`make_sgp6_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_sgp6_example.md)
+  gives one example per order, plus the rusty soils (10 in all); each
+  keys to its class with evidence grade A.
+- The diagnostics of SGP6 are functions of their own
+  (`R/diagnostics-sgp6.R`, `R/diagnostics-sgp6-horizons.R`): the
+  horizons mollik, umbrik, arenimurszik, antrik, hortik, albik, eluwik,
+  argik, kalcik, kambik, siderik, rubik, spodik, wertik, fragipan,
+  placik, orsztyn; the organic materials (fibric, hemic, sapric,
+  murszik, limnic: gyttja, muck, lake marl); fluvial, deluvial and
+  coarse material; the artefacts and anthropogenic layers; gley and
+  stagnic gley, reducing conditions, slowly permeable layers, salinity,
+  sodicity, sulfidic and thionic material. They reuse soilKey’s WRB
+  layer readers (the WRB 2022 redox reading of gleyic and stagnic
+  layers, the vertic layer status, Munsell hue units, the texture
+  triangle), not the WRB 2022 diagnostics as they are (item 1).
+- The Polish horizon notation (pp. 19-22, A17-A21;
+  `R/designation-sgp6.R`, `inst/rules/sgp6/horizons.yaml`) is read when
+  `site$designation_system` declares it (`pl_sgp6`, `sgp`, `sgp6`,
+  `ptg`, `polish`, `polska`) or a designation carries a sign only it
+  writes (gg, Lc, Ll, Lm, Au, Bo, Ofh, pl, @, ^, \#); a profile that
+  also carries a sign of another notation is mixed and its Polish
+  readings are undecided; never from the country (item 9).
+- Subtypes: the 183 subtypes of the 30 types
+  (`inst/rules/sgp6/subtypes.yaml`) with their kind (priority, whose
+  name replaces the type name and counts as one of the two; equivalent;
+  typowe, never combined; supplementary). Two subtypes at most are
+  named; a third goes to the varieties in brackets. Pairs that cannot be
+  combined follow the table `exclusive` of the same file, read from the
+  definitions and prepared for Hugo’s approval (items 4 and 5).
+- Varieties: 60 (entries 3-62; the English summary says 61); 38 are
+  computed, 22 need data soilKey cannot hold and are not implemented
+  (item 41). The symbols `or` and `zr` printed twice (pp. 73-77) get
+  distinct ids `or`/`orn` and `zr`/`zrz`; the Polish name is printed
+  (item 6). A buried soil is classified with the whole profile; a cover
+  of 10-50 cm is the variety pz, and in anthropogenic and deluvial soils
+  the buried soil is the variety b followed by its own type code (item
+  7).
+- The readings of the 41 items of the reading sheet, accepted by Hugo on
+  2026-12-09, are in `inst/rules/sgp6/readings.yaml` and in the comments
+  of the code with their pages: depths from the mineral surface (item
+  8); the 12 % or 20 % Corg threshold by measured saturation, else by
+  designation (item 10); peat classes from fibre or von Post before the
+  designation (item 11); the mollik means over 0-30 cm (item 12); only
+  base saturation recorded leaves mollik vs umbrik undecided (item 13);
+  dry colour = moist value + 1, flagged (item 14); the PTG 2008 texture
+  classes from the digitised triangle (item 22); the parent colour from
+  the nearest C or BC (item 24); two hue pages for the rubik (item 25);
+  secondary carbonates of the chernozems by data or a k suffix, a
+  description ending above 150 cm undecided (item 29); the water table
+  of the pm subtypes (item 34); the predominant pHw of the black earths
+  as more than 50 % of 0-100 cm (item 35); mady need a recorded Holocene
+  setting (item 36); the reactive artefacts (item 39); and the others
+  listed there.
+- The 8 follow-up questions of the implementation, settled by Hugo on
+  2026-12-09, are readings 42-49 of `readings.yaml`: the table of
+  subtypes that cannot be combined (p. 16), the variety symbols printed
+  twice and the count of 60 against the summary’s 61 (pp. 73-77), a
+  priority subtype counting as one of the two (pp. 15-16), the naming
+  order of the peat soils and the pair wy/ck, slg and slo dropped under
+  a deeper gley variety (p. 74), bxx from the buried part keyed again
+  (pp. 16-17, 74), torfiaste only from recorded peat (pp. 34-35, 63),
+  all as implemented; and salinity not measured read as undecided
+  (pp. 51-52).
+- New horizon attributes `ph_saturation_extract` (pHe) and `sar` (SARe),
+  read by the SGP6 salinity and sodicity (pp. 51-52; ESP stands in for a
+  missing SAR, item 40). Salinity is a measurement: where ECe (and pHe
+  and SARe or ESP where the criterion needs them) is not recorded, the
+  varieties zasolone, slono-sodowe and sodowo-alkaliczne are undecided,
+  not absent, unless a measured value already decides them (Hugo,
+  2026-12-09, follow-up 8); new site attribute `technic_layer_building`
+  (the technic hard layer is part of a building, p. 58, item 39);
+  `designation_system` accepts `pl_sgp6`, `sgp`, `sgp6` and `ptg`.
+  `inst/ATTRIBUTES.md` regenerated.
+- Registered in the app (national examples, one per order and the rusty
+  soils) and in the English and Portuguese catalogue
+  (`classify.sys_sgp6`, `classify.edition_sgp6`).
+- Effect: no system changes its classes (no shared key code was
+  touched). No labelled SGP6 profiles exist locally, so no agreement can
+  be measured. The 10 examples and 52 synthetic boundary profiles (81
+  keyings in the tests) all reach an order and a type; 20 of the 30
+  types are reached; 74 keyings have evidence grade A and 7 grade C
+  (provisional), each past a class the profile genuinely leaves
+  undecided (5 past CC in descriptions ending above 150 cm, item 29; one
+  past P and L in a description ending 95 cm below the mineral surface;
+  one past SN with a surface layer of no texture). Every keying leaves
+  the three salinity varieties (zs, ss, sd) undecided, since none of
+  these profiles records ECe; besides them, 8 keyings leave a subtype or
+  variety undecided (the antrik variety kz where soil fauna is not
+  recorded, item 18, 7 times; og once). Reading salinity as undecided
+  instead of absent changed no name, type or grade of the 81 keyings and
+  none stops at a higher level (80 reach the subtype, 1 the type, as
+  before); undecided subtypes and varieties rose from 8 to 251 (the 243
+  added are zs, ss and sd). 14 keyings carry a flag of a reading that
+  treats something not recorded as met (the albik criteria 3-4 read from
+  an E designation, item 28).
+
 ## soilKey 0.9.501
 
 Correspondence tables between the WRB editions and the label reader

@@ -113,7 +113,8 @@ translate_wrb_label("Haplic Albeluvisol (Ferric)", from = "2006")
 #> 1              FALSE      FALSE
 #>                                                                                                                            notes
 #> 1 Albeluvisols (WRB 2006) has 6 WRB 2022 candidates; which one needs the data; not in the WRB 2022 lists of the Retisols: Ferric
-translate_wrb_label("Abruptic Stagnic Albeluvisol", from = "2006")[, c("rsg_default", "resolved_by")]
+tr <- translate_wrb_label("Abruptic Stagnic Albeluvisol", from = "2006")
+tr[, c("rsg_default", "resolved_by")]
 #>   rsg_default      resolved_by
 #> 1   Planosols Abruptic+Stagnic
 x <- translate_wrb_label(c("Calcari-Gleyic Luvisols", "Hyperochric Calcisol", "AB"),

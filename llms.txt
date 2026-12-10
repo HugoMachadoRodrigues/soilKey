@@ -23,14 +23,14 @@ Twitter](https://img.shields.io/badge/X-%40Hugo__MRodrigues-000000.svg?style=fla
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--8070--8126-A6CE39.svg?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0000-0002-8070-8126)
 [![ResearchGate](https://img.shields.io/badge/ResearchGate-Hugo--Rodrigues--12-00CCBB.svg?style=flat-square&logo=researchgate&logoColor=white)](https://www.researchgate.net/profile/Hugo-Rodrigues-12)
 
-> **Automated soil profile classification under seventeen systems: the
+> **Automated soil profile classification under eighteen systems: the
 > World Reference Base (WRB 2022) and the FAO-Unesco legends of 1974 and
 > 1988, and the national systems of the United States, Brazil, Canada,
 > Australia, New Zealand, France (two), Germany, Russia, Hungary, Japan
-> (two), South Africa and China.** Each key is read from its published
-> text and runs in pure R from versioned YAML rules. A language model
-> may help extract data from field reports and photos, but it never
-> applies the key.
+> (two), South Africa, China and Poland.** Each key is read from its
+> published text and runs in pure R from versioned YAML rules. A
+> language model may help extract data from field reports and photos,
+> but it never applies the key.
 
 **▶ Try it live — no install: [soilkeypro.com](https://soilkeypro.com)**
  ·  on CRAN (`install.packages("soilKey")`)  ·  development on GitHub.
@@ -1202,6 +1202,18 @@ identified from the data. Subtypes and varieties come later.
   : Classify a pedon under the German KA5 soil systematics (2005)
 - [`make_ka5_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_ka5_example.md)
   : Example pedons for the types of the German KA5 soil systematics
+
+## Polish soil classification, SGP6 2019 (experimental)
+
+The 9 orders and 30 types of the Systematyka gleb Polski (6th edition,
+2019), named in Polish as printed, with up to two subtypes by the rules
+of the book and the computable varieties. Reads the Polish horizon
+notation when it is declared or shown by its own signs.
+
+- [`classify_sgp6()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_sgp6.md)
+  : Classify a profile in the Polish soil classification (SGP6, 2019)
+- [`make_sgp6_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_sgp6_example.md)
+  : Example pedons for the Polish soil classification (SGP6)
 
 ## Chinese Soil Taxonomy 2001 (experimental)
 
@@ -2781,7 +2793,7 @@ pública curada.
 - [`soilKey`](https://hugomachadorodrigues.github.io/soilKey/reference/soilKey-package.md)
   [`soilKey-package`](https://hugomachadorodrigues.github.io/soilKey/reference/soilKey-package.md)
   : soilKey: Soil Profile Classification under WRB 2022, USDA, SiBCS and
-  14 Other Systems
+  15 Other Systems
 
 # Articles
 
