@@ -20,10 +20,9 @@
 #' Tests whether any horizon meets the argic horizon criteria per Chapter
 #' 3 of the WRB 2022 (4th edition). Argic is a subsurface horizon with
 #' distinctly higher clay content than the overlying horizon, qualified by
-#' three depth-conditional clay-increase rules; it must also have texture
-#' of sandy loam or finer, satisfy a minimum thickness, and not exhibit
-#' albeluvic glossic features (which would direct the profile to the
-#' Retisol path).
+#' three depth-conditional clay-increase rules; it must also have a texture
+#' of loamy sand or finer (WRB) and a minimum thickness, and (WRB, criterion
+#' 3.a) not form part of a natric horizon.
 #'
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @param min_thickness Minimum thickness in cm (default 7.5).
@@ -65,7 +64,8 @@
 #'   \item \code{test_minimum_thickness} -- thickness >= 7.5 cm
 #'         (configurable via \code{min_thickness}).
 #'   \item \code{test_texture_argic} -- texture of sandy loam or
-#'         finer (\code{silt + 2 * clay >= 30}).
+#'         finer (\code{silt + 2 * clay >= 30}); for \code{system =
+#'         "wrb2022"} loamy sand or finer since v0.9.499 (see below).
 #' }
 #' Until v0.9.219 a glossic, albeluvic or retic designation anywhere
 #' voided the argic horizon (the WRB 2014 Albeluvisol logic); in WRB 2022
@@ -91,6 +91,23 @@
 #'   \item a subsurface horizon: the layer at the mineral soil surface and
 #'         the A horizons are not part of it.
 #' }
+#' v0.9.499 (Hugo, 2026-12-09), for \code{system = "wrb2022"}:
+#' \itemize{
+#'   \item criterion 1: a texture class of loamy sand or finer (Table 8.39,
+#'         p. 182: silt + 1.5 clay \eqn{\ge} 15), no longer sandy loam or
+#'         finer;
+#'   \item criterion 4: the thickness is that of the horizon, a run of
+#'         adjoining layers that meet the other criteria (Ch 2.1, rule 7,
+#'         p. 23; an undescribed depth between two layers breaks the run):
+#'         \eqn{\ge} 7.5 cm (\code{min_thickness}) if it is sandy loam or
+#'         finer, \eqn{\ge} 15 cm otherwise (4.b), and one tenth or more of the
+#'         thickness of the overlying mineral material. Lamellae are not read;
+#'   \item criterion 3.a: the layers of a natric horizon
+#'         (\code{\link{natric_horizon}}) that passes are not part of the
+#'         argic horizon; an undecided natric horizon leaves the argic layers
+#'         as they are. The natric horizon and the stand-ins of the other
+#'         systems read the argic test without this criterion.
+#' }
 #' The USDA argillic and order keys and the SiBCS B textural keep the earlier
 #' reading.
 #'
@@ -109,10 +126,47 @@ argic <- function(pedon, min_thickness = 7.5,
   # 2.a.iii and 2.b.ii; a subsurface horizon), see .argic_impl(). The USDA
   # argillic, the USDA orders and the SiBCS B textural call .argic_impl()
   # without it, so that those keys keep their reading.
-  .argic_impl(pedon, min_thickness = min_thickness, system = system,
+  core <- .argic_impl(pedon, min_thickness = min_thickness, system = system,
+                      engine = engine, require_t = require_t,
+                      lithic_discontinuity = lithic_discontinuity,
+                      wrb2022_text = system == "wrb2022")
+  if (system != "wrb2022" || !isTRUE(core$passed)) return(core)
+  # v0.9.499 (Hugo, 2026-12-09, item 2): criterion 3.a, the argic horizon
+  # "does not form part of a natric horizon" (WRB 2022 Ch 3.1.3, p. 36;
+  # "argic horizons lack the sodium saturation characteristics of the natric
+  # horizon", p. 37). The layers of a natric horizon that passes are taken
+  # out; an undecided natric horizon leaves the argic layers as they are
+  # (Hugo chose A3-a, not A3-b, which made Luvisols Cambisols for want of
+  # sodium data). It was enforced only by the key order (Solonetz before the
+  # argic groups). natric_horizon() reads the core test (.argic_core()), so
+  # there is no recursion.
+  nat <- natric_horizon(pedon)
+  if (!isTRUE(nat$passed) || !length(intersect(core$layers, nat$layers)))
+    return(core)
+  out <- core$clone()
+  out$layers <- setdiff(core$layers, nat$layers)
+  out$evidence$not_natric <- list(
+    passed = TRUE, natric_layers = nat$layers,
+    notes = "WRB 2022 Ch 3.1.3 criterion 3.a: layers of the natric horizon taken out")
+  if (!length(out$layers)) {
+    out$passed <- FALSE
+    out$notes <- "WRB 2022 Ch 3.1.3 criterion 3.a: every argic layer is part of the natric horizon"
+  }
+  out
+}
+
+# v0.9.499 (Hugo, 2026-12-09, item 2): the WRB 2022 argic test without
+# criterion 3.a (not part of a natric horizon): criteria 1, 2 and 4 of Ch
+# 3.1.3. The natric horizon is built on it (its criteria 1, 2 and 5 are the
+# argic ones, p. 53), and so are the stand-ins of the other systems (KA5, RP,
+# KiDPR, ZA, CST) that read the WRB argic horizon as evidence of illuvial
+# clay, which a natric horizon also is.
+.argic_core <- function(pedon, min_thickness = 7.5, engine = NULL,
+                        require_t = NULL, lithic_discontinuity = NULL) {
+  .argic_impl(pedon, min_thickness = min_thickness, system = "wrb2022",
               engine = engine, require_t = require_t,
               lithic_discontinuity = lithic_discontinuity,
-              wrb2022_text = system == "wrb2022")
+              wrb2022_text = TRUE)
 }
 
 #' The argic test. \code{wrb2022_text = TRUE} adds the readings of the WRB 2022
@@ -280,11 +334,33 @@ argic <- function(pedon, min_thickness = 7.5,
     layer_tests <- c("criterion_2", "thickness", "texture", "clay_min")
   }
 
-  tests$thickness     <- test_minimum_thickness(h,
-                                                  min_cm           = min_thickness,
-                                                  candidate_layers = candidate_layers)
-  tests$texture       <- test_texture_argic(h,
+  if (wrb2022_text) {
+    # v0.9.499 (Hugo, 2026-12-09, item 1): criterion 1 asks "a texture class
+    # of loamy sand or finer" (WRB 2022 Ch 3.1.3, p. 36; the classes of Table
+    # 8.39, p. 182); it was read as sandy loam or finer, the texture of the
+    # cambic and ferralic horizons.
+    texture <- test_texture_loamy_sand_or_finer(
+      h, candidate_layers = candidate_layers)
+    # v0.9.499 (Hugo, 2026-12-09, item 1): criterion 4 (pp. 35-36) is the
+    # thickness of the horizon, not of each layer (Ch 2.1, rule 7, p. 23:
+    # every criterion except thickness is met in every subhorizon): >= 7.5 cm
+    # if the horizon is sandy loam or finer, else >= 15 cm (4.b), and one
+    # tenth or more of the overlying mineral material. See
+    # .argic_thickness_wrb().
+    crit <- c(tests[c("criterion_2", "clay_min")], list(texture))
+    tests$thickness <- .argic_thickness_wrb(
+      h, min_cm = min_thickness,
+      strict   = Reduce(intersect, lapply(crit, function(t) t$layers)),
+      possible = Reduce(intersect, lapply(crit, .subtest_possible)),
+      missing  = unique(unlist(lapply(crit, function(t) t$missing))))
+    tests$texture <- texture
+  } else {
+    tests$thickness <- test_minimum_thickness(h,
+                                              min_cm           = min_thickness,
                                               candidate_layers = candidate_layers)
+    tests$texture   <- test_texture_argic(h,
+                                          candidate_layers = candidate_layers)
+  }
   # v0.9.220: no albeluvic exclusion. Until v0.9.219 a "glossic", "albeluvic"
   # or "retic" designation anywhere voided the argic horizon (the WRB 2014
   # Albeluvisol logic); in WRB 2022 retic properties belong to an argic or
@@ -365,6 +441,71 @@ argic <- function(pedon, min_thickness = 7.5,
 }
 
 
+# v0.9.499 (Hugo, 2026-12-09, item 1): the thickness of the WRB 2022 argic
+# horizon (Ch 3.1.3, criterion 4, pp. 35-36), asked of the horizon as a whole
+# (Ch 2.1, rule 7, p. 23). The horizon is a run of adjoining layers that meet
+# every other criterion; an undescribed depth between two layers breaks the
+# run (Hugo, 2026-12-09). A run needs:
+#   * >= 7.5 cm (min_cm) if it is sandy loam or finer in every layer (4.a),
+#     >= 15 cm if a layer is coarser (4.b); a run whose texture is undecided
+#     needs 15 cm to pass and 7.5 cm to stay possible;
+#   * a thickness of one tenth or more of the overlying mineral material,
+#     the depth of its top below the mineral soil surface.
+# strict: the layers that meet the other criteria; possible: those plus the
+# layers they leave undecided. TRUE with the layers of the runs that pass;
+# NA when only runs of possible layers would pass; FALSE otherwise.
+# Lamellae (combined thickness within 50 cm) are not read.
+.argic_thickness_wrb <- function(h, min_cm = 7.5, strict = integer(0),
+                                 possible = integer(0),
+                                 missing = character(0)) {
+  n <- nrow(h)
+  coarse_cm <- max(min_cm, 15)
+  slf <- vapply(seq_len(n), function(i) {
+    s <- is_sandy_loam_or_finer(h$sand_pct[i], h$silt_pct[i], h$clay_pct[i])
+    ft <- .field_texture_fallback(h, i)
+    if (!is.null(ft)) s <- ft$sandy_loam_or_finer
+    as.logical(s)
+  }, NA)
+  ms <- .q_mineral_surface_cm(h)
+  if (is.na(ms)) ms <- 0
+  runs <- function(L, optimistic) {
+    L <- L[!is.na(h$top_cm[L]) & !is.na(h$bottom_cm[L])]
+    if (!length(L)) return(list(layers = integer(0), details = list()))
+    L <- L[order(h$top_cm[L])]
+    g <- cumsum(c(TRUE, h$top_cm[L][-1L] > h$bottom_cm[L][-length(L)]))
+    ok <- integer(0); det <- list()
+    for (k in unique(g)) {
+      m <- L[g == k]
+      top <- min(h$top_cm[m]); thick <- max(h$bottom_cm[m]) - top
+      need <- if (all(slf[m] %in% TRUE)) min_cm
+              else if (any(slf[m] %in% FALSE)) coarse_cm
+              else if (optimistic) min_cm else coarse_cm
+      tenth <- max(0, top - ms) / 10
+      pass <- thick >= max(need, tenth)
+      det[[length(det) + 1L]] <- list(
+        layers = m, top = top, bottom = max(h$bottom_cm[m]), thickness = thick,
+        threshold = need, one_tenth_overlying = tenth, passed = pass)
+      if (pass) ok <- c(ok, m)
+    }
+    list(layers = sort(ok), details = det)
+  }
+  s <- runs(as.integer(strict), optimistic = FALSE)
+  if (length(s$layers))
+    return(.subtest_result(passed = TRUE, layers = s$layers, details = s$details))
+  # Hard rock (an R or Cr layer) is never part of a horizon.
+  d <- if ("designation" %in% names(h)) as.character(h$designation) else character(0)
+  rock <- which(!is.na(d) & grepl("^[0-9]*(R|Cr)($|[^a-z])", d))
+  p <- runs(setdiff(as.integer(possible), rock), optimistic = TRUE)
+  if (length(p$layers))
+    return(.subtest_result(
+      passed = NA, layers = integer(0),
+      missing = unique(c(missing, if (anyNA(slf[p$layers]) || !length(missing))
+                                    c("sand_pct", "silt_pct", "clay_pct"))),
+      details = list(decided = s$details, with_undecided = p$details),
+      undecided = p$layers))
+  .subtest_result(passed = FALSE, details = s$details)
+}
+
 #' Ferralic horizon (WRB 2022)
 #'
 #' Tests whether any horizon meets the ferralic horizon criteria. The
@@ -404,7 +545,8 @@ argic <- function(pedon, min_thickness = 7.5,
 #'         under \code{engine = "aqp"}) cmol_c/kg clay. Until v0.9.212 a
 #'         value equal to the limit passed; WRB 2022 Ch 3.1.10 criterion 3
 #'         is "< 16 cmolc kg-1 clay".
-#'   \item \code{test_ferralic_thickness} -- thickness >= 30 cm.
+#'   \item \code{test_ferralic_thickness} -- thickness >= 30 cm (of the
+#'         horizon since v0.9.310).
 #' }
 #'
 #' v0.3.1 alignment with WRB 2022 Ch 3.1.10 (p. 44): the older
@@ -419,10 +561,21 @@ argic <- function(pedon, min_thickness = 7.5,
 #' redefining the WRB threshold itself; users targeting strict
 #' WRB 2022 fidelity should keep \code{engine = "soilkey"}.
 #'
-#' The weatherable-mineral test (<= 10\% by volume),
-#' water-dispersible-clay test, and stratification / rock-structure
-#' exclusions remain deferred (they need mineralogical data outside
-#' the canonical horizon schema) and are refinements rather than gates.
+#' v0.9.499 (Hugo, 2026-12-09): the other criteria of WRB 2022 Ch 3.1.10
+#' (p. 44) are read in each layer: \eqn{\ge} 8\% clay (criterion 1; a
+#' measurement, undecided when not recorded unless the field texture class is
+#' a clay-rich one); < 80\% coarse fragments (criterion 2; a field
+#' observation, absent when not recorded); < 10\% weatherable minerals in the
+#' 0.05-0.2 mm fraction (criterion 4; \code{weatherable_minerals_pct}, which
+#' hardly any data set records: not recorded is read as met, as the USDA oxic
+#' horizon reads it, and the notes say so); no andic or vitric properties
+#' (criterion 5; a layer that \code{\link{andic_properties}} or the vitric
+#' test finds so is not ferralic, an undecided one is not excluded). The
+#' thickness is that of the run of adjoining layers that meet them all.
+#' Water-dispersible clay is not a criterion of the ferralic horizon: the
+#' Ferralsols key reads it (Ch 4, p. 110, in \code{\link{ferralsol}}), and
+#' the horizon normally has < 10\% of it (additional information). Rock
+#' structure is not a criterion of the WRB 2022 ferralic horizon at all.
 #'
 #' @references IUSS Working Group WRB (2022). \emph{World Reference Base
 #' for Soil Resources}, 4th edition. International Union of Soil Sciences,
@@ -495,15 +648,24 @@ ferralic <- function(pedon,
   # with them is undecided, not absent: until 0.9.485 a profile with no CEC
   # in the subsoil failed the ferralic horizon and keyed out of the Ferralsols.
   not_sub <- which(.wrb_not_subsurface(h, site = pedon$site))
+  flags <- character(0)
+  if (wrb2022_text) {
+    # v0.9.499 (Hugo, 2026-12-09, items 3 and 11): the other criteria of the
+    # ferralic horizon (WRB 2022 Ch 3.1.10, p. 44), each read layer by layer.
+    fe <- .ferralic_wrb2022_criteria(pedon)
+    tests[names(fe$tests)] <- fe$tests
+    flags <- fe$flags
+    crit <- c("texture", "cec_per_clay", names(fe$tests))
+  } else crit <- c("texture", "cec_per_clay")
   tests$thickness <- if (wrb2022_text)
     .test_minimum_thickness_3v(
       h, min_cm = min_thickness,
-      strict = setdiff(intersect(tests$texture$layers,
-                                 tests$cec_per_clay$layers), not_sub),
-      possible = setdiff(intersect(.subtest_possible(tests$texture),
-                                   .subtest_possible(tests$cec_per_clay)), not_sub),
+      strict = setdiff(Reduce(intersect, lapply(tests[crit], function(t) t$layers)),
+                       not_sub),
+      possible = setdiff(Reduce(intersect, lapply(tests[crit], .subtest_possible)),
+                         not_sub),
       adjoining = TRUE,
-      missing = c(tests$texture$missing, tests$cec_per_clay$missing))
+      missing = unique(unlist(lapply(tests[crit], function(t) t$missing))))
   else test_ferralic_thickness(h, min_cm = min_thickness)
 
   agg <- aggregate_subtests(tests)
@@ -523,6 +685,12 @@ ferralic <- function(pedon,
     "v0.3.1: ECEC/clay <= 12 test removed; not part of WRB 2022 ferralic. ",
     "v0.9.67 engine=", engine, " threshold = ", max_cec, " cmol_c/kg clay."
   )
+  # v0.9.499 (Hugo, 2026-12-09, item 11): what was not recorded and read as
+  # met in the layers of the horizon is named in the notes.
+  used <- if (isTRUE(mi$passed)) mi$layers else integer(0)
+  fl <- flags[vapply(names(flags), function(k)
+    length(intersect(used, tests[[k]]$details$read_as_met)) > 0L, NA)]
+  if (length(fl)) notes_str <- paste(c(notes_str, unname(fl)), collapse = " ")
 
   DiagnosticResult$new(
     name      = "ferralic",
@@ -537,6 +705,70 @@ ferralic <- function(pedon,
   )
 }
 
+
+# v0.9.499 (Hugo, 2026-12-09, items 3 and 11): criteria 1 (the 8 % clay), 2,
+# 4 and 5 of the WRB 2022 ferralic horizon (Ch 3.1.10, p. 44), layer by layer;
+# texture (criterion 1), CEC (3) and thickness (6) are tested by
+# .ferralic_impl(). Water-dispersible clay is not a criterion of the horizon
+# (only of the Ferralsols key, Ch 4, p. 110, tested in ferralsol()), nor is
+# rock structure (a criterion of the KST oxic horizon and the FAO 1988
+# ferralic B). Returns the subtests and, for each, the flag written into the
+# notes when a layer of the horizon used a value not recorded as met.
+.ferralic_wrb2022_criteria <- function(pedon) {
+  h <- pedon$horizons
+  n <- nrow(h)
+  num <- function(col) if (is.null(h[[col]])) rep(NA_real_, n) else as.numeric(h[[col]])
+  mk <- function(ok, missing_col, met = integer(0), notes = NA_character_) {
+    .subtest_result(
+      passed = if (any(ok %in% TRUE)) TRUE else if (n && all(is.na(ok))) NA else FALSE,
+      layers = which(ok %in% TRUE), undecided = which(is.na(ok)),
+      missing = if (anyNA(ok)) missing_col else character(0),
+      details = list(read_as_met = met), notes = notes)
+  }
+  tests <- list(); flags <- character(0)
+  # Criterion 1: >= 8 % clay. A measurement: not recorded is undecided, unless
+  # a field texture class holds that much clay in any case (SCL, CL, SiCL, SC,
+  # SiC, C).
+  clay <- num("clay_pct")
+  k <- if (is.null(h$texture_class_usda)) rep(NA_character_, n)
+       else .texture_class_norm(h$texture_class_usda)
+  ok1 <- ifelse(!is.na(clay), clay >= 8,
+                ifelse(k %in% c("SCL", "CL", "SICL", "SC", "SIC", "C"), TRUE, NA))
+  tests$clay_min <- mk(ok1, "clay_pct",
+                       notes = "WRB 2022 Ch 3.1.10 criterion 1: >= 8% clay")
+  # Criterion 2: < 80 % (by volume) coarse fragments. A field observation:
+  # not recorded is absent (Hugo's rule), flagged.
+  cf <- num("coarse_fragments_pct")
+  tests$coarse_fragments <- mk(ifelse(is.na(cf), TRUE, cf < 80),
+    "coarse_fragments_pct", met = which(is.na(cf)),
+    notes = "WRB 2022 Ch 3.1.10 criterion 2: < 80% coarse fragments; not recorded read as absent")
+  flags["coarse_fragments"] <- "Coarse fragments not recorded: read as absent (criterion 2 met)."
+  # Criterion 4: < 10 % weatherable minerals in the 0.05-0.2 mm fraction. A
+  # grain count that no data set records: not recorded is read as met, as
+  # the USDA oxic horizon does (audit reading L21), and flagged (WRB reading,
+  # Hugo, 2026-12-09; inst/rules/wrb2022/readings.yaml). A recorded value is
+  # tested. Read strictly (undecided) it left every ferralic horizon of ISIS
+  # undecided and emptied the Ferralsols (271 -> 216 of 481 ISRIC names).
+  wm <- num("weatherable_minerals_pct")
+  tests$weatherable_minerals <- mk(ifelse(is.na(wm), TRUE, wm < 10),
+    "weatherable_minerals_pct", met = which(is.na(wm)),
+    notes = "WRB 2022 Ch 3.1.10 criterion 4: < 10% weatherable minerals; not recorded read as met (WRB reading, as USDA L21)")
+  flags["weatherable_minerals"] <- paste(
+    "Weatherable minerals not recorded: read as < 10% (criterion 4 met;",
+    "WRB reading, Hugo 2026-12-09, as USDA L21).")
+  # Criterion 5: no andic or vitric properties. A layer shown to have them
+  # (andic_properties() passes on it, or .vitric_layer_status() is TRUE) is
+  # not ferralic; a layer where they are undecided is not excluded, flagged.
+  an <- tryCatch(andic_properties(pedon), error = function(e) NULL)
+  andic <- if (!is.null(an) && isTRUE(an$passed)) an$layers else integer(0)
+  vit <- tryCatch(.vitric_layer_status(h), error = function(e) rep(NA, n))
+  bad <- seq_len(n) %in% andic | vit %in% TRUE
+  und <- !bad & ((!is.null(an) && is.na(an$passed)) | is.na(vit))
+  tests$not_andic_vitric <- mk(!bad, character(0), met = which(und),
+    notes = "WRB 2022 Ch 3.1.10 criterion 5: no andic or vitric properties; undecided layers not excluded")
+  flags["not_andic_vitric"] <- "Andic or vitric properties undecided: the layers are not excluded (criterion 5)."
+  list(tests = tests, flags = flags)
+}
 
 #' Mollic horizon (WRB 2022)
 #'
@@ -906,7 +1138,11 @@ cambic <- function(pedon, min_thickness = 15, min_top_cm = 5,
   }
   h <- pedon$horizons
 
-  arg_res <- if (wrb2022_text) argic(pedon) else .argic_impl(pedon)
+  # v0.9.499 (Hugo, 2026-12-09, item 2): the core argic test, natric layers
+  # included: the cambic horizon does not form part of an argic or a natric
+  # horizon (WRB 2022 Ch 3.1.5, pp. 39-40), so argic() without its natric layers would
+  # let a Solonetz's natric horizon be read as cambic.
+  arg_res <- if (wrb2022_text) .argic_core(pedon) else .argic_impl(pedon)
   fer_res <- if (wrb2022_text) ferralic(pedon) else .ferralic_impl(pedon)
 
   tests <- list()
@@ -1645,7 +1881,9 @@ natric_horizon <- function(pedon, min_esp = 15, min_pH_h2o = 7.0) {
 # The computation of .natric_horizon_impl().
 .natric_horizon_impl_uncached <- function(pedon, min_esp = 15, min_pH_h2o = 7.0,
                                  wrb2022_text = FALSE) {
-  arg <- if (wrb2022_text) argic(pedon) else .argic_impl(pedon)
+  # v0.9.499 (Hugo, 2026-12-09, item 2): the core argic test (argic() now
+  # takes the natric layers out of the argic horizon, criterion 3.a).
+  arg <- if (wrb2022_text) .argic_core(pedon) else .argic_impl(pedon)
   designation_inference_enabled <- isTRUE(
     getOption("soilKey.natric_designation_inference", default = FALSE)) ||
     .morph_inference_enabled()   # v0.9.187: also under the global morph mode

@@ -223,13 +223,28 @@ run_taxa_list <- function(pedon, taxa) {
 #'
 #' Given a parsed \code{tests} block from a YAML key entry, evaluates
 #' the appropriate combinator and returns a list with \code{passed},
-#' \code{evidence}, \code{missing}, and (optionally) \code{notes}.
+#' \code{evidence}, \code{missing}, and (optionally) \code{notes}. A block
+#' names one combinator (\code{all_of}, \code{any_of}, \code{none_of},
+#' \code{default} or \code{not_implemented_v01}), and each entry of its list
+#' names one test; a block or an entry that names more than one is an error
+#' (since v0.9.499).
 #'
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @param tests A \code{tests} block from the YAML.
 #' @return A list summarising the test outcome.
 #' @export
 evaluate_rsg_tests <- function(pedon, tests) {
+
+  # v0.9.499 (Hugo, 2026-12-09, item 10; sheet C7): a block that names two
+  # or more of all_of / any_of / none_of / default / not_implemented_v01 is
+  # an error. Up to 0.9.498 the engine read the first of them in a fixed
+  # order and silently ignored the rest (no rule file does this;
+  # .validate_rules() reports it too).
+  kinds <- intersect(names(tests), c(.RULE_COMBINATORS, "default", "not_implemented_v01"))
+  if (length(kinds) > 1L)
+    rlang::abort(sprintf(paste("A tests block names more than one combinator (%s); the engine reads",
+                               "one per block: split it, or nest the blocks in an all_of."),
+                         paste(kinds, collapse = " + ")))
 
   # v0.1 stub: an RSG whose diagnostics are not yet implemented.
   if (!is.null(tests$not_implemented_v01)) {
@@ -334,6 +349,14 @@ run_single_test <- function(pedon, test_spec) {
   }
 
   test_name <- names(test_spec)[1L]
+
+  # v0.9.499 (Hugo, 2026-12-09, item 10; sheet C7): an entry of a list that
+  # names two tests, or two combinators (`- {a: {}, b: {}}`), is an error; up
+  # to 0.9.498 only the first was read and the rest silently ignored (no
+  # rule file does this; .validate_rules() reports it too)
+  if (length(test_spec) > 1L)
+    rlang::abort(sprintf(paste("A test entry names more than one test (%s); write each as an entry",
+                               "of its own."), paste(names(test_spec), collapse = " + ")))
 
   # v0.9.264: a nested all_of / any_of / none_of block is evaluated as a
   # test of its own; its outcome joins the enclosing block like any

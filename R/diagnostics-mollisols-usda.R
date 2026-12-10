@@ -475,6 +475,11 @@ mollic_epipedon_usda <- function(pedon, min_bs = 50, min_oc_pct = 0.6) {
 # densic, lithic or paralithic contact, whichever is shallowest. Below the
 # deepest horizon sampled, that horizon stands in, recorded as an inference
 # (L19).
+# v0.9.499 (Hugo, 2026-12-09, item B1, kept): the stand-in is the deepest
+# horizon *sampled*, so it also covers horizons described inside the zone
+# but not sampled (for instance sampled to 48 cm and described to 152 cm),
+# not only a description that stops above the depth; the inference and the
+# grade C say so (decision sheet B, B1, option a).
 .mollisol_bs_usda <- function(pedon) {
   H <- pedon$horizons
   ok <- which(!is.na(H$top_cm) & !is.na(H$bottom_cm))

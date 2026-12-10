@@ -20,9 +20,11 @@ diagnostics:
         description: "Minimum thickness of the argic horizon."
     sub_tests:
       - test_clay_increase_argic
-      - test_minimum_thickness
-      - test_texture_argic
-      - test_not_albeluvic
+      - test_texture_loamy_sand_or_finer   # v0.9.499 (item 1): criterion 1
+      - .argic_thickness_wrb               # v0.9.499 (item 1): criterion 4, of the horizon
+      - test_clay_above                    # criterion 1, >= 8 % clay
+    # v0.9.499 (item 2): argic() takes out the layers of a natric horizon that
+    # passes (criterion 3.a); natric_horizon() reads .argic_core().
     v01_limitations:
       - "Vertical-distance constraint on the clay-increase zone (<= 30 cm,
         or <= 15 cm with abrupt textural change) is not enforced."
@@ -55,13 +57,12 @@ diagnostics:
     sub_tests:
       - test_ferralic_texture
       - test_cec_per_clay
-      - test_ecec_per_clay
-      - test_ferralic_thickness
+      - .ferralic_wrb2022_criteria   # v0.9.499 (items 3, 11): criteria 1 (8 % clay), 2, 4, 5
+      - .test_minimum_thickness_3v   # criterion 6, of the horizon
     v01_limitations:
-      - "Weatherable-mineral test (<= 10% by volume in silt and sand) not
-        enforced -- requires mineralogy not in canonical horizon schema."
-      - "Water-dispersible-clay test not enforced."
-      - "Stratification / rock-structure exclusions not enforced."
+      - "v0.9.499: weatherable minerals not recorded are read as met, flagged
+        (readings.yaml). Water-dispersible clay and rock structure are not
+        criteria of the WRB 2022 ferralic horizon."
 
   mollic:
     function: mollic

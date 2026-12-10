@@ -46,6 +46,19 @@ The requirements of the book that the data of a profile can show
   \item (h) cerosidade, if present, at most few and weak: a layer with a
         larger amount or a higher grade is no B latossolico (a range
         counts by its upper end, the requirement being a maximum);
+  \item (a) structure (v0.9.499): a layer whose recorded structure item
+        (a) rules out (angular blocks, prismatic, columnar, platy,
+        wedge-shaped, single grain; subangular blocks of strong grade;
+        granular medium or larger) is no B latossolico; a range is read by
+        its lower end. A structure not recorded, massive or "que se desfaz"
+        is read as met, and the result's notes say so;
+  \item (c) rock structure under 5 \% of the volume (v0.9.499):
+        \code{rock_structure_pct}, else \code{saprolite_pct}, a field
+        observation, absent when not recorded;
+  \item (f) under 4 \% weatherable minerals and under 6 \% muscovite
+        (v0.9.499): \code{weatherable_minerals_pct} and
+        \code{muscovite_pct} where recorded; not recorded, read as met, as
+        USDA reading L21, and the result's notes say so;
   \item (b) a thickness of 50 cm or more, of the horizon: of the adjoining
         sub-horizons that meet the other requirements, taken together;
   \item it "nao apresenta caracteristicas diagnosticas de horizontes glei,
@@ -59,8 +72,9 @@ The requirements of the book that the data of a profile can show
         profile.
 }
 Where the designations are recorded, only B horizons are candidates: the
-B latossolico is a subsurface horizon below the A. Items (a) structure,
-(c) rock structure and (f) weatherable minerals are not tested.
+B latossolico is a subsurface horizon below the A. Until v0.9.498 items
+(a) structure, (c) rock structure and (f) weatherable minerals were not
+tested.
 }
 \details{
 Until v0.9.240 the 50 cm were asked of each layer on its own, so that a
