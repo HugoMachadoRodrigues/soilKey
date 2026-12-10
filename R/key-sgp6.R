@@ -466,7 +466,8 @@ arenosole_sgp6 <- function(pedon) {
 #' @param rules Optional rule set (default \code{load_rules("sgp6")}).
 #' @param on_missing What to do when a test lacks data: \code{"warn"},
 #'   \code{"silent"} or \code{"error"}.
-#' @param gapfill Passed to \code{\link{classify_hierarchical}}.
+#' @param gapfill Opt-in within-pedon gap-fill, as in
+#'        \code{\link{classify_usda}}.
 #' @return A \code{\link{ClassificationResult}}: the order and type in
 #'   \code{levels}, then the subtypes and varieties; \code{name} is the full
 #'   Polish name; \code{qualifiers} holds the subtypes, the varieties and
