@@ -464,7 +464,8 @@
 #'   \code{system.file("extdata", "wrb_correspondence", "README.md", package = "soilKey")}.
 #' @examples
 #' translate_wrb_label("Haplic Albeluvisol (Ferric)", from = "2006")
-#' translate_wrb_label("Abruptic Stagnic Albeluvisol", from = "2006")[, c("rsg_default", "resolved_by")]
+#' tr <- translate_wrb_label("Abruptic Stagnic Albeluvisol", from = "2006")
+#' tr[, c("rsg_default", "resolved_by")]
 #' x <- translate_wrb_label(c("Calcari-Gleyic Luvisols", "Hyperochric Calcisol", "AB"),
 #'                          from = c("1998", "2006", "2007"))
 #' x[, c("label", "rsg_default", "n_candidates", "ambiguous", "unresolved")]
