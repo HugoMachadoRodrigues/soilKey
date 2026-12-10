@@ -1,0 +1,784 @@
+# The subtypes of each genetic type of the Cuban soil classification (2015):
+# the closed list of the type tables (pp. 38-80) and of the summary table
+# (pp. 81-88), 193 in all (v0.9.506, Hugo, 2026-12-09, items 3 and 30). Each
+# subtype is the set of adjectives (adj) its name carries; a profile takes the
+# subtype whose set equals the adjectives of the type's vocabulary that pass
+# (háplico: none passes), else no subtype ('combination not listed'). Names,
+# codes and the first printed diagnostic-profile formula as printed (facts);
+# an empty formula: the subtype is named only in the summary table (or, for
+# the Histosols, given no formula). genus: the parts of the genus soilKey
+# computes (item 31): 'carbonates' (carbonatado, medianamente lavado, lavado,
+# sin carbonatos) and 'saturation' (éutrico, dístrico), as each type's table
+# or the summary table names them. Read by R/cu2015-subtypes.R.
+
+adjectives:
+  humico: {label: "húmico", code: "h", page: "p. 30"}
+  humico_desaturado: {label: "húmico desaturado", code: "hd", page: "p. 30"}
+  hiperhumico: {label: "hiperhúmico", code: "h1", page: "p. 30"}
+  mullido: {label: "mullido", code: "m", page: "p. 31"}
+  agrogenico: {label: "agrogénico", code: "ag", page: "p. 25"}
+  erogenico: {label: "erogénico", code: "er", page: "p. 27"}
+  arenico: {label: "arénico", code: "ar", page: "p. 32"}
+  nodular: {label: "nodular ferruginoso", code: "nf", page: "p. 31"}
+  petroferrico: {label: "petroférrico", code: "ptf", page: "p. 31"}
+  compactado: {label: "compactado", code: "cp", page: "p. 28"}
+  hidratado: {label: "hidratado", code: "hd", page: "p. 28"}
+  gleyico: {label: "gléyico", code: "g", page: "pp. 33-34"}
+  gleyico_prof: {label: "gléyico en profundidad", code: "g1", page: "pp. 33-34"}
+  estagnico: {label: "estágnico", code: "st", page: "p. 34"}
+  vertico: {label: "vértico", code: "(v)", page: "p. 34"}
+  eslitico: {label: "eslítico", code: "sl", page: "p. 34"}
+  calcico: {label: "cálcico", code: "ca", page: "pp. 27-28"}
+  empardecido: {label: "empardecido", code: "emp", page: "p. 28"}
+  albico: {label: "álbico", code: "ab", page: "p. 26"}
+  antracuico: {label: "antrácuico", code: "atc", page: "p. 26"}
+  hidragrico: {label: "hidrágrico", code: "hdg", page: "p. 29"}
+  cromico: {label: "crómico", code: "", page: "pp. 62, 64"}
+  subacuatico: {label: "subacuático", code: "sq", page: "p. 35"}
+  hidrico: {label: "hídrico", code: "hdr", page: "pp. 72-73"}
+  limnico: {label: "límnico", code: "lim", page: "pp. 36, 72-73"}
+  negra: {label: "negra", code: "", page: "p. 76"}
+  roja: {label: "roja", code: "", page: "p. 76"}
+  ferralico_amarillento: {label: "ferrálico amarillento", code: "", page: "p. 78"}
+  ferralico_rojo: {label: "ferrálico rojo", code: "", page: "p. 78"}
+
+subtypes:
+  "ABAR":
+    page: "p. 39"
+    genus: []
+    list:
+      - name: "ABAR húmico desaturado"
+        adj: [humico_desaturado]
+        formula: "Ahd-Btal-Cal"
+      - name: "ABAR húmico"
+        adj: [humico]
+        formula: "Ah-B1al-B2tal-C"
+      - name: "ABAR nodular ferruginoso"
+        adj: [nodular]
+        formula: "A-B1tal-B2talnf-B3nf-C-R"
+      - name: "ABAR arénico"
+        adj: [arenico]
+        formula: "Aar-B1-B2tal-CR"
+      - name: "ABAR agrogénico"
+        adj: [agrogenico]
+        formula: "Aag-Btal-C"
+      - name: "ABAR erogénico"
+        adj: [erogenico]
+        formula: "Aer-B1tal-B2tal-Cal"
+  "ABARA":
+    page: "p. 40"
+    genus: []
+    list:
+      - name: "ABARA húmico"
+        adj: [humico]
+        formula: "Ah-Btal-Cal"
+      - name: "ABARA arénico y nodular ferruginoso"
+        adj: [arenico, nodular]
+        formula: "Aar-AB-B1nf-B2tal-C"
+      - name: "ABARA arénico, húmico y nodular ferruginoso"
+        adj: [arenico, humico, nodular]
+        formula: "A11arh-A12gr-B1talnf-C"
+      - name: "ABARA agrogénico, gléyico y nodular ferruginoso"
+        adj: [agrogenico, gleyico, nodular]
+        formula: "A11ag-A12(nfgr)-Btalg-Cg"
+  "ABAA":
+    page: "p. 41"
+    genus: []
+    list:
+      - name: "ABAA húmico"
+        adj: [humico]
+        formula: "Ah-Btal-C"
+      - name: "ABAA arénico"
+        adj: [arenico]
+        formula: "Aargr-Btal-C"
+      - name: "ABAA arénico y nodular ferruginoso"
+        adj: [arenico, nodular]
+        formula: "Aar-ABnf-B1t-B2tal-C"
+      - name: "ABAA arénico y gléyico"
+        adj: [arenico, gleyico]
+        formula: "Aar-AB-B1-B2tg-Cg"
+      - name: "ABAA arénico, gléyico y nodular ferruginoso"
+        adj: [arenico, gleyico, nodular]
+        formula: "Aar-Btalnf-BCalg-C1g-C2g"
+      - name: "ABAA arénico y erogénico"
+        adj: [arenico, erogenico]
+        formula: "BAarer-Btal-Cgr-C"
+      - name: "ABAA agrogénico, gléyico y petroférrico"
+        adj: [agrogenico, gleyico, petroferrico]
+        formula: "Aag-B1ptf-B2talg-Cg"
+      - name: "ABAA erogénico"
+        adj: [erogenico]
+        formula: "Aergr-BAgr-B1tal-B2tal"
+      - name: "ABAA erogénico y nodular ferruginoso"
+        adj: [erogenico, nodular]
+        formula: "A11ernf-ABal-B1talnf-B2talnf-C"
+      - name: "ABAA hidrágrico"
+        adj: [hidragrico]
+        formula: "A-B21talhdg-B22tal-B3"
+  "AAARA":
+    page: "p. 42"
+    genus: []
+    list:
+      - name: "AAARA húmico"
+        adj: [humico]
+        formula: "Ah-Btal-CR"
+      - name: "AAARA gléyico"
+        adj: [gleyico]
+        formula: "A-Btalg-C"
+      - name: "AAARA agrogénico"
+        adj: [agrogenico]
+        formula: "Aag-Btal-C"
+      - name: "AAARA agrogénico, nodular ferruginoso y gléyico"
+        adj: [agrogenico, nodular, gleyico]
+        formula: "Aag-Btalnf-Cg"
+      - name: "AAARA erogénico"
+        adj: [erogenico]
+        formula: "Aer-B1tal-B2tal-Cal"
+  "AAAA":
+    page: "p. 43"
+    genus: []
+    list:
+      - name: "AAAA erogénico"
+        adj: [erogenico]
+        formula: "Aer-AB(nf)-B1tal-B2tal-C"
+  "FRO":
+    page: "p. 44"
+    genus: []
+    list:
+      - name: "FRO húmico"
+        adj: [humico]
+        formula: "Ahnf-Bfrtnf-Cfrtnf"
+      - name: "FRO húmico desaturado"
+        adj: [humico_desaturado]
+        formula: "Ahdnf-Bfrtnf-Cfrtnf"
+      - name: "FRO húmico desaturado y petroférrico"
+        adj: [humico_desaturado, petroferrico]
+        formula: "Ahdnf-Bfrtptf-Cfrtnf"
+      - name: "FRO erogénico"
+        adj: [erogenico]
+        formula: "Aernf-Bfrtnf-Cfrtnf"
+  "FA":
+    page: "p. 45"
+    genus: []
+    list:
+      - name: "FA húmico desaturado"
+        adj: [humico_desaturado]
+        formula: "Ahdnf-Bfrthd-Cfrthd"
+  "FRR":
+    page: "p. 46"
+    genus: [saturation]
+    list:
+      - name: "FRR hiperhúmico"
+        adj: [hiperhumico]
+        formula: "Ah1-Bfral-Cfral"
+      - name: "FRR húmico"
+        adj: [humico]
+        formula: "Ah-Bfral-Cfral"
+      - name: "FRR húmico y compactado"
+        adj: [humico, compactado]
+        formula: "Ah-Bfralcp-Cfral"
+      - name: "FRR hidratado"
+        adj: [hidratado]
+        formula: "A-B1fral-B21fralhd-B22fralhd-B3fralhd"
+      - name: "FRR agrogénico"
+        adj: [agrogenico]
+        formula: "Aag-Bfral-Cfral"
+      - name: "FRR agrogénico, compactado e hidratado"
+        adj: [agrogenico, compactado, hidratado]
+        formula: "Aag-Bfralcp-Ccphd"
+      - name: "FRR agrogénico y nodular ferruginoso"
+        adj: [agrogenico, nodular]
+        formula: "Aag-Bfralnf-C"
+      - name: "FRR agrogénico, hidratado y nodular ferruginoso"
+        adj: [agrogenico, hidratado, nodular]
+        formula: "Aagnf-B1fralnf-B2fralhdnf-C"
+      - name: "FRR háplico"
+        adj: []
+        formula: "A-Bfral-C"
+  "FRRL":
+    page: "p. 47"
+    genus: [saturation]
+    list:
+      - name: "FRRL hiperhúmico"
+        adj: [hiperhumico]
+        formula: "Ah1-B2tfral-B3fral-Cfral"
+      - name: "FRRL húmico"
+        adj: [humico]
+        formula: "Ah-Btfral-Cfral"
+      - name: "FRRL húmico, hidratado y gléyico"
+        adj: [humico, hidratado, gleyico]
+        formula: "Ah-B1fralhd-B2thd-B3hdg-C"
+      - name: "FRRL húmico desaturado"
+        adj: [humico_desaturado]
+        formula: "Ahd-Btfral-Cfral"
+      - name: "FRRL nodular ferruginoso"
+        adj: [nodular]
+        formula: "Ah-B1tfralnf-B2tfral-C"
+      - name: "FRRL compactado"
+        adj: [compactado]
+        formula: "A-Btfralcp-Cfral"
+      - name: "FRRL arénico"
+        adj: [arenico]
+        formula: "Aar-ABar-Btfral-Btfral-C"
+      - name: "FRRL agrogénico"
+        adj: [agrogenico]
+        formula: "Aag-Btfral-Cfral"
+      - name: "FRRL agrogénico y nodular ferruginoso"
+        adj: [agrogenico, nodular]
+        formula: "Aag-B1tfralnf-B2tfralnf-BtfralCnf"
+      - name: "FRRL agrogénico, nodular ferruginoso y gléyico en profundidad"
+        adj: [agrogenico, nodular, gleyico_prof]
+        formula: "Aagnf-B1tfralnf-B2tfralnf-B3tfralnf-Cg"
+  "FRAL":
+    page: "pp. 48, 82"
+    genus: [saturation]
+    list:
+      - name: "FRAL húmico desaturado"
+        adj: [humico_desaturado]
+        formula: "Ahd-Btfralnf-Cfralnf"
+      - name: "FRAL húmico, nodular ferruginoso gléyico"
+        adj: [humico, nodular, gleyico]
+        formula: "Ah-Btfralnf-Cfralg"
+      - name: "FRAL húmico, gléyico"
+        adj: [humico, gleyico]
+        formula: ""
+      - name: "FRAL agrogénico, nodular ferruginoso y gléyico"
+        adj: [agrogenico, nodular, gleyico]
+        formula: "Aag-Btfralgnf-Cnfg"
+      - name: "FRAL arénico, nodular ferruginoso y gléyico"
+        adj: [arenico, nodular, gleyico]
+        formula: "Aar-Btnf-Cgnf"
+  "FRCR":
+    page: "p. 49"
+    genus: [saturation]
+    list:
+      - name: "FRCR húmico y nodular ferruginoso"
+        adj: [humico, nodular]
+        formula: "Ah-Bfrcnf-Cfracp"
+      - name: "FRCR agrogénico"
+        adj: [agrogenico]
+        formula: "Aag-Bfrc-Cfrc"
+      - name: "FRCR agrogénico y compactado"
+        adj: [agrogenico, compactado]
+        formula: "Aag-Bfrccp-Cfrc"
+      - name: "FRCR agrogénico y nodular ferruginoso"
+        adj: [agrogenico, nodular]
+        formula: "Aag-Bfrcnf-Cfrc"
+      - name: "FRCR agrogénico, compactado y nodular ferruginoso"
+        adj: [agrogenico, compactado, nodular]
+        formula: "Aag-Bfrccpnf-Cfral"
+  "FRCA":
+    page: "p. 49"
+    genus: [saturation]
+    list:
+      - name: "FRCA húmico, nodular ferruginoso y gléyico"
+        adj: [humico, nodular, gleyico]
+        formula: "Ah-B1frcnf-B2frcnf-BtfrcCg-Cg"
+      - name: "FRCA nodular ferruginoso"
+        adj: [nodular]
+        formula: "Anf-B1frcnf-B2frcnf-B3frcnf"
+      - name: "FRCA agrogénico y nodular ferruginoso"
+        adj: [agrogenico, nodular]
+        formula: "Aagnf-B1frcnf-B2frcnf-BCnfk-Ck"
+  "FrsPR":
+    page: "p. 51"
+    genus: [carbonates]
+    list:
+      - name: "FrsPR mullido y húmico"
+        adj: [mullido, humico]
+        formula: "Amh-Bfrs-C"
+      - name: "FrsPR mullido"
+        adj: [mullido]
+        formula: "Am-Bfrs-C"
+      - name: "FrsPR agrogénico"
+        adj: [agrogenico]
+        formula: "Aag-Bfrs-C-CR"
+      - name: "FrsPR erogénico"
+        adj: [erogenico]
+        formula: "Aer-Bfrs-C"
+      - name: "FrsPR erogénico y vértico"
+        adj: [erogenico, vertico]
+        formula: "Aer-B1frs(v)-B2frs(v)k-BCk"
+      - name: "FrsPR háplico"
+        adj: []
+        formula: "A-Bfrsgr-Cgr"
+  "FrsR":
+    page: "p. 52"
+    genus: [carbonates, saturation]
+    list:
+      - name: "FrsR mullido y húmico"
+        adj: [mullido, humico]
+        formula: "Amh-Bfrs-C"
+      - name: "FrsR mullido"
+        adj: [mullido]
+        formula: "Am-Bfrs-C"
+      - name: "FrsR agrogénico"
+        adj: [agrogenico]
+        formula: "Aag-Bfrs-C"
+      - name: "FrsR erogénico"
+        adj: [erogenico]
+        formula: "Aer-Bfrsgr-C"
+      - name: "FrsR háplico"
+        adj: []
+        formula: "A-Bfrs-C"
+  "FrsA":
+    page: "p. 53"
+    genus: [carbonates, saturation]
+    list:
+      - name: "FrsA mullido"
+        adj: [mullido]
+        formula: "Am-Bfrs-BCgr-CR"
+      - name: "FrsA erogénico"
+        adj: [erogenico]
+        formula: "Aer-Bfrsgr-C1-C2"
+  "P":
+    page: "pp. 54-55, 84"
+    genus: [carbonates]
+    list:
+      - name: "P mullido y húmico"
+        adj: [mullido, humico]
+        formula: "Amh-Bsial-C-R"
+      - name: "P mullido, húmico y cálcico"
+        adj: [mullido, humico, calcico]
+        formula: "Amh-Bsial-Ccak"
+      - name: "P mullido"
+        adj: [mullido]
+        formula: "Am-Bsial-C-R"
+      - name: "P mullido y cálcico"
+        adj: [mullido, calcico]
+        formula: "Am-Bsial-Ccak-R"
+      - name: "P eslítico"
+        adj: [eslitico]
+        formula: "Asl-Bsialsl-Ck"
+      - name: "P eslítico y húmico"
+        adj: [eslitico, humico]
+        formula: "Aslh-ABsl-Bsialk-Ck"
+      - name: "P eslítico y agrogénico"
+        adj: [eslitico, agrogenico]
+        formula: "Aslag-Bslsial-C(k)"
+      - name: "P vértico"
+        adj: [vertico]
+        formula: "A-Bsial(v)k-Ck"
+      - name: "P vértico y cálcico"
+        adj: [vertico, calcico]
+        formula: "A(v)-Bsial(v)-C1ca-C2ca"
+      - name: "P estágnico"
+        adj: [estagnico]
+        formula: "Ast-Bsialk-Ck-CRk"
+      - name: "P gléyico"
+        adj: [gleyico]
+        formula: "Ak-Bsialk-BCgk-Ck"
+      - name: "P agrogénico"
+        adj: [agrogenico]
+        formula: "Aag-Bsial-CR"
+      - name: "P agrogénico y cálcico"
+        adj: [agrogenico, calcico]
+        formula: "Aagk-B1sialk-B2sialk-Ccak"
+      - name: "P erogénico"
+        adj: [erogenico]
+        formula: "Aer-Bsial-CR"
+      - name: "P erogénico y cálcico"
+        adj: [erogenico, calcico]
+        formula: ""
+      - name: "P erogénico y vértico"
+        adj: [erogenico, vertico]
+        formula: ""
+      - name: "P erogénico y gléyico"
+        adj: [erogenico, gleyico]
+        formula: ""
+      - name: "P háplico"
+        adj: []
+        formula: ""
+  "PG":
+    page: "p. 57"
+    genus: [saturation]
+    list:
+      - name: "PG mullido y húmico"
+        adj: [mullido, humico]
+        formula: "Amh-Bsial-BCsial-C"
+      - name: "PG mullido"
+        adj: [mullido]
+        formula: "Am-Bsial-C"
+      - name: "PG mullido y nodular ferruginoso"
+        adj: [mullido, nodular]
+        formula: "Am-Bsialnf-C"
+      - name: "PG húmico"
+        adj: [humico]
+        formula: "A11h-A12-Bsial-C"
+      - name: "PG agrogénico"
+        adj: [agrogenico]
+        formula: "Aag-Bsial-C"
+      - name: "PG erogénico"
+        adj: [erogenico]
+        formula: "Aer-Bsial-BCsial-C"
+      - name: "PG háplico"
+        adj: []
+        formula: "A-Bsial-C"
+  "HC":
+    page: "p. 58"
+    genus: [carbonates]
+    list:
+      - name: "Húmico Calcimórfico mullido e hiperhúmico"
+        adj: [mullido, hiperhumico]
+        formula: "A11mh1k-A12mh1k-A13mhk-C11k-C12cak-CRk"
+      - name: "Húmico Calcimórfico mullido y húmico"
+        adj: [mullido, humico]
+        formula: "Amhk-ACk-CR"
+      - name: "Húmico Calcimórfico mullido, húmico y empardecido"
+        adj: [mullido, humico, empardecido]
+        formula: "Amhk-(B)k-Ckgr"
+      - name: "Húmico Calcimórfico mullido"
+        adj: [mullido]
+        formula: "Amk-ACk-Ck"
+      - name: "Húmico Calcimórfico erogénico"
+        adj: [erogenico]
+        formula: "Aerk-Ck"
+      - name: "Húmico Calcimórfico erogénico y cálcico"
+        adj: [erogenico, calcico]
+        formula: "Aercak-Ccak"
+  "RR":
+    page: "p. 59"
+    genus: [carbonates]
+    list:
+      - name: "RR mullido y húmico"
+        adj: [mullido, humico]
+        formula: "Amhk-ACkgr-Ckgr-Rk"
+      - name: "RR mullido"
+        adj: [mullido]
+        formula: "Amk-ACkgr-Ckgr-Rk"
+      - name: "RR agrogénico"
+        adj: [agrogenico]
+        formula: "Aagk-Ckgr-Rk"
+      - name: "RR erogénico"
+        adj: [erogenico]
+        formula: "Aerkgr-Ckgr-Rk"
+  "RN":
+    page: "p. 60"
+    genus: [carbonates]
+    list:
+      - name: "RN mullido y húmico"
+        adj: [mullido, humico]
+        formula: "Amhk-ACkgr-Ckgr-Rk"
+      - name: "RN mullido"
+        adj: [mullido]
+        formula: "Amk-ACkgr-Ckgr-Rk"
+      - name: "RN agrogénico"
+        adj: [agrogenico]
+        formula: "Aagk-Ckgr-Rk"
+      - name: "RN erogénico"
+        adj: [erogenico]
+        formula: "Aerkgr-Ckgr-Rk"
+  "VP":
+    page: "p. 61"
+    genus: [carbonates]
+    list:
+      - name: "VP mullido"
+        adj: [mullido]
+        formula: "A11m-A12v-Bv-Ck"
+      - name: "VP mullido y húmico"
+        adj: [mullido, humico]
+        formula: "A11mh-A12v-B1v-B2k-BCk"
+      - name: "VP mullido, húmico, gléyico y cálcico"
+        adj: [mullido, humico, gleyico, calcico]
+        formula: "A11mhk-A12vcak-Bvcak-C11cakg-C12cakg"
+      - name: "VP mullido y cálcico"
+        adj: [mullido, calcico]
+        formula: "Amk-Bvcak-Ccak"
+      - name: "VP cálcico"
+        adj: [calcico]
+        formula: "A-B1v-BCvcak-Ccak"
+      - name: "VP gléyico"
+        adj: [gleyico]
+        formula: "A-ABv-B1v-B2g-Cg"
+      - name: "VP gléyico y cálcico"
+        adj: [gleyico, calcico]
+        formula: "A-B1v(k)-B2v(k)-B3vgk-C1gk-C2gk"
+      - name: "VP estágnico"
+        adj: [estagnico]
+        formula: "Ast-B1v-B2v-B3v-C"
+      - name: "VP agrogénico"
+        adj: [agrogenico]
+        formula: "A11ag-A12v-Bvk-Ck"
+      - name: "VP agrogénico y gléyico"
+        adj: [agrogenico, gleyico]
+        formula: "Aag(k)-Bv(k)-BCvk-Cvgk"
+  "VC":
+    page: "p. 62"
+    genus: [carbonates]
+    list:
+      - name: "VC húmico y cálcico"
+        adj: [humico, calcico]
+        formula: "Ahcak-B1vcak-B2vcak-BCcak-Ccak"
+      - name: "VC húmico"
+        adj: [humico]
+        formula: "Ahk-ABk-B1vk-B2vnfk-BCnfk-Cnfk"
+      - name: "VC cálcico"
+        adj: [calcico]
+        formula: "A11k-A12k-B1vk-B2vk-B3vcak-Ccak"
+      - name: "VC cálcico y gléyico"
+        adj: [calcico, gleyico]
+        formula: "A-B1v-B2vk-B3vgcak"
+  "GV":
+    page: "p. 64"
+    genus: [carbonates]
+    list:
+      - name: "GV húmico"
+        adj: [humico]
+        formula: "Ahgk-ACgvk-Cgk"
+      - name: "GV crómico"
+        adj: [cromico]
+        formula: "A-B1v-B2vg-B3vg-Cg"
+      - name: "GV crómico y nodular ferruginoso"
+        adj: [cromico, nodular]
+        formula: "Anf-B1v(nf)-B2vg-Ck"
+      - name: "GV estágnico"
+        adj: [estagnico]
+        formula: "A11st-A12vst-ACvg-Cvgk"
+      - name: "GV agrogénico"
+        adj: [agrogenico]
+        formula: "Aag(g)k-ACgvk-Cgk"
+  "GH":
+    page: "p. 65"
+    genus: [carbonates]
+    list:
+      - name: "Gleysol Húmico eslítico"
+        adj: [eslitico]
+        formula: "Ahslk-Bslk-BCslgk-Cgk"
+  "GNF":
+    page: "pp. 66-67"
+    genus: [saturation, carbonates]
+    list:
+      - name: "GNF mullido y húmico"
+        adj: [mullido, humico]
+        formula: "Amh-B1nf-B2nfg-Cg"
+      - name: "GNF mullido, húmico y petroférrico"
+        adj: [mullido, humico, petroferrico]
+        formula: "A11mh-A12mh-Btgptf-CG"
+      - name: "GNF mullido, álbico y petroférrico"
+        adj: [mullido, albico, petroferrico]
+        formula: "Am-E(g)-Bgptf-CG"
+      - name: "GNF húmico"
+        adj: [humico]
+        formula: "A11h-A12nf-Bgnf-CG"
+      - name: "GNF arénico"
+        adj: [arenico]
+        formula: "Aar-Bnf-Cnfgal"
+      - name: "GNF arénico, álbico y petroférrico"
+        adj: [arenico, albico, petroferrico]
+        formula: "Aar-Ear(g)-Bgptf-CG"
+      - name: "GNF arénico y petroférrico"
+        adj: [arenico, petroferrico]
+        formula: "Aar-B1ptfg-B2ptfg-CG"
+      - name: "GNF arénico y agrogénico"
+        adj: [arenico, agrogenico]
+        formula: "Aarag-B1nfg-B2nfg-Cg"
+      - name: "GNF arénico, agrogénico y petroférrico"
+        adj: [arenico, agrogenico, petroferrico]
+        formula: "Aarag(g)-Bptfnfg-Cg"
+      - name: "GNF agrogénico"
+        adj: [agrogenico]
+        formula: "Aag-Bg-Cgnf"
+      - name: "GNF agrogénico y álbico"
+        adj: [agrogenico, albico]
+        formula: "A1ag(nf)-Eg(nf)-Bgnf-BCgnf-Cg"
+      - name: "GNF agrogénico, álbico y petroférrico"
+        adj: [agrogenico, albico, petroferrico]
+        formula: "A11ag-A11g-Eg-Bptfg-CG"
+      - name: "GNF agrogénico y petroférrico"
+        adj: [agrogenico, petroferrico]
+        formula: "Aagnf-Bptf-CG"
+      - name: "GNF antrácuico"
+        adj: [antracuico]
+        formula: "Aantqnf-Bg-C1Gnf-C2Gnf"
+      - name: "GNF antrácuico y petroférrico"
+        adj: [antracuico, petroferrico]
+        formula: "Aantqnf-Bptfg-C1Gnf-C2Gnf"
+  "GFL":
+    page: "p. 68"
+    genus: [saturation]
+    list:
+      - name: "Gleysol Flúvico mullido"
+        adj: [mullido]
+        formula: "IAm-IAC-IC1g-IICG"
+      - name: "Gleysol Flúvico háplico"
+        adj: []
+        formula: "IA-IAC-IC1g-IICG"
+  "SCHK":
+    page: "p. 69"
+    genus: [carbonates]
+    list:
+      - name: "SCHK gléyico"
+        adj: [gleyico]
+        formula: "Asak-B1sagk-B2sagk-Csak"
+      - name: "SCHK estágnico, húmico y cálcico"
+        adj: [estagnico, humico, calcico]
+        formula: "Asahst-ACsak-Csaca"
+      - name: "SCHK subacuático"
+        adj: [subacuatico]
+        formula: "W-Asasq-Csaca"
+  "SN":
+    page: "p. 70"
+    genus: [carbonates]
+    list:
+      - name: "SN arénico, gléyico y nodular ferruginoso"
+        adj: [arenico, gleyico, nodular]
+        formula: "A11ar-A12-B1(nf)-B2nfna-BCnagnf"
+      - name: "SN arénico, agrogénico, estágnico y gléyico"
+        adj: [arenico, agrogenico, estagnico, gleyico]
+        formula: "A1arag(st)-A2ar(st)-Bnag-C1nag-C2cag"
+      - name: "SN nodular ferruginoso"
+        adj: [nodular]
+        formula: "A-ABna-B1na-B2nanf(k)-Cnfnak"
+  "FL":
+    page: "p. 71"
+    genus: [carbonates, saturation]
+    list:
+      - name: "FL mullido"
+        adj: [mullido]
+        formula: "A11m-A12-C-IIA"
+      - name: "FL mullido y húmico"
+        adj: [mullido, humico]
+        formula: "Amhk-Bk-Ck-IICk"
+      - name: "FL mullido, húmico y cálcico"
+        adj: [mullido, humico, calcico]
+        formula: "Amh-Ck-IICca"
+      - name: "FL mullido y cálcico"
+        adj: [mullido, calcico]
+        formula: "Amk-IIAca-IIICca-IVCca"
+      - name: "FL húmico y gléyico"
+        adj: [humico, gleyico]
+        formula: "Ahgr-C1-IIC2g1"
+      - name: "FL agrogénico"
+        adj: [agrogenico]
+        formula: "Aagk-Ck-IICk"
+      - name: "FL agrogénico y gléyico"
+        adj: [agrogenico, gleyico]
+        formula: "Aag-AC-C1g-IICG"
+      - name: "FL agrogénico y gléyico en profundidad"
+        adj: [agrogenico, gleyico_prof]
+        formula: "A11ag-C-IICg1"
+  "HF":
+    page: "pp. 72-73"
+    genus: [carbonates]
+    list:
+      - name: "Histosol Fíbrico hídrico"
+        adj: [hidrico]
+        formula: ""
+      - name: "Histosol Fíbrico límnico"
+        adj: [limnico]
+        formula: ""
+      - name: "Histosol Fíbrico háplico"
+        adj: []
+        formula: ""
+  "HM":
+    page: "pp. 72-73"
+    genus: [carbonates]
+    list:
+      - name: "Histosol Mésico hídrico"
+        adj: [hidrico]
+        formula: ""
+      - name: "Histosol Mésico límnico"
+        adj: [limnico]
+        formula: ""
+      - name: "Histosol Mésico háplico"
+        adj: []
+        formula: ""
+  "HS":
+    page: "pp. 72-73"
+    genus: [carbonates]
+    list:
+      - name: "Histosol Sáprico hídrico"
+        adj: [hidrico]
+        formula: ""
+      - name: "Histosol Sáprico límnico"
+        adj: [limnico]
+        formula: ""
+      - name: "Histosol Sáprico háplico"
+        adj: []
+        formula: ""
+  "AR":
+    page: "p. 75"
+    genus: [carbonates, saturation]
+    list:
+      - name: "AR gléyico"
+        adj: [gleyico]
+        formula: "Aarq-AarqC-C1arq(g)-C2arqg"
+      - name: "AR gléyico y nodular ferruginoso"
+        adj: [gleyico, nodular]
+        formula: "A11arq-A12arqnf-ACarqgnf-Carqgnf"
+      - name: "AR gléyico en profundidad"
+        adj: [gleyico_prof]
+        formula: "Aarq-AarqC-C1arq-C2arq-C3arqg1"
+      - name: "AR háplico"
+        adj: []
+        formula: "Aar-ACar-Car"
+  "LT":
+    page: "p. 75"
+    genus: [saturation]
+    list:
+      - name: "Litosol háplico"
+        adj: []
+        formula: "Agr-CRgr-R"
+  "PRD":
+    page: "p. 76"
+    genus: [carbonates]
+    list:
+      - name: "PRD Negra"
+        adj: [negra]
+        formula: "O-Ahkgr-Rk"
+      - name: "PRD Roja"
+        adj: [roja]
+        formula: "O-Ahgrk-Rk"
+  "Antorg":
+    page: "p. 77"
+    genus: [saturation, carbonates]
+    list:
+      - name: "Antorg hiperhúmico"
+        adj: [hiperhumico]
+        formula: "Aanth1k-Bsialk-Ck"
+      - name: "Antorg húmico"
+        adj: [humico]
+        formula: "Aanthk-Bsialk-Ck"
+  "AntSS":
+    page: "p. 78"
+    genus: [carbonates]
+    list:
+      - name: "AntSS cálcico"
+        adj: [calcico]
+        formula: "Aantsa-Bcaantsa-Ccasa"
+      - name: "AntSS gléyico"
+        adj: [gleyico]
+        formula: "Aantsa-Bantsa-Csag"
+      - name: "AntSS gléyico en profundidad"
+        adj: [gleyico_prof]
+        formula: "Aantsa-Bantsa-Csag1"
+      - name: "AntSS vértico"
+        adj: [vertico]
+        formula: "Aantsa-Bantsa(v)-Csa"
+  "Ant Atc-Hdg":
+    page: "pp. 78, 88"
+    genus: []
+    list:
+      - name: "Ant Atc-Hdg ferrálico amarillento gléyico"
+        adj: [ferralico_amarillento, gleyico]
+        formula: "A11ant-B1tant-B2hidrag-CG"
+      - name: "Ant Atc-Hdg ferrálico rojo gléyico"
+        adj: [ferralico_rojo, gleyico]
+        formula: "Aant-B1ant-B2hidrg-BCg-CG"
+  "TEK":
+    page: "p. 79"
+    genus: []
+    list:
+      - name: "TEK háplico"
+        adj: []
+        formula: "Iasf-IIart-IIIfral"
+  "TEU":
+    page: "p. 79"
+    genus: [carbonates]
+    list:
+      - name: "TEU húmico"
+        adj: [humico]
+        formula: "Akhart-Bkart-Csial"
+      - name: "TEU háplico"
+        adj: []
+        formula: "Akart-Bsialkart"

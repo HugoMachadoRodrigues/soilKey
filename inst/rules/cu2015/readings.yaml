@@ -1,0 +1,193 @@
+# How soilKey reads the Cuban soil classification (Clasificación de los Suelos
+# de Cuba 2015, Hernández Jiménez et al., Ediciones INCA) where the text is
+# silent or leaves a choice: the 32 items of the reading sheet, all accepted
+# by Hugo on 2026-12-09 (v0.9.506), each with its recommended option, and the
+# readings the implementation needed (items 33 and later, Hugo's general
+# rules applied; open to his review). Summarised in soilKey's own words;
+# the text is the authors'. Pages are printed pages.
+readings:
+  - item: 1
+    topic: "Order of the 15 agrupamientos"
+    page: "p. 14, p. 9; precedences pp. 63, 66, 67, 69, 78, 79, 20-21, 38"
+    decided: "Hugo, 2026-12-09"
+    reading: "The table of p. 14 numbers the agrupamientos by process and is no key; the 'Sistema de Claves' of 2006 (p. 9) is not at hand. soilKey keys them in an order inferred from the precedences the book itself shows: a Gleysol Nodular Ferruginoso with a ferrálico horizon (Cgfrc, p. 66) puts Gleysoles before Ferrálicos; the rice Antrosol 'ferrálico ... gléyico' (p. 78) puts Antrosoles before Ferrálicos and Gleysoles; the Gleysol Vértico with a vértico horizon (p. 63) puts Gleysoles before Vertisoles; the Gleysol Flúvico (p. 67) puts Gleysoles before Fluvisoles; the Tecnosol Úrbico over a Pardo or ferralitic soil (p. 79) puts Tecnosoles first; the Solonetz with salinity genera (p. 69) puts the Solonetz before the Solonchak; the férrico (CEC of the clay under 12) lies inside the ferralítico (under 20), so Ferríticos come first; the alítico with CEC of the clay under or over 20 (p. 38) puts Alíticos before Ferralíticos, Ferrálicos and Fersialíticos. Order: Tecnosoles, Antrosoles, Histosoles, Halomórficos, Gleysoles, Vertisoles, Fluvisoles, Alíticos, Ferríticos, Ferralíticos, Ferrálicos, Fersialíticos, Pardos Sialíticos, Húmico Sialíticos, Poco Evolucionados. To be checked against the Sistema de Claves if INCA provides it."
+  - item: 2
+    topic: "Order of the types; profiles that fit no type"
+    page: "pp. 38-80"
+    decided: "Hugo, 2026-12-09"
+    reading: "Types in the printed order, the Gleysoles GV, GNF, GH, GFL. A profile that fits no listed type stops at its agrupamiento (no Gleysol háplico, no Regosol, no Alítico without argílico): no residual class. The red colour is required only of the Ferrítico Rojo Oscuro, not of the Ferrítico Amarillento."
+  - item: 3
+    topic: "Subtypes: a closed list"
+    page: "pp. 11, 15; type tables"
+    decided: "Hugo, 2026-12-09"
+    reading: "The set of adjectives of the profile that pass, within the vocabulary of the type, must equal one listed subtype; otherwise the subtype is 'combination not listed', the adjectives go in a warning and the name stops at the type. Háplico only where listed and only when no adjective of the type passes. An undecided adjective: every completion is tried, and the subtype is given only when all give the same one."
+  - item: 4
+    topic: "The diagnostic-profile formula is output"
+    page: "pp. 36-37"
+    decided: "Hugo, 2026-12-09"
+    reading: "soilKey writes the formula (Ah-Bfral-Cfral) from the data in trace$perfil_diagnostico. Diagnostic codes in an input designation (fral, frs, sial, al ...) are never proof; the genetic letters (A, B, C, G, R, E) and the suffixes t, g, k, ca are hints only, used to place the A, the B and the C."
+  - item: 5
+    topic: "One A, several qualifiers"
+    page: "pp. 25, 27, 30, 31"
+    decided: "Hugo, 2026-12-09"
+    reading: "Precedence among the qualifiers of the A: erogénico, then agrogénico, then hiperhúmico, then húmico (saturated or desaturated); mullido and arénico are independent and add."
+  - item: 6
+    topic: "Decisive and confirmatory criteria of the main horizons"
+    page: "pp. 20-23"
+    decided: "Hugo, 2026-12-09"
+    reading: "Decisive, always required: alítico, Al saturation and pH KCl; férrico, Fe2O3 and CEC of the clay under 12; ferralítico, CEC of the clay under 20, colour (red, 5YR or yellow) and blocky or polyhedral structure; ferrálico, CEC of the clay 20 to 30; fersiálico and siálico, CEC of the clay above 30 and free iron or the colour (item 11); vértico, item 12. Confirmatory, tested only where measured, a measured value against the horizon gives FALSE: 2:1 clay minerals (against ferralítico), 1:1 clays (against fersiálico and siálico), SiO2/Al2O3 of the clay (2.3 or more against ferralítico, above 2.3 against ferrálico), weatherable minerals of 10 % or more (against ferralítico), free/total Fe of 60 % or less (against ferralítico and ferrálico)."
+  - item: 7
+    topic: "CEC of the clay"
+    page: "pp. 20-23, 38, 48"
+    decided: "Hugo, 2026-12-09"
+    reading: "CEC of the soil x 100 / clay, no organic-matter correction. Ferralítico under 20; ferrálico 20 to 30 inclusive; fersiálico and siálico above 30."
+  - item: 8
+    topic: "Alítico"
+    page: "p. 20; pp. 38-43"
+    decided: "Hugo, 2026-12-09"
+    reading: "Al saturation on Al + exchangeable bases (soilKey's al_sat_pct, else computed from al_cmol or al_kcl_cmol and the bases) above 50 %, and pH KCl 4.5 or less. All five types need an argílico (item 2)."
+  - item: 9
+    topic: "Colour classes"
+    page: "p. 32; chapters"
+    decided: "Hugo, 2026-12-09"
+    reading: "Rojo: hue redder than 5YR, moist value 6 or less, chroma above 2, dry value not more than one unit above the moist one where recorded. Rojo amarillento: hue 5YR (Alíticos). Amarillo and amarillento: 7.5YR or yellower, value 4 or more, chroma 5 or more. Rojo oscuro: rojo with a moist value of 3 or less (soilKey's value, not in the text). Pardo rojizo: 5YR, value and chroma 2 or more. The colour is read in the thickest B row carrying the main code. 7.5YR with a chroma under 5 has no class: the type is undecided."
+  - item: 10
+    topic: "Férrico"
+    page: "pp. 20-21, 43-44"
+    decided: "Hugo, 2026-12-09"
+    reading: "CEC of the clay under 12; Fe2O3 of the sulfuric attack (fe2o3_sulfuric_pct), else fe_total_pct x 1.43 (elemental Fe as Fe2O3), above 50 % of the fine earth. Nodules under 20 % are descriptive."
+  - item: 11
+    topic: "Fersiálico or siálico without free iron"
+    page: "pp. 21-22, 32, 50, 53"
+    decided: "Hugo, 2026-12-09"
+    reading: "With free (dithionite) and total Fe measured, they decide: fersiálico, free Fe above 3 % and free/total Fe (fe_dcb_pct / fe_total_pct) 40 to 60 % (35 to 60 % on ultrabasic rock or basalt recorded; the 3 % is waived with clay under 15 %); siálico, free Fe under 3 % and free/total under 40 %. Without free Fe, the colour of the B stands in, flagged: 5YR or redder with a chroma above 3 gives fersiálico, 7.5YR or yellower gives siálico; the grade is then C at most and a warning says so. An explicit exception to the rule that an unmeasured value is undecided: the book describes these soils by their colour."
+  - item: 12
+    topic: "Vértico"
+    page: "p. 23; p. 60"
+    decided: "Hugo, 2026-12-09"
+    reading: "Decisive: 60 cm or more within 150 cm, clay above 40 % throughout and slickensides common or more. Confirmatory: prisms of 10 cm or more where recorded (smaller recorded prisms refute the row), plasticity (non- or slightly plastic refutes), cracks (none recorded refutes). Gilgai is descriptive. Slickensides not recorded: absent."
+  - item: 13
+    topic: "Sálico, nátrico, sodic"
+    page: "pp. 23-24, 35"
+    decided: "Hugo, 2026-12-09"
+    reading: "Sálico, 20 cm or more: soluble salts above 1 % in a clayey texture, 0.8 % or more in a clay loam and in the textures the text leaves out (loam, silt loam, silt), above 0.6 % in a sand or sandy loam; or an EC of 15 dS/m or more. An EC known only as an upper bound under 15 rules a row out. Nátrico: Na 15 % or more of the sum of exchangeable bases, as printed; esp_pct only where the bases are missing, flagged (grade C at most); in a row of the argílico."
+  - item: 14
+    topic: "Humificado, húmico, hiperhúmico, mullido"
+    page: "pp. 22-23, 30-31"
+    decided: "Hugo, 2026-12-09"
+    reading: "Organic matter = organic C x 1.724. Húmico (saturated): mean organic matter 4 % or more over the upper 20 cm of the A (with the AB when the A is thinner) and base saturation 50 % or more. Hiperhúmico: above 6 % and saturated. Húmico desaturado: 4 % or more over 15 cm of A (20 cm of A and AB only when the A alone is thinner) with base saturation under 50 %; an A above 6 % and desaturated is húmico desaturado. Humificado (main horizon of the Húmico Sialíticos) is a separate test: an A over 15 cm, moist value 4 or less and chroma 2 or less, granular or crumb, CEC of the clay above 20."
+  - item: 15
+    topic: "Hístico and the Histosol types"
+    page: "pp. 24, 29-30, 71-73"
+    decided: "Hugo, 2026-12-09"
+    reading: "Hístico: 20 cm or more from the surface (the 60 cm of the text is no ceiling), organic C at least 12 + 0.1 x clay (12 to 18 %), or 8 + 0.133 x clay in a cultivated Ap. The three Histosols are types (as the headings) keyed by the fibre content of the thickest row of the hístico: fíbrico two thirds or more, mésico one to two thirds, sáprico under one third; the bulk density is descriptive."
+  - item: 16
+    topic: "Gleyic properties and their depths"
+    page: "pp. 33-34, 63"
+    decided: "Hugo, 2026-12-09"
+    reading: "Presence by soilKey's WRB 2022 gleyic_properties(). Gleysol when they start at 50 cm or less; gléyico at 80 cm or less (in the agrupamientos after the Gleysoles this is more than 50 cm); gléyico en profundidad (g1) from more than 80 to 200 cm. The G horizon of 30 cm is not required. Estágnico by soilKey's stagnic_properties() within 100 cm."
+  - item: 17
+    topic: "Argílico"
+    page: "pp. 26-27"
+    decided: "Hugo, 2026-12-09"
+    reading: "soilKey's argic(system = 'usda'), a B of 15 cm or more: under 15 % clay in the A, +3 points; 15 to 40 %, 1.2 times; above 40 %, +8 points; within 30 cm. A recorded lithological discontinuity between A and B excludes it. Clay films are not required."
+  - item: 18
+    topic: "Cálcico and the carbonate genera"
+    page: "pp. 27-28, 32-33"
+    decided: "Hugo, 2026-12-09"
+    reading: "Cálcico: 15 cm or more, CaCO3 above 10 % and 5 points above the row below (absolute), except on a parent material recorded as marl (and in the last row). Genera: carbonatado, carbonate above 1 % in the first mineral A; medianamente lavado, not in the A but in a B, AB, AC or BC; lavado, only in the C or R; sin carbonatos, none. The rainfall under 1200 mm is no criterion (item 28)."
+  - item: 19
+    topic: "Fluvic properties, Arenosol, arénico"
+    page: "pp. 32, 35, 70, 74"
+    decided: "Hugo, 2026-12-09"
+    reading: "Fluvic properties by soilKey's WRB fluvic_material(max_top_cm = 50). The two texture limits as printed: arénico, sandy loam or coarser over more than 30 cm within 100 cm; Arenosol, loamy sand or sand to 100 cm, under 35 % rock fragments, no contact."
+  - item: 20
+    topic: "Lithic contact under 50 cm; Poco Evolucionados"
+    page: "pp. 32, 59-60, 74-76"
+    decided: "Hugo, 2026-12-09"
+    reading: "A lithic contact is hard rock under 50 cm (a rock at 70 cm is none). Protorrendzina: rock under 50 cm on limestone and an A that is not humificado (the Húmico Sialíticos are keyed before). Rendzina: an A humificado and an AC or C before the R."
+  - item: 21
+    topic: "Nodular ferruginoso and petroférrico"
+    page: "p. 31; p. 40"
+    decided: "Hugo, 2026-12-09"
+    reading: "Nodular ferruginoso: 10 to 50 % nodules by volume (ferric_nodules_pct, else fe_mn_nodules_pct) in a row within 100 cm. Petroférrico: more than 50 % over more than 15 cm, or a cemented iron pan recorded, within 100 cm. Not recorded: absent."
+  - item: 22
+    topic: "Eutric and dystric at 50"
+    page: "p. 33"
+    decided: "Hugo, 2026-12-09"
+    reading: "Éutrico: base saturation 50 % or more throughout the upper 100 cm. Dístrico: under 50 % somewhere in it."
+  - item: 23
+    topic: "Agrogénico and erogénico"
+    page: "pp. 25, 27"
+    decided: "Hugo, 2026-12-09"
+    reading: "Agrogénico: cultivation recorded (an Ap, or a land use naming crops) and the morphology of the upper A (coarse blocks or prisms, or a high bulk density); the organic matter under 2.5 % is not required. Erogénico: an erosion degree recorded at Eg2 or more (a loss of 25 % or more of the A, KA5 classes) and cultivation. Without the record: absent, and a warning says so."
+  - item: 24
+    topic: "Compactado, hidratado, empardecido"
+    page: "p. 28"
+    decided: "Hugo, 2026-12-09"
+    reading: "Compactado: penetration_resistance_kpa of 1471 kPa (15 kg/cm2) or more in a B and 1.5 times that of the surface; without the measurement, undecided (the FRR and FRCR subtypes with cp then stay undecided when the outcome depends on it). Hidratado: yellowish mottles (chroma above 4, value above 6) in mottle_colors and more than 2 % redoximorphic features. Empardecido: a (B) or Bw of 10 cm or more with hue 7.5YR or 10YR."
+  - item: 25
+    topic: "Types decided by the rock"
+    page: "pp. 53, 56, 58-60, 75-76"
+    decided: "Hugo, 2026-12-09"
+    reading: "Read from site$parent_material and the rock_origin of the rows: Pardo Grisáceo on acid igneous rock (granitoids), Pardo on any other; Húmico Calcimórfico on marl without hard rock; Rendzinas on limestone with rock; Litosol on non-carbonate rock, Protorrendzina on limestone. No rock recorded: the type is undecided. The pH under 5.5 of the Pardo Grisáceo is descriptive."
+  - item: 26
+    topic: "Antrosoles and Tecnosoles"
+    page: "pp. 77-79"
+    decided: "Hugo, 2026-12-09"
+    reading: "Antrosol con residuales orgánicos: anthropic material recorded as organic over 30 cm or more. Antrosol Salino Secundario: secondary salinisation recorded (site irrigated or salinised) and 1 % or more soluble salts within 150 cm without the Solonchak morphology. Antrosol Antrácuico-Hidrágrico: soilKey's WRB anthraquic() and hydragric(). Tecnosol Ekránico: technic hard material of 95 % or more from within 5 cm with a lateral cover of 95 % or more; Tecnosol Úrbico: a layer of 20 cm or more with 20 % or more artefacts within 100 cm."
+  - item: 27
+    topic: "Solonchak: does the sálico suffice?"
+    page: "pp. 68-69"
+    decided: "Hugo, 2026-12-09"
+    reading: "The sálico horizon suffices for the Solonchak; the morphology (salt crust, halophytes, platy top) only separates it from the Antrosol Salino Secundario."
+  - item: 28
+    topic: "Climate, relief and altitude"
+    page: "pp. 27-28, 43-44"
+    decided: "Hugo, 2026-12-09"
+    reading: "Never criteria. The climate is never read from the coordinates."
+  - item: 29
+    topic: "Codes in the formula"
+    page: "pp. 36-37; tables"
+    decided: "Hugo, 2026-12-09"
+    reading: "soilKey writes the codes of the list: hd in an A is húmico desaturado (the hidratado is not written in the formula); (v), g1 and G as defined. When reading labels the printed variants are synonyms. Parentheses around undefined codes are not written."
+  - item: 30
+    topic: "Counts that do not add up"
+    page: "pp. 12, 46, 71-73, 81-88"
+    decided: "Hugo, 2026-12-09"
+    reading: "The union of the type tables and the summary table: 40 types and 193 subtypes: the 188 of the type tables, the four the summary table adds to the Pardo (erogénico y cálcico, erogénico y vértico, erogénico y gléyico, háplico), which make the 192 of the reading sheet, and the FRAL húmico, gléyico that the summary table also names (p. 82); the Histosoles as three types. The text says 39 types and 197 subtypes."
+  - item: 31
+    topic: "Level where the name stops"
+    page: "pp. 11, 15-16"
+    decided: "Hugo, 2026-12-09"
+    reading: "Subtype, plus the part of the genus the data decide: carbonate leaching and eutric or dystric, each only for the types whose table names it. The genera by parent material, the species and the variety are left out."
+  - item: 32
+    topic: "Labels in the old nomenclature"
+    page: "labels.md"
+    decided: "Hugo, 2026-12-09"
+    reading: "The only labelled Cuban profiles at hand (22 of ISIS) carry names of the 1975 classification. A correspondence table 1975/1999 to 2015 is to be taken from the 2006 correlation book if Hugo obtains it; until then there is no sourced table and no agreement is scored. The tests use synthetic profiles written from the formulas of the book."
+  - item: 33
+    topic: "Placing the horizons"
+    page: "pp. 16-19, 36-37"
+    decided: "Implementation, 2026-12-09 (Hugo's rules applied)"
+    reading: "The B is the B, BA, (B), Bw and BC rows starting within 100 cm (the AB rows are not B); without designations, the mineral rows under the first one. A leading Roman or Arabic numeral (discontinuity) is dropped. The A is the run of A rows from the mineral surface (the first mineral row without designations). Without designations the Poco Evolucionados (no B) and the Húmico Sialíticos (no defined B) are undecided, unless an argílico (a B) or a sandy profile to 100 cm (no B) decides it."
+  - item: 34
+    topic: "Agrogénico thresholds"
+    page: "p. 25"
+    decided: "Implementation, 2026-12-09"
+    reading: "Coarse blocks or prisms: structure size coarse or very coarse, or peds of 20 mm or more; high bulk density: 1.40 g/cm3 or more. Both are soilKey's numbers; the text gives none."
+  - item: 35
+    topic: "Mullido"
+    page: "p. 31"
+    decided: "Implementation, 2026-12-09"
+    reading: "All criteria of p. 31 are decisive except the citric P2O5 under 1500 mg/kg, which is confirmatory (tested where measured, item 6 applied): it is almost never recorded. A missing dry colour leaves mullido undecided. 10 cm suffice over hard rock."
+  - item: 36
+    topic: "Adjectives read from field records"
+    page: "pp. 26, 28-29, 34-35, 72-73"
+    decided: "Implementation, 2026-12-09 (Hugo's rules applied)"
+    reading: "Vertic properties ((v)): slickensides recorded or cracks in a row within 100 cm, short of a vértico horizon. Eslítico: 40 cm or more of 40 % clay or more with blocky or prismatic peds over 10 cm and no slickensides. Álbico, antrácuico and hidrágrico by soilKey's WRB albic(), anthraquic() and hydragric(). Subacuático: water recorded above the surface up to 100 cm, or subaqueous. Hídrico (Histosols): a water table recorded at 30 cm or less (soilKey's value for 'from or near the surface'); not recorded, absent. Límnico: limnic material of more than 5 cm. Protorrendzina Negra or Roja by the hue of the A (5YR or redder is Roja). The rice Antrosol ferrálico amarillento or rojo: CEC of the clay 20 to 30 and the colour class in the thickest B row."
+  - item: 37
+    topic: "Genus of the Histosols"
+    page: "pp. 72-73"
+    decided: "Implementation, 2026-12-09"
+    reading: "The text names carbonates, salinity and sulfidic materials as the genera of the Histosols but identifies none; soilKey gives only the carbonate leaching, read from the uppermost (organic) row in place of the A."
