@@ -2,8 +2,12 @@
 # soilKey -- Chinese Soil Taxonomy (2001): reading a CST name written by hand.
 #
 # v0.9.378. Reference profiles often carry a Chinese Soil Taxonomy name in a
-# free-text label, beside the genetic name of the profile (the Genetic Soil
-# Classification of China): "<genetic name>; Hapli-Udic Ferrosol".
+# free-text label, beside another name of the profile: "<other name>;
+# Hapli-Udic Ferrosol". v0.9.507 (Hugo, 2026-12-09, cn_genetic item 11): in
+# the ISIS profiles from China that other name is the name of the Chinese Soil
+# Taxonomic Classification of 1991 (CSTC 1991, the first proposal of the
+# CST), as CN001 states and the ISSAS 1995 sheets print it ("Haplic latored
+# soil"), not a name of the genetic classification (GB/T 17296).
 # .cst_match_label() finds the CST part of such a label and the taxon of the
 # key it names, at whatever level the label stops (order, suborder, group or
 # subgroup). It serves the offline ISIS benchmark

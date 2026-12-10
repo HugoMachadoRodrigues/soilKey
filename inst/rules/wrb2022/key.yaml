@@ -76,7 +76,7 @@ rsgs:
     name: Technosols
     tests:
       all_of:
-        - technic_features: {}
+        - technic_features: {}         # v0.9.500 (Hugo, 2026-12-09): Ch 4 p 97 items 1.a-c and 2 as worded (hard material <= 100 cm)
 
   - code: CR
     name: Cryosols

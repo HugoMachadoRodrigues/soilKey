@@ -349,6 +349,12 @@
   if (is.na(ds)) return("chinese")
   k <- gsub("[^a-z0-9]", "", ds)
   if (!nzchar(k) || k %in% c("none", "unknown", "nd", "missing", "notrecorded", "undeclared")) return("chinese")
+  # v0.9.507 (Hugo, 2026-12-09, cn_genetic follow-up c): "gsc" and
+  # "genetic" here name a declared horizon notation, the symbols of the
+  # Second National Soil Survey (paddy P, W, G; inventory section 3), which
+  # the CST letters follow; no class label is read from this column. A
+  # genetic class label belongs in site$reference_cn_genetic and is read by
+  # translate_cn_genetic_label(), never by the CST.
   if (grepl("^(cst|chin|china|cn|gsc|genetic)", k)) return("chinese")
   if (grepl("^(fao|wrb|usda|kst|soiltaxonomy|nasis|sibcs|embrapa)", k)) return("paralithic")
   if (grepl("^(ka[3456]|kartieranleitung|bodensystematik|agboden|dbg([0-9]{4})?$)", k)) return("ka5")

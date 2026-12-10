@@ -19,7 +19,10 @@ test_that("the examples key to a subgroup, named on the great group", {
   expect_identical(nm("dermosols"), "Haplic, Eutrophic, Brown Dermosol")
   expect_identical(nm("kandosols"), "Haplic, Mesotrophic, Red Kandosol")
   expect_identical(nm("ferrosols"), "Haplic, Eutrophic, Red Ferrosol")
-  expect_length(classify_asc3(make_asc3_example("ferrosols"), on_missing = "silent")$provisional_because, 0L)
+  # v0.9.505 (Hugo, 2026-12-09, item 18, "and/or"): the deepest B2 has Na
+  # 0.3 or less, so the Sodic subgroup (EO) is undecided
+  expect_identical(classify_asc3(make_asc3_example("ferrosols"), on_missing = "silent")$provisional_because,
+                   "subgroups:EO")
 })
 
 test_that("Acidic subgroups: the major part of the B2 strongly acid", {
@@ -80,7 +83,9 @@ test_that("Ferrosol subgroups: Snuffy, and the lower part of the B2 sodic", {
   f <- make_asc3_example("ferrosols")
   p <- ex_s2("ferrosols", extra = row_like(f, 4, designation = "BC", top_cm = 150, bottom_cm = 170, na_cmol = 1.5))
   expect_true(soilKey:::lower_b_sodic_asc(p, "b")$passed)
-  expect_false(soilKey:::lower_b_sodic_asc(p, "b2")$passed)
+  # v0.9.505 (item 18, "and/or"): the B2 above has Na 0.3 or less, so its
+  # sodicity is undecided (0.9.499: not sodic)
+  expect_true(is.na(soilKey:::lower_b_sodic_asc(p, "b2")$passed))
 })
 
 test_that("the dark horizon of the Chernic suborders is decided over every extent it may have", {

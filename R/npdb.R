@@ -596,6 +596,9 @@ benchmark_npdb <- function(pedons, level = c("order", "great_group", "subgroup")
   }
   cores <- if (.Platform$OS.type == "windows" || !requireNamespace("parallel", quietly = TRUE)) 1L
            else max(1L, as.integer(cores))
+  # v0.9.500 (Hugo, 2026-12-09): profiles without horizons are skipped and
+  # counted in n_no_horizons (R/benchmark-no-horizons.R).
+  nh <- .benchmark_drop_no_horizons(pedons); pedons <- nh$pedons
   rows <- if (cores > 1L) parallel::mclapply(pedons, one, mc.cores = cores) else lapply(pedons, one)
   pred <- do.call(rbind, rows); rownames(pred) <- NULL
   agree <- !is.na(pred$reference) & !is.na(pred$predicted) &
@@ -613,6 +616,7 @@ benchmark_npdb <- function(pedons, level = c("order", "great_group", "subgroup")
               accuracy = if (any(k)) mean(agree[k]) else NA_real_,
               accuracy_decided = if (any(d)) mean(agree[d]) else NA_real_,
               n_compared = sum(k), n_decided = sum(d),
+              n_no_horizons = nh$n_no_horizons,
               accuracy_all = if (any(has_ref)) mean(agree[has_ref]) else NA_real_,
               set_aside = if (any(aside)) table(reference = pred$reference[aside],
                                                 predicted = pred$predicted[aside], useNA = "ifany")
@@ -624,5 +628,7 @@ benchmark_npdb <- function(pedons, level = c("order", "great_group", "subgroup")
                 out$n_decided,
                 if (any(aside)) sprintf("; %d set aside (%s)", sum(aside),
                                         paste(set_aside, collapse = ", ")) else ""))
+  if (isTRUE(verbose) && nh$n_no_horizons)
+    cat(.benchmark_no_horizons_note("npdb", nh$n_no_horizons), "\n")
   out
 }

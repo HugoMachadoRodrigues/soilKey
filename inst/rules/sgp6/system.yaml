@@ -1,0 +1,30 @@
+# Registry entry for this classification system (read by R/systems-registry.R).
+id: sgp6
+order: 18
+aliases: [pl_sgp6, sgp, poland, polish, systematyka]
+legacy: false
+default: false
+status: experimental
+namespace: sgp6
+classifier: classify_sgp6
+result_slot: sgp6
+top_level: orders
+levels: [orders, types]   # the subtypes and the varieties: R/sgp6-subtypes.R (v0.9.502, items 2 and 4)
+display:
+  en: "Polish soil classification (Systematyka gleb Polski, 6th ed., 2019)"
+  pt: "Classificação polonesa de solos (Systematyka gleb Polski, 6.ª ed., 2019)"
+  native: "Systematyka gleb Polski, wydanie szóste (2019)"
+  result: "SGP6"
+edition: "Systematyka gleb Polski, 6th edition (Polskie Towarzystwo Gleboznawcze, 2019)"
+citation: >
+  Polskie Towarzystwo Gleboznawcze, Komisja Genezy, Klasyfikacji i Kartografii
+  Gleb (2019). Systematyka gleb Polski. Wydanie szóste. Soil Science Annual
+  70(3), 1-300. Polskie Towarzystwo Gleboznawcze, Wrocław - Warszawa.
+citation_short: "Polskie Towarzystwo Gleboznawcze (2019). Systematyka gleb Polski, wydanie 6. Soil Science Annual 70(3)."
+version: "SGP6, 2019"
+implementation_status: "soilKey v0.9.502 -- the key of chapter 4 (pp. 55-70) to the 9 orders and 30 types, the subtypes of each type with the naming rules of pp. 15-16, and the computable varieties of chapter 5 (pp. 73-77) as an additive level; the genus and species are not given"
+source: |
+  Systematyka gleb Polski, 6th ed. (2019): horizon notation pp. 19-22,
+  diagnostic horizons pp. 22-34, materials pp. 34-43, properties pp. 43-54,
+  key pp. 55-70, varieties pp. 73-77, naming rules pp. 15-16, the texture
+  classes of PTG 2008 (field guide, p. A24 = 260).

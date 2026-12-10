@@ -1,0 +1,34 @@
+# The types of the organic soils (pp. 55-57).
+types:
+  "O":
+    - code: "OM"
+      name: "Gleby murszowe"
+      name_en: "Muck soils"
+      page: "p. 55"
+      tests:
+        all_of:
+          - murszowe_sgp6: {}
+      notes: "A murszik 30 cm thick."
+    - code: "OT"
+      name: "Gleby torfowe"
+      name_en: "Peat soils"
+      page: "p. 56"
+      tests:
+        all_of:
+          - torfowe_sgp6: {}
+      notes: "Peat over 50 % of the organic material to 100 cm (under a murszik thinner than 30 cm)."
+    - code: "OJ"
+      name: "Gleby limnowe"
+      name_en: "Limnic soils"
+      page: "p. 56"
+      tests:
+        all_of:
+          - limnowe_sgp6: {}
+      notes: "Other organic soils with limnic material."
+    - code: "OE"
+      name: "Gleby ściółkowe"
+      name_en: "Litter soils"
+      page: "p. 57"
+      tests:
+        default: true
+      notes: "The other organic soils."

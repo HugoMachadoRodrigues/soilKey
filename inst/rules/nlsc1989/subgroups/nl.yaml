@@ -1,0 +1,620 @@
+# The Dutch soil classification (De Bakker and Schelling 1989, 2nd ed.),
+# key of chapter 6, steps 23 to 63 (subgroups), with the point code (subgroepdeel of the standaardpuntencode, 24 pp. 63-75). Codes are the class numbers of
+# the system; names in Dutch, with an English gloss (the summary of 1989,
+# pp. 177-191). Each criterion is criterion_nlsc() (R/diagnostics-nl.R);
+# readings.yaml records the readings. The last class of a list is the
+# negation of the ones before, so a criterion left undecided stops the name.
+
+subgroups:
+  "1.1.1":
+    - code: "1.1.1.1"
+      name: "Aarveengronden"
+      name_en: "'Aar' peat soils"
+      point_code: "1c"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: dikke_a}
+      notes: "Step 23a (89 p. 111): a thick A."
+
+    - code: "1.1.1.2"
+      name: "Koopveengronden"
+      name_en: "'Koop' peat soils"
+      point_code: "1d"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: dikke_a, negate: true}
+      notes: "Step 23b: an A thinner than 50 cm."
+
+  "1.1.2":
+    - code: "1.1.2.1"
+      name: "Boveengronden"
+      name_en: "'Bo' peat soils"
+      point_code: "1g"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: dikke_a}
+      notes: "Step 24a: a thick A."
+
+    - code: "1.1.2.2"
+      name: "Madeveengronden"
+      name_en: "'Made' peat soils"
+      point_code: "1h"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: dikke_a, negate: true}
+      notes: "Step 24b."
+
+  "1.2.1":
+    - code: "1.2.1.1"
+      name: "Vlietveengronden"
+      name_en: "'Vliet' peat soils"
+      point_code: "1k"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: initieel}
+      notes: "Step 25: no subdivision."
+
+  "1.2.2":
+    - code: "1.2.2.1"
+      name: "Weideveengronden"
+      name_en: "'Weide' peat soils"
+      point_code: "1r"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: kleidek}
+          - criterion_nlsc: {name: minerale_eerdlaag}
+      notes: "Step 26a (89 p. 114): a zavel or klei cover with a minerale eerdlaag."
+
+    - code: "1.2.2.2"
+      name: "Waardveengronden"
+      name_en: "'Waard' peat soils"
+      point_code: "1s"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: kleidek}
+          - criterion_nlsc: {name: minerale_eerdlaag, negate: true}
+      notes: "Step 27a: a zavel or klei cover without a minerale eerdlaag."
+
+    - code: "1.2.2.3"
+      name: "Meerveengronden"
+      name_en: "'Meer' peat soils"
+      point_code: "1t"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: zanddek}
+      notes: "Step 28a: a sand cover."
+
+    - code: "1.2.2.4"
+      name: "Vlierveengronden"
+      name_en: "'Vlier' peat soils"
+      point_code: "1v"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: kleidek, negate: true}
+          - criterion_nlsc: {name: zanddek, negate: true}
+      notes: "Step 28b: no mineral cover."
+
+  "2.1.1":
+    - code: "2.1.1.1"
+      name: "Holtpodzolgronden met een zanddek"
+      name_en: "'Holt' podzol soils with a sand cover"
+      point_code: "2c"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: zanddek}
+      notes: "Step 29a (89 p. 117)."
+
+    - code: "2.1.1.2"
+      name: "Loopodzolgronden"
+      name_en: "'Loo' podzol soils"
+      point_code: "2d"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: zanddek, negate: true}
+          - criterion_nlsc: {name: matig_dikke_a}
+      notes: "Step 30a: a moderately thick A."
+
+    - code: "2.1.1.3"
+      name: "Hoekpodzolgronden"
+      name_en: "'Hoek' podzol soils"
+      point_code: "2g"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: zanddek, negate: true}
+          - criterion_nlsc: {name: dunne_a}
+          - criterion_nlsc: {name: briklaag_ondergrond}
+      notes: "Step 31a: a thin A and a brick layer in the subsoil."
+
+    - code: "2.1.1.4"
+      name: "Horstpodzolgronden"
+      name_en: "'Horst' podzol soils"
+      point_code: "2h"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: zanddek, negate: true}
+          - criterion_nlsc: {name: dunne_a}
+          - criterion_nlsc: {name: briklaag_ondergrond, negate: true}
+          - criterion_nlsc: {name: banden_b}
+      notes: "Step 32a: a thin A and a banded B in the subsoil."
+
+    - code: "2.1.1.5"
+      name: "Holtpodzolgronden"
+      name_en: "'Holt' podzol soils"
+      point_code: "2i"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: zanddek, negate: true}
+          - criterion_nlsc: {name: dunne_a}
+          - criterion_nlsc: {name: briklaag_ondergrond, negate: true}
+          - criterion_nlsc: {name: banden_b, negate: true}
+      notes: "Step 32b."
+
+  "2.2.1":
+    - code: "2.2.1.1"
+      name: "Moerpodzolgronden met een zavel- of kleidek"
+      name_en: "'Moer' podzol soils with a clay cover"
+      point_code: "2k"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: kleidek}
+      notes: "Step 33a (89 p. 122)."
+
+    - code: "2.2.1.2"
+      name: "Moerpodzolgronden met een zanddek"
+      name_en: "'Moer' podzol soils with a sand cover"
+      point_code: "2l"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: zanddek}
+          - criterion_nlsc: {name: minerale_eerdlaag, negate: true}
+      notes: "Step 34a (89; missing in 24, item 5)."
+
+    - code: "2.2.1.3"
+      name: "Dampodzolgronden"
+      name_en: "'Dam' podzol soils"
+      point_code: "2m"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: zanddek}
+          - criterion_nlsc: {name: minerale_eerdlaag}
+      notes: "Step 35a."
+
+    - code: "2.2.1.4"
+      name: "Moerpodzolgronden"
+      name_en: "'Moer' podzol soils"
+      point_code: "2n"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: kleidek, negate: true}
+          - criterion_nlsc: {name: zanddek, negate: true}
+      notes: "Step 35b."
+
+  "2.2.2":
+    - code: "2.2.2.1"
+      name: "Veldpodzolgronden met een zavel- of kleidek"
+      name_en: "'Veld' podzol soils with a clay cover"
+      point_code: "2o"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: kleidek}
+      notes: "Step 36a."
+
+    - code: "2.2.2.2"
+      name: "Veldpodzolgronden met een zanddek"
+      name_en: "'Veld' podzol soils with a sand cover"
+      point_code: "2p"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: zanddek}
+          - criterion_nlsc: {name: minerale_eerdlaag, negate: true}
+      notes: "Step 37a."
+
+    - code: "2.2.2.3"
+      name: "Laarpodzolgronden"
+      name_en: "'Laar' podzol soils"
+      point_code: "2q"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: kleidek, negate: true}
+          - none_of:
+              - all_of:
+                  - criterion_nlsc: {name: zanddek}
+                  - criterion_nlsc: {name: minerale_eerdlaag, negate: true}
+          - criterion_nlsc: {name: matig_dikke_a}
+      notes: "Step 38a: a moderately thick A."
+
+    - code: "2.2.2.4"
+      name: "Veldpodzolgronden"
+      name_en: "'Veld' podzol soils"
+      point_code: "2r"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: kleidek, negate: true}
+          - none_of:
+              - all_of:
+                  - criterion_nlsc: {name: zanddek}
+                  - criterion_nlsc: {name: minerale_eerdlaag, negate: true}
+          - criterion_nlsc: {name: matig_dikke_a, negate: true}
+      notes: "Step 38b."
+
+  "2.3.1":
+    - code: "2.3.1.1"
+      name: "Haarpodzolgronden met een zanddek"
+      name_en: "'Haar' podzol soils with a sand cover"
+      point_code: "2v"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: zanddek}
+          - criterion_nlsc: {name: minerale_eerdlaag, negate: true}
+      notes: "Step 39a (89 p. 129)."
+
+    - code: "2.3.1.2"
+      name: "Kamppodzolgronden"
+      name_en: "'Kamp' podzol soils"
+      point_code: "2w"
+      tests:
+        all_of:
+          - none_of:
+              - all_of:
+                  - criterion_nlsc: {name: zanddek}
+                  - criterion_nlsc: {name: minerale_eerdlaag, negate: true}
+          - criterion_nlsc: {name: matig_dikke_a}
+      notes: "Step 40a."
+
+    - code: "2.3.1.3"
+      name: "Heuvelpodzolgronden"
+      name_en: "'Heuvel' podzol soils"
+      point_code: "2x"
+      tests:
+        all_of:
+          - none_of:
+              - all_of:
+                  - criterion_nlsc: {name: zanddek}
+                  - criterion_nlsc: {name: minerale_eerdlaag, negate: true}
+          - criterion_nlsc: {name: matig_dikke_a, negate: true}
+          - criterion_nlsc: {name: banden_of_brik}
+      notes: "Step 41a: a banded B or a brick layer in the subsoil."
+
+    - code: "2.3.1.4"
+      name: "Haarpodzolgronden"
+      name_en: "'Haar' podzol soils"
+      point_code: "2z"
+      tests:
+        all_of:
+          - none_of:
+              - all_of:
+                  - criterion_nlsc: {name: zanddek}
+                  - criterion_nlsc: {name: minerale_eerdlaag, negate: true}
+          - criterion_nlsc: {name: matig_dikke_a, negate: true}
+          - criterion_nlsc: {name: banden_of_brik, negate: true}
+      notes: "Step 41b."
+
+  "3.1.1":
+    - code: "3.1.1.1"
+      name: "Beemdbrikgronden"
+      name_en: "'Beemd' brick soils"
+      point_code: "3b"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: zandbovengrond}
+      notes: "Step 42a (89 p. 133): a sandy topsoil."
+
+    - code: "3.1.1.2"
+      name: "Kuilbrikgronden"
+      name_en: "'Kuil' brick soils"
+      point_code: "3c"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: zandbovengrond, negate: true}
+      notes: "Step 42b."
+
+  "3.2.1":
+    - code: "3.2.1.1"
+      name: "Bergbrikgronden"
+      name_en: "'Berg' brick soils"
+      point_code: "3d"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: briklaag_ondiep}
+      notes: "Step 43a (89 p. 135): the brick layer at the surface or directly under the plough layer."
+
+    - code: "3.2.1.2"
+      name: "Delbrikgronden"
+      name_en: "'Del' brick soils"
+      point_code: "3f"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: briklaag_ondiep, negate: true}
+          - criterion_nlsc: {name: zandbovengrond}
+          - criterion_nlsc: {name: hydro_vanaf_bt}
+      notes: "Step 44a: a sandy topsoil, rust starting in the Bt."
+
+    - code: "3.2.1.3"
+      name: "Rooibrikgronden"
+      name_en: "'Rooi' brick soils"
+      point_code: "3g"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: briklaag_ondiep, negate: true}
+          - criterion_nlsc: {name: zandbovengrond}
+          - criterion_nlsc: {name: geen_hydro_e_bt}
+      notes: "Step 45a: a sandy topsoil, no rust in the E or the Bt."
+
+    - code: "3.2.1.4"
+      name: "Daalbrikgronden"
+      name_en: "'Daal' brick soils"
+      point_code: "3h"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: briklaag_ondiep, negate: true}
+          - criterion_nlsc: {name: zandbovengrond, negate: true}
+          - criterion_nlsc: {name: hydro_vanaf_bt}
+      notes: "Step 46a: rust starting in the Bt (rust only, item 10)."
+
+    - code: "3.2.1.5"
+      name: "Radebrikgronden"
+      name_en: "'Rade' brick soils"
+      point_code: "3i"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: briklaag_ondiep, negate: true}
+          - criterion_nlsc: {name: zandbovengrond, negate: true}
+          - criterion_nlsc: {name: geen_hydro_e_bt}
+      notes: "Step 46b."
+
+  "4.1.1":
+    - code: "4.1.1.1"
+      name: "Bruine enkeerdgronden"
+      name_en: "Brown 'enk' earth soils"
+      point_code: "4r"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: bruine_eerdlaag}
+      notes: "Step 47a (89 p. 140): a brown minerale eerdlaag."
+
+    - code: "4.1.1.2"
+      name: "Zwarte enkeerdgronden"
+      name_en: "Black 'enk' earth soils"
+      point_code: "4s"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: zwarte_eerdlaag}
+      notes: "Step 47b: a black minerale eerdlaag."
+
+  "4.1.2":
+    - code: "4.1.2.1"
+      name: "Tuineerdgronden"
+      name_en: "'Tuin' earth soils"
+      point_code: "4w"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: zandgrond, negate: true}
+      notes: "Step 48: no subdivision."
+
+  "4.2.1":
+    - code: "4.2.1.1"
+      name: "Plaseerdgronden"
+      name_en: "'Plas' earth soils"
+      point_code: "4c"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: niet_gerijpte_ondergrond}
+      notes: "Step 49a (89 p. 143): a niet-gerijpte ondergrond."
+
+    - code: "4.2.1.2"
+      name: "Broekeerdgronden"
+      name_en: "'Broek' earth soils"
+      point_code: "4d"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: niet_gerijpte_ondergrond, negate: true}
+      notes: "Step 49b."
+
+  "4.2.2":
+    - code: "4.2.2.1"
+      name: "Bruine beekeerdgronden"
+      name_en: "Brown 'beek' earth soils"
+      point_code: "4h"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: bruine_eerdlaag}
+      notes: "Step 50a: a brown minerale eerdlaag."
+
+    - code: "4.2.2.2"
+      name: "Gooreerdgronden"
+      name_en: "'Goor' earth soils"
+      point_code: "4i"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: bruine_eerdlaag, negate: true}
+          - criterion_nlsc: {name: roest_ondiep, negate: true}
+      notes: "Step 51a: no rust, or rust starting deeper than 35 cm or interrupted over 30 cm or more."
+
+    - code: "4.2.2.3"
+      name: "Zwarte beekeerdgronden"
+      name_en: "Black 'beek' earth soils"
+      point_code: "4k"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: bruine_eerdlaag, negate: true}
+          - criterion_nlsc: {name: roest_ondiep}
+      notes: "Step 51b."
+
+  "4.2.3":
+    - code: "4.2.3.1"
+      name: "Liedeerdgronden"
+      name_en: "'Lied' earth soils"
+      point_code: "4m"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: moerig_40_80}
+      notes: "Step 52a (89 p. 148): moerig material over 40 cm thick starting between 40 and 80 cm."
+
+    - code: "4.2.3.2"
+      name: "Tochteerdgronden"
+      name_en: "'Tocht' earth soils"
+      point_code: "4n"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: moerig_40_80, negate: true}
+          - criterion_nlsc: {name: niet_gerijpte_ondergrond}
+      notes: "Step 53a: a niet-gerijpte ondergrond."
+
+    - code: "4.2.3.3"
+      name: "Woudeerdgronden"
+      name_en: "'Woud' earth soils"
+      point_code: "4o"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: moerig_40_80, negate: true}
+          - criterion_nlsc: {name: niet_gerijpte_ondergrond, negate: true}
+          - criterion_nlsc: {name: matig_dikke_a}
+      notes: "Step 54a: a moderately thick A."
+
+    - code: "4.2.3.4"
+      name: "Leekeerdgronden"
+      name_en: "'Leek' earth soils"
+      point_code: "4p"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: moerig_40_80, negate: true}
+          - criterion_nlsc: {name: niet_gerijpte_ondergrond, negate: true}
+          - criterion_nlsc: {name: matig_dikke_a, negate: true}
+      notes: "Step 54b."
+
+  "4.3.1":
+    - code: "4.3.1.1"
+      name: "Akkereerdgronden"
+      name_en: "'Akker' earth soils"
+      point_code: "4t"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: matig_dikke_a}
+      notes: "Step 55a (89 p. 153): a moderately thick A."
+
+    - code: "4.3.1.2"
+      name: "Kanteerdgronden"
+      name_en: "'Kant' earth soils"
+      point_code: "4v"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: matig_dikke_a, negate: true}
+      notes: "Step 55b: a thin A."
+
+  "4.3.2":
+    - code: "4.3.2.1"
+      name: "Hofeerdgronden"
+      name_en: "'Hof' earth soils"
+      point_code: "4x"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: zandgrond, negate: true}
+      notes: "Step 56: no subdivision."
+
+  "5.1.1":
+    - code: "5.1.1.1"
+      name: "Gorsvaaggronden"
+      name_en: "'Gors' vague soils"
+      point_code: "5d"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: slik, negate: true}
+      notes: "Step 57a (89 p. 154): half or nearly ripe deeper than 20 cm."
+
+    - code: "5.1.1.2"
+      name: "Slikvaaggronden"
+      name_en: "'Slik' vague soils"
+      point_code: "5f"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: slik}
+      notes: "Step 57b: nearly or wholly unripe material within 20 cm."
+
+  "5.2.1":
+    - code: "5.2.1.2"
+      name: "Beekvaaggronden"
+      name_en: "'Beek' vague soils"
+      point_code: "5h"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: roest_ondiep}
+      notes: "Step 58a of 24 (p. 39; item 4): rust starting within 35 cm and interrupted over less than 30 cm."
+
+    - code: "5.2.1.1"
+      name: "Vlakvaaggronden"
+      name_en: "'Vlak' vague soils"
+      point_code: "5k"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: roest_ondiep, negate: true}
+      notes: "Step 58 of 89 (58b of 24)."
+
+  "5.2.2":
+    - code: "5.2.2.1"
+      name: "Drechtvaaggronden"
+      name_en: "'Drecht' vague soils"
+      point_code: "5m"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: moerig_40_80}
+      notes: "Step 59a (89 p. 155): moerig material over 40 cm thick starting between 40 and 80 cm."
+
+    - code: "5.2.2.2"
+      name: "Nesvaaggronden"
+      name_en: "'Nes' vague soils"
+      point_code: "5n"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: moerig_40_80, negate: true}
+          - criterion_nlsc: {name: niet_gerijpte_ondergrond}
+      notes: "Step 60a: a niet-gerijpte ondergrond."
+
+    - code: "5.2.2.3"
+      name: "Poldervaaggronden"
+      name_en: "'Polder' vague soils"
+      point_code: "5p"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: moerig_40_80, negate: true}
+          - criterion_nlsc: {name: niet_gerijpte_ondergrond, negate: true}
+      notes: "Step 60b."
+
+  "5.3.1":
+    - code: "5.3.1.1"
+      name: "Krijtvaaggronden"
+      name_en: "'Krijt' vague soils"
+      point_code: "5q"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: krijt40}
+      notes: "Step 61: no subdivision."
+
+  "5.3.2":
+    - code: "5.3.2.1"
+      name: "Duinvaaggronden"
+      name_en: "'Duin' vague soils"
+      point_code: "5t"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: duin}
+      notes: "Step 62 (89 p. 159; item 21): no Bw and a dune or drift-sand origin."
+
+    - code: "5.3.2.2"
+      name: "Vorstvaaggronden"
+      name_en: "'Vorst' vague soils"
+      point_code: "5v"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: vorst}
+      notes: "Step 62 (item 21): a brown Bw."
+
+  "5.3.3":
+    - code: "5.3.3.1"
+      name: "Ooivaaggronden"
+      name_en: "'Ooi' vague soils"
+      point_code: "5x"
+      tests:
+        all_of:
+          - criterion_nlsc: {name: zandgrond, negate: true}
+      notes: "Step 63: no subdivision."
+

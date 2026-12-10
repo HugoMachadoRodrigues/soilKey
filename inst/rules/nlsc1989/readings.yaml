@@ -1,0 +1,144 @@
+# How soilKey reads the Dutch soil classification (De Bakker and Schelling
+# 1989, 2nd ed.) and which changes of the 2024 field handbook (WOt-technical
+# report 273) it takes, where the texts differ, are silent or leave a choice.
+# Summarised in soilKey's own words. Items are those of the decision sheet
+# (novos_sistemas/leituras/nl_bodem/sheet.md), all decided by Hugo on
+# 2026-12-09 as recommended. "89" = the 1989 book (printed pages), "24" =
+# the 2024 handbook (printed pages).
+readings:
+  - item: 1
+    topic: "Edition"
+    page: "89 ch. 6; 24 sec. 2.5, p. 32"
+    reading: "The key of 1989, chapter 6 (steps 1-63), is the system; each change of the 2024 key (table 2.11) is taken or refused item by item below."
+  - item: 2
+    topic: "The 1966 annexes"
+    page: "eDepot 330154"
+    reading: "The file catalogued as the 1989 annexes holds the 1966 notation, groups and subdivisions. It is not a source of the key; only its texture and organic-matter triangles were consulted."
+  - item: 3
+    topic: "Krijteerdgronden (24 step 19c)"
+    page: "24 p. 37, step 19c, p. 40, step 64; 89 p. 67, step 4a"
+    reading: "Not keyed: step 4a of both texts sends soils with consolidated rock of 40 % CaCO3 or more within 40 cm to the vaaggronden, whatever the A. The group is a remnant of 1966 (4.3.1 there); point code 4q is never returned."
+  - item: 4
+    topic: "Beekvaaggronden 5.2.1.2 (5h)"
+    page: "24 p. 39, step 58a; 89 p. 146"
+    reading: "Taken: a hydrozandvaag with rust starting within 35 cm and interrupted over less than 30 cm (down to 120 cm or the Cr) is a beekvaaggrond (5h), tested before the vlakvaaggronden (5k). The rule is the one of goor versus zwarte beek; 59 subgroups."
+  - item: 5
+    topic: "Step 34 and the numbering of 2024"
+    page: "24 pp. 32-40; 89 pp. 122-123"
+    reading: "The steps and numbers of 1989 are used; step 34 (moerpodzolgronden met een zanddek, 2l), missing in 2024, is kept, and the numbering slips of 2024 are read as typography."
+  - item: 6
+    topic: "Podzol B of 5-20 cm"
+    page: "89 p. 73; 24 p. 29"
+    reading: "A B of 5 to 20 cm needs a value 2 or more below that of the C (the 2024 sign is a misprint)."
+  - item: 7
+    topic: "Kleiige versus kleiarme moerige eerdlaag"
+    page: "89 p. 66; 24 p. 27 and sec. 4.3.13"
+    reading: "Kleiig is 10 % lutum or more on the whole soil (24), computed as clay_pct x (100 - organic matter) / 100 and averaged over the moerig A rows by thickness. 1989 is qualitative (lutum present or not); with no clay recorded the organic-matter class decides (kleiig veen and venige klei kleiig, zandig veen and venig zand kleiarm), and plain veen is undecided."
+  - item: 8
+    topic: "Moerige tussenlaag"
+    page: "89 p. 72; 24 p. 29"
+    reading: "5 cm to less than 40 cm of moerig material under a dek (24)."
+  - item: 9
+    topic: "Kleidek and zanddek"
+    page: "89 pp. 71-72; 24 p. 28"
+    reading: "A kleidek has 8 % lutum or more (or 50 % leem or more), a zanddek less (24); the dek is 15 cm or more thick and ends at 40 cm or less. A dek thinner than 20 cm is read after mixing to 20 cm (except a sand Ap): soilKey computes this only over moerig material; over other mineral material of a different kind the cover is left undecided."
+  - item: 10
+    topic: "Hydrobrikgronden and daalbrikgronden"
+    page: "89 pp. 79-80; 24 p. 30, step 46a"
+    reading: "As 1989: a hydrobrik soil has rust mottles and manganese concretions both (en) in a grey E and in the Bt; the daalbrikgronden need rust only. Manganese concretions are a field observation recorded when met: manganiferous_nodules_pct not recorded is read as absent, which the evidence notes (confirmed by Hugo, 2026-12-09; the beemd- and kuilbrikgronden of the book, which print no Mn, therefore key outside 3.1). The t letter alone never makes a briklaag: item 18 is an exception for colour only (Hugo, 2026-12-09)."
+  - item: 11
+    topic: "Plant remains in the moerige eerdlaag"
+    page: "89 p. 65; 24 p. 27"
+    reading: "plant_residues_pct is read as given (volume or mass): 10 % or less passes, more than 15 % fails, between them undecided. Not recorded, the A letter of the moerig layer stands for an earthified layer (noted)."
+  - item: 12
+    topic: "Map amendments"
+    page: "24 sec. 4.3.12-4.3.13, pp. 136-141"
+    reading: "Not part of the key (waard to weide, podzolised beekeerd to goor, veenkoloniaal dek); expected differences from recent map labels. Only the 10 % of item 7 is taken."
+  - item: 13
+    topic: "Exactly half sand"
+    page: "89 p. 83; 24 p. 30"
+    reading: "A zandgrond has more than half of the non-moerig material within 80 cm of sand; exactly half goes to zavel and klei (24). With a dikke A, the A must also be sand on average."
+  - item: 14
+    topic: "Organic-matter classes"
+    page: "89 pp. 58-59, fig. 16; 24 pp. 15-16, figs 2.1-2.2"
+    reading: "A recorded class (organic_matter_class_nl) prevails; otherwise organic matter is loi_pct, or oc_pct x 1.724. The class limits are straight lines in the triangle of organic matter, lutum and the rest, between the limit at 0 % and at 100 % lutum on the mineral part: zeer humusarm 0.75-1.5, matig humusarm 1.5-3, matig humeus 2.5-5, zeer humeus 5-10, humusrijk 8-16, moerig 15-30 % organic matter. The moerig line reproduces the formula of 24 p. 15 within 0.03 %. Lutum not recorded gives an interval of classes."
+  - item: 15
+    topic: "Ripening"
+    page: "89 pp. 80-81, table 7; 24 p. 30, table 2.9"
+    reading: "The recorded field class (ripening_class_nl) decides. n_value is not converted (the Pons and Zonneveld limits are not confirmed). Sand is ripe (89 p. 81). A and B horizons are read as ripe, an A of moerig material too (an earthified layer): the i marks unripe material on C horizons only (89 pp. 60-64; 24 p. 23); Hugo, 2026-12-09: accepted as a reading, noted in the result, no grade cap. Otherwise the letters of a C (grade C): with i half ripened or less, without i bijna gerijpt or gerijpt (24 p. 23); moerig C rows need the class."
+  - item: 16
+    topic: "Lime classes"
+    page: "24 p. 162"
+    reading: "Not used: the lime class enters only the full point code, which is not built (item 27)."
+  - item: 17
+    topic: "Iron coatings on the sand grains"
+    page: "89 pp. 79-80; 24 p. 166"
+    reading: "iron_coatings_nl decides; otherwise the letters y (present) and e (absent); u or no letter is undecided. A recorded value beats the letter. Hugo, 2026-12-09: any class decision resting on the y or e letters (or on the e, s or y of the lowest Bh) caps the evidence grade at C, as the other letter readings do. Under the Bh: the row below the lowest Bh, else the e (no iron) or s and y (iron) of that Bh."
+  - item: 18
+    topic: "Colour not recorded (borings)"
+    page: "24 p. 54, table 3.2; pp. 78-79, table 3.7"
+    reading: "Documented exception to Hugo's general rule (colour missing = undecided), for this system only: when moist colour is not recorded, the horizon letter counts as colour evidence and the evidence grade is capped at C. A measured colour beats the letter. Read so: a Bh or Bs (not t) reaching below 20 cm is a distinct podzol B; a g is rust in the row (and, in zavel or klei, rust in a low-chroma matrix, criterion f); an Eg is a grey E; a Bw is a vorstvaag. The minerale eerdlaag by value (criterion 2) and the brown versus black eerdlaag have no letter and need colour or the organic-matter routes."
+  - item: 19
+    topic: "Moder versus humus podzol B"
+    page: "89 pp. 74-75"
+    reading: "podzol_b_humus_nl (amorphous, moder) decides; otherwise a humusrijk or moerig Bh below 20 cm is a humus podzol B, and a podzol B with no h a moder podzol B (letter, grade C). A Bh that is not humusrijk is undecided."
+  - item: 20
+    topic: "Vergraven layers"
+    page: "89 pp. 67, 79; 24 pp. 28, 30"
+    reading: "disturbed_layer marks a disturbed row. A disturbed layer starting within 40 cm, continuing below 40 cm and thicker than 20 cm makes the A thin (dun) and leaves criterion 4 of the podzol B undecided. Not recorded = not disturbed (a field observation recorded when met), noted in the evidence."
+  - item: 21
+    topic: "Duinvaag versus vorstvaag"
+    page: "89 p. 159, step 62; p. 38"
+    reading: "A Bw makes a vorstvaaggrond (letter, grade C); without one, a layer_origin naming dune, drift sand or stuifzand makes a duinvaaggrond; neither recorded, the subgroup is undecided."
+  - item: 22
+    topic: "Calcareous rock within 40 cm"
+    page: "89 pp. 67, 92"
+    reading: "An R row (or bedrock_pct above 0) starting within 40 cm with caco3_pct 40 or more; CaCO3 of the rock not recorded is undecided; no rock within 40 cm is no."
+  - item: 23
+    topic: "Clay films of the briklaag"
+    page: "89 p. 77"
+    reading: "Any clay_films_amount above none. The briklaag is a Bt run of 15 cm or more with 10 % lutum or more in its heaviest part, clay films and a blocky or prismatic structure; a property not recorded leaves it undecided (the t letter alone does not make it)."
+  - item: 24
+    topic: "Codes"
+    page: "24 sec. 3.6, pp. 63-75; sec. 4.3.1, pp. 97-110; table 2.12, pp. 42-43"
+    reading: "The result carries the class number of each level and the point code of the subgroup (levels$point_code, e.g. 5p). The map-legend codes of the 1:50 000 map and the WRB table are a correspondence table (nlsc1989_correspondence()), never a key."
+  - item: 25
+    topic: "BRO code R5p"
+    page: "24 pp. 63-75"
+    reading: "A point code: deposit prefix (R) and subgroup (5p). soilKey returns the subgroup part only; the deposit prefix (M, R ...) is deferred (Hugo, 2026-12-09), not built in this version."
+  - item: 26
+    topic: "Groundwater class (Gt)"
+    page: "89 p. 25; 24 table 3.5, p. 75"
+    reading: "Not part of the key; no column."
+  - item: 27
+    topic: "Stopping level"
+    page: "89 p. 25"
+    reading: "The subgroup. The name runs to the last decided class and stops at an undecided one: every last class of a list is the negation of the ones before it (no default), so an undecided criterion stops the name and no residual class is invented."
+  - item: 28
+    topic: "Corrections to the roadmap"
+    page: ""
+    reading: "No 2013 revision exists; the annexes are of 1966; the 2024 handbook is CC BY-NC 4.0; R5p is a point code; the system in force counts 5 orders, 13 suborders, 23 groups and 58 subgroups (59 with item 4)."
+  - item: extra
+    topic: "Depths and the A horizon"
+    page: "89 pp. 65-67; 24 p. 28"
+    reading: "Depths from the top of the mineral or peat soil (rows wholly above 0 cm, litter, are dropped). The A thickness is the run of single-master A horizons from the surface (a buried A directly under it counts; transitional and mixed rows do not); undesignated rows widen it to an interval. Dikke A more than 50 cm, matig dikke 30 to 50, dunne less than 30. The podzol order needs no dikke A."
+  - item: extra
+    topic: "Minerale eerdlaag"
+    page: "89 pp. 65-68; 24 p. 28, table 2.6"
+    reading: "Three routes within the A: humusrijk or moerig rows over 15 cm or more; or at least matig humusarm rows with moist value below 3.5 and at least 1 below the first C, over 15 cm or more; or a dikke A not of moerig material. Brown: 10 cm or more starting within 25 cm with value plus chroma above 4.5 (hue 7.5YR or yellower) or above 4 (5YR or redder) and chroma above 1; black is the other eerdlaag. No letter stands for these colours."
+  - item: extra
+    topic: "Hydromorphic characteristics of earth and vague soils"
+    page: "89 p. 80; 24 p. 30"
+    reading: "(a) a Cr starting within 80 cm; (b) a niet-gerijpte ondergrond; (c) a moerige bovengrond; (d) a moerig layer starting within 80 cm; (e) sand with an A under 50 cm: no iron coatings in the first row under the A that records them; (f) zavel or klei with an A under 50 cm: rust starting within 50 cm in a matrix of chroma 2 or less (item 18: a g in a row without colour)."
+  - item: extra
+    topic: "Podzol B"
+    page: "89 pp. 72-76; 24 p. 29"
+    reading: "B rows with h or s (not t) below 20 cm, measured against the value of the first C: a humusrijk Bh of 3 cm or more with value 2 or less and chroma 1.5 or less; or value 3 below the C over any thickness, 2 over 5 cm, 1.5 over 20 cm, 1 over 30 cm; or a B and BC below 120 cm with value under 5.5 at the top. A podzol buried (b or a higher discontinuity) under more than 40 cm of other mineral material does not count. Banded B: a C/Bt row starting within 120 cm, or lamellae_cumulative_cm or bands_area_pct above 0."
+  - item: extra
+    topic: "Readings found on the book's example profiles"
+    page: "89 ch. 6, the 51 example profiles; 24 p. 25 (g)"
+    reading: "A row with a mineral texture class and no organic-matter class is mineral (a Dutch description names moerig material by its organic-matter class), and so is rock (R). Mottles recorded as present or absent (mottles_present) are rust mottles or their absence. A mineral or moerig A is ripe (an earthified layer); rock is ripe. A moerig surface layer thinner than 20 cm that is mineral after mixing to 20 cm (no moerige bovengrond) belongs to the dek over the peat (the venige klei zode of a weideveengrond). The podzol B is measured against the first C below it; with no C below, its colours cannot be compared and the letters decide (item 18). Rock is left out of the zandgrond share and of criterion (f) of hydromorphy."
+  - item: extra
+    topic: "Known difference from the book: the gooreerdgrond"
+    page: "89 pp. 146-147; 24 p. 28, table 2.6"
+    reading: "The gooreerdgrond printed on p. 147 has an Ap of 10YR 3/2, which meets the brown colours of table 2.6 (value plus chroma 5, above 4.5, chroma 2): the key makes it a bruine beekeerdgrond (4.2.2.1, 4h), not a gooreerdgrond (4.2.2.2). Hugo, 2026-12-09: the key's result is kept, with no exception; the difference from the printed label is recorded here and in the tests."
