@@ -367,11 +367,11 @@
     re = P(.srts_any(.srts_gt(.srts_num(x$h$soil_gas_ch4_co2_pct, x$n), 0))),
     sl = {
       am <- .srts_chr(x$h$anthropic_material, x$n)
-      P(if (all(is.na(am))) NA else any(grepl("spoil|mine|industr|techno", am, na.rm = TRUE)))
+      P(if (all(is.na(am))) NA else any(grepl("spoil|mine|industr|techno", am[!is.na(am)])))
     },
     mi = {
       lo <- .srts_chr(x$h$layer_origin, x$n)
-      P(if (all(is.na(lo))) NA else any(grepl("mix", lo, na.rm = TRUE)))
+      P(if (all(is.na(lo))) NA else any(grepl("mix", lo[!is.na(lo)])))
     },
     ct = {
       am <- .srts_anthro_rows(x)

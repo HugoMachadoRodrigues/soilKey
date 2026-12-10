@@ -80,7 +80,7 @@
     dig <- regmatches(s, regexpr("[0-9]+", s))
     r <- if (caps %in% c("AB")) "AB" else if (caps %in% c("AC", "CA")) "AC"
          else if (caps %in% c("BC")) "BC" else if (caps %in% c("BA")) "B"
-         else switch(substr(caps, 1L, 1L), O = "O", H = "H", A = "A", E = "E", B = "B",
+         else switch(EXPR = substr(caps, 1L, 1L), O = "O", H = "H", A = "A", E = "E", B = "B",
                      C = "C", G = "C", R = "R", W = "W", NA_character_)
     role[i] <- r
     label[i] <- paste0(if (!is.na(disc[i])) disc[i] else "",

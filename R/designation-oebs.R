@@ -141,7 +141,7 @@
   if ("q" %in% pre) flags <- c(flags, "spring_water")
   for (z in c("h", "n", "u")) if (car$master == "H" && z %in% pre) flags <- c(flags, paste0("peat_", z))
   for (z in c("i", "e", "c", "m", "l", "x")) if (car$master == "C" && z %in% pre) flags <- c(flags, paste0("rock_", z))
-  oc <- switch(car$master,
+  oc <- switch(EXPR = car$master,
     "L" = "L",
     "O" = if (grepl("^Oh", k)) "H" else if (grepl("^Ol", k)) "L" else "F",
     "H" = "T",
