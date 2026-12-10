@@ -143,8 +143,12 @@ test_that("v0.9.71: benchmark_redape runs end-to-end on a single fixture", {
                          auto_unbox = TRUE)
   peds <- load_redape_pedons(tmpdir, verbose = FALSE)
   res <- benchmark_redape(peds, level = "order", verbose = FALSE)
+  # v0.9.500 (Hugo, 2026-12-09): n_no_horizons counts the profiles skipped
+  # for having no horizons.
   expect_named(res, c("level", "accuracy", "n_compared", "n_total",
-                        "confusion", "per_class_recall", "predictions"))
+                        "n_no_horizons", "confusion", "per_class_recall",
+                        "predictions"))
+  expect_identical(res$n_no_horizons, 0L)
   expect_identical(res$level, "order")
   expect_equal(res$n_total, 1L)
   expect_true(res$n_compared <= 1L)  # 0 or 1 depending on classify result

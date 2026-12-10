@@ -3,8 +3,9 @@
 # a criterion needs a reading to be tested at all. Pages are those of the
 # 2022 edition. An entry ending "(Hugo, <date>)" is a decision of the owner,
 # in soilKey's words. The criteria are paraphrased; no text of the edition is
-# shipped. Started in 0.9.499 with the decisions of 2026-12-09; the earlier
-# WRB readings are written in the code and its documentation.
+# shipped. Started in 0.9.499 with the decisions of 2026-12-09; 0.9.500
+# adds the Technosols and the Technic qualifiers. The earlier WRB readings
+# are written in the code and its documentation.
 readings:
   - topic: "Ferralic horizon: weatherable minerals not recorded"
     page: "Ch 3.1.10, criterion 4, p. 44"
@@ -18,3 +19,24 @@ readings:
   - topic: "Argic horizon: not part of a natric horizon"
     page: "Ch 3.1.3, criterion 3.a, pp. 36-37"
     reading: "argic() takes out the layers of a natric horizon that passes. An undecided natric horizon leaves the argic layers as they are, so a profile without sodium data or structure keeps its argic horizon. The natric horizon itself, and the stand-ins of the other systems that read the WRB argic horizon as evidence of illuvial clay (KA5, RP, KiDPR, ZA, CST), read the argic test without criterion 3.a (item 2) (Hugo, 2026-12-09)."
+  - topic: "Artefacts, technic hard material and geomembranes not recorded"
+    page: "Ch 3.3.2 (Artefacts), p. 85; Ch 4, Technosols, p. 97; Ch 5, Technic, p. 148"
+    reading: "Artefacts are a field observation, and technic hard material and geomembranes 'also fulfil the diagnostic criteria of artefacts' (p. 85). A layer with no amount of artefacts recorded (artefacts_pct), no cover of technic hard material (technic_hardmaterial_pct) or no record of a geomembrane (geomembrane_present) is read as having none, for the Technosols key and the Technic qualifier alike, so a profile with nothing recorded is not a Technosol and not Technic rather than undecided. The layers so read are named in the notes of the result (Hugo's decision, 2026-12-09). Asphalt and concrete designations still count as technic hard material."
+  - topic: "Technosols, item 1.a"
+    page: "Ch 4, Technosols, p. 97"
+    reading: "1.a.i is the weighted average of artefacts_pct over the upper 100 cm or down to the top of the shallowest limiting layer (Ch 2.1, rule 8: continuous rock, technic hard material, petro- horizons and other cemented layers), whichever is shallower; a limiting layer at the surface leaves nothing to average and 1.a.i fails. 1.a.ii is any depth window at least 10 cm thick, starting at or above 50 cm and described throughout, whose weighted average of artefacts is 80 % or more, so a layer may be made of several horizons."
+  - topic: "Technosols, item 1.b"
+    page: "Ch 4, Technosols, p. 97"
+    reading: "A 'layer containing artefacts' is a horizon with artefacts_pct above 0 that is not buried. One of the sixteen horizons named excludes the Technosols when it passes in a run of layers starting at or above 100 cm that contains such a layer. A horizon that is undecided (NA) in layers that may contain artefacts within 100 cm leaves 1.b, and so the Technosols, undecided, with the missing columns listed; the key then goes on and the grade is capped (Hugo's decision, 2026-12-09). Buried means that every part of the designation carries the suffix b (Ab, 2Btb, Btb1, Btb/Eb; not Bt/Eb), as Ch 2.4 and the designation guidelines use it; a layer with no designation is not buried."
+  - topic: "Technosols, item 1.c"
+    page: "Ch 4, Technosols, p. 97"
+    reading: "'Not having a limiting layer, unless consisting of artefacts, starting <= 10 cm': a limiting layer that is technic hard material (a cover of 95 % or more, an asphalt or concrete designation, or a cemented layer of 95 % or more artefacts) is 'consisting of artefacts' and does not exclude the Technosols; any other limiting layer starting at or above 10 cm does (Hugo's decision, 2026-12-09)."
+  - topic: "Technosols, item 2"
+    page: "Ch 4, Technosols, p. 97; Ch 3.3.18, p. 93"
+    reading: "A geomembrane (geomembrane_present) or technic hard material starting at or above 100 cm passes on its own. Technic hard material is a cover of 95 % or more (technic_hardmaterial_pct), as the material 'is continuous or has free space covering < 5 % of its horizontal extension', or an asphalt or concrete designation. The 2014/2015 limit of 5 cm for technic hard material is that of the Ekranic qualifier, not of the key."
+  - topic: "Technic qualifier"
+    page: "Ch 5, Technic, p. 148"
+    reading: "The weighted average of artefacts_pct over the upper 100 cm or to the top of the shallowest limiting layer, whichever is shallower, must be 10 % or more; a limiting layer at the surface leaves nothing to average and the qualifier fails. The definition names neither geomembranes nor technic hard material, so neither is a path of its own (until 0.9.499 a geomembrane within 100 cm or technic hard material within 5 cm gave Technic): technic hard material is a limiting layer and ends the window, and a geomembrane counts only through the artefacts recorded in its layer (Hugo's decision, 2026-12-09). The subqualifiers below it on p. 148, Hypertechnic (20 %) and Prototechnic (5 %), have the same wording; qual_technic() takes the threshold as min_pct."
+  - topic: "Hypertechnic and Prototechnic"
+    page: "Ch 5, Technic, p. 148; Ch 2.3, p. 26; Ch 2.3.2, p. 29"
+    reading: "WRB 2022 defines both beneath Technic (codes jt and qt) and does not list them with the Reference Soil Groups, where Technic stands as Technic/Kalaic among the supplementary qualifiers. Hypertechnic fulfils every criterion of Technic, so it is an optional subqualifier (Ch 2.3, rule 1) and replaces Technic where it applies. Prototechnic deviates from Technic (5 % instead of 10 %), so it is a mandatory subqualifier (rule 3): it is named in the place of Technic, before Kalaic in the slash group, where Technic fails and Prototechnic applies; where Technic is undecided it is not tried. Both are placed in the supplementary qualifiers by the alphabetical position of Technic, as Ch 2.3 requires (Hugo's decision, 2026-12-09)."
