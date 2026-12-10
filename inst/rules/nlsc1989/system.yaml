@@ -1,0 +1,33 @@
+# Registry entry for this classification system (read by R/systems-registry.R).
+id: nlsc1989
+order: 18
+aliases: [nl_bodem, nl, netherlands, dutch]
+legacy: false
+default: false
+status: experimental
+namespace: nlsc
+classifier: classify_nlsc1989
+result_slot: nlsc1989
+top_level: orders
+levels: [orders, suborders, groups, subgroups]
+display:
+  en: "Dutch soil classification (De Bakker and Schelling 1989)"
+  pt: "Classificação de solos dos Países Baixos (De Bakker e Schelling 1989)"
+  native: "Systeem van bodemclassificatie voor Nederland"
+  result: "NL 1989"
+edition: "2nd edition (1989), with the key as used in WOt-technical report 273 (2024)"
+citation: >
+  De Bakker, H. and Schelling, J. (1989). Systeem van bodemclassificatie
+  voor Nederland. De hogere niveaus. 2nd edition, revised by D.J. Brus and
+  C. van Wallenburg. Pudoc, Wageningen. With the key as used in Assinck,
+  F.B.T., Brouwer, F., De Groot, W.J.M. and Harkema, T.T.L. (2024). Handboek
+  voor veldbodemkundig onderzoek. WOt-technical report 273, Wageningen
+  Environmental Research. https://doi.org/10.18174/683470
+citation_short: "De Bakker and Schelling 1989, 2nd ed., with the key as used in WOt-technical report 273 (2024)"
+version: "De Bakker and Schelling (1989), 2nd ed., chapter 6 (key steps 1-63); changes of the 2024 field handbook accepted or rejected item by item (readings.yaml)"
+implementation_status: "soilKey v0.9.504 -- the 5 orders, 13 suborders, 23 groups and 59 subgroups of the key of chapter 6 (58 of 1989 and the beekvaaggronden of 2024, item 4), with the point code of each subgroup (e.g. 5p); the krijteerdgronden of 2024 are not keyed (item 3); the map-legend codes of the 1:50 000 map and the WRB table of 2024 are a correspondence table (nlsc1989_correspondence()), never a key"
+source: |
+  De Bakker, H. and Schelling, J. (1989). Systeem van bodemclassificatie
+  voor Nederland, 2nd ed., chapter 4 (differentiating characteristics) and
+  chapter 6 (the key, steps 1-63); WOt-technical report 273 (2024), chapter 2
+  (table 2.11, the key; table 2.12, WRB) and section 4.3 (map legend).

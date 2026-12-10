@@ -1,4 +1,4 @@
-# soilKey -- recognised horizon attribute names (v0.9.495)
+# soilKey -- recognised horizon attribute names (v0.9.498)
 
 This is the authoritative list of the analytical and morphological attribute
 names that soilKey reads from a horizon table (CSV upload in soilKey Pro, or a
@@ -570,6 +570,17 @@ and do not warn.
 | `weatherable_minerals_visible_pct` | % | numeric | Weatherable primary minerals visible in the horizon, to the naked eye or with a 10x lens, as the description estimates them (% of the volume). The SiBCS cambissolicos of the Argissolos and Luvissolos ask 4 % or more in the B (exclusive BC), the Latossolos cambissolicos less than the limits of the B incipiente (pp. 126, 204-212, 215; audit D11, reading R23 a). A field observation: not recorded, absent. Not the weatherable minerals of the 20-200 um fraction (weatherable_minerals_pct). | - |
 | `rock_fragments_described_pct` | % | numeric | Fragments of rock the description records in the horizon (% of the volume). The SiBCS cambissolicos ask 5 % or more in the B (exclusive BC) of the Argissolos and Luvissolos, any amount below the limits of the B incipiente in the Latossolos (pp. 126, 204-212, 215; audit D11, reading R23 a). The gravel fraction of the laboratory (coarse_fragments_pct) may be of any material and is not read as rock fragments. A field observation: not recorded, absent. | - |
 
+## Dutch system (De Bakker and Schelling 1989)
+
+| Attribute | Unit | Type | Description | Accepted aliases |
+|-----------|------|------|-------------|------------------|
+| `organic_matter_class_nl` | - | character | The organic-matter class of the Dutch field description (89 pp. 58-59, fig. 16; 24 pp. 15-16, fig. 2.1): the moerig classes veen, zandig veen, kleiig veen, venig zand, venige klei (or moerig) and the mineral classes humusrijk, zeer humeus, matig humeus, humeus, matig humusarm, zeer humusarm, uiterst humusarm, humusarm. A recorded class prevails over loi_pct and oc_pct (nl_bodem item 14); kleiig veen and venige klei are kleiig, zandig veen and venig zand kleiarm (item 7). | - |
+| `texture_class_nl` | - | character | The texture class of the Dutch field description (89 pp. 51-56, figs 14-15; 24 pp. 16-18, figs 2.3-2.4): sand classes by leem (< 50 um) and lutum, zavel and klei by lutum, leem by silt. Read only where clay_pct and silt_pct (or sand_pct) are not recorded; zand is less than 8 % lutum and less than 50 % leem. | - |
+| `ripening_class_nl` | - | character | The field ripening class (rijpingsklasse) of the Dutch description, by consistence (89 pp. 80-81, table 7; 24 p. 30, table 2.9): geheel ongerijpt, bijna ongerijpt, half gerijpt, bijna gerijpt, gerijpt (ongerijpt spans the first two). Decides the initial soils, slik versus gors and the niet-gerijpte ondergrond; not recorded, sand is ripe and the letters stand in with evidence grade C (item 15). | - |
+| `iron_coatings_nl` | - | logical | Iron coatings on the sand grains (TRUE) or none (FALSE), 89 pp. 79-80, 24 p. 166. Not recorded, the y (present) and e (absent) of the notation stand in; u or no letter is undecided (item 17). Decides the hydropodzols and criterion (e) of the hydromorphic earth and vague soils. | - |
+| `podzol_b_humus_nl` | - | character | The humus form of the podzol B (89 pp. 74-75): amorphous (humuspodzol-B) or moder (moderpodzol-B, with iron coatings). Not recorded, a humusrijk Bh is a humus podzol B and a podzol B with no h a moder podzol B, with evidence grade C (item 19). | - |
+| `disturbed_layer` | - | logical | The horizon is a disturbed (vergraven) layer: dug, deep-ploughed or mixed by man (89 pp. 67, 79; 24 pp. 28, 30; plaggen are not vergraven). A disturbed layer starting within 40 cm, continuing below 40 cm and thicker than 20 cm makes the Dutch A thin. A field observation: not recorded, not disturbed (item 20). | - |
+
 # Site properties
 
 The named elements of `PedonRecord$site` that soilKey recognises. Give them in
@@ -824,5 +835,5 @@ the last section are stored by the loaders and reports and read by no key.
 
 ---
 
-_Generated from `inst/schemas/horizon-attributes.yaml`, `inst/schemas/site-attributes.yaml`, `horizon_column_spec()` and `.horizon_name_aliases()` in soilKey v0.9.495._
+_Generated from `inst/schemas/horizon-attributes.yaml`, `inst/schemas/site-attributes.yaml`, `horizon_column_spec()` and `.horizon_name_aliases()` in soilKey v0.9.498._
 
