@@ -707,6 +707,17 @@ attributes:
     unit: "-"
     description: "Edition of the South African class in reference_za_form, reference_za_family and reference_za_raw: 1977 (the binomial system), 1991 (the taxonomic system soilKey keys, za1991) or 2018 (the natural and anthropogenic system)."
     allowed: ["1977", "1991", "2018"]
+  - name: reference_sk_mksp
+    section: "Reference classes & provenance (stored, read by no key)"
+    type: "character"
+    unit: "-"
+    description: "Slovak soil name (MKSP) the source gives the profile, read by translate_sk_mksp_label() when given a pedon. For label reading and benchmarks only; never used to classify."
+  - name: reference_sk_mksp_edition
+    section: "Reference classes & provenance (stored, read by no key)"
+    type: "character"
+    unit: "-"
+    description: "Edition of the Slovak name in reference_sk_mksp, read by translate_sk_mksp_label() when no edition is given: '2014' (the default when not set), '2000' or 'unknown' (read as 2014, then as 2000, and flagged edition_not_given)."
+    allowed: ["2014", "2000", "unknown"]
   - name: nsdr_identifier
     section: "Reference classes & provenance (stored, read by no key)"
     type: "character"
