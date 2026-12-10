@@ -19,7 +19,8 @@ classify_ro_srts2012(
 \item{on_missing}{What to do when a test lacks data: \code{"warn"},
 \code{"silent"} or \code{"error"}.}
 
-\item{gapfill}{Passed to \code{\link{classify_hierarchical}}.}
+\item{gapfill}{Opt-in within-pedon gap-fill, as in
+\code{\link{classify_usda}}.}
 }
 \value{
 A \code{\link{ClassificationResult}}: the class and type in

@@ -568,7 +568,8 @@ vertosol_srts <- function(pedon) {
 #' @param rules Optional rule set (default \code{load_rules("ro_srts2012")}).
 #' @param on_missing What to do when a test lacks data: \code{"warn"},
 #'   \code{"silent"} or \code{"error"}.
-#' @param gapfill Passed to \code{\link{classify_hierarchical}}.
+#' @param gapfill Opt-in within-pedon gap-fill, as in
+#'        \code{\link{classify_usda}}.
 #' @return A \code{\link{ClassificationResult}}: the class and type in
 #'   \code{levels}, then one row per qualifier of the subtype; \code{name}
 #'   is the Romanian name (type and qualifiers); \code{qualifiers} holds the
