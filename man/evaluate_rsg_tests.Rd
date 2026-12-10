@@ -17,5 +17,9 @@ A list summarising the test outcome.
 \description{
 Given a parsed \code{tests} block from a YAML key entry, evaluates
 the appropriate combinator and returns a list with \code{passed},
-\code{evidence}, \code{missing}, and (optionally) \code{notes}.
+\code{evidence}, \code{missing}, and (optionally) \code{notes}. A block
+names one combinator (\code{all_of}, \code{any_of}, \code{none_of},
+\code{default} or \code{not_implemented_v01}), and each entry of its list
+names one test; a block or an entry that names more than one is an error
+(since v0.9.499).
 }

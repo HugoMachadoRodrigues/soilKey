@@ -32,14 +32,25 @@
 }
 
 # Blocks that name more than one of all_of / any_of / none_of / default /
-# not_implemented_v01. The engine reads only one of them (any_of first), so
-# such a block silently ignores part of what it says; the validator reports it.
+# not_implemented_v01. Up to 0.9.498 the engine read only one of them (any_of
+# first), so such a block silently ignored part of what it says; since
+# 0.9.499 (item 10) it stops with an error, and the validator reports it.
+# Since 0.9.499 also an entry of a combinator list that names more than one
+# test (`- {a: {}, b: {}}`), which the engine likewise refuses.
 .collect_mixed_blocks <- function(x, path = "", acc = character(0)) {
   if (!is.list(x)) return(acc)
   kinds <- intersect(names(x), c(.RULE_COMBINATORS, "default",
                                  "not_implemented_v01"))
   if (length(kinds) > 1L) {
     acc <- c(acc, sprintf("%s (%s)", path, paste(kinds, collapse = " + ")))
+  }
+  for (cmb in intersect(names(x), .RULE_COMBINATORS)) {
+    b <- x[[cmb]]
+    if (!is.list(b) || !is.null(names(b))) next
+    for (j in seq_along(b)) {
+      if (is.list(b[[j]]) && length(names(b[[j]])) > 1L)
+        acc <- c(acc, sprintf("%s/%s/%d (%s)", path, cmb, j, paste(names(b[[j]]), collapse = " + ")))
+    }
   }
   nms <- names(x) %||% rep("", length(x))
   for (i in seq_along(x)) {
