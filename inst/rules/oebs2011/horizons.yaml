@@ -1,0 +1,60 @@
+# v0.9.503 (Hugo, 2026-12-09, at_oebs item 14): the horizon notation of the
+# Austrian soil classification (Heft 79, pp. 15-20; Heft 67, pp. 14-22). It is
+# read only where site$designation_system declares it (R/designation-oebs.R):
+# P, S, T, H, M, E and Y mean other things than in the German KA5, so a
+# profile is never read as OeBS by its country or by the shape of its
+# symbols. Names are as printed; the meanings are paraphrased.
+edition: "Oesterreichische Bodensystematik 2000, revidierte Fassung 2011 (Heft 79, pp. 15-20)"
+
+# The master horizons (79 pp. 15-16).
+masters:
+  - {code: "L", group: organic, name_en: "litter, fine substance up to 10 %"}
+  - {code: "F", group: organic, name_en: "fermentation layer, fine substance 10 to 70 %"}
+  - {code: "H", group: organic, name_en: "humified layer, fine substance over 70 %"}
+  - {code: "M", group: organic, name_en: "dense root mat, not separable into L, F, H"}
+  - {code: "T", group: organic, name_en: "peat"}
+  - {code: "A", group: mineral, name_en: "mineral topsoil with organic accumulation"}
+  - {code: "B", group: mineral, name_en: "subsoil coloured by iron oxides (weathering or enrichment)"}
+  - {code: "C", group: mineral, name_en: "parent material"}
+  - {code: "E", group: mineral, name_en: "eluvial horizon"}
+  - {code: "G", group: mineral, name_en: "groundwater horizon"}
+  - {code: "P", group: mineral, name_en: "perched-water zone (Stauzone)"}
+  - {code: "S", group: mineral, name_en: "dense water-retaining layer (Staukoerper)"}
+  - {code: "Y", group: mineral, name_en: "artificially placed natural or technogenic material"}
+
+# The suffixes (79 p. 18 and Tab. 3, p. 19): the free ones go with any master,
+# the bound ones with the masters listed. Several letters are one suffix (gd,
+# gg); two suffixes are written with a comma, the first dominant (Go,r), and
+# also run together (Aegd, 79 p. 54; Al,gd).
+free_suffixes: [beg, ca, cs, ew, g, gd, gg, m, rel, rig, sa, "y"]
+bound_suffixes:
+  a:   [B, C, G, P, S, "Y"]
+  b:   [A, C, G, P, S, "Y"]
+  e:   [A, "Y"]
+  eg:  [A, P, "Y"]
+  erd: [T]
+  h:   [B]
+  hb:  [A]
+  he:  [A]
+  hi:  [A]
+  i:   [A]
+  p:   [A]
+  l:   [A, B]
+  my:  [F, H, M]
+  "n": [C, L, M, "Y"]
+  nat: ["Y"]
+  o:   [G, "Y"]
+  r:   [G, "Y"]
+  s:   [B]
+  t:   [B]
+  u:   [B, C]
+  tec: [A, B, C, G, P, S, T, "Y"]
+  v:   [B, C, L, M, T, "Y"]
+  w:   [F, L, M, T]
+  wf:  [A, F, H, L]
+  zm:  [F, H, M]
+  zo:  [F, H, M]
+
+# Two capitals are a transitional horizon in profile order (AB, BC, AG, GP,
+# BG; 79 p. 20); a digit after the capital subdivides it (A1p, T1, T2).
+transitional: true

@@ -1,0 +1,257 @@
+# The subtypes (podtypy) of the 30 types, in the order of the key's lists
+# (pp. 55-70), with their rank kind (p. 11): priority (marked * in the key;
+# its name replaces the type name), equivalent (one of a set that replaces
+# 'typowe'), typical, or supplementary. 183 subtypes. The tests are in
+# R/sgp6-subtypes.R; the naming rules (pp. 15-16) and the exclusive pairs
+# (item 4) are below.
+
+subtypes:
+  "OM":
+    - {code: "nm", id: "nm", name: "gleby namurszowe", kind: priority}
+    - {code: "fi", id: "fi", name: "fibrowe", kind: equivalent}
+    - {code: "he", id: "he", name: "hemowe", kind: equivalent}
+    - {code: "sa", id: "sa", name: "saprowe", kind: equivalent}
+    - {code: "gy", id: "gy", name: "gytiowe", kind: supplementary}
+    - {code: "mł", id: "ml", name: "mułowe", kind: supplementary}
+    - {code: "p", id: "p", name: "płytkie", kind: supplementary}
+  "OT":
+    - {code: "nt", id: "nt", name: "gleby natorfowe", kind: priority}
+    - {code: "fi", id: "fi", name: "fibrowe", kind: equivalent}
+    - {code: "he", id: "he", name: "hemowe", kind: equivalent}
+    - {code: "sa", id: "sa", name: "saprowe", kind: equivalent}
+    - {code: "mu", id: "mu", name: "murszowe", kind: supplementary}
+    - {code: "gy", id: "gy", name: "gytiowe", kind: supplementary}
+    - {code: "mł", id: "ml", name: "mułowe", kind: supplementary}
+  "OJ":
+    - {code: "gy", id: "gy", name: "gleby gytiowe", kind: priority}
+    - {code: "mł", id: "ml", name: "gleby mułowe", kind: priority}
+    - {code: "pw", id: "pw", name: "podwodne", kind: supplementary}
+    - {code: "to", id: "to", name: "torfowe", kind: supplementary}
+    - {code: "mu", id: "mu", name: "murszowe", kind: supplementary}
+  "OE":
+    - {code: "sk", id: "sk", name: "skaliste", kind: supplementary}
+    - {code: "rm", id: "rm", name: "rumoszowe", kind: supplementary}
+    - {code: "re", id: "re", name: "rędzinowe", kind: supplementary}
+    - {code: "t", id: "t", name: "typowe", kind: typical}
+  "AK":
+    - {code: "ho", id: "ho", name: "hortisole", kind: priority}
+    - {code: "an", id: "an", name: "antrosole", kind: priority}
+    - {code: "rg", id: "rg", name: "rigosole", kind: priority}
+    - {code: "gg", id: "gg", name: "gruntowo-glejowe", kind: supplementary}
+  "AX":
+    - {code: "ek", id: "ek", name: "ekranosole", kind: priority}
+    - {code: "ur", id: "ur", name: "urbisole", kind: priority}
+    - {code: "in", id: "in", name: "industriosole", kind: priority}
+    - {code: "ed", id: "ed", name: "edifisole", kind: priority}
+    - {code: "ko", id: "ko", name: "konstruktosole", kind: priority}
+    - {code: "ag", id: "ag", name: "aggerosole", kind: priority}
+    - {code: "tu", id: "tu", name: "turbisole", kind: priority}
+    - {code: "h", id: "h", name: "próchniczne", kind: supplementary}
+    - {code: "gg", id: "gg", name: "gruntowo-glejowe", kind: supplementary}
+    - {code: "og", id: "og", name: "opadowo-glejowe", kind: supplementary}
+  "WW":
+    - {code: "cz", id: "cz", name: "czarnoziemne", kind: supplementary}
+    - {code: "gg", id: "gg", name: "gruntowo-glejowe", kind: supplementary}
+    - {code: "t", id: "t", name: "typowe", kind: typical}
+  "CU":
+    - {code: "ms", id: "ms", name: "gleby murszaste", kind: priority}
+    - {code: "rd", id: "rd", name: "rdzawe", kind: supplementary}
+    - {code: "bc", id: "bc", name: "bielicowe", kind: supplementary}
+    - {code: "ru", id: "ru", name: "rudawcowe", kind: supplementary}
+    - {code: "pm", id: "pm", name: "podmokłe", kind: supplementary}
+    - {code: "t", id: "t", name: "typowe", kind: typical}
+  "CF":
+    - {code: "br", id: "br", name: "zbrunatniałe", kind: supplementary}
+    - {code: "rd", id: "rd", name: "rdzawe", kind: supplementary}
+    - {code: "gg", id: "gg", name: "gruntowo-glejowe", kind: supplementary}
+    - {code: "og", id: "og", name: "opadowo-glejowe", kind: supplementary}
+    - {code: "t", id: "t", name: "typowe", kind: typical}
+  "CR":
+    - {code: "li", id: "li", name: "pojeziorne", kind: supplementary}
+    - {code: "br", id: "br", name: "zbrunatniałe", kind: supplementary}
+    - {code: "t", id: "t", name: "typowe", kind: typical}
+  "CL":
+    - {code: "nt", id: "nt", name: "natorfowe", kind: supplementary}
+    - {code: "gg", id: "gg", name: "gruntowo-glejowe", kind: supplementary}
+    - {code: "og", id: "og", name: "opadowo-glejowe", kind: supplementary}
+    - {code: "t", id: "t", name: "typowe", kind: typical}
+  "CD":
+    - {code: "mt", id: "mt", name: "murszowate", kind: supplementary}
+    - {code: "wy", id: "wy", name: "wyługowane", kind: supplementary}
+    - {code: "pm", id: "pm", name: "podmokłe", kind: supplementary}
+    - {code: "il", id: "il", name: "iluwialne", kind: supplementary}
+    - {code: "br", id: "br", name: "zbrunatniałe", kind: supplementary}
+    - {code: "v", id: "v", name: "wertikowe", kind: supplementary}
+    - {code: "ck", id: "ck", name: "kalcikowe", kind: supplementary}
+    - {code: "t", id: "t", name: "typowe", kind: typical}
+  "CC":
+    - {code: "wy", id: "wy", name: "wyługowane", kind: supplementary}
+    - {code: "il", id: "il", name: "iluwialne", kind: supplementary}
+    - {code: "br", id: "br", name: "zbrunatniałe", kind: supplementary}
+    - {code: "og", id: "og", name: "opadowo-glejowe", kind: supplementary}
+    - {code: "t", id: "t", name: "typowe", kind: typical}
+  "CS":
+    - {code: "um", id: "um", name: "umbrisole", kind: priority}
+    - {code: "br", id: "br", name: "zbrunatniałe", kind: supplementary}
+    - {code: "il", id: "il", name: "iluwialne", kind: supplementary}
+    - {code: "bc", id: "bc", name: "bielicowe", kind: supplementary}
+    - {code: "gg", id: "gg", name: "gruntowo-glejowe", kind: supplementary}
+    - {code: "og", id: "og", name: "opadowo-glejowe", kind: supplementary}
+    - {code: "t", id: "t", name: "typowe", kind: typical}
+  "PP":
+    - {code: "er", id: "er", name: "zerodowane", kind: supplementary}
+    - {code: "dw", id: "dw", name: "dwudzielne", kind: supplementary}
+    - {code: "ll", id: "ll", name: "lamellowe", kind: supplementary}
+    - {code: "h", id: "h", name: "próchniczne", kind: supplementary}
+    - {code: "br", id: "br", name: "zbrunatniałe", kind: supplementary}
+    - {code: "rd", id: "rd", name: "rdzawe", kind: supplementary}
+    - {code: "b", id: "b", name: "zbielicowane", kind: supplementary}
+    - {code: "v", id: "v", name: "wertikowe", kind: supplementary}
+    - {code: "pm", id: "pm", name: "podmokłe", kind: supplementary}
+    - {code: "gg", id: "gg", name: "gruntowo-glejowe", kind: supplementary}
+    - {code: "og", id: "og", name: "opadowo-glejowe", kind: supplementary}
+    - {code: "zc", id: "zc", name: "zaciekowe", kind: supplementary}
+    - {code: "t", id: "t", name: "typowe", kind: typical}
+  "LA":
+    - {code: "bi", id: "bi", name: "bielice", kind: priority}
+    - {code: "gbi", id: "gbi", name: "glejobielice", kind: priority}
+    - {code: "gb", id: "gb", name: "gleby glejobielicowe", kind: priority}
+    - {code: "sbi", id: "sbi", name: "stagnobielice", kind: priority}
+    - {code: "sb", id: "sb", name: "gleby stagnobielicowe", kind: priority}
+    - {code: "to", id: "to", name: "torfowe", kind: supplementary}
+    - {code: "mu", id: "mu", name: "murszowe", kind: supplementary}
+    - {code: "mt", id: "mt", name: "murszowate", kind: supplementary}
+    - {code: "tf", id: "tf", name: "torfiaste", kind: supplementary}
+    - {code: "or", id: "or", name: "orsztynowe", kind: supplementary}
+    - {code: "sy", id: "sy", name: "gleby skrytobielicowe", kind: priority}
+    - {code: "rm", id: "rm", name: "rumoszowe", kind: supplementary}
+    - {code: "t", id: "t", name: "typowe", kind: typical}
+  "GG":
+    - {code: "pw", id: "pw", name: "podwodne", kind: supplementary}
+    - {code: "to", id: "to", name: "torfowe", kind: supplementary}
+    - {code: "gy", id: "gy", name: "gytiowe", kind: supplementary}
+    - {code: "mł", id: "ml", name: "mułowe", kind: supplementary}
+    - {code: "mu", id: "mu", name: "murszowe", kind: supplementary}
+    - {code: "mt", id: "mt", name: "murszowate", kind: supplementary}
+    - {code: "tf", id: "tf", name: "torfiaste", kind: supplementary}
+    - {code: "h", id: "h", name: "próchniczne", kind: supplementary}
+    - {code: "b", id: "b", name: "zbielicowane", kind: supplementary}
+    - {code: "ru", id: "ru", name: "rudawcowe", kind: supplementary}
+    - {code: "t", id: "t", name: "typowe", kind: typical}
+  "GO":
+    - {code: "eg", id: "eg", name: "gleby epiglejowe", kind: priority}
+    - {code: "am", id: "am", name: "gleby amfiglejowe", kind: priority}
+    - {code: "mu", id: "mu", name: "murszowe", kind: supplementary}
+    - {code: "tf", id: "tf", name: "torfiaste", kind: supplementary}
+    - {code: "b", id: "b", name: "zbielicowane", kind: supplementary}
+    - {code: "t", id: "t", name: "typowe", kind: typical}
+  "BH":
+    - {code: "h", id: "h", name: "próchniczne", kind: supplementary}
+    - {code: "gg", id: "gg", name: "gruntowo-glejowe", kind: supplementary}
+    - {code: "t", id: "t", name: "typowe", kind: typical}
+  "BF":
+    - {code: "rd", id: "rd", name: "mady rdzawe", kind: priority}
+    - {code: "h", id: "h", name: "próchniczne", kind: supplementary}
+    - {code: "gg", id: "gg", name: "gruntowo-glejowe", kind: supplementary}
+    - {code: "og", id: "og", name: "opadowo-glejowe", kind: supplementary}
+    - {code: "t", id: "t", name: "typowe", kind: typical}
+  "BR":
+    - {code: "pa", id: "pa", name: "pararędziny brunatne", kind: priority}
+    - {code: "rm", id: "rm", name: "rumoszowe", kind: supplementary}
+    - {code: "h", id: "h", name: "próchniczne", kind: supplementary}
+    - {code: "t", id: "t", name: "typowe", kind: typical}
+  "BB":
+    - {code: "w", id: "w", name: "właściwe", kind: equivalent}
+    - {code: "wy", id: "wy", name: "wyługowane", kind: equivalent}
+    - {code: "b", id: "b", name: "zbielicowane", kind: equivalent}
+    - {code: "kw", id: "kw", name: "kwaśne", kind: equivalent}
+    - {code: "h", id: "h", name: "próchniczne", kind: supplementary}
+    - {code: "gg", id: "gg", name: "gruntowo-glejowe", kind: supplementary}
+    - {code: "og", id: "og", name: "opadowo-glejowe", kind: supplementary}
+    - {code: "rm", id: "rm", name: "rumoszowe", kind: supplementary}
+  "BV":
+    - {code: "rb", id: "rb", name: "gleby rdzawo-brunatne", kind: priority}
+    - {code: "b", id: "b", name: "zbielicowane", kind: supplementary}
+    - {code: "h", id: "h", name: "próchniczne", kind: supplementary}
+    - {code: "gg", id: "gg", name: "gruntowo-glejowe", kind: supplementary}
+    - {code: "t", id: "t", name: "typowe", kind: typical}
+  "SI":
+    - {code: "sk", id: "sk", name: "litosole", kind: priority}
+    - {code: "rs", id: "rs", name: "rędziny inicjalne skaliste", kind: priority}
+    - {code: "rr", id: "rr", name: "rędziny inicjalne rumoszowe", kind: priority}
+    - {code: "md", id: "md", name: "mady inicjalne", kind: priority}
+    - {code: "rm", id: "rm", name: "rumoszowe", kind: supplementary}
+    - {code: "lu", id: "lu", name: "luźne", kind: supplementary}
+  "SF":
+    - {code: "h", id: "h", name: "próchniczne", kind: supplementary}
+    - {code: "gg", id: "gg", name: "gruntowo-glejowe", kind: supplementary}
+    - {code: "og", id: "og", name: "opadowo-glejowe", kind: supplementary}
+    - {code: "t", id: "t", name: "typowe", kind: typical}
+  "SR":
+    - {code: "pa", id: "pa", name: "pararędziny właściwe", kind: priority}
+    - {code: "rm", id: "rm", name: "rumoszowe", kind: supplementary}
+    - {code: "li", id: "li", name: "pojeziorne", kind: supplementary}
+    - {code: "h", id: "h", name: "próchniczne", kind: supplementary}
+    - {code: "bt", id: "bt", name: "butwinowe", kind: supplementary}
+    - {code: "t", id: "t", name: "typowe", kind: typical}
+  "SQ":
+    - {code: "h", id: "h", name: "próchniczne", kind: supplementary}
+    - {code: "br", id: "br", name: "zbrunatniałe", kind: supplementary}
+    - {code: "b", id: "b", name: "zbielicowane", kind: supplementary}
+    - {code: "bt", id: "bt", name: "butwinowe", kind: supplementary}
+    - {code: "t", id: "t", name: "typowe", kind: typical}
+  "SL":
+    - {code: "h", id: "h", name: "próchniczne", kind: supplementary}
+    - {code: "nt", id: "nt", name: "natorfowe", kind: supplementary}
+    - {code: "gg", id: "gg", name: "gruntowo-glejowe", kind: supplementary}
+    - {code: "og", id: "og", name: "opadowo-glejowe", kind: supplementary}
+    - {code: "t", id: "t", name: "typowe", kind: typical}
+  "SN":
+    - {code: "mt", id: "mt", name: "murszowate", kind: supplementary}
+    - {code: "h", id: "h", name: "próchniczne", kind: supplementary}
+    - {code: "rd", id: "rd", name: "rdzawe", kind: supplementary}
+    - {code: "b", id: "b", name: "zbielicowane", kind: supplementary}
+    - {code: "gg", id: "gg", name: "gruntowo-glejowe", kind: supplementary}
+    - {code: "t", id: "t", name: "typowe", kind: typical}
+  "SY":
+    - {code: "rm", id: "rm", name: "rumoszowe", kind: supplementary}
+    - {code: "h", id: "h", name: "próchniczne", kind: supplementary}
+    - {code: "br", id: "br", name: "zbrunatniałe", kind: supplementary}
+    - {code: "b", id: "b", name: "zbielicowane", kind: supplementary}
+    - {code: "t", id: "t", name: "typowe", kind: typical}
+
+# v0.9.502 (Hugo, 2026-12-09, pl_sgp6 item 4): the subtypes that cannot be
+# combined, read from their definitions (prepared for Hugo's approval). When
+# both hold, the one later in the type's list is dropped (p. 16). 'all' applies
+# to every type that lists both.
+exclusive:
+  all:
+    - ["fi", "he"]
+    - ["fi", "sa"]
+    - ["he", "sa"]
+    - ["sk", "rm"]          # rock under the organic material, or coarse material (OE)
+    - ["to", "ml"]          # histik > 50 % peat or > 50 % muck (GG)
+    - ["to", "mt"]
+    - ["to", "tf"]
+    - ["mu", "mt"]
+    - ["mu", "tf"]
+    - ["ml", "mt"]
+    - ["ml", "tf"]
+    - ["mt", "tf"]
+    - ["w", "wy"]
+    - ["w", "b"]
+    - ["w", "kw"]
+    - ["wy", "b"]
+    - ["wy", "kw"]
+    - ["b", "kw"]           # item 5: b contains kw, so only zbielicowane is named
+    - ["pa", "li"]
+    - ["dw", "ll"]          # dw asks for an argik not made of lamellae
+    - ["er", "br"]          # er: the argik directly under the plough or humus layer
+    - ["er", "rd"]
+    - ["er", "b"]
+    - ["pm", "gg"]          # pm contains the gley of gg within 50 cm
+    - ["wy", "ck"]          # no carbonates to 100 cm, or a kalcik within 100 cm
+    - ["lu", "sk"]
+    - ["lu", "rs"]
+    - ["lu", "rr"]
+    - ["lu", "rm"]

@@ -92,7 +92,10 @@ test_that("the benchmark compares the order and counts decided pedons", {
   expect_identical(b$n, 2L)
   expect_identical(b$results$predicted, c("CH", "RE"))
   expect_equal(b$accuracy, 50); expect_equal(b$accuracy_edition, 100)
-  expect_identical(b$decided, 2L)
+  # v0.9.505 (Hugo, 2026-12-09, item 18, "and/or"): the Chromosol's B has Na
+  # below 0.3 (and its ESP is not computed), so the Sodosols are undecided
+  # before it; only the Arenosol is decided
+  expect_identical(b$decided, 1L)
   expect_identical(as.integer(b$confusion["CH", "CH"]), 1L)
 })
 

@@ -1294,6 +1294,9 @@ benchmark_nsd <- function(pedons, level = c("order", "group", "subgroup"), cores
   }
   has <- vapply(pedons, function(p) !is.na(p$site[[ref_field]] %||% NA), NA)
   pedons <- pedons[has]
+  # v0.9.500 (Hugo, 2026-12-09): profiles without horizons are skipped and
+  # counted in n_no_horizons (R/benchmark-no-horizons.R).
+  nh <- .benchmark_drop_no_horizons(pedons); pedons <- nh$pedons
   if (!length(pedons)) stop("benchmark_nsd(): no pedon has a reference class at this level.", call. = FALSE)
   cores <- if (.Platform$OS.type == "windows" || !requireNamespace("parallel", quietly = TRUE)) 1L
            else max(1L, as.integer(cores))
@@ -1309,10 +1312,13 @@ benchmark_nsd <- function(pedons, level = c("order", "group", "subgroup"), cores
                           recall = as.numeric(recall), stringsAsFactors = FALSE)
   out <- list(level = level, accuracy = mean(pred$agree),
               accuracy_decided = if (any(d)) mean(pred$agree[d]) else NA_real_,
-              n_compared = nrow(pred), n_decided = sum(d), confusion = conf,
+              n_compared = nrow(pred), n_decided = sum(d),
+              n_no_horizons = nh$n_no_horizons, confusion = conf,
               per_class_recall = per_class, predictions = pred)
   if (isTRUE(verbose))
     cat(sprintf("[nsd] %s: %.1f%% agreement on %d profiles (%.1f%% on the %d decided)\n",
                 level, 100 * out$accuracy, out$n_compared, 100 * out$accuracy_decided, out$n_decided))
+  if (isTRUE(verbose) && nh$n_no_horizons)
+    cat(.benchmark_no_horizons_note("nsd", nh$n_no_horizons), "\n")
   out
 }

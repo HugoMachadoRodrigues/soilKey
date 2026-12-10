@@ -203,10 +203,12 @@ utm_crs_for_point <- function(lon, lat) {
 #' to soilKey's two-letter RSG codes (the codes used in
 #' \code{inst/rules/wrb2022/key.yaml}). The layer has 30 classes, coded
 #' 0 to 29 in alphabetical order of their WRB 2006 names, as its own
-#' category table gives them. Albeluvisols, a group of WRB 2006, are read
-#' as Retisols, the name WRB 2014 gave them. WRB 2022 groups that the
-#' layer does not map (Anthrosols, Technosols, Retisols under that name)
-#' have no code.
+#' category table gives them. Since v0.9.501 each WRB 2006 group is read
+#' as the default WRB 2022 target of the correspondence table
+#' (\code{\link{translate_wrb_label}}): Albeluvisols as Retisols (they may
+#' also be Stagnosols, Planosols, Umbrisols or Gleysols), every other group
+#' as itself. WRB 2022 groups that the layer does not map (Anthrosols,
+#' Technosols, Retisols under that name) have no code.
 #'
 #' \code{\link{spatial_prior_soilgrids}} reads the names in a raster's
 #' category table when it has one, and uses this table only for a raster
@@ -217,9 +219,12 @@ utm_crs_for_point <- function(lon, lat) {
 #'         (\code{"0"} to \code{"29"}), values the RSG codes.
 #' @export
 soilgrids_wrb_lut <- function() {
-  c(
+  # v0.9.501 (Hugo, 2026-12-09, corr follow-up 4): the WRB 2006 codes of the
+  # layer go through the default targets of the 2006 correspondence table
+  # (AB -> RT) instead of a hard-coded RT.
+  lut <- c(
     "0"  = "AC",  # Acrisols
-    "1"  = "RT",  # Albeluvisols (WRB 2006) -> Retisols
+    "1"  = "AB",  # Albeluvisols (WRB 2006); default 2022 target Retisols
     "2"  = "AL",  # Alisols
     "3"  = "AN",  # Andosols
     "4"  = "AR",  # Arenosols
@@ -249,13 +254,16 @@ soilgrids_wrb_lut <- function() {
     "28" = "UM",  # Umbrisols
     "29" = "VR"   # Vertisols
   )
+  out <- .wrbc_default_target(lut, "2006")
+  stats::setNames(ifelse(is.na(out), lut, out), names(lut))
 }
 
 
 # WRB Reference Soil Group names (WRB 2006 and 2022) -> soilKey codes.
-# Albeluvisols, renamed Retisols in WRB 2014, read as RT.
+# Albeluvisols read as the default 2022 target of the WRB 2006 table (RT;
+# v0.9.501, corr follow-up 4).
 .soilgrids_wrb_name_codes <- function() {
-  c(acrisols = "AC", albeluvisols = "RT", retisols = "RT", alisols = "AL",
+  c(acrisols = "AC", albeluvisols = .wrbc_default_target("AB", "2006"), retisols = "RT", alisols = "AL",
     andosols = "AN", anthrosols = "AT", arenosols = "AR", calcisols = "CL",
     cambisols = "CM", chernozems = "CH", cryosols = "CR", durisols = "DU",
     ferralsols = "FR", fluvisols = "FL", gleysols = "GL", gypsisols = "GY",

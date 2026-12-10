@@ -1,0 +1,135 @@
+# The 15 agrupamientos of the Cuban soil classification (Clasificación de los
+# Suelos de Cuba 2015, p. 14). The text gives no key: the table of p. 14
+# numbers them by process and degree of evolution. They are keyed here in an
+# order built from the text's own precedences (v0.9.506, Hugo, 2026-12-09,
+# item 1; readings.yaml): Tecnosoles, Antrosoles, Histosoles, Halomórficos,
+# Gleysoles, Vertisoles, Fluvisoles, Alíticos, Ferríticos, Ferralíticos,
+# Ferrálicos, Fersialíticos, Pardos Sialíticos, Húmico Sialíticos, Poco
+# Evolucionados. The code is the number of p. 14; the names are the chapter
+# headings (Spanish, as printed). Criteria paraphrased; gates in
+# R/diagnostics-cu2015.R.
+
+version: "Clasificación de los Suelos de Cuba 2015"
+source: "Hernández Jiménez et al. (2015), p. 14 and chapters pp. 38-80"
+
+groupings:
+
+  - code: "15"
+    name: "Tecnosoles"
+    name_native: "Tecnosoles"
+    tests:
+      all_of:
+        - tecnosol_cu2015: {}
+    notes: "A layer with 20 % or more artefacts within 100 cm, or a hard cover (p. 79)."
+
+  - code: "14"
+    name: "Antrosoles"
+    name_native: "Antrosoles"
+    tests:
+      all_of:
+        - antrosol_cu2015: {}
+    notes: "An antrópico agrícola horizon: organic matter applied by man over 30 cm, secondary salinisation, or an antrácuico over a hidrágrico horizon (pp. 25, 76-78)."
+
+  - code: "12"
+    name: "Histosoles"
+    name_native: "Histosoles"
+    tests:
+      all_of:
+        - histosol_cu2015: {}
+    notes: "A hístico horizon of 20 cm or more from the surface (pp. 24, 71)."
+
+  - code: "10"
+    name: "Halomórficos"
+    name_native: "Halomórficos"
+    tests:
+      all_of:
+        - halomorfico_cu2015: {}
+    notes: "A nátrico or a sálico horizon (pp. 23-24, 68)."
+
+  - code: "9"
+    name: "Gleysoles"
+    name_native: "Gleysoles"
+    tests:
+      all_of:
+        - gleysol_cu2015: {}
+    notes: "Gleyic properties starting at 50 cm or less (pp. 33-34, 63)."
+
+  - code: "8"
+    name: "Vertisoles"
+    name_native: "Vertisoles"
+    tests:
+      all_of:
+        - vertisol_cu2015: {}
+    notes: "A vértico horizon (pp. 23, 60)."
+
+  - code: "11"
+    name: "Fluvisoles"
+    name_native: "Fluvisoles"
+    tests:
+      all_of:
+        - fluvisol_cu2015: {}
+    notes: "Fluvic properties within 50 cm of the surface (pp. 35, 70)."
+
+  - code: "1"
+    name: "Alíticos"
+    name_native: "Alíticos"
+    tests:
+      all_of:
+        - alitico_cu2015: {}
+    notes: "A B alítico: Al saturation above 50 % and pH KCl 4.5 or less (pp. 20, 38)."
+
+  - code: "2"
+    name: "Ferríticos"
+    name_native: "Ferríticos"
+    tests:
+      all_of:
+        - ferritico_cu2015: {}
+    notes: "A B férrico: more than 50 % Fe2O3 and a CEC of the clay under 12 cmol/kg (pp. 20-21, 43)."
+
+  - code: "3"
+    name: "Ferralíticos"
+    name_native: "Ferralíticos"
+    tests:
+      all_of:
+        - ferralitico_cu2015: {}
+    notes: "A B ferralítico: CEC of the clay under 20 cmol/kg, red or yellow colours, blocky or polyhedral structure (pp. 21, 45)."
+
+  - code: "4"
+    name: "Ferrálicos"
+    name_native: "Ferrálicos"
+    tests:
+      all_of:
+        - ferralico_cu2015: {}
+    notes: "A B ferrálico: CEC of the clay from 20 to 30 cmol/kg (pp. 21, 48)."
+
+  - code: "5"
+    name: "Fersialíticos"
+    name_native: "Fersialíticos"
+    tests:
+      all_of:
+        - fersialitico_cu2015: {}
+    notes: "A B fersiálico: CEC of the clay above 30 cmol/kg and free Fe above 3 % (40 to 60 % of total Fe); without Fe measured, the colour stands in (pp. 21-22, 50)."
+
+  - code: "6"
+    name: "Pardos Sialíticos"
+    name_native: "Pardos Sialíticos"
+    tests:
+      all_of:
+        - pardo_cu2015: {}
+    notes: "A B siálico: CEC of the clay above 30 cmol/kg and free Fe under 3 % (under 40 % of total Fe); without Fe measured, the colour stands in (pp. 22, 53)."
+
+  - code: "7"
+    name: "Húmico Sialíticos"
+    name_native: "Húmico Sialíticos"
+    tests:
+      all_of:
+        - humico_sialitico_cu2015: {}
+    notes: "An A humificado (dark, over 15 cm, granular, CEC of the clay above 20 cmol/kg) and no defined B (pp. 22-23, 57)."
+
+  - code: "13"
+    name: "Poco Evolucionados"
+    name_native: "Poco Evolucionados"
+    tests:
+      all_of:
+        - poco_evolucionado_cu2015: {}
+    notes: "No main horizon and no B horizon (pp. 14, 74)."

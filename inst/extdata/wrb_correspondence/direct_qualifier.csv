@@ -1,0 +1,1253 @@
+from_edition,from_name,from_code,from_codes,kind,to_name,to_code,is_default,n_candidates,ambiguous,inferred,inferred_from_isis,unresolved,flags,path,conditions,changed_criteria,pages,n_paths
+1998,Abruptic,ap,ap,qualifier,Abruptic,ap,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>S>C,,"1998>2006, 2007>2014, 2015>2022",1998 p77 > 2006 p113 > 2007 p109 > 2014 p120 > 2015 p127 > 2022 p127,1
+1998,Aceric,ae,ae,qualifier,Aceric,ae,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>S>S,,,1998 p77 > 2006 p113 > 2007 p109 > 2014 p120 > 2015 p127 > 2022 p127,1
+1998,Acric,ac,ac,qualifier,Acric,ac,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>C>C,,"1998>2006, 2007>2014, 2014>2015, 2015>2022",1998 p77 > 2006 p113 > 2007 p109 > 2014 p120 > 2015 p127 > 2022 p127,1
+1998,Acroxic,ao,ao,qualifier,Acroxic,ao,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>S>S,,1998>2006,1998 p77 > 2006 p113 > 2007 p109 > 2014 p120 > 2015 p127 > 2022 p127,1
+1998,Albic,ab,ab,qualifier,Albic,ab,TRUE,2,TRUE,FALSE,FALSE,FALSE,,S>S>C>C>X,"2015>2022: layer of claric material that meets the 2022 albic horizon (over argic, natric, plinthic or spodic, or in a stagnic layer) -> Albic","2007>2014, 2014>2015",1998 p77 > 2006 p113 > 2007 p109 > 2014 p120 > 2015 p128 > 2022 p127,1
+1998,Albic,ab,ab,qualifier,Claric,cq,FALSE,2,TRUE,FALSE,FALSE,FALSE,,S>S>C>C>X,"2015>2022: albic material without the albic-horizon evidence, in Arenosols, >= 30 cm between 25 and 100 cm -> Claric; in other RSGs no qualifier","2007>2014, 2014>2015",1998 p77 > 2006 p113 > 2007 p109 > 2014 p120 > 2015 p128 > 2022 p130,1
+1998,Alcalic,ax,ax,qualifier,Alcalic,ax,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>C>C,,"1998>2006, 2007>2014, 2014>2015, 2015>2022",1998 p77 > 2006 p113 > 2007 p109 > 2014 p121 > 2015 p128 > 2022 p128,1
+1998,Alic,al,al,qualifier,Hyperalic,jl,TRUE,1,FALSE,FALSE,FALSE,FALSE,,R>C>C>C>C,1998>2006: renamed,"2006>2007, 2007>2014, 2014>2015, 2015>2022",1998 p77 > 2006 p121 > 2007 p113 > 2014 p128 > 2015 p136 > 2022 p137,1
+1998,Aluandic,ana,ana,qualifier,Aluandic,aa,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>S>C,,"1998>2006, 2006>2007, 2015>2022",1998 p77 > 2006 p114 > 2007 p109 > 2014 p121 > 2015 p128 > 2022 p128,1
+1998,Alumic,au,au,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,S>S>C>D,2014>2015: removed,2007>2014,1998 p77 > 2006 p114 > 2007 p110 > 2014 p121 > 2015 p-,1
+1998,Andic,an,an,qualifier,Andic,an,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>S>S,,"1998>2006, 2006>2007",1998 p77 > 2006 p114 > 2007 p110 > 2014 p121 > 2015 p128 > 2022 p128,1
+1998,Anthraquic,aq,aq,qualifier,Anthraquic,aq,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>C>C,,"1998>2006, 2007>2014, 2014>2015, 2015>2022",1998 p78 > 2006 p114 > 2007 p110 > 2014 p121 > 2015 p128 > 2022 p128,1
+1998,Anthric,am,am,qualifier,Anthric,ak,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>C>S,,"1998>2006, 2007>2014, 2014>2015",1998 p78 > 2006 p114 > 2007 p110 > 2014 p122 > 2015 p129 > 2022 p128,1
+1998,Anthropic,ah,ah,qualifier,Technic,te,TRUE,1,FALSE,TRUE,FALSE,FALSE,,P>S>C>S>C,1998>2006: 10 percent or more artefacts (weighted) in the upper 100 cm -> Technic qualifier; 20 percent or more -> Technosols RSG,"2007>2014, 2015>2022",1998 p78 > 2006 p129 > 2007 p117 > 2014 p137 > 2015 p146 > 2022 p148,1
+1998,Arenic,ar,ar,qualifier,Arenic,ar,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>C>C,,"1998>2006, 2007>2014, 2014>2015, 2015>2022",1998 p78 > 2006 p114 > 2007 p110 > 2014 p122 > 2015 p129 > 2022 p128,1
+1998,Aric,ai,ai,qualifier,Aric,ai,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>S>C,,"1998>2006, 2007>2014, 2015>2022",1998 p78 > 2006 p115 > 2007 p110 > 2014 p122 > 2015 p129 > 2022 p129,1
+1998,Aricic,,,qualifier,Aric,ai,TRUE,1,FALSE,FALSE,FALSE,FALSE,misprint_read,S>S>C>S>C,,"2007>2014, 2015>2022",1998 p87 > 2006 p115 > 2007 p110 > 2014 p122 > 2015 p129 > 2022 p129,1
+1998,Aridic,ad,ad,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,C>S>S>C>D,2015>2022: removed,"1998>2006, 2014>2015",1998 p78 > 2006 p115 > 2007 p110 > 2014 p122 > 2015 p129 > 2022 p-,1
+1998,Arzic,az,az,qualifier,Arzic,az,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>S>C,,"1998>2006, 2015>2022",1998 p78 > 2006 p115 > 2007 p110 > 2014 p122 > 2015 p129 > 2022 p129,1
+1998,Bathi,d,d,specifier,Bathy,..d,TRUE,1,FALSE,FALSE,FALSE,FALSE,,R>C>C>S>S,1998>2006: renamed,"2006>2007, 2007>2014",1998 p85 > 2006 p131 > 2007 p119 > 2014 p24 > 2015 p199 > 2022 p153,1
+1998,Calcaric,ca,ca,qualifier,Calcaric,ca,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>C>C,,"1998>2006, 2007>2014, 2014>2015, 2015>2022",1998 p78 > 2006 p115 > 2007 p110 > 2014 p122 > 2015 p129 > 2022 p129,1
+1998,Calcic,cc,cc,qualifier,Calcic,cc,TRUE,2,TRUE,FALSE,FALSE,FALSE,,C>S>X>S>C,2007>2014: calcic horizon starting within 100 cm -> Calcic,"1998>2006, 2015>2022",1998 p78 > 2006 p115 > 2007 p110 > 2014 p122 > 2015 p129 > 2022 p129,1
+1998,Calcic,cc,cc,qualifier,Protocalcic,qc,FALSE,2,TRUE,FALSE,FALSE,FALSE,,C>S>X>S>C,2007>2014: only concentrations of secondary carbonates (protocalcic properties) within 100 cm -> Protocalcic,"1998>2006, 2015>2022",1998 p78 > 2006 p115 > 2007 p110 > 2014 p122 > 2015 p129 > 2022 p129,1
+1998,Carbic,cb,cb,qualifier,Carbic,cb,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>C>C,,"1998>2006, 2006>2007, 2014>2015, 2015>2022",1998 p78 > 2006 p115 > 2007 p110 > 2014 p123 > 2015 p130 > 2022 p130,1
+1998,Carbonatic,cn,cn,qualifier,Carbonatic,cn,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>S>S,,"1998>2006, 2007>2014",1998 p78 > 2006 p115 > 2007 p110 > 2014 p123 > 2015 p130 > 2022 p130,1
+1998,Chernic,ch,ch,qualifier,Chernic,ch,TRUE,1,FALSE,FALSE,FALSE,FALSE,,R>S>R>C>C,1998>2006: renamed | 2007>2014: renamed,"2014>2015, 2015>2022",1998 p78 > 2006 p131 > 2007 p118 > 2014 p123 > 2015 p130 > 2022 p130,1
+1998,Chloridic,cl,cl,qualifier,Chloridic,cl,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C>S>S,,2007>2014,1998 p78 > 2006 p115 > 2007 p110 > 2014 p123 > 2015 p130 > 2022 p130,1
+1998,Chromic,cr,cr,qualifier,Chromic,cr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>C>C,,"1998>2006, 2007>2014, 2014>2015, 2015>2022",1998 p78 > 2006 p115 > 2007 p110 > 2014 p123 > 2015 p130 > 2022 p130,1
+1998,Cryic,cy,cy,qualifier,Cryic,cy,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>S>C,,"1998>2006, 2015>2022",1998 p78 > 2006 p116 > 2007 p111 > 2014 p123 > 2015 p130 > 2022 p131,1
+1998,Cumuli,c,c,specifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,S>C>D,2007>2014: removed,2006>2007,1998 p85 > 2006 p131 > 2007 p119 > 2014 p-,1
+1998,Cutanic,ct,ct,qualifier,Cutanic,ct,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>C>C,,"1998>2006, 2007>2014, 2014>2015, 2015>2022",1998 p78 > 2006 p116 > 2007 p111 > 2014 p123 > 2015 p131 > 2022 p131,1
+1998,Densic,dn,dn,qualifier,Ortsteinic,os,TRUE,1,FALSE,FALSE,FALSE,FALSE,,R>C>C>C>C,1998>2006: renamed,"2006>2007, 2007>2014, 2014>2015, 2015>2022",1998 p78 > 2006 p124 > 2007 p115 > 2014 p132 > 2015 p141 > 2022 p143,1
+1998,Duric,du,du,qualifier,Duric,du,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>S>C,,"1998>2006, 2015>2022",1998 p78 > 2006 p116 > 2007 p111 > 2014 p124 > 2015 p131 > 2022 p131,1
+1998,Dystric,dy,dy,qualifier,Dystric,dy,TRUE,2,TRUE,FALSE,FALSE,TRUE,unresolved_without_data,C>C>C>C>C,,"1998>2006, 2006>2007, 2007>2014, 2014>2015, 2015>2022",1998 p78 > 2006 p116 > 2007 p111 > 2014 p124 > 2015 p131 > 2022 p131,1
+1998,Dystric,dy,dy,qualifier,Eutric,eu,FALSE,2,TRUE,FALSE,FALSE,TRUE,unresolved_without_data,P>C>C>C>C,1998>2006: the 2006 major-part test gives Eutric -> Eutric,"2006>2007, 2007>2014, 2014>2015, 2015>2022",1998 p78 > 2006 p116 > 2007 p111 > 2014 p124 > 2015 p132 > 2022 p132,1
+1998,Endo,n,n,specifier,Endo,..n,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C>S>S,,"2006>2007, 2007>2014",1998 p85 > 2006 p131 > 2007 p119 > 2014 p23 > 2015 p199 > 2022 p153,1
+1998,Endoduric,,,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,undefined_name,U,1998>2006: unresolved,,1998 p88 > 2006 p-,1
+1998,Endoeutric,eun,eun,qualifier,Endoeutric,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C>C>C,,"2007>2014, 2014>2015, 2015>2022",1998 p79 > 2006 p118 > 2007 p111 > 2014 p124 > 2015 p132 > 2022 p132,1
+1998,Endogleyic,gln,gln,qualifier,Endogleyic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>C>C,,"1998>2006, 2006>2007, 2007>2014, 2014>2015, 2015>2022",1998 p80 > 2006 p120 > 2007 p111 > 2014 p127 > 2015 p135 > 2022 p135,1
+1998,Endoleptic,len,len,qualifier,Endoleptic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>S>C,,"1998>2006, 2007>2014, 2015>2022",1998 p81 > 2006 p123 > 2007 p111 > 2014 p129 > 2015 p138 > 2022 p139,1
+1998,Endopetric,,,qualifier,Endopetric,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C>S>S,,2007>2014,1998 p82 > 2006 p125 > 2007 p115 > 2014 p133 > 2015 p141 > 2022 p143,1
+1998,Endosalic,szn,szn,qualifier,Endosalic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>S>C,,"1998>2006, 2006>2007, 2007>2014, 2015>2022",1998 p83 > 2006 p127 > 2007 p111 > 2014 p135 > 2015 p144 > 2022 p146,1
+1998,Endoskeletic,skn,skn,qualifier,Endoskeletic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>S>S,,"1998>2006, 2007>2014",1998 p83 > 2006 p128 > 2007 p117 > 2014 p135 > 2015 p145 > 2022 p146,1
+1998,Endosodic,son,son,qualifier,Endosodic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>S>S,,"1998>2006, 2007>2014",1998 p84 > 2006 p128 > 2007 p117 > 2014 p135 > 2015 p145 > 2022 p147,1
+1998,Endostagnic,stn,stn,qualifier,Endostagnic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>S>C,,"1998>2006, 2006>2007, 2007>2014, 2015>2022",1998 p84 > 2006 p128 > 2007 p117 > 2014 p136 > 2015 p146 > 2022 p147,1
+1998,Entic,et,et,qualifier,Entic,et,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>C>C,,"1998>2006, 2007>2014, 2014>2015, 2015>2022",1998 p79 > 2006 p117 > 2007 p111 > 2014 p124 > 2015 p132 > 2022 p132,1
+1998,Epi,p,p,specifier,Epi,..p,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>S>S,,"1998>2006, 2006>2007, 2007>2014",1998 p85 > 2006 p131 > 2007 p119 > 2014 p23 > 2015 p199 > 2022 p153,1
+1998,Epidystric,dye,dye,qualifier,Epidystric,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>C>C,,"1998>2006, 2007>2014, 2014>2015, 2015>2022",1998 p78 > 2006 p116 > 2007 p111 > 2014 p124 > 2015 p131 > 2022 p131,1
+1998,Epigleyic,glp,glp,qualifier,Epigleyic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>C>C,,"1998>2006, 2006>2007, 2007>2014, 2014>2015, 2015>2022",1998 p80 > 2006 p120 > 2007 p113 > 2014 p127 > 2015 p135 > 2022 p135,1
+1998,Epileptic,lep,lep,qualifier,Epileptic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>S>C,,"1998>2006, 2007>2014, 2015>2022",1998 p81 > 2006 p123 > 2007 p111 > 2014 p129 > 2015 p138 > 2022 p139,1
+1998,Epipetric,ptp,ptp,qualifier,Epipetric,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C>S>S,,2007>2014,1998 p82 > 2006 p125 > 2007 p115 > 2014 p133 > 2015 p141 > 2022 p143,1
+1998,Epiplinthic,plp,plp,qualifier,Plinthic,pl,TRUE,1,FALSE,FALSE,FALSE,FALSE,,M>C>S>C>C,1998>2006: merged,"2006>2007, 2014>2015, 2015>2022",1998 p82 > 2006 p126 > 2007 p116 > 2014 p133 > 2015 p142 > 2022 p144,1
+1998,Episalic,szp,szp,qualifier,Episalic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>S>C,,"1998>2006, 2006>2007, 2007>2014, 2015>2022",1998 p83 > 2006 p127 > 2007 p111 > 2014 p135 > 2015 p144 > 2022 p146,1
+1998,Episkeletic,skp,skp,qualifier,Episkeletic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>S>S,,"1998>2006, 2007>2014",1998 p84 > 2006 p128 > 2007 p117 > 2014 p135 > 2015 p145 > 2022 p146,1
+1998,Eutric,eu,eu,qualifier,Eutric,eu,TRUE,2,TRUE,FALSE,FALSE,TRUE,unresolved_without_data,C>C>C>C>C,,"1998>2006, 2006>2007, 2007>2014, 2014>2015, 2015>2022",1998 p79 > 2006 p118 > 2007 p111 > 2014 p124 > 2015 p132 > 2022 p132,1
+1998,Eutric,eu,eu,qualifier,Dystric,dy,FALSE,2,TRUE,FALSE,FALSE,TRUE,unresolved_without_data,P>C>C>C>C,1998>2006: the 2006 major-part test gives Dystric -> Dystric,"2006>2007, 2007>2014, 2014>2015, 2015>2022",1998 p79 > 2006 p118 > 2007 p111 > 2014 p124 > 2015 p131 > 2022 p131,1
+1998,Eutrisilic,es,es,qualifier,Eutrosilic,es,TRUE,1,FALSE,FALSE,FALSE,FALSE,,R>S>S>S>S,1998>2006: renamed,,1998 p79 > 2006 p118 > 2007 p112 > 2014 p125 > 2015 p133 > 2022 p133,1
+1998,Ferralic,fl,fl,qualifier,Ferralic,fl,TRUE,2,TRUE,FALSE,FALSE,FALSE,,C>S>X>S>C,2007>2014: ferralic horizon starting within 150 cm -> Ferralic,"1998>2006, 2015>2022",1998 p79 > 2006 p118 > 2007 p112 > 2014 p125 > 2015 p133 > 2022 p133,1
+1998,Ferralic,fl,fl,qualifier,Sideralic,se,FALSE,2,TRUE,FALSE,FALSE,FALSE,,C>S>X>S>C,2007>2014: only ferralic properties (no ferralic horizon) within 100 cm -> Sideralic,"1998>2006, 2015>2022",1998 p79 > 2006 p118 > 2007 p112 > 2014 p135 > 2015 p144 > 2022 p146,1
+1998,Ferric,fr,fr,qualifier,Ferric,fr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>C>C,,"1998>2006, 2006>2007, 2014>2015, 2015>2022",1998 p79 > 2006 p118 > 2007 p112 > 2014 p125 > 2015 p133 > 2022 p134,1
+1998,Fibric,fi,fi,qualifier,Fibric,fi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>S>C,,"1998>2006, 2015>2022",1998 p79 > 2006 p119 > 2007 p112 > 2014 p125 > 2015 p133 > 2022 p134,1
+1998,Fibrihistic,hif,hif,qualifier,Histic,hi,TRUE,1,FALSE,TRUE,FALSE,FALSE,,M>S>C>S>C,1998>2006: merged,"2007>2014, 2015>2022",1998 p80 > 2006 p121 > 2007 p113 > 2014 p128 > 2015 p135 > 2022 p136,1
+1998,Fluvic,fv,fv,qualifier,Fluvic,fv,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>S>C,,"1998>2006, 2007>2014, 2015>2022",1998 p79 > 2006 p119 > 2007 p112 > 2014 p125 > 2015 p133 > 2022 p134,1
+1998,Folic,fo,fo,qualifier,Folic,fo,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>S>S,,"1998>2006, 2007>2014",1998 p79 > 2006 p119 > 2007 p112 > 2014 p126 > 2015 p133 > 2022 p134,1
+1998,Fragic,fg,fg,qualifier,Fragic,fg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>S>C,,"1998>2006, 2006>2007, 2015>2022",1998 p79 > 2006 p119 > 2007 p112 > 2014 p126 > 2015 p134 > 2022 p135,1
+1998,Fulvic,fu,fu,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,C>S>S>S>D,2015>2022: removed,1998>2006,1998 p79 > 2006 p119 > 2007 p112 > 2014 p126 > 2015 p134 > 2022 p-,1
+1998,Garbic,ga,ga,qualifier,Garbic,ga,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>S>C,,"1998>2006, 2015>2022",1998 p79 > 2006 p119 > 2007 p112 > 2014 p126 > 2015 p134 > 2022 p135,1
+1998,Gelic,ge,ge,qualifier,Gelic,ge,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>S>C,,"1998>2006, 2007>2014, 2015>2022",1998 p79 > 2006 p119 > 2007 p112 > 2014 p126 > 2015 p134 > 2022 p135,1
+1998,Gelistagnic,gt,gt,qualifier,Gelistagnic,gt,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C>S>S,,2007>2014,1998 p79 > 2006 p119 > 2007 p112 > 2014 p126 > 2015 p134 > 2022 p135,1
+1998,Geric,gr,gr,qualifier,Geric,gr,TRUE,2,TRUE,FALSE,FALSE,FALSE,,C>S>S>S>X,2015>2022: geric only by delta pH -> Geric only if ECEC < 6 cmolc/kg clay; otherwise no qualifier,1998>2006,1998 p79 > 2006 p119 > 2007 p112 > 2014 p127 > 2015 p134 > 2022 p135,1
+1998,Geric,gr,gr,qualifier,Hypergeric,jq,FALSE,2,TRUE,FALSE,FALSE,FALSE,,C>S>S>S>X,2015>2022: ECEC (bases + Al) < 1.5 cmolc/kg clay within 100 cm -> Hypergeric (and Geric),1998>2006,1998 p79 > 2006 p119 > 2007 p112 > 2014 p127 > 2015 p134 > 2022 p135,1
+1998,Gibbsic,gi,gi,qualifier,Gibbsic,gi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>S>C,,"1998>2006, 2006>2007, 2015>2022",1998 p80 > 2006 p120 > 2007 p112 > 2014 p127 > 2015 p134 > 2022 p135,1
+1998,Glacic,gc,gc,qualifier,Glacic,gc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>S>S,,"1998>2006, 2006>2007",1998 p80 > 2006 p120 > 2007 p113 > 2014 p127 > 2015 p135 > 2022 p135,1
+1998,Gleyic,gl,gl,qualifier,Gleyic,gl,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>C>C,,"1998>2006, 2006>2007, 2007>2014, 2014>2015, 2015>2022",1998 p80 > 2006 p120 > 2007 p113 > 2014 p127 > 2015 p135 > 2022 p135,1
+1998,Glossalbic,abg,abg,qualifier,Glossic,gs,TRUE,2,TRUE,FALSE,FALSE,FALSE,,S>S>X>S>C,"2007>2014: albic tongues into an argic horizon meeting the albeluvic glossae criteria (width, 10 cm continuity, 10 to 90 percent area) -> Glossic",2015>2022,1998 p77 > 2006 p113 > 2007 p109 > 2014 p127 > 2015 p135 > 2022 p136,1
+1998,Glossalbic,abg,abg,qualifier,Retic,rt,FALSE,2,TRUE,FALSE,FALSE,FALSE,,S>S>X>S>C,2007>2014: other interfingering of albic material into an argic or natric horizon meeting retic properties -> Retic,2015>2022,1998 p77 > 2006 p113 > 2007 p109 > 2014 p134 > 2015 p143 > 2022 p145,1
+1998,Glossic,gs,gs,qualifier,Tonguic,to,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>R>S>S,2007>2014: renamed,1998>2006,1998 p80 > 2006 p120 > 2007 p113 > 2014 p137 > 2015 p147 > 2022 p149,1
+1998,Greyic,gz,gz,qualifier,Greyzemic,gz,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>R>C>C,2007>2014: renamed,"1998>2006, 2006>2007, 2014>2015, 2015>2022",1998 p80 > 2006 p120 > 2007 p113 > 2014 p127 > 2015 p135 > 2022 p136,1
+1998,Grumic,gm,gm,qualifier,Grumic,gm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C>S>C,,"2007>2014, 2015>2022",1998 p80 > 2006 p120 > 2007 p113 > 2014 p127 > 2015 p135 > 2022 p136,1
+1998,Gypsic,gy,gy,qualifier,Gypsic,gy,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>S>C,,"1998>2006, 2015>2022",1998 p80 > 2006 p120 > 2007 p113 > 2014 p127 > 2015 p135 > 2022 p136,1
+1998,Gypsiric,gp,gp,qualifier,Gypsiric,gp,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>C>C,,"1998>2006, 2006>2007, 2007>2014, 2014>2015, 2015>2022",1998 p80 > 2006 p120 > 2007 p113 > 2014 p127 > 2015 p135 > 2022 p136,1
+1998,Haplic,ha,ha,qualifier,Haplic,ha,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>S>S,,,1998 p80 > 2006 p120 > 2007 p113 > 2014 p127 > 2015 p135 > 2022 p136,1
+1998,Histic,hi,hi,qualifier,Histic,hi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>S>C,,"1998>2006, 2007>2014, 2015>2022",1998 p80 > 2006 p121 > 2007 p113 > 2014 p128 > 2015 p135 > 2022 p136,1
+1998,Hortic,ht,ht,qualifier,Hortic,ht,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>C>C,,"1998>2006, 2014>2015, 2015>2022",1998 p80 > 2006 p121 > 2007 p113 > 2014 p128 > 2015 p135 > 2022 p137,1
+1998,Humic,hu,hu,qualifier,Humic,hu,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>C>S,,"1998>2006, 2006>2007, 2007>2014, 2014>2015",1998 p80 > 2006 p121 > 2007 p113 > 2014 p128 > 2015 p135 > 2022 p137,1
+1998,Hydragric,hg,hg,qualifier,Hydragric,hg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>C>C,,"1998>2006, 2014>2015, 2015>2022",1998 p81 > 2006 p121 > 2007 p113 > 2014 p128 > 2015 p136 > 2022 p137,1
+1998,Hydric,hy,hy,qualifier,Hydric,hy,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>S>C,,2015>2022,1998 p81 > 2006 p121 > 2007 p113 > 2014 p128 > 2015 p136 > 2022 p137,1
+1998,Hyper,h,h,specifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_free_specifier,S>S>C>D,2014>2015: removed,2007>2014,1998 p85 > 2006 p131 > 2007 p119 > 2014 p25 > 2015 p-,1
+1998,Hyperalbic,abh,abh,qualifier,Albic,ab,TRUE,2,TRUE,FALSE,FALSE,FALSE,,S>S>C>M>X,"2014>2015: merged | 2015>2022: layer of claric material that meets the 2022 albic horizon (over argic, natric, plinthic or spodic, or in a stagnic layer) -> Albic",2007>2014,1998 p77 > 2006 p113 > 2007 p109 > 2014 p121 > 2015 p128 > 2022 p127,1
+1998,Hyperalbic,abh,abh,qualifier,Claric,cq,FALSE,2,TRUE,FALSE,FALSE,FALSE,,S>S>C>M>X,"2014>2015: merged | 2015>2022: albic material without the albic-horizon evidence, in Arenosols, >= 30 cm between 25 and 100 cm -> Claric; in other RSGs no qualifier",2007>2014,1998 p77 > 2006 p113 > 2007 p109 > 2014 p121 > 2015 p128 > 2022 p130,1
+1998,Hypercalcic,cch,cch,qualifier,Hypercalcic,jc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>S>C,,"1998>2006, 2006>2007, 2007>2014, 2015>2022",1998 p78 > 2006 p121 > 2007 p114 > 2014 p122 > 2015 p129 > 2022 p129,1
+1998,Hyperdystric,dyh,dyh,qualifier,Hyperdystric,jd,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C>S>C,,"2007>2014, 2015>2022",1998 p79 > 2006 p117 > 2007 p111 > 2014 p124 > 2015 p131 > 2022 p132,1
+1998,Hypereutric,euh,euh,qualifier,Hypereutric,je,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>S>C,,"1998>2006, 2007>2014, 2015>2022",1998 p79 > 2006 p118 > 2007 p112 > 2014 p125 > 2015 p132 > 2022 p133,1
+1998,Hyperferralic,flh,flh,qualifier,Hypersideralic,jr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>R>S>C,2007>2014: renamed,"1998>2006, 2015>2022",1998 p79 > 2006 p118 > 2007 p112 > 2014 p135 > 2015 p144 > 2022 p146,1
+1998,Hyperferric,frh,frh,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,C>C>D,2007>2014: removed,"1998>2006, 2006>2007",1998 p79 > 2006 p118 > 2007 p112 > 2014 p-,1
+1998,Hypergypsic,gyh,gyh,qualifier,Hypergypsic,jg,TRUE,1,FALSE,FALSE,FALSE,FALSE,misprint_read,C>C>C>S>C,,"1998>2006, 2006>2007, 2007>2014, 2015>2022",1998 p80 > 2006 p122 > 2007 p114 > 2014 p127 > 2015 p135 > 2022 p136,1
+1998,Hyperochric,ohh,ohh,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,C>S>D,2007>2014: removed,1998>2006,1998 p82 > 2006 p122 > 2007 p114 > 2014 p-,1
+1998,Hyperplinthic,plh,plh,qualifier,Petroplinthic,pp,TRUE,1,FALSE,TRUE,FALSE,FALSE,,M>S>S>C>C,1998>2006: merged,"2014>2015, 2015>2022",1998 p82 > 2006 p125 > 2007 p115 > 2014 p133 > 2015 p142 > 2022 p143,1
+1998,Hypersalic,,,qualifier,Hypersalic,jz,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>S>C,,"1998>2006, 2006>2007, 2015>2022",1998 p83 > 2006 p127 > 2007 p114 > 2014 p128 > 2015 p144 > 2022 p146,1
+1998,Hyperskeletic,hk,hk,qualifier,Coarsic,cs,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>C>R,2015>2022: renamed,"1998>2006, 2014>2015",1998 p81 > 2006 p122 > 2007 p114 > 2014 p129 > 2015 p136 > 2022 p130,1
+1998,Hypo,w,w,specifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_free_specifier,S>S>C>D,2014>2015: removed,2007>2014,1998 p85 > 2006 p131 > 2007 p119 > 2014 p25 > 2015 p-,1
+1998,Hypocalcic,ccw,ccw,qualifier,Calcic,cc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>S>M,2015>2022: merged,"1998>2006, 2007>2014",1998 p78 > 2006 p122 > 2007 p114 > 2014 p122 > 2015 p129 > 2022 p129,1
+1998,Hypoduric,,,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,undefined_name,U,1998>2006: unresolved,,1998 p91 > 2006 p-,1
+1998,Hypoferralic,flw,flw,qualifier,Sideralic,se,TRUE,1,FALSE,TRUE,FALSE,FALSE,,C>C>M>S>C,2007>2014: merged,"1998>2006, 2006>2007, 2015>2022",1998 p79 > 2006 p118 > 2007 p112 > 2014 p135 > 2015 p144 > 2022 p146,1
+1998,Hypogypsic,gyw,gyw,qualifier,Gypsic,gy,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>S>M,2015>2022: merged,"1998>2006, 2007>2014",1998 p80 > 2006 p122 > 2007 p114 > 2014 p127 > 2015 p135 > 2022 p136,1
+1998,Hypogyspic,,,qualifier,Gypsic,gy,TRUE,1,FALSE,FALSE,FALSE,FALSE,misprint_read,C>S>C>S>M,2015>2022: merged,"1998>2006, 2007>2014",1998 p89 > 2006 p122 > 2007 p114 > 2014 p127 > 2015 p135 > 2022 p136,1
+1998,Hypoluvic,lvw,lvw,qualifier,Protoargic,qg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>R>S>S,2007>2014: renamed,,1998 p81 > 2006 p122 > 2007 p114 > 2014 p133 > 2015 p143 > 2022 p144,1
+1998,Hyposalic,szw,szw,qualifier,Protosalic,qz,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>R>S>C,2007>2014: renamed,"1998>2006, 2015>2022",1998 p83 > 2006 p127 > 2007 p114 > 2014 p135 > 2015 p144 > 2022 p146,1
+1998,Hyposodic,sow,sow,qualifier,Protosodic,qs,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>R>S>C,2007>2014: renamed,"1998>2006, 2015>2022",1998 p84 > 2006 p128 > 2007 p114 > 2014 p136 > 2015 p145 > 2022 p147,1
+1998,Irragric,ir,ir,qualifier,Irragric,ir,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>C>C,,"1998>2006, 2014>2015, 2015>2022",1998 p81 > 2006 p122 > 2007 p114 > 2014 p129 > 2015 p137 > 2022 p138,1
+1998,Lamellic,ll,ll,qualifier,Lamellic,ll,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>C>C,,"1998>2006, 2006>2007, 2007>2014, 2014>2015, 2015>2022",1998 p81 > 2006 p122 > 2007 p114 > 2014 p129 > 2015 p137 > 2022 p138,1
+1998,Leptic,le,le,qualifier,Leptic,le,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>S>C,,"1998>2006, 2015>2022",1998 p81 > 2006 p122 > 2007 p114 > 2014 p129 > 2015 p138 > 2022 p139,1
+1998,Lithic,li,li,qualifier,Lithic,li,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>S>C,,"1998>2006, 2015>2022",1998 p81 > 2006 p123 > 2007 p114 > 2014 p130 > 2015 p138 > 2022 p139,1
+1998,Lixic,lx,lx,qualifier,Lixic,lx,TRUE,1,FALSE,FALSE,FALSE,FALSE,misprint_read,C>S>C>C>C,,"1998>2006, 2007>2014, 2014>2015, 2015>2022",1998 p81 > 2006 p123 > 2007 p114 > 2014 p130 > 2015 p138 > 2022 p139,1
+1998,Luvic,lv,lv,qualifier,Luvic,lv,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>C>C,,"1998>2006, 2007>2014, 2014>2015, 2015>2022",1998 p81 > 2006 p123 > 2007 p114 > 2014 p130 > 2015 p138 > 2022 p140,1
+1998,Magnesic,mg,mg,qualifier,Magnesic,mg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>S>C,,"1998>2006, 2015>2022",1998 p81 > 2006 p123 > 2007 p114 > 2014 p130 > 2015 p139 > 2022 p140,1
+1998,Mazic,mz,mz,qualifier,Mazic,mz,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>S>C,,2015>2022,1998 p81 > 2006 p123 > 2007 p115 > 2014 p131 > 2015 p139 > 2022 p140,1
+1998,Melanic,me,me,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,C>S>S>S>D,2015>2022: removed,1998>2006,1998 p81 > 2006 p124 > 2007 p115 > 2014 p131 > 2015 p139 > 2022 p-,1
+1998,Mesotrophic,ms,ms,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,S>S>C>S>D,2015>2022: removed,2007>2014,1998 p81 > 2006 p124 > 2007 p115 > 2014 p131 > 2015 p139 > 2022 p-,1
+1998,Mollic,mo,mo,qualifier,Mollic,mo,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>C>C,,"1998>2006, 2006>2007, 2007>2014, 2014>2015, 2015>2022",1998 p81 > 2006 p124 > 2007 p115 > 2014 p131 > 2015 p139 > 2022 p141,1
+1998,Molliglossic,gsm,gsm,qualifier,Tonguimollic,tm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>R>C>C,2007>2014: renamed,"1998>2006, 2006>2007, 2014>2015, 2015>2022",1998 p80 > 2006 p120 > 2007 p113 > 2014 p131 > 2015 p140 > 2022 p141,1
+1998,Mollihumic,hum,hum,qualifier,Humic,hu,TRUE,1,FALSE,TRUE,FALSE,FALSE,,M>C>C>C>S,1998>2006: merged,"2006>2007, 2007>2014, 2014>2015",1998 p80 > 2006 p121 > 2007 p113 > 2014 p128 > 2015 p135 > 2022 p137,1
+1998,Natric,na,na,qualifier,Natric,na,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>C>C,,"1998>2006, 2007>2014, 2014>2015, 2015>2022",1998 p81 > 2006 p124 > 2007 p115 > 2014 p131 > 2015 p140 > 2022 p141,1
+1998,Nitic,ni,ni,qualifier,Nitic,ni,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>S>C,,"1998>2006, 2015>2022",1998 p81 > 2006 p124 > 2007 p115 > 2014 p131 > 2015 p140 > 2022 p142,1
+1998,Nudiyermic,yes,yes,qualifier,Nudiyermic,ny,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C>S>C,,"2007>2014, 2015>2022",1998 p85 > 2006 p131 > 2007 p119 > 2014 p139 > 2015 p149 > 2022 p151,1
+1998,Ochric,oh,oh,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,D,1998>2006: removed,,1998 p81 > 2006 p-,1
+1998,Ombric,om,om,qualifier,Ombric,om,TRUE,1,FALSE,FALSE,FALSE,FALSE,meaning_read_as_2006,C>S>C>S>C,,"1998>2006, 2007>2014, 2015>2022",1998 p82 > 2006 p124 > 2007 p115 > 2014 p132 > 2015 p141 > 2022 p142,1
+1998,Orthi,o,o,specifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_free_specifier,R>S>C>D,1998>2006: renamed | 2014>2015: removed,2007>2014,1998 p85 > 2006 p132 > 2007 p119 > 2014 p25 > 2015 p-,1
+1998,Orthicalcic,cco,cco,qualifier,Calcic,cc,TRUE,2,TRUE,FALSE,FALSE,FALSE,,M>S>X>S>C,1998>2006: merged | 2007>2014: calcic horizon starting within 100 cm -> Calcic,2015>2022,1998 p78 > 2006 p115 > 2007 p110 > 2014 p122 > 2015 p129 > 2022 p129,1
+1998,Orthicalcic,cco,cco,qualifier,Protocalcic,qc,FALSE,2,TRUE,FALSE,FALSE,FALSE,,M>S>X>S>C,1998>2006: merged | 2007>2014: only concentrations of secondary carbonates (protocalcic properties) within 100 cm -> Protocalcic,2015>2022,1998 p78 > 2006 p115 > 2007 p110 > 2014 p122 > 2015 p129 > 2022 p129,1
+1998,Orthidystric,dyo,dyo,qualifier,Orthodystric,od,TRUE,1,FALSE,FALSE,FALSE,FALSE,,R>S>C>S>C,1998>2006: renamed,"2007>2014, 2015>2022",1998 p79 > 2006 p117 > 2007 p111 > 2014 p124 > 2015 p131 > 2022 p132,1
+1998,Orthieutric,euo,euo,qualifier,Orthoeutric,oe,TRUE,1,FALSE,FALSE,FALSE,FALSE,,R>S>C>S>C,1998>2006: renamed,"2007>2014, 2015>2022",1998 p79 > 2006 p118 > 2007 p112 > 2014 p125 > 2015 p132 > 2022 p133,1
+1998,Orthiplinthic,plo,plo,qualifier,Pisoplinthic,px,TRUE,1,FALSE,TRUE,FALSE,FALSE,misprint_read,X>S>S>S>C,1998>2006: layer of hard ironstone nodules -> Pisoplinthic; broken ironstone sheet in clods -> Fractiplinthic,2015>2022,1998 p82 > 2006 p125 > 2007 p116 > 2014 p133 > 2015 p142 > 2022 p144,2
+1998,Orthithionic,tio,tio,qualifier,Hyperthionic,ji,TRUE,1,FALSE,FALSE,FALSE,FALSE,,R>S>S>S>C,1998>2006: renamed,2015>2022,1998 p84 > 2006 p129 > 2007 p117 > 2014 p137 > 2015 p147 > 2022 p149,1
+1998,Oxyaquic,oa,oa,qualifier,Oxyaquic,oa,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>C>C,,"1998>2006, 2014>2015, 2015>2022",1998 p82 > 2006 p125 > 2007 p115 > 2014 p132 > 2015 p141 > 2022 p143,1
+1998,Pachic,ph,ph,qualifier,Pachic,ph,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>C>C,,"1998>2006, 2006>2007, 2007>2014, 2014>2015, 2015>2022",1998 p82 > 2006 p125 > 2007 p115 > 2014 p132 > 2015 p141 > 2022 p143,1
+1998,Para,r,r,specifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,S>S>D,2007>2014: removed,,1998 p85 > 2006 p132 > 2007 p119 > 2014 p-,1
+1998,Paralithic,lip,lip,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,D,1998>2006: removed,,1998 p81 > 2006 p-,1
+1998,Paraplinthic,plr,plr,qualifier,Ferric,fr,TRUE,1,FALSE,TRUE,FALSE,FALSE,,P>C>S>C>C,"1998>2006: mottled horizon with 10 percent Fe nodules that does not harden -> Ferric if it meets the 2006 ferric horizon (5 percent nodules of 2 mm), otherwise nothing","2006>2007, 2014>2015, 2015>2022",1998 p82 > 2006 p118 > 2007 p112 > 2014 p125 > 2015 p133 > 2022 p134,1
+1998,Pellic,pe,pe,qualifier,Pellic,pe,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C>S>S,,2007>2014,1998 p82 > 2006 p125 > 2007 p115 > 2014 p132 > 2015 p141 > 2022 p143,1
+1998,Petric,pt,pt,qualifier,Petric,pt,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C>S>S,,2007>2014,1998 p82 > 2006 p125 > 2007 p115 > 2014 p133 > 2015 p141 > 2022 p143,1
+1998,Petrocalcic,pc,pc,qualifier,Petrocalcic,pc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>S>C,,"1998>2006, 2015>2022",1998 p82 > 2006 p125 > 2007 p115 > 2014 p133 > 2015 p142 > 2022 p143,1
+1998,Petroduric,pd,pd,qualifier,Petroduric,pd,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>S>C,,"1998>2006, 2015>2022",1998 p82 > 2006 p125 > 2007 p115 > 2014 p133 > 2015 p142 > 2022 p143,1
+1998,Petroferric,,,qualifier,Petroplinthic,pp,TRUE,1,FALSE,FALSE,FALSE,FALSE,misprint_read,R>S>S>C>C,1998>2006: renamed,"2014>2015, 2015>2022",1998 p89 > 2006 p125 > 2007 p115 > 2014 p133 > 2015 p142 > 2022 p143,1
+1998,Petrogypsic,pg,pg,qualifier,Petrogypsic,pg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>S>C,,"1998>2006, 2015>2022",1998 p82 > 2006 p125 > 2007 p115 > 2014 p133 > 2015 p142 > 2022 p143,1
+1998,Petroplinthic,pp,pp,qualifier,Petroplinthic,pp,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>C>C,,"1998>2006, 2014>2015, 2015>2022",1998 p82 > 2006 p125 > 2007 p115 > 2014 p133 > 2015 p142 > 2022 p143,1
+1998,Petrosalic,ps,ps,qualifier,Petrosalic,ps,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>S>S,,,1998 p82 > 2006 p125 > 2007 p115 > 2014 p133 > 2015 p142 > 2022 p143,1
+1998,Placic,pi,pi,qualifier,Placic,pi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>S>C,,"1998>2006, 2007>2014, 2015>2022",1998 p82 > 2006 p125 > 2007 p116 > 2014 p133 > 2015 p142 > 2022 p144,1
+1998,Plaggic,pa,pa,qualifier,Plaggic,pa,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>C>C,,"1998>2006, 2006>2007, 2014>2015, 2015>2022",1998 p82 > 2006 p126 > 2007 p116 > 2014 p133 > 2015 p142 > 2022 p144,1
+1998,Planic,pn,pn,qualifier,,,TRUE,1,FALSE,TRUE,FALSE,TRUE,no_equivalent,D,1998>2006: removed,,1998 p82 > 2006 p-,1
+1998,Plinthic,pl,pl,qualifier,Plinthic,pl,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>C>C,,"1998>2006, 2006>2007, 2014>2015, 2015>2022",1998 p82 > 2006 p126 > 2007 p116 > 2014 p133 > 2015 p142 > 2022 p144,1
+1998,Posic,po,po,qualifier,Posic,po,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>S>S,,"1998>2006, 2007>2014",1998 p82 > 2006 p126 > 2007 p116 > 2014 p133 > 2015 p142 > 2022 p144,1
+1998,Profondic,pf,pf,qualifier,Profondic,pn,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>C>C,,"1998>2006, 2007>2014, 2014>2015, 2015>2022",1998 p83 > 2006 p126 > 2007 p116 > 2014 p133 > 2015 p142 > 2022 p144,1
+1998,Protic,pr,pr,qualifier,Protic,pr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C>S>S,,2007>2014,1998 p83 > 2006 p126 > 2007 p116 > 2014 p133 > 2015 p142 > 2022 p144,1
+1998,Proto,t,t,specifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_free_specifier,S>S>C>D,2014>2015: removed,2007>2014,1998 p85 > 2006 p132 > 2007 p119 > 2014 p25 > 2015 p-,1
+1998,Protothionic,tit,tit,qualifier,Sulfidic,sf,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>R>C>C,2007>2014: renamed,"1998>2006, 2006>2007, 2014>2015, 2015>2022",1998 p84 > 2006 p129 > 2007 p118 > 2014 p136 > 2015 p146 > 2022 p148,1
+1998,Reductic,rd,rd,qualifier,Reductic,rd,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>S>S,,"1998>2006, 2007>2014",1998 p83 > 2006 p126 > 2007 p116 > 2014 p134 > 2015 p143 > 2022 p145,1
+1998,Regic,rg,rg,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,S>S>C>D,2014>2015: removed,2007>2014,1998 p83 > 2006 p126 > 2007 p116 > 2014 p134 > 2015 p-,1
+1998,Rendzic,rz,rz,qualifier,Rendzic,rz,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>S>S,,"1998>2006, 2006>2007",1998 p83 > 2006 p126 > 2007 p116 > 2014 p134 > 2015 p143 > 2022 p145,1
+1998,Rheic,rh,rh,qualifier,Rheic,rh,TRUE,1,FALSE,FALSE,FALSE,FALSE,meaning_read_as_2006,C>S>C>S>C,,"1998>2006, 2007>2014, 2015>2022",1998 p83 > 2006 p126 > 2007 p116 > 2014 p134 > 2015 p144 > 2022 p145,1
+1998,Rhodic,ro,ro,qualifier,Rhodic,ro,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>C>C,,"1998>2006, 2007>2014, 2014>2015, 2015>2022",1998 p83 > 2006 p126 > 2007 p116 > 2014 p134 > 2015 p144 > 2022 p145,1
+1998,Rubic,ru,ru,qualifier,Rubic,ru,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>C>S,,"1998>2006, 2014>2015",1998 p83 > 2006 p126 > 2007 p116 > 2014 p135 > 2015 p144 > 2022 p145,1
+1998,Ruptic,rp,rp,qualifier,Raptic,rp,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>R>C,2014>2015: renamed,2015>2022,1998 p83 > 2006 p126 > 2007 p116 > 2014 p135 > 2015 p143 > 2022 p144,1
+1998,Rustic,rs,rs,qualifier,Rustic,rs,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>C>C,,"1998>2006, 2006>2007, 2007>2014, 2014>2015, 2015>2022",1998 p83 > 2006 p127 > 2007 p116 > 2014 p135 > 2015 p144 > 2022 p145,1
+1998,Salic,sz,sz,qualifier,Salic,sz,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>S>C,,"1998>2006, 2006>2007, 2015>2022",1998 p83 > 2006 p127 > 2007 p116 > 2014 p135 > 2015 p144 > 2022 p146,1
+1998,Sapric,sa,sa,qualifier,Sapric,sa,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>S>C,,2015>2022,1998 p83 > 2006 p127 > 2007 p116 > 2014 p135 > 2015 p144 > 2022 p146,1
+1998,Saprihistic,his,his,qualifier,Histic,hi,TRUE,1,FALSE,TRUE,FALSE,FALSE,,M>S>C>S>C,1998>2006: merged,"2007>2014, 2015>2022",1998 p80 > 2006 p121 > 2007 p113 > 2014 p128 > 2015 p135 > 2022 p136,1
+1998,Silandic,ans,ans,qualifier,Silandic,sn,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>S>C,,"1998>2006, 2006>2007, 2015>2022",1998 p77 > 2006 p127 > 2007 p116 > 2014 p135 > 2015 p144 > 2022 p146,1
+1998,Silic,si,si,qualifier,Silandic,sn,TRUE,1,FALSE,FALSE,FALSE,FALSE,,R>C>S>S>C,1998>2006: renamed,"2006>2007, 2015>2022",1998 p83 > 2006 p127 > 2007 p116 > 2014 p135 > 2015 p144 > 2022 p146,1
+1998,Siltic,sl,sl,qualifier,Siltic,sl,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>C>C,,"1998>2006, 2007>2014, 2014>2015, 2015>2022",1998 p83 > 2006 p127 > 2007 p116 > 2014 p135 > 2015 p144 > 2022 p146,1
+1998,Skeletic,sk,sk,qualifier,Skeletic,sk,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>S>S,,1998>2006,1998 p83 > 2006 p127 > 2007 p117 > 2014 p135 > 2015 p145 > 2022 p146,1
+1998,Sodic,so,so,qualifier,Sodic,so,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>S>S,,"1998>2006, 2007>2014",1998 p84 > 2006 p128 > 2007 p117 > 2014 p135 > 2015 p145 > 2022 p147,1
+1998,Spodic,sd,sd,qualifier,Spodic,sd,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>C>C,,"1998>2006, 2006>2007, 2014>2015, 2015>2022",1998 p84 > 2006 p128 > 2007 p117 > 2014 p136 > 2015 p145 > 2022 p147,1
+1998,Spolic,sp,sp,qualifier,Spolic,sp,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>S>S,,1998>2006,1998 p84 > 2006 p128 > 2007 p117 > 2014 p136 > 2015 p145 > 2022 p147,1
+1998,Stagnic,st,st,qualifier,Stagnic,st,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>S>C,,"1998>2006, 2006>2007, 2007>2014, 2015>2022",1998 p84 > 2006 p128 > 2007 p117 > 2014 p136 > 2015 p146 > 2022 p147,1
+1998,Sulphatic,su,su,qualifier,Sulfatic,su,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>R>S>S,2007>2014: renamed,,1998 p84 > 2006 p129 > 2007 p117 > 2014 p136 > 2015 p146 > 2022 p148,1
+1998,Takyric,ty,ty,qualifier,Takyric,ty,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C>S>C,,"2007>2014, 2015>2022",1998 p84 > 2006 p129 > 2007 p117 > 2014 p137 > 2015 p146 > 2022 p148,1
+1998,Tephric,tf,tf,qualifier,Tephric,tf,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>C>C,,"1998>2006, 2006>2007, 2007>2014, 2014>2015, 2015>2022",1998 p84 > 2006 p129 > 2007 p117 > 2014 p137 > 2015 p147 > 2022 p149,1
+1998,Terric,tr,tr,qualifier,Terric,tr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>S>C,,"1998>2006, 2007>2014, 2015>2022",1998 p84 > 2006 p129 > 2007 p117 > 2014 p137 > 2015 p147 > 2022 p149,1
+1998,Thaptic,,,qualifier,Thaptoandic,,TRUE,2,TRUE,TRUE,FALSE,FALSE,misprint_read,X>C>C>S>S,1998>2006: buried andic layers -> Thaptandic; buried vitric layers -> Thaptovitric,"2006>2007, 2007>2014",1998 p88 > 2006 p114 > 2007 p110 > 2014 p121 > 2015 p128 > 2022 p128,1
+1998,Thaptic,,,qualifier,Thaptovitric,,FALSE,2,TRUE,TRUE,FALSE,FALSE,misprint_read,X>C>C>S>C,1998>2006: buried vitric layers -> Thaptovitric,"2006>2007, 2007>2014, 2015>2022",1998 p88 > 2006 p131 > 2007 p117 > 2014 p139 > 2015 p149 > 2022 p151,1
+1998,Thapto,b,b,specifier,Thapto,..b,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>S>S,,"1998>2006, 2006>2007, 2007>2014",1998 p85 > 2006 p132 > 2007 p119 > 2014 p24 > 2015 p199 > 2022 p153,1
+1998,Thaptoandic,,,qualifier,Thaptoandic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,R>C>C>S>S,1998>2006: renamed,"2006>2007, 2007>2014",1998 p90 > 2006 p114 > 2007 p110 > 2014 p121 > 2015 p128 > 2022 p128,1
+1998,Thaptohistic,hib,hib,qualifier,Thaptohistic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>S>C,,"1998>2006, 2007>2014, 2015>2022",1998 p80 > 2006 p121 > 2007 p113 > 2014 p128 > 2015 p135 > 2022 p136,1
+1998,Thaptovitric,,,qualifier,Thaptovitric,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>S>C,,"1998>2006, 2006>2007, 2007>2014, 2015>2022",1998 p90 > 2006 p131 > 2007 p117 > 2014 p139 > 2015 p149 > 2022 p151,1
+1998,Thionic,ti,ti,qualifier,Thionic,ti,TRUE,2,TRUE,FALSE,FALSE,FALSE,,C>S>X>S>C,2007>2014: thionic horizon starting within 100 cm -> Thionic,"1998>2006, 2015>2022",1998 p84 > 2006 p129 > 2007 p117 > 2014 p137 > 2015 p147 > 2022 p149,1
+1998,Thionic,ti,ti,qualifier,Sulfidic,sf,FALSE,2,TRUE,FALSE,FALSE,FALSE,,C>S>X>C>C,2007>2014: only a sulphidic layer 15 cm or more thick starting within 100 cm -> Sulfidic,"1998>2006, 2014>2015, 2015>2022",1998 p84 > 2006 p129 > 2007 p117 > 2014 p136 > 2015 p146 > 2022 p148,1
+1998,Toxic,tx,tx,qualifier,Toxic,tx,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>S>S,,"1998>2006, 2007>2014",1998 p84 > 2006 p129 > 2007 p118 > 2014 p137 > 2015 p147 > 2022 p149,1
+1998,Turbic,tu,tu,qualifier,Turbic,tu,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>S>C,,"1998>2006, 2007>2014, 2015>2022",1998 p84 > 2006 p130 > 2007 p118 > 2014 p138 > 2015 p148 > 2022 p150,1
+1998,Umbric,um,um,qualifier,Umbric,um,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>C>C,,"1998>2006, 2006>2007, 2007>2014, 2014>2015, 2015>2022",1998 p84 > 2006 p130 > 2007 p118 > 2014 p138 > 2015 p148 > 2022 p150,1
+1998,Umbriglossic,gsu,gsu,qualifier,Tonguiumbric,tw,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>R>C>C,2007>2014: renamed,"1998>2006, 2006>2007, 2014>2015, 2015>2022",1998 p80 > 2006 p120 > 2007 p113 > 2014 p138 > 2015 p148 > 2022 p150,1
+1998,Umbrihumic,huu,huu,qualifier,Humic,hu,TRUE,1,FALSE,TRUE,FALSE,FALSE,,M>C>C>C>S,1998>2006: merged,"2006>2007, 2007>2014, 2014>2015",1998 p81 > 2006 p121 > 2007 p113 > 2014 p128 > 2015 p135 > 2022 p137,1
+1998,Urbic,ub,ub,qualifier,Urbic,ub,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>S>S,,1998>2006,1998 p84 > 2006 p130 > 2007 p118 > 2014 p138 > 2015 p148 > 2022 p150,1
+1998,Vermic,vm,vm,qualifier,Vermic,vm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>S>S,,,1998 p84 > 2006 p130 > 2007 p118 > 2014 p138 > 2015 p148 > 2022 p150,1
+1998,Vertic,vr,vr,qualifier,Vertic,vr,TRUE,2,TRUE,FALSE,FALSE,FALSE,,C>S>X>C>S,2007>2014: vertic horizon starting within 100 cm -> Vertic,"1998>2006, 2014>2015",1998 p84 > 2006 p130 > 2007 p118 > 2014 p139 > 2015 p149 > 2022 p151,1
+1998,Vertic,vr,vr,qualifier,Protovertic,qv,FALSE,2,TRUE,FALSE,FALSE,FALSE,,C>S>X>C>S,2007>2014: only vertic properties (protovertic horizon) within 100 cm -> Protovertic,"1998>2006, 2014>2015",1998 p84 > 2006 p130 > 2007 p118 > 2014 p134 > 2015 p149 > 2022 p151,1
+1998,Vetic,vt,vt,qualifier,Geric,gr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>C>R,2015>2022: renamed,"1998>2006, 2007>2014, 2014>2015",1998 p85 > 2006 p131 > 2007 p118 > 2014 p139 > 2015 p149 > 2022 p135,1
+1998,Vitric,vi,vi,qualifier,Vitric,vi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>S>C,,"1998>2006, 2006>2007, 2015>2022",1998 p85 > 2006 p131 > 2007 p118 > 2014 p139 > 2015 p149 > 2022 p151,1
+1998,Xanthic,xa,xa,qualifier,Xanthic,xa,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>C>C,,"1998>2006, 2007>2014, 2014>2015, 2015>2022",1998 p85 > 2006 p131 > 2007 p119 > 2014 p139 > 2015 p149 > 2022 p151,1
+1998,Yermic,ye,ye,qualifier,Yermic,ye,TRUE,2,TRUE,FALSE,FALSE,FALSE,,S>S>C>S>C,,"2007>2014, 2015>2022",1998 p85 > 2006 p131 > 2007 p119 > 2014 p139 > 2015 p149 > 2022 p151,1
+1998,Yermic,ye,ye,qualifier,Paviyermic,vy,FALSE,2,TRUE,FALSE,FALSE,FALSE,,S>S>C>S>R,2015>2022: renamed,2007>2014,1998 p85 > 2006 p131 > 2007 p119 > 2014 p139 > 2015 p149 > 2022 p151,1
+2006,Abruptic,ap,ap,qualifier,Abruptic,ap,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>C,,"2007>2014, 2015>2022",2006 p113 > 2007 p109 > 2014 p120 > 2015 p127 > 2022 p127,1
+2006,Aceric,ae,ae,qualifier,Aceric,ae,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>S,,,2006 p113 > 2007 p109 > 2014 p120 > 2015 p127 > 2022 p127,1
+2006,Acric,ac,ac,qualifier,Acric,ac,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C>C,,"2007>2014, 2014>2015, 2015>2022",2006 p113 > 2007 p109 > 2014 p120 > 2015 p127 > 2022 p127,1
+2006,Acroxic,ao,ao,qualifier,Acroxic,ao,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>S,,,2006 p113 > 2007 p109 > 2014 p120 > 2015 p127 > 2022 p127,1
+2006,Albic,ab,ab,qualifier,Albic,ab,TRUE,2,TRUE,FALSE,FALSE,FALSE,,S>C>C>X,"2015>2022: layer of claric material that meets the 2022 albic horizon (over argic, natric, plinthic or spodic, or in a stagnic layer) -> Albic","2007>2014, 2014>2015",2006 p113 > 2007 p109 > 2014 p120 > 2015 p128 > 2022 p127,1
+2006,Albic,ab,ab,qualifier,Claric,cq,FALSE,2,TRUE,FALSE,FALSE,FALSE,,S>C>C>X,"2015>2022: albic material without the albic-horizon evidence, in Arenosols, >= 30 cm between 25 and 100 cm -> Claric; in other RSGs no qualifier","2007>2014, 2014>2015",2006 p113 > 2007 p109 > 2014 p120 > 2015 p128 > 2022 p130,1
+2006,Alcalic,ax,ax,qualifier,Alcalic,ax,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C>C,,"2007>2014, 2014>2015, 2015>2022",2006 p113 > 2007 p109 > 2014 p121 > 2015 p128 > 2022 p128,1
+2006,Alic,al,al,qualifier,Alic,al,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C>C,,"2007>2014, 2014>2015, 2015>2022",2006 p113 > 2007 p109 > 2014 p121 > 2015 p128 > 2022 p128,1
+2006,Aluandic,aa,aa,qualifier,Aluandic,aa,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>C,,"2006>2007, 2015>2022",2006 p114 > 2007 p109 > 2014 p121 > 2015 p128 > 2022 p128,1
+2006,Alumic,au,au,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,S>C>D,2014>2015: removed,2007>2014,2006 p114 > 2007 p110 > 2014 p121 > 2015 p-,1
+2006,Andic,an,an,qualifier,Andic,an,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>S,,2006>2007,2006 p114 > 2007 p110 > 2014 p121 > 2015 p128 > 2022 p128,1
+2006,Anthraquic,aq,aq,qualifier,Anthraquic,aq,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C>C,,"2007>2014, 2014>2015, 2015>2022",2006 p114 > 2007 p110 > 2014 p121 > 2015 p128 > 2022 p128,1
+2006,Anthric,am,am,qualifier,Anthric,ak,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C>S,,"2007>2014, 2014>2015",2006 p114 > 2007 p110 > 2014 p122 > 2015 p129 > 2022 p128,1
+2006,Anthrotoxic,atx,atx,qualifier,Toxic,tx,TRUE,1,FALSE,TRUE,FALSE,FALSE,,S>S>S>M,2015>2022: merged,,2006 p130 > 2007 p118 > 2014 p138 > 2015 p147 > 2022 p149,1
+2006,Arenic,ar,ar,qualifier,Arenic,ar,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C>C,,"2007>2014, 2014>2015, 2015>2022",2006 p114 > 2007 p110 > 2014 p122 > 2015 p129 > 2022 p128,1
+2006,Areninovic,anv,anv,qualifier,Areninovic,aj,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>S,,2007>2014,2006 p124 > 2007 p115 > 2014 p132 > 2015 p140 > 2022 p142,1
+2006,Aric,ai,ai,qualifier,Aric,ai,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>C,,"2007>2014, 2015>2022",2006 p115 > 2007 p110 > 2014 p122 > 2015 p129 > 2022 p129,1
+2006,Aridic,ad,ad,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,S>S>C>D,2015>2022: removed,2014>2015,2006 p115 > 2007 p110 > 2014 p122 > 2015 p129 > 2022 p-,1
+2006,Arzic,az,az,qualifier,Arzic,az,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>C,,2015>2022,2006 p115 > 2007 p110 > 2014 p122 > 2015 p129 > 2022 p129,1
+2006,Bathy,..d,..d,specifier,Bathy,..d,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>S,,"2006>2007, 2007>2014",2006 p131 > 2007 p119 > 2014 p24 > 2015 p199 > 2022 p153,1
+2006,Brunic,br,br,qualifier,Brunic,br,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>C,,"2006>2007, 2007>2014, 2015>2022",2006 p115 > 2007 p110 > 2014 p122 > 2015 p129 > 2022 p129,1
+2006,Calcaric,ca,ca,qualifier,Calcaric,ca,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C>C,,"2007>2014, 2014>2015, 2015>2022",2006 p115 > 2007 p110 > 2014 p122 > 2015 p129 > 2022 p129,1
+2006,Calcic,cc,cc,qualifier,Calcic,cc,TRUE,2,TRUE,FALSE,FALSE,FALSE,,S>X>S>C,2007>2014: calcic horizon starting within 100 cm -> Calcic,2015>2022,2006 p115 > 2007 p110 > 2014 p122 > 2015 p129 > 2022 p129,1
+2006,Calcic,cc,cc,qualifier,Protocalcic,qc,FALSE,2,TRUE,FALSE,FALSE,FALSE,,S>X>S>C,2007>2014: only concentrations of secondary carbonates (protocalcic properties) within 100 cm -> Protocalcic,2015>2022,2006 p115 > 2007 p110 > 2014 p122 > 2015 p129 > 2022 p129,1
+2006,Cambic,cm,cm,qualifier,Cambic,cm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>C,,"2006>2007, 2007>2014, 2015>2022",2006 p115 > 2007 p110 > 2014 p122 > 2015 p130 > 2022 p129,1
+2006,Carbic,cb,cb,qualifier,Carbic,cb,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>C,,"2006>2007, 2014>2015, 2015>2022",2006 p115 > 2007 p110 > 2014 p123 > 2015 p130 > 2022 p130,1
+2006,Carbonatic,cn,cn,qualifier,Carbonatic,cn,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>S,,2007>2014,2006 p115 > 2007 p110 > 2014 p123 > 2015 p130 > 2022 p130,1
+2006,Chloridic,cl,cl,qualifier,Chloridic,cl,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>S,,2007>2014,2006 p115 > 2007 p110 > 2014 p123 > 2015 p130 > 2022 p130,1
+2006,Chromic,cr,cr,qualifier,Chromic,cr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C>C,,"2007>2014, 2014>2015, 2015>2022",2006 p115 > 2007 p110 > 2014 p123 > 2015 p130 > 2022 p130,1
+2006,Clayic,ce,ce,qualifier,Clayic,ce,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C>C,,"2007>2014, 2014>2015, 2015>2022",2006 p115 > 2007 p110 > 2014 p123 > 2015 p130 > 2022 p130,1
+2006,Clayinovic,cnv,cnv,qualifier,Clayinovic,cj,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>S,,2007>2014,2006 p124 > 2007 p115 > 2014 p132 > 2015 p140 > 2022 p142,1
+2006,Colluvic,co,co,qualifier,Solimovic,sv,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C>R,2015>2022: renamed,"2007>2014, 2014>2015",2006 p116 > 2007 p111 > 2014 p123 > 2015 p130 > 2022 p147,1
+2006,Cryic,cy,cy,qualifier,Cryic,cy,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>C,,2015>2022,2006 p116 > 2007 p111 > 2014 p123 > 2015 p130 > 2022 p131,1
+2006,Cumuli,..c,..c,specifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,C>D,2007>2014: removed,2006>2007,2006 p131 > 2007 p119 > 2014 p-,1
+2006,Cutanic,ct,ct,qualifier,Cutanic,ct,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C>C,,"2007>2014, 2014>2015, 2015>2022",2006 p116 > 2007 p111 > 2014 p123 > 2015 p131 > 2022 p131,1
+2006,Densic,dn,dn,qualifier,Densic,dn,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>C,,"2007>2014, 2015>2022",2006 p116 > 2007 p111 > 2014 p123 > 2015 p131 > 2022 p131,1
+2006,Drainic,dr,dr,qualifier,Drainic,dr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>S,,2007>2014,2006 p116 > 2007 p111 > 2014 p124 > 2015 p131 > 2022 p131,1
+2006,Duric,du,du,qualifier,Duric,du,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>C,,2015>2022,2006 p116 > 2007 p111 > 2014 p124 > 2015 p131 > 2022 p131,1
+2006,Dystric,dy,dy,qualifier,Dystric,dy,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>C,,"2006>2007, 2007>2014, 2014>2015, 2015>2022",2006 p116 > 2007 p111 > 2014 p124 > 2015 p131 > 2022 p131,1
+2006,Ecotoxic,etx,etx,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,S>D,2007>2014: removed,,2006 p130 > 2007 p118 > 2014 p-,1
+2006,Ekranic,ek,ek,qualifier,Ekranic,ek,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>S,,2007>2014,2006 p117 > 2007 p111 > 2014 p124 > 2015 p132 > 2022 p132,1
+2006,Endo,..n,..n,specifier,Endo,..n,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>S,,"2006>2007, 2007>2014",2006 p131 > 2007 p119 > 2014 p23 > 2015 p199 > 2022 p153,1
+2006,Endoarenic,arn,arn,qualifier,Endoarenic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C>C,,"2007>2014, 2014>2015, 2015>2022",2006 p114 > 2007 p110 > 2014 p122 > 2015 p129 > 2022 p128,1
+2006,Endoclayic,cen,cen,qualifier,Endoclayic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C>C,,"2007>2014, 2014>2015, 2015>2022",2006 p116 > 2007 p111 > 2014 p123 > 2015 p130 > 2022 p130,1
+2006,Endoduric,nd,nd,qualifier,Endoduric,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>C,,"2007>2014, 2015>2022",2006 p116 > 2007 p111 > 2014 p124 > 2015 p131 > 2022 p131,1
+2006,Endodystric,ny,ny,qualifier,Endodystric,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C>C,,"2007>2014, 2014>2015, 2015>2022",2006 p116 > 2007 p111 > 2014 p124 > 2015 p131 > 2022 p131,1
+2006,Endoeutric,ne,ne,qualifier,Endoeutric,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C>C,,"2007>2014, 2014>2015, 2015>2022",2006 p117 > 2007 p111 > 2014 p124 > 2015 p132 > 2022 p132,1
+2006,Endofluvic,nf,nf,qualifier,Endofluvic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>C,,"2007>2014, 2015>2022",2006 p117 > 2007 p111 > 2014 p125 > 2015 p133 > 2022 p134,1
+2006,Endogleyic,ng,ng,qualifier,Endogleyic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>C,,"2006>2007, 2007>2014, 2014>2015, 2015>2022",2006 p117 > 2007 p111 > 2014 p127 > 2015 p135 > 2022 p135,1
+2006,Endoleptic,nl,nl,qualifier,Endoleptic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>C,,"2007>2014, 2015>2022",2006 p117 > 2007 p111 > 2014 p129 > 2015 p138 > 2022 p139,1
+2006,Endopetric,ptn,ptn,qualifier,Endopetric,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>S,,2007>2014,2006 p125 > 2007 p115 > 2014 p133 > 2015 p141 > 2022 p143,1
+2006,Endosalic,ns,ns,qualifier,Endosalic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>C,,"2006>2007, 2007>2014, 2015>2022",2006 p117 > 2007 p111 > 2014 p135 > 2015 p144 > 2022 p146,1
+2006,Endosiltic,sln,sln,qualifier,Endosiltic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C>C,,"2007>2014, 2014>2015, 2015>2022",2006 p127 > 2007 p117 > 2014 p135 > 2015 p144 > 2022 p146,1
+2006,Endoskeletic,skn,skn,qualifier,Endoskeletic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>S,,2007>2014,2006 p128 > 2007 p117 > 2014 p135 > 2015 p145 > 2022 p146,1
+2006,Endosodic,son,son,qualifier,Endosodic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>S,,2007>2014,2006 p128 > 2007 p117 > 2014 p135 > 2015 p145 > 2022 p147,1
+2006,Endostagnic,stn,stn,qualifier,Endostagnic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>C,,"2006>2007, 2007>2014, 2015>2022",2006 p128 > 2007 p117 > 2014 p136 > 2015 p146 > 2022 p147,1
+2006,Entic,et,et,qualifier,Entic,et,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C>C,,"2007>2014, 2014>2015, 2015>2022",2006 p117 > 2007 p111 > 2014 p124 > 2015 p132 > 2022 p132,1
+2006,Epi,..p,..p,specifier,Epi,..p,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>S,,"2006>2007, 2007>2014",2006 p131 > 2007 p119 > 2014 p23 > 2015 p199 > 2022 p153,1
+2006,Epiarenic,arp,arp,qualifier,Epiarenic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C>C,,"2007>2014, 2014>2015, 2015>2022",2006 p114 > 2007 p110 > 2014 p122 > 2015 p129 > 2022 p128,1
+2006,Epiclayic,cep,cep,qualifier,Epiclayic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C>C,,"2007>2014, 2014>2015, 2015>2022",2006 p115 > 2007 p110 > 2014 p123 > 2015 p130 > 2022 p130,1
+2006,Epidystric,ed,ed,qualifier,Epidystric,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C>C,,"2007>2014, 2014>2015, 2015>2022",2006 p116 > 2007 p111 > 2014 p124 > 2015 p131 > 2022 p131,1
+2006,Epieutric,ee,ee,qualifier,Epieutric,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C>C,,"2007>2014, 2014>2015, 2015>2022",2006 p117 > 2007 p111 > 2014 p124 > 2015 p132 > 2022 p132,1
+2006,Epigleyic,glp,glp,qualifier,Epigleyic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>C,,"2006>2007, 2007>2014, 2014>2015, 2015>2022",2006 p120 > 2007 p113 > 2014 p127 > 2015 p135 > 2022 p135,1
+2006,Epileptic,el,el,qualifier,Epileptic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>C,,"2007>2014, 2015>2022",2006 p117 > 2007 p111 > 2014 p129 > 2015 p138 > 2022 p139,1
+2006,Epipetric,ptp,ptp,qualifier,Epipetric,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>S,,2007>2014,2006 p125 > 2007 p115 > 2014 p133 > 2015 p141 > 2022 p143,1
+2006,Episalic,ea,ea,qualifier,Episalic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>C,,"2006>2007, 2007>2014, 2015>2022",2006 p117 > 2007 p111 > 2014 p135 > 2015 p144 > 2022 p146,1
+2006,Episiltic,slp,slp,qualifier,Episiltic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C>C,,"2007>2014, 2014>2015, 2015>2022",2006 p127 > 2007 p117 > 2014 p135 > 2015 p144 > 2022 p146,1
+2006,Episkeletic,skp,skp,qualifier,Episkeletic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>S,,2007>2014,2006 p128 > 2007 p117 > 2014 p135 > 2015 p145 > 2022 p146,1
+2006,Epistagnic,stn,stn,qualifier,Epistagnic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>C,,"2006>2007, 2007>2014, 2015>2022",2006 p128 > 2007 p117 > 2014 p136 > 2015 p146 > 2022 p147,1
+2006,Escalic,ec,ec,qualifier,Escalic,ec,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>S,,,2006 p117 > 2007 p111 > 2014 p124 > 2015 p132 > 2022 p132,1
+2006,Eutric,eu,eu,qualifier,Eutric,eu,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>C,,"2006>2007, 2007>2014, 2014>2015, 2015>2022",2006 p118 > 2007 p111 > 2014 p124 > 2015 p132 > 2022 p132,1
+2006,Eutrosilic,es,es,qualifier,Eutrosilic,es,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>S,,,2006 p118 > 2007 p112 > 2014 p125 > 2015 p133 > 2022 p133,1
+2006,Ferralic,fl,fl,qualifier,Ferralic,fl,TRUE,2,TRUE,FALSE,FALSE,FALSE,,S>X>S>C,2007>2014: ferralic horizon starting within 150 cm -> Ferralic,2015>2022,2006 p118 > 2007 p112 > 2014 p125 > 2015 p133 > 2022 p133,1
+2006,Ferralic,fl,fl,qualifier,Sideralic,se,FALSE,2,TRUE,FALSE,FALSE,FALSE,,S>X>S>C,2007>2014: only ferralic properties (no ferralic horizon) within 100 cm -> Sideralic,2015>2022,2006 p118 > 2007 p112 > 2014 p135 > 2015 p144 > 2022 p146,1
+2006,Ferric,fr,fr,qualifier,Ferric,fr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>C,,"2006>2007, 2014>2015, 2015>2022",2006 p118 > 2007 p112 > 2014 p125 > 2015 p133 > 2022 p134,1
+2006,Fibric,fi,fi,qualifier,Fibric,fi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>C,,2015>2022,2006 p119 > 2007 p112 > 2014 p125 > 2015 p133 > 2022 p134,1
+2006,Floatic,ft,ft,qualifier,Floatic,ft,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>S,,,2006 p119 > 2007 p112 > 2014 p125 > 2015 p133 > 2022 p134,1
+2006,Fluvic,fv,fv,qualifier,Fluvic,fv,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>C,,"2007>2014, 2015>2022",2006 p119 > 2007 p112 > 2014 p125 > 2015 p133 > 2022 p134,1
+2006,Folic,fo,fo,qualifier,Folic,fo,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>S,,2007>2014,2006 p119 > 2007 p112 > 2014 p126 > 2015 p133 > 2022 p134,1
+2006,Fractipetric,fp,fp,qualifier,Calcifractic,cf,TRUE,4,TRUE,FALSE,FALSE,FALSE,misprint_read,S>X>S>S,2007>2014: broken petrocalcic horizon -> Calcifractic,,2006 p119 > 2007 p112 > 2014 p126 > 2015 p134 > 2022 p134,1
+2006,Fractipetric,fp,fp,qualifier,Fractic,fc,FALSE,4,TRUE,FALSE,FALSE,FALSE,,S>X>S>C,2007>2014: any other broken cemented or indurated horizon (e.g. petroduric) -> Fractic,2015>2022,2006 p119 > 2007 p112 > 2014 p126 > 2015 p133 > 2022 p134,1
+2006,Fractipetric,fp,fp,qualifier,Gypsofractic,gf,FALSE,4,TRUE,FALSE,FALSE,FALSE,,S>X>S>R,2007>2014: broken petrogypsic horizon -> Gypsifractic | 2015>2022: renamed,,2006 p119 > 2007 p112 > 2014 p126 > 2015 p134 > 2022 p134,1
+2006,Fractipetric,fp,fp,qualifier,Pisoplinthic,px,FALSE,4,TRUE,FALSE,FALSE,FALSE,,S>X>C>M,2007>2014: broken petroplinthic horizon -> Plinthofractic | 2015>2022: merged,2014>2015,2006 p119 > 2007 p112 > 2014 p126 > 2015 p134 > 2022 p144,1
+2006,Fractiplinthic,fa,fa,qualifier,Pisoplinthic,px,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>R>C>M,2007>2014: renamed | 2015>2022: merged,2014>2015,2006 p119 > 2007 p112 > 2014 p126 > 2015 p134 > 2022 p144,1
+2006,Fragic,fg,fg,qualifier,Fragic,fg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>C,,"2006>2007, 2015>2022",2006 p119 > 2007 p112 > 2014 p126 > 2015 p134 > 2022 p135,1
+2006,Fulvic,fu,fu,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,S>S>S>D,2015>2022: removed,,2006 p119 > 2007 p112 > 2014 p126 > 2015 p134 > 2022 p-,1
+2006,Garbic,ga,ga,qualifier,Garbic,ga,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>C,,2015>2022,2006 p119 > 2007 p112 > 2014 p126 > 2015 p134 > 2022 p135,1
+2006,Gelic,ge,ge,qualifier,Gelic,ge,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>C,,"2007>2014, 2015>2022",2006 p119 > 2007 p112 > 2014 p126 > 2015 p134 > 2022 p135,1
+2006,Gelistagnic,gt,gt,qualifier,Gelistagnic,gt,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>S,,2007>2014,2006 p119 > 2007 p112 > 2014 p126 > 2015 p134 > 2022 p135,1
+2006,Geric,gr,gr,qualifier,Geric,gr,TRUE,2,TRUE,FALSE,FALSE,FALSE,,S>S>S>X,2015>2022: geric only by delta pH -> Geric only if ECEC < 6 cmolc/kg clay; otherwise no qualifier,,2006 p119 > 2007 p112 > 2014 p127 > 2015 p134 > 2022 p135,1
+2006,Geric,gr,gr,qualifier,Hypergeric,jq,FALSE,2,TRUE,FALSE,FALSE,FALSE,,S>S>S>X,2015>2022: ECEC (bases + Al) < 1.5 cmolc/kg clay within 100 cm -> Hypergeric (and Geric),,2006 p119 > 2007 p112 > 2014 p127 > 2015 p134 > 2022 p135,1
+2006,Gibbsic,gi,gi,qualifier,Gibbsic,gi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>C,,"2006>2007, 2015>2022",2006 p120 > 2007 p112 > 2014 p127 > 2015 p134 > 2022 p135,1
+2006,Glacic,gc,gc,qualifier,Glacic,gc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>S,,2006>2007,2006 p120 > 2007 p113 > 2014 p127 > 2015 p135 > 2022 p135,1
+2006,Gleyic,gl,gl,qualifier,Gleyic,gl,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>C,,"2006>2007, 2007>2014, 2014>2015, 2015>2022",2006 p120 > 2007 p113 > 2014 p127 > 2015 p135 > 2022 p135,1
+2006,Glossalbic,gb,gb,qualifier,Glossic,gs,TRUE,2,TRUE,FALSE,FALSE,FALSE,,S>X>S>C,"2007>2014: albic tongues into an argic horizon meeting the albeluvic glossae criteria (width, 10 cm continuity, 10 to 90 percent area) -> Glossic",2015>2022,2006 p113 > 2007 p109 > 2014 p127 > 2015 p135 > 2022 p136,1
+2006,Glossalbic,gb,gb,qualifier,Retic,rt,FALSE,2,TRUE,FALSE,FALSE,FALSE,,S>X>S>C,2007>2014: other interfingering of albic material into an argic or natric horizon meeting retic properties -> Retic,2015>2022,2006 p113 > 2007 p109 > 2014 p134 > 2015 p143 > 2022 p145,1
+2006,Glossic,gs,gs,qualifier,Tonguic,to,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>R>S>S,2007>2014: renamed,,2006 p120 > 2007 p113 > 2014 p137 > 2015 p147 > 2022 p149,1
+2006,Greyic,gz,gz,qualifier,Greyzemic,gz,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>R>C>C,2007>2014: renamed,"2006>2007, 2014>2015, 2015>2022",2006 p120 > 2007 p113 > 2014 p127 > 2015 p135 > 2022 p136,1
+2006,Grumic,gm,gm,qualifier,Grumic,gm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>C,,"2007>2014, 2015>2022",2006 p120 > 2007 p113 > 2014 p127 > 2015 p135 > 2022 p136,1
+2006,Gypsic,gy,gy,qualifier,Gypsic,gy,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>C,,2015>2022,2006 p120 > 2007 p113 > 2014 p127 > 2015 p135 > 2022 p136,1
+2006,Gypsiric,gp,gp,qualifier,Gypsiric,gp,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>C,,"2006>2007, 2007>2014, 2014>2015, 2015>2022",2006 p120 > 2007 p113 > 2014 p127 > 2015 p135 > 2022 p136,1
+2006,Haplic,ha,ha,qualifier,Haplic,ha,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>S,,,2006 p120 > 2007 p113 > 2014 p127 > 2015 p135 > 2022 p136,1
+2006,Hemic,hm,hm,qualifier,Hemic,hm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>C,,2015>2022,2006 p121 > 2007 p113 > 2014 p127 > 2015 p135 > 2022 p136,1
+2006,Histic,hi,hi,qualifier,Histic,hi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>C,,"2007>2014, 2015>2022",2006 p121 > 2007 p113 > 2014 p128 > 2015 p135 > 2022 p136,1
+2006,Hortic,ht,ht,qualifier,Hortic,ht,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C>C,,"2014>2015, 2015>2022",2006 p121 > 2007 p113 > 2014 p128 > 2015 p135 > 2022 p137,1
+2006,Humic,hu,hu,qualifier,Humic,hu,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>S,,"2006>2007, 2007>2014, 2014>2015",2006 p121 > 2007 p113 > 2014 p128 > 2015 p135 > 2022 p137,1
+2006,Hydragric,hg,hg,qualifier,Hydragric,hg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C>C,,"2014>2015, 2015>2022",2006 p121 > 2007 p113 > 2014 p128 > 2015 p136 > 2022 p137,1
+2006,Hydric,hy,hy,qualifier,Hydric,hy,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>C,,2015>2022,2006 p121 > 2007 p113 > 2014 p128 > 2015 p136 > 2022 p137,1
+2006,Hydrophobic,hf,hf,qualifier,Hydrophobic,hf,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>S,,,2006 p121 > 2007 p113 > 2014 p128 > 2015 p136 > 2022 p137,1
+2006,Hyper,..h,..h,specifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_free_specifier,S>C>D,2014>2015: removed,2007>2014,2006 p131 > 2007 p119 > 2014 p25 > 2015 p-,1
+2006,Hyperalbic,ha,ha,qualifier,Albic,ab,TRUE,2,TRUE,FALSE,FALSE,FALSE,,S>C>M>X,"2014>2015: merged | 2015>2022: layer of claric material that meets the 2022 albic horizon (over argic, natric, plinthic or spodic, or in a stagnic layer) -> Albic",2007>2014,2006 p113 > 2007 p109 > 2014 p121 > 2015 p128 > 2022 p127,1
+2006,Hyperalbic,ha,ha,qualifier,Claric,cq,FALSE,2,TRUE,FALSE,FALSE,FALSE,,S>C>M>X,"2014>2015: merged | 2015>2022: albic material without the albic-horizon evidence, in Arenosols, >= 30 cm between 25 and 100 cm -> Claric; in other RSGs no qualifier",2007>2014,2006 p113 > 2007 p109 > 2014 p121 > 2015 p128 > 2022 p130,1
+2006,Hyperalic,hl,hl,qualifier,Hyperalic,jl,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>C,,"2006>2007, 2007>2014, 2014>2015, 2015>2022",2006 p121 > 2007 p113 > 2014 p128 > 2015 p136 > 2022 p137,1
+2006,Hypercalcic,hc,hc,qualifier,Hypercalcic,jc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>C,,"2006>2007, 2007>2014, 2015>2022",2006 p121 > 2007 p114 > 2014 p122 > 2015 p129 > 2022 p129,1
+2006,Hyperduric,duh,duh,qualifier,Hyperduric,ju,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>C,,"2006>2007, 2015>2022",2006 p116 > 2007 p111 > 2014 p124 > 2015 p131 > 2022 p131,1
+2006,Hyperdystric,hd,hd,qualifier,Hyperdystric,jd,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>C,,"2007>2014, 2015>2022",2006 p117 > 2007 p111 > 2014 p124 > 2015 p131 > 2022 p132,1
+2006,Hypereutric,he,he,qualifier,Hypereutric,je,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>C,,"2007>2014, 2015>2022",2006 p118 > 2007 p112 > 2014 p125 > 2015 p132 > 2022 p133,1
+2006,Hyperferralic,flh,flh,qualifier,Hypersideralic,jr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>R>S>C,2007>2014: renamed,2015>2022,2006 p118 > 2007 p112 > 2014 p135 > 2015 p144 > 2022 p146,1
+2006,Hyperferric,frh,frh,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,C>D,2007>2014: removed,2006>2007,2006 p118 > 2007 p112 > 2014 p-,1
+2006,Hypergypsic,hp,hp,qualifier,Hypergypsic,jg,TRUE,1,FALSE,FALSE,FALSE,FALSE,misprint_read,C>C>S>C,,"2006>2007, 2007>2014, 2015>2022",2006 p122 > 2007 p114 > 2014 p127 > 2015 p135 > 2022 p136,1
+2006,Hyperhumic,huh,huh,qualifier,Hyperhumic,jh,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>S,,,2006 p121 > 2007 p113 > 2014 p128 > 2015 p136 > 2022 p137,1
+2006,Hyperochric,ho,ho,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,S>D,2007>2014: removed,,2006 p122 > 2007 p114 > 2014 p-,1
+2006,Hypersalic,hs,hs,qualifier,Hypersalic,jz,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>C,,"2006>2007, 2015>2022",2006 p122 > 2007 p114 > 2014 p128 > 2015 p144 > 2022 p146,1
+2006,Hyperskeletic,hk,hk,qualifier,Coarsic,cs,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C>R,2015>2022: renamed,2014>2015,2006 p122 > 2007 p114 > 2014 p129 > 2015 p136 > 2022 p130,1
+2006,Hyperthionic,tih,tih,qualifier,Hyperthionic,ji,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>C,,2015>2022,2006 p129 > 2007 p117 > 2014 p137 > 2015 p147 > 2022 p149,1
+2006,Hypo,..w,..w,specifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_free_specifier,S>C>D,2014>2015: removed,2007>2014,2006 p131 > 2007 p119 > 2014 p25 > 2015 p-,1
+2006,Hypocalcic,wc,wc,qualifier,Calcic,cc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>M,2015>2022: merged,2007>2014,2006 p122 > 2007 p114 > 2014 p122 > 2015 p129 > 2022 p129,1
+2006,Hypoferralic,flw,flw,qualifier,Sideralic,se,TRUE,1,FALSE,TRUE,FALSE,FALSE,,C>M>S>C,2007>2014: merged,"2006>2007, 2015>2022",2006 p118 > 2007 p112 > 2014 p135 > 2015 p144 > 2022 p146,1
+2006,Hypogypsic,wg,wg,qualifier,Gypsic,gy,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>M,2015>2022: merged,2007>2014,2006 p122 > 2007 p114 > 2014 p127 > 2015 p135 > 2022 p136,1
+2006,Hypoluvic,wl,wl,qualifier,Protoargic,qg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>R>S>S,2007>2014: renamed,,2006 p122 > 2007 p114 > 2014 p133 > 2015 p143 > 2022 p144,1
+2006,Hyposalic,ws,ws,qualifier,Protosalic,qz,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>R>S>C,2007>2014: renamed,2015>2022,2006 p122 > 2007 p114 > 2014 p135 > 2015 p144 > 2022 p146,1
+2006,Hyposodic,sow,sow;wn,qualifier,Protosodic,qs,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>R>S>C,2007>2014: renamed,2015>2022,2006 p122 > 2007 p114 > 2014 p136 > 2015 p145 > 2022 p147,1
+2006,Irragric,ir,ir,qualifier,Irragric,ir,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C>C,,"2014>2015, 2015>2022",2006 p122 > 2007 p114 > 2014 p129 > 2015 p137 > 2022 p138,1
+2006,Lamellic,ll,ll,qualifier,Lamellic,ll,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>C,,"2006>2007, 2007>2014, 2014>2015, 2015>2022",2006 p122 > 2007 p114 > 2014 p129 > 2015 p137 > 2022 p138,1
+2006,Laxic,la,la,qualifier,Laxic,la,TRUE,1,FALSE,FALSE,FALSE,FALSE,misprint_read,C>C>S>S,,"2006>2007, 2007>2014",2006 p122 > 2007 p114 > 2014 p129 > 2015 p138 > 2022 p139,1
+2006,Leptic,le,le,qualifier,Leptic,le,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>C,,2015>2022,2006 p122 > 2007 p114 > 2014 p129 > 2015 p138 > 2022 p139,1
+2006,Lignic,lg,lg,qualifier,Lignic,lg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C>S,,2014>2015,2006 p123 > 2007 p114 > 2014 p130 > 2015 p138 > 2022 p139,1
+2006,Limnic,lm,lm,qualifier,Limnic,lm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>C,,2015>2022,2006 p123 > 2007 p114 > 2014 p130 > 2015 p138 > 2022 p139,1
+2006,Linic,lc,lc,qualifier,Linic,lc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>S,,,2006 p123 > 2007 p114 > 2014 p130 > 2015 p138 > 2022 p139,1
+2006,Lithic,li,li,qualifier,Lithic,li,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>C,,2015>2022,2006 p123 > 2007 p114 > 2014 p130 > 2015 p138 > 2022 p139,1
+2006,Lixic,lx,lx,qualifier,Lixic,lx,TRUE,1,FALSE,FALSE,FALSE,FALSE,misprint_read,S>C>C>C,,"2007>2014, 2014>2015, 2015>2022",2006 p123 > 2007 p114 > 2014 p130 > 2015 p138 > 2022 p139,1
+2006,Luvic,lv,lv,qualifier,Luvic,lv,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C>C,,"2007>2014, 2014>2015, 2015>2022",2006 p123 > 2007 p114 > 2014 p130 > 2015 p138 > 2022 p140,1
+2006,Magnesic,mg,mg,qualifier,Magnesic,mg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>C,,2015>2022,2006 p123 > 2007 p114 > 2014 p130 > 2015 p139 > 2022 p140,1
+2006,Manganiferric,mf,mf,qualifier,Manganiferric,mf,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>S,,,2006 p123 > 2007 p115 > 2014 p125 > 2015 p133 > 2022 p134,1
+2006,Mazic,mz,mz,qualifier,Mazic,mz,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>C,,2015>2022,2006 p123 > 2007 p115 > 2014 p131 > 2015 p139 > 2022 p140,1
+2006,Melanic,ml,ml,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,S>S>S>D,2015>2022: removed,,2006 p124 > 2007 p115 > 2014 p131 > 2015 p139 > 2022 p-,1
+2006,Mesotrophic,ms,ms,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,S>C>S>D,2015>2022: removed,2007>2014,2006 p124 > 2007 p115 > 2014 p131 > 2015 p139 > 2022 p-,1
+2006,Mollic,mo,mo,qualifier,Mollic,mo,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>C,,"2006>2007, 2007>2014, 2014>2015, 2015>2022",2006 p124 > 2007 p115 > 2014 p131 > 2015 p139 > 2022 p141,1
+2006,Molliglossic,mi,mi,qualifier,Tonguimollic,tm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>R>C>C,2007>2014: renamed,"2006>2007, 2014>2015, 2015>2022",2006 p120 > 2007 p113 > 2014 p131 > 2015 p140 > 2022 p141,1
+2006,Natric,na,na,qualifier,Natric,na,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C>C,,"2007>2014, 2014>2015, 2015>2022",2006 p124 > 2007 p115 > 2014 p131 > 2015 p140 > 2022 p141,1
+2006,Nitic,ni,ni,qualifier,Nitic,ni,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>C,,2015>2022,2006 p124 > 2007 p115 > 2014 p131 > 2015 p140 > 2022 p142,1
+2006,Novic,nv,nv,qualifier,Novic,nv,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>S,,2007>2014,2006 p124 > 2007 p115 > 2014 p132 > 2015 p140 > 2022 p142,1
+2006,Nudilithic,nt,nt,qualifier,Nudilithic,nt,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>C,,2015>2022,2006 p123 > 2007 p114 > 2014 p130 > 2015 p138 > 2022 p139,1
+2006,Nudiyermic,yes,yes,qualifier,Nudiyermic,ny,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>C,,"2007>2014, 2015>2022",2006 p131 > 2007 p119 > 2014 p139 > 2015 p149 > 2022 p151,1
+2006,Ombric,om,om,qualifier,Ombric,om,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>C,,"2007>2014, 2015>2022",2006 p124 > 2007 p115 > 2014 p132 > 2015 p141 > 2022 p142,1
+2006,Ornithic,oc,oc,qualifier,Ornithic,oc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>C,,2015>2022,2006 p124 > 2007 p115 > 2014 p132 > 2015 p141 > 2022 p142,1
+2006,Ortho,..o,..o,specifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_free_specifier,S>C>D,2014>2015: removed,2007>2014,2006 p132 > 2007 p119 > 2014 p25 > 2015 p-,1
+2006,Orthodystric,dyo,dyo,qualifier,Orthodystric,od,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>C,,"2007>2014, 2015>2022",2006 p117 > 2007 p111 > 2014 p124 > 2015 p131 > 2022 p132,1
+2006,Orthoeutric,euo,euo,qualifier,Orthoeutric,oe,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>C,,"2007>2014, 2015>2022",2006 p118 > 2007 p112 > 2014 p125 > 2015 p132 > 2022 p133,1
+2006,Orthothionic,tio,tio,qualifier,Hypothionic,wi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>R>S>C,2007>2014: renamed,2015>2022,2006 p129 > 2007 p118 > 2014 p137 > 2015 p147 > 2022 p149,1
+2006,Ortsteinic,os,os,qualifier,Ortsteinic,os,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>C,,"2006>2007, 2007>2014, 2014>2015, 2015>2022",2006 p124 > 2007 p115 > 2014 p132 > 2015 p141 > 2022 p143,1
+2006,Oxyaquic,oa,oa,qualifier,Oxyaquic,oa,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C>C,,"2014>2015, 2015>2022",2006 p125 > 2007 p115 > 2014 p132 > 2015 p141 > 2022 p143,1
+2006,Pachic,ph,ph,qualifier,Pachic,ph,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>C,,"2006>2007, 2007>2014, 2014>2015, 2015>2022",2006 p125 > 2007 p115 > 2014 p132 > 2015 p141 > 2022 p143,1
+2006,Para,..r,..r,specifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,S>D,2007>2014: removed,,2006 p132 > 2007 p119 > 2014 p-,1
+2006,Pellic,pe,pe,qualifier,Pellic,pe,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>S,,2007>2014,2006 p125 > 2007 p115 > 2014 p132 > 2015 p141 > 2022 p143,1
+2006,Petric,pt,pt,qualifier,Petric,pt,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>S,,2007>2014,2006 p125 > 2007 p115 > 2014 p133 > 2015 p141 > 2022 p143,1
+2006,Petrocalcic,pc,pc,qualifier,Petrocalcic,pc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>C,,2015>2022,2006 p125 > 2007 p115 > 2014 p133 > 2015 p142 > 2022 p143,1
+2006,Petroduric,pd,pd,qualifier,Petroduric,pd,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>C,,2015>2022,2006 p125 > 2007 p115 > 2014 p133 > 2015 p142 > 2022 p143,1
+2006,Petrogleyic,py,py,qualifier,Limonic,ln,TRUE,1,FALSE,TRUE,FALSE,FALSE,,S>S>S>R,2015>2022: renamed,,2006 p125 > 2007 p115 > 2014 p133 > 2015 p142 > 2022 p139,1
+2006,Petrogypsic,pg,pg,qualifier,Petrogypsic,pg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>C,,2015>2022,2006 p125 > 2007 p115 > 2014 p133 > 2015 p142 > 2022 p143,1
+2006,Petroplinthic,pp,pp,qualifier,Petroplinthic,pp,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C>C,,"2014>2015, 2015>2022",2006 p125 > 2007 p115 > 2014 p133 > 2015 p142 > 2022 p143,1
+2006,Petrosalic,ps,ps,qualifier,Petrosalic,ps,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>S,,,2006 p125 > 2007 p115 > 2014 p133 > 2015 p142 > 2022 p143,1
+2006,Phytotoxic,ptx,ptx,qualifier,Toxic,tx,TRUE,1,FALSE,TRUE,FALSE,FALSE,,S>C>S>M,2015>2022: merged,2007>2014,2006 p130 > 2007 p118 > 2014 p138 > 2015 p147 > 2022 p149,1
+2006,Pisoplinthic,px,px,qualifier,Pisoplinthic,px,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>C,,2015>2022,2006 p125 > 2007 p116 > 2014 p133 > 2015 p142 > 2022 p144,1
+2006,Placic,pi,pi,qualifier,Placic,pi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>C,,"2007>2014, 2015>2022",2006 p125 > 2007 p116 > 2014 p133 > 2015 p142 > 2022 p144,1
+2006,Plaggic,pa,pa,qualifier,Plaggic,pa,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>C,,"2006>2007, 2014>2015, 2015>2022",2006 p126 > 2007 p116 > 2014 p133 > 2015 p142 > 2022 p144,1
+2006,Plinthic,pl,pl,qualifier,Plinthic,pl,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>C,,"2006>2007, 2014>2015, 2015>2022",2006 p126 > 2007 p116 > 2014 p133 > 2015 p142 > 2022 p144,1
+2006,Posic,po,po,qualifier,Posic,po,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>S,,2007>2014,2006 p126 > 2007 p116 > 2014 p133 > 2015 p142 > 2022 p144,1
+2006,Profondic,pf,pf,qualifier,Profondic,pn,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C>C,,"2007>2014, 2014>2015, 2015>2022",2006 p126 > 2007 p116 > 2014 p133 > 2015 p142 > 2022 p144,1
+2006,Protic,pr,pr,qualifier,Protic,pr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>S,,2007>2014,2006 p126 > 2007 p116 > 2014 p133 > 2015 p142 > 2022 p144,1
+2006,Proto,..t,..t,specifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_free_specifier,S>C>D,2014>2015: removed,2007>2014,2006 p132 > 2007 p119 > 2014 p25 > 2015 p-,1
+2006,Protothionic,tip,tip,qualifier,Sulfidic,sf,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>R>C>C,2007>2014: renamed,"2006>2007, 2014>2015, 2015>2022",2006 p129 > 2007 p118 > 2014 p136 > 2015 p146 > 2022 p148,1
+2006,Puffic,pu,pu,qualifier,Puffic,pu,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>C,,2015>2022,2006 p126 > 2007 p116 > 2014 p134 > 2015 p143 > 2022 p144,1
+2006,Reductaquic,ra,ra,qualifier,Reductaquic,ra,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C>S,,2014>2015,2006 p126 > 2007 p116 > 2014 p134 > 2015 p143 > 2022 p144,1
+2006,Reductic,rd,rd,qualifier,Reductic,rd,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>S,,2007>2014,2006 p126 > 2007 p116 > 2014 p134 > 2015 p143 > 2022 p145,1
+2006,Regic,rg,rg,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,S>C>D,2014>2015: removed,2007>2014,2006 p126 > 2007 p116 > 2014 p134 > 2015 p-,1
+2006,Rendzic,rz,rz,qualifier,Rendzic,rz,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>S,,2006>2007,2006 p126 > 2007 p116 > 2014 p134 > 2015 p143 > 2022 p145,1
+2006,Rheic,rh,rh,qualifier,Rheic,rh,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>C,,"2007>2014, 2015>2022",2006 p126 > 2007 p116 > 2014 p134 > 2015 p144 > 2022 p145,1
+2006,Rhodic,ro,ro,qualifier,Rhodic,ro,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C>C,,"2007>2014, 2014>2015, 2015>2022",2006 p126 > 2007 p116 > 2014 p134 > 2015 p144 > 2022 p145,1
+2006,Rubic,ru,ru,qualifier,Rubic,ru,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C>S,,2014>2015,2006 p126 > 2007 p116 > 2014 p135 > 2015 p144 > 2022 p145,1
+2006,Ruptic,rp,rp,qualifier,Raptic,rp,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>R>C,2014>2015: renamed,2015>2022,2006 p126 > 2007 p116 > 2014 p135 > 2015 p143 > 2022 p144,1
+2006,Rustic,rs,rs,qualifier,Rustic,rs,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>C,,"2006>2007, 2007>2014, 2014>2015, 2015>2022",2006 p127 > 2007 p116 > 2014 p135 > 2015 p144 > 2022 p145,1
+2006,Salic,sz,sz,qualifier,Salic,sz,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>C,,"2006>2007, 2015>2022",2006 p127 > 2007 p116 > 2014 p135 > 2015 p144 > 2022 p146,1
+2006,Sapric,sa,sa,qualifier,Sapric,sa,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>C,,2015>2022,2006 p127 > 2007 p116 > 2014 p135 > 2015 p144 > 2022 p146,1
+2006,Silandic,sn,sn,qualifier,Silandic,sn,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>C,,"2006>2007, 2015>2022",2006 p127 > 2007 p116 > 2014 p135 > 2015 p144 > 2022 p146,1
+2006,Siltic,sl,sl,qualifier,Siltic,sl,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C>C,,"2007>2014, 2014>2015, 2015>2022",2006 p127 > 2007 p116 > 2014 p135 > 2015 p144 > 2022 p146,1
+2006,Siltinovic,snv,snv,qualifier,Siltinovic,sj,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>S,,2007>2014,2006 p124 > 2007 p115 > 2014 p132 > 2015 p141 > 2022 p142,1
+2006,Skeletic,sk,sk,qualifier,Skeletic,sk,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>S,,,2006 p127 > 2007 p117 > 2014 p135 > 2015 p145 > 2022 p146,1
+2006,Sodic,so,so,qualifier,Sodic,so,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>S,,2007>2014,2006 p128 > 2007 p117 > 2014 p135 > 2015 p145 > 2022 p147,1
+2006,Solodic,sc,sc,qualifier,,,TRUE,1,FALSE,TRUE,FALSE,TRUE,no_equivalent,S>D,2007>2014: removed,,2006 p128 > 2007 p117 > 2014 p-,1
+2006,Sombric,sm,sm,qualifier,Sombric,sb,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C>C,,"2014>2015, 2015>2022",2006 p128 > 2007 p117 > 2014 p136 > 2015 p145 > 2022 p147,1
+2006,Spodic,sd,sd,qualifier,Spodic,sd,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C>C,,"2006>2007, 2014>2015, 2015>2022",2006 p128 > 2007 p117 > 2014 p136 > 2015 p145 > 2022 p147,1
+2006,Spolic,sp,sp,qualifier,Spolic,sp,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>S,,,2006 p128 > 2007 p117 > 2014 p136 > 2015 p145 > 2022 p147,1
+2006,Stagnic,st,st,qualifier,Stagnic,st,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>C,,"2006>2007, 2007>2014, 2015>2022",2006 p128 > 2007 p117 > 2014 p136 > 2015 p146 > 2022 p147,1
+2006,Subaquatic,sq,sq,qualifier,Subaquatic,sq,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>S,,"2006>2007, 2007>2014",2006 p128 > 2007 p117 > 2014 p136 > 2015 p146 > 2022 p148,1
+2006,Sulphatic,su,su,qualifier,Sulfatic,su,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>R>S>S,2007>2014: renamed,,2006 p129 > 2007 p117 > 2014 p136 > 2015 p146 > 2022 p148,1
+2006,Takyric,ty,ty,qualifier,Takyric,ty,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>C,,"2007>2014, 2015>2022",2006 p129 > 2007 p117 > 2014 p137 > 2015 p146 > 2022 p148,1
+2006,Technic,te,te,qualifier,Technic,te,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>C,,"2007>2014, 2015>2022",2006 p129 > 2007 p117 > 2014 p137 > 2015 p146 > 2022 p148,1
+2006,Tephric,tf,tf,qualifier,Tephric,tf,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>C,,"2006>2007, 2007>2014, 2014>2015, 2015>2022",2006 p129 > 2007 p117 > 2014 p137 > 2015 p147 > 2022 p149,1
+2006,Terric,tr,tr,qualifier,Terric,tr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>C,,"2007>2014, 2015>2022",2006 p129 > 2007 p117 > 2014 p137 > 2015 p147 > 2022 p149,1
+2006,Thaptaluandic,aab,aab,qualifier,Thaptoaluandic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>C,,"2006>2007, 2007>2014, 2015>2022",2006 p114 > 2007 p109 > 2014 p121 > 2015 p128 > 2022 p128,1
+2006,Thaptandic,ba,ba,qualifier,Thaptoandic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>S,,"2006>2007, 2007>2014",2006 p114 > 2007 p110 > 2014 p121 > 2015 p128 > 2022 p128,1
+2006,Thapto,..b,..b,specifier,Thapto,..b,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>S,,"2006>2007, 2007>2014",2006 p132 > 2007 p119 > 2014 p24 > 2015 p199 > 2022 p153,1
+2006,Thaptofolic,fob,fob,qualifier,Thaptofolic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>S,,2007>2014,2006 p119 > 2007 p112 > 2014 p126 > 2015 p133 > 2022 p134,1
+2006,Thaptohistic,hib,hib,qualifier,Thaptohistic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>C,,"2007>2014, 2015>2022",2006 p121 > 2007 p113 > 2014 p128 > 2015 p135 > 2022 p136,1
+2006,Thaptosilandic,snb,snb,qualifier,Thaptosilandic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>C,,"2006>2007, 2007>2014, 2015>2022",2006 p127 > 2007 p116 > 2014 p135 > 2015 p144 > 2022 p146,1
+2006,Thaptovitric,bv,bv,qualifier,Thaptovitric,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>C,,"2006>2007, 2007>2014, 2015>2022",2006 p129 > 2007 p117 > 2014 p139 > 2015 p149 > 2022 p151,1
+2006,Thionic,ti,ti,qualifier,Thionic,ti,TRUE,2,TRUE,FALSE,FALSE,FALSE,,S>X>S>C,2007>2014: thionic horizon starting within 100 cm -> Thionic,2015>2022,2006 p129 > 2007 p117 > 2014 p137 > 2015 p147 > 2022 p149,1
+2006,Thionic,ti,ti,qualifier,Sulfidic,sf,FALSE,2,TRUE,FALSE,FALSE,FALSE,,S>X>C>C,2007>2014: only a sulphidic layer 15 cm or more thick starting within 100 cm -> Sulfidic,"2014>2015, 2015>2022",2006 p129 > 2007 p117 > 2014 p136 > 2015 p146 > 2022 p148,1
+2006,Thixotropic,tp,tp,qualifier,Thixotropic,tp,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>S,,,2006 p129 > 2007 p118 > 2014 p137 > 2015 p147 > 2022 p149,1
+2006,Tidalic,td,td,qualifier,Tidalic,td,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C>S,,2014>2015,2006 p129 > 2007 p118 > 2014 p137 > 2015 p147 > 2022 p149,1
+2006,Toxic,tx,tx,qualifier,Toxic,tx,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>S,,2007>2014,2006 p129 > 2007 p118 > 2014 p137 > 2015 p147 > 2022 p149,1
+2006,Transportic,tn,tn,qualifier,Transportic,tn,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S>C,,"2006>2007, 2007>2014, 2015>2022",2006 p130 > 2007 p118 > 2014 p138 > 2015 p148 > 2022 p149,1
+2006,Turbic,tu,tu,qualifier,Turbic,tu,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S>C,,"2007>2014, 2015>2022",2006 p130 > 2007 p118 > 2014 p138 > 2015 p148 > 2022 p150,1
+2006,Umbric,um,um,qualifier,Umbric,um,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C>C,,"2006>2007, 2007>2014, 2014>2015, 2015>2022",2006 p130 > 2007 p118 > 2014 p138 > 2015 p148 > 2022 p150,1
+2006,Umbriglossic,ug,ug,qualifier,Tonguiumbric,tw,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>R>C>C,2007>2014: renamed,"2006>2007, 2014>2015, 2015>2022",2006 p120 > 2007 p113 > 2014 p138 > 2015 p148 > 2022 p150,1
+2006,Urbic,ub,ub,qualifier,Urbic,ub,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>S,,,2006 p130 > 2007 p118 > 2014 p138 > 2015 p148 > 2022 p150,1
+2006,Vermic,vm,vm,qualifier,Vermic,vm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S>S,,,2006 p130 > 2007 p118 > 2014 p138 > 2015 p148 > 2022 p150,1
+2006,Vertic,vr,vr,qualifier,Vertic,vr,TRUE,2,TRUE,FALSE,FALSE,FALSE,,S>X>C>S,2007>2014: vertic horizon starting within 100 cm -> Vertic,2014>2015,2006 p130 > 2007 p118 > 2014 p139 > 2015 p149 > 2022 p151,1
+2006,Vertic,vr,vr,qualifier,Protovertic,qv,FALSE,2,TRUE,FALSE,FALSE,FALSE,,S>X>C>S,2007>2014: only vertic properties (protovertic horizon) within 100 cm -> Protovertic,2014>2015,2006 p130 > 2007 p118 > 2014 p134 > 2015 p149 > 2022 p151,1
+2006,Vetic,vt,vt,qualifier,Geric,gr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C>R,2015>2022: renamed,"2007>2014, 2014>2015",2006 p131 > 2007 p118 > 2014 p139 > 2015 p149 > 2022 p135,1
+2006,Vitric,vi,vi,qualifier,Vitric,vi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S>C,,"2006>2007, 2015>2022",2006 p131 > 2007 p118 > 2014 p139 > 2015 p149 > 2022 p151,1
+2006,Voronic,vo,vo,qualifier,Chernic,ch,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>R>C>C,2007>2014: renamed,"2014>2015, 2015>2022",2006 p131 > 2007 p118 > 2014 p123 > 2015 p130 > 2022 p130,1
+2006,Xanthic,xa,xa,qualifier,Xanthic,xa,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C>C,,"2007>2014, 2014>2015, 2015>2022",2006 p131 > 2007 p119 > 2014 p139 > 2015 p149 > 2022 p151,1
+2006,Yermic,ye,ye,qualifier,Yermic,ye,TRUE,2,TRUE,FALSE,FALSE,FALSE,,S>C>S>C,,"2007>2014, 2015>2022",2006 p131 > 2007 p119 > 2014 p139 > 2015 p149 > 2022 p151,1
+2006,Yermic,ye,ye,qualifier,Paviyermic,vy,FALSE,2,TRUE,FALSE,FALSE,FALSE,,S>C>S>R,2015>2022: renamed,2007>2014,2006 p131 > 2007 p119 > 2014 p139 > 2015 p149 > 2022 p151,1
+2006,Zootoxic,ztx,ztx,qualifier,Toxic,tx,TRUE,1,FALSE,TRUE,FALSE,FALSE,,S>S>S>M,2015>2022: merged,,2006 p130 > 2007 p118 > 2014 p138 > 2015 p147 > 2022 p149,1
+2007,Abruptic,ap,ap,qualifier,Abruptic,ap,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p109 > 2014 p120 > 2015 p127 > 2022 p127,1
+2007,Aceric,ae,ae,qualifier,Aceric,ae,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S,,,2007 p109 > 2014 p120 > 2015 p127 > 2022 p127,1
+2007,Acric,ac,ac,qualifier,Acric,ac,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p109 > 2014 p120 > 2015 p127 > 2022 p127,1
+2007,Acroxic,ao,ao,qualifier,Acroxic,ao,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S,,,2007 p109 > 2014 p120 > 2015 p127 > 2022 p127,1
+2007,Albic,ab,ab,qualifier,Albic,ab,TRUE,2,TRUE,FALSE,FALSE,FALSE,,C>C>X,"2015>2022: layer of claric material that meets the 2022 albic horizon (over argic, natric, plinthic or spodic, or in a stagnic layer) -> Albic","2007>2014, 2014>2015",2007 p109 > 2014 p120 > 2015 p128 > 2022 p127,1
+2007,Albic,ab,ab,qualifier,Claric,cq,FALSE,2,TRUE,FALSE,FALSE,FALSE,,C>C>X,"2015>2022: albic material without the albic-horizon evidence, in Arenosols, >= 30 cm between 25 and 100 cm -> Claric; in other RSGs no qualifier","2007>2014, 2014>2015",2007 p109 > 2014 p120 > 2015 p128 > 2022 p130,1
+2007,Alcalic,ax,ax,qualifier,Alcalic,ax,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p109 > 2014 p121 > 2015 p128 > 2022 p128,1
+2007,Alic,al,al,qualifier,Alic,al,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p109 > 2014 p121 > 2015 p128 > 2022 p128,1
+2007,Aluandic,aa,aa,qualifier,Aluandic,aa,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p109 > 2014 p121 > 2015 p128 > 2022 p128,1
+2007,Alumic,au,au,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,C>D,2014>2015: removed,2007>2014,2007 p110 > 2014 p121 > 2015 p-,1
+2007,Andic,an,an,qualifier,Andic,an,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S,,,2007 p110 > 2014 p121 > 2015 p128 > 2022 p128,1
+2007,Anthraquic,aq,aq,qualifier,Anthraquic,aq,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p110 > 2014 p121 > 2015 p128 > 2022 p128,1
+2007,Anthric,am,am,qualifier,Anthric,ak,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S,,"2007>2014, 2014>2015",2007 p110 > 2014 p122 > 2015 p129 > 2022 p128,1
+2007,Anthrotoxic,atx,atx,qualifier,Toxic,tx,TRUE,1,FALSE,TRUE,FALSE,FALSE,,S>S>M,2015>2022: merged,,2007 p118 > 2014 p138 > 2015 p147 > 2022 p149,1
+2007,Arenic,ar,ar,qualifier,Arenic,ar,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p110 > 2014 p122 > 2015 p129 > 2022 p128,1
+2007,Areninovic,anv,anv,qualifier,Areninovic,aj,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S,,2007>2014,2007 p115 > 2014 p132 > 2015 p140 > 2022 p142,1
+2007,Aric,ai,ai,qualifier,Aric,ai,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p110 > 2014 p122 > 2015 p129 > 2022 p129,1
+2007,Aridic,ad,ad,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,S>C>D,2015>2022: removed,2014>2015,2007 p110 > 2014 p122 > 2015 p129 > 2022 p-,1
+2007,Arzic,az,az,qualifier,Arzic,az,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p110 > 2014 p122 > 2015 p129 > 2022 p129,1
+2007,Bathy,..d,..d,specifier,Bathy,..d,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S,,2007>2014,2007 p119 > 2014 p24 > 2015 p199 > 2022 p153,1
+2007,Brunic,br,br,qualifier,Brunic,br,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p110 > 2014 p122 > 2015 p129 > 2022 p129,1
+2007,Calcaric,ca,ca,qualifier,Calcaric,ca,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p110 > 2014 p122 > 2015 p129 > 2022 p129,1
+2007,Calcic,cc,cc,qualifier,Calcic,cc,TRUE,2,TRUE,FALSE,FALSE,FALSE,,X>S>C,2007>2014: calcic horizon starting within 100 cm -> Calcic,2015>2022,2007 p110 > 2014 p122 > 2015 p129 > 2022 p129,1
+2007,Calcic,cc,cc,qualifier,Protocalcic,qc,FALSE,2,TRUE,FALSE,FALSE,FALSE,,X>S>C,2007>2014: only concentrations of secondary carbonates (protocalcic properties) within 100 cm -> Protocalcic,2015>2022,2007 p110 > 2014 p122 > 2015 p129 > 2022 p129,1
+2007,Cambic,cm,cm,qualifier,Cambic,cm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p110 > 2014 p122 > 2015 p130 > 2022 p129,1
+2007,Carbic,cb,cb,qualifier,Carbic,cb,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C,,"2014>2015, 2015>2022",2007 p110 > 2014 p123 > 2015 p130 > 2022 p130,1
+2007,Carbonatic,cn,cn,qualifier,Carbonatic,cn,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S,,2007>2014,2007 p110 > 2014 p123 > 2015 p130 > 2022 p130,1
+2007,Chloridic,cl,cl,qualifier,Chloridic,cl,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S,,2007>2014,2007 p110 > 2014 p123 > 2015 p130 > 2022 p130,1
+2007,Chromic,cr,cr,qualifier,Chromic,cr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p110 > 2014 p123 > 2015 p130 > 2022 p130,1
+2007,Clayic,ce,ce,qualifier,Clayic,ce,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p110 > 2014 p123 > 2015 p130 > 2022 p130,1
+2007,Clayinovic,cnv,cnv,qualifier,Clayinovic,cj,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S,,2007>2014,2007 p115 > 2014 p132 > 2015 p140 > 2022 p142,1
+2007,Colluvic,co,co,qualifier,Solimovic,sv,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>R,2015>2022: renamed,"2007>2014, 2014>2015",2007 p111 > 2014 p123 > 2015 p130 > 2022 p147,1
+2007,Cryic,cy,cy,qualifier,Cryic,cy,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p111 > 2014 p123 > 2015 p130 > 2022 p131,1
+2007,Cumuli,..c,..c,specifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,D,2007>2014: removed,,2007 p119 > 2014 p-,1
+2007,Cutanic,ct,ct,qualifier,Cutanic,ct,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p111 > 2014 p123 > 2015 p131 > 2022 p131,1
+2007,Densic,dn,dn,qualifier,Densic,dn,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p111 > 2014 p123 > 2015 p131 > 2022 p131,1
+2007,Drainic,dr,dr,qualifier,Drainic,dr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S,,2007>2014,2007 p111 > 2014 p124 > 2015 p131 > 2022 p131,1
+2007,Duric,du,du,qualifier,Duric,du,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p111 > 2014 p124 > 2015 p131 > 2022 p131,1
+2007,Dystric,dy,dy,qualifier,Dystric,dy,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p111 > 2014 p124 > 2015 p131 > 2022 p131,1
+2007,Ecotoxic,etx,etx,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,D,2007>2014: removed,,2007 p118 > 2014 p-,1
+2007,Ekranic,ek,ek,qualifier,Ekranic,ek,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S,,2007>2014,2007 p111 > 2014 p124 > 2015 p132 > 2022 p132,1
+2007,Endo,..n,..n,specifier,Endo,..n,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S,,2007>2014,2007 p119 > 2014 p23 > 2015 p199 > 2022 p153,1
+2007,Endoarenic,arn,arn,qualifier,Endoarenic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p110 > 2014 p122 > 2015 p129 > 2022 p128,1
+2007,Endoclayic,cen,cen,qualifier,Endoclayic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p111 > 2014 p123 > 2015 p130 > 2022 p130,1
+2007,Endoduric,nd,nd,qualifier,Endoduric,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p111 > 2014 p124 > 2015 p131 > 2022 p131,1
+2007,Endodystric,ny,ny,qualifier,Endodystric,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p111 > 2014 p124 > 2015 p131 > 2022 p131,1
+2007,Endoeutric,ne,ne,qualifier,Endoeutric,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p111 > 2014 p124 > 2015 p132 > 2022 p132,1
+2007,Endofluvic,nf,nf,qualifier,Endofluvic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p111 > 2014 p125 > 2015 p133 > 2022 p134,1
+2007,Endogleyic,ng,ng,qualifier,Endogleyic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p111 > 2014 p127 > 2015 p135 > 2022 p135,1
+2007,Endoleptic,nl,nl,qualifier,Endoleptic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p111 > 2014 p129 > 2015 p138 > 2022 p139,1
+2007,Endopetric,ptn,ptn,qualifier,Endopetric,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S,,2007>2014,2007 p115 > 2014 p133 > 2015 p141 > 2022 p143,1
+2007,Endosalic,ns,ns,qualifier,Endosalic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p111 > 2014 p135 > 2015 p144 > 2022 p146,1
+2007,Endosiltic,sln,sln,qualifier,Endosiltic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p117 > 2014 p135 > 2015 p144 > 2022 p146,1
+2007,Endoskeletic,skn,skn,qualifier,Endoskeletic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S,,2007>2014,2007 p117 > 2014 p135 > 2015 p145 > 2022 p146,1
+2007,Endosodic,son,son,qualifier,Endosodic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S,,2007>2014,2007 p117 > 2014 p135 > 2015 p145 > 2022 p147,1
+2007,Endostagnic,stn,stn,qualifier,Endostagnic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p117 > 2014 p136 > 2015 p146 > 2022 p147,1
+2007,Entic,et,et,qualifier,Entic,et,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p111 > 2014 p124 > 2015 p132 > 2022 p132,1
+2007,Epi,..p,..p,specifier,Epi,..p,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S,,2007>2014,2007 p119 > 2014 p23 > 2015 p199 > 2022 p153,1
+2007,Epiarenic,arp,arp,qualifier,Epiarenic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p110 > 2014 p122 > 2015 p129 > 2022 p128,1
+2007,Epiclayic,cep,cep,qualifier,Epiclayic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p110 > 2014 p123 > 2015 p130 > 2022 p130,1
+2007,Epidystric,ed,ed,qualifier,Epidystric,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p111 > 2014 p124 > 2015 p131 > 2022 p131,1
+2007,Epieutric,ee,ee,qualifier,Epieutric,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p111 > 2014 p124 > 2015 p132 > 2022 p132,1
+2007,Epigleyic,glp,glp,qualifier,Epigleyic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p113 > 2014 p127 > 2015 p135 > 2022 p135,1
+2007,Epileptic,el,el,qualifier,Epileptic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p111 > 2014 p129 > 2015 p138 > 2022 p139,1
+2007,Epipetric,ptp,ptp,qualifier,Epipetric,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S,,2007>2014,2007 p115 > 2014 p133 > 2015 p141 > 2022 p143,1
+2007,Episalic,ea,ea,qualifier,Episalic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p111 > 2014 p135 > 2015 p144 > 2022 p146,1
+2007,Episiltic,slp,slp,qualifier,Episiltic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p117 > 2014 p135 > 2015 p144 > 2022 p146,1
+2007,Episkeletic,skp,skp,qualifier,Episkeletic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S,,2007>2014,2007 p117 > 2014 p135 > 2015 p145 > 2022 p146,1
+2007,Epistagnic,stn,stn,qualifier,Epistagnic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p117 > 2014 p136 > 2015 p146 > 2022 p147,1
+2007,Escalic,ec,ec,qualifier,Escalic,ec,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S,,,2007 p111 > 2014 p124 > 2015 p132 > 2022 p132,1
+2007,Eutric,eu,eu,qualifier,Eutric,eu,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p111 > 2014 p124 > 2015 p132 > 2022 p132,1
+2007,Eutrosilic,es,es,qualifier,Eutrosilic,es,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S,,,2007 p112 > 2014 p125 > 2015 p133 > 2022 p133,1
+2007,Ferralic,fl,fl,qualifier,Ferralic,fl,TRUE,2,TRUE,FALSE,FALSE,FALSE,,X>S>C,2007>2014: ferralic horizon starting within 150 cm -> Ferralic,2015>2022,2007 p112 > 2014 p125 > 2015 p133 > 2022 p133,1
+2007,Ferralic,fl,fl,qualifier,Sideralic,se,FALSE,2,TRUE,FALSE,FALSE,FALSE,,X>S>C,2007>2014: only ferralic properties (no ferralic horizon) within 100 cm -> Sideralic,2015>2022,2007 p112 > 2014 p135 > 2015 p144 > 2022 p146,1
+2007,Ferric,fr,fr,qualifier,Ferric,fr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C,,"2014>2015, 2015>2022",2007 p112 > 2014 p125 > 2015 p133 > 2022 p134,1
+2007,Fibric,fi,fi,qualifier,Fibric,fi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p112 > 2014 p125 > 2015 p133 > 2022 p134,1
+2007,Floatic,ft,ft,qualifier,Floatic,ft,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S,,,2007 p112 > 2014 p125 > 2015 p133 > 2022 p134,1
+2007,Fluvic,fv,fv,qualifier,Fluvic,fv,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p112 > 2014 p125 > 2015 p133 > 2022 p134,1
+2007,Folic,fo,fo,qualifier,Folic,fo,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S,,2007>2014,2007 p112 > 2014 p126 > 2015 p133 > 2022 p134,1
+2007,Fractipetric,fp,fp,qualifier,Calcifractic,cf,TRUE,4,TRUE,FALSE,FALSE,FALSE,misprint_read,X>S>S,2007>2014: broken petrocalcic horizon -> Calcifractic,,2007 p112 > 2014 p126 > 2015 p134 > 2022 p134,1
+2007,Fractipetric,fp,fp,qualifier,Fractic,fc,FALSE,4,TRUE,FALSE,FALSE,FALSE,,X>S>C,2007>2014: any other broken cemented or indurated horizon (e.g. petroduric) -> Fractic,2015>2022,2007 p112 > 2014 p126 > 2015 p133 > 2022 p134,1
+2007,Fractipetric,fp,fp,qualifier,Gypsofractic,gf,FALSE,4,TRUE,FALSE,FALSE,FALSE,,X>S>R,2007>2014: broken petrogypsic horizon -> Gypsifractic | 2015>2022: renamed,,2007 p112 > 2014 p126 > 2015 p134 > 2022 p134,1
+2007,Fractipetric,fp,fp,qualifier,Pisoplinthic,px,FALSE,4,TRUE,FALSE,FALSE,FALSE,,X>C>M,2007>2014: broken petroplinthic horizon -> Plinthofractic | 2015>2022: merged,2014>2015,2007 p112 > 2014 p126 > 2015 p134 > 2022 p144,1
+2007,Fractiplinthic,fa,fa,qualifier,Pisoplinthic,px,TRUE,1,FALSE,FALSE,FALSE,FALSE,,R>C>M,2007>2014: renamed | 2015>2022: merged,2014>2015,2007 p112 > 2014 p126 > 2015 p134 > 2022 p144,1
+2007,Fragic,fg,fg,qualifier,Fragic,fg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p112 > 2014 p126 > 2015 p134 > 2022 p135,1
+2007,Fulvic,fu,fu,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,S>S>D,2015>2022: removed,,2007 p112 > 2014 p126 > 2015 p134 > 2022 p-,1
+2007,Garbic,ga,ga,qualifier,Garbic,ga,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p112 > 2014 p126 > 2015 p134 > 2022 p135,1
+2007,Gelic,ge,ge,qualifier,Gelic,ge,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p112 > 2014 p126 > 2015 p134 > 2022 p135,1
+2007,Gelistagnic,gt,gt,qualifier,Gelistagnic,gt,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S,,2007>2014,2007 p112 > 2014 p126 > 2015 p134 > 2022 p135,1
+2007,Geric,gr,gr,qualifier,Geric,gr,TRUE,2,TRUE,FALSE,FALSE,FALSE,,S>S>X,2015>2022: geric only by delta pH -> Geric only if ECEC < 6 cmolc/kg clay; otherwise no qualifier,,2007 p112 > 2014 p127 > 2015 p134 > 2022 p135,1
+2007,Geric,gr,gr,qualifier,Hypergeric,jq,FALSE,2,TRUE,FALSE,FALSE,FALSE,,S>S>X,2015>2022: ECEC (bases + Al) < 1.5 cmolc/kg clay within 100 cm -> Hypergeric (and Geric),,2007 p112 > 2014 p127 > 2015 p134 > 2022 p135,1
+2007,Gibbsic,gi,gi,qualifier,Gibbsic,gi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p112 > 2014 p127 > 2015 p134 > 2022 p135,1
+2007,Glacic,gc,gc,qualifier,Glacic,gc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S,,,2007 p113 > 2014 p127 > 2015 p135 > 2022 p135,1
+2007,Gleyic,gl,gl,qualifier,Gleyic,gl,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p113 > 2014 p127 > 2015 p135 > 2022 p135,1
+2007,Glossalbic,gb,gb,qualifier,Glossic,gs,TRUE,2,TRUE,FALSE,FALSE,FALSE,,X>S>C,"2007>2014: albic tongues into an argic horizon meeting the albeluvic glossae criteria (width, 10 cm continuity, 10 to 90 percent area) -> Glossic",2015>2022,2007 p109 > 2014 p127 > 2015 p135 > 2022 p136,1
+2007,Glossalbic,gb,gb,qualifier,Retic,rt,FALSE,2,TRUE,FALSE,FALSE,FALSE,,X>S>C,2007>2014: other interfingering of albic material into an argic or natric horizon meeting retic properties -> Retic,2015>2022,2007 p109 > 2014 p134 > 2015 p143 > 2022 p145,1
+2007,Glossic,gs,gs,qualifier,Tonguic,to,TRUE,1,FALSE,FALSE,FALSE,FALSE,,R>S>S,2007>2014: renamed,,2007 p113 > 2014 p137 > 2015 p147 > 2022 p149,1
+2007,Greyic,gz,gz,qualifier,Greyzemic,gz,TRUE,1,FALSE,FALSE,FALSE,FALSE,,R>C>C,2007>2014: renamed,"2014>2015, 2015>2022",2007 p113 > 2014 p127 > 2015 p135 > 2022 p136,1
+2007,Grumic,gm,gm,qualifier,Grumic,gm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p113 > 2014 p127 > 2015 p135 > 2022 p136,1
+2007,Gypsic,gy,gy,qualifier,Gypsic,gy,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p113 > 2014 p127 > 2015 p135 > 2022 p136,1
+2007,Gypsiric,gp,gp,qualifier,Gypsiric,gp,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p113 > 2014 p127 > 2015 p135 > 2022 p136,1
+2007,Haplic,ha,ha,qualifier,Haplic,ha,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S,,,2007 p113 > 2014 p127 > 2015 p135 > 2022 p136,1
+2007,Hemic,hm,hm,qualifier,Hemic,hm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p113 > 2014 p127 > 2015 p135 > 2022 p136,1
+2007,Histic,hi,hi,qualifier,Histic,hi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p113 > 2014 p128 > 2015 p135 > 2022 p136,1
+2007,Hortic,ht,ht,qualifier,Hortic,ht,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C,,"2014>2015, 2015>2022",2007 p113 > 2014 p128 > 2015 p135 > 2022 p137,1
+2007,Humic,hu,hu,qualifier,Humic,hu,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>S,,"2007>2014, 2014>2015",2007 p113 > 2014 p128 > 2015 p135 > 2022 p137,1
+2007,Hydragric,hg,hg,qualifier,Hydragric,hg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C,,"2014>2015, 2015>2022",2007 p113 > 2014 p128 > 2015 p136 > 2022 p137,1
+2007,Hydric,hy,hy,qualifier,Hydric,hy,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p113 > 2014 p128 > 2015 p136 > 2022 p137,1
+2007,Hydrophobic,hf,hf,qualifier,Hydrophobic,hf,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S,,,2007 p113 > 2014 p128 > 2015 p136 > 2022 p137,1
+2007,Hyper,..h,..h,specifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_free_specifier,C>D,2014>2015: removed,2007>2014,2007 p119 > 2014 p25 > 2015 p-,1
+2007,Hyperalbic,hab,hab,qualifier,Albic,ab,TRUE,2,TRUE,FALSE,FALSE,FALSE,,C>M>X,"2014>2015: merged | 2015>2022: layer of claric material that meets the 2022 albic horizon (over argic, natric, plinthic or spodic, or in a stagnic layer) -> Albic",2007>2014,2007 p109 > 2014 p121 > 2015 p128 > 2022 p127,1
+2007,Hyperalbic,hab,hab,qualifier,Claric,cq,FALSE,2,TRUE,FALSE,FALSE,FALSE,,C>M>X,"2014>2015: merged | 2015>2022: albic material without the albic-horizon evidence, in Arenosols, >= 30 cm between 25 and 100 cm -> Claric; in other RSGs no qualifier",2007>2014,2007 p109 > 2014 p121 > 2015 p128 > 2022 p130,1
+2007,Hyperalic,hl,hl,qualifier,Hyperalic,jl,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p113 > 2014 p128 > 2015 p136 > 2022 p137,1
+2007,Hypercalcic,hc,hc,qualifier,Hypercalcic,jc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p114 > 2014 p122 > 2015 p129 > 2022 p129,1
+2007,Hyperduric,duh,duh,qualifier,Hyperduric,ju,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p111 > 2014 p124 > 2015 p131 > 2022 p131,1
+2007,Hyperdystric,hd,hd,qualifier,Hyperdystric,jd,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p111 > 2014 p124 > 2015 p131 > 2022 p132,1
+2007,Hypereutric,he,he,qualifier,Hypereutric,je,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p112 > 2014 p125 > 2015 p132 > 2022 p133,1
+2007,Hyperferralic,flh,flh,qualifier,Hypersideralic,jr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,R>S>C,2007>2014: renamed,2015>2022,2007 p112 > 2014 p135 > 2015 p144 > 2022 p146,1
+2007,Hyperferric,frh,frh,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,D,2007>2014: removed,,2007 p112 > 2014 p-,1
+2007,Hypergypsic,hp,hp,qualifier,Hypergypsic,jg,TRUE,1,FALSE,FALSE,FALSE,FALSE,misprint_read,C>S>C,,"2007>2014, 2015>2022",2007 p114 > 2014 p127 > 2015 p135 > 2022 p136,1
+2007,Hyperhumic,huh,huh,qualifier,Hyperhumic,jh,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S,,,2007 p113 > 2014 p128 > 2015 p136 > 2022 p137,1
+2007,Hyperochric,ho,ho,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,D,2007>2014: removed,,2007 p114 > 2014 p-,1
+2007,Hypersalic,hs,hs,qualifier,Hypersalic,jz,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p114 > 2014 p128 > 2015 p144 > 2022 p146,1
+2007,Hyperskeletic,hk,hk,qualifier,Coarsic,cs,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>R,2015>2022: renamed,2014>2015,2007 p114 > 2014 p129 > 2015 p136 > 2022 p130,1
+2007,Hyperthionic,tih,tih,qualifier,Hyperthionic,ji,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p117 > 2014 p137 > 2015 p147 > 2022 p149,1
+2007,Hypo,..w,..w,specifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_free_specifier,C>D,2014>2015: removed,2007>2014,2007 p119 > 2014 p25 > 2015 p-,1
+2007,Hypocalcic,wc,wc,qualifier,Calcic,cc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>M,2015>2022: merged,2007>2014,2007 p114 > 2014 p122 > 2015 p129 > 2022 p129,1
+2007,Hypoferralic,flw,flw,qualifier,Sideralic,se,TRUE,1,FALSE,TRUE,FALSE,FALSE,,M>S>C,2007>2014: merged,2015>2022,2007 p112 > 2014 p135 > 2015 p144 > 2022 p146,1
+2007,Hypogypsic,wg,wg,qualifier,Gypsic,gy,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>M,2015>2022: merged,2007>2014,2007 p114 > 2014 p127 > 2015 p135 > 2022 p136,1
+2007,Hypoluvic,wl,wl,qualifier,Protoargic,qg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,R>S>S,2007>2014: renamed,,2007 p114 > 2014 p133 > 2015 p143 > 2022 p144,1
+2007,Hyposalic,ws,ws,qualifier,Protosalic,qz,TRUE,1,FALSE,FALSE,FALSE,FALSE,,R>S>C,2007>2014: renamed,2015>2022,2007 p114 > 2014 p135 > 2015 p144 > 2022 p146,1
+2007,Hyposodic,wn,wn,qualifier,Protosodic,qs,TRUE,1,FALSE,FALSE,FALSE,FALSE,,R>S>C,2007>2014: renamed,2015>2022,2007 p114 > 2014 p136 > 2015 p145 > 2022 p147,1
+2007,Irragric,ir,ir,qualifier,Irragric,ir,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C,,"2014>2015, 2015>2022",2007 p114 > 2014 p129 > 2015 p137 > 2022 p138,1
+2007,Lamellic,ll,ll,qualifier,Lamellic,ll,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p114 > 2014 p129 > 2015 p137 > 2022 p138,1
+2007,Laxic,la,la,qualifier,Laxic,la,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S,,2007>2014,2007 p114 > 2014 p129 > 2015 p138 > 2022 p139,1
+2007,Leptic,le,le,qualifier,Leptic,le,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p114 > 2014 p129 > 2015 p138 > 2022 p139,1
+2007,Lignic,lg,lg,qualifier,Lignic,lg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S,,2014>2015,2007 p114 > 2014 p130 > 2015 p138 > 2022 p139,1
+2007,Limnic,lm,lm,qualifier,Limnic,lm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p114 > 2014 p130 > 2015 p138 > 2022 p139,1
+2007,Linic,lc,lc,qualifier,Linic,lc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S,,,2007 p114 > 2014 p130 > 2015 p138 > 2022 p139,1
+2007,Lithic,li,li,qualifier,Lithic,li,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p114 > 2014 p130 > 2015 p138 > 2022 p139,1
+2007,Lixic,lx,lx,qualifier,Lixic,lx,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p114 > 2014 p130 > 2015 p138 > 2022 p139,1
+2007,Luvic,lv,lv,qualifier,Luvic,lv,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p114 > 2014 p130 > 2015 p138 > 2022 p140,1
+2007,Magnesic,mg,mg,qualifier,Magnesic,mg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p114 > 2014 p130 > 2015 p139 > 2022 p140,1
+2007,Manganiferric,mf,mf,qualifier,Manganiferric,mf,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S,,,2007 p115 > 2014 p125 > 2015 p133 > 2022 p134,1
+2007,Mazic,mz,mz,qualifier,Mazic,mz,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p115 > 2014 p131 > 2015 p139 > 2022 p140,1
+2007,Melanic,ml,ml,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,S>S>D,2015>2022: removed,,2007 p115 > 2014 p131 > 2015 p139 > 2022 p-,1
+2007,Mesotrophic,ms,ms,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,C>S>D,2015>2022: removed,2007>2014,2007 p115 > 2014 p131 > 2015 p139 > 2022 p-,1
+2007,Mollic,mo,mo,qualifier,Mollic,mo,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p115 > 2014 p131 > 2015 p139 > 2022 p141,1
+2007,Molliglossic,mi,mi,qualifier,Tonguimollic,tm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,R>C>C,2007>2014: renamed,"2014>2015, 2015>2022",2007 p113 > 2014 p131 > 2015 p140 > 2022 p141,1
+2007,Natric,na,na,qualifier,Natric,na,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p115 > 2014 p131 > 2015 p140 > 2022 p141,1
+2007,Nitic,ni,ni,qualifier,Nitic,ni,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p115 > 2014 p131 > 2015 p140 > 2022 p142,1
+2007,Novic,nv,nv,qualifier,Novic,nv,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S,,2007>2014,2007 p115 > 2014 p132 > 2015 p140 > 2022 p142,1
+2007,Nudiargic,na,na,qualifier,Nudiargic,ng,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p115 > 2014 p132 > 2015 p141 > 2022 p142,1
+2007,Nudilithic,nt,nt,qualifier,Nudilithic,nt,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p114 > 2014 p130 > 2015 p138 > 2022 p139,1
+2007,Nudiyermic,yes,yes,qualifier,Nudiyermic,ny,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p119 > 2014 p139 > 2015 p149 > 2022 p151,1
+2007,Ombric,om,om,qualifier,Ombric,om,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p115 > 2014 p132 > 2015 p141 > 2022 p142,1
+2007,Ornithic,oc,oc,qualifier,Ornithic,oc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p115 > 2014 p132 > 2015 p141 > 2022 p142,1
+2007,Ortho,..o,..o,specifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_free_specifier,C>D,2014>2015: removed,2007>2014,2007 p119 > 2014 p25 > 2015 p-,1
+2007,Orthodystric,dyo,dyo,qualifier,Orthodystric,od,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p111 > 2014 p124 > 2015 p131 > 2022 p132,1
+2007,Orthoeutric,euo,euo,qualifier,Orthoeutric,oe,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p112 > 2014 p125 > 2015 p132 > 2022 p133,1
+2007,Orthothionic,tio,tio,qualifier,Hypothionic,wi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,R>S>C,2007>2014: renamed,2015>2022,2007 p118 > 2014 p137 > 2015 p147 > 2022 p149,1
+2007,Ortsteinic,os,os,qualifier,Ortsteinic,os,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p115 > 2014 p132 > 2015 p141 > 2022 p143,1
+2007,Oxyaquic,oa,oa,qualifier,Oxyaquic,oa,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C,,"2014>2015, 2015>2022",2007 p115 > 2014 p132 > 2015 p141 > 2022 p143,1
+2007,Pachic,ph,ph,qualifier,Pachic,ph,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p115 > 2014 p132 > 2015 p141 > 2022 p143,1
+2007,Para,..r,..r,specifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,D,2007>2014: removed,,2007 p119 > 2014 p-,1
+2007,Pellic,pe,pe,qualifier,Pellic,pe,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S,,2007>2014,2007 p115 > 2014 p132 > 2015 p141 > 2022 p143,1
+2007,Petric,pt,pt,qualifier,Petric,pt,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S,,2007>2014,2007 p115 > 2014 p133 > 2015 p141 > 2022 p143,1
+2007,Petrocalcic,pc,pc,qualifier,Petrocalcic,pc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p115 > 2014 p133 > 2015 p142 > 2022 p143,1
+2007,Petroduric,pd,pd,qualifier,Petroduric,pd,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p115 > 2014 p133 > 2015 p142 > 2022 p143,1
+2007,Petrogleyic,py,py,qualifier,Limonic,ln,TRUE,1,FALSE,TRUE,FALSE,FALSE,,S>S>R,2015>2022: renamed,,2007 p115 > 2014 p133 > 2015 p142 > 2022 p139,1
+2007,Petrogypsic,pg,pg,qualifier,Petrogypsic,pg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p115 > 2014 p133 > 2015 p142 > 2022 p143,1
+2007,Petroplinthic,pp,pp,qualifier,Petroplinthic,pp,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C,,"2014>2015, 2015>2022",2007 p115 > 2014 p133 > 2015 p142 > 2022 p143,1
+2007,Petrosalic,ps,ps,qualifier,Petrosalic,ps,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S,,,2007 p115 > 2014 p133 > 2015 p142 > 2022 p143,1
+2007,Phytotoxic,ptx,ptx,qualifier,Toxic,tx,TRUE,1,FALSE,TRUE,FALSE,FALSE,,C>S>M,2015>2022: merged,2007>2014,2007 p118 > 2014 p138 > 2015 p147 > 2022 p149,1
+2007,Pisocalcic,cp,cp,qualifier,Protocalcic,qc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,R>S>C,2007>2014: renamed,2015>2022,2007 p110 > 2014 p122 > 2015 p129 > 2022 p129,1
+2007,Pisoplinthic,px,px,qualifier,Pisoplinthic,px,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p116 > 2014 p133 > 2015 p142 > 2022 p144,1
+2007,Placic,pi,pi,qualifier,Placic,pi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p116 > 2014 p133 > 2015 p142 > 2022 p144,1
+2007,Plaggic,pa,pa,qualifier,Plaggic,pa,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C,,"2014>2015, 2015>2022",2007 p116 > 2014 p133 > 2015 p142 > 2022 p144,1
+2007,Plinthic,pl,pl,qualifier,Plinthic,pl,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C,,"2014>2015, 2015>2022",2007 p116 > 2014 p133 > 2015 p142 > 2022 p144,1
+2007,Posic,po,po,qualifier,Posic,po,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S,,2007>2014,2007 p116 > 2014 p133 > 2015 p142 > 2022 p144,1
+2007,Profondic,pf,pf,qualifier,Profondic,pn,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p116 > 2014 p133 > 2015 p142 > 2022 p144,1
+2007,Protic,pr,pr,qualifier,Protic,pr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S,,2007>2014,2007 p116 > 2014 p133 > 2015 p142 > 2022 p144,1
+2007,Proto,..t,..t,specifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_free_specifier,C>D,2014>2015: removed,2007>2014,2007 p119 > 2014 p25 > 2015 p-,1
+2007,Protothionic,tip,tip,qualifier,Sulfidic,sf,TRUE,1,FALSE,FALSE,FALSE,FALSE,,R>C>C,2007>2014: renamed,"2014>2015, 2015>2022",2007 p118 > 2014 p136 > 2015 p146 > 2022 p148,1
+2007,Puffic,pu,pu,qualifier,Puffic,pu,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p116 > 2014 p134 > 2015 p143 > 2022 p144,1
+2007,Reductaquic,ra,ra,qualifier,Reductaquic,ra,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S,,2014>2015,2007 p116 > 2014 p134 > 2015 p143 > 2022 p144,1
+2007,Reductic,rd,rd,qualifier,Reductic,rd,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S,,2007>2014,2007 p116 > 2014 p134 > 2015 p143 > 2022 p145,1
+2007,Regic,rg,rg,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,C>D,2014>2015: removed,2007>2014,2007 p116 > 2014 p134 > 2015 p-,1
+2007,Rendzic,rz,rz,qualifier,Rendzic,rz,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S,,,2007 p116 > 2014 p134 > 2015 p143 > 2022 p145,1
+2007,Rheic,rh,rh,qualifier,Rheic,rh,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p116 > 2014 p134 > 2015 p144 > 2022 p145,1
+2007,Rhodic,ro,ro,qualifier,Rhodic,ro,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p116 > 2014 p134 > 2015 p144 > 2022 p145,1
+2007,Rubic,ru,ru,qualifier,Rubic,ru,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S,,2014>2015,2007 p116 > 2014 p135 > 2015 p144 > 2022 p145,1
+2007,Ruptic,rp,rp,qualifier,Raptic,rp,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>R>C,2014>2015: renamed,2015>2022,2007 p116 > 2014 p135 > 2015 p143 > 2022 p144,1
+2007,Rustic,rs,rs,qualifier,Rustic,rs,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p116 > 2014 p135 > 2015 p144 > 2022 p145,1
+2007,Salic,sz,sz,qualifier,Salic,sz,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p116 > 2014 p135 > 2015 p144 > 2022 p146,1
+2007,Sapric,sa,sa,qualifier,Sapric,sa,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p116 > 2014 p135 > 2015 p144 > 2022 p146,1
+2007,Silandic,sn,sn,qualifier,Silandic,sn,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p116 > 2014 p135 > 2015 p144 > 2022 p146,1
+2007,Siltic,sl,sl,qualifier,Siltic,sl,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p116 > 2014 p135 > 2015 p144 > 2022 p146,1
+2007,Siltinovic,snv,snv,qualifier,Siltinovic,sj,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S,,2007>2014,2007 p115 > 2014 p132 > 2015 p141 > 2022 p142,1
+2007,Skeletic,sk,sk,qualifier,Skeletic,sk,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S,,,2007 p117 > 2014 p135 > 2015 p145 > 2022 p146,1
+2007,Sodic,so,so,qualifier,Sodic,so,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S,,2007>2014,2007 p117 > 2014 p135 > 2015 p145 > 2022 p147,1
+2007,Solodic,sc,sc,qualifier,,,TRUE,1,FALSE,TRUE,FALSE,TRUE,no_equivalent,D,2007>2014: removed,,2007 p117 > 2014 p-,1
+2007,Sombric,sm,sm,qualifier,Sombric,sb,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C,,"2014>2015, 2015>2022",2007 p117 > 2014 p136 > 2015 p145 > 2022 p147,1
+2007,Spodic,sd,sd,qualifier,Spodic,sd,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>C,,"2014>2015, 2015>2022",2007 p117 > 2014 p136 > 2015 p145 > 2022 p147,1
+2007,Spolic,sp,sp,qualifier,Spolic,sp,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S,,,2007 p117 > 2014 p136 > 2015 p145 > 2022 p147,1
+2007,Stagnic,st,st,qualifier,Stagnic,st,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p117 > 2014 p136 > 2015 p146 > 2022 p147,1
+2007,Subaquatic,sq,sq,qualifier,Subaquatic,sq,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S,,2007>2014,2007 p117 > 2014 p136 > 2015 p146 > 2022 p148,1
+2007,Sulphatic,su,su,qualifier,Sulfatic,su,TRUE,1,FALSE,FALSE,FALSE,FALSE,,R>S>S,2007>2014: renamed,,2007 p117 > 2014 p136 > 2015 p146 > 2022 p148,1
+2007,Takyric,ty,ty,qualifier,Takyric,ty,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p117 > 2014 p137 > 2015 p146 > 2022 p148,1
+2007,Technic,te,te,qualifier,Technic,te,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p117 > 2014 p137 > 2015 p146 > 2022 p148,1
+2007,Tephric,tf,tf,qualifier,Tephric,tf,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p117 > 2014 p137 > 2015 p147 > 2022 p149,1
+2007,Terric,tr,tr,qualifier,Terric,tr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p117 > 2014 p137 > 2015 p147 > 2022 p149,1
+2007,Thaptaluandic,aab,aab,qualifier,Thaptoaluandic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p109 > 2014 p121 > 2015 p128 > 2022 p128,1
+2007,Thaptandic,ba,ba,qualifier,Thaptoandic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S,,2007>2014,2007 p110 > 2014 p121 > 2015 p128 > 2022 p128,1
+2007,Thapto,..b,..b,specifier,Thapto,..b,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S,,2007>2014,2007 p119 > 2014 p24 > 2015 p199 > 2022 p153,1
+2007,Thaptofolic,fob,fob,qualifier,Thaptofolic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S,,2007>2014,2007 p112 > 2014 p126 > 2015 p133 > 2022 p134,1
+2007,Thaptohistic,hib,hib,qualifier,Thaptohistic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p113 > 2014 p128 > 2015 p135 > 2022 p136,1
+2007,Thaptosilandic,snb,snb,qualifier,Thaptosilandic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p116 > 2014 p135 > 2015 p144 > 2022 p146,1
+2007,Thaptovitric,bv,bv,qualifier,Thaptovitric,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p117 > 2014 p139 > 2015 p149 > 2022 p151,1
+2007,Thionic,ti,ti,qualifier,Thionic,ti,TRUE,2,TRUE,FALSE,FALSE,FALSE,,X>S>C,2007>2014: thionic horizon starting within 100 cm -> Thionic,2015>2022,2007 p117 > 2014 p137 > 2015 p147 > 2022 p149,1
+2007,Thionic,ti,ti,qualifier,Sulfidic,sf,FALSE,2,TRUE,FALSE,FALSE,FALSE,,X>C>C,2007>2014: only a sulphidic layer 15 cm or more thick starting within 100 cm -> Sulfidic,"2014>2015, 2015>2022",2007 p117 > 2014 p136 > 2015 p146 > 2022 p148,1
+2007,Thixotropic,tp,tp,qualifier,Thixotropic,tp,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S,,,2007 p118 > 2014 p137 > 2015 p147 > 2022 p149,1
+2007,Tidalic,td,td,qualifier,Tidalic,td,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C>S,,2014>2015,2007 p118 > 2014 p137 > 2015 p147 > 2022 p149,1
+2007,Toxic,tx,tx,qualifier,Toxic,tx,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>S,,2007>2014,2007 p118 > 2014 p137 > 2015 p147 > 2022 p149,1
+2007,Transportic,tn,tn,qualifier,Transportic,tn,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p118 > 2014 p138 > 2015 p148 > 2022 p149,1
+2007,Turbic,tu,tu,qualifier,Turbic,tu,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p118 > 2014 p138 > 2015 p148 > 2022 p150,1
+2007,Umbric,um,um,qualifier,Umbric,um,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p118 > 2014 p138 > 2015 p148 > 2022 p150,1
+2007,Umbriglossic,ug,ug,qualifier,Tonguiumbric,tw,TRUE,1,FALSE,FALSE,FALSE,FALSE,,R>C>C,2007>2014: renamed,"2014>2015, 2015>2022",2007 p113 > 2014 p138 > 2015 p148 > 2022 p150,1
+2007,Urbic,ub,ub,qualifier,Urbic,ub,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S,,,2007 p118 > 2014 p138 > 2015 p148 > 2022 p150,1
+2007,Vermic,vm,vm,qualifier,Vermic,vm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>S,,,2007 p118 > 2014 p138 > 2015 p148 > 2022 p150,1
+2007,Vertic,vr,vr,qualifier,Vertic,vr,TRUE,2,TRUE,FALSE,FALSE,FALSE,,X>C>S,2007>2014: vertic horizon starting within 100 cm -> Vertic,2014>2015,2007 p118 > 2014 p139 > 2015 p149 > 2022 p151,1
+2007,Vertic,vr,vr,qualifier,Protovertic,qv,FALSE,2,TRUE,FALSE,FALSE,FALSE,,X>C>S,2007>2014: only vertic properties (protovertic horizon) within 100 cm -> Protovertic,2014>2015,2007 p118 > 2014 p134 > 2015 p149 > 2022 p151,1
+2007,Vetic,vt,vt,qualifier,Geric,gr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>R,2015>2022: renamed,"2007>2014, 2014>2015",2007 p118 > 2014 p139 > 2015 p149 > 2022 p135,1
+2007,Vitric,vi,vi,qualifier,Vitric,vi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S>C,,2015>2022,2007 p118 > 2014 p139 > 2015 p149 > 2022 p151,1
+2007,Voronic,vo,vo,qualifier,Chernic,ch,TRUE,1,FALSE,FALSE,FALSE,FALSE,,R>C>C,2007>2014: renamed,"2014>2015, 2015>2022",2007 p118 > 2014 p123 > 2015 p130 > 2022 p130,1
+2007,Xanthic,xa,xa,qualifier,Xanthic,xa,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C>C,,"2007>2014, 2014>2015, 2015>2022",2007 p119 > 2014 p139 > 2015 p149 > 2022 p151,1
+2007,Yermic,ye,ye,qualifier,Yermic,ye,TRUE,2,TRUE,FALSE,FALSE,FALSE,,C>S>C,,"2007>2014, 2015>2022",2007 p119 > 2014 p139 > 2015 p149 > 2022 p151,1
+2007,Yermic,ye,ye,qualifier,Paviyermic,vy,FALSE,2,TRUE,FALSE,FALSE,FALSE,,C>S>R,2015>2022: renamed,2007>2014,2007 p119 > 2014 p139 > 2015 p149 > 2022 p151,1
+2007,Zootoxic,ztx,ztx,qualifier,Toxic,tx,TRUE,1,FALSE,TRUE,FALSE,FALSE,,S>S>M,2015>2022: merged,,2007 p118 > 2014 p138 > 2015 p147 > 2022 p149,1
+2014,Abruptic,ap,ap,qualifier,Abruptic,ap,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p120 > 2015 p127 > 2022 p127,1
+2014,Aceric,ae,ae,qualifier,Aceric,ae,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p120 > 2015 p127 > 2022 p127,1
+2014,Acric,ac,ac,qualifier,Acric,ac,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p120 > 2015 p127 > 2022 p127,1
+2014,Acroxic,ao,ao,qualifier,Acroxic,ao,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p120 > 2015 p127 > 2022 p127,1
+2014,Aeolic,ay,ay,qualifier,Aeolic,ay,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p120 > 2015 p127 > 2022 p127,1
+2014,Akrofluvic,kf,kf,qualifier,Akrofluvic,kf,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p126 > 2015 p133 > 2022 p134,1
+2014,Akromineralic,km,km,qualifier,Akromineralic,km,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p131 > 2015 p139 > 2022 p141,1
+2014,Akroskeletic,kk,kk,qualifier,Akroskeletic,kk,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p135 > 2015 p145 > 2022 p146,1
+2014,Albic,ab,ab,qualifier,Albic,ab,TRUE,2,TRUE,FALSE,FALSE,FALSE,,C>X,"2015>2022: layer of claric material that meets the 2022 albic horizon (over argic, natric, plinthic or spodic, or in a stagnic layer) -> Albic",2014>2015,2014 p120 > 2015 p128 > 2022 p127,1
+2014,Albic,ab,ab,qualifier,Claric,cq,FALSE,2,TRUE,FALSE,FALSE,FALSE,,C>X,"2015>2022: albic material without the albic-horizon evidence, in Arenosols, >= 30 cm between 25 and 100 cm -> Claric; in other RSGs no qualifier",2014>2015,2014 p120 > 2015 p128 > 2022 p130,1
+2014,Alcalic,ax,ax,qualifier,Alcalic,ax,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p121 > 2015 p128 > 2022 p128,1
+2014,Alic,al,al,qualifier,Alic,al,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p121 > 2015 p128 > 2022 p128,1
+2014,Aluandic,aa,aa,qualifier,Aluandic,aa,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p121 > 2015 p128 > 2022 p128,1
+2014,Alumic,au,au,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,D,2014>2015: removed,,2014 p121 > 2015 p-,1
+2014,Amphi,..a,..a,specifier,Amphi,..m,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p189 > 2015 p199 > 2022 p153,1
+2014,Andic,an,an,qualifier,Andic,an,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p121 > 2015 p128 > 2022 p128,1
+2014,Anthraquic,aq,aq,qualifier,Anthraquic,aq,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p121 > 2015 p128 > 2022 p128,1
+2014,Anthric,ak,ak,qualifier,Anthric,ak,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S,,2014>2015,2014 p122 > 2015 p129 > 2022 p128,1
+2014,Anthromollic,am,am,qualifier,Anthromollic,am,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S,,2014>2015,2014 p131 > 2015 p139 > 2022 p141,1
+2014,Anthrotoxic,at,at,qualifier,Toxic,tx,TRUE,1,FALSE,TRUE,FALSE,FALSE,,S>M,2015>2022: merged,,2014 p138 > 2015 p147 > 2022 p149,1
+2014,Anthroumbric,aw,aw,qualifier,Anthroumbric,aw,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S,,2014>2015,2014 p138 > 2015 p148 > 2022 p150,1
+2014,Archaic,ah,ah,qualifier,Archaic,ah,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p122 > 2015 p129 > 2022 p128,1
+2014,Arenic,ar,ar,qualifier,Arenic,ar,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p122 > 2015 p129 > 2022 p128,1
+2014,Areninovic,aj,aj,qualifier,Areninovic,aj,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p132 > 2015 p140 > 2022 p142,1
+2014,Argisodic,as,as,qualifier,Argisodic,as,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p136 > 2015 p145 > 2022 p147,1
+2014,Aric,ai,ai,qualifier,Aric,ai,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p122 > 2015 p129 > 2022 p129,1
+2014,Aridic,ad,ad,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,C>D,2015>2022: removed,2014>2015,2014 p122 > 2015 p129 > 2022 p-,1
+2014,Arzic,az,az,qualifier,Arzic,az,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p122 > 2015 p129 > 2022 p129,1
+2014,Bathy,..d,..d,specifier,Bathy,..d,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p189 > 2015 p199 > 2022 p153,1
+2014,Brunic,br,br,qualifier,Brunic,br,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p122 > 2015 p129 > 2022 p129,1
+2014,Calcaric,ca,ca,qualifier,Calcaric,ca,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p122 > 2015 p129 > 2022 p129,1
+2014,Calcic,cc,cc,qualifier,Calcic,cc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p122 > 2015 p129 > 2022 p129,1
+2014,Calcifractic,cf,cf,qualifier,Calcifractic,cf,TRUE,1,FALSE,FALSE,FALSE,FALSE,misprint_read,S>S,,,2014 p126 > 2015 p134 > 2022 p134,1
+2014,Cambic,cm,cm,qualifier,Cambic,cm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p122 > 2015 p130 > 2022 p129,1
+2014,Capillaric,cp,cp,qualifier,Capillaric,cp,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p123 > 2015 p130 > 2022 p130,1
+2014,Carbic,cb,cb,qualifier,Carbic,cb,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p123 > 2015 p130 > 2022 p130,1
+2014,Carbonatic,cn,cn,qualifier,Carbonatic,cn,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p123 > 2015 p130 > 2022 p130,1
+2014,Carbonic,cx,cx,qualifier,Carbonic,cx,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p123 > 2015 p130 > 2022 p130,1
+2014,Chernic,ch,ch,qualifier,Chernic,ch,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p123 > 2015 p130 > 2022 p130,1
+2014,Chloridic,cl,cl,qualifier,Chloridic,cl,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p123 > 2015 p130 > 2022 p130,1
+2014,Chromic,cr,cr,qualifier,Chromic,cr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p123 > 2015 p130 > 2022 p130,1
+2014,Clayic,ce,ce,qualifier,Clayic,ce,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p123 > 2015 p130 > 2022 p130,1
+2014,Clayinovic,cj,cj,qualifier,Clayinovic,cj,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p132 > 2015 p140 > 2022 p142,1
+2014,Colluvic,co,co,qualifier,Solimovic,sv,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>R,2015>2022: renamed,2014>2015,2014 p123 > 2015 p130 > 2022 p147,1
+2014,Columnic,cu,cu,qualifier,Columnic,cu,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p123 > 2015 p130 > 2022 p130,1
+2014,Cryic,cy,cy,qualifier,Cryic,cy,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p123 > 2015 p130 > 2022 p131,1
+2014,Cutanic,ct,ct,qualifier,Cutanic,ct,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p123 > 2015 p131 > 2022 p131,1
+2014,Densic,dn,dn,qualifier,Densic,dn,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p123 > 2015 p131 > 2022 p131,1
+2014,Differentic,df,df,qualifier,Differentic,df,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p123 > 2015 p131 > 2022 p131,1
+2014,Dolomitic,do,do,qualifier,Dolomitic,do,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p123 > 2015 p131 > 2022 p131,1
+2014,Drainic,dr,dr,qualifier,Drainic,dr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p124 > 2015 p131 > 2022 p131,1
+2014,Duric,du,du,qualifier,Duric,du,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p124 > 2015 p131 > 2022 p131,1
+2014,Dystric,dy,dy,qualifier,Dystric,dy,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p124 > 2015 p131 > 2022 p131,1
+2014,Ekranic,ek,ek,qualifier,Ekranic,ek,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p124 > 2015 p132 > 2022 p132,1
+2014,Endo,..n,..n,specifier,Endo,..n,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p189 > 2015 p199 > 2022 p153,1
+2014,Endoarenic,arn,arn,qualifier,Endoarenic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p122 > 2015 p129 > 2022 p128,1
+2014,Endoclayic,cen,cen,qualifier,Endoclayic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p123 > 2015 p130 > 2022 p130,1
+2014,Endoduric,dun,dun,qualifier,Endoduric,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p124 > 2015 p131 > 2022 p131,1
+2014,Endodystric,dyn,dyn,qualifier,Endodystric,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p124 > 2015 p131 > 2022 p131,1
+2014,Endoeutric,eun,eun,qualifier,Endoeutric,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p124 > 2015 p132 > 2022 p132,1
+2014,Endofluvic,fvn,fvn,qualifier,Endofluvic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p125 > 2015 p133 > 2022 p134,1
+2014,Endogleyic,gln,gln,qualifier,Endogleyic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p127 > 2015 p135 > 2022 p135,1
+2014,Endoleptic,len,len,qualifier,Endoleptic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p129 > 2015 p138 > 2022 p139,1
+2014,Endopetric,ptn,ptn,qualifier,Endopetric,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p133 > 2015 p141 > 2022 p143,1
+2014,Endosalic,szn,szn,qualifier,Endosalic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p135 > 2015 p144 > 2022 p146,1
+2014,Endosiltic,sln,sln,qualifier,Endosiltic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p135 > 2015 p144 > 2022 p146,1
+2014,Endoskeletic,skn,skn,qualifier,Endoskeletic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p135 > 2015 p145 > 2022 p146,1
+2014,Endosodic,son,son,qualifier,Endosodic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p135 > 2015 p145 > 2022 p147,1
+2014,Endostagnic,stn,stn,qualifier,Endostagnic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p136 > 2015 p146 > 2022 p147,1
+2014,Entic,et,et,qualifier,Entic,et,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p124 > 2015 p132 > 2022 p132,1
+2014,Epi,..p,..p,specifier,Epi,..p,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p189 > 2015 p199 > 2022 p153,1
+2014,Epiarenic,arp,arp,qualifier,Epiarenic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p122 > 2015 p129 > 2022 p128,1
+2014,Epiclayic,cep,cep,qualifier,Epiclayic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p123 > 2015 p130 > 2022 p130,1
+2014,Epidystric,dyp,dyp,qualifier,Epidystric,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p124 > 2015 p131 > 2022 p131,1
+2014,Epieutric,eup,eup,qualifier,Epieutric,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p124 > 2015 p132 > 2022 p132,1
+2014,Epigleyic,glp,glp,qualifier,Epigleyic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p127 > 2015 p135 > 2022 p135,1
+2014,Epileptic,lep,lep,qualifier,Epileptic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p129 > 2015 p138 > 2022 p139,1
+2014,Epipetric,ptp,ptp,qualifier,Epipetric,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p133 > 2015 p141 > 2022 p143,1
+2014,Episalic,szp,szp,qualifier,Episalic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p135 > 2015 p144 > 2022 p146,1
+2014,Episiltic,slp,slp,qualifier,Episiltic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p135 > 2015 p144 > 2022 p146,1
+2014,Episkeletic,skp,skp,qualifier,Episkeletic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p135 > 2015 p145 > 2022 p146,1
+2014,Epistagnic,stp,stp,qualifier,Epistagnic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p136 > 2015 p146 > 2022 p147,1
+2014,Escalic,ec,ec,qualifier,Escalic,ec,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p124 > 2015 p132 > 2022 p132,1
+2014,Eutric,eu,eu,qualifier,Eutric,eu,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p124 > 2015 p132 > 2022 p132,1
+2014,Eutrosilic,es,es,qualifier,Eutrosilic,es,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p125 > 2015 p133 > 2022 p133,1
+2014,Evapocrustic,ev,ev,qualifier,Evapocrustic,ev,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p125 > 2015 p133 > 2022 p133,1
+2014,Ferralic,fl,fl,qualifier,Ferralic,fl,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p125 > 2015 p133 > 2022 p133,1
+2014,Ferric,fr,fr,qualifier,Ferric,fr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p125 > 2015 p133 > 2022 p134,1
+2014,Ferritic,fe,fe,qualifier,Ferritic,fe,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p125 > 2015 p133 > 2022 p134,1
+2014,Fibric,fi,fi,qualifier,Fibric,fi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p125 > 2015 p133 > 2022 p134,1
+2014,Floatic,ft,ft,qualifier,Floatic,ft,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p125 > 2015 p133 > 2022 p134,1
+2014,Fluvic,fv,fv,qualifier,Fluvic,fv,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p125 > 2015 p133 > 2022 p134,1
+2014,Folic,fo,fo,qualifier,Folic,fo,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p126 > 2015 p133 > 2022 p134,1
+2014,Fractic,fc,fc,qualifier,Fractic,fc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p126 > 2015 p133 > 2022 p134,1
+2014,Fragic,fg,fg,qualifier,Fragic,fg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p126 > 2015 p134 > 2022 p135,1
+2014,Fulvic,fu,fu,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,S>D,2015>2022: removed,,2014 p126 > 2015 p134 > 2022 p-,1
+2014,Garbic,ga,ga,qualifier,Garbic,ga,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p126 > 2015 p134 > 2022 p135,1
+2014,Gelic,ge,ge,qualifier,Gelic,ge,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p126 > 2015 p134 > 2022 p135,1
+2014,Gelistagnic,gt,gt,qualifier,Gelistagnic,gt,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p126 > 2015 p134 > 2022 p135,1
+2014,Geoabruptic,go,go,qualifier,Geoabruptic,go,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p120 > 2015 p127 > 2022 p127,1
+2014,Geric,gr,gr,qualifier,Geric,gr,TRUE,2,TRUE,FALSE,FALSE,FALSE,,S>X,2015>2022: geric only by delta pH -> Geric only if ECEC < 6 cmolc/kg clay; otherwise no qualifier,,2014 p127 > 2015 p134 > 2022 p135,1
+2014,Geric,gr,gr,qualifier,Hypergeric,jq,FALSE,2,TRUE,FALSE,FALSE,FALSE,,S>X,2015>2022: ECEC (bases + Al) < 1.5 cmolc/kg clay within 100 cm -> Hypergeric (and Geric),,2014 p127 > 2015 p134 > 2022 p135,1
+2014,Gibbsic,gi,gi,qualifier,Gibbsic,gi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p127 > 2015 p134 > 2022 p135,1
+2014,Gilgaic,gg,gg,qualifier,Gilgaic,gg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p127 > 2015 p134 > 2022 p135,1
+2014,Glacic,gc,gc,qualifier,Glacic,gc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p127 > 2015 p135 > 2022 p135,1
+2014,Gleyic,gl,gl,qualifier,Gleyic,gl,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p127 > 2015 p135 > 2022 p135,1
+2014,Glossic,gs,gs,qualifier,Glossic,gs,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p127 > 2015 p135 > 2022 p136,1
+2014,Greyzemic,gz,gz,qualifier,Greyzemic,gz,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p127 > 2015 p135 > 2022 p136,1
+2014,Grossartefactic,gx,gx,qualifier,Skeletic,sk,TRUE,1,FALSE,TRUE,FALSE,FALSE,,R>M,2014>2015: renamed | 2015>2022: merged,,2014 p127 > 2015 p145 > 2022 p146,1
+2014,Grumic,gm,gm,qualifier,Grumic,gm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p127 > 2015 p135 > 2022 p136,1
+2014,Gypsic,gy,gy,qualifier,Gypsic,gy,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p127 > 2015 p135 > 2022 p136,1
+2014,Gypsifractic,gf,gf,qualifier,Gypsofractic,gf,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>R,2015>2022: renamed,,2014 p126 > 2015 p134 > 2022 p134,1
+2014,Gypsiric,gp,gp,qualifier,Gypsiric,gp,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p127 > 2015 p135 > 2022 p136,1
+2014,Haplic,ha,ha,qualifier,Haplic,ha,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p127 > 2015 p135 > 2022 p136,1
+2014,Hemic,hm,hm,qualifier,Hemic,hm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p127 > 2015 p135 > 2022 p136,1
+2014,Histic,hi,hi,qualifier,Histic,hi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p128 > 2015 p135 > 2022 p136,1
+2014,Hortic,ht,ht,qualifier,Hortic,ht,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p128 > 2015 p135 > 2022 p137,1
+2014,Humic,hu,hu,qualifier,Humic,hu,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S,,2014>2015,2014 p128 > 2015 p135 > 2022 p137,1
+2014,Hydragric,hg,hg,qualifier,Hydragric,hg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p128 > 2015 p136 > 2022 p137,1
+2014,Hydric,hy,hy,qualifier,Hydric,hy,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p128 > 2015 p136 > 2022 p137,1
+2014,Hydrophobic,hf,hf,qualifier,Hydrophobic,hf,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p128 > 2015 p136 > 2022 p137,1
+2014,Hyper,j,j,specifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_free_specifier,D,2014>2015: removed,,2014 p? > 2015 p-,1
+2014,Hyperalbic,jb,jb,qualifier,Albic,ab,TRUE,2,TRUE,FALSE,FALSE,FALSE,,M>X,"2014>2015: merged | 2015>2022: layer of claric material that meets the 2022 albic horizon (over argic, natric, plinthic or spodic, or in a stagnic layer) -> Albic",,2014 p121 > 2015 p128 > 2022 p127,1
+2014,Hyperalbic,jb,jb,qualifier,Claric,cq,FALSE,2,TRUE,FALSE,FALSE,FALSE,,M>X,"2014>2015: merged | 2015>2022: albic material without the albic-horizon evidence, in Arenosols, >= 30 cm between 25 and 100 cm -> Claric; in other RSGs no qualifier",,2014 p121 > 2015 p128 > 2022 p130,1
+2014,Hyperalic,jl,jl,qualifier,Hyperalic,jl,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p128 > 2015 p136 > 2022 p137,1
+2014,Hyperartefactic,ja,ja,qualifier,Hyperartefactic,ja,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p128 > 2015 p136 > 2022 p137,1
+2014,Hypercalcic,jc,jc,qualifier,Hypercalcic,jc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p122 > 2015 p129 > 2022 p129,1
+2014,Hyperduric,ju,ju,qualifier,Hyperduric,ju,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p124 > 2015 p131 > 2022 p131,1
+2014,Hyperdystric,jd,jd,qualifier,Hyperdystric,jd,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p124 > 2015 p131 > 2022 p132,1
+2014,Hypereutric,je,je,qualifier,Hypereutric,je,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p125 > 2015 p132 > 2022 p133,1
+2014,Hyperferritic,jf,jf,qualifier,Hyperferritic,jf,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p125 > 2015 p133 > 2022 p134,1
+2014,Hypergypsic,jg,jg,qualifier,Hypergypsic,jg,TRUE,1,FALSE,FALSE,FALSE,FALSE,misprint_read,S>C,,2015>2022,2014 p127 > 2015 p135 > 2022 p136,1
+2014,Hyperhumic,jh,jh,qualifier,Hyperhumic,jh,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p128 > 2015 p136 > 2022 p137,1
+2014,Hypermagnesic,jm,jm,qualifier,Hypermagnesic,jm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p130 > 2015 p139 > 2022 p140,1
+2014,Hypernatric,jn,jn,qualifier,Hypernatric,jn,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p131 > 2015 p140 > 2022 p141,1
+2014,Hyperorganic,jo,jo,qualifier,Hyperorganic,jo,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p128 > 2015 p136 > 2022 p137,1
+2014,Hypersalic,jz,jz,qualifier,Hypersalic,jz,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p135 > 2015 p144 > 2022 p146,1
+2014,Hypersideralic,jr,jr,qualifier,Hypersideralic,jr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p135 > 2015 p144 > 2022 p146,1
+2014,Hyperskeletic,jk,jk,qualifier,Coarsic,cs,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>R,2015>2022: renamed,2014>2015,2014 p129 > 2015 p136 > 2022 p130,1
+2014,Hyperspodic,jp,jp,qualifier,Hyperspodic,jp,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p136 > 2015 p145 > 2022 p147,1
+2014,Hypersulfidic,js,js,qualifier,Hypersulfidic,js,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p137 > 2015 p146 > 2022 p148,1
+2014,Hypertechnic,jt,jt,qualifier,Hypertechnic,jt,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p137 > 2015 p146 > 2022 p148,1
+2014,Hyperthionic,ji,ji,qualifier,Hyperthionic,ji,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p137 > 2015 p147 > 2022 p149,1
+2014,Hypo,w,w,specifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_free_specifier,D,2014>2015: removed,,2014 p? > 2015 p-,1
+2014,Hypocalcic,wc,wc,qualifier,Calcic,cc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>M,2015>2022: merged,,2014 p122 > 2015 p129 > 2022 p129,1
+2014,Hypogypsic,wg,wg,qualifier,Gypsic,gy,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>M,2015>2022: merged,,2014 p127 > 2015 p135 > 2022 p136,1
+2014,Hyposulfidic,ws,ws,qualifier,Hyposulfidic,ws,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p137 > 2015 p146 > 2022 p148,1
+2014,Hypothionic,wi,wi,qualifier,Hypothionic,wi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p137 > 2015 p147 > 2022 p149,1
+2014,Immissic,im,im,qualifier,Immissic,im,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p129 > 2015 p137 > 2022 p138,1
+2014,Inclinic,ic,ic,qualifier,Inclinic,ic,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S,,2014>2015,2014 p129 > 2015 p137 > 2022 p138,1
+2014,Infraandic,ia,ia,qualifier,Infraandic,ia,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p129 > 2015 p137 > 2022 p138,1
+2014,Infraspodic,is,is,qualifier,Infraspodic,is,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p129 > 2015 p137 > 2022 p138,1
+2014,Irragric,ir,ir,qualifier,Irragric,ir,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p129 > 2015 p137 > 2022 p138,1
+2014,Isolatic,il,il,qualifier,Isolatic,il,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p129 > 2015 p137 > 2022 p138,1
+2014,Lamellic,ll,ll,qualifier,Lamellic,ll,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p129 > 2015 p137 > 2022 p138,1
+2014,Lapiadic,ld,ld,qualifier,Lapiadic,ld,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p129 > 2015 p137 > 2022 p139,1
+2014,Laxic,la,la,qualifier,Laxic,la,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p129 > 2015 p138 > 2022 p139,1
+2014,Leptic,le,le,qualifier,Leptic,le,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p129 > 2015 p138 > 2022 p139,1
+2014,Lignic,lg,lg,qualifier,Lignic,lg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S,,2014>2015,2014 p130 > 2015 p138 > 2022 p139,1
+2014,Limnic,lm,lm,qualifier,Limnic,lm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p130 > 2015 p138 > 2022 p139,1
+2014,Linic,lc,lc,qualifier,Linic,lc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p130 > 2015 p138 > 2022 p139,1
+2014,Lithic,li,li,qualifier,Lithic,li,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p130 > 2015 p138 > 2022 p139,1
+2014,Lixic,lx,lx,qualifier,Lixic,lx,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p130 > 2015 p138 > 2022 p139,1
+2014,Loamic,lo,lo,qualifier,Loamic,lo,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p130 > 2015 p138 > 2022 p140,1
+2014,Loaminovic,lj,lj,qualifier,Loaminovic,lj,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p132 > 2015 p140 > 2022 p142,1
+2014,Luvic,lv,lv,qualifier,Luvic,lv,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p130 > 2015 p138 > 2022 p140,1
+2014,Magnesic,mg,mg,qualifier,Magnesic,mg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p130 > 2015 p139 > 2022 p140,1
+2014,Manganiferric,mf,mf,qualifier,Manganiferric,mf,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p125 > 2015 p133 > 2022 p134,1
+2014,Mawic,mw,mw,qualifier,Mawic,mw,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p130 > 2015 p139 > 2022 p140,1
+2014,Mazic,mz,mz,qualifier,Mazic,mz,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p131 > 2015 p139 > 2022 p140,1
+2014,Melanic,ml,ml,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,S>D,2015>2022: removed,,2014 p131 > 2015 p139 > 2022 p-,1
+2014,Mesotrophic,ms,ms,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,S>D,2015>2022: removed,,2014 p131 > 2015 p139 > 2022 p-,1
+2014,Mineralic,mi,mi,qualifier,Mineralic,mi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p131 > 2015 p139 > 2022 p140,1
+2014,Mollic,mo,mo,qualifier,Mollic,mo,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p131 > 2015 p139 > 2022 p141,1
+2014,Murshic,mh,mh,qualifier,Murshic,mh,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p131 > 2015 p140 > 2022 p141,1
+2014,Muusic,mu,mu,qualifier,Muusic,mu,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p131 > 2015 p140 > 2022 p141,1
+2014,Natric,na,na,qualifier,Natric,na,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p131 > 2015 p140 > 2022 p141,1
+2014,Nechic,ne,ne,qualifier,Nechic,ne,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p131 > 2015 p140 > 2022 p142,1
+2014,Neocambic,nc,nc,qualifier,Neocambic,nc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p122 > 2015 p130 > 2022 p129,1
+2014,Nitic,ni,ni,qualifier,Nitic,ni,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p131 > 2015 p140 > 2022 p142,1
+2014,Novic,nv,nv,qualifier,Novic,nv,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p132 > 2015 p140 > 2022 p142,1
+2014,Nudiargic,ng,ng,qualifier,Nudiargic,ng,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p132 > 2015 p141 > 2022 p142,1
+2014,Nudilithic,nt,nt,qualifier,Nudilithic,nt,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p130 > 2015 p138 > 2022 p139,1
+2014,Nudinatric,nn,nn,qualifier,Nudinatric,nn,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p131 > 2015 p140 > 2022 p142,1
+2014,Nudipetric,np,np,qualifier,Nudipetric,np,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p133 > 2015 p141 > 2022 p143,1
+2014,Nudiyermic,ny,ny,qualifier,Nudiyermic,ny,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p139 > 2015 p149 > 2022 p151,1
+2014,Ochric,oh,oh,qualifier,Ochric,oh,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S,,2014>2015,2014 p132 > 2015 p141 > 2022 p142,1
+2014,Oligoeutric,ol,ol,qualifier,Oligoeutric,ol,TRUE,1,FALSE,FALSE,FALSE,FALSE,misprint_read,C>C,,"2014>2015, 2015>2022",2014 p125 > 2015 p132 > 2022 p133,1
+2014,Ombric,om,om,qualifier,Ombric,om,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p132 > 2015 p141 > 2022 p142,1
+2014,Organotransportic,ot,ot,qualifier,Organotransportic,ot,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p138 > 2015 p148 > 2022 p149,1
+2014,Ornithic,oc,oc,qualifier,Ornithic,oc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p132 > 2015 p141 > 2022 p142,1
+2014,Ortho,o,o,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_free_specifier,D,2014>2015: removed,,2014 p? > 2015 p-,1
+2014,Orthodystric,od,od,qualifier,Orthodystric,od,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p124 > 2015 p131 > 2022 p132,1
+2014,Orthoeutric,oe,oe,qualifier,Orthoeutric,oe,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p125 > 2015 p132 > 2022 p133,1
+2014,Orthofluvic,of,of,qualifier,Orthofluvic,of,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p126 > 2015 p133 > 2022 p134,1
+2014,Orthomineralic,oi,oi,qualifier,Orthomineralic,oi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p131 > 2015 p139 > 2022 p141,1
+2014,Orthoskeletic,ok,ok,qualifier,Orthoskeletic,ok,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p135 > 2015 p145 > 2022 p147,1
+2014,Ortsteinic,os,os,qualifier,Ortsteinic,os,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p132 > 2015 p141 > 2022 p143,1
+2014,Oxyaquic,oa,oa,qualifier,Oxyaquic,oa,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p132 > 2015 p141 > 2022 p143,1
+2014,Oxygleyic,oy,oy,qualifier,Oxygleyic,oy,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p132 > 2015 p141 > 2022 p143,1
+2014,Pachic,ph,ph,qualifier,Pachic,ph,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p132 > 2015 p141 > 2022 p143,1
+2014,Panto,..e,..e,specifier,Panto,..e,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p189 > 2015 p199 > 2022 p153,1
+2014,Pellic,pe,pe,qualifier,Pellic,pe,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p132 > 2015 p141 > 2022 p143,1
+2014,Petric,pt,pt,qualifier,Petric,pt,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p133 > 2015 p141 > 2022 p143,1
+2014,Petrocalcic,pc,pc,qualifier,Petrocalcic,pc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p133 > 2015 p142 > 2022 p143,1
+2014,Petroduric,pd,pd,qualifier,Petroduric,pd,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p133 > 2015 p142 > 2022 p143,1
+2014,Petrogleyic,py,py,qualifier,Limonic,ln,TRUE,1,FALSE,TRUE,FALSE,FALSE,,S>R,2015>2022: renamed,,2014 p133 > 2015 p142 > 2022 p139,1
+2014,Petrogypsic,pg,pg,qualifier,Petrogypsic,pg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p133 > 2015 p142 > 2022 p143,1
+2014,Petroplinthic,pp,pp,qualifier,Petroplinthic,pp,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p133 > 2015 p142 > 2022 p143,1
+2014,Petrosalic,ps,ps,qualifier,Petrosalic,ps,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p133 > 2015 p142 > 2022 p143,1
+2014,Phytotoxic,yx,yx,qualifier,Toxic,tx,TRUE,1,FALSE,TRUE,FALSE,FALSE,,S>M,2015>2022: merged,,2014 p138 > 2015 p147 > 2022 p149,1
+2014,Pisoplinthic,px,px,qualifier,Pisoplinthic,px,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p133 > 2015 p142 > 2022 p144,1
+2014,Placic,pi,pi,qualifier,Placic,pi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p133 > 2015 p142 > 2022 p144,1
+2014,Plaggic,pa,pa,qualifier,Plaggic,pa,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p133 > 2015 p142 > 2022 p144,1
+2014,Plinthic,pl,pl,qualifier,Plinthic,pl,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p133 > 2015 p142 > 2022 p144,1
+2014,Plinthofractic,pf,pf,qualifier,Pisoplinthic,px,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>M,2015>2022: merged,2014>2015,2014 p126 > 2015 p134 > 2022 p144,1
+2014,Posic,po,po,qualifier,Posic,po,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p133 > 2015 p142 > 2022 p144,1
+2014,Pretic,pk,pk,qualifier,Pretic,pk,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p133 > 2015 p142 > 2022 p144,1
+2014,Profondic,pn,pn,qualifier,Profondic,pn,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p133 > 2015 p142 > 2022 p144,1
+2014,Protic,pr,pr,qualifier,Protic,pr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p133 > 2015 p142 > 2022 p144,1
+2014,Proto,q,q,specifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_free_specifier,D,2014>2015: removed,,2014 p? > 2015 p-,1
+2014,Protoandic,qa,qa,qualifier,Protoandic,qa,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p121 > 2015 p128 > 2022 p128,1
+2014,Protoargic,qg,qg,qualifier,Protoargic,qg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p133 > 2015 p143 > 2022 p144,1
+2014,Protoaridic,qd,qd,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,C>D,2015>2022: removed,2014>2015,2014 p122 > 2015 p129 > 2022 p-,1
+2014,Protocalcic,qc,qc,qualifier,Protocalcic,qc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p122 > 2015 p129 > 2022 p129,1
+2014,Protosalic,qz,qz,qualifier,Protosalic,qz,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p135 > 2015 p144 > 2022 p146,1
+2014,Protosodic,qs,qs,qualifier,Protosodic,qs,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p136 > 2015 p145 > 2022 p147,1
+2014,Protospodic,qp,qp,qualifier,Protospodic,qp,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p136 > 2015 p145 > 2022 p147,1
+2014,Protostagnic,qw,qw,qualifier,Protostagnic,qw,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p136 > 2015 p146 > 2022 p148,1
+2014,Prototechnic,qt,qt,qualifier,Prototechnic,qt,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p137 > 2015 p146 > 2022 p148,1
+2014,Prototephric,qf,qf,qualifier,Prototephric,qf,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p137 > 2015 p147 > 2022 p149,1
+2014,Protovertic,qv,qv,qualifier,Protovertic,qv,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S,,2014>2015,2014 p139 > 2015 p149 > 2022 p151,1
+2014,Puffic,pu,pu,qualifier,Puffic,pu,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p134 > 2015 p143 > 2022 p144,1
+2014,Radiotoxic,rx,rx,qualifier,Radiotoxic,rx,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p138 > 2015 p147 > 2022 p149,1
+2014,Reductaquic,ra,ra,qualifier,Reductaquic,ra,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S,,2014>2015,2014 p134 > 2015 p143 > 2022 p144,1
+2014,Reductic,rd,rd,qualifier,Reductic,rd,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p134 > 2015 p143 > 2022 p145,1
+2014,Reductigleyic,ry,ry,qualifier,Reductigleyic,ry,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p134 > 2015 p143 > 2022 p145,1
+2014,Regic,rg,rg,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,D,2014>2015: removed,,2014 p134 > 2015 p-,1
+2014,Relictigleyic,rl,rl,qualifier,Relictigleyic,rl,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p127 > 2015 p135 > 2022 p136,1
+2014,Relictistagnic,rw,rw,qualifier,Relictistagnic,rw,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p136 > 2015 p146 > 2022 p148,1
+2014,Relictiturbic,rb,rb,qualifier,Relictiturbic,rb,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p138 > 2015 p148 > 2022 p150,1
+2014,Relocatic,rc,rc,qualifier,Relocatic,rc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p134 > 2015 p143 > 2022 p145,1
+2014,Rendzic,rz,rz,qualifier,Rendzic,rz,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p134 > 2015 p143 > 2022 p145,1
+2014,Retic,rt,rt,qualifier,Retic,rt,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p134 > 2015 p143 > 2022 p145,1
+2014,Rheic,rh,rh,qualifier,Rheic,rh,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p134 > 2015 p144 > 2022 p145,1
+2014,Rhodic,ro,ro,qualifier,Rhodic,ro,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p134 > 2015 p144 > 2022 p145,1
+2014,Rockic,rk,rk,qualifier,Rockic,rk,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p134 > 2015 p144 > 2022 p145,1
+2014,Rubic,ru,ru,qualifier,Rubic,ru,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S,,2014>2015,2014 p135 > 2015 p144 > 2022 p145,1
+2014,Ruptic,rp,rp,qualifier,Raptic,rp,TRUE,1,FALSE,FALSE,FALSE,FALSE,,R>C,2014>2015: renamed,2015>2022,2014 p135 > 2015 p143 > 2022 p144,1
+2014,Rustic,rs,rs,qualifier,Rustic,rs,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p135 > 2015 p144 > 2022 p145,1
+2014,Salic,sz,sz,qualifier,Salic,sz,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p135 > 2015 p144 > 2022 p146,1
+2014,Sapric,sa,sa,qualifier,Sapric,sa,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p135 > 2015 p144 > 2022 p146,1
+2014,Sideralic,se,se,qualifier,Sideralic,se,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p135 > 2015 p144 > 2022 p146,1
+2014,Silandic,sn,sn,qualifier,Silandic,sn,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p135 > 2015 p144 > 2022 p146,1
+2014,Siltic,sl,sl,qualifier,Siltic,sl,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p135 > 2015 p144 > 2022 p146,1
+2014,Siltinovic,sj,sj,qualifier,Siltinovic,sj,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p132 > 2015 p141 > 2022 p142,1
+2014,Skeletic,sk,sk,qualifier,Skeletic,sk,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p135 > 2015 p145 > 2022 p146,1
+2014,Sodic,so,so,qualifier,Sodic,so,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p135 > 2015 p145 > 2022 p147,1
+2014,Sombric,sb,sb,qualifier,Sombric,sb,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p136 > 2015 p145 > 2022 p147,1
+2014,Someric,si,si,qualifier,Someric,si,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p136 > 2015 p145 > 2022 p147,1
+2014,Somerimollic,sm,sm,qualifier,Somerimollic,sm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p131 > 2015 p139 > 2022 p141,1
+2014,Somerirendzic,sr,sr,qualifier,Somerirendzic,sr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S,,2014>2015,2014 p134 > 2015 p143 > 2022 p145,1
+2014,Someriumbric,sw,sw,qualifier,Someriumbric,sw,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p138 > 2015 p148 > 2022 p150,1
+2014,Spodic,sd,sd,qualifier,Spodic,sd,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p136 > 2015 p145 > 2022 p147,1
+2014,Spolic,sp,sp,qualifier,Spolic,sp,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p136 > 2015 p145 > 2022 p147,1
+2014,Stagnic,st,st,qualifier,Stagnic,st,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p136 > 2015 p146 > 2022 p147,1
+2014,Subaquatic,sq,sq,qualifier,Subaquatic,sq,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p136 > 2015 p146 > 2022 p148,1
+2014,Sulfatic,su,su,qualifier,Sulfatic,su,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p136 > 2015 p146 > 2022 p148,1
+2014,Sulfidic,sf,sf,qualifier,Sulfidic,sf,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p136 > 2015 p146 > 2022 p148,1
+2014,Supra,..s,..s,specifier,Supra,..s,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p189 > 2015 p199 > 2022 p153,1
+2014,Takyric,ty,ty,qualifier,Takyric,ty,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p137 > 2015 p146 > 2022 p148,1
+2014,Technic,te,te,qualifier,Technic,te,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p137 > 2015 p146 > 2022 p148,1
+2014,Technoleptic,tl,tl,qualifier,Thyric,th,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>X,2015>2022: technic hard material starting > 5 and <= 100 cm -> Thyric; starting <= 5 cm -> Ekranic (soil now a Technosol),,2014 p130 > 2015 p138 > 2022 p149,1
+2014,Technolithic,tt,tt,qualifier,Ekranic,ek,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>X,2015>2022: technic hard material starting <= 5 cm -> Ekranic; > 5 and <= 10 cm -> Thyric; the 2015 Leptosol is a 2022 Technosol,,2014 p130 > 2015 p138 > 2022 p132,1
+2014,Tephric,tf,tf,qualifier,Tephric,tf,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p137 > 2015 p147 > 2022 p149,1
+2014,Terric,tr,tr,qualifier,Terric,tr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p137 > 2015 p147 > 2022 p149,1
+2014,Thapto,..b,..b,specifier,Thapto,..b,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p189 > 2015 p199 > 2022 p153,1
+2014,Thaptoaluandic,aab,aab,qualifier,Thaptoaluandic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p121 > 2015 p128 > 2022 p128,1
+2014,Thaptoandic,anb,anb,qualifier,Thaptoandic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p121 > 2015 p128 > 2022 p128,1
+2014,Thaptofolic,fob,fob,qualifier,Thaptofolic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p126 > 2015 p133 > 2022 p134,1
+2014,Thaptohistic,hib,hib,qualifier,Thaptohistic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p128 > 2015 p135 > 2022 p136,1
+2014,Thaptosilandic,snb,snb,qualifier,Thaptosilandic,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p135 > 2015 p144 > 2022 p146,1
+2014,Thaptovitric,vib,vib,qualifier,Thaptovitric,,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p139 > 2015 p149 > 2022 p151,1
+2014,Thionic,ti,ti,qualifier,Thionic,ti,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p137 > 2015 p147 > 2022 p149,1
+2014,Thixotropic,tp,tp,qualifier,Thixotropic,tp,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p137 > 2015 p147 > 2022 p149,1
+2014,Tidalic,td,td,qualifier,Tidalic,td,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S,,2014>2015,2014 p137 > 2015 p147 > 2022 p149,1
+2014,Tonguic,to,to,qualifier,Tonguic,to,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p137 > 2015 p147 > 2022 p149,1
+2014,Tonguichernic,tc,tc,qualifier,Tonguichernic,tc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p123 > 2015 p130 > 2022 p130,1
+2014,Tonguimollic,tm,tm,qualifier,Tonguimollic,tm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p131 > 2015 p140 > 2022 p141,1
+2014,Tonguiumbric,tw,tw,qualifier,Tonguiumbric,tw,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p138 > 2015 p148 > 2022 p150,1
+2014,Totilamellic,ta,ta,qualifier,Totilamellic,ta,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p129 > 2015 p137 > 2022 p138,1
+2014,Toxic,tx,tx,qualifier,Toxic,tx,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p137 > 2015 p147 > 2022 p149,1
+2014,Transportic,tn,tn,qualifier,Transportic,tn,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p138 > 2015 p148 > 2022 p149,1
+2014,Turbic,tu,tu,qualifier,Turbic,tu,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p138 > 2015 p148 > 2022 p150,1
+2014,Umbric,um,um,qualifier,Umbric,um,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p138 > 2015 p148 > 2022 p150,1
+2014,Urbic,ub,ub,qualifier,Urbic,ub,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p138 > 2015 p148 > 2022 p150,1
+2014,Uterquic,uq,uq,qualifier,Uterquic,uq,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p138 > 2015 p148 > 2022 p150,1
+2014,Vermic,vm,vm,qualifier,Vermic,vm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>S,,,2014 p138 > 2015 p148 > 2022 p150,1
+2014,Vertic,vr,vr,qualifier,Vertic,vr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>S,,2014>2015,2014 p139 > 2015 p149 > 2022 p151,1
+2014,Vetic,vt,vt,qualifier,Geric,gr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>R,2015>2022: renamed,2014>2015,2014 p139 > 2015 p149 > 2022 p135,1
+2014,Vitric,vi,vi,qualifier,Vitric,vi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p139 > 2015 p149 > 2022 p151,1
+2014,Xanthic,xa,xa,qualifier,Xanthic,xa,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C>C,,"2014>2015, 2015>2022",2014 p139 > 2015 p149 > 2022 p151,1
+2014,Yermic,ye,ye,qualifier,Yermic,ye,TRUE,2,TRUE,FALSE,FALSE,FALSE,,S>C,,2015>2022,2014 p139 > 2015 p149 > 2022 p151,1
+2014,Yermic,ye,ye,qualifier,Paviyermic,vy,FALSE,2,TRUE,FALSE,FALSE,FALSE,,S>R,2015>2022: renamed,,2014 p139 > 2015 p149 > 2022 p151,1
+2014,Zootoxic,zx,zx,qualifier,Toxic,tx,TRUE,1,FALSE,TRUE,FALSE,FALSE,,S>M,2015>2022: merged,,2014 p138 > 2015 p147 > 2022 p149,1
+2015,Abruptic,ap,ap,qualifier,Abruptic,ap,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p127 > 2022 p127,1
+2015,Aceric,ae,ae,qualifier,Aceric,ae,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p127 > 2022 p127,1
+2015,Acric,ac,ac,qualifier,Acric,ac,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p127 > 2022 p127,1
+2015,Acroxic,ao,ao,qualifier,Acroxic,ao,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p127 > 2022 p127,1
+2015,Aeolic,ay,ay,qualifier,Aeolic,ay,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p127 > 2022 p127,1
+2015,Akrofluvic,kf,kf,qualifier,Akrofluvic,kf,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p133 > 2022 p134,1
+2015,Akromineralic,km,km,qualifier,Akromineralic,km,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p139 > 2022 p141,1
+2015,Akroskeletic,kk,kk,qualifier,Akroskeletic,kk,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p145 > 2022 p146,1
+2015,Albic,ab,ab,qualifier,Albic,ab,TRUE,2,TRUE,FALSE,FALSE,FALSE,,X,"2015>2022: layer of claric material that meets the 2022 albic horizon (over argic, natric, plinthic or spodic, or in a stagnic layer) -> Albic",,2015 p128 > 2022 p127,1
+2015,Albic,ab,ab,qualifier,Claric,cq,FALSE,2,TRUE,FALSE,FALSE,FALSE,,X,"2015>2022: albic material without the albic-horizon evidence, in Arenosols, >= 30 cm between 25 and 100 cm -> Claric; in other RSGs no qualifier",,2015 p128 > 2022 p130,1
+2015,Alcalic,ax,ax,qualifier,Alcalic,ax,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p128 > 2022 p128,1
+2015,Alic,al,al,qualifier,Alic,al,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p128 > 2022 p128,1
+2015,Aluandic,aa,aa,qualifier,Aluandic,aa,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p128 > 2022 p128,1
+2015,Amphi,..m,..m,specifier,Amphi,..m,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p199 > 2022 p153,1
+2015,Andic,an,an,qualifier,Andic,an,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p128 > 2022 p128,1
+2015,Ano,..a,..a,specifier,Ano,..a,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p199 > 2022 p153,1
+2015,Anthraquic,aq,aq,qualifier,Anthraquic,aq,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p128 > 2022 p128,1
+2015,Anthric,ak,ak,qualifier,Anthric,ak,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p129 > 2022 p128,1
+2015,Anthromollic,am,am,qualifier,Anthromollic,am,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p139 > 2022 p141,1
+2015,Anthrotoxic,at,at,qualifier,Toxic,tx,TRUE,1,FALSE,TRUE,FALSE,FALSE,,M,2015>2022: merged,,2015 p147 > 2022 p149,1
+2015,Anthroumbric,aw,aw,qualifier,Anthroumbric,aw,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p148 > 2022 p150,1
+2015,Archaic,ah,ah,qualifier,Archaic,ah,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p129 > 2022 p128,1
+2015,Arenic,ar,ar,qualifier,Arenic,ar,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p129 > 2022 p128,1
+2015,Areninovic,aj,aj,qualifier,Areninovic,aj,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p140 > 2022 p142,1
+2015,Argisodic,as,as,qualifier,Argisodic,as,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p145 > 2022 p147,1
+2015,Aric,ai,ai,qualifier,Aric,ai,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p129 > 2022 p129,1
+2015,Aridic,ad,ad,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,D,2015>2022: removed,,2015 p129 > 2022 p-,1
+2015,Arzic,az,az,qualifier,Arzic,az,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p129 > 2022 p129,1
+2015,Bathy,..d,..d,specifier,Bathy,..d,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p199 > 2022 p153,1
+2015,Brunic,br,br,qualifier,Brunic,br,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p129 > 2022 p129,1
+2015,Calcaric,ca,ca,qualifier,Calcaric,ca,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p129 > 2022 p129,1
+2015,Calcic,cc,cc,qualifier,Calcic,cc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p129 > 2022 p129,1
+2015,Calcifractic,cf,cf,qualifier,Calcifractic,cf,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p134 > 2022 p134,1
+2015,Cambic,cm,cm,qualifier,Cambic,cm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p130 > 2022 p129,1
+2015,Capillaric,cp,cp,qualifier,Capillaric,cp,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p130 > 2022 p130,1
+2015,Carbic,cb,cb,qualifier,Carbic,cb,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p130 > 2022 p130,1
+2015,Carbonatic,cn,cn,qualifier,Carbonatic,cn,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p130 > 2022 p130,1
+2015,Carbonic,cx,cx,qualifier,Carbonic,cx,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p130 > 2022 p130,1
+2015,Chernic,ch,ch,qualifier,Chernic,ch,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p130 > 2022 p130,1
+2015,Chloridic,cl,cl,qualifier,Chloridic,cl,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p130 > 2022 p130,1
+2015,Chromic,cr,cr,qualifier,Chromic,cr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p130 > 2022 p130,1
+2015,Clayic,ce,ce,qualifier,Clayic,ce,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p130 > 2022 p130,1
+2015,Clayinovic,cj,cj,qualifier,Clayinovic,cj,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p140 > 2022 p142,1
+2015,Colluvic,co,co,qualifier,Solimovic,sv,TRUE,1,FALSE,FALSE,FALSE,FALSE,,R,2015>2022: renamed,,2015 p130 > 2022 p147,1
+2015,Columnic,cu,cu,qualifier,Columnic,cu,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p130 > 2022 p130,1
+2015,Cryic,cy,cy,qualifier,Cryic,cy,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p130 > 2022 p131,1
+2015,Cutanic,ct,ct,qualifier,Cutanic,ct,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p131 > 2022 p131,1
+2015,Densic,dn,dn,qualifier,Densic,dn,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p131 > 2022 p131,1
+2015,Differentic,df,df,qualifier,Differentic,df,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p131 > 2022 p131,1
+2015,Dolomitic,do,do,qualifier,Dolomitic,do,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p131 > 2022 p131,1
+2015,Drainic,dr,dr,qualifier,Drainic,dr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p131 > 2022 p131,1
+2015,Duric,du,du,qualifier,Duric,du,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p131 > 2022 p131,1
+2015,Dystric,dy,dy,qualifier,Dystric,dy,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p131 > 2022 p131,1
+2015,Ekranic,ek,ek,qualifier,Ekranic,ek,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p132 > 2022 p132,1
+2015,Endo,..n,..n,specifier,Endo,..n,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p199 > 2022 p153,1
+2015,Entic,et,et,qualifier,Entic,et,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p132 > 2022 p132,1
+2015,Epi,..p,..p,specifier,Epi,..p,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p199 > 2022 p153,1
+2015,Escalic,ec,ec,qualifier,Escalic,ec,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p132 > 2022 p132,1
+2015,Eutric,eu,eu,qualifier,Eutric,eu,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p132 > 2022 p132,1
+2015,Eutrosilic,es,es,qualifier,Eutrosilic,es,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p133 > 2022 p133,1
+2015,Evapocrustic,ev,ev,qualifier,Evapocrustic,ev,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p133 > 2022 p133,1
+2015,Ferralic,fl,fl,qualifier,Ferralic,fl,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p133 > 2022 p133,1
+2015,Ferric,fr,fr,qualifier,Ferric,fr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p133 > 2022 p134,1
+2015,Ferritic,fe,fe,qualifier,Ferritic,fe,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p133 > 2022 p134,1
+2015,Fibric,fi,fi,qualifier,Fibric,fi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p133 > 2022 p134,1
+2015,Floatic,ft,ft,qualifier,Floatic,ft,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p133 > 2022 p134,1
+2015,Fluvic,fv,fv,qualifier,Fluvic,fv,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p133 > 2022 p134,1
+2015,Folic,fo,fo,qualifier,Folic,fo,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p133 > 2022 p134,1
+2015,Fractic,fc,fc,qualifier,Fractic,fc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p133 > 2022 p134,1
+2015,Fragic,fg,fg,qualifier,Fragic,fg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p134 > 2022 p135,1
+2015,Fulvic,fu,fu,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,D,2015>2022: removed,,2015 p134 > 2022 p-,1
+2015,Garbic,ga,ga,qualifier,Garbic,ga,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p134 > 2022 p135,1
+2015,Gelic,ge,ge,qualifier,Gelic,ge,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p134 > 2022 p135,1
+2015,Gelistagnic,gt,gt,qualifier,Gelistagnic,gt,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p134 > 2022 p135,1
+2015,Geoabruptic,go,go,qualifier,Geoabruptic,go,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p127 > 2022 p127,1
+2015,Geric,gr,gr,qualifier,Geric,gr,TRUE,2,TRUE,FALSE,FALSE,FALSE,,X,2015>2022: geric only by delta pH -> Geric only if ECEC < 6 cmolc/kg clay; otherwise no qualifier,,2015 p134 > 2022 p135,1
+2015,Geric,gr,gr,qualifier,Hypergeric,jq,FALSE,2,TRUE,FALSE,FALSE,FALSE,,X,2015>2022: ECEC (bases + Al) < 1.5 cmolc/kg clay within 100 cm -> Hypergeric (and Geric),,2015 p134 > 2022 p135,1
+2015,Gibbsic,gi,gi,qualifier,Gibbsic,gi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p134 > 2022 p135,1
+2015,Gilgaic,gg,gg,qualifier,Gilgaic,gg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p134 > 2022 p135,1
+2015,Glacic,gc,gc,qualifier,Glacic,gc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p135 > 2022 p135,1
+2015,Gleyic,gl,gl,qualifier,Gleyic,gl,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p135 > 2022 p135,1
+2015,Glossic,gs,gs,qualifier,Glossic,gs,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p135 > 2022 p136,1
+2015,Greyzemic,gz,gz,qualifier,Greyzemic,gz,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p135 > 2022 p136,1
+2015,Grumic,gm,gm,qualifier,Grumic,gm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p135 > 2022 p136,1
+2015,Gypsic,gy,gy,qualifier,Gypsic,gy,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p135 > 2022 p136,1
+2015,Gypsifractic,gf,gf,qualifier,Gypsofractic,gf,TRUE,1,FALSE,FALSE,FALSE,FALSE,,R,2015>2022: renamed,,2015 p134 > 2022 p134,1
+2015,Gypsiric,gp,gp,qualifier,Gypsiric,gp,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p135 > 2022 p136,1
+2015,Haplic,ha,ha,qualifier,Haplic,ha,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p135 > 2022 p136,1
+2015,Hemic,hm,hm,qualifier,Hemic,hm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p135 > 2022 p136,1
+2015,Histic,hi,hi,qualifier,Histic,hi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p135 > 2022 p136,1
+2015,Hortic,ht,ht,qualifier,Hortic,ht,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p135 > 2022 p137,1
+2015,Humic,hu,hu,qualifier,Humic,hu,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p135 > 2022 p137,1
+2015,Hydragric,hg,hg,qualifier,Hydragric,hg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p136 > 2022 p137,1
+2015,Hydric,hy,hy,qualifier,Hydric,hy,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p136 > 2022 p137,1
+2015,Hydrophobic,hf,hf,qualifier,Hydrophobic,hf,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p136 > 2022 p137,1
+2015,Hyperalic,jl,jl,qualifier,Hyperalic,jl,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p136 > 2022 p137,1
+2015,Hyperartefactic,ja,ja,qualifier,Hyperartefactic,ja,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p136 > 2022 p137,1
+2015,Hypercalcic,jc,jc,qualifier,Hypercalcic,jc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p129 > 2022 p129,1
+2015,Hyperduric,ju,ju,qualifier,Hyperduric,ju,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p131 > 2022 p131,1
+2015,Hyperdystric,jd,jd,qualifier,Hyperdystric,jd,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p131 > 2022 p132,1
+2015,Hypereutric,je,je,qualifier,Hypereutric,je,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p132 > 2022 p133,1
+2015,Hyperferritic,jf,jf,qualifier,Hyperferritic,jf,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p133 > 2022 p134,1
+2015,Hypergypsic,jg,jg,qualifier,Hypergypsic,jg,TRUE,1,FALSE,FALSE,FALSE,FALSE,misprint_read,C,,2015>2022,2015 p135 > 2022 p136,1
+2015,Hyperhumic,jh,jh,qualifier,Hyperhumic,jh,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p136 > 2022 p137,1
+2015,Hyperhydragric,jy,jy,qualifier,Hyperhydragric,jy,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p136 > 2022 p137,1
+2015,Hypermagnesic,jm,jm,qualifier,Hypermagnesic,jm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p139 > 2022 p140,1
+2015,Hypernatric,jn,jn,qualifier,Hypernatric,jn,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p140 > 2022 p141,1
+2015,Hyperorganic,jo,jo,qualifier,Hyperorganic,jo,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p136 > 2022 p137,1
+2015,Hypersalic,jz,jz,qualifier,Hypersalic,jz,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p144 > 2022 p146,1
+2015,Hypersideralic,jr,jr,qualifier,Hypersideralic,jr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p144 > 2022 p146,1
+2015,Hyperskeletic,jk,jk,qualifier,Coarsic,cs,TRUE,1,FALSE,FALSE,FALSE,FALSE,,R,2015>2022: renamed,,2015 p136 > 2022 p130,1
+2015,Hyperspodic,jp,jp,qualifier,Hyperspodic,jp,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p145 > 2022 p147,1
+2015,Hypersulfidic,js,js,qualifier,Hypersulfidic,js,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p146 > 2022 p148,1
+2015,Hypertechnic,jt,jt,qualifier,Hypertechnic,jt,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p146 > 2022 p148,1
+2015,Hyperthionic,ji,ji,qualifier,Hyperthionic,ji,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p147 > 2022 p149,1
+2015,Hypocalcic,wc,wc,qualifier,Calcic,cc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,M,2015>2022: merged,,2015 p129 > 2022 p129,1
+2015,Hypogypsic,wg,wg,qualifier,Gypsic,gy,TRUE,1,FALSE,FALSE,FALSE,FALSE,,M,2015>2022: merged,,2015 p135 > 2022 p136,1
+2015,Hyposulfidic,ws,ws,qualifier,Hyposulfidic,ws,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p146 > 2022 p148,1
+2015,Hypothionic,wi,wi,qualifier,Hypothionic,wi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p147 > 2022 p149,1
+2015,Immissic,im,im,qualifier,Immissic,im,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p137 > 2022 p138,1
+2015,Inclinic,ic,ic,qualifier,Inclinic,ic,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p137 > 2022 p138,1
+2015,Infraandic,ia,ia,qualifier,Infraandic,ia,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p137 > 2022 p138,1
+2015,Infraspodic,is,is,qualifier,Infraspodic,is,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p137 > 2022 p138,1
+2015,Irragric,ir,ir,qualifier,Irragric,ir,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p137 > 2022 p138,1
+2015,Isolatic,il,il,qualifier,Isolatic,il,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p137 > 2022 p138,1
+2015,Kato,..k,..k,specifier,Kato,..k,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p199 > 2022 p153,1
+2015,Lamellic,ll,ll,qualifier,Lamellic,ll,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p137 > 2022 p138,1
+2015,Lapiadic,ld,ld,qualifier,Lapiadic,ld,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p137 > 2022 p139,1
+2015,Laxic,la,la,qualifier,Laxic,la,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p138 > 2022 p139,1
+2015,Leptic,le,le,qualifier,Leptic,le,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p138 > 2022 p139,1
+2015,Lignic,lg,lg,qualifier,Lignic,lg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p138 > 2022 p139,1
+2015,Limnic,lm,lm,qualifier,Limnic,lm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p138 > 2022 p139,1
+2015,Linic,lc,lc,qualifier,Linic,lc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p138 > 2022 p139,1
+2015,Lithic,li,li,qualifier,Lithic,li,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p138 > 2022 p139,1
+2015,Lixic,lx,lx,qualifier,Lixic,lx,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p138 > 2022 p139,1
+2015,Loamic,lo,lo,qualifier,Loamic,lo,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p138 > 2022 p140,1
+2015,Loaminovic,lj,lj,qualifier,Loaminovic,lj,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p140 > 2022 p142,1
+2015,Luvic,lv,lv,qualifier,Luvic,lv,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p138 > 2022 p140,1
+2015,Magnesic,mg,mg,qualifier,Magnesic,mg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p139 > 2022 p140,1
+2015,Manganiferric,mf,mf,qualifier,Manganiferric,mf,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p133 > 2022 p134,1
+2015,Mawic,mw,mw,qualifier,Mawic,mw,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p139 > 2022 p140,1
+2015,Mazic,mz,mz,qualifier,Mazic,mz,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p139 > 2022 p140,1
+2015,Melanic,ml,ml,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,D,2015>2022: removed,,2015 p139 > 2022 p-,1
+2015,Mesotrophic,ms,ms,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,D,2015>2022: removed,,2015 p139 > 2022 p-,1
+2015,Mineralic,mi,mi,qualifier,Mineralic,mi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p139 > 2022 p140,1
+2015,Mollic,mo,mo,qualifier,Mollic,mo,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p139 > 2022 p141,1
+2015,Murshic,mh,mh,qualifier,Murshic,mh,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p140 > 2022 p141,1
+2015,Muusic,mu,mu,qualifier,Muusic,mu,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p140 > 2022 p141,1
+2015,Natric,na,na,qualifier,Natric,na,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p140 > 2022 p141,1
+2015,Nechic,ne,ne,qualifier,Nechic,ne,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p140 > 2022 p142,1
+2015,Neocambic,nc,nc,qualifier,Neocambic,nc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p130 > 2022 p129,1
+2015,Nitic,ni,ni,qualifier,Nitic,ni,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p140 > 2022 p142,1
+2015,Novic,nv,nv,qualifier,Novic,nv,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p140 > 2022 p142,1
+2015,Nudiargic,ng,ng,qualifier,Nudiargic,ng,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p141 > 2022 p142,1
+2015,Nudilithic,nt,nt,qualifier,Nudilithic,nt,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p138 > 2022 p139,1
+2015,Nudinatric,nn,nn,qualifier,Nudinatric,nn,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p140 > 2022 p142,1
+2015,Nudipetric,np,np,qualifier,Nudipetric,np,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p141 > 2022 p143,1
+2015,Nudiyermic,ny,ny,qualifier,Nudiyermic,ny,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p149 > 2022 p151,1
+2015,Ochric,oh,oh,qualifier,Ochric,oh,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p141 > 2022 p142,1
+2015,Oligoeutric,ol,ol,qualifier,Oligoeutric,ol,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p132 > 2022 p133,1
+2015,Ombric,om,om,qualifier,Ombric,om,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p141 > 2022 p142,1
+2015,Organotransportic,ot,ot,qualifier,Organotransportic,ot,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p148 > 2022 p149,1
+2015,Ornithic,oc,oc,qualifier,Ornithic,oc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p141 > 2022 p142,1
+2015,Orthodystric,od,od,qualifier,Orthodystric,od,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p131 > 2022 p132,1
+2015,Orthoeutric,oe,oe,qualifier,Orthoeutric,oe,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p132 > 2022 p133,1
+2015,Orthofluvic,of,of,qualifier,Orthofluvic,of,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p133 > 2022 p134,1
+2015,Orthomineralic,oi,oi,qualifier,Orthomineralic,oi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p139 > 2022 p141,1
+2015,Orthoskeletic,ok,ok,qualifier,Orthoskeletic,ok,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p145 > 2022 p147,1
+2015,Ortsteinic,os,os,qualifier,Ortsteinic,os,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p141 > 2022 p143,1
+2015,Oxyaquic,oa,oa,qualifier,Oxyaquic,oa,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p141 > 2022 p143,1
+2015,Oxygleyic,oy,oy,qualifier,Oxygleyic,oy,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p141 > 2022 p143,1
+2015,Pachic,ph,ph,qualifier,Pachic,ph,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p141 > 2022 p143,1
+2015,Panto,..e,..e,specifier,Panto,..e,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p199 > 2022 p153,1
+2015,Pellic,pe,pe,qualifier,Pellic,pe,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p141 > 2022 p143,1
+2015,Petric,pt,pt,qualifier,Petric,pt,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p141 > 2022 p143,1
+2015,Petrocalcic,pc,pc,qualifier,Petrocalcic,pc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p142 > 2022 p143,1
+2015,Petroduric,pd,pd,qualifier,Petroduric,pd,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p142 > 2022 p143,1
+2015,Petrogleyic,py,py,qualifier,Limonic,ln,TRUE,1,FALSE,TRUE,FALSE,FALSE,,R,2015>2022: renamed,,2015 p142 > 2022 p139,1
+2015,Petrogypsic,pg,pg,qualifier,Petrogypsic,pg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p142 > 2022 p143,1
+2015,Petroplinthic,pp,pp,qualifier,Petroplinthic,pp,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p142 > 2022 p143,1
+2015,Petrosalic,ps,ps,qualifier,Petrosalic,ps,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p142 > 2022 p143,1
+2015,Phytotoxic,yx,yx,qualifier,Toxic,tx,TRUE,1,FALSE,TRUE,FALSE,FALSE,,M,2015>2022: merged,,2015 p147 > 2022 p149,1
+2015,Pisoplinthic,px,px,qualifier,Pisoplinthic,px,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p142 > 2022 p144,1
+2015,Placic,pi,pi,qualifier,Placic,pi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p142 > 2022 p144,1
+2015,Plaggic,pa,pa,qualifier,Plaggic,pa,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p142 > 2022 p144,1
+2015,Plinthic,pl,pl,qualifier,Plinthic,pl,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p142 > 2022 p144,1
+2015,Plinthofractic,pf,pf,qualifier,Pisoplinthic,px,TRUE,1,FALSE,FALSE,FALSE,FALSE,,M,2015>2022: merged,,2015 p134 > 2022 p144,1
+2015,Posic,po,po,qualifier,Posic,po,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p142 > 2022 p144,1
+2015,Pretic,pk,pk,qualifier,Pretic,pk,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p142 > 2022 p144,1
+2015,Profondic,pn,pn,qualifier,Profondic,pn,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p142 > 2022 p144,1
+2015,Profundihumic,dh,dh,qualifier,Profundihumic,dh,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p136 > 2022 p137,1
+2015,Protic,pr,pr,qualifier,Protic,pr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p142 > 2022 p144,1
+2015,Protoandic,qa,qa,qualifier,Protoandic,qa,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p128 > 2022 p128,1
+2015,Protoargic,qg,qg,qualifier,Protoargic,qg,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p143 > 2022 p144,1
+2015,Protoaridic,qd,qd,qualifier,,,TRUE,1,FALSE,FALSE,FALSE,TRUE,no_equivalent,D,2015>2022: removed,,2015 p129 > 2022 p-,1
+2015,Protocalcic,qc,qc,qualifier,Protocalcic,qc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p129 > 2022 p129,1
+2015,Protosalic,qz,qz,qualifier,Protosalic,qz,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p144 > 2022 p146,1
+2015,Protosodic,qs,qs,qualifier,Protosodic,qs,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p145 > 2022 p147,1
+2015,Protospodic,qp,qp,qualifier,Protospodic,qp,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p145 > 2022 p147,1
+2015,Protostagnic,qw,qw,qualifier,Protostagnic,qw,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p146 > 2022 p148,1
+2015,Prototechnic,qt,qt,qualifier,Prototechnic,qt,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p146 > 2022 p148,1
+2015,Prototephric,qf,qf,qualifier,Prototephric,qf,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p147 > 2022 p149,1
+2015,Protovertic,qv,qv,qualifier,Protovertic,qv,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p149 > 2022 p151,1
+2015,Puffic,pu,pu,qualifier,Puffic,pu,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p143 > 2022 p144,1
+2015,Radiotoxic,rx,rx,qualifier,Radiotoxic,rx,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p147 > 2022 p149,1
+2015,Raptic,rp,rp,qualifier,Raptic,rp,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p143 > 2022 p144,1
+2015,Reductaquic,ra,ra,qualifier,Reductaquic,ra,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p143 > 2022 p144,1
+2015,Reductic,rd,rd,qualifier,Reductic,rd,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p143 > 2022 p145,1
+2015,Reductigleyic,ry,ry,qualifier,Reductigleyic,ry,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p143 > 2022 p145,1
+2015,Relictigleyic,rl,rl,qualifier,Relictigleyic,rl,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p135 > 2022 p136,1
+2015,Relictistagnic,rw,rw,qualifier,Relictistagnic,rw,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p146 > 2022 p148,1
+2015,Relictiturbic,rb,rb,qualifier,Relictiturbic,rb,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p148 > 2022 p150,1
+2015,Relocatic,rc,rc,qualifier,Relocatic,rc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p143 > 2022 p145,1
+2015,Rendzic,rz,rz,qualifier,Rendzic,rz,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p143 > 2022 p145,1
+2015,Retic,rt,rt,qualifier,Retic,rt,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p143 > 2022 p145,1
+2015,Rheic,rh,rh,qualifier,Rheic,rh,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p144 > 2022 p145,1
+2015,Rhodic,ro,ro,qualifier,Rhodic,ro,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p144 > 2022 p145,1
+2015,Rockic,rk,rk,qualifier,Rockic,rk,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p144 > 2022 p145,1
+2015,Rubic,ru,ru,qualifier,Rubic,ru,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p144 > 2022 p145,1
+2015,Rustic,rs,rs,qualifier,Rustic,rs,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p144 > 2022 p145,1
+2015,Salic,sz,sz,qualifier,Salic,sz,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p144 > 2022 p146,1
+2015,Sapric,sa,sa,qualifier,Sapric,sa,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p144 > 2022 p146,1
+2015,Sideralic,se,se,qualifier,Sideralic,se,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p144 > 2022 p146,1
+2015,Silandic,sn,sn,qualifier,Silandic,sn,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p144 > 2022 p146,1
+2015,Siltic,sl,sl,qualifier,Siltic,sl,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p144 > 2022 p146,1
+2015,Siltinovic,sj,sj,qualifier,Siltinovic,sj,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p141 > 2022 p142,1
+2015,Skeletic,sk,sk,qualifier,Skeletic,sk,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p145 > 2022 p146,1
+2015,Sodic,so,so,qualifier,Sodic,so,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p145 > 2022 p147,1
+2015,Sombric,sb,sb,qualifier,Sombric,sb,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p145 > 2022 p147,1
+2015,Someric,si,si,qualifier,Someric,si,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p145 > 2022 p147,1
+2015,Somerimollic,sm,sm,qualifier,Somerimollic,sm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p139 > 2022 p141,1
+2015,Somerirendzic,sr,sr,qualifier,Somerirendzic,sr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p143 > 2022 p145,1
+2015,Someriumbric,sw,sw,qualifier,Someriumbric,sw,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p148 > 2022 p150,1
+2015,Spodic,sd,sd,qualifier,Spodic,sd,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p145 > 2022 p147,1
+2015,Spolic,sp,sp,qualifier,Spolic,sp,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p145 > 2022 p147,1
+2015,Stagnic,st,st,qualifier,Stagnic,st,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p146 > 2022 p147,1
+2015,Subaquatic,sq,sq,qualifier,Subaquatic,sq,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p146 > 2022 p148,1
+2015,Sulfatic,su,su,qualifier,Sulfatic,su,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p146 > 2022 p148,1
+2015,Sulfidic,sf,sf,qualifier,Sulfidic,sf,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p146 > 2022 p148,1
+2015,Supra,..s,..s,specifier,Supra,..s,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p199 > 2022 p153,1
+2015,Takyric,ty,ty,qualifier,Takyric,ty,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p146 > 2022 p148,1
+2015,Technic,te,te,qualifier,Technic,te,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p146 > 2022 p148,1
+2015,Technoleptic,tl,tl,qualifier,Thyric,th,TRUE,1,FALSE,FALSE,FALSE,FALSE,,X,2015>2022: technic hard material starting > 5 and <= 100 cm -> Thyric; starting <= 5 cm -> Ekranic (soil now a Technosol),,2015 p138 > 2022 p149,1
+2015,Technolithic,tt,tt,qualifier,Ekranic,ek,TRUE,1,FALSE,FALSE,FALSE,FALSE,,X,2015>2022: technic hard material starting <= 5 cm -> Ekranic; > 5 and <= 10 cm -> Thyric; the 2015 Leptosol is a 2022 Technosol,,2015 p138 > 2022 p132,1
+2015,Technoskeletic,tk,tk,qualifier,Skeletic,sk,TRUE,1,FALSE,TRUE,FALSE,FALSE,,M,2015>2022: merged,,2015 p145 > 2022 p146,1
+2015,Tephric,tf,tf,qualifier,Tephric,tf,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p147 > 2022 p149,1
+2015,Terric,tr,tr,qualifier,Terric,tr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p147 > 2022 p149,1
+2015,Thapto,..b,..b,specifier,Thapto,..b,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p199 > 2022 p153,1
+2015,Thionic,ti,ti,qualifier,Thionic,ti,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p147 > 2022 p149,1
+2015,Thixotropic,tp,tp,qualifier,Thixotropic,tp,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p147 > 2022 p149,1
+2015,Tidalic,td,td,qualifier,Tidalic,td,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p147 > 2022 p149,1
+2015,Tonguic,to,to,qualifier,Tonguic,to,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p147 > 2022 p149,1
+2015,Tonguichernic,tc,tc,qualifier,Tonguichernic,tc,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p130 > 2022 p130,1
+2015,Tonguimollic,tm,tm,qualifier,Tonguimollic,tm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p140 > 2022 p141,1
+2015,Tonguiumbric,tw,tw,qualifier,Tonguiumbric,tw,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p148 > 2022 p150,1
+2015,Totilamellic,ta,ta,qualifier,Totilamellic,ta,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p137 > 2022 p138,1
+2015,Toxic,tx,tx,qualifier,Toxic,tx,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p147 > 2022 p149,1
+2015,Transportic,tn,tn,qualifier,Transportic,tn,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p148 > 2022 p149,1
+2015,Turbic,tu,tu,qualifier,Turbic,tu,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p148 > 2022 p150,1
+2015,Umbric,um,um,qualifier,Umbric,um,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p148 > 2022 p150,1
+2015,Urbic,ub,ub,qualifier,Urbic,ub,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p148 > 2022 p150,1
+2015,Uterquic,uq,uq,qualifier,Uterquic,uq,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p148 > 2022 p150,1
+2015,Vermic,vm,vm,qualifier,Vermic,vm,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p148 > 2022 p150,1
+2015,Vertic,vr,vr,qualifier,Vertic,vr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,S,,,2015 p149 > 2022 p151,1
+2015,Vetic,vt,vt,qualifier,Geric,gr,TRUE,1,FALSE,FALSE,FALSE,FALSE,,R,2015>2022: renamed,,2015 p149 > 2022 p135,1
+2015,Vitric,vi,vi,qualifier,Vitric,vi,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p149 > 2022 p151,1
+2015,Xanthic,xa,xa,qualifier,Xanthic,xa,TRUE,1,FALSE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p149 > 2022 p151,1
+2015,Yermic,ye,ye,qualifier,Yermic,ye,TRUE,2,TRUE,FALSE,FALSE,FALSE,,C,,2015>2022,2015 p149 > 2022 p151,1
+2015,Yermic,ye,ye,qualifier,Paviyermic,vy,FALSE,2,TRUE,FALSE,FALSE,FALSE,,R,2015>2022: renamed,,2015 p149 > 2022 p151,1
+2015,Zootoxic,zx,zx,qualifier,Toxic,tx,TRUE,1,FALSE,TRUE,FALSE,FALSE,,M,2015>2022: merged,,2015 p147 > 2022 p149,1

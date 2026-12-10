@@ -1,0 +1,67 @@
+# The Dutch soil classification (De Bakker and Schelling 1989, 2nd ed.),
+# key of chapter 6, steps 1 to 4 (orders). Codes are the class numbers of
+# the system; names in Dutch, with an English gloss (the summary of 1989,
+# pp. 177-191). Each criterion is criterion_nlsc() (R/diagnostics-nl.R);
+# readings.yaml records the readings. The last class of a list is the
+# negation of the ones before, so a criterion left undecided stops the name.
+
+version: "De Bakker and Schelling 1989, 2nd ed.; key as used in WOt-technical report 273 (2024)"
+source: "De Bakker, H. and Schelling, J. (1989). Systeem van bodemclassificatie voor Nederland. De hogere niveaus. 2nd ed. Pudoc, Wageningen. Chapter 6."
+
+orders:
+  - code: "1"
+    name: "Veengronden"
+    name_en: "Peat soils"
+    tests:
+      all_of:
+        - criterion_nlsc: {name: veen}
+    notes: "Step 1a (89 p. 99): moerig material over more than half of the 0-80 cm."
+
+  - code: "2"
+    name: "Podzolgronden"
+    name_en: "Podzol soils"
+    tests:
+      all_of:
+        - criterion_nlsc: {name: podzol_b}
+        - criterion_nlsc: {name: dikke_a, negate: true}
+    notes: "Step 2a (89 pp. 99-101): peaty and mineral soils with a distinct podzol B and no thick A (a podzol buried under more than 40 cm of other mineral material does not count)."
+
+  - code: "3"
+    name: "Brikgronden"
+    name_en: "Brick soils"
+    tests:
+      all_of:
+        - criterion_nlsc: {name: mineraal}
+        - criterion_nlsc: {name: briklaag80}
+    notes: "Step 3a (89 p. 102): mineral soils with a brick layer (briklaag) starting within 80 cm."
+
+  - code: "4"
+    name: "Eerdgronden"
+    name_en: "Earth soils"
+    tests:
+      all_of:
+        - any_of:
+            - criterion_nlsc: {name: moerige_gronden}
+            - all_of:
+                - criterion_nlsc: {name: minerale_eerdlaag}
+                - criterion_nlsc: {name: initieel, negate: true}
+        - criterion_nlsc: {name: krijt40, negate: true}
+    notes: "Step 4a (89 p. 102): peaty soils (a moerige bovengrond or tussenlaag) and mineral soils with a minerale eerdlaag, with no consolidated rock of 40 % CaCO3 or more within 40 cm; initial mineral soils are vaag by definition (p. 103)."
+
+  - code: "5"
+    name: "Vaaggronden"
+    name_en: "Vague soils"
+    tests:
+      all_of:
+        - criterion_nlsc: {name: mineraal}
+        - none_of:
+            - all_of:
+                - criterion_nlsc: {name: podzol_b}
+                - criterion_nlsc: {name: dikke_a, negate: true}
+            - criterion_nlsc: {name: briklaag80}
+            - all_of:
+                - criterion_nlsc: {name: minerale_eerdlaag}
+                - criterion_nlsc: {name: initieel, negate: true}
+                - criterion_nlsc: {name: krijt40, negate: true}
+    notes: "Step 4b (89 p. 102): the other mineral soils."
+

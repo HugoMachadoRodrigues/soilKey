@@ -104,10 +104,16 @@ cst2001_isis_benchmark <- function(cache = NULL, out = NULL, verbose = TRUE) {
   m <- match_label(lab, variants = .cst_isis_variants)
   m$profile <- codes
   rules <- soilKey::load_rules("cst2001")
+  # v0.9.500 (Hugo, 2026-12-09): a profile with no horizons is counted apart
+  # (no_horizons, n_no_horizons), not as an error; classify_*() refuses it.
+  # The scores do not change: such a profile is scored as before.
+  peds <- lapply(seq_along(cn), function(i)
+    tryCatch(soilKey::isis_profile_to_pedon(cn[[i]]), error = function(e) NULL))
+  no_hz <- vapply(peds, function(p) !is.null(p) && (is.null(p$horizons) || !nrow(p$horizons)), NA)
   sk <- lapply(seq_along(cn), function(i) {
     if (verbose) message(sprintf("[%d/%d] %s", i, length(cn), codes[i]))
-    p <- tryCatch(soilKey::isis_profile_to_pedon(cn[[i]]), error = function(e) NULL)
-    if (is.null(p)) return(NULL)
+    p <- peds[[i]]
+    if (is.null(p) || no_hz[i]) return(NULL)
     tryCatch(suppressWarnings(soilKey::classify_cst2001(p, rules = rules, on_missing = "silent")),
              error = function(e) NULL)
   })
@@ -125,7 +131,8 @@ cst2001_isis_benchmark <- function(cache = NULL, out = NULL, verbose = TRUE) {
     open_codes <- sub("^Provisional: ([A-N][0-9.]*) .*$", "\\1", grep("^Provisional: [A-N][0-9.]* .* rests on", w, value = TRUE))
     stand_codes <- sub("^Stand-in: ([A-N][0-9.]*) .*$", "\\1", grep("^Stand-in: [A-N][0-9.]* ", w, value = TRUE))
     lvl_of <- function(cd) lv$level[match(cd, lv$code)]
-    out <- data.frame(profile = codes[i], error = is.null(r), stringsAsFactors = FALSE)
+    out <- data.frame(profile = codes[i], error = is.null(r) && !no_hz[i],
+                      no_horizons = no_hz[i], stringsAsFactors = FALSE)
     for (L in .cst_isis_levels) {
       j <- match(L, lv$level)
       out[[paste0("sk_", L)]] <- if (is.na(j)) NA_character_ else lv$code[j]
@@ -165,14 +172,14 @@ cst2001_isis_benchmark <- function(cache = NULL, out = NULL, verbose = TRUE) {
                provisional = sum(pv), stringsAsFactors = FALSE)
   }))
   status <- do.call(rbind, lapply(.cst_isis_levels, function(L) {
-    ok <- !d$error
+    ok <- !d$error & !d$no_horizons
     data.frame(level = L, classified = sum(ok),
                undecided_before = sum(d[[paste0("undecided_", L)]][ok]),
                open_reading = sum(d[[paste0("open_", L)]][ok]),
                stand_in = sum(d[[paste0("standin_", L)]][ok]),
                any_provisional = sum(d[[paste0("prov_", L)]][ok]), stringsAsFactors = FALSE)
   }))
-  und <- unlist(strsplit(d$pb_orders[!d$error], " ", fixed = TRUE))
+  und <- unlist(strsplit(d$pb_orders[!d$error & !d$no_horizons], " ", fixed = TRUE))
   undecided_orders <- sort(table(und[nzchar(und)]), decreasing = TRUE)
   ord_names <- vapply(rules$orders, function(e) as.character(e$name), "")
   names(ord_names) <- vapply(rules$orders, function(e) as.character(e$code), "")
@@ -185,6 +192,7 @@ cst2001_isis_benchmark <- function(cache = NULL, out = NULL, verbose = TRUE) {
               unmatched = d[is.na(d$code), c("profile", "label")],
               variants = d[!is.na(d$matched_by) & d$matched_by == "variant", c("profile", "part", "code", "name")],
               undecided_orders = undecided_orders,
+              n_no_horizons = sum(d$no_horizons), n_error = sum(d$error),
               version = as.character(utils::packageVersion("soilKey")), n_china = length(cn),
               cache = basename(path))
   md <- .cst_isis_report(res)
@@ -228,7 +236,9 @@ cst2001_isis_benchmark <- function(cache = NULL, out = NULL, verbose = TRUE) {
   uo <- res$undecided_orders
   lines <- c(lines, "", "Orders left undecided before the assigned one (profiles): ",
              if (length(uo)) paste(sprintf("%s %d", names(uo), as.integer(uo)), collapse = ", ") else "none.",
-             "", "The book's own provisional marks (levels$book_provisional) are not counted here.")
+             "", "The book's own provisional marks (levels$book_provisional) are not counted here.",
+             sprintf("Profiles with no horizons, not classified: %d. Classification errors: %d.",
+                     res$n_no_horizons %||% 0L, res$n_error %||% 0L))
   cf <- res$confusion
   lines <- c(lines, "", "## Order confusion (rows: label; columns: soilKey)", "",
              paste0("| | ", paste(colnames(cf), collapse = " | "), " |"),
@@ -247,7 +257,7 @@ cst2001_isis_benchmark <- function(cache = NULL, out = NULL, verbose = TRUE) {
   for (i in seq_len(nrow(d)))
     lines <- c(lines, sprintf("| %s | %s | %s | %s | %s | %s | %s | %s | %s |", d$profile[i],
                               ifelse(is.na(d$part[i]), "(none)", d$part[i]), ifelse(is.na(d$code[i]), "", d$code[i]),
-                              ifelse(d$error[i] | is.na(d$sk_name[i]), "(none)", d$sk_name[i]),
+                              ifelse(d$error[i] | d$no_horizons[i] | is.na(d$sk_name[i]), "(none)", d$sk_name[i]),
                               yn(d$agree_orders[i]), yn(d$agree_suborders[i]), yn(d$agree_groups[i]),
                               yn(d$agree_subgroups[i]), yn(d$prov_groups[i])))
   lines <- c(lines, "", "Source: ISRIC World Soil Reference Collection (ISIS); see `soilKey::isis_citation()`.")

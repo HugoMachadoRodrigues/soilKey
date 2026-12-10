@@ -104,10 +104,14 @@ test_that("the textural B reads lab clay where no field texture is given", {
 
 test_that("the B2t chemistry decides among Kurosols, Sodosols and Chromosols", {
   skip_on_cran()
-  # low charge: Na and CEC too low to compute an ESP are read as not sodic
+  # low charge: Na and CEC too low to compute an ESP. v0.9.505 (Hugo,
+  # 2026-12-09, item 18): the sodic test is undecided (it was "not sodic");
+  # the order passes the Sodosols undecided and reaches the Chromosols
   p <- make_asc3_example("sodosols")
   p$horizons$cec_cmol[3:5] <- 2.5; p$horizons$na_cmol[3:5] <- 0.2
-  expect_identical(classify_asc3(p, on_missing = "silent")$rsg_or_order, "Chromosol")
+  r <- classify_asc3(p, on_missing = "silent")
+  expect_identical(r$rsg_or_order, "Chromosol")
+  expect_true("orders:SO" %in% r$provisional_because)
   # a strongly subplastic sodic B2t is not a Sodosol
   p <- make_asc3_example("sodosols")
   p$horizons$subplasticity[3:4] <- "strongly subplastic"
@@ -541,7 +545,10 @@ test_that("empty rows below the description do not open the textural B or the B2
   p <- .mk_asc(as.list(h))
   expect_false(soilKey:::textural_b_asc(p)$passed)
   r <- classify_asc3(p, on_missing = "silent")
-  expect_identical(r$rsg_or_order, "Dermosol"); expect_length(r$provisional_because, 0L)
+  # v0.9.505 (Hugo, 2026-12-09, item 18, "and/or"): the B has Na 0.3, so its
+  # sodicity (the Sodic subgroup) is undecided; the order and great group stay decided
+  expect_identical(r$rsg_or_order, "Dermosol")
+  expect_length(grep("^subgroups:", soilKey:::.hier_undecided(r$provisional_because), value = TRUE, invert = TRUE), 0L)
 })
 
 test_that("rows of unknown role decide a major part only when every reading agrees", {
