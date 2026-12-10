@@ -327,9 +327,13 @@ classify_kidpr2008 <- function(pedon, rules = NULL,
   res$levels <- rbind(lv[1:2, , drop = FALSE], row)
   rownames(res$levels) <- NULL
   res$name <- en
-  if (length(m$provisional_because) || again) {
+  # v0.9.499 (Hugo, 2026-12-09, item 8 follow-up): a level of the original
+  # soil that stops ("<level>:none") is decided, so it neither marks the
+  # chemozem provisional nor caps its grade
+  m_und <- .hier_undecided(m$provisional_because)
+  if (length(m_und) || again) {
     res$provisional_because <- unique(c(res$provisional_because,
-                                        if (length(m$provisional_because)) paste0("original_soil:", m$provisional_because),
+                                        if (length(m_und)) paste0("original_soil:", m_und),
                                         if (again) "original_soil:divisions:CU"))
     # v0.9.495 (Hugo, 2026-12-08, audit C4): the original soil named past
     # classes the data leave undecided is inferred by elimination, so the
@@ -347,7 +351,7 @@ classify_kidpr2008 <- function(pedon, rules = NULL,
     "the profile keyed with the X horizon masked: %s, %s%s."), path, ml$name[k],
     switch(und, type = ", its type undecided (see $missing_data)", division = ", its division undecided (see $missing_data)",
            noprov = ", its division not provided by the Field Guide of 2008",
-           if (length(m$provisional_because)) ", provisional" else ""))
+           if (length(m_und)) ", provisional" else ""))
   if (!length(pol)) notes <- c(notes, "The pollutants of the X horizon are not recorded (`pollutants`).")
   carried <- grep("^The type is undecided|^Combination not provided|^Intergrade|not provided by the Field Guide",
                   m$warnings, value = TRUE)

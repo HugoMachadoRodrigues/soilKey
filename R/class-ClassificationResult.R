@@ -177,8 +177,16 @@ ClassificationResult <- R6::R6Class("ClassificationResult",
         txt <- paste(vapply(split(lab, grp), paste, "", collapse = ", "), collapse = " > ")
         cli::cli_text("Levels: {txt}")
       }
-      if (length(self$provisional_because) > 0L) {
-        cli::cli_text("Provisional: undecided before it, {paste(self$provisional_because, collapse = ', ')}")
+      # v0.9.499 (Hugo, 2026-12-09, item 8 follow-up): a level that stops
+      # ("<level>:none") is a final name, printed apart from the undecided
+      # classes
+      und <- .hier_undecided(self$provisional_because)
+      stp <- setdiff(as.character(self$provisional_because), und)
+      if (length(und) > 0L) {
+        cli::cli_text("Provisional: undecided before it, {paste(und, collapse = ', ')}")
+      }
+      if (length(stp) > 0L) {
+        cli::cli_text("Stops: no class passed at {paste(sub(':none$', '', stp), collapse = ', ')}")
       }
       if (is.data.frame(self$phases) && nrow(self$phases) > 0L) {
         if ("status" %in% names(self$phases)) {
