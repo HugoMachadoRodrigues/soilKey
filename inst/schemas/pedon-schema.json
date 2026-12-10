@@ -66,14 +66,6 @@
         },
         "reference_source": {
           "type": ["string", "null"]
-        },
-        "lithic_contact_fragmentary": {
-          "type": ["boolean", "null"],
-          "description": "The survey records a lithic fragmentary contact in the profile (BDsolos Presenca contato litico fragmentario); read by the SiBCS contato litico fragmentario (Cap 1, p. 40; audit B6, reading R19 a)."
-        },
-        "petroplinthite_present": {
-          "type": ["boolean", "null"],
-          "description": "The survey records petroplinthite in the profile (BDsolos Presenca Petroplintita); read by the SiBCS caracter concrecionario (Cap 1, p. 34; audit B22, reading R15 a)."
         }
       },
       "additionalProperties": true
@@ -483,6 +475,12 @@
             "type": ["string", "null"]
           },
           "esp_pct": {
+            "type": ["number", "null"]
+          },
+          "ph_saturation_extract": {
+            "type": ["number", "null"]
+          },
+          "sar": {
             "type": ["number", "null"]
           },
           "soil_water_status": {
