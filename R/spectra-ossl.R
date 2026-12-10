@@ -28,6 +28,13 @@
 #'   \item NA value or NA bounds -> confidence = 0.5 (neutral).
 #' }
 #'
+#' The confidence is relative to the value. The pretrained PLS models of
+#' \code{\link{train_pls_from_ossl}} give an interval of the same width to
+#' every horizon (see \code{\link{predict.soilKey_pls_model}}), so for one
+#' model a low predicted value gets a lower confidence than a high one with
+#' the same error; models trained with \code{validation = "none"} give no
+#' interval, and their values a confidence of 0.5.
+#'
 #' @param pi95_low Lower 2.5\% quantile of the prediction.
 #' @param pi95_high Upper 97.5\% quantile of the prediction.
 #' @param value Optional point prediction. When supplied, normalisation
@@ -61,6 +68,41 @@ pi_to_confidence <- function(pi95_low, pi95_high, value = NULL) {
 }
 
 
+# v0.9.499 (Hugo, 2026-12-09, item 9): the provenance note names the library
+# or models that produced the number. Up to 0.9.498 every real prediction was
+# written "OSSL/<method>/<region>", whatever the library (a user's own, read
+# with read_spectral_library()) and with the `region` argument of
+# fill_from_spectra(), which the real backends never use. The label now comes
+# from the library's metadata: its `source` (download_ossl_subset() writes
+# "OSSL v1.2", read_spectral_library() its `source_label`), else its OSSL
+# version (subsets cached before 0.9.499), else "user library"; the region is
+# added only when the library records one.
+.spectral_source_label <- function(meta) {
+  one <- function(v) is.character(v) && length(v) == 1L && !is.na(v) && nzchar(v)
+  if (!is.list(meta)) return("user library")
+  src <- meta[["source"]]
+  ver <- meta[["ossl_version"]]
+  lab <- if (one(src) && !identical(src, "read_spectral_library")) src
+         else if (length(ver) == 1L && !is.na(ver) && nzchar(as.character(ver)))
+           paste0("OSSL v", ver)
+         else "user library"
+  reg <- meta[["region"]]
+  if (one(reg)) lab <- paste(lab, reg)
+  lab
+}
+
+# The label of the model that predicted `prop`: the library it was trained on
+# (train_pls_from_ossl() records it from 0.9.499 on), else "user-supplied
+# models" (models from elsewhere, or trained before 0.9.499).
+.spectral_model_label <- function(models, prop) {
+  m <- models[[prop]]
+  lab <- if (is.list(m)) m[["library_source"]] else NULL
+  if (is.null(lab) || length(lab) != 1L || is.na(lab))
+    lab <- attr(models, "library_source", exact = TRUE)
+  if (is.null(lab) || length(lab) != 1L || is.na(lab)) "user-supplied models" else lab
+}
+
+
 #' Fill missing soil attributes from spectra via OSSL
 #'
 #' Given a \code{\link{PedonRecord}} carrying a \code{spectra$vnir}
@@ -76,13 +118,38 @@ pi_to_confidence <- function(pi95_low, pi95_high, value = NULL) {
 #' Setting \code{overwrite = TRUE} forces overwrite of any non-measured
 #' value.
 #'
+#' Each value written carries a provenance note
+#' \code{"<source>/<method>; PI95=[low, high]"} (plus \code{"; k=<n>"} for
+#' the memory-based methods). \code{<source>} names what produced the
+#' number: the library passed as \code{ossl_library} (its
+#' \code{metadata$source}, e.g. \code{"OSSL v1.2"} from
+#' \code{\link{download_ossl_subset}} or the \code{source_label} of
+#' \code{\link{read_spectral_library}}, followed by the library's region
+#' when it records one), or, for \code{method = "pretrained"}, the library
+#' the model was trained on (recorded by \code{\link{train_pls_from_ossl}};
+#' \code{"user-supplied models"} when the model carries no record). Without
+#' a library or models the note reads \code{"SYNTHETIC/<method>/<region>"}.
+#'
+#' The 95\% interval is the backend's. For the pretrained PLS models of
+#' \code{\link{train_pls_from_ossl}} it is a normal interval of fixed width,
+#' the prediction plus or minus 1.96 times the cross-validated RMSE of the
+#' model: the same width for every horizon, narrowed only where it is
+#' clipped to the physical limits of the property (see
+#' \code{\link{predict.soilKey_pls_model}}). The memory-based backends
+#' (\code{"mbl"}, \code{"plsr_local"}) build theirs from the standard
+#' deviation \code{resemble::mbl()} gives for each sample.
+#' \code{\link{pi_to_confidence}} turns the interval into the confidence
+#' stored beside the value.
+#'
 #' @param pedon A \code{\link{PedonRecord}} with a
 #'        \code{spectra$vnir} matrix.
 #' @param library Currently only \code{"ossl"} is supported.
 #' @param region One of \code{"global"}, \code{"south_america"},
 #'        \code{"north_america"}, \code{"europe"}, \code{"africa"}.
-#'        Used to subset the OSSL training data when supported by the
-#'        underlying backend.
+#'        Used only by the synthetic placeholder (and written in its
+#'        note); the real backends use the library or models they are
+#'        given, whose own region, if any, is the one written in the
+#'        note.
 #' @param properties Character vector of OSSL-supported property names
 #'        to predict. Default covers the most-requested
 #'        WRB/SiBCS-relevant attributes.
@@ -194,7 +261,14 @@ fill_from_spectra <- function(pedon,
   # Up to v0.9.190 it read "OSSL/..." unconditionally, so a synthetic
   # placeholder was recorded in the ledger as an OSSL prediction -- the one
   # thing a provenance ledger must never do (v0.9.191).
-  backend_tag <- if (identical(backend, "synthetic")) "SYNTHETIC" else "OSSL"
+  #
+  # v0.9.499 (Hugo, 2026-12-09, item 9): a real prediction names the library
+  # or the models it came from (.spectral_source_label()), not "OSSL" and the
+  # `region` argument; the synthetic one keeps "SYNTHETIC/<method>/<region>",
+  # the region being the one it was drawn for.
+  synthetic <- identical(backend, "synthetic")
+  lib_label <- if (!synthetic && method != "pretrained")
+                 .spectral_source_label(if (is.list(ossl_library)) ossl_library[["metadata"]])
   n_written <- 0L
   n_skipped <- 0L
   for (i in seq_len(nrow(preds))) {
@@ -204,9 +278,14 @@ fill_from_spectra <- function(pedon,
       next
     }
     conf <- pi_to_confidence(r$pi95_low, r$pi95_high, r$value)
+    tag <- if (synthetic) sprintf("SYNTHETIC/%s/%s", method, region)
+           else sprintf("%s/%s",
+                        if (method == "pretrained") .spectral_model_label(ossl_models, r$property)
+                        else lib_label,
+                        method)
     notes <- sprintf(
-      "%s/%s/%s; PI95=[%.3g, %.3g]%s",
-      backend_tag, method, region, r$pi95_low, r$pi95_high,
+      "%s; PI95=[%.3g, %.3g]%s",
+      tag, r$pi95_low, r$pi95_high,
       if (!is.na(r$n_neighbors)) sprintf("; k=%d", r$n_neighbors) else ""
     )
     before <- nrow(pedon$provenance)

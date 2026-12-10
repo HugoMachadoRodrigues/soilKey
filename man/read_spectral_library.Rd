@@ -13,6 +13,7 @@ read_spectral_library(
   property_map = NULL,
   label_map = NULL,
   normalize = c("auto", "none", "percent"),
+  source_label = "user library",
   verbose = TRUE
 )
 }
@@ -41,12 +42,20 @@ auto-detection, e.g. \code{property_map = list(clay_pct = "ARGILA")}.}
 \item{normalize}{One of \code{"auto"} (divide by 100 when values look like
 percent), \code{"percent"}, or \code{"none"}.}
 
+\item{source_label}{Name of the library, written as \code{metadata$source}
+and from there in the provenance note of every value predicted with
+it (\code{\link{fill_from_spectra}}) or with models trained on it
+(\code{\link{train_pls_from_ossl}}). Default \code{"user library"};
+give the real source when there is one, e.g. \code{"OSSL ICRAF-ISRIC"}
+for OSSL files read here.}
+
 \item{verbose}{Print a one-line summary (default \code{TRUE}).}
 }
 \value{
 A list with \code{Xr} (numeric reflectance matrix), \code{Yr} (data
         frame of mapped properties + labels + \code{lat}/\code{lon}), and
-        \code{metadata} (provenance). Ready to pass as \code{ossl_library=}.
+        \code{metadata} (provenance, with \code{source = source_label}).
+        Ready to pass as \code{ossl_library=}.
 }
 \description{
 Turns an arbitrary spectral dataset (e.g. a Brazilian Vis-NIR/MIR library)
