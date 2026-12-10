@@ -84,7 +84,10 @@ build_ossl_demo_sa <- function(n_profiles = 80L,
         "spectra are physically plausible but not real measurements. ",
         "For paper-grade work, replace with the real OSSL South-America ",
         "subset via download_ossl_subset(region='south_america')."
-      )
+      ),
+      # v0.9.499 (Hugo, 2026-12-09, item 9): the source named in the
+      # provenance note of every value predicted with this library.
+      source       = "soilKey synthetic demo ossl_demo_sa"
     )
   )
 }

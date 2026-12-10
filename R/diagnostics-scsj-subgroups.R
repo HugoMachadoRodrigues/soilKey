@@ -120,6 +120,9 @@ peat_within_scsj <- function(pedon, within = 100, cum = 25) {
 # chroma both 3 or more (the Brown-humic subgroups; chapter VI, Hugo,
 # 2026-10-31). Three-valued: gaps, a horizon without a bottom and the end of
 # a description (not on rock) count as possible.
+# v0.9.499 (Hugo, 2026-12-09, item 5; IV.1, pp. 23-24): the answer carries
+# the rows the sure walk added to the thickness (attribute "rows") and their
+# centimetres (attribute "thickness_cm").
 .scsj_humic_surface <- function(x, oc_min = 3, thick = 25, colour = TRUE) {
   if (is.na(x$surface)) return(NA)
   v <- x$colour$value; c <- x$colour$chroma
@@ -137,6 +140,7 @@ peat_within_scsj <- function(pedon, within = 100, cum = 25) {
   # mineral (may end it: mineral status unknown)
   end_sure <- (!is.na(x$role) & !(x$role %in% "other") & !grepl("^A", x$role)) | x$mineral %in% FALSE
   end_poss <- end_sure | is.na(x$mineral) | x$role %in% "other"
+  added <- integer(0)
   walk <- function(possible) {
     got <- 0; fail <- 0; pend <- 0; prev <- 0; started <- FALSE
     for (i in rows) {
@@ -148,6 +152,7 @@ peat_within_scsj <- function(pedon, within = 100, cum = 25) {
       if (ok) {
         if (is.na(th)) return(if (possible) Inf else got)
         got <- got + th; fail <- fail + pend; pend <- 0; started <- TRUE
+        if (!possible) added <<- c(added, i)
       } else {
         if (!started) return(got)
         if (is.na(th)) return(got)
@@ -160,7 +165,8 @@ peat_within_scsj <- function(pedon, within = 100, cum = 25) {
     if (possible && !e$on_rock) Inf else got
   }
   sure <- walk(FALSE); poss <- walk(TRUE)
-  if (sure >= thick) TRUE else if (poss < thick) FALSE else NA
+  structure(if (sure >= thick) TRUE else if (poss < thick) FALSE else NA,
+            rows = as.integer(added), thickness_cm = sure)
 }
 
 # Generic: a humic or polyhumic surface horizon `thick` cm or more (Humic
@@ -169,8 +175,12 @@ humic_surface_scsj <- function(pedon, thick = 25, colour = TRUE, oc_min = 3) {
   x <- .scsj_profile(pedon)
   if (is.na(x$surface)) return(.scsj_no_surface("humic_surface_scsj", x, "IV.1, p. 23"))
   col <- if (isFALSE(colour) || identical(colour, "brown")) "brown" else TRUE
-  passed <- .scsj_humic_surface(x, oc_min, thick, col)
-  .scsj_result("humic_surface_scsj", passed, integer(0), list(thick = thick, colour = col),
+  hs <- .scsj_humic_surface(x, oc_min, thick, col)
+  passed <- as.logical(hs)[1L]
+  # v0.9.499 (Hugo, 2026-12-09, item 5): $layers are the rows the test
+  # counted, with their centimetres in the evidence (until 0.9.498 none)
+  .scsj_result("humic_surface_scsj", passed, attr(hs, "rows"),
+               list(thick = thick, colour = col, thickness_cm = attr(hs, "thickness_cm")),
                if (is.na(passed)) c("oc_pct", "munsell_value_moist", "munsell_chroma_moist",
                                     if (any(x$role %in% "other")) "designation") else character(0),
                "IV.1, pp. 23-24")
@@ -287,9 +297,14 @@ andic_subgroup_scsj <- function(pedon) {
   # Alo + 1/2 Feo, decides when it reaches 1.2 % (III F p. 13, III I p. 14)
   af_lo <- .scsj_af_lower(alo, feo)
   # the CSCJ gives P retention as the only substitute
-  if (identical(x$edition, "cscj2011")) { af <- rep(NA_real_, length(af)); af_lo <- af }
+  cscj <- identical(x$edition, "cscj2011")
+  if (cscj) { af <- rep(NA_real_, length(af)); af_lo <- af }
   sub_pass <- (!is.na(pr) & pr >= 60) | (!is.na(af_lo) & af_lo >= 1.2)
-  rows <- ifelse(!is.na(pac), pac >= 1000, ifelse(sub_pass, TRUE, ifelse(!is.na(pr) | !is.na(af), FALSE, NA)))
+  # v0.9.499 (Hugo, 2026-12-09, item 10): the substitutes fail together only
+  # when both are measured (P retention alone in the CSCJ); until 0.9.498
+  # one failing substitute decided
+  sub_known <- !is.na(pr) & (cscj | !is.na(af))
+  rows <- ifelse(!is.na(pac), pac >= 1000, ifelse(sub_pass, TRUE, ifelse(sub_known, FALSE, NA)))
   passed <- .scsj_at_least(.scsj_cum(x, rows, 0, 50), 25)
   .scsj_result("andic_subgroup_scsj", passed, which(rows %in% TRUE), list(),
                if (is.na(passed)) c("phosphate_absorption_coef", "phosphate_retention_pct") else character(0),

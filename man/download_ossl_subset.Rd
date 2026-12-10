@@ -64,7 +64,9 @@ A list with elements \code{Xr} (numeric matrix, rows =
         \code{Yr} (data.frame with the requested property columns,
         rows aligned to \code{Xr}), and \code{metadata} (snapshot
         date, region, n profiles, source URL, and the SHA-256 of
-        the cache file). Pass it as the \code{ossl_library}
+        the cache file; its \code{source}, \code{"OSSL v1.2"}, and
+        region are written in the provenance note of every value
+        predicted with the library). Pass it as the \code{ossl_library}
         argument to \code{\link{fill_from_spectra}} or
         \code{\link{predict_ossl_mbl}}.
 }

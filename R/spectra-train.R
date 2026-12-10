@@ -55,7 +55,11 @@
 #'        to 20.
 #' @param validation One of \code{"CV"} (default, k-fold),
 #'        \code{"LOO"} (leave-one-out, slow), \code{"none"} (uses
-#'        \code{ncomp_max} components without selection).
+#'        \code{ncomp_max} components without selection). The
+#'        cross-validated RMSE at the chosen number of components is the
+#'        width of the prediction interval (see
+#'        \code{\link{predict.soilKey_pls_model}}); with \code{"none"}
+#'        there is none, and the predictions have no interval.
 #' @param segments Number of CV segments when
 #'        \code{validation = "CV"}. Default 10.
 #' @param preprocess Pre-processing label passed to
@@ -68,8 +72,15 @@
 #'        summary on completion.
 #' @return A named list of \code{soilKey_pls_model} objects, one per
 #'         successfully trained property. Carries
-#'         \code{trained_at}, \code{soilKey_version} and
-#'         \code{preprocess} attributes for provenance.
+#'         \code{trained_at}, \code{soilKey_version},
+#'         \code{preprocess} and \code{library_source} attributes for
+#'         provenance. \code{library_source} (also stored in each model)
+#'         names the training library, from its \code{metadata}: e.g.
+#'         \code{"OSSL v1.2 south_america"} for a
+#'         \code{\link{download_ossl_subset}} library, the
+#'         \code{source_label} of \code{\link{read_spectral_library}},
+#'         or \code{"user library"}; \code{\link{fill_from_spectra}}
+#'         writes it in the provenance note of each predicted value.
 #'
 #' @examples
 #' \dontrun{
@@ -118,6 +129,9 @@ train_pls_from_ossl <- function(ossl_library,
   }
 
   Xp <- preprocess_spectra(Xr, method = preprocess)
+  # v0.9.499 (Hugo, 2026-12-09, item 9): the library the models are trained
+  # on, carried into the provenance note of every value they predict.
+  lib_source <- .spectral_source_label(ossl_library[["metadata"]])
 
   ncomp_max <- min(as.integer(ncomp_max), nrow(Xp) - 2L, ncol(Xp) - 1L)
   if (ncomp_max < 1L) {
@@ -177,7 +191,8 @@ train_pls_from_ossl <- function(ossl_library,
         n_train     = as.integer(n_kept),
         preprocess  = preprocess,
         wavelengths = colnames(Xr),
-        ncol_in     = as.integer(ncol(Xp))
+        ncol_in     = as.integer(ncol(Xp)),
+        library_source = lib_source
       ),
       class = "soilKey_pls_model"
     )
@@ -189,6 +204,7 @@ train_pls_from_ossl <- function(ossl_library,
   attr(models, "trained_at")      <- Sys.time()
   attr(models, "soilKey_version") <- as.character(utils::packageVersion("soilKey"))
   attr(models, "preprocess")      <- preprocess
+  attr(models, "library_source")  <- lib_source
   attr(models, "diagnostics")     <- diagnostics
 
   if (verbose && length(models) > 0L) {
@@ -211,8 +227,23 @@ train_pls_from_ossl <- function(ossl_library,
 #'
 #' S3 method that applies a trained PLSR model from
 #' \code{\link{train_pls_from_ossl}} to a (pre-processed) numeric
-#' matrix and returns predictions plus a 95% prediction interval
+#' matrix and returns predictions plus a 95\% prediction interval
 #' built from the cross-validated training RMSE.
+#'
+#' The interval is a normal one of fixed width:
+#' \eqn{\hat{y} \pm 1.96\,\mathrm{RMSE_{CV}}}{yhat +/- 1.96 RMSE_CV},
+#' where \eqn{\mathrm{RMSE_{CV}}}{RMSE_CV} is the cross-validated error of
+#' the model at its chosen number of components (\code{rmse_train}). It is
+#' the same for every sample and every horizon: it does not depend on how
+#' far a spectrum lies from the training library or on the predicted value.
+#' Its coverage is therefore about right on average but not for each
+#' sample: on held-out profiles (the soilKey book, ISIS profiles) it was
+#' near 95\% overall, at or above it for the middle half of the values, and
+#' 80 to 93\% for the highest quarter of values, depending on the property. \code{\link{predict_ossl_pretrained}}
+#' then clips the value and both ends to the physical limits of the
+#' property, which is the only thing that narrows it. A model trained with
+#' \code{validation = "none"} has no \code{rmse_train}, and the interval
+#' is \code{NA}.
 #'
 #' @param object A \code{soilKey_pls_model} object.
 #' @param X A pre-processed numeric matrix (rows = samples,
@@ -276,7 +307,16 @@ print.soilKey_pls_model <- function(x, ...) {
 #' When \code{pedon_or_spectra} is a \code{PedonRecord}, this
 #' function delegates to \code{\link{fill_from_spectra}} with
 #' \code{method = "pretrained"} and the predictions are written back
-#' to the pedon (with \code{source = "predicted_spectra"} provenance).
+#' to the pedon (with \code{source = "predicted_spectra"} provenance,
+#' and a note naming the library the models were trained on and the
+#' 95\% interval, e.g. \code{"OSSL v1.2 south_america/pretrained;
+#' PI95=[18.2, 41.7]"}).
+#'
+#' The interval of a \code{\link{train_pls_from_ossl}} model has a fixed
+#' width, the prediction plus or minus 1.96 times its cross-validated
+#' RMSE, the same for every horizon (see
+#' \code{\link{predict.soilKey_pls_model}}); it is not an interval
+#' specific to each sample.
 #' When \code{pedon_or_spectra} is a numeric matrix or vector, this
 #' function returns the prediction data.table directly without
 #' touching any pedon.
