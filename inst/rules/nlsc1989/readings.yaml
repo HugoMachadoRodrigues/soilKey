@@ -45,7 +45,7 @@ readings:
   - item: 10
     topic: "Hydrobrikgronden and daalbrikgronden"
     page: "89 pp. 79-80; 24 p. 30, step 46a"
-    reading: "As 1989: a hydrobrik soil has rust mottles and manganese concretions both (en) in a grey E and in the Bt; the daalbrikgronden need rust only. Manganese concretions are a field observation recorded when met: manganiferous_nodules_pct not recorded is read as absent, which the evidence notes."
+    reading: "As 1989: a hydrobrik soil has rust mottles and manganese concretions both (en) in a grey E and in the Bt; the daalbrikgronden need rust only. Manganese concretions are a field observation recorded when met: manganiferous_nodules_pct not recorded is read as absent, which the evidence notes (confirmed by Hugo, 2026-12-09; the beemd- and kuilbrikgronden of the book, which print no Mn, therefore key outside 3.1). The t letter alone never makes a briklaag: item 18 is an exception for colour only (Hugo, 2026-12-09)."
   - item: 11
     topic: "Plant remains in the moerige eerdlaag"
     page: "89 p. 65; 24 p. 27"
@@ -65,7 +65,7 @@ readings:
   - item: 15
     topic: "Ripening"
     page: "89 pp. 80-81, table 7; 24 p. 30, table 2.9"
-    reading: "The recorded field class (ripening_class_nl) decides. n_value is not converted (the Pons and Zonneveld limits are not confirmed). Sand is ripe (89 p. 81). Otherwise the letters (grade C): a mineral A or B is ripe, a C with i half ripened or less, a C without i bijna gerijpt or gerijpt (24 p. 23); moerig rows need the class."
+    reading: "The recorded field class (ripening_class_nl) decides. n_value is not converted (the Pons and Zonneveld limits are not confirmed). Sand is ripe (89 p. 81). A and B horizons are read as ripe, an A of moerig material too (an earthified layer): the i marks unripe material on C horizons only (89 pp. 60-64; 24 p. 23); Hugo, 2026-12-09: accepted as a reading, noted in the result, no grade cap. Otherwise the letters of a C (grade C): with i half ripened or less, without i bijna gerijpt or gerijpt (24 p. 23); moerig C rows need the class."
   - item: 16
     topic: "Lime classes"
     page: "24 p. 162"
@@ -73,7 +73,7 @@ readings:
   - item: 17
     topic: "Iron coatings on the sand grains"
     page: "89 pp. 79-80; 24 p. 166"
-    reading: "iron_coatings_nl decides; otherwise the letters y (present) and e (absent); u or no letter is undecided. A recorded value beats the letter. The letters leave a note but do not cap the grade (they are themselves the record of the observation). Under the Bh: the row below the lowest Bh, else the e (no iron) or s and y (iron) of that Bh."
+    reading: "iron_coatings_nl decides; otherwise the letters y (present) and e (absent); u or no letter is undecided. A recorded value beats the letter. Hugo, 2026-12-09: any class decision resting on the y or e letters (or on the e, s or y of the lowest Bh) caps the evidence grade at C, as the other letter readings do. Under the Bh: the row below the lowest Bh, else the e (no iron) or s and y (iron) of that Bh."
   - item: 18
     topic: "Colour not recorded (borings)"
     page: "24 p. 54, table 3.2; pp. 78-79, table 3.7"
@@ -105,7 +105,7 @@ readings:
   - item: 25
     topic: "BRO code R5p"
     page: "24 pp. 63-75"
-    reading: "A point code: deposit prefix (R) and subgroup (5p). soilKey returns the subgroup part only; the deposit prefix is not built."
+    reading: "A point code: deposit prefix (R) and subgroup (5p). soilKey returns the subgroup part only; the deposit prefix (M, R ...) is deferred (Hugo, 2026-12-09), not built in this version."
   - item: 26
     topic: "Groundwater class (Gt)"
     page: "89 p. 25; 24 table 3.5, p. 75"
@@ -138,3 +138,7 @@ readings:
     topic: "Readings found on the book's example profiles"
     page: "89 ch. 6, the 51 example profiles; 24 p. 25 (g)"
     reading: "A row with a mineral texture class and no organic-matter class is mineral (a Dutch description names moerig material by its organic-matter class), and so is rock (R). Mottles recorded as present or absent (mottles_present) are rust mottles or their absence. A mineral or moerig A is ripe (an earthified layer); rock is ripe. A moerig surface layer thinner than 20 cm that is mineral after mixing to 20 cm (no moerige bovengrond) belongs to the dek over the peat (the venige klei zode of a weideveengrond). The podzol B is measured against the first C below it; with no C below, its colours cannot be compared and the letters decide (item 18). Rock is left out of the zandgrond share and of criterion (f) of hydromorphy."
+  - item: extra
+    topic: "Known difference from the book: the gooreerdgrond"
+    page: "89 pp. 146-147; 24 p. 28, table 2.6"
+    reading: "The gooreerdgrond printed on p. 147 has an Ap of 10YR 3/2, which meets the brown colours of table 2.6 (value plus chroma 5, above 4.5, chroma 2): the key makes it a bruine beekeerdgrond (4.2.2.1, 4h), not a gooreerdgrond (4.2.2.2). Hugo, 2026-12-09: the key's result is kept, with no exception; the difference from the printed label is recorded here and in the tests."

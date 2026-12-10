@@ -43,7 +43,9 @@ Keys a pedon through the key of chapter 6 of De Bakker and Schelling
 \code{system.file("rules", "nlsc1989", "readings.yaml", package =
 "soilKey")}. Class names are the Dutch plurals, with an English gloss in
 \code{levels$name_en}; \code{levels$point_code} gives the subgroup part
-of the standard point code (e.g. \code{"5p"} for the poldervaaggronden).
+of the standard point code (e.g. \code{"5p"} for the poldervaaggronden);
+the deposit prefix of a full point code (M, R ..., as in R5p) and its
+other parts are deferred and not built.
 }
 \details{
 The key reads depths, the designations in the Dutch notation, moist
@@ -65,9 +67,12 @@ a class undecided), the horizon letters of a boring stand in for colour
 when it is not recorded (nl_bodem item 18), and for the ripening class
 (item 15) and the humus form of the podzol B (item 19): a Bh or Bs below
 20 cm is a distinct podzol B, a g is rust, an Eg a grey E, a Bw a
-vorstvaag, a C with i unripe. A measured value always beats the letter.
-Whenever a decision of the key rests on such a letter, the evidence grade
-is capped at C and a warning names the reading.
+vorstvaag, a C with i unripe; and, for the iron coatings on the sand
+grains (item 17), y present and e absent. A measured value always beats
+the letter. Whenever a decision of the key rests on such a letter, the
+evidence grade is capped at C and a warning names the reading. A and B
+horizons are read as ripe (the i marks unripe C horizons only): a note in
+the warnings, without capping the grade.
 }
 \examples{
 res <- classify_nlsc1989(make_nlsc1989_example("vaag"), on_missing = "silent")

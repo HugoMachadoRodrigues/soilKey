@@ -430,6 +430,41 @@ test_that("the 51 book profiles key as recorded, as printed and supplemented", {
   }
 })
 
+test_that("the measurement: 25 of 51 as printed, 49 of 51 with the omitted data supplied", {
+  printed <- vapply(names(nl_book), function(nm) identical(nl_deepest(nl_book_pedon(nm)), nl_book[[nm]]$sg), NA)
+  supplied <- vapply(names(nl_book), function(nm) identical(nl_deepest(nl_book_pedon(nm, TRUE)), nl_book[[nm]]$sg), NA)
+  expect_identical(sum(printed), 25L)
+  expect_identical(sum(supplied), 49L)
+  expect_setequal(names(nl_book)[!supplied], c("goor", "vlak"))
+})
+
+test_that("the gooreerdgrond keys as a bruine beekeerdgrond, a known difference (readings.yaml)", {
+  # its Ap of 10YR 3/2 meets the brown colours of table 2.6; the key's
+  # result is kept (Hugo, 2026-12-09)
+  r <- classify_nlsc1989(nl_book_pedon("goor"), on_missing = "silent")
+  expect_identical(utils::tail(r$levels$code, 1L), "4.2.2.1")
+  expect_identical(utils::tail(r$levels$point_code, 1L), "4h")
+  expect_true(isTRUE(nlsc_criterion(nl_book_pedon("goor"), "bruine_eerdlaag_kleur")$passed))
+})
+
+test_that("decisions on the y and e letters cap the grade; A and B read as ripe only add a note", {
+  v <- make_nlsc1989_example("vaag")
+  hv <- data.table::copy(v$horizons)
+  hv$ripening_class_nl[1L] <- NA_character_
+  r0 <- classify_nlsc1989(PedonRecord$new(site = v$site, horizons = hv), on_missing = "silent")
+  expect_identical(utils::tail(r0$levels$point_code, 1L), "5p")
+  expect_identical(r0$evidence_grade, "A")
+  expect_true(any(grepl("A and B horizons read as ripe", r0$warnings, fixed = TRUE)))
+  base <- make_nlsc1989_example("akker")
+  h <- data.table::copy(base$horizons)
+  h$iron_coatings_nl <- NA
+  h$designation <- c("Ap", "Bwy", "Cy")
+  r1 <- classify_nlsc1989(PedonRecord$new(site = base$site, horizons = h), on_missing = "silent")
+  expect_identical(utils::tail(r1$levels$point_code, 1L), "4t")
+  expect_identical(r1$evidence_grade, "C")
+  expect_true(any(grepl("item 17", r1$warnings, fixed = TRUE)))
+})
+
 test_that("the example makers key to their subgroup with its point code", {
   want <- list(veen = c("1.1.1.2", "1d", "Koopveengronden"), podzol = c("2.3.1.4", "2z", "Haarpodzolgronden"),
                brik = c("3.2.1.5", "3i", "Radebrikgronden"), eerd = c("4.1.1.1", "4r", "Bruine enkeerdgronden"),

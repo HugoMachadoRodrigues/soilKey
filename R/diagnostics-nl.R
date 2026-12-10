@@ -215,6 +215,7 @@
   rcl <- tolower(trimws(as.character(g("ripening_class_nl"))))
   x$ripe_lo <- x$ripe_hi <- rep(NA_real_, n)
   x$ripe_let <- rep(FALSE, n)
+  x$ripe_ab <- rep(FALSE, n)
   for (i in seq_len(n)) {
     if (!is.na(rcl[i]) && rcl[i] %in% names(.NL_RIPENING)) {
       r <- .NL_RIPENING[[rcl[i]]]
@@ -222,8 +223,11 @@
       # sand is ripe (89 p. 81); so is rock
       r <- c(5, 5)
     } else if (d$known[i] && ((!isTRUE(x$moerig[i]) && d$master[i] == "B") || d$master[i] == "A")) {
-      # an A is ripe, of moerig material too (an earthified layer)
-      r <- c(5, 5); x$ripe_let[i] <- TRUE
+      # v0.9.504 (Hugo, 2026-12-09, nl_bodem item 15): an A or B is ripe
+      # (the i marks unripe material on C horizons only, 89 pp. 60-64, 24
+      # p. 23), an A of moerig material too (an earthified layer); a reading
+      # noted in the result, not capping the grade
+      r <- c(5, 5); x$ripe_ab[i] <- TRUE
     } else if (d$known[i] && !isTRUE(x$moerig[i]) && d$master[i] == "C") {
       r <- if (.nl_has(d$suffix[i], "i")) c(1, 3) else c(4, 5)
       x$ripe_let[i] <- TRUE
@@ -537,8 +541,9 @@
   }
 
   # ---- ripening (89 pp. 80-81; 24 p. 30) --------------------------------------
-  rl <- "item 15: ripening read from the horizon letters (no i: bijna gerijpt or gerijpt; A and B: gerijpt)"
+  rl <- "item 15: ripening of a C read from its letters (with i: half ripened or less; without i: bijna gerijpt or gerijpt)"
   let_of <- function(rows) if (any(x$ripe_let[rows])) rl else character(0)
+  ab_of <- function(rows) if (any(x$ripe_ab[rows])) "item 15: A and B horizons read as ripe (the i marks unripe C horizons only, 89 pp. 60-64, 24 p. 23)" else character(0)
   M_RIP <- c("ripening_class_nl", M_DES)
   # initial: wholly unripe, or a ripe (gerijpt) topsoil of 20 cm at most
   top20 <- which(x$ov(0, 20.5) > 0)
@@ -546,18 +551,18 @@
     f$initieel <- .nl_tv(NA, M_RIP)
   } else if (any(x$ripe_hi[top20] <= 4)) {
     r <- top20[x$ripe_hi[top20] <= 4]
-    f$initieel <- .nl_tv(TRUE, letters = let_of(r))
+    f$initieel <- .nl_tv(TRUE, letters = let_of(r), notes = ab_of(r))
   } else if (all(x$ripe_lo[top20] >= 5) && x$gap(0, 20.5) == 0) {
-    f$initieel <- .nl_tv(FALSE, letters = let_of(top20))
+    f$initieel <- .nl_tv(FALSE, letters = let_of(top20), notes = ab_of(top20))
   } else {
-    f$initieel <- .nl_tv(NA, M_RIP, letters = let_of(top20))
+    f$initieel <- .nl_tv(NA, M_RIP, letters = let_of(top20), notes = ab_of(top20))
   }
   # slik: nearly or wholly unripe material within 20 cm (step 57)
   top20s <- which(x$top < 20)
   f$slik <- if (!length(top20s)) .nl_tv(NA, M_RIP)
-    else if (any(x$ripe_hi[top20s] <= 2)) .nl_tv(TRUE, letters = let_of(top20s[x$ripe_hi[top20s] <= 2]))
-    else if (all(x$ripe_lo[top20s] >= 3)) .nl_tv(FALSE, letters = let_of(top20s))
-    else .nl_tv(NA, M_RIP, letters = let_of(top20s))
+    else if (any(x$ripe_hi[top20s] <= 2)) .nl_tv(TRUE, letters = let_of(top20s[x$ripe_hi[top20s] <= 2]), notes = ab_of(top20s[x$ripe_hi[top20s] <= 2]))
+    else if (all(x$ripe_lo[top20s] >= 3)) .nl_tv(FALSE, letters = let_of(top20s), notes = ab_of(top20s))
+    else .nl_tv(NA, M_RIP, letters = let_of(top20s), notes = ab_of(top20s))
   # niet-gerijpte ondergrond: a bijna gerijpt layer within 50 cm or a half
   # ripened (or less) layer within 80 cm, in mineral material below 20 cm
   minr <- which(!(x$moerig %in% TRUE) & ifelse(is.na(x$bot), x$top, x$bot) > 20)
@@ -566,10 +571,10 @@
   yes <- c(a50[x$ripe_hi[a50] <= 4], a80[x$ripe_hi[a80] <= 3])
   yes <- yes[x$moerig[yes] %in% FALSE]
   no50 <- all(x$ripe_lo[a50] >= 5); no80 <- all(x$ripe_lo[a80] >= 4)
-  f$niet_gerijpte_ondergrond <- if (length(yes)) .nl_tv(TRUE, letters = let_of(yes))
+  f$niet_gerijpte_ondergrond <- if (length(yes)) .nl_tv(TRUE, letters = let_of(yes), notes = ab_of(yes))
     else if (no50 && no80 && x$gap(0, 80) == 0)
-      .nl_tv(FALSE, letters = let_of(unique(c(a50, a80))))
-    else .nl_tv(NA, M_RIP, letters = let_of(unique(c(a50, a80))))
+      .nl_tv(FALSE, letters = let_of(unique(c(a50, a80))), notes = ab_of(unique(c(a50, a80))))
+    else .nl_tv(NA, M_RIP, letters = let_of(unique(c(a50, a80))), notes = ab_of(unique(c(a50, a80))))
 
   # ---- zandgronden (89 p. 83; 24 p. 30; item 13) -------------------------------
   # consolidated rock is not soil material and is left out
@@ -677,11 +682,11 @@
   if (length(bh_all)) {
     lo <- bh_all[1L]; while (lo < n && (lo + 1L) %in% bh_all) lo <- lo + 1L
     if (lo < n && !is.na(x$iron[lo + 1L])) {
-      iron_under <- .nl_tv(!x$iron[lo + 1L], notes = if (x$iron_let[lo + 1L]) "iron coatings read from the letters y and e (item 17)")
+      iron_under <- .nl_tv(!x$iron[lo + 1L], letters = if (x$iron_let[lo + 1L]) "item 17: iron coatings read from the letters y and e" else character(0))
     } else if (.nl_has(d$suffix[lo], "e")) {
-      iron_under <- .nl_tv(TRUE, notes = "iron coatings: the e of the lowest Bh (item 17)")
+      iron_under <- .nl_tv(TRUE, letters = "item 17: no iron coatings, read from the e of the lowest Bh")
     } else if (.nl_has(d$suffix[lo], "s") || .nl_has(d$suffix[lo], "y")) {
-      iron_under <- .nl_tv(FALSE, notes = "iron coatings: the s or y of the lowest Bh (item 17)")
+      iron_under <- .nl_tv(FALSE, letters = "item 17: iron coatings, read from the s or y of the lowest Bh")
     }
   }
   f$hydro_podzol <- .nl_or(f$moerige_bovengrond, f$moerige_tussenlaag, iron_under)
@@ -767,7 +772,7 @@
   # (e) sand, A thinner than 50 cm: no iron coatings under the A
   und <- setdiff(which(x$top >= a_min & !(d$known & d$trans & d$master == "A")), ar)
   rec <- und[!is.na(x$iron[und])]
-  h_e <- if (length(rec)) .nl_tv(!x$iron[rec[1L]], notes = if (x$iron_let[rec[1L]]) "iron coatings read from the letters y and e (item 17)")
+  h_e <- if (length(rec)) .nl_tv(!x$iron[rec[1L]], letters = if (x$iron_let[rec[1L]]) "item 17: iron coatings read from the letters y and e" else character(0))
          else .nl_tv(NA, c("iron_coatings_nl", M_DES))
   # (f) zavel or klei, A thinner than 50 cm: rust starting within 50 cm in a
   # matrix of chroma 2 or less (or the letter g, item 18)

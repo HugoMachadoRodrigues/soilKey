@@ -18,7 +18,9 @@
 #' \code{system.file("rules", "nlsc1989", "readings.yaml", package =
 #' "soilKey")}. Class names are the Dutch plurals, with an English gloss in
 #' \code{levels$name_en}; \code{levels$point_code} gives the subgroup part
-#' of the standard point code (e.g. \code{"5p"} for the poldervaaggronden).
+#' of the standard point code (e.g. \code{"5p"} for the poldervaaggronden);
+#' the deposit prefix of a full point code (M, R ..., as in R5p) and its
+#' other parts are deferred and not built.
 #'
 #' The key reads depths, the designations in the Dutch notation, moist
 #' Munsell colour, clay, silt and sand (or \code{texture_class_nl}), organic
@@ -39,9 +41,12 @@
 #' when it is not recorded (nl_bodem item 18), and for the ripening class
 #' (item 15) and the humus form of the podzol B (item 19): a Bh or Bs below
 #' 20 cm is a distinct podzol B, a g is rust, an Eg a grey E, a Bw a
-#' vorstvaag, a C with i unripe. A measured value always beats the letter.
-#' Whenever a decision of the key rests on such a letter, the evidence grade
-#' is capped at C and a warning names the reading.
+#' vorstvaag, a C with i unripe; and, for the iron coatings on the sand
+#' grains (item 17), y present and e absent. A measured value always beats
+#' the letter. Whenever a decision of the key rests on such a letter, the
+#' evidence grade is capped at C and a warning names the reading. A and B
+#' horizons are read as ripe (the i marks unripe C horizons only): a note in
+#' the warnings, without capping the grade.
 #'
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @param rules Optional pre-loaded rule set (\code{load_rules("nlsc1989")}).
@@ -109,6 +114,10 @@ classify_nlsc1989 <- function(pedon, rules = NULL,
       "Horizon letters read as evidence (grade C, a documented exception for the Dutch key): ",
       paste(lets, collapse = "; "), "."))
   }
+  # v0.9.504 (Hugo, 2026-12-09, nl_bodem item 15): A and B horizons read as
+  # ripe are noted, without capping the grade
+  ab <- grep("A and B horizons read as ripe", .nl_trace_letters(res$trace, "notes"), value = TRUE, fixed = TRUE)
+  if (length(ab)) res$warnings <- c(res$warnings, paste0("Note: ", ab[1L], "."))
   if (inherits(pedon, "PedonRecord") &&
       all(is.na(pedon$horizons$designation %||% NA) | !nzchar(trimws(pedon$horizons$designation %||% "")))) {
     res$warnings <- c(res$warnings, paste(
@@ -132,7 +141,7 @@ classify_nlsc1989 <- function(pedon, rules = NULL,
 # assigned and of the classes rejected before them, following each block to
 # the tests that decided it (an all_of that failed: the tests that failed;
 # an any_of that passed: the tests that passed; a none_of the reverse).
-.nl_trace_letters <- function(trace) {
+.nl_trace_letters <- function(trace, field = "nl_letters") {
   walk <- function(results, passed, comb) {
     out <- character(0)
     for (r in results) {
@@ -146,7 +155,7 @@ classify_nlsc1989 <- function(pedon, rules = NULL,
       if ((r$test_name %||% "") %in% c("all_of", "any_of", "none_of")) {
         out <- c(out, walk(r$evidence, r$passed, r$test_name))
       } else if (is.list(r$evidence)) {
-        out <- c(out, r$evidence$nl_letters)
+        out <- c(out, r$evidence[[field]])
       }
     }
     out

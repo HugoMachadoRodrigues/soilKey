@@ -23,8 +23,8 @@ notation:
     - {letter: g, on: "E, B, C", meaning: "rust mottles (gleyed); Eg is a grey E; in zavel or klei, rust in a low-chroma matrix", cap: true}
     - {letter: r, on: C, meaning: "reduced (Cr): hydromorphic criterion (a) of the earth and vague soils", cap: false}
     - {letter: i, on: C, meaning: "unripe: half ripened or less (ripening ranks 1 to 3); a C without i is read as bijna gerijpt or gerijpt", cap: true}
-    - {letter: y, on: "B, C", meaning: "iron coatings on the sand grains present", cap: false}
-    - {letter: e, on: "B, C", meaning: "iron coatings absent (Bhe: no iron under the Bh)", cap: false}
+    - {letter: y, on: "B, C", meaning: "iron coatings on the sand grains present", cap: true}
+    - {letter: e, on: "B, C", meaning: "iron coatings absent (Bhe: no iron under the Bh)", cap: true}
     - {letter: u, on: "B, C", meaning: "iron coatings unknown: undecided", cap: false}
     - {letter: b, on: any, meaning: "buried horizon; ends a cover (dek)", cap: false}
   rules:
