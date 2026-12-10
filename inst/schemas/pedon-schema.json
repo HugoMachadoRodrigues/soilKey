@@ -1190,6 +1190,24 @@
           },
           "rock_fragments_described_pct": {
             "type": ["number", "null"]
+          },
+          "organic_matter_class_nl": {
+            "type": ["string", "null"]
+          },
+          "texture_class_nl": {
+            "type": ["string", "null"]
+          },
+          "ripening_class_nl": {
+            "type": ["string", "null"]
+          },
+          "iron_coatings_nl": {
+            "type": ["boolean", "null"]
+          },
+          "podzol_b_humus_nl": {
+            "type": ["string", "null"]
+          },
+          "disturbed_layer": {
+            "type": ["boolean", "null"]
           }
         },
         "additionalProperties": false
