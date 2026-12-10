@@ -1,0 +1,119 @@
+# The key to the classes of the Romanian soil taxonomy (SRTS 2012), Table
+# 6.1 (pp. 78-79), in the key's order (Table 5.1 lists them in another
+# order; the key governs, item 4). The soil belongs to the first class
+# whose criteria it meets, then to the first type of types/types.yaml.
+# Names and codes as printed; criteria paraphrased. Gates: R/key-srts.R.
+# There is no residual class after the Cambisoluri.
+
+version: "SRTS 2012"
+source: "Sistemul Roman de Taxonomie a Solurilor (2012), Table 6.1, pp. 78-79"
+
+classes:
+
+  - code: "HIS"
+    name: "Histisoluri"
+    name_en: "Histisols"
+    page: "p. 78"
+    tests:
+      all_of:
+        - histisoluri_srts: {}
+    notes: "A T (peat) horizon more than 50 cm thick within 100 cm, starting within 50 cm."
+
+  - code: "ANT"
+    name: "Antrisoluri"
+    name_en: "Anthrisols"
+    page: "p. 78"
+    tests:
+      all_of:
+        - antrisoluri_srts: {}
+    notes: "An anthropedogenic horizon 50 cm thick; horizons mixed by deep loosening over 50 cm; A and E removed by accelerated erosion or stripping (B or C at the surface); or undeveloped soils on anthropogenic material."
+
+  - code: "VER"
+    name: "Vertisoluri"
+    name_en: "Vertisols"
+    page: "p. 78"
+    tests:
+      all_of:
+        - vertisoluri_srts: {}
+    notes: "Shrink-swell properties (z), with or without a Bzy, from 25 cm and continuing below 100 cm."
+
+  - code: "PRO"
+    name: "Protisoluri"
+    name_en: "Protisols"
+    page: "p. 78"
+    tests:
+      all_of:
+        - protisoluri_srts: {}
+    notes: "No specific diagnostic horizon, and hard rock, skeletal or calcareous skeletal material from 25 cm (item 9), or an A over unconsolidated material."
+
+  - code: "SAL"
+    name: "Salsodisoluri"
+    name_en: "Salsodisols"
+    page: "p. 78"
+    tests:
+      all_of:
+        - salsodisoluri_srts: {}
+    notes: "A salic (sa) or natric (na) horizon within 50 cm, or a Btna."
+
+  - code: "SPO"
+    name: "Spodisoluri"
+    name_en: "Spodisols"
+    page: "p. 78"
+    tests:
+      all_of:
+        - spodisoluri_srts: {}
+    notes: "A spodic (Bhs, Bs) or cryptospodic (Bcp) horizon."
+
+  - code: "AND"
+    name: "Andisoluri"
+    name_en: "Andisols"
+    page: "p. 79"
+    tests:
+      all_of:
+        - andisoluri_srts: {}
+    notes: "An andic horizon 30 cm thick starting within 25 cm, with an A, AC, AR or Bv."
+
+  - code: "HID"
+    name: "Hidrisoluri"
+    name_en: "Hydrisols"
+    page: "p. 79"
+    tests:
+      all_of:
+        - hidrisoluri_srts: {}
+    notes: "A Gr, or a W 50 cm thick (Table 5.1, item 4), starting within 50 cm, the Planosols with an abrupt textural change excepted; or a submerged A limnic or T."
+
+  - code: "CER"
+    name: "Cernisoluri"
+    name_en: "Cernisols"
+    page: "p. 79"
+    tests:
+      all_of:
+        - cernisoluri_srts: {}
+    notes: "An Am over an AC, AR, Bv or Bt with mollic colours in its upper 10 cm, at least on the ped faces; or an Amf, an AC or Bv, and a Cca starting within 90 cm."
+
+  - code: "UMB"
+    name: "Umbrisoluri"
+    name_en: "Umbrisols"
+    page: "p. 79"
+    tests:
+      all_of:
+        - umbrisoluri_srts: {}
+    notes: "An Au over an AC, AR or Bv with umbric colours in its upper 10 cm."
+
+  - code: "LUV"
+    name: "Luvisoluri"
+    name_en: "Luvisols"
+    page: "p. 79"
+    tests:
+      all_of:
+        - luvisoluri_srts: {}
+    notes: "A Bt with value or chroma 3.5 or more from its top (item 7: the complement of the Cernisoluri colours, tested under an Am or Au)."
+
+  - code: "CAM"
+    name: "Cambisoluri"
+    name_en: "Cambisols"
+    page: "p. 79"
+    tests:
+      all_of:
+        - cambisoluri_srts: {}
+    notes: "A Bv with value or chroma 3.5 or more from its top (item 7)."

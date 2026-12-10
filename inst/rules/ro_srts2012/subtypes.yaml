@@ -1,0 +1,118 @@
+# The subtype qualifiers of the Romanian soil taxonomy (SRTS 2012): for each
+# type, the qualifiers of Table 5.2 and the keys 6.2 (pp. 59-68, 80-88) in the
+# printed order, with the codes of Table 5.3 (pp. 69-75) (item 25: the codes of
+# Table 5.3 for the qualifiers and of Table 5.2 for the types; the deviations
+# of the keys are listed in readings.yaml). Read by R/srts-subtypes.R.
+# v0.9.509 (Hugo, 2026-12-09, ro_srts2012 item 23): the subtype is the set of
+# qualifiers of this list that apply, in this order; tipic only when no
+# other applies. Qualifiers outside the type's list are not used (p. 68, note 2).
+# v0.9.509 (Hugo, 2026-12-09, ro_srts2012 item 24, p. 199): the development
+# qualifiers that exclude each other are the groups of 'development'; the
+# intermediate horizon decides among them.
+
+qualifiers:
+  gl: "albeglosic"
+  ab: "albic"
+  ai: "alic"
+  al: "aluvic"
+  an: "andic"
+  aq: "antracvic"
+  ap: "antroplacic"
+  ar: "argic"
+  ad: "aric"
+  ka: "calcaric"
+  ca: "calcic"
+  cr: "cambiargic"
+  cb: "cambic"
+  so: "carbonatosodic"
+  ce: "cernic"
+  cl: "clinogleic"
+  co: "coluvic"
+  ct: "copertic"
+  cp: "criptospodic"
+  dc: "decopertic"
+  di: "distric"
+  ek: "ekranic"
+  en: "entic"
+  er: "erodic"
+  eu: "eutric"
+  fe: "feriluvic"
+  fo: "folic"
+  fr: "forestic"
+  ga: "garbic"
+  gs: "gelistagnic"
+  gc: "gleic"
+  gr: "greic"
+  tb: "histic"
+  ho: "hortic"
+  hu: "humic"
+  la: "lamelar"
+  li: "litic"
+  lv: "luvic"
+  mg: "magnezic"
+  mi: "mixic"
+  mo: "molic"
+  na: "natric"
+  pa: "pararendzinic"
+  pl: "planic"
+  el: "preluvic"
+  ep: "prespodic"
+  pr: "prundic"
+  re: "reductic"
+  rz: "rendzinic"
+  rk: "rezicalcaric"
+  ro: "rodic"
+  rs: "roşcat"
+  ru: "rudic"
+  sa: "salic"
+  sc: "salinic"
+  ss: "salsodic"
+  qq: "scheletic"
+  ac: "sodic"
+  sd: "solodic"
+  sl: "spolic"
+  st: "stagnic"
+  te: "teric"
+  to: "tionic"
+  ti: "tipic"
+  um: "umbric"
+  ur: "urbic"
+  vs: "vertic"
+
+development:
+  CZ: [ka, cb, ar]
+  FZ: [ka, cb, ar]
+  RZ: [ka, cb]
+  AL: [el, ab, cr]
+  LV: [ab, gl]
+
+types:
+  LS: [di, eu, rz, qq, fo]
+  RS: [di, eu, ka, mo, um, st, sc, qq, li]
+  PS: [en, di, eu, ka, mo, um, gc, sc, ac]
+  AS: [en, di, eu, ka, mo, um, vs, gc, sc, ac, co, pr, li]
+  KZ: [ti, gc, sc, ac]
+  CZ: [ti, ka, fr, rz, pa, cb, ar, gr, vs, gc, sc, ac, al, qq, li]
+  FZ: [ti, ka, cb, ar, gr, pa, mg, vs, st, gc, cl, al, qq, li]
+  RZ: [ti, ka, cb, qq, fo]
+  NS: [ti, cb, hu, ep, qq, li, fo]
+  HS: [ti, cb, ep, gs, qq, li, fo]
+  EC: [ti, mo, ca, rk, ro, la, vs, an, st, gc, cl, sc, ac, al, qq, li]
+  DC: [ti, um, ep, an, st, gc, cl, al, qq, li, fo]
+  EL: [ti, ca, rk, mo, rs, ro, la, vs, st, gc, ac, qq, li]
+  LV: [ti, ca, rk, rs, ro, ai, ab, gl, pl, la, vs, st, gc, ac, qq, li]
+  PL: [ti, ab, rk, vs, st, ac]
+  AL: [ti, el, ab, cr, um, st, qq, li]
+  EP: [ti, um, cp, hu, qq, li, fo]
+  PD: [ti, um, fe, gs, qq, li, fo]
+  VS: [ti, st, gc, sa, sc, na, ac]
+  PE: [ti, en, ar, vs, st, gc, sa, sc, na, ac]
+  AN: [di, eu, mo, um, hu, cb, qq, li, fo]
+  SG: [ti, el, ab, pl, vs, gc, cl, tb]
+  GS: [ti, ka, cb, mo, ce, um, sc, ac, al, to, tb]
+  LM: [ti, en, ka, ss, to, tb]
+  SC: [ti, ka, mo, vs, ac, so, gc, cl, al]
+  SN: [ti, en, ka, mo, lv, ab, vs, st, gc, cl, sa, sc, sd, al]
+  TB: [di, eu, te, sc, to]
+  AT: [ho, aq, ad, er, dc]
+  TT: [ru, sl, ga, ur, mi, ct, re, ap, li, ek]

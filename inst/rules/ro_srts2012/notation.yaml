@@ -1,0 +1,41 @@
+# The horizon notation of the Romanian soil taxonomy (SRTS 2012), pp. 19-24
+# and Table 3.1 (pp. 43-46), as R/designation-srts.R reads it. Meanings
+# paraphrased. Read only when the notation is declared or shown by two
+# symbols only the SRTS writes (item 26).
+masters:
+  O: "organic layer of litter, not saturated (folic when over 20 cm)"
+  T: "peat (turba): organic material saturated for long periods (the FAO H)"
+  A: "mineral surface horizon: Am mollic, Au umbric, Ao ochric, Amf mollic with a crumb-granular, weakly coated structure (frisic), Ame mollic with bleached quartz grains"
+  E: "eluvial horizon: Ea albic, Elv luvic (both spellings El, Elv), Es spodic eluvial"
+  B: "B horizon: Bv cambic, Bt argic, Btna natric, Bhs and Bs spodic, Bcp cryptospodic, Bpp prespodic, Bzy vertic"
+  C: "unconsolidated parent material: Cca calcic"
+  R: "hard rock: Rn not calcareous, Rp calcareous"
+associated:
+  Gr: "reduced gley horizon (reduction colours over 50 %)"
+  Gox: "oxidised-reduced gley horizon (16-50 %)"
+  W: "strong stagnogley horizon"
+  w: "stagnic features (weak to moderate)"
+  g: "weak gley features (6-15 %)"
+suffixes:
+  sa: "salic"
+  sc: "salinised"
+  na: "natric"
+  ac: "alkalised (sodic)"
+  ca: "calcic accumulation"
+  k: "carbonates"
+  z: "shrink-swell properties"
+  y: "slickensides, wedge-shaped structure"
+  an: "andic"
+  aq: "anthraquic"
+  ho: "hortic"
+  os: "segregable humified organic matter (Humosiosol)"
+  la: "lamellae (also l in a B)"
+  pl: "abrupt textural change"
+  gs: "gelistagnic"
+  sf: "sulfidic (thionic)"
+  d: "disturbed by deep loosening: (A+B)d is aric"
+prefixes:
+  b: "buried horizon"
+  "2, 3 ...": "lithological discontinuity"
+transitions: ["AB", "AC", "AR", "BA", "BC", "CR", "E+B"]
+srts_only: ["Gox", "Elv", "Bcp", "Bpp", "Amf", "Ame", "Btna", "Cca", "sc", "ac"]
