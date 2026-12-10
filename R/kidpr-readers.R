@@ -1082,7 +1082,12 @@
 # A WRB diagnostic of the profile, computed once (NULL when it fails).
 .kidpr_wrb <- function(x, name) {
   .kidpr_memo(x, paste0("wrb_", name), function() {
-    f <- get0(name, envir = asNamespace("soilKey"), mode = "function")
+    # v0.9.499 (Hugo, 2026-12-09, item 2): the WRB argic horizon stands in as
+    # evidence of illuvial clay, which a natric horizon also is: the stand-ins
+    # (KiDPR, KA5, RP, ZA) read the core test, before argic() takes the natric
+    # layers out (WRB 2022 Ch 3.1.3, criterion 3.a, p. 36).
+    fn <- if (identical(name, "argic")) ".argic_core" else name
+    f <- get0(fn, envir = asNamespace("soilKey"), mode = "function")
     if (is.null(f)) return(list(failed = TRUE))
     r <- tryCatch(suppressWarnings(suppressMessages(f(x$pedon))), error = function(e) NULL)
     if (is.null(r)) list(failed = TRUE) else r

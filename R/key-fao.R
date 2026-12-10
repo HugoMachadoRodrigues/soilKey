@@ -962,7 +962,9 @@ classify_fao1974 <- function(pedon, rules = NULL,
   traces <- list(major_groups = res$trace$major_groups, units = res$trace$units)
   assigned <- list(major_groups = if (!is.na(g)) g, units = if (!is.na(u)) u)
   und <- .usda_undecided_by_level(traces, assigned)
-  res$ambiguities <- und$ambiguities
+  # v0.9.499 (Hugo, 2026-12-09, item 8): the engine's entry for a level that
+  # stops with no class and nothing undecided is kept
+  res$ambiguities <- c(und$ambiguities, .hier_stop_ambiguities(res))
   if (is.na(g)) {
     # v0.9.441 (G1, the follow-up of the FAO audit): no major soil group(ing)
     # passed. With candidates left undecided the result is no firm answer

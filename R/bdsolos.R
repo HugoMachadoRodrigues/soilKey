@@ -325,6 +325,9 @@
 #' that occurrence (its form, grade and size together) is the structure of
 #' the horizon; elsewhere, and in the other layers, the first stays (the A
 #' chernozemico and the B latossolico read a granular structure as well).
+#' A massive structure "que se desfaz" keeps the structure it breaks into,
+#' the next occurrence recorded ("Macica porosa que se desfaz em Granular",
+#' with the grade and size of that occurrence where recorded; v0.9.499).
 #' Returns the three columns.
 #' @noRd
 .bdsolos_structure_occurrences <- function(type, grade, size, raw,
@@ -345,6 +348,36 @@
     type[i]  <- tk[i]
     grade[i] <- if (is.null(gk)) NA_character_ else as.character(gk)[i]
     size[i]  <- if (is.null(zk)) NA_character_ else as.character(zk)[i]
+  }
+  # v0.9.499 (Hugo, 2026-12-09, item 12): a massive structure "que se
+  # desfaz" (that breaks into another) keeps the structure it breaks into,
+  # the next occurrence recorded: "Macica porosa que se desfaz" and
+  # "Granular" are "Macica porosa que se desfaz em Granular", with the grade
+  # and size of that occurrence where it records them. Until 0.9.498 the
+  # second structure was lost unless it was blocky in a B horizon.
+  ft <- .field_term(type)
+  for (k in c("2", "3")) {
+    tk <- raw[[paste0("structure_type_", k, "_raw")]]
+    if (is.null(tk)) next
+    tk <- as.character(tk)
+    i <- !is.na(ft) & grepl("^(macica|massive)", ft) & grepl("desfaz", ft) &
+      !grepl("desfaz em ", ft) & !.field_unrecorded(tk) &
+      !grepl("^(macica|massive)", .field_term(tk))
+    if (!any(i)) next
+    gk <- raw[[paste0("structure_grade_", k, "_raw")]]
+    zk <- raw[[paste0("structure_size_", k, "_raw")]]
+    type[i] <- paste(trimws(type[i]), "em", trimws(tk[i]))
+    if (!is.null(gk)) {
+      g <- as.character(gk)
+      j <- i & !.field_unrecorded(g)
+      grade[j] <- g[j]
+    }
+    if (!is.null(zk)) {
+      z <- as.character(zk)
+      j <- i & !.field_unrecorded(z)
+      size[j] <- z[j]
+    }
+    ft <- .field_term(type)
   }
   list(type = type, grade = grade, size = size)
 }

@@ -153,7 +153,7 @@ readings:
     edition: [1974]
     page: "74 pp. 26-27"
     version: "0.9.387"
-    reading: "'No more than traces of primary aluminosilicates' is weatherable_minerals_pct of 3 % or less [soilKey's number: the line of 'significant amounts' of the cambic B on the page before], flagged. 'Mostly gradual or diffuse boundaries' reads the recorded boundary_distinctness of the internal boundaries: more than half abrupt or clear fails; none recorded passes, flagged. The Al-interlayered chlorite exception of the CEC is not read. The NH4Cl retention is cec_cmol by NH4Cl, else ecec_cmol, flagged (Q12) (soilKey's reading, accepted on the review) (Hugo, 2026-11-09)."
+    reading: "'No more than traces of primary aluminosilicates' is weatherable_minerals_pct of 3 % or less [soilKey's number: the line of 'significant amounts' of the cambic B on the page before], flagged. 'Mostly gradual or diffuse boundaries' reads the recorded boundary_distinctness of the internal boundaries: more than half abrupt or clear fails; none recorded leaves a run of two or more layers undecided (a single layer has no internal boundary), flagged oxic_internal_boundaries_not_recorded [changed in 0.9.499 (Hugo, 2026-12-09), in line with the rule that a boundary not recorded is undecided (FAO audit R11 a); until 0.9.498 none recorded passed]. The Al-interlayered chlorite exception of the CEC is not read. The NH4Cl retention is cec_cmol by NH4Cl, else ecec_cmol, flagged (Q12) (soilKey's reading, accepted on the review) (Hugo, 2026-11-09)."
   - topic: "Sulfuric horizon of 1974: thickness and jarosite"
     edition: [1974]
     page: "74 p. 27"
