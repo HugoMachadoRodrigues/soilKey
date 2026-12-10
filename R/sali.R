@@ -1479,6 +1479,7 @@ benchmark_sali <- function(pedons, cores = 1L, verbose = TRUE, family = FALSE) {
     message(sprintf(paste("SALI, ASC orders: %d pedons, agreement %.1f %% (%.1f %% counting the",
                           "Arenosols as Tenosols or Rudosols); %d decided, %.1f %% (%.1f %%)"),
                     b$n, b$accuracy, b$accuracy_edition, b$decided, b$decided_accuracy, b$decided_accuracy_edition))
+    if (b$n_no_horizons) message(.benchmark_no_horizons_note("sali", b$n_no_horizons))
   }
   b
 }

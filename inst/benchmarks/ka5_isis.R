@@ -103,10 +103,16 @@ ka5_isis_benchmark <- function(cache = NULL, out = NULL, verbose = TRUE) {
   m <- match_label(lab, variants = .ka5_isis_variants)
   m$profile <- codes
   rules <- soilKey::load_rules("ka5")
+  # v0.9.500 (Hugo, 2026-12-09): a profile with no horizons is counted apart
+  # (no_horizons, n_no_horizons), not as an error; classify_*() refuses it.
+  # The scores do not change: such a profile is scored as before.
+  peds <- lapply(seq_along(de), function(i)
+    tryCatch(soilKey::isis_profile_to_pedon(de[[i]]), error = function(e) NULL))
+  no_hz <- vapply(peds, function(p) !is.null(p) && (is.null(p$horizons) || !nrow(p$horizons)), NA)
   sk <- lapply(seq_along(de), function(i) {
     if (verbose) message(sprintf("[%d/%d] %s", i, length(de), codes[i]))
-    p <- tryCatch(soilKey::isis_profile_to_pedon(de[[i]]), error = function(e) NULL)
-    if (is.null(p)) return(NULL)
+    p <- peds[[i]]
+    if (is.null(p) || no_hz[i]) return(NULL)
     tryCatch(suppressWarnings(soilKey::classify_ka5(p, rules = rules, on_missing = "silent")),
              error = function(e) NULL)
   })
@@ -118,7 +124,8 @@ ka5_isis_benchmark <- function(cache = NULL, out = NULL, verbose = TRUE) {
     lv <- if (!is.null(r) && is.data.frame(r$levels)) r$levels else data.frame(level = character(0), code = character(0), name = character(0))
     pb <- as.character(r$provisional_because %||% character(0))
     pb_lv <- sub(":.*$", "", pb)
-    out <- data.frame(profile = codes[i], error = is.null(r), stringsAsFactors = FALSE)
+    out <- data.frame(profile = codes[i], error = is.null(r) && !no_hz[i],
+                      no_horizons = no_hz[i], stringsAsFactors = FALSE)
     for (L in .ka5_isis_levels) {
       j <- match(L, lv$level)
       out[[paste0("sk_", L)]] <- if (is.na(j)) NA_character_ else lv$code[j]
@@ -156,11 +163,11 @@ ka5_isis_benchmark <- function(cache = NULL, out = NULL, verbose = TRUE) {
                provisional = sum(d[[paste0("prov_", L)]][s]), stringsAsFactors = FALSE)
   }))
   status <- do.call(rbind, lapply(.ka5_isis_levels, function(L) {
-    ok <- !d$error
+    ok <- !d$error & !d$no_horizons
     data.frame(level = L, classified = sum(ok), reached = sum(!is.na(d[[paste0("sk_", L)]][ok])),
                undecided = sum(d[[paste0("undecided_", L)]][ok]), stringsAsFactors = FALSE)
   }))
-  und <- unlist(strsplit(d$undecided_classes_list[!d$error], " ", fixed = TRUE))
+  und <- unlist(strsplit(d$undecided_classes_list[!d$error & !d$no_horizons], " ", fixed = TRUE))
   undecided_classes <- sort(table(und[nzchar(und)]), decreasing = TRUE)
   res <- list(profiles = d, score = score, status = status,
               unmatched = d[!is.na(d$label) & is.na(d$code), c("profile", "label")],
@@ -168,6 +175,7 @@ ka5_isis_benchmark <- function(cache = NULL, out = NULL, verbose = TRUE) {
               variants = d[!is.na(d$matched_by) & d$matched_by == "variant", c("profile", "part", "code", "name")],
               readings = d[!is.na(d$reading) & d$reading, c("profile", "part", "code", "name")],
               undecided_classes = undecided_classes,
+              n_no_horizons = sum(d$no_horizons), n_error = sum(d$error),
               version = as.character(utils::packageVersion("soilKey")), n_germany = length(de),
               cache = basename(path))
   md <- .ka5_isis_report(res)
@@ -206,7 +214,8 @@ ka5_isis_benchmark <- function(cache = NULL, out = NULL, verbose = TRUE) {
   uc <- res$undecided_classes
   lines <- c(lines, "", "Classes left undecided (profiles, of all those classified): ",
              if (length(uc)) paste(sprintf("%s %d", names(uc), as.integer(uc)), collapse = ", ") else "none.",
-             sprintf("Profiles that could not be classified (no horizons): %d.", sum(d$error)))
+             sprintf("Profiles with no horizons, not classified: %d. Classification errors: %d.",
+                     sum(d$no_horizons), sum(d$error)))
   lines <- c(lines, "", "## Labels read through a spelling variant (.ka5_isis_variants)", "")
   lines <- c(lines, if (nrow(res$variants)) sprintf("- %s: \"%s\" read as %s %s", res$variants$profile, res$variants$part,
                                                      res$variants$code, res$variants$name) else "None.")
@@ -224,7 +233,7 @@ ka5_isis_benchmark <- function(cache = NULL, out = NULL, verbose = TRUE) {
     lines <- c(lines, sprintf("| %s | %s | %s | %s | %s | %s | %s | %s |", d$profile[i],
                               ifelse(is.na(d$label[i]), "(none)", d$label[i]),
                               ifelse(is.na(d$code[i]), "", paste(d$code[i], d$name[i])),
-                              ifelse(d$error[i] | is.na(d$sk_name[i]), "(none)", d$sk_name[i]),
+                              ifelse(d$error[i] | d$no_horizons[i] | is.na(d$sk_name[i]), "(none)", d$sk_name[i]),
                               yn(d$agree_classes[i]), yn(d$agree_types[i]), yn(d$agree_subtypes[i]),
                               yn(d$prov_types[i])))
   lines <- c(lines, "", "Source: ISRIC World Soil Reference Collection (ISIS); see `soilKey::isis_citation()`.")

@@ -223,8 +223,13 @@ annotate_wrb_from_usda <- function(pedons) {
 #' @export
 benchmark_wrb_vs_usda <- function(pedons, verbose = TRUE) {
   pedons <- annotate_wrb_from_usda(pedons)
-  if (isTRUE(verbose))
+  # v0.9.500 (Hugo, 2026-12-09): profiles without horizons are skipped and
+  # counted in n_no_horizons (R/benchmark-no-horizons.R).
+  nh <- .benchmark_drop_no_horizons(pedons); pedons <- nh$pedons
+  if (isTRUE(verbose)) {
     cat(sprintf("[wrb-vs-usda] benchmarking %d pedons\n", length(pedons)))
+    if (nh$n_no_horizons) cat(.benchmark_no_horizons_note("wrb-vs-usda", nh$n_no_horizons), "\n")
+  }
 
   preds <- vapply(pedons, function(pr) {
     res <- tryCatch(classify_wrb2022(pr, on_missing = "silent"),
@@ -256,6 +261,7 @@ benchmark_wrb_vs_usda <- function(pedons, verbose = TRUE) {
                  100 * acc, n_compared = n_total))
 
   list(accuracy = acc, n_compared = n_total, n_total = length(pedons),
+       n_no_horizons = nh$n_no_horizons,
        confusion = conf, per_class_recall = per_class,
        refs = refs, preds = preds)
 }

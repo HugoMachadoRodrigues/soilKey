@@ -214,8 +214,16 @@ za1991_afsp_benchmark <- function(afsp_dir = NULL, out = NULL, pedons = NULL, la
   }
   st <- do.call(rbind, lapply(res, function(r) as.data.frame(.za_afsp_result(r), stringsAsFactors = FALSE)))
   d <- cbind(d, st, h77)
-  d$error <- seq_len(nrow(d)) %in% todo & vapply(res, is.null, NA)
-  d$scored <- seq_len(nrow(d)) %in% todo & !d$error
+  # v0.9.500 (Hugo, 2026-12-09): a profile with no horizons is counted apart
+  # (no_horizons), not as an error; it is not scored, as before
+  d$no_horizons <- seq_len(nrow(d)) %in% todo &
+    vapply(seq_len(nrow(d)), function(k) {
+      if (is.na(d$pedon[k])) return(FALSE)
+      h <- pedons[[d$pedon[k]]]$horizons
+      is.null(h) || !nrow(h)
+    }, NA)
+  d$error <- seq_len(nrow(d)) %in% todo & vapply(res, is.null, NA) & !d$no_horizons
+  d$scored <- seq_len(nrow(d)) %in% todo & !d$error & !d$no_horizons
   d$agree_form <- ifelse(d$scored, !is.na(d$sk_form) & d$sk_form == d$form_code, NA)
   d$cand_hit <- ifelse(d$scored & nzchar(d$candidates),
                        vapply(seq_len(nrow(d)), function(i)
@@ -265,7 +273,8 @@ za1991_afsp_benchmark <- function(afsp_dir = NULL, out = NULL, pedons = NULL, la
   status <- data.frame(
     profiles = nrow(d), labelled = sum(d$has_label), read = sum(d$read),
     variant = sum(d$matched_by %in% "variant"), unmatched = sum(d$has_label & !d$read),
-    no_pedon = sum(d$read & is.na(d$pedon)), error = sum(d$error), scored = sum(d$scored),
+    no_pedon = sum(d$read & is.na(d$pedon)), no_horizons = sum(d$no_horizons),
+    error = sum(d$error), scored = sum(d$scored),
     stringsAsFactors = FALSE)
   era_lab <- ifelse(is.na(d$era), "unrecognised", d$era)
   by_era <- as.data.frame.matrix(table(factor(era_lab[d$has_label], levels = c(names(era_name), "unrecognised")),
@@ -371,10 +380,10 @@ za1991_afsp_benchmark <- function(afsp_dir = NULL, out = NULL, pedons = NULL, la
     "The era of a label is read from its shape, not from the survey year.",
     era91_txt, "",
     "## Labels read", "",
-    "| Profiles | Labelled | Read to a form | of which by a listed misspelling | Unmatched | Read, no profile built | Not run | Scored |",
-    "|--:|--:|--:|--:|--:|--:|--:|--:|",
-    sprintf("| %d | %d | %d | %d | %d | %d | %d | %d |", st$profiles, st$labelled, st$read, st$variant,
-            st$unmatched, st$no_pedon, st$error, st$scored), "",
+    "| Profiles | Labelled | Read to a form | of which by a listed misspelling | Unmatched | Read, no profile built | No horizons | Not run | Scored |",
+    "|--:|--:|--:|--:|--:|--:|--:|--:|--:|",
+    sprintf("| %d | %d | %d | %d | %d | %d | %d | %d | %d |", st$profiles, st$labelled, st$read, st$variant,
+            st$unmatched, st$no_pedon, st$no_horizons, st$error, st$scored), "",
     "Labels by shape:", "",
     "| Era (shape) | Read | Unmatched |", "|---|--:|--:|")
   be <- res$by_era
