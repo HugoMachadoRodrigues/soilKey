@@ -47,7 +47,7 @@ test_that("the system is registered", {
   r <- classify_sgp6(make_sgp6_example("brunatnoziemne"), on_missing = "silent")
   expect_identical(r$system_id, "sgp6")
   rd <- yaml::read_yaml(system.file("rules", "sgp6", "readings.yaml", package = "soilKey"))$readings
-  expect_length(rd, 41L)
+  expect_length(rd, 49L)
   st <- yaml::read_yaml(system.file("rules", "sgp6", "subtypes.yaml", package = "soilKey"))
   expect_identical(sum(lengths(st$subtypes)), 183L)
   expect_length(st$subtypes, 30L)
@@ -388,7 +388,14 @@ test_that("PTG texture classes from the fractions (item 22)", {
   expect_identical(f(5, 30, 65), "ic")
 })
 
-test_that("salinity is read as absent where nothing was measured, undecided with EC but no pHe (item 40)", {
+test_that("salinity not measured is undecided; a measured ECe decides (item 40, follow-up 8)", {
   x <- .sgp6_x(make_sgp6_example("brunatnoziemne"))
+  expect_true(all(is.na(.sgp6_salinity_rows(x, "saline"))))
+  p <- sgp6_profile(sgp6_brown(ec_dS_m = 1))
+  x <- .sgp6_x(p)
   expect_true(all(.sgp6_salinity_rows(x, "saline") %in% FALSE))
+  expect_true(all(.sgp6_salinity_rows(x, "saline_sodic") %in% FALSE))
+  expect_true(all(is.na(.sgp6_salinity_rows(x, "sodic"))))
+  q <- sgp6_profile(sgp6_brown(ec_dS_m = 6, ph_saturation_extract = 7.8, sar = 5))
+  expect_true(all(.sgp6_salinity_rows(.sgp6_x(q), "saline") %in% TRUE))
 })

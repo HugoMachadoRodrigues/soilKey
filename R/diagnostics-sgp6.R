@@ -754,10 +754,11 @@
   n <- x$n; h <- x$h
   ec <- .sgp6_num(h$ec_dS_m, n); phe <- .sgp6_num(h$ph_saturation_extract, n)
   sar <- .sgp6_num(h$sar, n); esp <- .sgp6_num(h$esp_pct, n)
-  # a profile where no salinity or sodicity was measured is read as neither
-  # (they are measured where suspected); a measured profile is read as the
-  # text asks, undecided where pHe or SARe (ESP) is missing (item 40)
-  if (all(is.na(ec)) && all(is.na(sar)) && all(is.na(esp))) return(rep(FALSE, n))
+  # v0.9.502 (Hugo, 2026-12-09, pl_sgp6 follow-up 8): salinity is a
+  # measurement, so a property not measured is undecided, not absent: a row
+  # without ECe (or without pHe and SARe/ESP where the criterion needs them)
+  # is NA unless a measured value already decides it (ECe below 4 is not
+  # saline; ECe of 4 or more is not the sodicity of p. 52).
   sod <- ifelse(!is.na(sar), sar >= 13, ifelse(!is.na(esp), esp >= 15, NA))
   if (kind == "saline") .sgp6_and(.sgp6_and(ec >= 4, phe < 8.5), .sgp6_not(sod))
   else if (kind == "saline_sodic") .sgp6_and(.sgp6_and(ec >= 4, phe < 8.5), sod)

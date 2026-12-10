@@ -1,6 +1,7 @@
 # How soilKey reads the Polish soil classification (Systematyka gleb Polski,
 # 6th ed., 2019; SGP6) where the text is silent or leaves a choice: the 41
-# items of the reading sheet, all accepted by Hugo on 2026-12-09 (v0.9.502).
+# items of the reading sheet, all accepted by Hugo on 2026-12-09 (v0.9.502),
+# and the 8 follow-up questions of the implementation (items 42-49).
 # Summarised in soilKey's own words; the text is the authors'.
 readings:
   - item: 1
@@ -208,3 +209,45 @@ readings:
     page: "pp. 73-77"
     decided: "Hugo, 2026-12-09"
     reading: "Not implemented: the SIG trophic varieties (dy, ol, me, eu), ornitogeniczne (orn), toksyczne (tx), pomielerzowe (ml, charcoal), odwodnione and zawodnione (drainage or flooding history), zaburzone, zrekultywowane, antropoweglowe, antroposiarczkowe, mieszane, the forest varieties (lp, la, ls, ly, lz), soligeniczne, basenowe and stokowe, and the rule of a subtype of another type with an x suffix."
+  # Follow-up questions of the implementation, settled by Hugo on 2026-12-09
+  # (the coordinator's recommendations): 1-7 accepted as implemented, 8 changed.
+  - item: 42
+    topic: "Follow-up 1: the subtypes that cannot be combined"
+    page: "p. 16 (and the subtype definitions, pp. 55-70)"
+    decided: "Hugo, 2026-12-09"
+    reading: "The table 'exclusive' of subtypes.yaml is approved as the list of pairs that cannot be combined: fi/he/sa; to, ml, mu against mt and tf (and ml/mt, ml/tf, mt/tf); w, wy, b, kw (every pair); pa/li; dw/ll; er against br, rd and b; pm/gg; wy/ck; lu against sk, rs, rr and rm. When both hold, the later one in the type's list is dropped."
+  - item: 43
+    topic: "Follow-up 2: variety symbols printed twice, and the count"
+    page: "pp. 73-77"
+    decided: "Hugo, 2026-12-09"
+    reading: "The symbols or (no. 6 orsztynowe, no. 22 ornitogeniczne) and zr (no. 34 zrekultywowane, no. 51 soligeniczne) are each printed twice: a misprint of the text. soilKey keeps distinct ids (or / orn, zr / zrz) and prints the Polish name. The list holds 60 varieties (entries 3-62); the English summary's 61 is read as a miscount."
+  - item: 44
+    topic: "Follow-up 3: a priority subtype counts as one of the two"
+    page: "pp. 15-16"
+    decided: "Hugo, 2026-12-09"
+    reading: "A priority subtype (marked * in the key) replaces the type name and counts as one of the two subtypes a name may show; a third and further subtypes go to the varieties in brackets."
+  - item: 45
+    topic: "Follow-up 4: the order of the subtypes of OT, and wy against ck"
+    page: "pp. 16, 55-56, 66"
+    decided: "Hugo, 2026-12-09"
+    reading: "In the peat soils (OT) the dominant peat class over 0-100 cm from the organic surface (fi, he or sa) is named first, then murszowe, gytiowe and mulowe where they hold, then a second peat class 30 cm thick or more; the priority subtype nt replaces the type name. The subtypes wyługowane (wy) and ck are not combined (the pair wy/ck of the exclusive table)."
+  - item: 46
+    topic: "Follow-up 5: the varieties slg and slo"
+    page: "p. 74"
+    decided: "Hugo, 2026-12-09"
+    reading: "The weak gley varieties slg (slabo gruntowo-glejowe) and slo (slabo opadowo-glejowe) are not given when a deeper gley variety (sgg, ggg, sog, gog) holds: the redox mottles are then already named by it."
+  - item: 47
+    topic: "Follow-up 6: the buried soil variety bxx"
+    page: "pp. 16-17, 74"
+    decided: "Hugo, 2026-12-09"
+    reading: "The xx of bxx is the type code of the buried part, keyed again on its own rows with the b suffix of their designations dropped (one level deep: the buried soil's own buried soils are not keyed)."
+  - item: 48
+    topic: "Follow-up 7: torfiaste (tf)"
+    page: "pp. 34-35, 63"
+    decided: "Hugo, 2026-12-09"
+    reading: "torfiaste needs peat recorded in a mineral surface layer 20 cm thick or more (peat_botanical_composition, or a layer_origin or field_texture naming peaty material or peat lumps), with no organic layer at the surface; peaty plant fragments or peat lumps that are not recorded do not make it (absent, not undecided)."
+  - item: 49
+    topic: "Follow-up 8: salinity not measured"
+    page: "pp. 51-52"
+    decided: "Hugo, 2026-12-09"
+    reading: "Salinity and sodicity are measurements: where ECe (and pHe and SARe or ESP, where the criterion needs them) is not recorded, the varieties zasolone, slono-sodowe and sodowo-alkaliczne are undecided, not absent, unless a measured value already decides them (ECe below 4 rules out the saline ones). This replaces the reading of absence first implemented."
