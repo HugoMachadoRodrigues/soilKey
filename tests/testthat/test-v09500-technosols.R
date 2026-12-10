@@ -258,3 +258,40 @@ test_that("profiles without horizons are counted apart by the benchmarks", {
   expect_identical(attr(b, "n_no_horizons"), 1L)
   expect_identical(attr(b, "no_horizons"), "EMPTY1")
 })
+
+# v0.9.500 (Hugo, 2026-12-09): Hypertechnic (optional) and Prototechnic
+# (mandatory) subqualifiers of Technic, WRB 2022 Ch 5 p. 148.
+tc5_art <- function(v) {
+  p <- make_cscj2011_example()$clone(deep = TRUE)
+  h <- data.table::copy(p$horizons); h$artefacts_pct <- v; p$horizons <- h
+  p
+}
+
+test_that("Hypertechnic and Prototechnic at their thresholds (p. 148)", {
+  # layers 0-10, 10-30, 30-55, 55-70, 70-110: the first three are 55 cm
+  # of the 100 cm window
+  expect_true(isTRUE(qual_hypertechnic(tc5_art(c(40, 40, 40, 0, 0)))$passed))   # 22 %
+  expect_false(isTRUE(qual_hypertechnic(tc5_art(c(36, 36, 36, 0, 0)))$passed))  # 19.8 %
+  expect_true(isTRUE(qual_prototechnic(tc5_art(c(10, 10, 10, 0, 0)))$passed))   # 5.5 %
+  expect_false(isTRUE(qual_prototechnic(tc5_art(c(8, 8, 8, 0, 0)))$passed))     # 4.4 %
+  expect_identical(qual_hypertechnic(tc5_art(c(40, 40, 40, 0, 0)))$name, "Hypertechnic")
+})
+
+test_that("the name takes Hypertechnic, Technic or Prototechnic in Technic's place", {
+  nm <- function(v) classify_wrb2022(tc5_art(v), on_missing = "silent")$name
+  n22 <- nm(c(40, 40, 40, 0, 0))
+  expect_match(n22, "Hypertechnic")
+  expect_false(grepl("[(, ]Technic", n22))
+  n18 <- nm(c(25, 40, 30, 0, 0))
+  expect_match(n18, "[(, ]Technic[,)]")
+  n55 <- nm(c(10, 10, 10, 0, 0))
+  expect_match(n55, "Prototechnic")
+  expect_false(grepl("[(, ]Technic[,)]", n55))
+  n44 <- nm(c(8, 8, 8, 0, 0))
+  expect_false(grepl("technic", n44, ignore.case = TRUE))
+  # Prototechnic sorts as Technic: after Panpaic
+  expect_match(n55, "Panpaic, Prototechnic")
+  expect_identical(.wrb_expand_mandatory(c("Technic", "Kalaic")),
+                   structure(c("Technic", "Prototechnic", "Kalaic"),
+                             base = c(NA, "Technic", NA)))
+})

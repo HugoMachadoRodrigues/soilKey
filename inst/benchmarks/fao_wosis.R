@@ -285,16 +285,23 @@ fao_wosis_benchmark <- function(cache = NULL, out = NULL, verbose = TRUE,
     if (verbose && (i %% 250L == 0L || i == n)) message(sprintf("[%d/%d]", i, n))
     lay <- readRDS(file.path(dir, "raw", paste0(d$profile_id[i], ".rds")))
     d$licence[i] <- ns$.wosis_most_restrictive(vapply(lay, function(l) as.character(l$licence %||% NA_character_), ""))
-    r <- tryCatch(suppressWarnings(soilKey::classify_fao(.fao_wosis_pedon(d[i, ], lay), edition = d$edition[i],
-                                                         on_missing = "silent")),
-                  error = function(e) e)
+    # v0.9.500 (Hugo, 2026-12-09): a profile whose layers give no horizons
+    # is counted apart (no_horizons), not as an error; it is not scored, as
+    # before
+    pd <- tryCatch(.fao_wosis_pedon(d[i, ], lay), error = function(e) e)
+    nh <- !inherits(pd, "error") && (is.null(pd$horizons) || !nrow(pd$horizons))
+    r <- if (inherits(pd, "error")) pd else if (nh) NULL else
+      tryCatch(suppressWarnings(soilKey::classify_fao(pd, edition = d$edition[i], on_missing = "silent")),
+               error = function(e) e)
     err <- inherits(r, "error")
-    s <- .fao_wosis_result(if (err) NULL else r)
+    s <- .fao_wosis_result(if (err || nh) NULL else r)
     s$error <- if (err) conditionMessage(r) else NA_character_
+    s$no_horizons <- nh
     st[[i]] <- as.data.frame(s, stringsAsFactors = FALSE)
   }
   d <- if (n) cbind(d, do.call(rbind, st)) else
-    cbind(d, as.data.frame(.fao_wosis_result(NULL), stringsAsFactors = FALSE)[0, ], error = character(0))
+    cbind(d, as.data.frame(.fao_wosis_result(NULL), stringsAsFactors = FALSE)[0, ], error = character(0),
+          no_horizons = logical(0))
   d$cc_by <- ns$.wosis_is_permissive(d$licence)
   d$agree_group <- ifelse(is.na(d$group_code), NA, !is.na(d$sk_group) & d$sk_group == d$group_code)
   d$agree_unit <- ifelse(is.na(d$unit_code), NA, !is.na(d$sk_unit) & d$sk_unit == d$unit_code)
@@ -309,12 +316,15 @@ fao_wosis_benchmark <- function(cache = NULL, out = NULL, verbose = TRUE,
     item = c("profiles listed with an FAO-Unesco label", "of which with a year other than 1974 or 1997 (not scored)",
              "profiles attempted (manifest)", "downloaded with layers", "no layers",
              "more than 40 layers (not downloaded)", "left out: dataset excluded",
-             "left out: year other than 1974 or 1997", "scored"),
+             "left out: year other than 1974 or 1997", "no horizons from the layers (not scored)",
+             "classification error (not scored)", "scored"),
     n = c(nrow(P), listed_other,
           if (is.null(man)) NA_integer_ else nrow(man), length(ok_ids),
           if (is.null(man)) NA_integer_ else sum(man$status == "no_layers"),
           if (is.null(man)) NA_integer_ else sum(man$status == "over_max_layers"),
-          n_excl, n_other_year, sum(!is.na(d$group_code) & is.na(d$error))),
+          n_excl, n_other_year, sum(!is.na(d$group_code) & d$no_horizons),
+          sum(!is.na(d$group_code) & !is.na(d$error)),
+          sum(!is.na(d$group_code) & is.na(d$error) & !d$no_horizons)),
     stringsAsFactors = FALSE)
 
   subsets <- list(
@@ -324,7 +334,7 @@ fao_wosis_benchmark <- function(cache = NULL, out = NULL, verbose = TRUE,
     list(edition = "1974", subset = "CC BY only", keep = function(x) x$cc_by),
     list(edition = "1974", subset = "Mexico", keep = function(x) x$mexico),
     list(edition = "1974", subset = "outside Mexico", keep = function(x) !x$mexico))
-  scorable <- function(e) d[d$edition == e & !is.na(d$group_code) & is.na(d$error), , drop = FALSE]
+  scorable <- function(e) d[d$edition == e & !is.na(d$group_code) & is.na(d$error) & !d$no_horizons, , drop = FALSE]
   score <- do.call(rbind, lapply(subsets, function(s) {
     x <- scorable(s$edition)
     x <- x[s$keep(x) %in% TRUE, , drop = FALSE]

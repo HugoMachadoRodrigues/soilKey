@@ -350,15 +350,13 @@ rsg_qualifiers:
                 Vertic, Rhodic/Chromic, Nudiargic, Lamellic, Albic, Ferric,
                 Gypsic, Calcic, Yermic/Takyric, Skeletic, Dolomitic/Calcaric,
                 Haplic]
-    # v0.9.500 (Hugo, 2026-12-09): Neocambic/Neobrunic between Aric and
-    # Columnic, as the Luvisols key lists them (Ch 4, p. 122).
     supplementary: [Arenic/Clayic/Loamic/Siltic, Andic, Aric,
-                    Neocambic/Neobrunic, Columnic,
-                    Cutanic, Densic, Differentic, Epidystric/Hypereutric,
-                    Epic/Endic, Escalic, Fluvic, Fractic, Gelic, Humic/Ochric,
-                    Magnesic, Nechic, Nitic, Novic, Oxyaquic, Profondic,
-                    Pyric, Raptic, Sodic, Solimovic, Technic/Kalaic, Toxic,
-                    Transportic, Turbic, Vitric]
+                    Neocambic/Neobrunic, Columnic, Cutanic, Densic,
+                    Differentic, Epidystric/Hypereutric, Epic/Endic, Escalic,
+                    Fluvic, Fractic, Gelic, Humic/Ochric, Magnesic, Nechic,
+                    Nitic, Novic, Oxyaquic, Profondic, Pyric, Raptic, Sodic,
+                    Solimovic, Technic/Kalaic, Toxic, Transportic, Turbic,
+                    Vitric]
 
   CM:   # Cambisols (WRB 2022 Ch 4, p. 123)
     principal: [Fragic, Thionic,

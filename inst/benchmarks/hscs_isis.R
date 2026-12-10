@@ -79,9 +79,13 @@ hscs_isis_benchmark <- function(cache = NULL, out = NULL, verbose = TRUE) {
     id <- map$id[i]
     j <- match(id, codes)
     if (verbose) message(sprintf("[%d/%d] %s", i, nrow(map), id))
-    r <- if (is.na(j)) NULL else tryCatch(
-      suppressWarnings(soilKey::classify_hscs2024(soilKey::isis_profile_to_pedon(hu[[j]]),
-                                                  rules = rules, on_missing = "silent")),
+    # v0.9.500 (Hugo, 2026-12-09): a profile with no horizons is counted
+    # apart (no_horizons), not as an error; the scores do not change
+    p <- if (is.na(j)) NULL else
+      tryCatch(soilKey::isis_profile_to_pedon(hu[[j]]), error = function(e) NULL)
+    nh <- !is.null(p) && (is.null(p$horizons) || !nrow(p$horizons))
+    r <- if (is.null(p) || nh) NULL else tryCatch(
+      suppressWarnings(soilKey::classify_hscs2024(p, rules = rules, on_missing = "silent")),
       error = function(e) NULL)
     got <- if (is.null(r)) NA_character_ else r$levels$code[r$levels$level == "types"][1]
     alt <- strsplit(map$alt[i], ";")[[1]]
@@ -92,12 +96,15 @@ hscs_isis_benchmark <- function(cache = NULL, out = NULL, verbose = TRUE) {
                provisional_because = if (is.null(r)) NA_character_
                                      else paste(r$provisional_because, collapse = "; "),
                name = if (is.null(r)) NA_character_ else r$name,
+               no_horizons = nh, error = !is.na(j) && is.null(r) && !nh,
                stringsAsFactors = FALSE)
   })
   d <- do.call(rbind, rows)
   cat(sprintf("HSCS type agreement on ISIS Hungary: strict %d/%d, with the alternatives of section 9 %d/%d; provisional %d\n",
               sum(d$strict), nrow(d), sum(d$with_alternatives), nrow(d),
               sum(!is.na(d$provisional_because) & nzchar(d$provisional_because))))
+  cat(sprintf("Profiles with no horizons, not classified: %d. Classification errors: %d.\n",
+              sum(d$no_horizons), sum(d$error)))
   if (!is.null(out)) utils::write.csv(d, out, row.names = FALSE)
   invisible(d)
 }

@@ -1365,8 +1365,36 @@ qual_haplic <- function(pedon) {
   # preference between them; the stricter one (>= 5% to 50 cm) is tried first.
   Humic       = c("Hyperhumic", "Profundihumic"),
   # v0.9.412: Hypergeric, < 1.5 cmolc per kg of clay (Ch 5, p. 135)
-  Geric       = c("Hypergeric")
+  Geric       = c("Hypergeric"),
+  # v0.9.500 (Hugo, 2026-12-09): Hypertechnic, >= 20 % artefacts (Ch 5, p. 148)
+  Technic     = c("Hypertechnic")
 )
+
+# v0.9.500 (Hugo, 2026-12-09): mandatory subqualifiers with a given
+# definition (WRB 2022 Ch 2.3, rule 3, p. 26; Ch 2.3.2, p. 29): one that
+# applies "must be used instead of the qualifier that is listed". They are not
+# in the lists of Ch 4, so each is tried in the place of its qualifier, right
+# after it within its slash group, and only where the qualifier itself fails:
+# where it passes, the qualifier is named; where it is undecided, so is the
+# subqualifier's turn. Proto- with a principal qualifier would move to the
+# supplementary ones (p. 29); Technic is supplementary in every list.
+.wrb_mandatory_subqualifiers <- list(
+  Technic = c("Prototechnic")        # >= 5 % artefacts (Ch 5, p. 148)
+)
+
+# The alternatives of a list entry with the mandatory subqualifiers inserted
+# after their qualifier; attribute "base" gives, for each, the qualifier it
+# stands in for (NA for the listed ones).
+.wrb_expand_mandatory <- function(alts) {
+  out <- character(0); base <- character(0)
+  for (a in alts) {
+    out <- c(out, a); base <- c(base, NA_character_)
+    sq <- .wrb_mandatory_subqualifiers[[a]] %||% character(0)
+    out <- c(out, sq); base <- c(base, rep(a, length(sq)))
+  }
+  attr(out, "base") <- base
+  out
+}
 
 # Replace each taken qualifier that has optional subqualifiers by the first
 # one that applies; each one tested is added to the trace with a note.
@@ -1596,7 +1624,8 @@ resolve_wrb_qualifiers <- function(pedon, rsg_code, rules = NULL,
     trace <- list(); matched <- character(0); layers <- list()
     for (entry in entries) {
       taken <- FALSE
-      alts <- strsplit(entry, "/", fixed = TRUE)[[1]]
+      alts <- .wrb_expand_mandatory(strsplit(entry, "/", fixed = TRUE)[[1]])
+      alt_base <- attr(alts, "base")
       passed_alts <- character(0); alt_layers <- list()
       # v0.9.315 (Hugo, 2026-10-30): in the texture group, without specifiers,
       # "only the first applicable qualifier can be used" (Ch 2.1, p. 25); when
@@ -1606,8 +1635,11 @@ resolve_wrb_qualifiers <- function(pedon, rsg_code, rules = NULL,
       # right whatever the earlier one is).
       texture_group <- length(alts) > 1L && all(alts %in% .WRB_TEXTURE_QUALIFIERS)
       undecided_before <- FALSE
-      for (qname in alts) {
+      for (ai in seq_along(alts)) {
+        qname <- alts[ai]
         if (identical(qname, "Haplic")) next
+        # v0.9.500: a mandatory subqualifier only where its qualifier failed
+        if (!is.na(alt_base[ai]) && !isFALSE(trace[[alt_base[ai]]]$passed)) next
         ev <- .evaluate_qualifier(pedon, qname, rsg_code)
         # v0.9.413: undecided, read again with the field observations not
         # recorded as absent (utils-wrb-field-absent.R)

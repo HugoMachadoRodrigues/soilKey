@@ -340,6 +340,37 @@ qual_technic <- function(pedon, min_pct = 10) {
   )
 }
 
+# v0.9.500 (Hugo, 2026-12-09): the subqualifiers of Technic given in WRB 2022
+# Ch 5 (p. 148), with the wording of Technic and other thresholds.
+# Hypertechnic (>= 20 %) fulfils every criterion of Technic, so it is an
+# optional subqualifier (Ch 2.3, rule 1, p. 26) and may replace Technic
+# (.wrb_optional_subqualifiers). Prototechnic (>= 5 %) deviates from it, so
+# it is a mandatory subqualifier (Ch 2.3, rule 3; Ch 2.3.2, p. 29): it takes
+# the place of Technic, which is a supplementary qualifier in every list of
+# Ch 4 ("Technic/Kalaic"), where Technic does not apply.
+
+#' Hypertechnic subqualifier (jt): >= 20\% artefacts (weighted average) in
+#' the upper 100 cm or to a limiting layer, whichever is shallower.
+#' @param pedon A \code{\link{PedonRecord}}.
+#' @noRd
+qual_hypertechnic <- function(pedon) {
+  r <- qual_technic(pedon, min_pct = 20)
+  r$name <- "Hypertechnic"
+  r$reference <- "WRB (2022) Ch 5, Hypertechnic (p. 148)"
+  r
+}
+
+#' Prototechnic subqualifier (qt): >= 5\% artefacts (weighted average) in
+#' the upper 100 cm or to a limiting layer, whichever is shallower.
+#' @param pedon A \code{\link{PedonRecord}}.
+#' @noRd
+qual_prototechnic <- function(pedon) {
+  r <- qual_technic(pedon, min_pct = 5)
+  r$name <- "Prototechnic"
+  r$reference <- "WRB (2022) Ch 5, Prototechnic (p. 148)"
+  r
+}
+
 #' Hyperartefactic qualifier (yr): >= 80\% artefacts (any type) in the
 #' upper 100 cm.
 #' @param pedon A \code{\link{PedonRecord}}.
