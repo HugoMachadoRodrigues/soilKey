@@ -234,6 +234,11 @@
       sl <- .srts_site_num(x, "slope_pct")
       le <- .srts_site_chr(x, "landform_element")
       slope <- if (!is.na(sl)) sl >= 2 else if (!is.na(le)) grepl("slope|versant|footslope|backslope", le) else NA
+      # v0.9.509 (Hugo's rules, 2026-12-09, reading R7): the text (p. 70)
+      # names the slope without a number; a decision resting on the 2 %
+      # limit caps the grade at C
+      if (isTRUE(w50) && isTRUE(g150) && !is.na(sl))
+        .srts_cap(x, "clinogleic read from a slope of 2 % or more (reading R7)")
       P(.srts_all(c(w50, g150, slope)))
     },
     tb = {

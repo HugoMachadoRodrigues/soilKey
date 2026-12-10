@@ -63,6 +63,14 @@
   invisible(NULL)
 }
 
+# Record a decision that rests on a number the text does not give (a
+# soilKey reading): the classifier caps the evidence grade at C (Hugo's
+# rules, 2026-12-09).
+.srts_cap <- function(x, msg) {
+  if (!is.null(x$caps)) assign(msg, TRUE, envir = x$caps)
+  invisible(NULL)
+}
+
 # A value computed once per profile view.
 .srts_cache <- function(x, key, expr) {
   if (!is.null(x$cache[[key]])) return(x$cache[[key]])
@@ -113,7 +121,7 @@
   pp <- .srts_parse_desig(h$designation %||% rep(NA_character_, n))
   nt <- .srts_notation(pedon)
   x <- list(h = h, n = n, site = site, top = top, bot = bot, ord = ord, pp = pp,
-            srts = isTRUE(nt$srts), notation = nt, flags = new.env(parent = emptyenv()),
+            srts = isTRUE(nt$srts), notation = nt, flags = new.env(parent = emptyenv()), caps = new.env(parent = emptyenv()),
             cache = new.env(parent = emptyenv()))
   x$master <- vapply(pp, function(p) p$master, "")
   x$masters <- vapply(pp, function(p) p$masters, "")
@@ -950,10 +958,16 @@
 .srts_anthro_rows <- function(x) {
   # v0.9.509 (ro_srts2012 reading R2): anthropogenic material needs a
   # record (artefacts 20 % or more, anthropic material 50 % or more, or the
-  # words of layer_origin); nothing recorded is natural material
+  # words of layer_origin); nothing recorded is natural material.
+  # v0.9.509 (Hugo's rules, 2026-12-09, reading R4): the text (p. 41)
+  # defines the material without a number; a decision that rests on the
+  # 20 % and 50 % limits caps the grade at C
   ar <- .srts_num(x$h$artefacts_pct, x$n)
   am <- .srts_num(x$h$anthropic_material_pct, x$n)
   lo <- .srts_chr(x$h$layer_origin, x$n)
-  (ar >= 20) %in% TRUE | (am >= 50) %in% TRUE |
-    (!is.na(lo) & grepl("fill|spoil|waste|garbage|refuse|rubble|urban|techn|dump|anthrop", lo))
+  words <- !is.na(lo) & grepl("fill|spoil|waste|garbage|refuse|rubble|urban|techn|dump|anthrop", lo)
+  by_number <- !words & ((!is.na(ar) & ar > 0 & ar < 100) | (!is.na(am) & am > 0 & am < 100))
+  if (any(by_number))
+    .srts_cap(x, "anthropogenic material read from the artefact limits of 20 % and 50 % (reading R4)")
+  (ar >= 20) %in% TRUE | (am >= 50) %in% TRUE | words
 }

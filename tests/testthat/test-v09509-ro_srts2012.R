@@ -229,14 +229,33 @@ test_that("the package code of the key is ASCII", {
   }
 })
 
-test_that("segregable organic matter unrecorded leaves Humosiosol and Nigrosol undecided (item 20, Hugo's rules)", {
+test_that("without segregable organic matter recorded the Umbrisoluri key to Nigrosol, with a note (item 20, p. 87)", {
   u <- srts_ex("umbrisoluri")
   expect_identical(srts_codes(u)$type, "NS")  # a mull is recorded
   r <- srts_codes(srts_mod(u, site = list(humus_form = NA)))
-  expect_identical(r$class, "UMB")
-  expect_identical(r$grade, "C")
-  expect_true("HS" %in% vapply(r$res$ambiguities, `[[`, "", "rsg_code"))
+  expect_identical(c(r$class, r$type), c("UMB", "NS"))
+  expect_identical(r$grade, "A")
+  expect_length(r$res$ambiguities, 0L)
+  expect_true(any(grepl("Segregable organic matter not recorded", r$res$warnings)))
   expect_identical(srts_codes(srts_mod(u, site = list(humus_form = "moder")))$type, "HS")
+})
+
+test_that("decisions resting on numbers the text does not give cap the grade at C (R4, R7)", {
+  # R4: artefacts between 0 and 100 % decide the anthropogenic material
+  r <- srts_codes(srts_mod(srts_ex("cambisoluri"), artefacts_pct = c(10, 5, 0, 0)))
+  expect_identical(c(r$class, r$grade), c("CAM", "C"))
+  expect_true(any(grepl("reading R4", r$res$warnings)))
+  # R7: the slope decides clinogleic
+  cm <- srts_mod(srts_ex("cambisoluri"), designation = c("Ao", "Bvw", "BvGox", "CGox"),
+                 reduction_colours_pct = c(0, 30, 30, 30),
+                 redox_segregations_location = c(NA, "ped faces", "within peds", "within peds"),
+                 site = list(slope_pct = 8, groundwater_kind = NA))
+  r <- srts_codes(cm)
+  expect_identical(c(r$class, r$type), c("CAM", "EC"))
+  expect_true("cl" %in% r$res$qualifiers$subtype)
+  expect_identical(r$grade, "C")
+  expect_true(any(grepl("reading R7", r$res$warnings)))
+  expect_identical(srts_codes(srts_ex("cambisoluri"))$grade, "A")
 })
 
 test_that("an andic qualifier resting on the proxy caps the grade at C (reading R6, Hugo's rules)", {
