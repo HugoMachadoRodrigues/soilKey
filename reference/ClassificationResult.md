@@ -78,8 +78,11 @@ biogeographical or prior-based warnings.
   Character vector. In a first-match key a class that could not be
   decided for lack of data, tested before the one assigned, makes the
   assignment provisional; these are those classes, as
-  `"<level>:<code>"`. Empty when the assignment is firm or the
-  classifier does not report it.
+  `"<level>:<code>"`. A level where no class passed and none was
+  undecided, so that the name stops at the level above, is listed as
+  `"<level>:none"` (since v0.9.499; also in `ambiguities`, with code
+  `"none"`). Empty when the assignment is firm or the classifier does
+  not report it.
 
 - `phases`:
 

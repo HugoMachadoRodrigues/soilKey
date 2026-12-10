@@ -73,7 +73,12 @@ systematically.
 the horizon schema) cannot be splined. Instead, for each target GSM
 interval, we pick the modal value weighted by the depth-overlap fraction
 with the input horizons. Ties broken by uppermost-input-horizon
-precedence.
+precedence. Since v0.9.499 the horizons that record no value count as
+one more value, "not recorded": the leading value is taken only when its
+overlap exceeds theirs, and the slice is `NA` otherwise (absent for a
+field observation such as clay films, undecided for a colour or a
+structure). The depth of a slice below the deepest horizon is not
+counted, as for the numeric attributes.
 
 ## References
 

@@ -23,6 +23,7 @@ read_spectral_library(
   property_map = NULL,
   label_map = NULL,
   normalize = c("auto", "none", "percent"),
+  source_label = "user library",
   verbose = TRUE
 )
 ```
@@ -65,6 +66,16 @@ read_spectral_library(
   One of `"auto"` (divide by 100 when values look like percent),
   `"percent"`, or `"none"`.
 
+- source_label:
+
+  Name of the library, written as `metadata$source` and from there in
+  the provenance note of every value predicted with it
+  ([`fill_from_spectra`](https://hugomachadorodrigues.github.io/soilKey/reference/fill_from_spectra.md))
+  or with models trained on it
+  ([`train_pls_from_ossl`](https://hugomachadorodrigues.github.io/soilKey/reference/train_pls_from_ossl.md)).
+  Default `"user library"`; give the real source when there is one, e.g.
+  `"OSSL ICRAF-ISRIC"` for OSSL files read here.
+
 - verbose:
 
   Print a one-line summary (default `TRUE`).
@@ -72,8 +83,8 @@ read_spectral_library(
 ## Value
 
 A list with `Xr` (numeric reflectance matrix), `Yr` (data frame of
-mapped properties + labels + `lat`/`lon`), and `metadata` (provenance).
-Ready to pass as `ossl_library=`.
+mapped properties + labels + `lat`/`lon`), and `metadata` (provenance,
+with `source = source_label`). Ready to pass as `ossl_library=`.
 
 ## See also
 

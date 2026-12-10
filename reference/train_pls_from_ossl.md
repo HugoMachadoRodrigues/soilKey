@@ -45,7 +45,11 @@ train_pls_from_ossl(
 - validation:
 
   One of `"CV"` (default, k-fold), `"LOO"` (leave-one-out, slow),
-  `"none"` (uses `ncomp_max` components without selection).
+  `"none"` (uses `ncomp_max` components without selection). The
+  cross-validated RMSE at the chosen number of components is the width
+  of the prediction interval (see
+  [`predict.soilKey_pls_model`](https://hugomachadorodrigues.github.io/soilKey/reference/predict.soilKey_pls_model.md));
+  with `"none"` there is none, and the predictions have no interval.
 
 - segments:
 
@@ -72,8 +76,16 @@ train_pls_from_ossl(
 ## Value
 
 A named list of `soilKey_pls_model` objects, one per successfully
-trained property. Carries `trained_at`, `soilKey_version` and
-`preprocess` attributes for provenance.
+trained property. Carries `trained_at`, `soilKey_version`, `preprocess`
+and `library_source` attributes for provenance. `library_source` (also
+stored in each model) names the training library, from its `metadata`:
+e.g. `"OSSL v1.2 south_america"` for a
+[`download_ossl_subset`](https://hugomachadorodrigues.github.io/soilKey/reference/download_ossl_subset.md)
+library, the `source_label` of
+[`read_spectral_library`](https://hugomachadorodrigues.github.io/soilKey/reference/read_spectral_library.md),
+or `"user library"`;
+[`fill_from_spectra`](https://hugomachadorodrigues.github.io/soilKey/reference/fill_from_spectra.md)
+writes it in the provenance note of each predicted value.
 
 ## Details
 

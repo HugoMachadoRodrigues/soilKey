@@ -19,7 +19,7 @@ biogeographical or prior-based warnings."><meta property="og:image" content="htt
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.498</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.499</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -153,8 +153,13 @@ are in <code>trace</code>.</p></dd>
 that could not be decided for lack of data, tested
 before the one assigned, makes the assignment
 provisional; these are those classes, as
-<code>"&lt;level&gt;:&lt;code&gt;"</code>. Empty when the assignment
-is firm or the classifier does not report it.</p></dd>
+<code>"&lt;level&gt;:&lt;code&gt;"</code>. A level where no class
+passed and none was undecided, so that the name
+stops at the level above, is listed as
+<code>"&lt;level&gt;:none"</code> (since v0.9.499; also in
+<code>ambiguities</code>, with code <code>"none"</code>).
+Empty when the assignment is firm or the classifier
+does not report it.</p></dd>
 
 
     <dt><code>phases</code></dt>

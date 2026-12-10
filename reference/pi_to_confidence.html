@@ -13,7 +13,7 @@ fall back to an absolute-width heuristic so we never blow up."><meta property="o
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.498</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.499</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -97,7 +97,13 @@ is by <code>|value|</code>; otherwise by <code>|midpoint|</code>.</p></dd>
     <p>Properties of the mapping:</p><ul><li><p>Zero-width interval -&gt; confidence = 1.</p></li>
 <li><p>Interval whose width equals <code>|value| * 4</code> -&gt; confidence = 0.</p></li>
 <li><p>NA value or NA bounds -&gt; confidence = 0.5 (neutral).</p></li>
-</ul></div>
+</ul><p>The confidence is relative to the value. The pretrained PLS models of
+<code><a href="train_pls_from_ossl.html">train_pls_from_ossl</a></code> give an interval of the same width to
+every horizon (see <code><a href="predict.soilKey_pls_model.html">predict.soilKey_pls_model</a></code>), so for one
+model a low predicted value gets a lower confidence than a high one with
+the same error; models trained with <code>validation = "none"</code> give no
+interval, and their values a confidence of 0.5.</p>
+    </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>

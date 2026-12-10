@@ -15,7 +15,7 @@ the Ferralsol RSG."><meta property="og:image" content="https://hugomachadorodrig
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.498</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.499</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -131,7 +131,8 @@ it.</p></dd>
         under <code>engine = "aqp"</code>) cmol_c/kg clay. Until v0.9.212 a
         value equal to the limit passed; WRB 2022 Ch 3.1.10 criterion 3
         is "&lt; 16 cmolc kg-1 clay".</p></li>
-<li><p><code>test_ferralic_thickness</code> – thickness &gt;= 30 cm.</p></li>
+<li><p><code>test_ferralic_thickness</code> – thickness &gt;= 30 cm (of the
+        horizon since v0.9.310).</p></li>
 </ul><p>v0.3.1 alignment with WRB 2022 Ch 3.1.10 (p. 44): the older
 "ECEC &lt;= 12 cmol_c/kg clay" gate was removed because it is not in the
 canonical text – only CEC (1M NH4OAc, pH 7) &lt; 16 is required.</p>
@@ -142,10 +143,21 @@ are unambiguously Latossolos by every other criterion. The
 <code>engine = "aqp"</code> threshold of 20 closes that gap without
 redefining the WRB threshold itself; users targeting strict
 WRB 2022 fidelity should keep <code>engine = "soilkey"</code>.</p>
-<p>The weatherable-mineral test (&lt;= 10% by volume),
-water-dispersible-clay test, and stratification / rock-structure
-exclusions remain deferred (they need mineralogical data outside
-the canonical horizon schema) and are refinements rather than gates.</p>
+<p>v0.9.499 (Hugo, 2026-12-09): the other criteria of WRB 2022 Ch 3.1.10
+(p. 44) are read in each layer: \(\ge\) 8% clay (criterion 1; a
+measurement, undecided when not recorded unless the field texture class is
+a clay-rich one); &lt; 80% coarse fragments (criterion 2; a field
+observation, absent when not recorded); &lt; 10% weatherable minerals in the
+0.05-0.2 mm fraction (criterion 4; <code>weatherable_minerals_pct</code>, which
+hardly any data set records: not recorded is read as met, as the USDA oxic
+horizon reads it, and the notes say so); no andic or vitric properties
+(criterion 5; a layer that <code><a href="andic_properties.html">andic_properties</a></code> or the vitric
+test finds so is not ferralic, an undecided one is not excluded). The
+thickness is that of the run of adjoining layers that meet them all.
+Water-dispersible clay is not a criterion of the ferralic horizon: the
+Ferralsols key reads it (Ch 4, p. 110, in <code><a href="ferralsol.html">ferralsol</a></code>), and
+the horizon normally has &lt; 10% of it (additional information). Rock
+structure is not a criterion of the WRB 2022 ferralic horizon at all.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>

@@ -15,7 +15,7 @@ Munsell hue) are propagated by mode-over-depth-overlap."><meta property="og:imag
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.498</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.499</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -137,7 +137,12 @@ preserve mass and biases means upward / downward systematically.</p>
 character columns in the horizon schema) cannot be splined.
 Instead, for each target GSM interval, we pick the modal value
 weighted by the depth-overlap fraction with the input horizons.
-Ties broken by uppermost-input-horizon precedence.</p>
+Ties broken by uppermost-input-horizon precedence. Since v0.9.499 the
+horizons that record no value count as one more value, "not recorded":
+the leading value is taken only when its overlap exceeds theirs, and the
+slice is <code>NA</code> otherwise (absent for a field observation such as
+clay films, undecided for a colour or a structure). The depth of a slice
+below the deepest horizon is not counted, as for the numeric attributes.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>

@@ -23,7 +23,7 @@ property_map / label_map."><meta property="og:image" content="https://hugomachad
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.498</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.499</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -92,6 +92,7 @@ built-in alias table (including Portuguese headers such as
 <span>  property_map <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  label_map <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  normalize <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"auto"</span>, <span class="st">"none"</span>, <span class="st">"percent"</span><span class="op">)</span>,</span>
+<span>  source_label <span class="op">=</span> <span class="st">"user library"</span>,</span>
 <span>  verbose <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -138,6 +139,15 @@ auto-detection, e.g. <code>property_map = list(clay_pct = "ARGILA")</code>.</p><
 percent), <code>"percent"</code>, or <code>"none"</code>.</p></dd>
 
 
+<dt id="arg-source-label">source_label<a class="anchor" aria-label="anchor" href="#arg-source-label"></a></dt>
+<dd><p>Name of the library, written as <code>metadata$source</code>
+and from there in the provenance note of every value predicted with
+it (<code><a href="fill_from_spectra.html">fill_from_spectra</a></code>) or with models trained on it
+(<code><a href="train_pls_from_ossl.html">train_pls_from_ossl</a></code>). Default <code>"user library"</code>;
+give the real source when there is one, e.g. <code>"OSSL ICRAF-ISRIC"</code>
+for OSSL files read here.</p></dd>
+
+
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
 <dd><p>Print a one-line summary (default <code>TRUE</code>).</p></dd>
 
@@ -146,7 +156,8 @@ percent), <code>"percent"</code>, or <code>"none"</code>.</p></dd>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A list with <code>Xr</code> (numeric reflectance matrix), <code>Yr</code> (data
         frame of mapped properties + labels + <code>lat</code>/<code>lon</code>), and
-        <code>metadata</code> (provenance). Ready to pass as <code>ossl_library=</code>.</p>
+        <code>metadata</code> (provenance, with <code>source = source_label</code>).
+        Ready to pass as <code>ossl_library=</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

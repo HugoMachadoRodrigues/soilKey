@@ -17,7 +17,7 @@ and fill_from_spectra."><meta property="og:image" content="https://hugomachadoro
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.498</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.499</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -112,7 +112,11 @@ to 20.</p></dd>
 <dt id="arg-validation">validation<a class="anchor" aria-label="anchor" href="#arg-validation"></a></dt>
 <dd><p>One of <code>"CV"</code> (default, k-fold),
 <code>"LOO"</code> (leave-one-out, slow), <code>"none"</code> (uses
-<code>ncomp_max</code> components without selection).</p></dd>
+<code>ncomp_max</code> components without selection). The
+cross-validated RMSE at the chosen number of components is the
+width of the prediction interval (see
+<code><a href="predict.soilKey_pls_model.html">predict.soilKey_pls_model</a></code>); with <code>"none"</code>
+there is none, and the predictions have no interval.</p></dd>
 
 
 <dt id="arg-segments">segments<a class="anchor" aria-label="anchor" href="#arg-segments"></a></dt>
@@ -141,8 +145,15 @@ summary on completion.</p></dd>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A named list of <code>soilKey_pls_model</code> objects, one per
         successfully trained property. Carries
-        <code>trained_at</code>, <code>soilKey_version</code> and
-        <code>preprocess</code> attributes for provenance.</p>
+        <code>trained_at</code>, <code>soilKey_version</code>,
+        <code>preprocess</code> and <code>library_source</code> attributes for
+        provenance. <code>library_source</code> (also stored in each model)
+        names the training library, from its <code>metadata</code>: e.g.
+        <code>"OSSL v1.2 south_america"</code> for a
+        <code><a href="download_ossl_subset.html">download_ossl_subset</a></code> library, the
+        <code>source_label</code> of <code><a href="read_spectral_library.html">read_spectral_library</a></code>,
+        or <code>"user library"</code>; <code><a href="fill_from_spectra.html">fill_from_spectra</a></code>
+        writes it in the provenance note of each predicted value.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>

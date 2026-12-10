@@ -44,8 +44,9 @@ fill_from_spectra(
 - region:
 
   One of `"global"`, `"south_america"`, `"north_america"`, `"europe"`,
-  `"africa"`. Used to subset the OSSL training data when supported by
-  the underlying backend.
+  `"africa"`. Used only by the synthetic placeholder (and written in its
+  note); the real backends use the library or models they are given,
+  whose own region, if any, is the one written in the note.
 
 - properties:
 
@@ -99,6 +100,35 @@ The mutated pedon, invisibly. Provenance entries with
 By default, predicted values do **not** overwrite measured values (the
 `add_measurement()` authority logic protects them). Setting
 `overwrite = TRUE` forces overwrite of any non-measured value.
+
+Each value written carries a provenance note
+`"<source>/<method>; PI95=[low, high]"` (plus `"; k=<n>"` for the
+memory-based methods). `<source>` names what produced the number: the
+library passed as `ossl_library` (its `metadata$source`, e.g.
+`"OSSL v1.2"` from
+[`download_ossl_subset`](https://hugomachadorodrigues.github.io/soilKey/reference/download_ossl_subset.md)
+or the `source_label` of
+[`read_spectral_library`](https://hugomachadorodrigues.github.io/soilKey/reference/read_spectral_library.md),
+followed by the library's region when it records one), or, for
+`method = "pretrained"`, the library the model was trained on (recorded
+by
+[`train_pls_from_ossl`](https://hugomachadorodrigues.github.io/soilKey/reference/train_pls_from_ossl.md);
+`"user-supplied models"` when the model carries no record). Without a
+library or models the note reads `"SYNTHETIC/<method>/<region>"`.
+
+The 95% interval is the backend's. For the pretrained PLS models of
+[`train_pls_from_ossl`](https://hugomachadorodrigues.github.io/soilKey/reference/train_pls_from_ossl.md)
+it is a normal interval of fixed width, the prediction plus or minus
+1.96 times the cross-validated RMSE of the model: the same width for
+every horizon, narrowed only where it is clipped to the physical limits
+of the property (see
+[`predict.soilKey_pls_model`](https://hugomachadorodrigues.github.io/soilKey/reference/predict.soilKey_pls_model.md)).
+The memory-based backends (`"mbl"`, `"plsr_local"`) build theirs from
+the standard deviation
+[`resemble::mbl()`](https://l-ramirez-lopez.github.io/resemble/reference/mbl.html)
+gives for each sample.
+[`pi_to_confidence`](https://hugomachadorodrigues.github.io/soilKey/reference/pi_to_confidence.md)
+turns the interval into the confidence stored beside the value.
 
 ## See also
 

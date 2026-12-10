@@ -15,7 +15,7 @@ and train_pls_from_ossl."><meta property="og:image" content="https://hugomachado
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.498</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.499</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -154,7 +154,9 @@ subset is then cached as <code>ossl_&lt;region&gt;.rds</code>, and as
         <code>Yr</code> (data.frame with the requested property columns,
         rows aligned to <code>Xr</code>), and <code>metadata</code> (snapshot
         date, region, n profiles, source URL, and the SHA-256 of
-        the cache file). Pass it as the <code>ossl_library</code>
+        the cache file; its <code>source</code>, <code>"OSSL v1.2"</code>, and
+        region are written in the provenance note of every value
+        predicted with the library). Pass it as the <code>ossl_library</code>
         argument to <code><a href="fill_from_spectra.html">fill_from_spectra</a></code> or
         <code><a href="predict_ossl_mbl.html">predict_ossl_mbl</a></code>.</p>
     </div>

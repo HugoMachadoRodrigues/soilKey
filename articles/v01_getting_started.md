@@ -145,11 +145,16 @@ ferralic(ferralsol)
 #> Sub-tests:
 #> [PASS] texture
 #> [PASS] cec_per_clay
+#> [PASS] clay_min
+#> [PASS] coarse_fragments
+#> [PASS] weatherable_minerals
+#> [PASS] not_andic_vitric
 #> [PASS] thickness
 #> Reference: IUSS Working Group WRB (2022), Chapter 3.1.10, Ferralic horizon (p.
 #> 44)
 #> Notes: v0.3.1: ECEC/clay <= 12 test removed; not part of WRB 2022 ferralic.
-#> v0.9.67 engine=soilkey threshold = 16 cmol_c/kg clay.
+#> v0.9.67 engine=soilkey threshold = 16 cmol_c/kg clay. Andic or vitric
+#> properties undecided: the layers are not excluded (criterion 5).
 ```
 
 ## 4. Diagnostic matrix across the canonical fixtures

@@ -1286,11 +1286,19 @@ res_wrb$trace
 #> Sub-tests:
 #> [PASS] texture
 #> [PASS] cec_per_clay
+#> [PASS] clay_min
+#> [PASS] coarse_fragments
+#> [PASS] weatherable_minerals
+#> [PASS] not_andic_vitric
 #> [PASS] thickness
 #> Reference: IUSS Working Group WRB (2022), Chapter 3.1.10, Ferralic horizon (p.
 #> 44)
 #> Notes: v0.3.1: ECEC/clay <= 12 test removed; not part of WRB 2022 ferralic.
-#> v0.9.67 engine=soilkey threshold = 16 cmol_c/kg clay.
+#> v0.9.67 engine=soilkey threshold = 16 cmol_c/kg clay. Coarse fragments not
+#> recorded: read as absent (criterion 2 met). Weatherable minerals not recorded:
+#> read as < 10% (criterion 4 met; WRB reading, Hugo 2026-12-09, as USDA L21).
+#> Andic or vitric properties undecided: the layers are not excluded (criterion
+#> 5).
 #> 
 #> $AN$evidence[[1]]$evidence$exclusion_failed$petroplinthic
 #> 
@@ -1835,11 +1843,19 @@ res_wrb$trace
 #> Sub-tests:
 #> [PASS] texture
 #> [PASS] cec_per_clay
+#> [PASS] clay_min
+#> [PASS] coarse_fragments
+#> [PASS] weatherable_minerals
+#> [PASS] not_andic_vitric
 #> [PASS] thickness
 #> Reference: IUSS Working Group WRB (2022), Chapter 3.1.10, Ferralic horizon (p.
 #> 44)
 #> Notes: v0.3.1: ECEC/clay <= 12 test removed; not part of WRB 2022 ferralic.
-#> v0.9.67 engine=soilkey threshold = 16 cmol_c/kg clay.
+#> v0.9.67 engine=soilkey threshold = 16 cmol_c/kg clay. Coarse fragments not
+#> recorded: read as absent (criterion 2 met). Weatherable minerals not recorded:
+#> read as < 10% (criterion 4 met; WRB reading, Hugo 2026-12-09, as USDA L21).
+#> Andic or vitric properties undecided: the layers are not excluded (criterion
+#> 5).
 #> 
 #> $FR$evidence[[1]]$evidence$argic
 #> 

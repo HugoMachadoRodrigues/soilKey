@@ -15,7 +15,7 @@ canonical long-form schema."><meta property="og:image" content="https://hugomach
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.498</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.499</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -126,7 +126,15 @@ Defaults to all properties in <code>models</code>.</p></dd>
     <p>When <code>pedon_or_spectra</code> is a <code>PedonRecord</code>, this
 function delegates to <code><a href="fill_from_spectra.html">fill_from_spectra</a></code> with
 <code>method = "pretrained"</code> and the predictions are written back
-to the pedon (with <code>source = "predicted_spectra"</code> provenance).
+to the pedon (with <code>source = "predicted_spectra"</code> provenance,
+and a note naming the library the models were trained on and the
+95% interval, e.g. <code>"OSSL v1.2 south_america/pretrained;
+PI95=[18.2, 41.7]"</code>).</p>
+<p>The interval of a <code><a href="train_pls_from_ossl.html">train_pls_from_ossl</a></code> model has a fixed
+width, the prediction plus or minus 1.96 times its cross-validated
+RMSE, the same for every horizon (see
+<code><a href="predict.soilKey_pls_model.html">predict.soilKey_pls_model</a></code>); it is not an interval
+specific to each sample.
 When <code>pedon_or_spectra</code> is a numeric matrix or vector, this
 function returns the prediction data.table directly without
 touching any pedon.</p>

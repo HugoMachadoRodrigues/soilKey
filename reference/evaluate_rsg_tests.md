@@ -2,7 +2,10 @@
 
 Given a parsed `tests` block from a YAML key entry, evaluates the
 appropriate combinator and returns a list with `passed`, `evidence`,
-`missing`, and (optionally) `notes`.
+`missing`, and (optionally) `notes`. A block names one combinator
+(`all_of`, `any_of`, `none_of`, `default` or `not_implemented_v01`), and
+each entry of its list names one test; a block or an entry that names
+more than one is an error (since v0.9.499).
 
 ## Usage
 

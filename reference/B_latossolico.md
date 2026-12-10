@@ -17,6 +17,22 @@ The requirements of the book that the data of a profile can show
   larger amount or a higher grade is no B latossolico (a range counts by
   its upper end, the requirement being a maximum);
 
+- \(a\) structure (v0.9.499): a layer whose recorded structure item (a)
+  rules out (angular blocks, prismatic, columnar, platy, wedge-shaped,
+  single grain; subangular blocks of strong grade; granular medium or
+  larger) is no B latossolico; a range is read by its lower end. A
+  structure not recorded, massive or "que se desfaz" is read as met, and
+  the result's notes say so;
+
+- \(c\) rock structure under 5 % of the volume (v0.9.499):
+  `rock_structure_pct`, else `saprolite_pct`, a field observation,
+  absent when not recorded;
+
+- \(f\) under 4 % weatherable minerals and under 6 % muscovite
+  (v0.9.499): `weatherable_minerals_pct` and `muscovite_pct` where
+  recorded; not recorded, read as met, as USDA reading L21, and the
+  result's notes say so;
+
 - \(b\) a thickness of 50 cm or more, of the horizon: of the adjoining
   sub-horizons that meet the other requirements, taken together;
 
@@ -31,8 +47,9 @@ The requirements of the book that the data of a profile can show
   anywhere in the profile voided the B latossolico of the whole profile.
 
 Where the designations are recorded, only B horizons are candidates: the
-B latossolico is a subsurface horizon below the A. Items (a) structure,
-(c) rock structure and (f) weatherable minerals are not tested.
+B latossolico is a subsurface horizon below the A. Until v0.9.498 items
+(a) structure, (c) rock structure and (f) weatherable minerals were not
+tested.
 
 ## Usage
 

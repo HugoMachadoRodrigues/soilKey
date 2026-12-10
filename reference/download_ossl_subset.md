@@ -84,8 +84,10 @@ download_ossl_subset(
 A list with elements `Xr` (numeric matrix, rows = training profiles,
 columns = wavelengths in nm), `Yr` (data.frame with the requested
 property columns, rows aligned to `Xr`), and `metadata` (snapshot date,
-region, n profiles, source URL, and the SHA-256 of the cache file). Pass
-it as the `ossl_library` argument to
+region, n profiles, source URL, and the SHA-256 of the cache file; its
+`source`, `"OSSL v1.2"`, and region are written in the provenance note
+of every value predicted with the library). Pass it as the
+`ossl_library` argument to
 [`fill_from_spectra`](https://hugomachadorodrigues.github.io/soilKey/reference/fill_from_spectra.md)
 or
 [`predict_ossl_mbl`](https://hugomachadorodrigues.github.io/soilKey/reference/predict_ossl_mbl.md).

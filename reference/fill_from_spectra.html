@@ -19,7 +19,7 @@ so that downstream classification can derive an evidence grade."><meta property=
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.498</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.499</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -109,8 +109,10 @@ so that downstream classification can derive an evidence grade.</p>
 <dt id="arg-region">region<a class="anchor" aria-label="anchor" href="#arg-region"></a></dt>
 <dd><p>One of <code>"global"</code>, <code>"south_america"</code>,
 <code>"north_america"</code>, <code>"europe"</code>, <code>"africa"</code>.
-Used to subset the OSSL training data when supported by the
-underlying backend.</p></dd>
+Used only by the synthetic placeholder (and written in its
+note); the real backends use the library or models they are
+given, whose own region, if any, is the one written in the
+note.</p></dd>
 
 
 <dt id="arg-properties">properties<a class="anchor" aria-label="anchor" href="#arg-properties"></a></dt>
@@ -169,6 +171,27 @@ Without one the predictions are synthetic placeholders.</p></dd>
 values (the <code>add_measurement()</code> authority logic protects them).
 Setting <code>overwrite = TRUE</code> forces overwrite of any non-measured
 value.</p>
+<p>Each value written carries a provenance note
+<code>"&lt;source&gt;/&lt;method&gt;; PI95=[low, high]"</code> (plus <code>"; k=&lt;n&gt;"</code> for
+the memory-based methods). <code>&lt;source&gt;</code> names what produced the
+number: the library passed as <code>ossl_library</code> (its
+<code>metadata$source</code>, e.g. <code>"OSSL v1.2"</code> from
+<code><a href="download_ossl_subset.html">download_ossl_subset</a></code> or the <code>source_label</code> of
+<code><a href="read_spectral_library.html">read_spectral_library</a></code>, followed by the library's region
+when it records one), or, for <code>method = "pretrained"</code>, the library
+the model was trained on (recorded by <code><a href="train_pls_from_ossl.html">train_pls_from_ossl</a></code>;
+<code>"user-supplied models"</code> when the model carries no record). Without
+a library or models the note reads <code>"SYNTHETIC/&lt;method&gt;/&lt;region&gt;"</code>.</p>
+<p>The 95% interval is the backend's. For the pretrained PLS models of
+<code><a href="train_pls_from_ossl.html">train_pls_from_ossl</a></code> it is a normal interval of fixed width,
+the prediction plus or minus 1.96 times the cross-validated RMSE of the
+model: the same width for every horizon, narrowed only where it is
+clipped to the physical limits of the property (see
+<code><a href="predict.soilKey_pls_model.html">predict.soilKey_pls_model</a></code>). The memory-based backends
+(<code>"mbl"</code>, <code>"plsr_local"</code>) build theirs from the standard
+deviation <code><a href="https://l-ramirez-lopez.github.io/resemble/reference/mbl.html" class="external-link">resemble::mbl()</a></code> gives for each sample.
+<code><a href="pi_to_confidence.html">pi_to_confidence</a></code> turns the interval into the confidence
+stored beside the value.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
