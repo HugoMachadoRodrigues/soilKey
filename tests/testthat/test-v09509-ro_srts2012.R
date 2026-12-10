@@ -58,7 +58,7 @@ test_that("each example keys to its class and type with nothing undecided", {
     r <- srts_codes(srts_ex(k))
     expect_identical(paste(r$class, r$type, sep = "/"), want[[k]], info = k)
     expect_identical(r$grade, "A", info = k)
-    expect_false(isTRUE(r$res$provisional), info = k)
+    expect_length(r$res$ambiguities, 0L)
   }
 })
 
@@ -97,7 +97,7 @@ test_that("the colour of the Bv under an Am decides Cernisoluri against Cambisol
   expect_identical(srts_codes(p)$class, "CER")
   # the colour unrecorded leaves the class undecided
   r <- srts_codes(base(NA_real_, NA_real_))
-  expect_true(isTRUE(r$res$provisional) || identical(r$grade, "C"))
+  expect_identical(r$grade, "C")
 })
 
 test_that("a W within 50 cm makes the Hidrisoluri only when 50 cm thick (item 4)", {
@@ -218,7 +218,7 @@ test_that("missing data leave the class undecided, not met", {
   p <- srts_ex("luvisoluri")
   r <- srts_codes(srts_mod(p, clay_pct = NA_real_, clay_films_amount = NA_character_,
                            designation = c("A", "E", "B1", "B2", "C")))
-  expect_true(isTRUE(r$res$provisional) || identical(r$grade, "C") || is.na(r$class))
+  expect_true(identical(r$grade, "C") || is.na(r$class))
 })
 
 test_that("the package code of the key is ASCII", {
@@ -227,4 +227,26 @@ test_that("the package code of the key is ASCII", {
     txt <- readLines(test_path("..", "..", "R", f), encoding = "UTF-8", warn = FALSE)
     expect_false(any(grepl("[^\\x01-\\x7F]", txt, perl = TRUE)), info = f)
   }
+})
+
+test_that("segregable organic matter unrecorded leaves Humosiosol and Nigrosol undecided (item 20, Hugo's rules)", {
+  u <- srts_ex("umbrisoluri")
+  expect_identical(srts_codes(u)$type, "NS")  # a mull is recorded
+  r <- srts_codes(srts_mod(u, site = list(humus_form = NA)))
+  expect_identical(r$class, "UMB")
+  expect_identical(r$grade, "C")
+  expect_true("HS" %in% vapply(r$res$ambiguities, `[[`, "", "rsg_code"))
+  expect_identical(srts_codes(srts_mod(u, site = list(humus_form = "moder")))$type, "HS")
+})
+
+test_that("an andic qualifier resting on the proxy caps the grade at C (reading R6, Hugo's rules)", {
+  cm <- srts_ex("cambisoluri")
+  r <- srts_codes(cm)
+  expect_identical(r$grade, "A")
+  p <- srts_mod(cm, al_ox_pct = c(0.6, 0.8, 0.7, 0.3), fe_ox_pct = c(0.6, 0.6, 0.6, 0.3))
+  r <- srts_codes(p)
+  expect_true("an" %in% r$res$qualifiers$subtype)
+  expect_true(isTRUE(r$res$qualifiers$andic_proxy))
+  expect_identical(r$grade, "C")
+  expect_true(any(grepl("andic qualifier rests on the proxy", r$res$warnings)))
 })

@@ -293,7 +293,11 @@
       if (x$srts && any(.srts_has_v(x, "an", TRUE))) return(P(TRUE))
       al <- .srts_num(x$h$al_ox_pct, x$n); fe <- .srts_num(x$h$fe_ox_pct, x$n)
       part <- .srts_ge(al + fe / 2, 1)
-      P(.srts_or(.srts_any(st[x$mineral]), .srts_any(part[x$mineral])))
+      full <- .srts_any(st[x$mineral])
+      v <- .srts_or(full, .srts_any(part[x$mineral]))
+      q <- P(v)
+      q$proxy <- isTRUE(v) && !isTRUE(full)
+      q
     },
     qq = {
       lim <- if (is.finite(.srts_rock_depth(x)) && .srts_rock_depth(x) <= 100) 25 else 50
@@ -439,7 +443,8 @@
   status <- data.frame(id = ids, code = paste0(type, ids), name = vapply(ids, function(i) qn[[i]], ""),
                        value = unname(vals), named_as = vapply(ids, nm, ""), stringsAsFactors = FALSE)
   res$name <- full
-  res$qualifiers <- list(subtype = on, subtype_code = code, status = status)
+  res$qualifiers <- list(subtype = on, subtype_code = code, status = status,
+                         andic_proxy = "an" %in% on && isTRUE(qs[["an"]]$proxy))
   und <- ids[is.na(vals)]
   if (length(und))
     res$warnings <- c(res$warnings, sprintf("Undecided qualifiers of %s: %s.", type,

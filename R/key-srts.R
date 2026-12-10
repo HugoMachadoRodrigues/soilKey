@@ -507,13 +507,16 @@ prepodzol_srts <- function(pedon) {
 
 # Segregable humified OM in the Au (item 20, p. 41, 87): the SRTS os, or a
 # humus form with OM not mixed with the mineral part (moder, mor and their
-# kinds); not recorded = absent (Nigrosol), noted.
+# kinds); a mull is mixed. v0.9.509 (Hugo's rules, 2026-12-09, ro_srts2012
+# item 20 revised): it is an observation; not recorded, it is undecided, so
+# the type stays undecided between Humosiosol and Nigrosol (the key's
+# Nigrosol, "Alte UMB" on p. 87, restates the condition: intimately mixed OM).
 .srts_segregable <- function(x) {
   os <- x$srts && any(.srts_has_v(x, "os", TRUE)[.srts_a_rows(x)])
+  if (os) return(TRUE)
   hf <- .srts_site_chr(x, "humus_form")
-  hf_ok <- !is.na(hf) && grepl("moder|mor|tangel|amphi", hf) && !grepl("mull", hf)
-  if (!os && is.na(hf)) .srts_flag(x, "segregable OM not recorded: read as absent, Nigrosol (item 20)")
-  os || hf_ok
+  if (is.na(hf)) return(NA)
+  grepl("moder|mor|tangel|amphi", hf) && !grepl("mull", hf)
 }
 
 #' @noRd
@@ -596,6 +599,14 @@ classify_ro_srts2012 <- function(pedon, rules = NULL,
     return(res)
   }
   res <- .srts_add_subtypes(res, pedon)
+  # v0.9.509 (Hugo's rules, 2026-12-09, ro_srts2012 reading R6): a result
+  # that rests on the andic proxy (Al_ox + Fe_ox / 2) is graded C at best
+  if (isTRUE(res$qualifiers$andic_proxy)) {
+    g <- as.character(res$evidence_grade %||% NA)
+    if (!is.na(g) && g %in% c("A", "B")) res$evidence_grade <- "C"
+    res$warnings <- c(res$warnings, paste("The andic qualifier rests on the proxy Al_ox + Fe_ox/2 of 1 % or more,",
+                                          "not on the andic properties: evidence grade C at best (reading R6)."))
+  }
   res$warnings <- c(res$warnings, sprintf("Horizon notation: %s.", x$notation$why))
   fl <- ls(x$flags)
   if (length(fl)) res$warnings <- c(res$warnings, paste("Read as met although not recorded:", sort(fl)))
