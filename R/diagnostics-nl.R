@@ -11,7 +11,7 @@
 # read as colour, ripening or humus-form evidence carries a note in
 # `letters`; classify_nlsc1989() caps the evidence grade at C when any such
 # note is in the trace (sheet items 15, 18, 19). The key reads them through
-# one predicate, nlsc_criterion().
+# one predicate, criterion_nlsc().
 # =============================================================================
 
 
@@ -862,7 +862,7 @@
 #'   letters read as colour, ripening or humus-form evidence (\code{letters}).
 #' @keywords internal
 #' @noRd
-nlsc_criterion <- function(pedon, name, negate = FALSE) {
+criterion_nlsc <- function(pedon, name, negate = FALSE) {
   a <- .nl_analyse(pedon)
   r <- a[[name]]
   if (is.null(r)) {

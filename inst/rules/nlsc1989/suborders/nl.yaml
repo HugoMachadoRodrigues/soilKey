@@ -1,7 +1,7 @@
 # The Dutch soil classification (De Bakker and Schelling 1989, 2nd ed.),
 # key of chapter 6, steps 5 to 12 (suborders). Codes are the class numbers of
 # the system; names in Dutch, with an English gloss (the summary of 1989,
-# pp. 177-191). Each criterion is nlsc_criterion() (R/diagnostics-nl.R);
+# pp. 177-191). Each criterion is criterion_nlsc() (R/diagnostics-nl.R);
 # readings.yaml records the readings. The last class of a list is the
 # negation of the ones before, so a criterion left undecided stops the name.
 
@@ -12,7 +12,7 @@ suborders:
       name_en: "Earthy peat soils"
       tests:
         all_of:
-          - nlsc_criterion: {name: moerige_eerdlaag}
+          - criterion_nlsc: {name: moerige_eerdlaag}
       notes: "Step 5a (89 p. 104): a moerige eerdlaag."
 
     - code: "1.2"
@@ -20,7 +20,7 @@ suborders:
       name_en: "Raw peat soils"
       tests:
         all_of:
-          - nlsc_criterion: {name: moerige_eerdlaag, negate: true}
+          - criterion_nlsc: {name: moerige_eerdlaag, negate: true}
       notes: "Step 5b: the other peat soils."
 
   "2":
@@ -29,7 +29,7 @@ suborders:
       name_en: "Moder podzol soils"
       tests:
         all_of:
-          - nlsc_criterion: {name: moderpodzol_b}
+          - criterion_nlsc: {name: moderpodzol_b}
       notes: "Step 6a (89 p. 105): a distinct moder podzol B."
 
     - code: "2.2"
@@ -37,8 +37,8 @@ suborders:
       name_en: "Hydropodzol soils"
       tests:
         all_of:
-          - nlsc_criterion: {name: moderpodzol_b, negate: true}
-          - nlsc_criterion: {name: hydro_podzol}
+          - criterion_nlsc: {name: moderpodzol_b, negate: true}
+          - criterion_nlsc: {name: hydro_podzol}
       notes: "Steps 6b and 7a: a humus podzol B with hydromorphic characteristics."
 
     - code: "2.3"
@@ -46,8 +46,8 @@ suborders:
       name_en: "Xeropodzol soils"
       tests:
         all_of:
-          - nlsc_criterion: {name: moderpodzol_b, negate: true}
-          - nlsc_criterion: {name: hydro_podzol, negate: true}
+          - criterion_nlsc: {name: moderpodzol_b, negate: true}
+          - criterion_nlsc: {name: hydro_podzol, negate: true}
       notes: "Steps 6b and 7b: a humus podzol B without hydromorphic characteristics."
 
   "3":
@@ -56,7 +56,7 @@ suborders:
       name_en: "Hydrobrick soils"
       tests:
         all_of:
-          - nlsc_criterion: {name: hydro_brik}
+          - criterion_nlsc: {name: hydro_brik}
       notes: "Step 8a (89 p. 106): rust mottles and manganese concretions in a grey E and in the Bt (item 10)."
 
     - code: "3.2"
@@ -64,7 +64,7 @@ suborders:
       name_en: "Xerobrick soils"
       tests:
         all_of:
-          - nlsc_criterion: {name: hydro_brik, negate: true}
+          - criterion_nlsc: {name: hydro_brik, negate: true}
       notes: "Step 8b: the other brick soils."
 
   "4":
@@ -73,7 +73,7 @@ suborders:
       name_en: "Thick earth soils"
       tests:
         all_of:
-          - nlsc_criterion: {name: dikke_a}
+          - criterion_nlsc: {name: dikke_a}
       notes: "Step 9a (89 p. 106): a thick A (over 50 cm, not vergraven)."
 
     - code: "4.2"
@@ -81,8 +81,8 @@ suborders:
       name_en: "Hydroearth soils"
       tests:
         all_of:
-          - nlsc_criterion: {name: dikke_a, negate: true}
-          - nlsc_criterion: {name: hydro_eerd_vaag}
+          - criterion_nlsc: {name: dikke_a, negate: true}
+          - criterion_nlsc: {name: hydro_eerd_vaag}
       notes: "Steps 9b and 10a: hydromorphic characteristics."
 
     - code: "4.3"
@@ -90,8 +90,8 @@ suborders:
       name_en: "Xeroearth soils"
       tests:
         all_of:
-          - nlsc_criterion: {name: dikke_a, negate: true}
-          - nlsc_criterion: {name: hydro_eerd_vaag, negate: true}
+          - criterion_nlsc: {name: dikke_a, negate: true}
+          - criterion_nlsc: {name: hydro_eerd_vaag, negate: true}
       notes: "Steps 9b and 10b: no hydromorphic characteristics."
 
   "5":
@@ -100,7 +100,7 @@ suborders:
       name_en: "Initial vague soils"
       tests:
         all_of:
-          - nlsc_criterion: {name: initieel}
+          - criterion_nlsc: {name: initieel}
       notes: "Step 11a (89 p. 107): wholly unripe, or a ripe topsoil of 20 cm at most."
 
     - code: "5.2"
@@ -108,8 +108,8 @@ suborders:
       name_en: "Hydrovague soils"
       tests:
         all_of:
-          - nlsc_criterion: {name: initieel, negate: true}
-          - nlsc_criterion: {name: hydro_eerd_vaag}
+          - criterion_nlsc: {name: initieel, negate: true}
+          - criterion_nlsc: {name: hydro_eerd_vaag}
       notes: "Steps 11b and 12a: hydromorphic characteristics."
 
     - code: "5.3"
@@ -117,7 +117,7 @@ suborders:
       name_en: "Xerovague soils"
       tests:
         all_of:
-          - nlsc_criterion: {name: initieel, negate: true}
-          - nlsc_criterion: {name: hydro_eerd_vaag, negate: true}
+          - criterion_nlsc: {name: initieel, negate: true}
+          - criterion_nlsc: {name: hydro_eerd_vaag, negate: true}
       notes: "Steps 11b and 12b: no hydromorphic characteristics."
 

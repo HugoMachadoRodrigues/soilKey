@@ -444,7 +444,7 @@ test_that("the gooreerdgrond keys as a bruine beekeerdgrond, a known difference 
   r <- classify_nlsc1989(nl_book_pedon("goor"), on_missing = "silent")
   expect_identical(utils::tail(r$levels$code, 1L), "4.2.2.1")
   expect_identical(utils::tail(r$levels$point_code, 1L), "4h")
-  expect_true(isTRUE(nlsc_criterion(nl_book_pedon("goor"), "bruine_eerdlaag_kleur")$passed))
+  expect_true(isTRUE(criterion_nlsc(nl_book_pedon("goor"), "bruine_eerdlaag_kleur")$passed))
 })
 
 test_that("decisions on the y and e letters cap the grade; A and B read as ripe only add a note", {
