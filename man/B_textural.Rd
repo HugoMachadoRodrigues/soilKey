@@ -45,7 +45,10 @@ that meets one or more of the items below (v0.9.241).
         are needed.
 }
 Amounts and grades written as ranges are read by their lower end, the
-requirements being minima. Lamellae (item d) are not tested.
+requirements being minima. Lamellae (item d, v0.9.499): lamellae that
+together make 15 cm or more (\code{lamellae_cumulative_cm} of the layers
+below the A, a field observation, absent when not recorded) are a B
+textural; until v0.9.498 they were not tested.
 }
 \details{
 Until v0.9.240 this function was the WRB \code{\link{argic}} horizon, whose

@@ -6,6 +6,11 @@
 # Profiles are written in the Russian notation, except the undesignated
 # twins, which go through the key to horizons on the data.
 
+# v0.9.499 (Hugo, 2026-12-09, item 8): a level that stops with no class and
+# nothing undecided is recorded as "<level>:none" in provisional_because; the
+# checks below that nothing was left undecided leave it out.
+.undecided499 <- function(pb) pb[!grepl(":none$", pb)]
+
 # --- builders ------------------------------------------------------------------------
 
 .ck_ped <- function(tokens, site = list(), ...) {
@@ -119,7 +124,7 @@
 }
 .ck_q15 <- function(r, div, near = character(0)) {
   expect_identical(r$levels$code, c("C", div))
-  expect_length(r$provisional_because, 0L)
+  expect_length(.undecided499(r$provisional_because), 0L)
   w <- grep("Combination not provided by the Field Guide of 2008", r$warnings, value = TRUE)
   expect_length(w, 1L)
   expect_true(all(near %in% names(r$trace$types_nearest)))
@@ -219,7 +224,7 @@ test_that("every formula of CK to CT, as a profile in the Russian notation, keys
         next
       }
       expect_identical(r$levels$code[1:2], c("C", substr(k, 1L, 2L)), info = info)
-      expect_length(r$provisional_because, 0L)
+      expect_length(.undecided499(r$provisional_because), 0L)
       expect_false(any(grepl("not provided|undecided", r$warnings)), info = info)
       # the doubles: the gleyed substrate and the carbonate rock name the
       # type, the formula without them is an intergrade
@@ -299,7 +304,7 @@ test_that("Q14 and Q20: the fragments of TUR, from the notation, the data, or th
   # the fragments from the column turbated_fragments
   r <- .ck_of(c("PU:30", "TUR:30", "BCA:30", "Cca:30"), turbated_fragments = c(NA, "SEL; ASN", NA, NA))
   expect_identical(.ck_type(r), "[CS16]")
-  expect_length(r$provisional_because, 0L)
+  expect_length(.undecided499(r$provisional_because), 0L)
   # with neither, a high ESP leaves the solonetzic type undecided; a low one
   # does not
   r <- .ck_of(c("PU:30", "TUR:30", "BCA:30", "Cca:30"), na_cmol = c(NA, 6, NA, NA), cec_cmol = c(NA, 25, NA, NA))
@@ -395,7 +400,7 @@ test_that("in the types of CL an S laid over another horizon is the S of the for
   # the key to divisions sends these profiles to CL, as before (C.3)
   r <- .ck_of(c("AY+S:8", "C:40"))
   expect_identical(r$levels$code, c("C", "CL", "[CL03]"))
-  expect_length(r$provisional_because, 0L)
+  expect_length(.undecided499(r$provisional_because), 0L)
   expect_false(any(grepl("not provided|undecided", r$warnings)))
   ev <- r$trace$types[["[CL03]"]]$evidence[[1L]]$evidence
   expect_identical(ev$matched$code, "S")
@@ -414,7 +419,7 @@ test_that("an exposed BT counts as BI at C.20: an abrazem, CQ01", {
   skip_on_cran()
   r <- .ck_of(c("BT:30", "C:30"))
   expect_identical(r$levels$code, c("C", "CQ", "[CQ01]"))
-  expect_length(r$provisional_because, 0L)
+  expect_length(.undecided499(r$provisional_because), 0L)
   # G is foreign to the abrazems (a subtype)
   expect_identical(.ck_codes(c("BT:30", "G:30", "CG:30")), "C/CQ/[CQ01]")
   # not under a humus or eluvial horizon (C.4), nor when the description
@@ -448,7 +453,7 @@ test_that("D2: on the data route the gley flag of the substrate and the carbonat
   # a colour that is not gley and no redox sign: CO01, decided
   r <- .ck_class(sub(designation = "2C"))
   expect_identical(r$levels$code, c("C", "CO", "[CO01]"))
-  expect_length(r$provisional_because, 0L)
+  expect_length(.undecided499(r$provisional_because), 0L)
   # the designation marks it gleyed and nothing else says so: CO02 undecided
   r <- .ck_class(sub(designation = "2Cg"))
   expect_identical(r$levels$code[1:2], c("C", "CO"))
@@ -633,7 +638,7 @@ test_that("undesignated twins reach their division and type through the key to h
     expect_true(all(identify_horizons(p, "kidpr2008")$route == "data"), info = d)
     r <- .ck_class(p)
     expect_identical(r$levels$code, c("C", d, twins[[d]][[1L]]), info = d)
-    expect_length(r$provisional_because, 0L)
+    expect_length(.undecided499(r$provisional_because), 0L)
     expect_true(any(grepl("key 2.1 run on", r$warnings)), info = d)
   }
   # a TUR on the data with no record of its fragments and no sodium: not a
