@@ -1,0 +1,58 @@
+# The types of the chernozemic soils (pp. 59-62).
+types:
+  "C":
+    - code: "CU"
+      name: "Gleby murszowate"
+      name_en: "Mursh-like soils"
+      page: "p. 59"
+      tests:
+        all_of:
+          - arenimurszik_type_sgp6: {}
+      notes: "An arenimurszik."
+    - code: "CF"
+      name: "Mady czarnoziemne"
+      name_en: "Chernozemic alluvial soils"
+      page: "p. 60"
+      tests:
+        all_of:
+          - mady_sgp6: {}
+      notes: "On a Holocene river terrace, with fluvial material in the profile."
+    - code: "CR"
+      name: "Rędziny czarnoziemne"
+      name_en: "Chernozemic rendzinas"
+      page: "p. 60"
+      tests:
+        all_of:
+          - redziny_sgp6: {rock_cm: 40, variant: C}
+      notes: "A mollik and carbonate or gypsum rock within 40 cm, or carbonates with 10 % carbonate fragments in 30 cm directly under the humus horizon, or 30 cm of limnic material of 40 % CaCO3 directly under it."
+    - code: "CL"
+      name: "Gleby deluwialne czarnoziemne"
+      name_en: "Chernozemic colluvial soils"
+      page: "p. 60"
+      tests:
+        all_of:
+          - deluwialne_sgp6: {}
+      notes: "Deluvial material 50 cm thick at the surface, or 30 cm on organic material."
+    - code: "CD"
+      name: "Czarne ziemie"
+      name_en: "Black earths"
+      page: "p. 61"
+      tests:
+        all_of:
+          - czarne_ziemie_sgp6: {}
+      notes: "A mollik, pHw 5.5 or more predominant to 100 cm, and groundwater gley or stagnic gley over 80 % of a layer 25 cm thick from 80 cm."
+    - code: "CC"
+      name: "Czarnoziemy"
+      name_en: "Chernozems"
+      page: "p. 61"
+      tests:
+        all_of:
+          - czarnoziemy_sgp6: {}
+      notes: "A mollik and a kalcik or secondary carbonates from 150 cm."
+    - code: "CS"
+      name: "Gleby szare"
+      name_en: "Grey soils"
+      page: "p. 61"
+      tests:
+        default: true
+      notes: "The other soils with a mollik or umbrik."

@@ -1,3 +1,348 @@
+# soilKey 0.9.502
+
+The Polish soil classification (Systematyka gleb Polski, 6th edition,
+2019) as the eighteenth system, with the readings Hugo accepted on
+2026-12-09.
+
+## Polish soil classification: Systematyka gleb Polski, 6th ed. (2019), `classify_sgp6()` (Hugo, 2026-12-09)
+
+* New system `sgp6` (aliases `pl_sgp6`, `sgp`, `poland`, `polish`,
+  `systematyka`; order 18 in the registry, experimental):
+  `classify_sgp6()` keys a pedon to the 9 orders and 30 types of chapter 4
+  (pp. 55-70), then names the subtypes of the type with the rules of
+  pp. 15-16 and adds the computable varieties of chapter 5 (pp. 73-77) as an
+  additive level (as the KA5 key does). The genus (rodzaj) and species
+  (gatunek) are not given (pl_sgp6 item 2). `make_sgp6_example()` gives one
+  example per order, plus the rusty soils (10 in all); each keys to its
+  class with evidence grade A.
+* The diagnostics of SGP6 are functions of their own
+  (`R/diagnostics-sgp6.R`, `R/diagnostics-sgp6-horizons.R`): the horizons
+  mollik, umbrik, arenimurszik, antrik, hortik, albik, eluwik, argik,
+  kalcik, kambik, siderik, rubik, spodik, wertik, fragipan, placik,
+  orsztyn; the organic materials (fibric, hemic, sapric, murszik, limnic:
+  gyttja, muck, lake marl); fluvial, deluvial and coarse material; the
+  artefacts and anthropogenic layers; gley and stagnic gley, reducing
+  conditions, slowly permeable layers, salinity, sodicity, sulfidic and
+  thionic material. They reuse soilKey's WRB layer readers (the WRB 2022
+  redox reading of gleyic and stagnic layers, the vertic layer status,
+  Munsell hue units, the texture triangle), not the WRB 2022 diagnostics as
+  they are (item 1).
+* The Polish horizon notation (pp. 19-22, A17-A21; `R/designation-sgp6.R`,
+  `inst/rules/sgp6/horizons.yaml`) is read when `site$designation_system`
+  declares it (`pl_sgp6`, `sgp`, `sgp6`, `ptg`, `polish`, `polska`) or a
+  designation carries a sign only it writes (gg, Lc, Ll, Lm, Au, Bo, Ofh,
+  pl, @, ^, #); a profile that also carries a sign of another notation is
+  mixed and its Polish readings are undecided; never from the country
+  (item 9).
+* Subtypes: the 183 subtypes of the 30 types (`inst/rules/sgp6/subtypes.yaml`)
+  with their kind (priority, whose name replaces the type name and counts
+  as one of the two; equivalent; typowe, never combined; supplementary).
+  Two subtypes at most are named; a third goes to the varieties in
+  brackets. Pairs that cannot be combined follow the table `exclusive` of
+  the same file, read from the definitions and prepared for Hugo's approval
+  (items 4 and 5).
+* Varieties: 60 (entries 3-62; the English summary says 61); 38 are
+  computed, 22 need data soilKey cannot hold and are not implemented
+  (item 41). The symbols `or` and `zr` printed twice (pp. 73-77) get
+  distinct ids `or`/`orn` and `zr`/`zrz`; the Polish name is printed
+  (item 6). A buried soil is classified with the whole profile; a cover of
+  10-50 cm is the variety pz, and in anthropogenic and deluvial soils the
+  buried soil is the variety b followed by its own type code (item 7).
+* The readings of the 41 items of the reading sheet, accepted by Hugo on
+  2026-12-09, are in `inst/rules/sgp6/readings.yaml` and in the comments of
+  the code with their pages: depths from the mineral surface (item 8); the
+  12 % or 20 % Corg threshold by measured saturation, else by designation
+  (item 10); peat classes from fibre or von Post before the designation
+  (item 11); the mollik means over 0-30 cm (item 12); only base saturation
+  recorded leaves mollik vs umbrik undecided (item 13); dry colour = moist
+  value + 1, flagged (item 14); the PTG 2008 texture classes from the
+  digitised triangle (item 22); the parent colour from the nearest C or BC
+  (item 24); two hue pages for the rubik (item 25); secondary carbonates
+  of the chernozems by data or a k suffix, a description ending above
+  150 cm undecided (item 29); the water table of the pm subtypes (item 34);
+  the predominant pHw of the black earths as more than 50 % of 0-100 cm
+  (item 35); mady need a recorded Holocene setting (item 36); the reactive
+  artefacts (item 39); and the others listed there.
+* The 8 follow-up questions of the implementation, settled by Hugo on
+  2026-12-09, are readings 42-49 of `readings.yaml`: the table of subtypes
+  that cannot be combined (p. 16), the variety symbols printed twice and the
+  count of 60 against the summary's 61 (pp. 73-77), a priority subtype
+  counting as one of the two (pp. 15-16), the naming order of the peat
+  soils and the pair wy/ck, slg and slo dropped under a deeper gley variety
+  (p. 74), bxx from the buried part keyed again (pp. 16-17, 74), torfiaste
+  only from recorded peat (pp. 34-35, 63), all as implemented; and salinity
+  not measured read as undecided (pp. 51-52).
+* New horizon attributes `ph_saturation_extract` (pHe) and `sar` (SARe),
+  read by the SGP6 salinity and sodicity (pp. 51-52; ESP stands in for a
+  missing SAR, item 40). Salinity is a measurement: where ECe (and pHe and
+  SARe or ESP where the criterion needs them) is not recorded, the
+  varieties zasolone, slono-sodowe and sodowo-alkaliczne are undecided, not
+  absent, unless a measured value already decides them (Hugo, 2026-12-09,
+  follow-up 8); new site attribute `technic_layer_building` (the
+  technic hard layer is part of a building, p. 58, item 39);
+  `designation_system` accepts `pl_sgp6`, `sgp`, `sgp6` and `ptg`.
+  `inst/ATTRIBUTES.md` regenerated.
+* Registered in the app (national examples, one per order and the rusty
+  soils) and in the English and Portuguese catalogue (`classify.sys_sgp6`,
+  `classify.edition_sgp6`).
+* Effect: no system changes its classes (no shared key code was touched).
+  No labelled SGP6 profiles exist locally, so no agreement can be measured.
+  The 10 examples and 52 synthetic boundary profiles (81 keyings in the
+  tests) all reach an order and a type; 20 of the 30 types are reached;
+  74 keyings have evidence grade A and 7 grade C (provisional), each past a
+  class the profile genuinely leaves undecided (5 past CC in descriptions
+  ending above 150 cm, item 29; one past P and L in a description ending
+  95 cm below the mineral surface; one past SN with a surface layer of no
+  texture). Every keying leaves the three salinity varieties (zs, ss, sd)
+  undecided, since none of these profiles records ECe; besides them, 8
+  keyings leave a subtype or variety undecided (the antrik variety kz where
+  soil fauna is not recorded, item 18, 7 times; og once). Reading salinity
+  as undecided instead of absent changed no name, type or grade of the 81
+  keyings and none stops at a higher level (80 reach the subtype, 1 the
+  type, as before); undecided subtypes and varieties rose from 8 to 251
+  (the 243 added are zs, ss and sd). 14 keyings carry a flag of a reading
+  that treats something not recorded as met (the albik criteria 3-4 read
+  from an E designation, item 28).
+
+# soilKey 0.9.501
+
+Correspondence tables between the WRB editions and the label reader
+`translate_wrb_label()`, with the decisions of 2026-12-09.
+
+## WRB editions: correspondence tables and `translate_wrb_label()` (Hugo, 2026-12-09)
+
+* New tables in `inst/extdata/wrb_correspondence/` (CSV, with a README):
+  the steps 1998-2006, 2006-2007, 2007-2014, 2014-2015 and 2015-2022 for the
+  Reference Soil Groups and the qualifiers, and the direct tables from each
+  of WRB 1998, 2006, 2007, 2014 and 2015 to WRB 2022. Each direct row gives
+  a WRB 2022 candidate, whether it is the default, the conditions along the
+  path, the flags `ambiguous`, `inferred` (from the texts),
+  `inferred_from_isis` and `unresolved`, and the page of
+  every step. `resolvers.csv` lists the qualifiers of an old name that point
+  to one candidate, `aliases.csv` the misprints read, `codes.csv` the codes
+  of each edition and whether each is unique. Built by
+  `data-raw/wrb_correspondence_build.py` from the work tables.
+* Cleaning of the work tables (corr items 4 to 6): the duplicate
+  Albeluvisols -> Gleysols row dropped; Leptosols -> Kastanozems and
+  Calcisols added for 1998; Aricic, Hypogyspic and Thaptic read as
+  misprints; Petroferric read as Petroplinthic; Hypoduric and Endoduric left
+  unresolved (not defined in 1998); 2006 Lixic read with CEC < 24; Ombric and
+  Rheic of 1998 read with the 2006 meaning and flagged; the 1998 Dystric and
+  Eutric left unresolved (both candidates); Solodic not translated to
+  Columnic; 179 qualifiers whose name stayed but whose diagnostic changed
+  now `same_name_changed_criteria`, with the diagnostic named.
+* 21 rows of the 2015-2022 step added after the ISIS check, flagged
+  `inferred_from_isis` (apart from `inferred`, which marks targets inferred
+  from the texts): every group keyed after the Plinthosols may become a
+  Plinthosol (WRB 2022 p106, any plinthic, pisoplinthic or petroplinthic
+  horizon starting <= 100 cm), and Ferralsols may become Acrisols, Lixisols,
+  Alisols or Luvisols (2022 p110, delta pH replaces geric properties in the
+  argic exception). The Plinthic, Pisoplinthic and Petroplinthic resolvers
+  rest on them; a resolver changes only the default, and the old group stays
+  among the candidates (a Pisoplinthic Alisol: Plinthosols by default,
+  Alisols a candidate).
+* New `translate_wrb_label(label, from, pedon = NULL)`: reads a name of WRB
+  1998, 2006 (also "WRB06"), 2007, 2014 or 2015 in that edition's syntax
+  (prefix forms such as "Calcari-", suffixes or supplementary qualifiers in
+  brackets, specifiers, RSG codes, qualifier codes when unique in the
+  edition, misprints, group names glued to a qualifier), and returns the WRB
+  2022 candidates, the default, the qualifier that chose it, a WRB 2022 name
+  built from the default group's lists, the flags and notes. A split is
+  resolved from the full name: Abruptic Stagnic Albeluvisol -> Planosols,
+  Umbric Albeluvisol -> Umbrisols, Technolithic Leptosol (2015) ->
+  Technosols. Stagnic alone does not resolve the Albeluvisols: the default
+  stays Retisols, with Stagnosols a candidate (ISRIC named all 3 Stagnic
+  Albeluvisols of ISIS Retisols in 2022). With `pedon`, it classifies the profile with
+  `classify_wrb2022()` and reports "compatible", "not compatible" or
+  "undecided". Vectorised and cached by label.
+* `wrb06_code_to_rsg()` reads the WRB 2006 table; the return is unchanged
+  (the default target, singular names, NA for unknown codes). Its help now
+  says AB has conditional targets (Retisols by default; Stagnosols,
+  Planosols, Umbrisols or Gleysols).
+* Benchmarks tell an edition change from a key error: AfSP sites carry
+  `reference_wrb_edition = "2006"` and `reference_wrb06_code`;
+  `benchmark_afsp()` returns `edition`, `disagreement` per profile ("agree",
+  "edition_change", "key_or_data") and `n_edition_change`;
+  `benchmark_isis()` returns `isric_wrb_candidates_2022` and
+  `wrb_edition_compatible` for profiles whose latest ISRIC name is older than
+  2022; LUCAS sites carry `reference_wrb_edition` when the CSV records it.
+* `benchmark_lucas_2018()` reads the ESDB code AB (Albeluvisols), and any
+  code its table lacks, through the WRB 1998 table (the Retisols) instead of
+  dropping it; `soilgrids_wrb_lut()` and the SoilGrids class names read the
+  2006 Albeluvisols through the 2006 table instead of a hard-coded RT.
+* Effect, ISIS (756 older labels of the 481 profiles ISRIC also named in
+  2022). Independent result, the tables as built from the texts: ISRIC's
+  2022 group is among the candidates for 741 (98.0 %) and equals the default
+  for 715 (94.6 %); reading the old group name as the 2022 name, as before
+  this version, matches 708 (93.7 %). With the rows and the Stagnic decision
+  that this check led to, 754 (99.7 %) and 735 (97.2 %), an in-sample figure
+  on the same profiles. AfSP: of 3360 WRB06 names, 3348 have their group
+  read; a qualifier of the name decides the default in 139; 93 defaults rest
+  on `inferred_from_isis` rows. LUCAS 2018: 400 of 18984 points on ESDB AB
+  had no reference and now have one (Retisols): 18389 -> 18789 points with a
+  reference group. SoilGrids: the class table is unchanged.
+
+# soilKey 0.9.500
+
+The Technosols key of WRB 2022 as worded, with the Technic, Hypertechnic
+and Prototechnic qualifiers, a readings file for the WRB key, and benchmarks
+that count profiles with no horizons apart from errors (Hugo, 2026-12-09).
+
+## WRB 2022: the Technosols key as worded (Hugo, 2026-12-09)
+
+* `technic_features()`, the test of the Technosols, now follows the key of
+  WRB 2022 Chapter 4 (p. 97) criterion by criterion. Until 0.9.499 it tested
+  only 1.a.i (>= 20 % artefacts in the upper 100 cm), a geomembrane starting
+  <= 100 cm and technic hard material starting <= 5 cm, the WRB 2014/2015
+  rule. New or changed:
+  - 1.a.i: the weighted average of artefacts runs to 100 cm or to a limiting
+    layer (Ch 2.1, rule 8), whichever is shallower.
+  - 1.a.ii: a layer >= 10 cm thick, starting <= 50 cm, with >= 80 %
+    artefacts (weighted average; it may span several horizons or part of one).
+  - 1.b: no layer containing artefacts that qualifies as an argic, duric,
+    ferralic, ferric, fragic, hydragric, natric, nitic, petrocalcic,
+    petroduric, petrogypsic, petroplinthic, pisoplinthic, plinthic, spodic or
+    vertic horizon starting <= 100 cm, unless buried (designation suffix `b`,
+    Annex 3 Table 10.2, read by the new `.wrb_buried_layers()`). An undecided
+    horizon leaves 1.b undecided only if the layers it could be in hold
+    artefacts.
+  - 1.c: no limiting layer starting <= 10 cm unless it consists of artefacts
+    (technic hard material).
+  - 2: technic hard material (>= 95 % cover, i.e. continuous or with < 5 %
+    free space, Ch 3.3.18, p. 93, or an asphalt or concrete designation)
+    counts starting <= 100 cm (argument `hardmaterial_max_top_cm`, default now
+    100, was 5).
+  New arguments `layer_min_pct`, `layer_min_thickness_cm`, `layer_max_top_cm`
+  and `limiting_max_top_cm`; `evidence$criteria` gives the answer of each
+  criterion.
+* Artefacts are a field observation, so an amount not recorded is read as
+  none; technic hard material and geomembranes "also fulfil the diagnostic
+  criteria of artefacts" (Ch 3.3.2, p. 85) and are read the same way. The
+  layers so read are named in the result's `notes`. A profile with nothing
+  technic recorded is therefore no longer undecided for the Technosols (it
+  was undecided almost always), and the Technosols leave `$ambiguities`.
+* The Technic qualifier follows WRB 2022 Chapter 5 (p. 148): >= 10 %
+  artefacts (by volume, weighted average) in the upper 100 cm or to a
+  limiting layer, whichever is shallower. Until 0.9.499 it was the WRB
+  2014/2015 reading: >= 20 % in the upper 100 cm, or a geomembrane starting
+  <= 100 cm, or technic hard material near the surface. The 2022 definition
+  names neither a geomembrane nor technic hard material, so neither is a path
+  of its own: technic hard material is a limiting layer and ends the window
+  (a soil with it near the surface is a Technosol by item 2 and takes
+  Ekranic), and a geomembrane counts only through the artefacts recorded in
+  its layer. Artefacts not recorded are read as none, as for the Technosols,
+  and named in `notes`. `qual_technic()` takes the threshold as `min_pct`
+  (Hypertechnic 20 %, Prototechnic 5 %, same wording; the subqualifiers are
+  not built yet). It no longer goes through `technic_features()`, so 1.a.ii,
+  1.b and 1.c of the Technosols do not reach it. Reductic, which needs
+  Technic, follows.
+* The readings above (artefacts, technic hard material and geomembranes not
+  recorded read as absent; "consisting of artefacts" in 1.c read as technic
+  hard material; the Technosols undecided when a horizon of 1.b is undecided
+  in layers with artefacts; buried layers; the Technic qualifier) are in the
+  new `inst/rules/wrb2022/readings.yaml`, in the format of the other
+  systems' readings files (Hugo's decisions, 2026-12-09).
+* The Leptosols were checked: WRB 2022 (p. 99) names continuous rock only,
+  and `leptic_features()` does not read technic hard material; a soil with
+  technic hard material starting <= 25 cm now keys to the Technosols, before
+  the Leptosols.
+* `make_technosol_canonical()`: the fill's bulk density below 35 cm is 1.55
+  and 1.60 (was 1.65 and 1.70, which with its massive structure read as a
+  fragic horizon and so, under 1.b, excluded the soil), and carbonates,
+  gypsum, ferric nodules and oxalate Fe and Al are recorded (0, 0, 0, about
+  0.2 and 0.1 %) so that 1.b is decided. Its WRB name is unchanged.
+
+* Hypertechnic (jt, >= 20 %) and Prototechnic (qt, >= 5 %), the
+  subqualifiers WRB 2022 defines under Technic (Ch 5, p. 148), are new
+  (`qual_hypertechnic()`, `qual_prototechnic()`). Ch 4 lists neither; Technic
+  stands as Technic/Kalaic among the supplementary qualifiers of 31 groups.
+  Hypertechnic fulfils every criterion of Technic, so it is an optional
+  subqualifier (Ch 2.3, rule 1, p. 26) and replaces Technic where it applies
+  (`.wrb_optional_subqualifiers`). Prototechnic deviates from Technic, so it
+  is a mandatory one (rule 3; Ch 2.3.2, p. 29): it is named in Technic's place,
+  before Kalaic, where Technic fails and it applies (new
+  `.wrb_mandatory_subqualifiers`, read by the name builder). Both sort as
+  Technic among the supplementary qualifiers. The reading is in
+  `inst/rules/wrb2022/readings.yaml`.
+
+## WRB 2022: Neocambic/Neobrunic in the Luvisols
+
+* The supplementary qualifiers of the Luvisols (`inst/rules/wrb2022/
+  qualifiers.yaml`) list Neocambic/Neobrunic between Aric and Columnic, as
+  the key does (Ch 4, p. 122). `qual_neocambic()` and `qual_neobrunic()`
+  already existed.
+* `data-raw/wrb2022_ch4_lists.py`, which reads the lists off the WRB 2022
+  text, dropped the pair because p. 122 prints it with the space before the
+  slash ("Neocambic /Neobrunic"); it now joins it, and `qualifiers.yaml` is
+  the regenerated file (only the Luvisols list differs from 0.9.498).
+
+## Benchmarks: profiles without horizons counted apart
+
+* The benchmark functions skip the profiles that have no horizons and count
+  them apart, instead of counting the refusal of `classify_*()` as a
+  classification error: `benchmark_isis()` (attributes `n_no_horizons` and
+  `no_horizons`, the codes), `benchmark_afsp()`, `benchmark_bdsolos()`
+  (`config$n_no_horizons`), `benchmark_lucas_2018()`, `benchmark_natsoil()`,
+  `benchmark_sali()`, `benchmark_npdb()`, `benchmark_nsd()`,
+  `benchmark_redape()`, `benchmark_run_classification()` and
+  `benchmark_wrb_vs_usda()` (element `n_no_horizons`); a verbose run says how
+  many it skipped. `benchmark_unified()` and `run_all_benchmarks()` get it
+  through these. `classify_*()` still stops on such a profile (error class
+  `soilKey_no_horizons`). Internal helper `.benchmark_drop_no_horizons()`
+  (R/benchmark-no-horizons.R).
+
+## Effect
+
+* Effect (0.9.498 -> 0.9.500): package examples (57 makers), WRB names and
+  reference soil groups changed 0 -> 0; the Technosols test went from
+  undecided to failed in 47 examples (the other 9 are keyed before it); the
+  evidence grade rose from C to A in 3. ISIS (974 profiles, 943 classified):
+  WRB names changed 0, reference soil groups changed 0, profiles that became
+  or stopped being Technosols 0, Leptosols 0; the Technosols test went from
+  undecided to failed in 131 profiles; evidence grade C -> A in 1. No ISIS
+  profile records artefacts above 0 or technic hard material, so 1.a.ii, 1.b,
+  1.c and the deeper hard material do not reach it. Neocambic/Neobrunic
+  changed no name.
+* `classify_rp2008()` errors on ISIS: 31 before and after; the classifiers
+  keep the error (Hugo, 2026-12-09) and the benchmarks count them apart. They
+  are the profiles without horizons (29 with no layers, 2 with a sample row
+  only, which the ISIS reader does not take for a horizon); every
+  `classify_*()` stops on a pedon without horizons by design, with the same
+  message (checked for WRB and USDA).
+* Effect of the Technic qualifier (>= 10 % to 100 cm or a limiting layer,
+  no geomembrane or hard-material path), measured against the Technosols
+  change alone: package examples (57 makers), WRB names changed 2, reference
+  soil groups 0, evidence grades 0; the two are `make_cscj2011_example()` and
+  `make_scsj2017_example()` (18 % artefacts in the upper 100 cm), which
+  become Eutric Regosol (Ochric, Panpaic, Technic). ISIS (974 profiles, 943
+  classified): WRB names changed 0, reference soil groups 0, grades 0 (no
+  profile records artefacts above 0).
+* Benchmarks: on ISIS, 31 of the 974 profiles have no horizons; the
+  benchmarks now count them in `n_no_horizons` (31) and classify the other
+  943, where they reported 31 classification errors.
+
+## Benchmark scripts: profiles without horizons counted apart
+
+* The scripts in `inst/benchmarks/` (`fao_isis.R`, `cst2001_isis.R`,
+  `hscs_isis.R`, `jp_isis.R`, `ka5_isis.R`, `za1991_afsp.R`, `fao_wosis.R`)
+  mark a profile with no horizons as `no_horizons` and no longer count it as
+  an error; `error` is left for real classification errors. The scores are
+  unchanged (checked against the 0.9.498 scripts on the same library: every
+  score table identical). New: column `no_horizons` in the profile tables,
+  `no_horizons` in the status of `fao_isis.R` and `za1991_afsp.R`,
+  `n_no_horizons` and `n_error` in the results of `cst2001_isis.R`,
+  `ka5_isis.R` and `jp_isis.R`, two rows in the accounting of `fao_wosis.R`,
+  and a column or line in each report.
+* Counts (before: error; after: error / no horizons): FAO ISIS 1974 7 -> 0 / 7,
+  1988 6 -> 0 / 6; KA5 ISIS 6 -> 0 / 6; CST 2001 ISIS 0 -> 0 / 0; HSCS ISIS
+  0 -> 0 / 0; SCSJ and CSCJ ISIS 0 -> 0 / 0; ZA 1991 AfSP 0 -> 0 / 0; FAO
+  WoSIS 0 -> 0 / 0 (5861 scored).
+* Effect of Hypertechnic and Prototechnic, against the Technic change alone:
+  package examples (57 makers), WRB names changed 1, reference soil groups 0,
+  grades 0: `make_asc3_example()` (7.55 % artefacts) becomes Eutric Regosol
+  (Ochric, Panpaic, Prototechnic). ISIS (943 classified): names 0, reference
+  soil groups 0, grades 0.
+
 # soilKey 0.9.499
 
 Hugo's decisions of 2026-12-09 on the open items of the 0.9.495 audits

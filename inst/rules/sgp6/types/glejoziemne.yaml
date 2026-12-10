@@ -1,0 +1,18 @@
+# The types of the gleyic soils (pp. 64-65).
+types:
+  "G":
+    - code: "GG"
+      name: "Gleby gruntowo-glejowe"
+      name_en: "Groundwater gley soils"
+      page: "p. 64"
+      tests:
+        all_of:
+          - gruntowo_glejowe_type_sgp6: {}
+      notes: "Groundwater gley from 30 cm."
+    - code: "GO"
+      name: "Gleby opadowo-glejowe"
+      name_en: "Stagnic gley soils"
+      page: "p. 65"
+      tests:
+        default: true
+      notes: "The other soils of the order."

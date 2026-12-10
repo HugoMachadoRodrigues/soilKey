@@ -1,0 +1,58 @@
+# The types of the weakly developed soils (pp. 67-70).
+types:
+  "S":
+    - code: "SI"
+      name: "Gleby inicjalne"
+      name_en: "Initial soils"
+      page: "p. 67"
+      tests:
+        all_of:
+          - inicjalne_sgp6: {}
+      notes: "All layers to continuous rock, or the O, A, E, B and BC horizons in loose material, 10 cm thick or less."
+    - code: "SF"
+      name: "Mady właściwe"
+      name_en: "Alluvial soils proper"
+      page: "p. 68"
+      tests:
+        all_of:
+          - mady_sgp6: {max_top: 50}
+      notes: "On a Holocene river terrace, polder or flat coast, with fluvial material within 50 cm."
+    - code: "SR"
+      name: "Rędziny właściwe"
+      name_en: "Rendzinas proper"
+      page: "p. 68"
+      tests:
+        all_of:
+          - redziny_sgp6: {rock_cm: 30, variant: S}
+      notes: "Carbonate or gypsum rock within 30 cm, carbonates with 10 % carbonate fragments in 30-60 cm, or drained limnic material of over 40 % CaCO3 30 cm thick from 30 cm."
+    - code: "SQ"
+      name: "Rankery"
+      name_en: "Rankers"
+      page: "p. 69"
+      tests:
+        all_of:
+          - rankery_sgp6: {}
+      notes: "Continuous rock within 50 cm."
+    - code: "SL"
+      name: "Gleby deluwialne właściwe"
+      name_en: "Colluvial soils proper"
+      page: "p. 69"
+      tests:
+        all_of:
+          - deluwialne_sgp6: {}
+      notes: "Deluvial material 50 cm thick at the surface, or 30 cm on organic material."
+    - code: "SN"
+      name: "Arenosole"
+      name_en: "Arenosols"
+      page: "p. 70"
+      tests:
+        all_of:
+          - arenosole_sgp6: {}
+      notes: "Sands to 100 cm (finer layers 10 % at most), no layer of over 40 % skeleton, and layers of 2 % CaCO3 under 10 cm to 50 cm and under 30 cm to 100 cm."
+    - code: "SY"
+      name: "Regosole"
+      name_en: "Regosols"
+      page: "p. 70"
+      tests:
+        default: true
+      notes: "The other soils."

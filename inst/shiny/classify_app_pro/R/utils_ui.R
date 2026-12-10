@@ -90,6 +90,11 @@ pro_fixture_catalog <- function() {
             "Granular Soils" = "granular", "Pallic Soils" = "pallic",
             "Brown Soils" = "brown", "Anthropic Soils" = "anthropic",
             "Recent Soils" = "recent", "Raw Soils" = "raw"),
+  sgp6 = c("Gleby organiczne" = "organiczne", "Gleby antropogeniczne" = "antropogeniczne",
+           "Gleby p\u0119czniej\u0105ce" = "peczniejace", "Gleby czarnoziemne" = "czarnoziemne",
+           "Gleby p\u0142owoziemne" = "plowoziemne", "Gleby bielicoziemne" = "bielicoziemne",
+           "Gleby glejoziemne" = "glejoziemne", "Gleby brunatnoziemne" = "brunatnoziemne",
+           "Gleby s\u0142abo ukszta\u0142towane" = "slabo_uksztaltowane", "Gleby rdzawe" = "rdzawe"),
   hscs2024 = stats::setNames(
     c("peat", "anthropogenic", "rocky_skeletal", "rock_influenced", "solonetz", "solonchak",
       "swelling_clay", "meadow", "carbonate", "steppe", "clay_illuvial", "sandy",

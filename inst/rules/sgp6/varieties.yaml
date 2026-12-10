@@ -1,0 +1,71 @@
+# The varieties (odmiany) of chapter 5 (pp. 73-77): entries 3-62 (entries 1
+# and 2 are rules: a third subtype as a variety, applied by R/sgp6-subtypes.R;
+# a subtype of another type with an x suffix, not applied). 60 varieties (the
+# English summary, p. 216, says 61). id: soilKey's identifier; code: the
+# symbol printed. v0.9.502 (Hugo, 2026-12-09, pl_sgp6 item 6): the symbols
+# or (no. 6 and 22) and zr (no. 34 and 51) are each printed twice in the
+# text; soilKey gives them distinct ids (or / orn, zr / zrz), prints the
+# Polish name, and records the doubles as a misprint. Item 41: the varieties
+# without data soilKey can hold are not computed (computable: false).
+
+varieties:
+  - {no: 3, id: "fr", code: "fr", name: "fragipanowe", computable: true}
+  - {no: 4, id: "pc", code: "pc", name: "placikowe", computable: true}
+  - {no: 5, id: "ru", code: "ru", name: "rudawcowe", computable: true}
+  - {no: 6, id: "or", code: "or", name: "orsztynowe", computable: true}
+  - {no: 7, id: "zg", code: "zg", name: "zagęszczone", computable: true}
+  - {no: 8, id: "sl", code: "sl", name: "słabolamellowe", computable: true}
+  - {no: 9, id: "lw", code: "lw", name: "limnowęglanowe", computable: true}
+  - {no: 10, id: "ca", code: "ca", name: "węglanowe", computable: true}
+  - {no: 11, id: "gw", code: "gw", name: "głęboko węglanowe", computable: true}
+  - {no: 12, id: "gi", code: "gi", name: "gipsowe", computable: true}
+  - {no: 13, id: "mx", code: "mx", name: "mieszane", computable: false, why: "the lithology of a mixture of fragments is not recorded"}
+  - {no: 14, id: "pz", code: "pz", name: "przykryte", computable: true}
+  - {no: 15, id: "cz", code: "cz", name: "czerwone", computable: true}
+  - {no: 16, id: "gh", code: "gh", name: "głęboko próchniczne", computable: true}
+  - {no: 17, id: "zs", code: "zs", name: "zasolone", computable: true}
+  - {no: 18, id: "ss", code: "ss", name: "słono-sodowe", computable: true}
+  - {no: 19, id: "sd", code: "sd", name: "sodowo-alkaliczne", computable: true}
+  - {no: 20, id: "ks", code: "ks", name: "kwaśno-siarczanowe", computable: true}
+  - {no: 21, id: "sr", code: "sr", name: "siarczkowe", computable: true}
+  - {no: 22, id: "orn", code: "or", name: "ornitogeniczne", computable: false, why: "bird colonies are not recorded (item 41)"}
+  - {no: 23, id: "bxx", code: "bxx", name: "pogrzebane", computable: true}
+  - {no: 24, id: "sgg", code: "sgg", name: "średnio głęboko gruntowo-glejowe", computable: true}
+  - {no: 25, id: "sog", code: "sog", name: "średnio głęboko opadowo-glejowe", computable: true}
+  - {no: 26, id: "ggg", code: "ggg", name: "głęboko gruntowo-glejowe", computable: true}
+  - {no: 27, id: "gog", code: "gog", name: "głęboko opadowo-glejowe", computable: true}
+  - {no: 28, id: "slg", code: "slg", name: "słabo gruntowo-glejowe", computable: true}
+  - {no: 29, id: "slo", code: "slo", name: "słabo opadowo-glejowe", computable: true}
+  - {no: 30, id: "ow", code: "ow", name: "odwodnione", computable: false, why: "drainage history (item 41)"}
+  - {no: 31, id: "zw", code: "zw", name: "zawodnione", computable: false, why: "raised water table history (item 41)"}
+  - {no: 32, id: "zb", code: "zb", name: "zaburzone", computable: false, why: "disturbance other than cultivation is not recorded (item 41)"}
+  - {no: 33, id: "ns", code: "ns", name: "nasypowe", computable: true}
+  - {no: 34, id: "zr", code: "zr", name: "zrekultywowane", computable: false, why: "reclamation history (item 41)"}
+  - {no: 35, id: "tx", code: "tx", name: "skażone (toksyczne)", computable: false, why: "toxicity (item 41)"}
+  - {no: 36, id: "kz", code: "kz", name: "kulturoziemne", computable: true}
+  - {no: 37, id: "ml", code: "ml", name: "pomielerzowe", computable: false, why: "charcoal content is not recorded (item 41)"}
+  - {no: 38, id: "aw", code: "aw", name: "antropowęglowe", computable: false, why: "coal artefacts are not told apart from combustion ash (item 41)"}
+  - {no: 39, id: "as", code: "as", name: "antroposiarczkowe", computable: false, why: "sulfide artefacts are not recorded (item 41)"}
+  - {no: 40, id: "az", code: "az", name: "antroposiarczanowe", computable: true}
+  - {no: 41, id: "lp", code: "lp", name: "porolne", computable: false, why: "forest use (item 41)"}
+  - {no: 42, id: "la", code: "la", name: "agrotroficzne", computable: false, why: "forest use (item 41)"}
+  - {no: 43, id: "ls", code: "ls", name: "sylwiuprawne", computable: false, why: "forest use (item 41)"}
+  - {no: 44, id: "ly", code: "ly", name: "sylwitroficzne", computable: false, why: "forest use (item 41)"}
+  - {no: 45, id: "lz", code: "lz", name: "zalkalizowane", computable: false, why: "forest use (item 41)"}
+  - {no: 46, id: "dy", code: "dy", name: "dystroficzne", computable: false, why: "SIG trophic index (item 41)"}
+  - {no: 47, id: "ol", code: "ol", name: "oligotroficzne", computable: false, why: "SIG trophic index (item 41)"}
+  - {no: 48, id: "me", code: "me", name: "mezotroficzne", computable: false, why: "SIG trophic index (item 41)"}
+  - {no: 49, id: "eu", code: "eu", name: "eutroficzne", computable: false, why: "SIG trophic index (item 41)"}
+  - {no: 50, id: "om", code: "om", name: "ombrogeniczne", computable: true}
+  - {no: 51, id: "zrz", code: "zr", name: "soligeniczne (źródliskowe)", computable: false, why: "mire_water_supply does not tell springs from basin groundwater"}
+  - {no: 52, id: "fw", code: "fw", name: "fluwiogeniczne", computable: true}
+  - {no: 53, id: "ba", code: "ba", name: "basenowe", computable: false, why: "mire_water_supply does not tell basin groundwater from springs"}
+  - {no: 54, id: "so", code: "so", name: "stokowe", computable: false, why: "slope through-flow water is not recorded"}
+  - {no: 55, id: "pt", code: "pt", name: "płytkie", computable: true}
+  - {no: 56, id: "tw", code: "tw", name: "wysokotorfowiskowe", computable: true}
+  - {no: 57, id: "tp", code: "tp", name: "przejściowo-torfowiskowe", computable: true}
+  - {no: 58, id: "tn", code: "tn", name: "niskotorfowiskowe", computable: true}
+  - {no: 59, id: "tnm", code: "tnm", name: "niskotorfowiskowe mechowiskowe", computable: true}
+  - {no: 60, id: "tnt", code: "tnt", name: "niskotorfowiskowe turzycowiskowe", computable: true}
+  - {no: 61, id: "tns", code: "tns", name: "niskotorfowiskowe szuwarowe", computable: true}
+  - {no: 62, id: "tno", code: "tno", name: "niskotorfowiskowe olesowe", computable: true}

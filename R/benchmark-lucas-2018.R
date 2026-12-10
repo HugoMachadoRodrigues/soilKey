@@ -32,12 +32,14 @@
 #' (e.g. \code{"FL"} for Fluvisols). \code{\link{classify_wrb2022}}
 #' returns the English plural name (e.g. \code{"Fluvisols"}). This
 #' table maps between the two. Codes follow IUSS Working Group WRB
-#' (2022); the legacy \code{"AB"} (Albeluvisols, WRB 2006) is mapped
-#' to \code{NA} as it does not exist in WRB 2022.
+#' (2022); the legacy \code{"AB"} (Albeluvisols) has no 2022 name here.
+#' Since v0.9.501 \code{benchmark_lucas_2018()} reads AB, and any code the
+#' table lacks, through the WRB 1998 correspondence table (the ESDB names
+#' follow WRB 1998): AB is read as its default target, the Retisols.
 #'
 #' @keywords internal
 .WRB_LV1_NAME_BY_CODE <- c(
-  AB = NA_character_,    # Albeluvisols -- legacy WRB 2006, dropped in 2014/2022
+  AB = NA_character_,    # Albeluvisols -- legacy; read through the 1998 table (v0.9.501)
   AC = "Acrisols",
   AN = "Andosols",
   AR = "Arenosols",
@@ -645,6 +647,11 @@ benchmark_lucas_2018 <- function(pedons,
   if (!is.null(max_n) && length(pedons) > max_n) {
     pedons <- pedons[seq_len(as.integer(max_n))]
   }
+  # v0.9.500 (Hugo, 2026-12-09): profiles without horizons are skipped and
+  # counted in n_no_horizons (R/benchmark-no-horizons.R).
+  nh <- .benchmark_drop_no_horizons(pedons); pedons <- nh$pedons
+  if (isTRUE(verbose) && nh$n_no_horizons)
+    cli::cli_alert_info(.benchmark_no_horizons_note("lucas-2018", nh$n_no_horizons))
 
   # 1. Reference labels via lookup_esdb
   coords <- t(vapply(pedons, function(p) {
@@ -671,6 +678,9 @@ benchmark_lucas_2018 <- function(pedons,
   ref_names <- vapply(ref_codes, function(code) {
     if (is.na(code)) return(NA_character_)
     nm <- .WRB_LV1_NAME_BY_CODE[code]
+    # v0.9.501 (Hugo, 2026-12-09, corr follow-up 4): a legacy code (AB) is
+    # read as the default 2022 target of the WRB 1998 table, not dropped
+    if (is.null(nm) || is.na(nm)) nm <- .wrbc_default_target(code, "1998", what = "name")
     if (is.null(nm) || is.na(nm)) NA_character_ else as.character(nm)
   }, FUN.VALUE = character(1L))
 
@@ -842,6 +852,7 @@ benchmark_lucas_2018 <- function(pedons,
     per_rsg     = per_rsg,
     n_in_scope  = sum(in_scope),
     n_total     = nrow(comparison),
+    n_no_horizons = nh$n_no_horizons,
     n_errors    = length(errors),
     errors      = errors,
     config = list(

@@ -1,0 +1,10 @@
+# The type of the swelling soils (p. 59).
+types:
+  "W":
+    - code: "WW"
+      name: "Wertisole"
+      name_en: "Vertisols"
+      page: "p. 59"
+      tests:
+        default: true
+      notes: "All soils of the order."
