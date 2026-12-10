@@ -241,6 +241,15 @@ reference:
       - classify_sgp6
       - make_sgp6_example
 
+  - title: "Austrian soil classification, OeBS 2011 (experimental)"
+    desc: >
+      The orders, classes and soil types of the Austrian soil classification
+      (Oesterreichische Bodensystematik 2000, revised 2011), named in German
+      as printed. Reads the Austrian horizon notation where it is declared.
+    contents:
+      - classify_oebs2011
+      - make_oebs2011_example
+
   - title: "Chinese Soil Taxonomy 2001 (experimental)"
     desc: >
       The 14 orders and 39 suborders of the Chinese Soil Taxonomy (Cooperative
