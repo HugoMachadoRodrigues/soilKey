@@ -104,10 +104,14 @@ test_that("the textural B reads lab clay where no field texture is given", {
 
 test_that("the B2t chemistry decides among Kurosols, Sodosols and Chromosols", {
   skip_on_cran()
-  # low charge: Na and CEC too low to compute an ESP are read as not sodic
+  # low charge: Na and CEC too low to compute an ESP. v0.9.505 (Hugo,
+  # 2026-12-09, item 18): the sodic test is undecided (it was "not sodic");
+  # the order passes the Sodosols undecided and reaches the Chromosols
   p <- make_asc3_example("sodosols")
   p$horizons$cec_cmol[3:5] <- 2.5; p$horizons$na_cmol[3:5] <- 0.2
-  expect_identical(classify_asc3(p, on_missing = "silent")$rsg_or_order, "Chromosol")
+  r <- classify_asc3(p, on_missing = "silent")
+  expect_identical(r$rsg_or_order, "Chromosol")
+  expect_true("orders:SO" %in% r$provisional_because)
   # a strongly subplastic sodic B2t is not a Sodosol
   p <- make_asc3_example("sodosols")
   p$horizons$subplasticity[3:4] <- "strongly subplastic"

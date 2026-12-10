@@ -243,11 +243,19 @@
          ifelse(!is.na(h$ph_cacl2), h$ph_cacl2 < 4.6, NA))
 }
 
-# Exchangeable sodium percentage (glossary 'ESP'): Na over the CEC, the
-# effective CEC where pHw is 5.5 or less (or the CEC is missing); without Na
-# or a CEC, the ESP the laboratory reports (esp_pct). Where the
-# CEC and Na are both very low (CEC <= 3 and Na <= 0.3 cmol/kg) the glossary
-# advises against computing it; such a horizon is read as not sodic.
+# Exchangeable sodium percentage (glossary 'ESP', p. 129): Na over the CEC,
+# the effective CEC where pHw is 5.5 or less (or the CEC is missing); without
+# Na or a CEC, the ESP the laboratory reports (esp_pct). Where the CEC (the
+# effective CEC in an acid horizon) and Na are both very low (CEC <= 3 and
+# Na <= 0.3 cmol/kg) the glossary advises against computing it
+# (`low_charge`).
+# v0.9.505 (Hugo, 2026-12-09, item 18): the glossary (ESP, p. 129) says ESP
+# is 'probably not advisable to calculate' there and that it would be 'quite
+# misleading' as an indicator of sodicity; it gives no verdict, so such a
+# horizon has no ESP and its sodicity is undecided (up to 0.9.499 it was read
+# as not sodic). The denominator is the one the glossary names: the
+# effective CEC (method 15J1) in soils with pHw 'around 5.5 or less', read as
+# 5.5 or less.
 .asc_esp <- function(h) {
   acid <- !is.na(h$ph_h2o) & h$ph_h2o <= 5.5
   den <- ifelse(acid & !is.na(h$ecec_cmol), h$ecec_cmol,
@@ -260,9 +268,28 @@
   list(esp = esp, low_charge = low)
 }
 
+# Sodic (glossary 'Sodic', p. 142): an ESP of 6 or more. v0.9.505 (Hugo,
+# 2026-12-09, item 18): a horizon of very low charge, where the glossary
+# advises against computing an ESP (p. 129), is undecided (it was not sodic).
 .asc_sodic <- function(h) {
   e <- .asc_esp(h)
-  ifelse(e$low_charge, FALSE, ifelse(is.na(e$esp), NA, e$esp >= 6))
+  ifelse(e$low_charge, NA, ifelse(is.na(e$esp), NA, e$esp >= 6))
+}
+
+# v0.9.505 (Hugo, 2026-12-09, item 18): an undecided sodic test in a profile
+# with a horizon of very low charge says why: the note goes into the result
+# (and so into the trace), since the values are recorded and the missing list
+# alone cannot tell it.
+.ASC_LOW_CHARGE_NOTE <- paste(
+  "A horizon has a CEC (or effective CEC) of 3 cmol(+)/kg or less and Na of 0.3 or less:",
+  "the glossary (ESP, p. 129) advises against computing an ESP there, so its sodicity",
+  "is undecided (v0.9.505, item 18).")
+.asc_low_charge_flag <- function(res, h) {
+  if (is.na(res$passed) && any(.asc_esp(h)$low_charge)) {
+    res$notes <- if (is.null(res$notes) || all(is.na(res$notes))) .ASC_LOW_CHARGE_NOTE
+                 else paste(res$notes, .ASC_LOW_CHARGE_NOTE)
+  }
+  res
 }
 
 # Strongly subplastic (glossary): the field texture rises by more than two
@@ -496,10 +523,12 @@ kurosol_asc <- function(pedon) {
 
 #' @noRd
 sodosol_asc <- function(pedon) {
-  .asc_textural_gate(pedon, "sodosol_asc",
-                     function(x) list(sodic_not_strongly_subplastic =
-                                        .and3v(.asc_sodic(x$h), !.asc_strongly_subplastic(x$h))),
-                     "Key to orders, step 7; Sodosols")
+  r <- .asc_textural_gate(pedon, "sodosol_asc",
+                          function(x) list(sodic_not_strongly_subplastic =
+                                             .and3v(.asc_sodic(x$h), !.asc_strongly_subplastic(x$h))),
+                          "Key to orders, step 7; Sodosols")
+  # v0.9.505 (item 18): an undecided Sodosol of very low charge says why
+  .asc_low_charge_flag(r, .asc_horizons(pedon)$h)
 }
 
 #' @noRd
