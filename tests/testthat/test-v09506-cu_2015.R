@@ -42,21 +42,21 @@ test_that("cu2015 is registered with its rule files", {
 
 test_that("each example keys to its agrupamiento, type, subtype and genus", {
   want <- c(
-    tecnosol = "TEU háplico, carbonatado",
-    antrosol = "Antorg húmico, sin carbonatos y éutrico",
-    histosol = "Histosol Sáprico hídrico, sin carbonatos",
-    halomorfico = "SCHK subacuático, carbonatado",
-    gleysol = "Gleysol Húmico eslítico, sin carbonatos",
-    vertisol = "VP cálcico, medianamente lavado",
-    fluvisol = "FL mullido, carbonatado y éutrico",
-    alitico = "ABAR húmico desaturado",
-    ferritico = "FRO húmico desaturado",
-    ferralitico = "FRR húmico, éutrico",
-    ferralico = "FRCR agrogénico, éutrico",
-    fersialitico = "FrsR háplico, sin carbonatos y éutrico",
+    tecnosol = "TEU h\u00e1plico, carbonatado",
+    antrosol = "Antorg h\u00famico, sin carbonatos y \u00e9utrico",
+    histosol = "Histosol S\u00e1prico h\u00eddrico, sin carbonatos",
+    halomorfico = "SCHK subacu\u00e1tico, carbonatado",
+    gleysol = "Gleysol H\u00famico esl\u00edtico, sin carbonatos",
+    vertisol = "VP c\u00e1lcico, medianamente lavado",
+    fluvisol = "FL mullido, carbonatado y \u00e9utrico",
+    alitico = "ABAR h\u00famico desaturado",
+    ferritico = "FRO h\u00famico desaturado",
+    ferralitico = "FRR h\u00famico, \u00e9utrico",
+    ferralico = "FRCR agrog\u00e9nico, \u00e9utrico",
+    fersialitico = "FrsR h\u00e1plico, sin carbonatos y \u00e9utrico",
     pardo = "P mullido, sin carbonatos",
-    humico_sialitico = "RN mullido y húmico, carbonatado",
-    poco_evolucionado = "AR háplico, sin carbonatos y éutrico")
+    humico_sialitico = "RN mullido y h\u00famico, carbonatado",
+    poco_evolucionado = "AR h\u00e1plico, sin carbonatos y \u00e9utrico")
   grp <- c(tecnosol = "15", antrosol = "14", histosol = "12", halomorfico = "10", gleysol = "9",
            vertisol = "8", fluvisol = "11", alitico = "1", ferritico = "2", ferralitico = "3",
            ferralico = "4", fersialitico = "5", pardo = "6", humico_sialitico = "7", poco_evolucionado = "13")
@@ -202,7 +202,7 @@ test_that("humus of the A: 4 % OM over 20 cm, 6 % for hiperhumico (item 14)", {
   expect_true(isTRUE(hu(3.5)$h1)); expect_false(isTRUE(hu(3.48)$h1))
   expect_true(isTRUE(hu(2.4, bs = 40)$hd)); expect_false(isTRUE(hu(2.4, bs = 40)$h))
   # hiperhumico wins over humico (item 5)
-  expect_identical(.cu_cls(.cu_set(f, oc_pct = c(4, 3.8, 0.7, 0.4, 0.2)))$name, "FRR hiperhúmico, éutrico")
+  expect_identical(.cu_cls(.cu_set(f, oc_pct = c(4, 3.8, 0.7, 0.4, 0.2)))$name, "FRR hiperh\u00famico, \u00e9utrico")
 })
 
 test_that("the diagnostic-profile cases of the book: FRRL humico, FRRL and FRR agrogenico", {
@@ -210,21 +210,21 @@ test_that("the diagnostic-profile cases of the book: FRRL humico, FRRL and FRR a
                site = list(groundwater_depth_cm = 400))
   r <- .cu_cls(f)
   expect_identical(.cu_lv(r, "types"), "FRRL")
-  expect_identical(r$name, "FRRL húmico, éutrico")
+  expect_identical(r$name, "FRRL h\u00famico, \u00e9utrico")
   expect_match(r$trace$perfil_diagnostico, "^Ah-AB-B1tfral-B2tfral-C$")
   ag <- .cu_set(f, designation = c("Ap", "AB", "B1", "B2", "C"), oc_pct = c(1.2, 0.9, 0.7, 0.4, 0.2),
                 structure_type = c("subangular blocky", "subangular blocky", "subangular blocky", "subangular blocky", "massive"),
                 structure_size = c("coarse", NA, NA, NA, NA))
   r <- .cu_cls(ag)
-  expect_identical(r$name, "FRRL agrogénico, éutrico")
+  expect_identical(r$name, "FRRL agrog\u00e9nico, \u00e9utrico")
   expect_match(r$trace$perfil_diagnostico, "^Aag-")
   # agrogenico wins over humico (item 5)
-  expect_identical(.cu_cls(.cu_set(ag, oc_pct = c(2.6, 1.4, 0.7, 0.4, 0.2)))$name, "FRRL agrogénico, éutrico")
+  expect_identical(.cu_cls(.cu_set(ag, oc_pct = c(2.6, 1.4, 0.7, 0.4, 0.2)))$name, "FRRL agrog\u00e9nico, \u00e9utrico")
   frr <- .cu_set(make_cu2015_example("ferralitico"), designation = c("Ap", "AB", "B1", "B2", "C"),
                  oc_pct = c(1.2, 0.9, 0.7, 0.4, 0.2), structure_size = c("very coarse", NA, NA, NA, NA),
                  structure_type = c("angular blocky", "subangular blocky", "subangular blocky", "subangular blocky", "massive"))
   r <- .cu_cls(frr)
-  expect_identical(r$name, "FRR agrogénico, éutrico")
+  expect_identical(r$name, "FRR agrog\u00e9nico, \u00e9utrico")
   expect_identical(r$trace$perfil_diagnostico, "Aag-AB-B1fral-B2fral-C")
   # agrogenico resting on soilKey's 20 mm threshold (item 34): grade C
   r <- .cu_cls(.cu_set(frr, structure_size = NA_character_, ped_size_max_mm = c(25, NA, NA, NA, NA)))
@@ -244,17 +244,17 @@ test_that("the subtype list is closed (item 3) and haplico only where listed", {
   f <- make_cu2015_example("ferralitico")
   # humico and nodular: FRR has no 'humico y nodular ferruginoso'
   r <- .cu_cls(.cu_set(f, ferric_nodules_pct = c(0, 0, 20, 0, 0)))
-  expect_identical(r$name, "Ferralítico Rojo")
+  expect_identical(r$name, "Ferral\u00edtico Rojo")
   expect_true(any(grepl("not a combination listed", r$warnings)))
   # nodules 10 % and 50 % count, 9 % and 51 % do not (item 21)
   x <- soilKey:::.cu_x(.cu_set(f, ferric_nodules_pct = c(9, 10, 50, 51, 0)))
   expect_equal(soilKey:::.cu_nodular_rows(x), c(FALSE, TRUE, TRUE, FALSE, FALSE))
   # haplico: nothing passes
   r <- .cu_cls(.cu_set(f, oc_pct = c(1.2, 0.9, 0.7, 0.4, 0.2)))
-  expect_identical(r$name, "FRR háplico, éutrico")
+  expect_identical(r$name, "FRR h\u00e1plico, \u00e9utrico")
   # compactado measured: FRR humico y compactado
   r <- .cu_cls(.cu_set(f, penetration_resistance_kpa = c(400, 500, 1600, 900, 900)))
-  expect_identical(r$name, "FRR húmico y compactado, éutrico")
+  expect_identical(r$name, "FRR h\u00famico y compactado, \u00e9utrico")
   # compactado not measured: undecided, and it matters
   r <- .cu_cls(.cu_set(f, penetration_resistance_kpa = NA_real_))
   expect_true(is.na(.cu_lv(r, "subtypes")))
@@ -263,8 +263,8 @@ test_that("the subtype list is closed (item 3) and haplico only where listed", {
 test_that("genus: carbonate leaching and eutric or dystric at 50 % (items 18, 22, 31)", {
   x <- function(p) soilKey:::.cu_x(p)
   f <- make_cu2015_example("fersialitico")
-  expect_identical(soilKey:::.cu_saturation_genus(x(.cu_set(f, bs_pct = c(90, 50, 85, NA)))), "éutrico")
-  expect_identical(soilKey:::.cu_saturation_genus(x(.cu_set(f, bs_pct = c(90, 49.9, 85, NA)))), "dístrico")
+  expect_identical(soilKey:::.cu_saturation_genus(x(.cu_set(f, bs_pct = c(90, 50, 85, NA)))), "\u00e9utrico")
+  expect_identical(soilKey:::.cu_saturation_genus(x(.cu_set(f, bs_pct = c(90, 49.9, 85, NA)))), "d\u00edstrico")
   expect_identical(soilKey:::.cu_carbonate_genus(x(.cu_set(f, caco3_pct = c(2, 0, 0, NA)))), "carbonatado")
   expect_identical(soilKey:::.cu_carbonate_genus(x(.cu_set(f, caco3_pct = c(1, 3, 0, NA)))), "medianamente lavado")
   expect_identical(soilKey:::.cu_carbonate_genus(x(.cu_set(f, caco3_pct = c(0, 0, 5, NA)))), "lavado")
