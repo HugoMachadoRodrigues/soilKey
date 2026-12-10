@@ -246,14 +246,16 @@
 # Exchangeable sodium percentage (glossary 'ESP', p. 129): Na over the CEC,
 # the effective CEC where pHw is 5.5 or less (or the CEC is missing); without
 # Na or a CEC, the ESP the laboratory reports (esp_pct). Where the CEC (the
-# effective CEC in an acid horizon) and Na are both very low (CEC <= 3 and
-# Na <= 0.3 cmol/kg) the glossary advises against computing it
-# (`low_charge`).
+# effective CEC in an acid horizon) is 3 cmol(+)/kg or less and/or Na is 0.3
+# or less the glossary advises against computing it (`low_charge`).
 # v0.9.505 (Hugo, 2026-12-09, item 18): the glossary (ESP, p. 129) says ESP
 # is 'probably not advisable to calculate' there and that it would be 'quite
 # misleading' as an indicator of sodicity; it gives no verdict, so such a
 # horizon has no ESP and its sodicity is undecided (up to 0.9.499 it was read
-# as not sodic). The denominator is the one the glossary names: the
+# as not sodic). The printed text says 'the CEC or ECEC is 3 cmol(+) kg-1 or
+# less and/or exchangeable sodium is 0.3 cmol(+) kg-1 or less': either limit
+# alone is enough (Hugo, 2026-12-09, following the printed text; up to
+# 0.9.499 soilKey needed both). The denominator is the one the glossary names: the
 # effective CEC (method 15J1) in soils with pHw 'around 5.5 or less', read as
 # 5.5 or less.
 .asc_esp <- function(h) {
@@ -264,7 +266,7 @@
   # an ESP the laboratory reports stands in where Na or the CEC is missing
   lab_esp <- h$esp_pct %||% rep(NA_real_, nrow(h))
   esp <- ifelse(is.na(esp), lab_esp, esp)
-  low <- !is.na(den) & den <= 3 & !is.na(h$na_cmol) & h$na_cmol <= 0.3
+  low <- (!is.na(den) & den <= 3) | (!is.na(h$na_cmol) & h$na_cmol <= 0.3)
   list(esp = esp, low_charge = low)
 }
 
@@ -281,7 +283,7 @@
 # (and so into the trace), since the values are recorded and the missing list
 # alone cannot tell it.
 .ASC_LOW_CHARGE_NOTE <- paste(
-  "A horizon has a CEC (or effective CEC) of 3 cmol(+)/kg or less and Na of 0.3 or less:",
+  "A horizon has a CEC (or effective CEC) of 3 cmol(+)/kg or less and/or Na of 0.3 or less:",
   "the glossary (ESP, p. 129) advises against computing an ESP there, so its sodicity",
   "is undecided (v0.9.505, item 18).")
 .asc_low_charge_flag <- function(res, h) {

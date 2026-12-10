@@ -315,7 +315,8 @@ base_status_asc <- function(pedon, class = c("dystrophic", "mesotrophic", "eutro
   # code ZZ, 'no appropriate class available' ('Operation and nomenclature',
   # step 5 and the codes, pp. 8-9; Appendix 1, p. 155), so the name stops
   # above and the stop is recorded (item 8).
-  # This withdraws the thickness-weighted mean of 0.9.499 (item 14): the
+  # This withdraws the thickness-weighted mean of 0.9.499 (item 14; Hugo,
+  # 2026-12-09: item 16 prevails over item 14): the
   # glossary's 'Weighted average' is a term of its own, used only where the
   # text prints it.
   maj <- .asc_b_major(pedon, x, ok, window)

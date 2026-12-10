@@ -1,6 +1,6 @@
 # v0.9.505 (Hugo, 2026-12-09): the ASC decisions of group 3 of that day
 # (DECISOES.md, "Grupo 3: decidido por Hugo em 2026-12-09").
-#   18 ESP of very low charge (CEC or effective CEC <= 3 and Na <= 0.3): no
+#   18 ESP of very low charge (CEC or effective CEC <= 3 and/or Na <= 0.3): no
 #      ESP, the sodic test undecided (it was "not sodic"); the effective CEC
 #      is the denominator where pHw <= 5.5 (glossary 'ESP', p. 129).
 #   16 a B2t (or B2) with no base-status class over its major part: no class,
@@ -25,14 +25,17 @@
 
 test_that("item 18: very low charge leaves the sodic test undecided, with a note", {
   skip_on_cran()
-  h <- data.frame(ph_h2o = c(6, 6, 5, 6), na_cmol = c(0.2, 0.4, 0.2, 0.2),
-                  cec_cmol = c(2.5, 2.5, 10, 10), ecec_cmol = c(NA, NA, 2.5, NA))
+  h <- data.frame(ph_h2o = c(6, 6, 5, 6, 6, 6), na_cmol = c(0.2, 0.4, 0.2, 0.2, 0.8, 0.5),
+                  cec_cmol = c(2.5, 2.5, 10, 10, 10, 20), ecec_cmol = c(NA, NA, 2.5, NA, NA, NA))
   e <- .asc_esp(h)
-  expect_identical(e$low_charge, c(TRUE, FALSE, TRUE, FALSE))
-  # row 1: CEC 2.5 and Na 0.2, undecided (0.9.499: not sodic); row 2: Na
-  # above 0.3, ESP 16 computed, sodic; row 3: pHw 5, the effective CEC is
-  # the denominator and it is low; row 4: ESP 2, not sodic
-  expect_identical(.asc_sodic(h), c(NA, TRUE, NA, FALSE))
+  # the printed text: CEC (or effective CEC) <= 3 and/or Na <= 0.3 (Hugo,
+  # 2026-12-09): either limit alone sets the horizon apart. Row 2: CEC 2.5;
+  # row 3: pHw 5, the effective CEC 2.5 is the denominator; row 4: Na 0.2
+  # with CEC 10 (0.9.499 needed both limits)
+  expect_identical(e$low_charge, c(TRUE, TRUE, TRUE, TRUE, FALSE, FALSE))
+  # rows 1-4 undecided (0.9.499: rows 1 and 3 not sodic, row 2 sodic, row 4
+  # not sodic); row 5 ESP 8 sodic; row 6 ESP 2.5 not sodic
+  expect_identical(.asc_sodic(h), c(NA, NA, NA, NA, TRUE, FALSE))
   # the Sodosol example with a B2t of very low charge: the order is undecided
   # between Sodosol and Chromosol, and the trace says why
   p <- .k505("sodosols", cec_cmol = c(8, 5, 2.5, 2.5, 2.5), na_cmol = c(0.1, 0.1, 0.2, 0.2, 0.2))
@@ -74,6 +77,7 @@ test_that("item 18: the reading is recorded", {
   expect_match(e$reading, "0.9.505", fixed = TRUE)
   expect_match(e$reading, "undecided", fixed = TRUE)
   expect_match(e$reading, "p. 129", fixed = TRUE)
+  expect_match(e$reading, "and/or", fixed = TRUE)
 })
 
 # ---- item 16 and audit B5 ------------------------------------------------------
