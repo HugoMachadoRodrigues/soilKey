@@ -672,6 +672,12 @@ qual_luvic <- function(pedon) .qual_argic_family(pedon, "Luvic", cec = "high", a
     return(DiagnosticResult$new(name = name, passed = NA, layers = integer(0),
       evidence = list(reason = "no layers in depth window"),
       missing = "top_cm", reference = paste0("WRB (2022) Ch 5, ", name)))
+  # v0.9.499 (Hugo, 2026-12-09, A6, kept): Dystric asks "half or more" and
+  # Eutric "the major part" (more than half) on purpose: WRB 2022 Ch 2.3.1,
+  # rule 3 (p. 28) sets the two expressions side by side and names only
+  # Dystric and Eutric as using them. An exact half-half split is Dystric and
+  # not Eutric, so the two stay complementary when every layer is known. Do
+  # not make the two limits symmetric.
   if (side == "dystric") {
     passed <- if (f$dystric >= 0.5) TRUE
               else if (f$dystric + f$na < 0.5) FALSE else NA

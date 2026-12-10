@@ -1,3 +1,285 @@
+# soilKey 0.9.499
+
+Hugo's decisions of 2026-12-09 on the open items of the 0.9.495 audits
+(items 1 to 14 of `DECISOES.md`): the WRB 2022 argic, natric and ferralic
+horizons read as the text writes them, the SiBCS latossolic B and the FAO
+1974 oxic B, the Japanese andic layers, the ASC missing lists and base-status
+split, a recorded stop in every hierarchical key, one combinator per rule
+block, and the provenance label of spectral predictions.
+
+## WRB 2022
+
+* **The WRB argic horizon reads criteria 1 and 4 as the text writes them**
+  (Hugo, 2026-12-09, item 1; WRB 2022 Ch 3.1.3, pp. 35-36). Criterion 1 asks
+  a texture class of loamy sand or finer (Table 8.39, p. 182), not sandy loam
+  or finer (new `test_texture_loamy_sand_or_finer()`; the cambic and ferralic
+  horizons, the USDA argillic and the SiBCS B textural keep the sandy loam).
+  Criterion 4 is the thickness of the horizon (Ch 2.1, rule 7, p. 23): a run
+  of adjoining layers that meet every other criterion, at least 7.5 cm if it
+  is sandy loam or finer, 15 cm otherwise (4.b, new), and one tenth or more
+  of the overlying mineral material (new). An undescribed depth between two
+  layers breaks the run. Until now each layer needed 7.5 cm on its own.
+  Lamellae are not read. On ISIS: ZW012 gains a deep argic horizon (no name
+  change); SY002 Luvisol to Calcisol (now as ISRIC), LK004 Luvisol to
+  Lixisol, IE002 Luvisol to Retisol; KE064 (Solonetz) loses Retic and
+  Hypernatric.
+* **The argic horizon is not part of a natric horizon** (item 2; criterion
+  3.a, p. 36). `argic()` takes out the layers of a natric horizon that
+  passes; an undecided natric horizon leaves the argic layers as they are.
+  It was enforced only by the key order. `natric_horizon()` and the
+  stand-ins of KA5, RP, KiDPR, ZA and CST read the core test (new internal
+  `.argic_core()`), which keeps the natric layers as evidence of illuvial
+  clay. On ISIS no name changes; the argic horizon of the Solonetzes is now
+  absent or smaller.
+* **The WRB ferralic horizon tests its other criteria** (items 3 and 11; Ch
+  3.1.10, p. 44): at least 8 % clay (criterion 1; not recorded: undecided,
+  unless a clay-rich field texture class), less than 80 % coarse fragments
+  (criterion 2; not recorded: absent), less than 10 % weatherable minerals
+  (criterion 4) and no andic or vitric properties (criterion 5; a layer shown
+  to have them is excluded, an undecided one is not). Weatherable minerals
+  not recorded are read as met, as the USDA oxic horizon reads them (L21),
+  and the notes of `ferralic()` say so; a recorded value is tested. This is
+  the first entry of the new `inst/rules/wrb2022/readings.yaml`. The
+  documentation of `ferralic()` no longer lists water-dispersible clay and
+  rock structure as deferred criteria: neither is a criterion of the WRB 2022
+  ferralic horizon (water-dispersible clay is read in the Ferralsols key, Ch
+  4, p. 110). On ISIS: PE020 Ferralsol to Regosol (sandy loam with 4 % clay;
+  ISRIC 2006 Arenosol, not scored); BR029 stays a Ferralsol, Epic to Endic.
+* **`is_loamy_sand_or_finer()` uses the limit of Table 8.39** (item 3,
+  p. 182): silt + 1.5 clay >= 15 (it was silt + 2 clay >= 15), with 10 % clay
+  or 15 % silt enough alone and a missing silt read as 100 - sand - clay.
+* **`harmonize_to_gsm()`: "not recorded" competes as a value in the text
+  columns of a slice** (item 13, option G-a). The leading value is taken only
+  when its overlap exceeds that of the horizons that record nothing; the
+  depth below the deepest horizon is not counted, as for the numeric columns.
+  A field observation not recorded (clay films) is then absent in the slice,
+  a colour or structure undecided. In the book's profile the 100-200 cm
+  slice no longer carries clay films "common" from 5 cm of Bt2; its name is
+  unchanged. Ties between two values now go to the uppermost horizon, as the
+  documentation said (item 3); they went to the alphabetically first value.
+* Dystric (half or more) and Eutric (the major part) keep their asymmetric
+  limits; a comment now cites WRB 2022 Ch 2.3.1, rule 3 (p. 28) (A6, kept).
+* **Effect** (ISIS, 974 profiles, 943 classified, 481 with an ISRIC 2022
+  name): RSG agreement 271/481 -> 272/481; 6 names change, 4 RSGs (SY002,
+  LK004, IE002, PE020), no evidence grade changes. argic: FALSE -> TRUE in 1,
+  TRUE -> FALSE in 12, other layers in 27; ferralic: TRUE -> FALSE in 1,
+  undecided -> FALSE in 3, other layers in 5; natric: undecided -> TRUE in 1.
+  On the fixed depth slices: 6,235 of 75,599 text values become NA (244 of
+  1,294 clay-film values) and 490 others change by the tie rule, in 827
+  profiles; 67 names and 23 RSGs change on the slices (all changes of this
+  release together); agreement on the slices 180/481 -> 180/481.
+
+## SiBCS, FAO 1974 and Japan
+
+* FAO 1974 oxic B (74 p. 27, "mostly gradual or diffuse boundaries between
+  its subhorizons"): with no internal boundary recorded, a run of two or more
+  layers is now undecided (missing `boundary_distinctness`, flag
+  `oxic_internal_boundaries_not_recorded`); a single layer has no internal
+  boundary and still passes alone. Until 0.9.498 such a run passed, flagged.
+  In line with the rule that a boundary not recorded is undecided (FAO audit
+  R11 a). The reading "Oxic B of 1974" is updated in
+  `inst/rules/fao1974/readings.yaml` and `data-raw/fao_readings.yaml`. The
+  canonical Ferralsol keeps its name and grade, but its oxic B of 1974 is
+  now the BA alone (35-65 cm) instead of BA, Bw1 and Bw2 (Hugo, 2026-12-09,
+  item 4).
+* Japan, SCSJ 2017 and CSCJ 2011: `andosols_scsj()` (and `andosols_cscj()`)
+  report as `$layers` only the layers the test counted, those with the
+  kuroboku or immature kuroboku feature inside 0-50 cm, or the run under a
+  fill (II C, pp. 2-3); until 0.9.498 every layer with either feature at
+  any depth. `humic_surface_scsj()` now reports the layers that add to the
+  humic surface horizon and their thickness (`evidence$thickness_cm`;
+  IV.1, pp. 23-24); until 0.9.498 it reported none. No test reads these
+  layers: no name or grade changes (Hugo, 2026-12-09, item 5).
+* SiBCS B latossolico (Cap 2, p. 59): items (a), (c) and (f) are now tested
+  (Hugo, 2026-12-09, items 6, 11 and 12). (a) A layer whose recorded
+  structure item (a) rules out (angular blocks, prismatic, columnar, platy,
+  wedge-shaped, single grain; subangular blocks of strong grade; granular
+  medium or larger) is no B latossolico; a range is read by its lower end;
+  a structure not recorded, massive or "que se desfaz" is read as met and
+  the result's notes name the layers. (c) `rock_structure_pct` (else
+  `saprolite_pct`) of 5 % or more excludes the layer; not recorded, absent
+  (a field observation). (f) `weatherable_minerals_pct` of 4 % or more, or
+  `muscovite_pct` of 6 % or more, excludes the layer; not recorded, read as
+  met, as USDA reading L21, and the notes say so. The per-layer readings are
+  in `evidence$item_a_structure`, `item_c_rock_structure` and
+  `item_f_weatherable_minerals`. The readings are recorded in the new
+  `inst/rules/sibcs5/readings.yaml`.
+* SiBCS B textural, item (d) (Cap 2, p. 55): lamellae that together make 15
+  cm or more (`lamellae_cumulative_cm` of the layers below the A, a field
+  observation) are a B textural (`evidence$item_d_lamellae`); fewer than 15
+  cm stay the caracter of the Neossolos Quartzarenicos argissolicos. Until
+  0.9.498 lamellae were not tested (Hugo, 2026-12-09, item 6).
+* BDsolos loader: a first structure "Macica (porosa) que se desfaz" keeps
+  the structure it breaks into, the next occurrence recorded ("Macica porosa
+  que se desfaz em Granular", with that occurrence's grade and size where
+  recorded); until 0.9.498 it was lost unless it was blocky in a B horizon
+  (Hugo, 2026-12-09, item 12).
+* SCSJ 2017 and CSCJ 2011, kuroboku feature, immature kuroboku feature and
+  Andic subgroups (IV.2, pp. 25, 27; III F, I): the substitutes of the
+  phosphate absorption coefficient fail together only when both are
+  measured (P retention, and Alo + 1/2 Feo where the edition reads it); one
+  that fails with the other not measured goes on to the field active-Al
+  test, else stays undecided. Until 0.9.498 one failing substitute decided.
+  Reading "Kuroboku feature" updated in `inst/rules/scsj2017/readings.yaml`
+  (Hugo, 2026-12-09, item 10).
+* USDA Mollisols, reading L19: the code documentation now says that the
+  deepest sampled horizon stands in also for horizons described but not
+  sampled inside the zone (text only; Hugo, 2026-12-09, item B1).
+* Effect (measured, totals only): BDsolos, 4,744 complete profiles, order
+  agreement with the label 2,946 -> 2,932 of 4,674; B latossolico TRUE ->
+  FALSE in 48 profiles and undecided -> FALSE in 11; 24 orders change (22
+  Latossolos to no order, 2 no order to Neossolos; of the 23 labelled, 8
+  agreed before, 0 after); the loader change alone changes 0 orders and 1
+  name (a Neossolo Quartzarenico Ortico tipico becomes latossolico). ISIS
+  974 profiles: 0 USDA and 0 FAO 1974 names or grades change. 44 canonical
+  fixtures (USDA, FAO 1974, SiBCS): 0 names or grades change. Japanese
+  examples and the 4 ISIS Japanese profiles (28 classifications): 0 names
+  change, 1 grade (ISIS JP004, SCSJ, Haplic Brown Fluvic soils, A -> C: its
+  Alo + 1/2 Feo is measured and low, its P retention is not, so the Andosol
+  gate is now undecided).
+
+## ASC and hierarchical engine (items 7, 8, 10, 14)
+
+* **Hierarchical keys: a level that stops is recorded (item 8).** In
+  `classify_hierarchical()`, a level below the top where no class passes and
+  none is left undecided (the name stops at the level above) is now listed in
+  `$provisional_because` as `"<level>:none"` and gets an entry in
+  `$ambiguities` (code `"none"`, reason "No class of the <level> list under
+  <code> passed and none was left undecided: the name stops at <name>."); the
+  same for a `<level>_from` walk that finds no list. The evidence grade is not
+  changed. Up to 0.9.498 only a warning said so, and the result looked
+  complete. This reaches every system keyed by the engine (ASC, CSSC, NZSC,
+  SCSJ, CSCJ, HSCS, CST, KA5, CPCS, KIDPR, RP, ZA, FAO 1974 and 1988). The
+  CSSC and FAO wrappers keep the entry when they rebuild `$ambiguities`; the
+  CPCS "sous-groupe non defini" note, the KIDPR "not provided by the Field
+  Guide" note, the ZA family candidates, the FAO phases and the KA5 overlay
+  flag do not read `"<level>:none"` as an undecided class; the national report
+  shows the stop as such. `ClassificationResult` documents the new entry.
+* **A stop is a final name (item 8, Hugo via the coordinator, 2026-12-09).**
+  A level that stops with nothing undecided gives a decided name. The
+  benchmarks (`benchmark_natsoil()`, `benchmark_sali()`, `benchmark_nsd()`,
+  `benchmark_npdb()`), the CST alternatives, the CSCJ phases, the KIDPR
+  chemozem's original soil, the HSCS buried-soil note, the KA5 overlay check
+  and the print method read only the undecided entries of
+  `$provisional_because` (internal `.hier_undecided()`); the print method
+  shows a stop as "Stops: no class passed at <level>". KA5's own
+  `"classes:none"` (no class formula of Tab. 51 fits, p. 288) stays
+  provisional, as decided on 2026-12-08.
+* **ASC: base status split between classes (item 14).** When the base status
+  of the B2t (or B2) spreads over two or three classes and none covers its
+  major part, Dystrophic, Mesotrophic or Eutrophic is the class of the
+  thickness-weighted base status of the window, as Hugo decided for the ESP
+  classes of the Sodosols on 2026-12-08 (audit B5): every horizon of the
+  window needs a base status, the lower and upper bounds are weighted
+  separately, and a class holds only when both fall in it (otherwise
+  undecided). The window is unchanged (whole B2t or B2; item 15, the upper
+  0.2 m, is open). Glossary "Base status"; great groups of the Kurosols to
+  Kandosols, subgroups of the Sodosols and Hydrosols. Recorded in
+  `inst/rules/asc3/readings.yaml`. Up to 0.9.498 such a soil fitted none of
+  the three classes and nothing was undecided.
+* **ASC: missing lists name only what is missing (item 7).** `vertic_b_asc()`
+  builds its list from the rows that leave the test open (clay and field
+  texture where clayeyness is unknown, slickensides where neither
+  slickensides nor lenticular peds are recorded, structure type where it is
+  empty there, depths, designation for rows of unknown role);
+  `base_status_asc()` names the cations and clay of the window's undecided
+  horizons, the depths and designations where the window is open, and, for
+  Eutrophic, the carbonate record and pH of the B horizons that leave the
+  calcareous test open (up to 0.9.498 it always named the four cations and
+  clay, never the carbonate record). For the other ASC tests, which return
+  fixed lists, the engine drops the attributes the profile records on every
+  horizon or on the site (registry field `missing_filter: recorded` in
+  `inst/rules/asc3/system.yaml`; `designation` is kept); an undecided test
+  whose list this empties says "the recorded values do not decide it". No
+  verdict changes.
+* **Rule engine: one combinator per block (item 10, sheet C7).**
+  `evaluate_rsg_tests()` stops with an error for a tests block that names two
+  or more of `all_of`, `any_of`, `none_of`, `default`, `not_implemented_v01`,
+  and `run_single_test()` for a list entry that names two tests (up to 0.9.498
+  the first was read and the rest silently ignored). `.validate_rules()` now
+  also reports the two-test entries. No rule file has either (0 of 499 files).
+* **Effect (installed 0.9.498 -> pend/asc; NatSoil 9,703 and SALI 5,716
+  pedons).** Names: NatSoil 5 change (all gain a great group: 4 Mesotrophic,
+  1 Eutrophic; one comparable with the surveyor, who has another class),
+  SALI 1 (Mesotrophic Red Ferrosol, as the surveyor); 1 NatSoil and 1 SALI
+  pedon become undecided between Mesotrophic and Eutrophic; no grade changes.
+  Stops recorded: NatSoil 66 results (great groups 61, suborders 4,
+  subgroups 1; 38 grade A), SALI 68 (great groups 67, subgroups 1; 43 grade
+  A). Book tables: with stops counted as decided, every decided count and
+  decided agreement of NatSoil and SALI is that of 0.9.498 (great groups
+  NatSoil 419 decided, 77.3 %; SALI 355, 73.0 %); the one change is SALI
+  subgroups compared 481 -> 482 (agreement 41.2 -> 41.1 %). NSD (1,139
+  profiles) and NPDB (7,294) benchmarks: every compared, decided and agreement
+  figure at every level is that of 0.9.498 (no NSD result records a stop; no
+  NPDB prediction or provisional flag changes). Ambiguity entries naming an attribute recorded on every horizon
+  or the site: NatSoil 28,729 in 7,552 pedons -> 0; SALI 13,226 in 4,422 ->
+  0; entries shortened NatSoil 29,394 in 7,775 pedons (Vertic-type 970, base
+  status 1,006), SALI 13,710 in 4,599 (1,040 and 486); entries now "the
+  recorded values do not decide it" NatSoil 496 (233 pedons), SALI 222 (124).
+  `$missing_data` entries NatSoil 148,322 -> 125,032, SALI 88,460 -> 74,932
+  (277 and 252 pedons gain an entry, mostly the carbonate record and pH that
+  leave Eutrophic open). The Vertic list is "slickensides" alone in 509 of
+  the NatSoil and 544 of the SALI Vertic entries.
+
+## Spectra: provenance label and prediction interval (item 9)
+
+* `fill_from_spectra()` (and so `predict_from_spectra()`) now writes in the
+  provenance note of each predicted value the library or models that produced
+  it, `"<source>/<method>; PI95=[low, high]"`, instead of
+  `"OSSL/<method>/<region>"` for every real prediction. The source comes from
+  the library's `metadata`: `download_ossl_subset()` records
+  `source = "OSSL v1.2"` (a subset cached by an earlier version is recognised
+  by its OSSL version), `read_spectral_library()` records its new argument
+  `source_label` (default `"user library"`; e.g. `"OSSL ICRAF-ISRIC"` for OSSL
+  files read with it), and the bundled `ossl_demo_sa` now says
+  `"soilKey synthetic demo ossl_demo_sa"`. The library's region is added only
+  when the library records one; the `region` argument of
+  `fill_from_spectra()`, which the real backends never used, is no longer
+  written for them. The synthetic placeholder keeps
+  `"SYNTHETIC/<method>/<region>"`.
+* `train_pls_from_ossl()` records the training library in each model
+  (`library_source`) and as an attribute of the list, and the pretrained path
+  writes it in the note; models with no such record (trained elsewhere or
+  before this version) are written `"user-supplied models"`.
+* Documented that the prediction interval of a `train_pls_from_ossl()` model
+  is a normal interval of fixed width, the prediction plus or minus 1.96
+  RMSE_CV, the same for every horizon and narrowed only by the clipping to
+  physical limits; that `pi_to_confidence()` makes it a confidence relative to
+  the value (low values get lower confidence for the same error); and that
+  `validation = "none"` gives no interval and a confidence of 0.5
+  (`?predict.soilKey_pls_model`, `?predict_from_spectra`,
+  `?fill_from_spectra`, `?pi_to_confidence`, `?train_pls_from_ossl`). The
+  help of `predict.soilKey_pls_model` gives the coverage measured in the
+  book's Spectra chapter (near 95 % overall, 80 to 93 % in the highest
+  quarter of values). A `%` that cut that help page short is escaped.
+
+## RP 2008: an Ae with no clay in the contrast index (item 10)
+
+* RP 2008, luvisols (pp. 225-227, 401): the index divides the most clayey BT
+  by the poorest E or Ae; an Ae whose clay is not recorded was dropped from
+  that minimum silently. It could be the poorest and raise the index (a
+  neoluvisol turned typique, a flat contrast turned neoluvisol), so the
+  contrast is now undecided unless no lower Ae clay could change the band
+  (as for a BT with no clay since 0.9.495). The reading is recorded in
+  `inst/rules/rp2008/readings.yaml`, "Luvisols: the texture contrast".
+
+## CSSC readings (C2, C3, text only)
+
+* `inst/rules/cssc3/readings.yaml`, "Chernozemic subgroups": Ch 5 (p. 64, and
+  pp. 66, 68, 70) writes the B of the Rego subgroups as "(Bm)", but its
+  Orthic subgroups take a Bm, Btj or Bt (p. 63); the "(Bm)" is the typical B
+  and any B counts, as in the key (Ch 3, p. 45; D9). No code change.
+* Same file, "Chernozemic A colour contrast with the parent material":
+  criterion 3 (p. 16) is said to be read on the moist value. No code change.
+
+* Effect: names and grades, 0 -> 0 changes. RP 2008 on the 110 package
+  examples and the 974 ISIS profiles: 0 names or grades change. Spectra: notes only;
+  on the book's KE031 fold the 4 clay notes change from
+  `"OSSL/pretrained/global; PI95=..."` to `"user library/pretrained; PI95=..."`
+  (or `"OSSL ICRAF-ISRIC/pretrained"` with `source_label`), values, intervals
+  and confidences identical; in the book's cached run all 13,536 predicted
+  cells carried the old label.
+
 # soilKey 0.9.498
 
 * KA5 (`classify_ka5()`): the Al follows the Bt (Hugo, 2026-12-08). When the

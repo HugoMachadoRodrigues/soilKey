@@ -108,7 +108,10 @@ test_that("Solonetzic subgroups: alkaline A, mottles, no A", {
                 munsell_value_dry = c(5, 6), oc_pct = c(0.8, 0.4)))
   expect_identical(r$rsg_or_order, "Solonetzic")
   expect_identical(r$name, "Solonetz")
-  expect_length(r$provisional_because, 0L)
+  # v0.9.499 (Hugo, 2026-12-09, item 8): the stop is recorded as
+  # "<level>:none"; nothing is left undecided
+  expect_length(r$provisional_because[!grepl(":none$", r$provisional_because)], 0L)
+  expect_true(any(grepl(":none$", r$provisional_because)))
 })
 
 chernozem <- function(designation = c("Ah", "Bm", "Cca"), top_cm = c(0, 18, 40),

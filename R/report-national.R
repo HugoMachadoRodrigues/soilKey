@@ -106,6 +106,11 @@
       which(src$code == code &
               (src$phase == lvl | startsWith(src$phase, paste0(lvl, ", as a "))))
     else integer(0)
+    # v0.9.499 (Hugo, 2026-12-09, item 8): "<level>:none", a level that
+    # stops with no class and nothing undecided
+    if (identical(code, "none") && !length(hit))
+      return(data.frame(level = parts[1L], code = code, name = .report_msg("report.stop"),
+                        missing = "", stringsAsFactors = FALSE))
     data.frame(level = parts[1L], code = code,
                name = if (length(hit)) src$name[hit[1]] else "",
                missing = if (length(hit)) src$missing[hit[1]] else "",

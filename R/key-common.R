@@ -145,6 +145,10 @@ find_ambiguities <- function(trace, current, diags = NULL) {
       reason <- if (length(attr_missing) > 0L)
         sprintf("Indeterminate -- missing %d attribute(s): %s",
                 length(attr_missing), paste(attr_missing, collapse = ", "))
+      # v0.9.499 (Hugo, 2026-12-09, item 7): every attribute the test named
+      # is recorded (.hier_filter_recorded())
+      else if (isTRUE(entry$recorded_undecided))
+        "Indeterminate -- the recorded values do not decide it (see $trace)"
       else "Indeterminate -- the test could not be evaluated"
       amb[[length(amb) + 1L]] <- list(rsg_code = entry$code, rsg_name = entry$name,
                                       reason = reason, level = lv)

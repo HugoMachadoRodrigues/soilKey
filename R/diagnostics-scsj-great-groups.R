@@ -43,10 +43,14 @@
 # (cumulative) of the material within 50 cm of the soil surface; or, under a
 # fill of other material less than 35 cm thick, 25 cm or more of it
 # continuous from directly below the fill.
+# v0.9.499 (Hugo, 2026-12-09, item 5): `counted` are the rows the gate
+# counted: those with the material that overlap the 0-50 cm window, and the
+# run continuous from directly below the fill when that route is met.
 .scsj_material_gate <- function(x, rows) {
   c1 <- .scsj_at_least(.scsj_cum(x, rows, 0, 50), 25)
   fr <- .scsj_fill_run(x)
   c2 <- FALSE
+  under_fill <- integer(0)
   if (length(fr$rows) && fr$open) {
     c2 <- if (fr$thick < 35) NA else FALSE
   } else if (fr$thick > 0 && fr$thick < 35 && !is.na(fr$bottom)) {
@@ -57,8 +61,14 @@
     short <- !is.na(e$depth) && e$depth < fr$bottom + 25 && !e$on_rock
     c2 <- if (length(sure) && sure[[1L]]$sure >= 25) TRUE else
           if ((length(poss) && poss[[1L]]$poss >= 25) || short) NA else FALSE
+    if (isTRUE(c2)) under_fill <- sure[[1L]]$rows
   }
-  list(passed = .scsj_or3(c1, c2), c1 = c1, c2 = c2, fill = fr)
+  in_window <- which(rows %in% TRUE & !is.na(x$dtop) & x$dtop < 50 &
+                       (is.na(x$dbot) | x$dbot > 0))
+  counted <- if (isTRUE(c2) && !isTRUE(c1)) under_fill
+             else sort(unique(c(in_window, under_fill)))
+  list(passed = .scsj_or3(c1, c2), c1 = c1, c2 = c2, fill = fr,
+       counted = as.integer(counted))
 }
 
 # ---- A. Man-made soils -----------------------------------------------------------
@@ -325,7 +335,10 @@ andosols_scsj <- function(pedon) {
   # two (the raw immature criteria met) counts
   rows <- .scsj_or(x$kb, x$ikb_raw)
   g <- .scsj_material_gate(x, rows)
-  .scsj_result("andosols_scsj", g$passed, which(rows %in% TRUE),
+  # v0.9.499 (Hugo, 2026-12-09, item 5; II C, pp. 2-3): $layers are the rows
+  # the test counted (the feature within 50 cm, or the run under a fill),
+  # not every row with the feature at any depth (up to 0.9.498).
+  .scsj_result("andosols_scsj", g$passed, g$counted,
                list(kuroboku_cm_within_50 = .scsj_cum(x, rows, 0, 50)$sure, fill_cm = g$fill$thick),
                if (is.na(g$passed)) c("phosphate_absorption_coef", "phosphate_retention_pct",
                                       "al_ox_pct", "fe_ox_pct", "active_al_test") else character(0),

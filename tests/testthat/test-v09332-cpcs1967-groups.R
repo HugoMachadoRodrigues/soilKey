@@ -218,7 +218,9 @@ test_that("class VIII: the colour table", {
   # no group of VIII-1 fits: the name stops at the sub-class
   r <- .key(.with_h(oc, munsell_chroma_moist = c(1, 2, 3, 4), oc_pct = c(35, 5, 0.8, 0.2), n_total_pct = c(1.2, 0.2, 0.04, 0.02)))
   expect_identical(r$levels$code, c("VIII", "VIII-1"))
-  expect_length(r$provisional_because, 0)
+  # v0.9.499 (Hugo, 2026-12-09, item 8): the stop is recorded as
+  # "groups:none"; nothing is left undecided
+  expect_identical(r$provisional_because, "groups:none")
   expect_identical(.g(.with_site(p, koppen_climate = "Dfc")), "VIII/21")
   expect_identical(.g(.with_site(p, koppen_climate = "ET", lat = 46)), "VIII/22")
   r <- .grp(.with_site(p, soil_temperature_regime = "cryic"))
