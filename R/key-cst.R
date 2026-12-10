@@ -713,7 +713,8 @@ anthro_silting_within_cst <- function(pedon, top_max = 50) {
   n <- nrow(a$levels)
   data.frame(kind = "alternative", level = a$levels$level[n], code = a$levels$code[n],
              name = a$levels$name[n], path = paste(a$levels$code, collapse = " > "),
-             instead_of = lv$code[i], provisional = length(a$provisional_because) > 0L,
+             # v0.9.499 (Hugo, 2026-12-09, item 8 follow-up): a stop is decided
+             instead_of = lv$code[i], provisional = length(.hier_undecided(a$provisional_because)) > 0L,
              stringsAsFactors = FALSE)
 }
 
@@ -885,7 +886,8 @@ classify_cst2001 <- function(pedon, rules = NULL,
         m <- nrow(lv2)
         alt <- data.frame(kind = "alternative", level = lv2$level[m], code = lv2$code[m], name = lv2$name[m],
                           path = paste(lv2$code, collapse = " > "), instead_of = lv$code[i],
-                          provisional = length(fr$provisional_because) > 0L, stringsAsFactors = FALSE)
+                          # v0.9.499 (Hugo, 2026-12-09, item 8 follow-up): a stop is decided
+                          provisional = length(.hier_undecided(fr$provisional_because)) > 0L, stringsAsFactors = FALSE)
         res$candidates <- if (is.data.frame(res$candidates) && nrow(res$candidates)) rbind(res$candidates, alt) else alt
         tr_alt <- list(list(code = alt$code, name = sprintf("%s (alternative if the argic increase without fine clay fails at %s)",
                                                             alt$name, alt$instead_of), missing = character(0)))

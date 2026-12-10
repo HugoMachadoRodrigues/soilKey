@@ -1,0 +1,27 @@
+# How soilKey reads the Sistema Brasileiro de Classificacao de Solos (SiBCS,
+# 5th edition, Santos et al. 2018, Embrapa), where the text is silent or the
+# data cannot show a requirement. Summarised in soilKey's own words; page
+# numbers are book pages. The readings of the SiBCS audit (R1 to R29, Hugo,
+# 2026-11-27) are recorded with the audit and in NEWS; this file starts with
+# the decisions of 2026-12-09 (0.9.499).
+readings:
+  - topic: "B latossolico, item (a): structure"
+    page: "Cap 2, pp. 57-59"
+    version: "0.9.499"
+    reading: "Item (a) asks for a granular structure, very small or small, of any grade, or subangular blocks of weak or moderate grade. A layer is excluded only where its recorded structure is one item (a) rules out: angular blocks, prismatic, columnar, platy, wedge-shaped or parallelepipedic, single grain; subangular blocks of strong grade; granular medium or larger. A range is read by its lower end ('pequena a media' is pequena, 'fraca a moderada' fraca). A structure not recorded, massive, or massive 'que se desfaz' (whatever it breaks into), a crumb structure, and a granular or subangular structure without its size or grade are not excluded: they are read as met, and the result's notes name the layers (Hugo, 2026-12-09). Read strictly (not recorded = undecided) the rule would leave 274 BDsolos Latossolos without an order for want of a structure the export often cannot carry."
+  - topic: "B latossolico, item (c): rock structure"
+    page: "Cap 2, pp. 57, 59"
+    version: "0.9.499"
+    reading: "Under 5 % of the volume with rock structure: rock_structure_pct, else saprolite_pct, of 5 or more excludes the layer. A field observation: not recorded, absent (Hugo, 2026-12-09)."
+  - topic: "B latossolico, item (f): weatherable minerals"
+    page: "Cap 2, pp. 57, 59"
+    version: "0.9.499"
+    reading: "Under 4 % weatherable primary minerals (other than muscovite) and under 6 % muscovite in the sand, referred to the fine earth: weatherable_minerals_pct of 4 or more, or muscovite_pct of 6 or more, excludes the layer, the values compared as recorded. Not recorded (as in BDsolos, which records none), read as met, and the result's notes say so: the reading of the USDA oxic horizon (USDA audit reading L21). Read strictly, every B latossolico of BDsolos would be undecided (Hugo, 2026-12-09)."
+  - topic: "B textural, item (d): lamellae"
+    page: "Cap 2, p. 55"
+    version: "0.9.499"
+    reading: "Lamellae of francoarenosa or finer texture that together make 15 cm or more are a B textural, with sand or areia franca between them: lamellae_cumulative_cm summed over the layers below the A (O and H excluded), 15 cm or more ('15 cm ou mais' of the paragraph on lamellae; item d writes 'superior a 15 cm' for a B made only of lamellae). Fewer than 15 cm is the caracter of the Neossolos Quartzarenicos argissolicos (p. 232). A field observation: not recorded, absent (Hugo, 2026-12-09)."
+  - topic: "BDsolos: massive structure 'que se desfaz'"
+    page: "Cap 2, p. 58; Manual de descricao e coleta"
+    version: "0.9.499"
+    reading: "A first structure recorded as massive 'que se desfaz' (that breaks into another) keeps the next structure recorded, the one it breaks into: 'Macica porosa que se desfaz' and 'Granular' are read as 'Macica porosa que se desfaz em Granular', with the grade and size of that occurrence where it records them. A blocky or prismatic second structure in a B horizon is, as since 0.9.449, the structure of the horizon (Hugo, 2026-12-09)."

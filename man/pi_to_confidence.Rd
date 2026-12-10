@@ -30,4 +30,11 @@ Properties of the mapping:
   \item Interval whose width equals \code{|value| * 4} -> confidence = 0.
   \item NA value or NA bounds -> confidence = 0.5 (neutral).
 }
+
+The confidence is relative to the value. The pretrained PLS models of
+\code{\link{train_pls_from_ossl}} give an interval of the same width to
+every horizon (see \code{\link{predict.soilKey_pls_model}}), so for one
+model a low predicted value gets a lower confidence than a high one with
+the same error; models trained with \code{validation = "none"} give no
+interval, and their values a confidence of 0.5.
 }

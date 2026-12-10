@@ -130,9 +130,46 @@ vertic_b_asc <- function(pedon) {
   passed <- if (!x$any_known && !length(bm$maybe)) NA
             else if (sure >= 30) TRUE else if (sure + open < 30) FALSE else NA
   .asc_result("sg_vertic_b", passed, bm$b[vert[bm$b] %in% TRUE], list(vertic_cm = sure),
-              if (is.na(passed)) c("slickensides", "structure_type", "field_texture", "clay_pct", "designation")
-              else character(0),
+              if (is.na(passed)) .asc_vertic_missing(x, bm, vert) else character(0),
               "Subgroups Vertic; glossary 'Vertic properties'")
+}
+
+# v0.9.499 (Hugo, 2026-12-09, item 7): what leaves the Vertic test open, from
+# the rows that do: the B rows whose vertic properties or thickness are
+# unknown, and the rows of unknown role that may be B horizons and are not
+# ruled out. Clay (lab clay, and the field texture where it is not recorded)
+# where clayeyness is unknown; slickensides where neither slickensides nor
+# lenticular peds are recorded, and the structure type where it is empty
+# there; depths where a thickness is unknown; the designation where rows of
+# unknown role are open, or where nothing is designated. Up to 0.9.498 the
+# list was always slickensides, structure_type, field_texture, clay_pct and
+# designation, whatever the profile recorded.
+.asc_vertic_missing <- function(x, bm, vert) {
+  h <- x$h; th <- x$thick
+  open_b <- bm$b[is.na(vert[bm$b]) | is.na(th[bm$b])]
+  open_m <- bm$maybe[!(vert[bm$maybe] %in% FALSE)]
+  r <- c(open_b, open_m)
+  if (!length(r)) return(if (!x$any_known) "designation" else character(0))
+  tx <- x$clay$texture
+  clayey <- ifelse(tx$clayey %in% TRUE | (!is.na(h$clay_pct) & h$clay_pct >= 35), TRUE,
+                   ifelse(!is.na(h$clay_pct) | !is.na(tx$clayey), FALSE, NA))
+  sk <- tolower(trimws(as.character(h$slickensides)))
+  st <- tolower(as.character(h$structure_type))
+  out <- character(0)
+  rv <- r[is.na(vert[r])]
+  if (any(is.na(clayey[rv]))) {
+    ft <- h$field_texture %||% rep(NA_character_, x$n)
+    if (any(is.na(ft[rv[is.na(clayey[rv])]]))) out <- c(out, "field_texture")
+    out <- c(out, "clay_pct")
+  }
+  shr_na <- rv[is.na(sk[rv]) & !grepl("lenticular", st[rv])]
+  if (length(shr_na)) {
+    out <- c(out, "slickensides")
+    if (any(is.na(st[shr_na]) | !nzchar(st[shr_na]))) out <- c(out, "structure_type")
+  }
+  if (any(is.na(th[r]))) out <- c(out, if (any(is.na(h$top_cm[r]))) "top_cm", if (any(is.na(h$bottom_cm[r]))) "bottom_cm")
+  if (length(open_m) || !x$any_known) out <- c(out, "designation")
+  unique(out)
 }
 
 #' Sodic subgroups: at least the lower part of the B horizon is sodic (the

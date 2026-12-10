@@ -6,6 +6,11 @@
 # Russian notation, except the undesignated twins, which go through the key to
 # horizons on the data.
 
+# v0.9.499 (Hugo, 2026-12-09, item 8): a level that stops with no class and
+# nothing undecided is recorded as "<level>:none" in provisional_because; the
+# checks below that nothing was left undecided leave it out.
+.undecided499 <- function(pb) pb[!grepl(":none$", pb)]
+
 # --- builders ------------------------------------------------------------------------
 
 # A pedon in the Russian notation from tokens "DESIGNATION:thickness" (top-down
@@ -215,7 +220,7 @@ test_that("every formula of CA to CJ, as a profile in the Russian notation, keys
         next
       }
       expect_identical(r$levels$code[1:2], c("C", substr(k, 1L, 2L)), info = info)
-      expect_length(r$provisional_because, 0L)
+      expect_length(.undecided499(r$provisional_because), 0L)
       expect_false(any(grepl("not provided|undecided between", r$warnings)), info = info)
       if (vn == "full") expect_identical(r$levels$name_native[3L], names_of[[sprintf("[%s]", k)]], info = info)
     }
@@ -303,7 +308,7 @@ test_that("Q13: a horizon of the division outside the formula blocks it; a forei
   r <- .ty_of(c("AY:15", "AEL:12", "BEL:15", "BT:40", "G:30", "CG:30"))
   expect_identical(r$levels$code, c("C", "CA"))
   expect_identical(r$name, r$levels$name[2L])
-  expect_length(r$provisional_because, 0L)
+  expect_length(.undecided499(r$provisional_because), 0L)
   expect_true(all(vapply(r$trace$types, function(t) isFALSE(t$passed), NA)))
   expect_length(r$trace$types, 27L)
   w <- grep("Combination not provided by the Field Guide of 2008", r$warnings, value = TRUE)
@@ -350,7 +355,7 @@ test_that("BEL closes only the formulas where it is diagnostic (Hugo, 2026-11-02
     r <- .ty_of(k[[1L]])
     info <- paste(k[[1L]], collapse = " ")
     expect_identical(.ty_type(r), k[[2L]], info = info)
-    expect_length(r$provisional_because, 0L)
+    expect_length(.undecided499(r$provisional_because), 0L)
     expect_false(any(grepl("Intergrade|not provided", r$warnings)), info = info)
     ev <- r$trace$types[[k[[2L]]]]$evidence[[1L]]$evidence
     expect_true(any(startsWith(ev$ignored, "BEL (")), info = info)
@@ -446,7 +451,7 @@ test_that("Q15: a combination no formula provides for stops at the division, wit
     info <- paste(k[[1L]], collapse = " ")
     r <- .ty_of(k[[1L]])
     expect_identical(r$levels$code, c("C", k[[2L]]), info = info)
-    expect_length(r$provisional_because, 0L)
+    expect_length(.undecided499(r$provisional_because), 0L)
     w <- grep("Combination not provided by the Field Guide of 2008", r$warnings, value = TRUE)
     expect_length(w, 1L)
     expect_true(all(k[[3L]] %in% names(r$trace$types_nearest)), info = info)
@@ -594,7 +599,7 @@ test_that("D2 and R1: transitions and loose rock on the data; a layer with no ho
   for (d in c("BC", "Cg1")) {
     r <- .ty_class(gley(.ty_L(80, 90, designation = d)))
     expect_identical(r$levels$code, c("C", "CA", "[CA05]"), info = d)
-    expect_length(r$provisional_because, 0L)
+    expect_length(.undecided499(r$provisional_because), 0L)
   }
   # a layer the key reads as no horizon: it may be a transition or loose rock
   # (Hugo, 2026-11-02), so the type is undecided, not FALSE
@@ -611,7 +616,7 @@ test_that("D2 and R1: transitions and loose rock on the data; a layer with no ho
              .ty_L(90, 150, designation = "Ck", caco3_pct = 10))
   r <- .ty_class(p)
   expect_identical(r$levels$code, c("C", "CI", "[CI01]"))
-  expect_length(r$provisional_because, 0L)
+  expect_length(.undecided499(r$provisional_because), 0L)
 })
 
 test_that("M1: a gap that blocks the nearest formula is named in the note", {
@@ -727,7 +732,7 @@ test_that("undesignated twins reach their division and type through the key to h
     expect_true(all(identify_horizons(p, "kidpr2008")$route == "data"), info = d)
     r <- .ty_class(p)
     expect_identical(r$levels$code, c("C", d, twins[[d]][[1L]]), info = d)
-    expect_length(r$provisional_because, 0L)
+    expect_length(.undecided499(r$provisional_because), 0L)
     expect_true(any(grepl("key 2.1 run on", r$warnings)), info = d)
   }
 })

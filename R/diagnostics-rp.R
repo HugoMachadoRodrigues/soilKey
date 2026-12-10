@@ -1876,10 +1876,11 @@ luvic_contrast_rp <- function(pedon, level = c("neo", "typique", "luvic", "flat"
   # the index of the lexicon (p. 401): the most clayey BT over the poorest
   # of the E and Ae layers (Hugo's decision 4 on the review, 2026-11-04)
   ae <- if (what == "E") which(.rp_members(fr, "Ae") %in% TRUE & keep) else integer(0)
-  cmin <- suppressWarnings(min(c(ce, vapply(fr$horizon_idx[ae], function(i) .rp_clay(x, i), 0)), na.rm = TRUE))
+  ca <- vapply(fr$horizon_idx[ae], function(i) .rp_clay(x, i), 0)
+  cmin <- suppressWarnings(min(c(ce, ca), na.rm = TRUE))
   if (!is.finite(cmin) || cmin <= 0) return(.rp_answer(NA, missing = "clay_pct", notes = "no clay in the E: no index"))
-  verdict <- function(b) {
-    d <- b - e; idt <- b / cmin
+  verdict <- function(b, cm = cmin) {
+    d <- b - e; idt <- b / cm
     neo_min <- if (e < 10) d >= 3 else if (e <= 30) idt >= 1.3 else d >= 9
     typ <- if (e < 10) d >= 8 else if (e <= 30) idt > 1.8 else d >= 24
     switch(level, neo = neo_min && !typ, typique = typ, luvic = neo_min, flat = !neo_min, dernique = idt > 1.8)
@@ -1897,6 +1898,21 @@ luvic_contrast_rp <- function(pedon, level = c("neo", "typique", "luvic", "flat"
     return(.rp_answer(NA, missing = "clay_pct",
                       notes = sprintf("%s clay %s %%, BT %s %% where recorded: a BT with no clay recorded could be the most clayey (p. 401)",
                                       what, format(signif(e, 3)), format(b))))
+  # v0.9.499 (Hugo, 2026-12-09, item 10): the index divides by the poorest
+  # E or Ae (p. 401); an Ae with its clay not recorded could be poorer than
+  # every layer recorded and raise the index (a "neo" turned typique, a
+  # "flat" turned neo). It was dropped silently (min(..., na.rm = TRUE));
+  # now the verdict holds only if no lower Ae clay could change it (the
+  # clays that put the index just past 1.3 and 1.8, and one near 0), as for
+  # a BT with no clay above.
+  if (anyNA(ca)) {
+    alt_c <- c(b / 1.3, b / 1.8) * (1 - 1e-9)
+    alt_c <- c(alt_c[alt_c < cmin], cmin * 1e-6)
+    if (any(vapply(alt_c, function(v) !identical(p, verdict(b, v)), NA)))
+      return(.rp_answer(NA, missing = "clay_pct",
+                        notes = sprintf("%s clay %s %%, BT %s %%, poorest E or Ae %s %% where recorded: an Ae with no clay recorded could be the poorest (p. 401)",
+                                        what, format(signif(e, 3)), format(b), format(signif(cmin, 3)))))
+  }
   # v0.9.495 (Hugo, 2026-12-08, audit A3; report F1): the contrast is
   # strict (p. 64), so it had no distance and a solum missing the
   # neoluvisols by 0.07 of index ranked after every class with one; a

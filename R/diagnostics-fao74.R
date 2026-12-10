@@ -701,7 +701,8 @@ spodic_b_fao74 <- function(pedon, max_top_cm = 125) {
 # p. 26), flagged; (5) sandy loam or finer with more than 15 % clay; (6)
 # mostly gradual or diffuse boundaries between its subhorizons: the recorded
 # internal boundaries, more than half of them abrupt or clear fails; none
-# recorded passes, flagged (soilKey's reading); (7) rock structure below 5 %.
+# recorded leaves a run of two or more layers undecided (a single layer has
+# no internal boundary); (7) rock structure below 5 %.
 # Items (1) and (6) are not monotone (a run that passes alone may fail with
 # the layer below it across a clear boundary), so the contiguous sub-runs of
 # the candidate layers are tested, not only the whole run
@@ -736,16 +737,22 @@ spodic_b_fao74 <- function(pedon, max_top_cm = 125) {
     units <- .f74_subrun_units(x, ok, function(r) {
       if (r$thickness < 30) return(FALSE)
       b <- inner_b(r)
-      if (!length(b)) return(TRUE)
+      # v0.9.499 (Hugo, 2026-12-09, item 4): "mostly gradual or diffuse
+      # boundaries between its subhorizons" (74 p. 27). With no internal
+      # boundary recorded, a run of two or more layers is undecided, as a
+      # boundary not recorded is elsewhere (FAO audit R11 a); until 0.9.498
+      # it passed, flagged. A single layer has no internal boundary.
+      if (!length(b)) return(if (length(r$layers) > 1L) NA else TRUE)
       sum(grepl("abrupt|clear|clara", b)) <= length(b) / 2
     })
-    bflags <- if (any(vapply(units, function(u) length(u$layers) > 1L && !length(inner_b(u)), NA)))
-      "oxic_internal_boundaries_not_recorded"
+    b_unrec <- any(vapply(units, function(u) length(u$layers) > 1L && !length(inner_b(u)), NA))
+    bflags <- if (b_unrec) "oxic_internal_boundaries_not_recorded"
     L <- which(!(ok %in% FALSE))
     miss <- c(if (anyNA(c2[L])) c("cec_cmol (cec_method nh4cl)", "al_kcl_cmol"),
               if (anyNA(c3[L])) "cec_cmol",
               if (anyNA(c4[L])) "weatherable_minerals_pct",
-              if (anyNA(c5[L])) c("clay_pct", "silt_pct", "sand_pct"))
+              if (anyNA(c5[L])) c("clay_pct", "silt_pct", "sand_pct"),
+              if (b_unrec) "boundary_distinctness")
     flags <- c(.f88_flags(ec$flags, L), .f88_flags(nh$flags, L), .f88_flags(cc$flags, L),
                .f88_flags(rs$flags, L),
                if (any(!is.na(wm[L]))) "traces_of_primary_minerals_read_as_3pct", bflags)
