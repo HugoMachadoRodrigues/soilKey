@@ -193,6 +193,17 @@ reference:
       - classify_kidpr2008
       - make_kidpr2008_example
 
+  - title: "Irish Soil Classification, Irish SIS 2014 (experimental)"
+    desc: >
+      The 11 Great Soil Groups of the Irish Soil Information System (Simo et
+      al. 2014, Final Technical Report 10) and the subgroups of its Table 2,
+      keyed with the Irish thresholds (40 cm of peat within 80 cm, 30 cm to
+      rock, gleying within 40 cm, the humose line of Annex III). Reads the
+      Irish horizon notation when declared. Soil series are not keyed.
+    contents:
+      - classify_ie_sis2014
+      - make_ie_sis2014_example
+
   - title: "French Referentiel pedologique 2008 (experimental)"
     desc: >
       The references of the Referentiel pedologique 2008 (AFES), named in French

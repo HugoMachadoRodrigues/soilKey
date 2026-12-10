@@ -265,7 +265,14 @@ pro_fixture_catalog <- function() {
           "Plaggenesch" = "YE", "Rigosol" = "YY", "Treposol" = "YU", "Hortisol" = "YO", "Stagnogley" = "SG",
           "Haftpseudogley" = "SH", "Pseudogley" = "SS", "Podsol" = "PP", "Fahlerde" = "LF",
           "Parabraunerde" = "LL", "Braunerde" = "BB", "Terra rossa" = "CR", "Terra fusca" = "CF",
-          "Pelosol" = "DD", "... \u00fcber Fersiallit" = "VV", "... \u00fcber Ferrallit" = "VW")
+          "Pelosol" = "DD", "... \u00fcber Fersiallit" = "VV", "... \u00fcber Ferrallit" = "VW"),
+  # the Irish examples (Irish SIS 2014), one per Great Soil Group, labelled
+  # by the great group
+  ie_sis2014 = c("Ombrotrophic Peat" = "ombrotrophic", "Minerotrophic Peat" = "minerotrophic",
+                 "Rendzina" = "rendzina", "Lithosol" = "lithosol", "Alluvial" = "alluvial",
+                 "Groundwater Gley" = "groundwater_gley", "Surface-water Gley" = "surface_water_gley",
+                 "Podzol" = "podzol", "Brown Podzolic" = "brown_podzolic", "Luvisol" = "luvisol",
+                 "Brown Earth" = "brown_earth")
 )
 
 # Resolve a make_*_canonical() name, or a national example written
@@ -280,7 +287,7 @@ pro_load_fixture <- function(fn_name) {
 # The national system of a national example ("make_cssc3_example:brunisolic"
 # -> "cssc3"); NA for any other fixture.
 pro_fixture_system <- function(fn_name) {
-  m <- regmatches(fn_name, regexec("^make_([a-z0-9]+)_example:", fn_name))[[1L]]
+  m <- regmatches(fn_name, regexec("^make_([a-z0-9_]+)_example:", fn_name))[[1L]]
   if (length(m)) m[2L] else NA_character_
 }
 

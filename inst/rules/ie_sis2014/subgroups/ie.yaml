@@ -1,0 +1,693 @@
+# The Irish Soil Classification (Simo et al. 2014, Irish SIS Final Technical
+# Report 10): the subgroups of Table 2 (p. 33), coded great group, dominant
+# feature, secondary feature (0 none, 1 histic, 2 gleyic, 3 stagnic, 4 Fe
+# accumulation, 5 calcareous, 6 humic, 7 drained, 8 cut-over, 9 anthropic;
+# pp. 29-31). Generated from Table 2 with the precedence of item 16:
+# calcareous > anthropic > drained > Fe accumulation > stagnic > gleyic >
+# humic > histic (the Drained Alluvial soils first in group 05, p. 36; in the
+# peat soils industrial extraction > hand cutting > drainage, and natural
+# when none). Each class asks its features, and not the features keyed
+# before it, so a feature left undecided stops the name at the great group.
+# Names as headed on pp. 34-43, in the plural; the 8 codes with no text are
+# composed from their features (item 17).
+
+subgroups:
+  "01":
+    - code: "01.9.0"
+      name: "Anthropic Ombrotrophic Peat Soils"
+      tests:
+        all_of:
+          - criterion_iesis: {name: industrial_peat}
+      notes: "anthropic (Table 2, p. 33; text p. 34)."
+
+    - code: "01.8.0"
+      name: "Cut Ombrotrophic Peat Soils"
+      tests:
+        all_of:
+          - criterion_iesis: {name: cut_peat}
+          - none_of:
+              - criterion_iesis: {name: industrial_peat}
+      notes: "cut-over (Table 2, p. 33; text p. 34)."
+
+    - code: "01.7.0"
+      name: "Drained Ombrotrophic Peat Soils"
+      tests:
+        all_of:
+          - criterion_iesis: {name: drained_peat}
+          - none_of:
+              - criterion_iesis: {name: industrial_peat}
+              - criterion_iesis: {name: cut_peat}
+      notes: "drained (Table 2, p. 33; text p. 34)."
+
+    - code: "01.1.0"
+      name: "Natural Ombrotrophic Peat Soils"
+      tests:
+        all_of:
+          - none_of:
+              - criterion_iesis: {name: industrial_peat}
+              - criterion_iesis: {name: cut_peat}
+              - criterion_iesis: {name: drained_peat}
+      notes: "natural: not drained, hand-cut or industrially extracted (Table 2, p. 33; text p. 34)."
+
+  "02":
+    - code: "02.8.0"
+      name: "Cut Minerotrophic Peat Soils"
+      tests:
+        all_of:
+          - criterion_iesis: {name: cut_peat}
+      notes: "cut-over (Table 2, p. 33; text pp. 34-35)."
+
+    - code: "02.7.0"
+      name: "Drained Minerotrophic Peat Soils"
+      tests:
+        all_of:
+          - criterion_iesis: {name: drained_peat}
+          - none_of:
+              - criterion_iesis: {name: cut_peat}
+      notes: "drained (Table 2, p. 33; text pp. 34-35)."
+
+    - code: "02.1.0"
+      name: "Natural Minerotrophic Peat Soils"
+      tests:
+        all_of:
+          - none_of:
+              - criterion_iesis: {name: cut_peat}
+              - criterion_iesis: {name: drained_peat}
+      notes: "natural: not drained, hand-cut or industrially extracted (Table 2, p. 33; text pp. 34-35)."
+
+  "03":
+    - code: "03.6.0"
+      name: "Humic Rendzinas"
+      tests:
+        all_of:
+          - criterion_iesis: {name: humic}
+      notes: "humic (Table 2, p. 33; text p. 35)."
+
+    - code: "03.1.0"
+      name: "Histic Rendzinas"
+      tests:
+        all_of:
+          - criterion_iesis: {name: histic}
+          - none_of:
+              - criterion_iesis: {name: humic}
+      notes: "histic (Table 2, p. 33; text p. 35)."
+
+    - code: "03.0.0"
+      name: "Typical Rendzinas"
+      tests:
+        all_of:
+          - none_of:
+              - criterion_iesis: {name: humic}
+              - criterion_iesis: {name: histic}
+      notes: "none of the features keyed in this group (Table 2, p. 33; text p. 35)."
+
+  "04":
+    - code: "04.6.0"
+      name: "Humic Lithosols"
+      tests:
+        all_of:
+          - criterion_iesis: {name: humic}
+      notes: "humic (Table 2, p. 33; text p. 36)."
+
+    - code: "04.1.0"
+      name: "Histic Lithosols"
+      tests:
+        all_of:
+          - criterion_iesis: {name: histic}
+          - none_of:
+              - criterion_iesis: {name: humic}
+      notes: "histic (Table 2, p. 33; text p. 36)."
+
+    - code: "04.0.0"
+      name: "Typical Lithosols"
+      tests:
+        all_of:
+          - none_of:
+              - criterion_iesis: {name: humic}
+              - criterion_iesis: {name: histic}
+      notes: "none of the features keyed in this group (Table 2, p. 33; text p. 36)."
+
+  "05":
+    - code: "05.7.2"
+      name: "Gleyic Drained Alluvial Soils"
+      tests:
+        all_of:
+          - criterion_iesis: {name: drained_alluvial}
+          - criterion_iesis: {name: gleyic}
+      notes: "gleyic and drained (Table 2, p. 33; text pp. 36-37)."
+
+    - code: "05.7.6"
+      name: "Humic Drained Alluvial Soils"
+      tests:
+        all_of:
+          - criterion_iesis: {name: drained_alluvial}
+          - criterion_iesis: {name: humic}
+          - none_of:
+              - criterion_iesis: {name: gleyic}
+      notes: "humic and drained (Table 2, p. 33); no text in TR10, composed from its features (item 17)."
+
+    - code: "05.7.0"
+      name: "Typical Drained Alluvial Soils"
+      tests:
+        all_of:
+          - criterion_iesis: {name: drained_alluvial}
+          - none_of:
+              - criterion_iesis: {name: gleyic}
+              - criterion_iesis: {name: humic}
+      notes: "drained (Table 2, p. 33; text pp. 36-37)."
+
+    - code: "05.5.6"
+      name: "Humic Calcareous Alluvial Soils"
+      tests:
+        all_of:
+          - criterion_iesis: {name: calcareous}
+          - criterion_iesis: {name: humic}
+          - none_of:
+              - criterion_iesis: {name: drained_alluvial}
+      notes: "humic and calcareous (Table 2, p. 33; text pp. 36-37)."
+
+    - code: "05.5.1"
+      name: "Histic Calcareous Alluvial Soils"
+      tests:
+        all_of:
+          - criterion_iesis: {name: calcareous}
+          - criterion_iesis: {name: histic}
+          - none_of:
+              - criterion_iesis: {name: drained_alluvial}
+              - criterion_iesis: {name: humic}
+      notes: "histic and calcareous (Table 2, p. 33; text pp. 36-37)."
+
+    - code: "05.5.0"
+      name: "Typical Calcareous Alluvial Soils"
+      tests:
+        all_of:
+          - criterion_iesis: {name: calcareous}
+          - none_of:
+              - criterion_iesis: {name: drained_alluvial}
+              - criterion_iesis: {name: humic}
+              - criterion_iesis: {name: histic}
+      notes: "calcareous (Table 2, p. 33; text pp. 36-37)."
+
+    - code: "05.6.0"
+      name: "Humic Alluvial Soils"
+      tests:
+        all_of:
+          - criterion_iesis: {name: humic}
+          - none_of:
+              - criterion_iesis: {name: drained_alluvial}
+              - criterion_iesis: {name: calcareous}
+      notes: "humic (Table 2, p. 33; text pp. 36-37)."
+
+    - code: "05.1.0"
+      name: "Histic Alluvial Soils"
+      tests:
+        all_of:
+          - criterion_iesis: {name: histic}
+          - none_of:
+              - criterion_iesis: {name: drained_alluvial}
+              - criterion_iesis: {name: calcareous}
+              - criterion_iesis: {name: humic}
+      notes: "histic (Table 2, p. 33; text pp. 36-37)."
+
+    - code: "05.0.0"
+      name: "Typical Alluvial Soils"
+      tests:
+        all_of:
+          - none_of:
+              - criterion_iesis: {name: drained_alluvial}
+              - criterion_iesis: {name: calcareous}
+              - criterion_iesis: {name: humic}
+              - criterion_iesis: {name: histic}
+      notes: "none of the features keyed in this group (Table 2, p. 33; text pp. 36-37)."
+
+  "06":
+    - code: "06.5.6"
+      name: "Humic Calcareous Groundwater Gleys"
+      tests:
+        all_of:
+          - criterion_iesis: {name: calcareous}
+          - criterion_iesis: {name: humic}
+      notes: "humic and calcareous (Table 2, p. 33; text pp. 37-38)."
+
+    - code: "06.5.1"
+      name: "Histic Calcareous Groundwater Gleys"
+      tests:
+        all_of:
+          - criterion_iesis: {name: calcareous}
+          - criterion_iesis: {name: histic}
+          - none_of:
+              - criterion_iesis: {name: humic}
+      notes: "histic and calcareous (Table 2, p. 33; text pp. 37-38)."
+
+    - code: "06.5.0"
+      name: "Calcareous Groundwater Gleys"
+      tests:
+        all_of:
+          - criterion_iesis: {name: calcareous}
+          - none_of:
+              - criterion_iesis: {name: humic}
+              - criterion_iesis: {name: histic}
+      notes: "calcareous (Table 2, p. 33; text pp. 37-38)."
+
+    - code: "06.9.0"
+      name: "Anthropic Groundwater Gleys"
+      tests:
+        all_of:
+          - criterion_iesis: {name: anthropic}
+          - none_of:
+              - criterion_iesis: {name: calcareous}
+      notes: "anthropic (Table 2, p. 33; text pp. 37-38)."
+
+    - code: "06.3.6"
+      name: "Humic Stagnic Groundwater Gleys"
+      tests:
+        all_of:
+          - criterion_iesis: {name: stagnic_gw}
+          - criterion_iesis: {name: humic}
+          - none_of:
+              - criterion_iesis: {name: calcareous}
+              - criterion_iesis: {name: anthropic}
+      notes: "humic and stagnic (Table 2, p. 33; text pp. 37-38)."
+
+    - code: "06.3.0"
+      name: "Stagnic Groundwater Gleys"
+      tests:
+        all_of:
+          - criterion_iesis: {name: stagnic_gw}
+          - none_of:
+              - criterion_iesis: {name: calcareous}
+              - criterion_iesis: {name: anthropic}
+              - criterion_iesis: {name: humic}
+      notes: "stagnic (Table 2, p. 33; text pp. 37-38)."
+
+    - code: "06.6.0"
+      name: "Humic Groundwater Gleys"
+      tests:
+        all_of:
+          - criterion_iesis: {name: humic}
+          - none_of:
+              - criterion_iesis: {name: calcareous}
+              - criterion_iesis: {name: anthropic}
+              - criterion_iesis: {name: stagnic_gw}
+      notes: "humic (Table 2, p. 33; text pp. 37-38)."
+
+    - code: "06.1.0"
+      name: "Histic Groundwater Gleys"
+      tests:
+        all_of:
+          - criterion_iesis: {name: histic}
+          - none_of:
+              - criterion_iesis: {name: calcareous}
+              - criterion_iesis: {name: anthropic}
+              - criterion_iesis: {name: stagnic_gw}
+              - criterion_iesis: {name: humic}
+      notes: "histic (Table 2, p. 33; text pp. 37-38)."
+
+    - code: "06.0.0"
+      name: "Typical Groundwater Gleys"
+      tests:
+        all_of:
+          - none_of:
+              - criterion_iesis: {name: calcareous}
+              - criterion_iesis: {name: anthropic}
+              - criterion_iesis: {name: stagnic_gw}
+              - criterion_iesis: {name: humic}
+              - criterion_iesis: {name: histic}
+      notes: "none of the features keyed in this group (Table 2, p. 33; text pp. 37-38)."
+
+  "07":
+    - code: "07.9.0"
+      name: "Anthropic Surface-water Gleys"
+      tests:
+        all_of:
+          - criterion_iesis: {name: anthropic}
+      notes: "anthropic (Table 2, p. 33; text p. 39)."
+
+    - code: "07.6.0"
+      name: "Humic Surface-water Gleys"
+      tests:
+        all_of:
+          - criterion_iesis: {name: humic}
+          - none_of:
+              - criterion_iesis: {name: anthropic}
+      notes: "humic (Table 2, p. 33; text p. 39)."
+
+    - code: "07.0.0"
+      name: "Typical Surface-water Gleys"
+      tests:
+        all_of:
+          - none_of:
+              - criterion_iesis: {name: anthropic}
+              - criterion_iesis: {name: humic}
+      notes: "none of the features keyed in this group (Table 2, p. 33; text p. 39)."
+
+  "08":
+    - code: "08.9.0"
+      name: "Anthropic Podzols"
+      tests:
+        all_of:
+          - criterion_iesis: {name: anthropic}
+      notes: "anthropic (Table 2, p. 33); no text in TR10, composed from its features (item 17)."
+
+    - code: "08.4.3"
+      name: "Stagnic Iron-pan Podzols"
+      tests:
+        all_of:
+          - criterion_iesis: {name: ironpan_podzol}
+          - none_of:
+              - criterion_iesis: {name: anthropic}
+      notes: "a thin iron pan (Bf) under a gleyed E, always coded with the stagnic feature (item 25) (Table 2, p. 33; text p. 40)."
+
+    - code: "08.3.0"
+      name: "Stagnic Podzols"
+      tests:
+        all_of:
+          - criterion_iesis: {name: stagnic}
+          - none_of:
+              - criterion_iesis: {name: anthropic}
+              - criterion_iesis: {name: ironpan_podzol}
+      notes: "stagnic (Table 2, p. 33; text p. 40)."
+
+    - code: "08.2.0"
+      name: "Gleyic Podzols"
+      tests:
+        all_of:
+          - criterion_iesis: {name: gleyic}
+          - none_of:
+              - criterion_iesis: {name: anthropic}
+              - criterion_iesis: {name: ironpan_podzol}
+              - criterion_iesis: {name: stagnic}
+      notes: "gleyic (Table 2, p. 33; text p. 40)."
+
+    - code: "08.6.0"
+      name: "Humic Podzols"
+      tests:
+        all_of:
+          - criterion_iesis: {name: humic_podzol}
+          - none_of:
+              - criterion_iesis: {name: anthropic}
+              - criterion_iesis: {name: ironpan_podzol}
+              - criterion_iesis: {name: stagnic}
+              - criterion_iesis: {name: gleyic}
+      notes: "humic (Table 2, p. 33; text p. 40)."
+
+    - code: "08.0.0"
+      name: "Typical Podzols"
+      tests:
+        all_of:
+          - none_of:
+              - criterion_iesis: {name: anthropic}
+              - criterion_iesis: {name: ironpan_podzol}
+              - criterion_iesis: {name: stagnic}
+              - criterion_iesis: {name: gleyic}
+              - criterion_iesis: {name: humic_podzol}
+      notes: "none of the features keyed in this group (Table 2, p. 33; text p. 40)."
+
+  "09":
+    - code: "09.9.0"
+      name: "Anthropic Brown Podzolic Soils"
+      tests:
+        all_of:
+          - criterion_iesis: {name: anthropic}
+      notes: "anthropic (Table 2, p. 33); no text in TR10, composed from its features (item 17)."
+
+    - code: "09.3.6"
+      name: "Humic Stagnic Brown Podzolic Soils"
+      tests:
+        all_of:
+          - criterion_iesis: {name: stagnic}
+          - criterion_iesis: {name: humic}
+          - none_of:
+              - criterion_iesis: {name: anthropic}
+      notes: "humic and stagnic (Table 2, p. 33; text pp. 40-41)."
+
+    - code: "09.3.0"
+      name: "Stagnic Brown Podzolic Soils"
+      tests:
+        all_of:
+          - criterion_iesis: {name: stagnic}
+          - none_of:
+              - criterion_iesis: {name: anthropic}
+              - criterion_iesis: {name: humic}
+      notes: "stagnic (Table 2, p. 33; text pp. 40-41)."
+
+    - code: "09.2.0"
+      name: "Gleyic Brown Podzolic Soils"
+      tests:
+        all_of:
+          - criterion_iesis: {name: gleyic}
+          - none_of:
+              - criterion_iesis: {name: anthropic}
+              - criterion_iesis: {name: stagnic}
+      notes: "gleyic (Table 2, p. 33; text pp. 40-41)."
+
+    - code: "09.6.0"
+      name: "Humic Brown Podzolic Soils"
+      tests:
+        all_of:
+          - criterion_iesis: {name: humic}
+          - none_of:
+              - criterion_iesis: {name: anthropic}
+              - criterion_iesis: {name: stagnic}
+              - criterion_iesis: {name: gleyic}
+      notes: "humic (Table 2, p. 33; text pp. 40-41)."
+
+    - code: "09.0.0"
+      name: "Typical Brown Podzolic Soils"
+      tests:
+        all_of:
+          - none_of:
+              - criterion_iesis: {name: anthropic}
+              - criterion_iesis: {name: stagnic}
+              - criterion_iesis: {name: gleyic}
+              - criterion_iesis: {name: humic}
+      notes: "none of the features keyed in this group (Table 2, p. 33; text pp. 40-41)."
+
+  "10":
+    - code: "10.9.0"
+      name: "Anthropic Luvisols"
+      tests:
+        all_of:
+          - criterion_iesis: {name: anthropic}
+      notes: "anthropic (Table 2, p. 33); no text in TR10, composed from its features (item 17)."
+
+    - code: "10.3.6"
+      name: "Humic Stagnic Luvisols"
+      tests:
+        all_of:
+          - criterion_iesis: {name: stagnic}
+          - criterion_iesis: {name: humic}
+          - none_of:
+              - criterion_iesis: {name: anthropic}
+      notes: "humic and stagnic (Table 2, p. 33; text pp. 41-42)."
+
+    - code: "10.3.0"
+      name: "Stagnic Luvisols"
+      tests:
+        all_of:
+          - criterion_iesis: {name: stagnic}
+          - none_of:
+              - criterion_iesis: {name: anthropic}
+              - criterion_iesis: {name: humic}
+      notes: "stagnic (Table 2, p. 33; text pp. 41-42)."
+
+    - code: "10.2.6"
+      name: "Humic Gleyic Luvisols"
+      tests:
+        all_of:
+          - criterion_iesis: {name: gleyic}
+          - criterion_iesis: {name: humic}
+          - none_of:
+              - criterion_iesis: {name: anthropic}
+              - criterion_iesis: {name: stagnic}
+      notes: "humic and gleyic (Table 2, p. 33; text pp. 41-42)."
+
+    - code: "10.2.0"
+      name: "Gleyic Luvisols"
+      tests:
+        all_of:
+          - criterion_iesis: {name: gleyic}
+          - none_of:
+              - criterion_iesis: {name: anthropic}
+              - criterion_iesis: {name: stagnic}
+              - criterion_iesis: {name: humic}
+      notes: "gleyic (Table 2, p. 33; text pp. 41-42)."
+
+    - code: "10.6.0"
+      name: "Humic Luvisols"
+      tests:
+        all_of:
+          - criterion_iesis: {name: humic}
+          - none_of:
+              - criterion_iesis: {name: anthropic}
+              - criterion_iesis: {name: stagnic}
+              - criterion_iesis: {name: gleyic}
+      notes: "humic (Table 2, p. 33; text pp. 41-42)."
+
+    - code: "10.0.0"
+      name: "Typical Luvisols"
+      tests:
+        all_of:
+          - none_of:
+              - criterion_iesis: {name: anthropic}
+              - criterion_iesis: {name: stagnic}
+              - criterion_iesis: {name: gleyic}
+              - criterion_iesis: {name: humic}
+      notes: "none of the features keyed in this group (Table 2, p. 33; text pp. 41-42)."
+
+  "11":
+    - code: "11.5.9"
+      name: "Anthropic Calcareous Brown Earths"
+      tests:
+        all_of:
+          - criterion_iesis: {name: calcareous}
+          - criterion_iesis: {name: anthropic}
+      notes: "anthropic and calcareous (Table 2, p. 33); no text in TR10, composed from its features (item 17)."
+
+    - code: "11.5.3"
+      name: "Stagnic Calcareous Brown Earths"
+      tests:
+        all_of:
+          - criterion_iesis: {name: calcareous}
+          - criterion_iesis: {name: stagnic}
+          - none_of:
+              - criterion_iesis: {name: anthropic}
+      notes: "stagnic and calcareous (Table 2, p. 33; text pp. 42-43)."
+
+    - code: "11.5.6"
+      name: "Humic Calcareous Brown Earths"
+      tests:
+        all_of:
+          - criterion_iesis: {name: calcareous}
+          - criterion_iesis: {name: humic}
+          - none_of:
+              - criterion_iesis: {name: anthropic}
+              - criterion_iesis: {name: stagnic}
+      notes: "humic and calcareous (Table 2, p. 33; text pp. 42-43)."
+
+    - code: "11.5.0"
+      name: "Typical Calcareous Brown Earths"
+      tests:
+        all_of:
+          - criterion_iesis: {name: calcareous}
+          - none_of:
+              - criterion_iesis: {name: anthropic}
+              - criterion_iesis: {name: stagnic}
+              - criterion_iesis: {name: humic}
+      notes: "calcareous (Table 2, p. 33; text pp. 42-43)."
+
+    - code: "11.9.3"
+      name: "Stagnic Anthropic Brown Earths"
+      tests:
+        all_of:
+          - criterion_iesis: {name: anthropic}
+          - criterion_iesis: {name: stagnic}
+          - none_of:
+              - criterion_iesis: {name: calcareous}
+      notes: "stagnic and anthropic (Table 2, p. 33); no text in TR10, composed from its features (item 17)."
+
+    - code: "11.9.2"
+      name: "Gleyic Anthropic Brown Earths"
+      tests:
+        all_of:
+          - criterion_iesis: {name: anthropic}
+          - criterion_iesis: {name: gleyic}
+          - none_of:
+              - criterion_iesis: {name: calcareous}
+              - criterion_iesis: {name: stagnic}
+      notes: "gleyic and anthropic (Table 2, p. 33); no text in TR10, composed from its features (item 17)."
+
+    - code: "11.9.6"
+      name: "Humic Anthropic Brown Earths"
+      tests:
+        all_of:
+          - criterion_iesis: {name: anthropic}
+          - criterion_iesis: {name: humic}
+          - none_of:
+              - criterion_iesis: {name: calcareous}
+              - criterion_iesis: {name: stagnic}
+              - criterion_iesis: {name: gleyic}
+      notes: "humic and anthropic (Table 2, p. 33); no text in TR10, composed from its features (item 17)."
+
+    - code: "11.9.0"
+      name: "Anthropic Brown Earths"
+      tests:
+        all_of:
+          - criterion_iesis: {name: anthropic}
+          - none_of:
+              - criterion_iesis: {name: calcareous}
+              - criterion_iesis: {name: stagnic}
+              - criterion_iesis: {name: gleyic}
+              - criterion_iesis: {name: humic}
+      notes: "anthropic (Table 2, p. 33; text pp. 42-43)."
+
+    - code: "11.3.6"
+      name: "Humic Stagnic Brown Earths"
+      tests:
+        all_of:
+          - criterion_iesis: {name: stagnic}
+          - criterion_iesis: {name: humic}
+          - none_of:
+              - criterion_iesis: {name: calcareous}
+              - criterion_iesis: {name: anthropic}
+      notes: "humic and stagnic (Table 2, p. 33; text pp. 42-43)."
+
+    - code: "11.3.0"
+      name: "Stagnic Brown Earths"
+      tests:
+        all_of:
+          - criterion_iesis: {name: stagnic}
+          - none_of:
+              - criterion_iesis: {name: calcareous}
+              - criterion_iesis: {name: anthropic}
+              - criterion_iesis: {name: humic}
+      notes: "stagnic (Table 2, p. 33; text pp. 42-43)."
+
+    - code: "11.2.6"
+      name: "Humic Gleyic Brown Earths"
+      tests:
+        all_of:
+          - criterion_iesis: {name: gleyic}
+          - criterion_iesis: {name: humic}
+          - none_of:
+              - criterion_iesis: {name: calcareous}
+              - criterion_iesis: {name: anthropic}
+              - criterion_iesis: {name: stagnic}
+      notes: "humic and gleyic (Table 2, p. 33; text pp. 42-43)."
+
+    - code: "11.2.0"
+      name: "Gleyic Brown Earths"
+      tests:
+        all_of:
+          - criterion_iesis: {name: gleyic}
+          - none_of:
+              - criterion_iesis: {name: calcareous}
+              - criterion_iesis: {name: anthropic}
+              - criterion_iesis: {name: stagnic}
+              - criterion_iesis: {name: humic}
+      notes: "gleyic (Table 2, p. 33; text pp. 42-43)."
+
+    - code: "11.6.0"
+      name: "Humic Brown Earths"
+      tests:
+        all_of:
+          - criterion_iesis: {name: humic}
+          - none_of:
+              - criterion_iesis: {name: calcareous}
+              - criterion_iesis: {name: anthropic}
+              - criterion_iesis: {name: stagnic}
+              - criterion_iesis: {name: gleyic}
+      notes: "humic (Table 2, p. 33; text pp. 42-43)."
+
+    - code: "11.0.0"
+      name: "Typical Brown Earths"
+      tests:
+        all_of:
+          - none_of:
+              - criterion_iesis: {name: calcareous}
+              - criterion_iesis: {name: anthropic}
+              - criterion_iesis: {name: stagnic}
+              - criterion_iesis: {name: gleyic}
+              - criterion_iesis: {name: humic}
+      notes: "none of the features keyed in this group (Table 2, p. 33; text pp. 42-43)."
+
