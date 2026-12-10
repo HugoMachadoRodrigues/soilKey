@@ -35,7 +35,8 @@ test_that("cu2015 is registered with its rule files", {
   adj <- unique(unlist(lapply(tb$subtypes, function(t) lapply(t$list, function(s) s$adj))))
   expect_true(all(adj %in% names(tb$adjectives)))
   rd <- yaml::read_yaml(system.file("rules", "cu2015", "readings.yaml", package = "soilKey"))$readings
-  expect_equal(vapply(rd, function(x) as.integer(x$item), 0L), 1:37)
+  expect_equal(vapply(rd, function(x) as.integer(x$item), 0L), 1:38)
+  expect_equal(as.numeric(soilKey:::.system_get("cu2015")$order), 21)
   expect_true(all(vapply(rd, function(x) all(c("topic", "page", "decided", "reading") %in% names(x)), NA)))
 })
 
@@ -173,6 +174,10 @@ test_that("the salico thresholds follow the texture (item 13)", {
   expect_true(ok(0.61, 5, 85)); expect_false(ok(0.6, 5, 85))       # sand: above 0.6 %
   # EC of 15 dS/m or more
   expect_true(isTRUE(halomorfico_cu2015(.cu_set(s, soluble_salts_pct = NA_real_, ec_dS_m = 15, na_cmol = 0.5))$passed))
+  # an EC measured or bounded below 15 dS/m rules the salt route out (item 13)
+  expect_false(isTRUE(halomorfico_cu2015(.cu_set(s, soluble_salts_pct = 2, ec_dS_m = 14.9, na_cmol = 0.5))$passed))
+  expect_false(isTRUE(halomorfico_cu2015(.cu_set(s, soluble_salts_pct = 2, ec_dS_m = NA_real_,
+                                                 ec_max_dS_m = 4, na_cmol = 0.5))$passed))
   # nothing measured: undecided
   expect_true(is.na(halomorfico_cu2015(.cu_set(s, soluble_salts_pct = NA_real_, ec_dS_m = NA_real_,
                                                     na_cmol = NA_real_, ca_cmol = NA_real_))$passed))
@@ -221,6 +226,11 @@ test_that("the diagnostic-profile cases of the book: FRRL humico, FRRL and FRR a
   r <- .cu_cls(frr)
   expect_identical(r$name, "FRR agrogénico, éutrico")
   expect_identical(r$trace$perfil_diagnostico, "Aag-AB-B1fral-B2fral-C")
+  # agrogenico resting on soilKey's 20 mm threshold (item 34): grade C
+  r <- .cu_cls(.cu_set(frr, structure_size = NA_character_, ped_size_max_mm = c(25, NA, NA, NA, NA)))
+  expect_identical(r$name, "FRR agrog\u00e9nico, \u00e9utrico")
+  expect_identical(r$evidence_grade, "C")
+  expect_true(any(grepl("item 34", r$warnings)))
   # cultivation without the morphology recorded: agrogenico undecided, no subtype
   r <- .cu_cls(.cu_set(frr, structure_size = NA_character_))
   expect_true(is.na(.cu_lv(r, "subtypes")))

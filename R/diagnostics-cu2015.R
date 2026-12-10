@@ -409,7 +409,10 @@
               ifelse(!is.na(thr), ifelse(thr == 0.8, x$salts >= 0.8, x$salts > thr),
                      ifelse(x$salts > 1, TRUE, ifelse(x$salts <= 0.6, FALSE, NA))))
   by_ec <- ifelse(!is.na(x$ec), x$ec >= 15, ifelse(!is.na(x$ec_max) & x$ec_max < 15, FALSE, NA))
-  .cu_vor(by_salt, by_ec)
+  # v0.9.506 (Hugo, 2026-12-09, cu_2015 item 13): an EC measured, or known
+  # by an upper bound, below 15 dS/m rules the row out, whatever the soluble
+  # salts (a measured value decides)
+  ifelse(by_ec %in% FALSE, FALSE, .cu_vor(by_salt, by_ec))
 }
 .cu_salico <- function(pedon) {
   x <- .cu_x(pedon)

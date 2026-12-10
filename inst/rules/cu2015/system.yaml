@@ -1,8 +1,8 @@
 # Registry entry for this classification system (read by R/systems-registry.R).
-# v0.9.506: order 18 is the next free number on this branch; the other new
-# systems in flight also take 18, so the numbers are set when they are merged.
+# v0.9.506 (Hugo, 2026-12-09): registry orders of the new systems: Poland 18,
+# Austria 19, Netherlands 20, Cuba 21, Romania 22, Ireland 23.
 id: cu2015
-order: 18
+order: 21
 aliases: [cu_2015, cuba, cuban, clasificacion_cuba]
 legacy: false
 default: false

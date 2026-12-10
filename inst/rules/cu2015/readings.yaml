@@ -70,7 +70,7 @@ readings:
     topic: "Sálico, nátrico, sodic"
     page: "pp. 23-24, 35"
     decided: "Hugo, 2026-12-09"
-    reading: "Sálico, 20 cm or more: soluble salts above 1 % in a clayey texture, 0.8 % or more in a clay loam and in the textures the text leaves out (loam, silt loam, silt), above 0.6 % in a sand or sandy loam; or an EC of 15 dS/m or more. An EC known only as an upper bound under 15 rules a row out. Nátrico: Na 15 % or more of the sum of exchangeable bases, as printed; esp_pct only where the bases are missing, flagged (grade C at most); in a row of the argílico."
+    reading: "Sálico, 20 cm or more: soluble salts above 1 % in a clayey texture, 0.8 % or more in a clay loam and in the textures the text leaves out (loam, silt loam, silt), above 0.6 % in a sand or sandy loam; or an EC of 15 dS/m or more. An EC measured, or known by an upper bound, below 15 dS/m rules the row out whatever the soluble salts (Hugo, 2026-12-09: a measured value decides). Nátrico: Na 15 % or more of the sum of exchangeable bases, as printed; esp_pct only where the bases are missing, flagged (grade C at most); in a row of the argílico."
   - item: 14
     topic: "Humificado, húmico, hiperhúmico, mullido"
     page: "pp. 22-23, 30-31"
@@ -169,25 +169,30 @@ readings:
   - item: 33
     topic: "Placing the horizons"
     page: "pp. 16-19, 36-37"
-    decided: "Implementation, 2026-12-09 (Hugo's rules applied)"
+    decided: "Hugo, 2026-12-09"
     reading: "The B is the B, BA, (B), Bw and BC rows starting within 100 cm (the AB rows are not B); without designations, the mineral rows under the first one. A leading Roman or Arabic numeral (discontinuity) is dropped. The A is the run of A rows from the mineral surface (the first mineral row without designations). Without designations the Poco Evolucionados (no B) and the Húmico Sialíticos (no defined B) are undecided, unless an argílico (a B) or a sandy profile to 100 cm (no B) decides it."
   - item: 34
     topic: "Agrogénico thresholds"
     page: "p. 25"
-    decided: "Implementation, 2026-12-09"
-    reading: "Coarse blocks or prisms: structure size coarse or very coarse, or peds of 20 mm or more; high bulk density: 1.40 g/cm3 or more. Both are soilKey's numbers; the text gives none."
+    decided: "Hugo, 2026-12-09"
+    reading: "Coarse blocks or prisms: structure size coarse or very coarse, or peds of 20 mm or more; high bulk density: 1.40 g/cm3 or more. Both are soilKey's numbers, flagged: the text gives none (p. 25 says only coarse aggregates and a high bulk density). A subtype whose agrogénico rests on them (undecided without them, and the outcome would change) has evidence grade C at most, with a warning (Hugo, 2026-12-09)."
   - item: 35
     topic: "Mullido"
     page: "p. 31"
-    decided: "Implementation, 2026-12-09"
+    decided: "Hugo, 2026-12-09"
     reading: "All criteria of p. 31 are decisive except the citric P2O5 under 1500 mg/kg, which is confirmatory (tested where measured, item 6 applied): it is almost never recorded. A missing dry colour leaves mullido undecided. 10 cm suffice over hard rock."
   - item: 36
     topic: "Adjectives read from field records"
     page: "pp. 26, 28-29, 34-35, 72-73"
-    decided: "Implementation, 2026-12-09 (Hugo's rules applied)"
+    decided: "Hugo, 2026-12-09"
     reading: "Vertic properties ((v)): slickensides recorded or cracks in a row within 100 cm, short of a vértico horizon. Eslítico: 40 cm or more of 40 % clay or more with blocky or prismatic peds over 10 cm and no slickensides. Álbico, antrácuico and hidrágrico by soilKey's WRB albic(), anthraquic() and hydragric(). Subacuático: water recorded above the surface up to 100 cm, or subaqueous. Hídrico (Histosols): a water table recorded at 30 cm or less (soilKey's value for 'from or near the surface'); not recorded, absent. Límnico: limnic material of more than 5 cm. Protorrendzina Negra or Roja by the hue of the A (5YR or redder is Roja). The rice Antrosol ferrálico amarillento or rojo: CEC of the clay 20 to 30 and the colour class in the thickest B row."
   - item: 37
     topic: "Genus of the Histosols"
     page: "pp. 72-73"
-    decided: "Implementation, 2026-12-09"
+    decided: "Hugo, 2026-12-09"
     reading: "The text names carbonates, salinity and sulfidic materials as the genera of the Histosols but identifies none; soilKey gives only the carbonate leaching, read from the uppermost (organic) row in place of the A."
+  - item: 38
+    topic: "Finding: adjective combinations the closed list does not have"
+    page: "pp. 38-88"
+    decided: "Hugo, 2026-12-09"
+    reading: "The strict closed list stays (item 3). On the 22 Cuban profiles of ISIS (1991-1992), 11 profiles end at their type because the adjectives that pass are a combination the text does not list: in the Pardo (P) agrogénico y vértico (2 profiles), cálcico y estágnico, cálcico, vértico y estágnico, cálcico, vértico y gléyico, húmico, cálcico y vértico, vértico y estágnico (1 each); in the FRR nodular ferruginoso alone (2); in the VP estágnico y agrogénico (1); in the FL húmico alone (1). A record for the authors or for an update of the list, not a reason to name these profiles."

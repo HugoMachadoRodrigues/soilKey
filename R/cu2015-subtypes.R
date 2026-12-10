@@ -45,16 +45,20 @@
 # of 20 mm or more) or a high bulk density (1.40 g/cm3 or more, soilKey's
 # threshold). The organic matter under 2.5 % is not required. Without the
 # record of cultivation: absent (a note in the result).
-.cu_agrogenico <- function(pedon, x) {
+.cu_agrogenico <- function(pedon, x, thresholds = TRUE) {
   if (!.cu_cultivated(pedon, x)) return(FALSE)
   a <- .cu_rows_A(x)
   if (!length(a)) return(FALSE)
   r <- a[1L]
   st <- x$st[r]; sz <- x$st_size[r]
   blk <- if (is.na(st)) NA else grepl("block|prism|angular|polyhed", st)
-  coarse <- if (!is.na(x$ped_mm[r])) x$ped_mm[r] >= 20 else if (is.na(sz)) NA else grepl("coarse|thick|very", sz)
+  # v0.9.506 (Hugo, 2026-12-09, cu_2015 item 34): the 20 mm and 1.40 g/cm3
+  # are soilKey's numbers, not the text's; thresholds = FALSE leaves them
+  # out, so that a decision resting on them can be found and graded C
+  by_size <- if (is.na(sz)) NA else grepl("coarse|thick|very", sz)
+  coarse <- if (!is.na(x$ped_mm[r]) && thresholds) .cu_or(x$ped_mm[r] >= 20, by_size) else by_size
   morph <- .cu_and(blk, coarse)
-  dense <- if (is.na(x$bd[r])) NA else x$bd[r] >= 1.40
+  dense <- if (is.na(x$bd[r]) || !thresholds) NA else x$bd[r] >= 1.40
   .cu_or(morph, dense)
 }
 
@@ -302,8 +306,24 @@
     if (any(c("agrogenico", "erogenico") %in% vocab))
       notes <- c(notes, paste("Agrogenico and erogenico need the history of the site (cultivation, erosion degree);",
                               "none is recorded, so they are read as absent (item 23)."))
+  # item 34: the subtype rests on soilKey's agrogenico thresholds when,
+  # without them, agrogenico would be undecided and the outcome could change
+  rests_on_34 <- FALSE
+  if ("agrogenico" %in% vocab && !is.na(vals[["agrogenico"]])) {
+    alt <- tryCatch(.cu_agrogenico(pedon, x, thresholds = FALSE), error = function(e) NA)
+    if (is.na(alt)) {
+      v2 <- vals; v2[["agrogenico"]] <- !vals[["agrogenico"]]
+      if (!length(und)) rests_on_34 <- !identical(.cu_match_subtype(v2, lst), .cu_match_subtype(vals, lst))
+      else rests_on_34 <- TRUE
+    }
+  }
   if (length(outcomes) == 1L && outcomes > 0L) {
     s <- lst[[outcomes]]
+    if (rests_on_34) {
+      if (!is.na(res$evidence_grade) && res$evidence_grade %in% c("A", "B")) res$evidence_grade <- "C"
+      notes <- c(notes, paste("Agrogenico is decided by soilKey's thresholds (peds of 20 mm, bulk density",
+                              "1.40 g/cm3), which the text does not give (item 34): the evidence grade is at most C."))
+    }
     add <- data.frame(level = "subtypes", code = paste0(type, paste(vapply(unlist(s$adj) %||% character(0),
              function(i) tb$adjectives[[i]]$code %||% "", ""), collapse = "")), name = s$name, stringsAsFactors = FALSE)
     for (cn in setdiff(names(lv), names(add))) add[[cn]] <- if (cn == "name_native") s$name else NA_character_
