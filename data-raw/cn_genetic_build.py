@@ -399,3 +399,82 @@ with open("%s/name_hints.csv" % out_dir, "w", encoding="utf-8", newline="") as f
     w.writerow(["word", "property", "wrb2022_qualifier"])
     for h in HINTS:
         w.writerow(h)
+
+# --------------------------------------------------------------------------
+# Second Survey names -> GB/T 17296-2009 (v0.9.507, Hugo, 2026-12-09,
+# addendum): the aliases of Tables 1 to 5 of the Third National Soil
+# Survey's norm for calibrating soil-type names (第三次全国土壤普查土壤类型名称
+# 校准技术规范（修订版）, in 第三次全国土壤普查技术规程规范, pp. 27-30), which
+# the norm itself calls partial examples. targets: GB names, ";" between the
+# candidates of a conditional alias (no default); empty: assigned by profile.
+# Names that are themselves GB names (冲积土, 塿土, the three 石灰土 subgroups,
+# 盐土, 盐碱土, 灰化土, the ××性土 subgroups) are left to the GB table; 灰化土 is
+# noted in the README.
+# --------------------------------------------------------------------------
+ALIASES = [
+    # table, page, old name, old level, targets, conditional, condition
+    (1, 27, "黏磐黄棕壤", "subgroup", "黄褐土", False, "on Xiashu loess, B base saturation over 80 %; subgroup 粘盘黄褐土 (B122)"),
+    (1, 27, "粘磐黄棕壤", "subgroup", "黄褐土", False, "as 黏磐黄棕壤"),
+    (1, 27, "侵蚀型红壤", "subgroup", "红壤性土;石质土;粗骨土", True, "A-(B)-C: the ××性土 subgroup; A-R with topsoil under 10 cm: 石质土; gravel over 50 %: 粗骨土"),
+    (1, 27, "粗骨性红壤", "subgroup", "红壤性土;石质土;粗骨土", True, "as 侵蚀型红壤"),
+    (1, 27, "粗骨性黄壤", "subgroup", "黄壤性土;石质土;粗骨土", True, "as 侵蚀型红壤"),
+    (1, 27, "河淤土", "subgroup", "冲积土", False, "Heilongjiang: great group 新积土, subgroup 冲积土"),
+    (1, 27, "层状草甸土", "subgroup", "冲积土", False, "Heilongjiang: great group 新积土, subgroup 冲积土"),
+    (1, 27, "泛滥地草甸土", "subgroup", "冲积土", False, "Heilongjiang: great group 新积土, subgroup 冲积土"),
+    (1, 27, "生草草甸土", "subgroup", "冲积土", False, "Heilongjiang: great group 新积土, subgroup 冲积土"),
+    (2, 28, "基性岩土", "great_group", "基性岩火山灰土", False, "Jiangsu: subgroup of 火山灰土"),
+    (2, 28, "山地棕壤", "great_group", "棕壤", False, "subgroup from the profile (典型棕壤, 棕壤性土 ...)"),
+    (2, 28, "山地黄棕壤", "great_group", "黄棕壤", False, "subgroup from the profile"),
+    (2, 28, "山地褐土", "great_group", "褐土", False, "subgroup from the profile"),
+    (3, 28, "岩性土", "great_group", "紫色土;石灰(岩)土", True, "on purple rocks: 紫色土; on limestone: 石灰(岩)土"),
+    (3, 28, "菜园土", "great_group", "", True, "the parent soil, from the profile and the surrounding soils (潮土, 红壤 ...)"),
+    (3, 28, "红土", "great_group", "红粘土", False, "Shaanxi, Gansu: Tertiary red clay under eroded loess"),
+    (3, 28, "黄土", "great_group", "黄绵土", False, "Shaanxi, Inner Mongolia: loess without marked development"),
+    (4, 29, "灰棕壤", "great_group", "暗棕壤", False, ""),
+    (4, 29, "山地灰化土", "great_group", "暗棕壤", False, ""),
+    (4, 29, "山地生草灰化土", "great_group", "暗棕壤", False, ""),
+    (4, 29, "棕色森林土", "great_group", "暗棕壤", False, ""),
+    (4, 29, "暗棕色森林土", "great_group", "暗棕壤", False, ""),
+    (4, 29, "浅色草甸土", "great_group", "潮土", False, "Shanxi, Hebei, Liaoning"),
+    (4, 29, "高山草甸土", "great_group", "草毡土", False, ""),
+    (4, 29, "亚高山草甸土", "great_group", "黑毡土", False, ""),
+    (4, 29, "高山草原土", "great_group", "寒钙土", False, ""),
+    (4, 29, "亚高山草原土", "great_group", "冷钙土", False, ""),
+    (5, 29, "草甸土型水稻土", "subgroup", "水稻土", False, "subgroup by water regime, from the profile"),
+    (5, 29, "黑土型水稻土", "subgroup", "水稻土", False, "subgroup by water regime, from the profile"),
+    (5, 29, "白浆土型水稻土", "subgroup", "水稻土", False, "subgroup by water regime, from the profile"),
+    (5, 29, "红壤性水稻土", "subgroup", "水稻土", False, "subgroup by water regime, from the profile"),
+    (5, 29, "紫色土型水稻土", "subgroup", "水稻土", False, "subgroup by water regime, from the profile"),
+    (5, 29, "冲积性水稻土", "subgroup", "水稻土", False, "subgroup by water regime, from the profile"),
+    (5, 29, "黄壤性水稻土", "subgroup", "水稻土", False, "subgroup by water regime, from the profile"),
+    (5, 29, "石灰土性水稻土", "subgroup", "水稻土", False, "subgroup by water regime, from the profile"),
+    (5, 29, "幼年水稻土", "subgroup", "水稻土", False, "subgroup by water regime, from the profile"),
+    (5, 30, "生草棕壤", "subgroup", "典型棕壤", False, ""),
+    (5, 30, "草甸棕壤", "subgroup", "潮棕壤", False, ""),
+    (5, 30, "草甸褐土", "subgroup", "潮褐土", False, ""),
+    (5, 30, "褐土化潮土", "subgroup", "脱潮土", False, ""),
+    (5, 30, "褐潮土", "subgroup", "脱潮土", False, ""),
+    (5, 30, "淡褐土", "subgroup", "石灰性褐土", False, "calcareous throughout (Shanxi)"),
+    (5, 30, "碳酸盐褐土", "subgroup", "石灰性褐土", False, "calcareous throughout (Shanxi)"),
+    (5, 30, "沼泽化潮土", "subgroup", "湿潮土", False, ""),
+    (5, 30, "黄潮土", "subgroup", "典型潮土", False, "loessial alluvium"),
+    (5, 30, "准灰棕壤", "subgroup", "暗棕壤性土", False, ""),
+    (5, 30, "脱沼泽草甸土", "subgroup", "潜育草甸土", False, ""),
+    (5, 30, "灰草甸土", "subgroup", "石灰性草甸土", False, ""),
+    (5, 30, "灰色草甸土", "subgroup", "石灰性草甸土", False, ""),
+]
+upper = {}
+for o in out:
+    if o["level"] in ("great_group", "subgroup") and "not_subdivided" not in o["flags"]:
+        upper.setdefault(o["name_zh"], o["code"])
+with open("%s/second_survey_aliases.csv" % out_dir, "w", encoding="utf-8", newline="") as f:
+    w = csv.writer(f, lineterminator="\n")
+    w.writerow(["alias", "alias_level", "target_names", "target_codes", "conditional",
+                "condition", "table", "page"])
+    for tb, pg, a, lv, tg, cond, note in ALIASES:
+        assert a not in name_of.values(), a
+        names = [x for x in tg.split(";") if x]
+        codes = [upper[x] for x in names]
+        w.writerow([a, lv, ";".join(names), ";".join(codes), "TRUE" if cond else "FALSE",
+                    note, str(tb), str(pg)])
+print(len(ALIASES), "aliases")

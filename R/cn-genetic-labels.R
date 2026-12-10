@@ -27,7 +27,7 @@
   rd <- function(f) {
     x <- utils::read.csv(file.path(dir, f), stringsAsFactors = FALSE, encoding = "UTF-8",
                          colClasses = "character", na.strings = character(0))
-    for (k in intersect(names(x), c("not_subdivided", "other_99", "duplicate_code", "homonym",
+    for (k in intersect(names(x), c("conditional", "not_subdivided", "other_99", "duplicate_code", "homonym",
                                      "glyph_corrected", "misprint", "uncertain")))
       x[[k]] <- x[[k]] == "TRUE"
     for (k in names(x)) if (is.character(x[[k]])) x[[k]] <- enc2utf8(x[[k]])
@@ -35,7 +35,7 @@
   }
   t <- list(codes = rd("gbt17296_2009.csv"), annex = rd("gbt17296_2000_to_2009.csv"),
             corr = rd("greatgroup_correspondence.csv"), variants = rd("variants.csv"),
-            hints = rd("name_hints.csv"))
+            hints = rd("name_hints.csv"), aliases = rd("second_survey_aliases.csv"))
   t$idx <- split(seq_len(nrow(t$codes)), t$codes$code)
   .cng_cache$t <- t
   t
@@ -196,6 +196,30 @@
   r
 }
 
+# v0.9.507 (Hugo, 2026-12-09, addendum): a Second Survey name that the
+# Third Survey norm for calibrating soil-type names maps to the GB/T
+# 17296-2009 name (its Tables 1 to 5, pp. 27-30, partial examples). A
+# conditional alias gives its candidates without a default; an alias with
+# no target (assigned from the profile) is not read.
+.cng_read_alias <- function(nm, t, flags = character(0), notes = character(0), level = NULL) {
+  al <- t$aliases[t$aliases$alias == nm, , drop = FALSE]
+  # a label of a given level reads only the old names of that level
+  if (!is.null(level)) al <- al[al$alias_level == level, , drop = FALSE]
+  if (!nrow(al)) return(NULL)
+  al <- al[1, ]
+  src <- sprintf("alias (Third Survey norm, table %s, p. %s)", al$table, al$page)
+  cond <- if (nzchar(al$condition)) paste0(": ", al$condition) else ""
+  codes <- strsplit(al$target_codes, ";", fixed = TRUE)[[1]]
+  if (!length(codes))
+    return(list(status = "not_read", notes = c(notes, sprintf("'%s': %s, no fixed target%s", nm, src, cond))))
+  nt <- c(notes, sprintf("'%s' read as %s by the %s%s", nm, gsub(";", " or ", al$target_names, fixed = TRUE),
+                         src, cond))
+  cand <- do.call(rbind, lapply(codes, function(cc)
+    .cng_candidate(cc, names(.CNG_CODE_LEN)[.CNG_CODE_LEN == nchar(cc)], t,
+                   flags = c(flags, "alias_third_survey"), notes = nt)))
+  list(status = if (length(codes) > 1L) "ambiguous" else "read_alias", cand = cand)
+}
+
 .cng_read_name <- function(nm, t, edition, level = NULL, flags = character(0),
                            notes = character(0)) {
   r <- .cng_name_rows(nm, t, level)
@@ -217,15 +241,28 @@
     return(list(status = st, cand = cands))
   }
   # a 2000 name (Annex A Tables A.11, A.12; deleted classes, A.4, A.5)
+  r00 <- NULL
   a <- t$annex[t$annex$name_2000 == nm & t$annex$change %in% c("renamed", "deleted_in_2009"), , drop = FALSE]
   if (nrow(a)) {
     a <- a[1, ]
     tab <- sprintf("Annex A Table %s, p. %s", a$table, a$page)
-    if (a$change == "renamed")
-      return(.cng_read_code09(a$code_2009, t, flags = c(flags, "name_2000"),
+    r00 <- if (a$change == "renamed")
+      .cng_read_code09(a$code_2009, t, flags = c(flags, "name_2000"),
         notes = c(notes, sprintf("'%s' is the 2000 name of %s, renamed %s in 2009 (%s)", nm,
-                                 a$code_2009, a$name_2009, tab))))
-    return(.cng_read_code00(a$code_2000, t, edition_note = notes))
+                                 a$code_2009, a$name_2009, tab)))
+    else .cng_read_code00(a$code_2000, t, edition_note = notes)
+  }
+  ral <- .cng_read_alias(nm, t, flags, notes, level)
+  if (is.null(ral)) {
+    if (!is.null(r00)) return(r00)
+  } else {
+    if (is.null(r00)) return(ral)
+    # v0.9.507 (Hugo, 2026-12-09, addendum): a 2000 name that is also a
+    # Second Survey name of the Third Survey norm (heyu tu) gives both
+    if (is.null(r00$cand)) return(ral)
+    cc <- rbind(r00$cand, ral$cand)
+    return(list(status = if (length(unique(cc$code)) > 1L) "ambiguous" else ral$status, cand = cc,
+                notes = c(r00$notes, ral$notes)))
   }
   # "other" + a family name whose 99 species is not printed
   if (startsWith(nm, .CNG_OTHER)) {
@@ -319,7 +356,8 @@
       return(r2)
     }
   }
-  list(status = "not_read", notes = c(ednote, sprintf("'%s' is not a name of GB/T 17296-2009 or of its 2000 edition (Annex A)", x)))
+  if (length(r$notes) && any(grepl("Third Survey norm", r$notes, fixed = TRUE))) return(r)
+  list(status = "not_read", notes = c(ednote, sprintf("'%s' is not a name of GB/T 17296-2009, of its 2000 edition (Annex A) or of the Second Survey aliases", x)))
 }
 
 # Collapse the candidates of one label into one row: a level whose code all
@@ -386,6 +424,17 @@
 #' attribute \code{"candidates"}. The code C2131122, printed twice in the
 #' standard (p. 30), gives both species, flagged \code{duplicate_code}.
 #'
+#' \strong{Second Survey names}: an old county-level name that the Third
+#' National Soil Survey's norm for calibrating soil-type names maps to a
+#' GB/T 17296-2009 name (its Tables 1 to 5, partial examples; e.g. the old
+#' alpine meadow soil to the felty soils M11) is read through the table
+#' \code{second_survey_aliases.csv}, status \code{"read_alias"}, flagged
+#' \code{alias_third_survey}, the note naming the table and page. An alias
+#' whose target depends on the profile or the region gives its candidates
+#' without a default (status \code{"ambiguous"}); one assigned from the
+#' profile alone is not read. With \code{level}, only old names of that
+#' level (in the old classification) are read as aliases.
+#'
 #' \strong{English names} are given for orders, suborders and great groups
 #' (working translations, to be replaced by those of a published source) and
 #' for the subgroups composed from them (\code{"Typic red earths"}); families
@@ -419,7 +468,8 @@
 #' @param pedon Optional \code{\link{PedonRecord}} (one label) or list of
 #'   them, one per label.
 #' @return A data frame, one row per label: \code{label}, \code{edition},
-#'   \code{status} (\code{"read"}, \code{"read_variant"}, \code{"ambiguous"},
+#'   \code{status} (\code{"read"}, \code{"read_variant"}, \code{"read_alias"},
+#'   \code{"ambiguous"},
 #'   \code{"user_extension"}, \code{"deleted_in_2009"},
 #'   \code{"code_cancelled"}, \code{"not_read"}), \code{code} (the 2009
 #'   code, candidates separated by "; "), \code{level}, \code{name_zh},

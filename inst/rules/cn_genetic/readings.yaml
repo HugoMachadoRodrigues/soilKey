@@ -56,3 +56,7 @@ readings:
     page: "p. 1"
     version: "0.9.507"
     reading: "Option a: the whole table (codes and names, which are facts) is shipped, citing the standard; its declared use is a coding table for information systems (scope, p. 1) (Hugo, 2026-12-09)."
+  - topic: "Second Survey names through the Third Survey naming norm (addendum)"
+    page: "norm pp. 24-30 (Tables 1-5, pp. 27-30)"
+    version: "0.9.507"
+    reading: "The Third National Soil Survey's norm for calibrating soil-type names (revised edition, 2023) keeps the orders, suborders, great groups and subgroups of GB/T 17296-2009 and is no new class list; it holds no correspondence with CST or WRB, and its criteria (Appendices 1 and 2) are central concepts, not a key, so the reader stays as decided. Its Tables 1 to 5 (partial examples) map 49 old Second Survey names to GB names; they are read as aliases (second_survey_aliases.csv), flagged 'alias (Third Survey norm, table N)'. A conditional alias (the target by region or profile) gives its candidates without a default; 菜园土 (assigned from the profile) is not read; old names that are GB names are read as GB names. The Third Survey's provisional classification system is not in hand. The norm counts 638 families and 3244 soil species against the 639 and 3237 of the table as printed (Hugo, 2026-12-09)."

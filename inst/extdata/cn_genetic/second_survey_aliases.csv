@@ -1,0 +1,50 @@
+alias,alias_level,target_names,target_codes,conditional,condition,table,page
+黏磐黄棕壤,subgroup,黄褐土,B12,FALSE,"on Xiashu loess, B base saturation over 80 %; subgroup 粘盘黄褐土 (B122)",1,27
+粘磐黄棕壤,subgroup,黄褐土,B12,FALSE,as 黏磐黄棕壤,1,27
+侵蚀型红壤,subgroup,红壤性土;石质土;粗骨土,A135;G26;G25,TRUE,A-(B)-C: the ××性土 subgroup; A-R with topsoil under 10 cm: 石质土; gravel over 50 %: 粗骨土,1,27
+粗骨性红壤,subgroup,红壤性土;石质土;粗骨土,A135;G26;G25,TRUE,as 侵蚀型红壤,1,27
+粗骨性黄壤,subgroup,黄壤性土;石质土;粗骨土,A214;G26;G25,TRUE,as 侵蚀型红壤,1,27
+河淤土,subgroup,冲积土,G132,FALSE,"Heilongjiang: great group 新积土, subgroup 冲积土",1,27
+层状草甸土,subgroup,冲积土,G132,FALSE,"Heilongjiang: great group 新积土, subgroup 冲积土",1,27
+泛滥地草甸土,subgroup,冲积土,G132,FALSE,"Heilongjiang: great group 新积土, subgroup 冲积土",1,27
+生草草甸土,subgroup,冲积土,G132,FALSE,"Heilongjiang: great group 新积土, subgroup 冲积土",1,27
+基性岩土,great_group,基性岩火山灰土,G223,FALSE,Jiangsu: subgroup of 火山灰土,2,28
+山地棕壤,great_group,棕壤,B21,FALSE,"subgroup from the profile (典型棕壤, 棕壤性土 ...)",2,28
+山地黄棕壤,great_group,黄棕壤,B11,FALSE,subgroup from the profile,2,28
+山地褐土,great_group,褐土,C21,FALSE,subgroup from the profile,2,28
+岩性土,great_group,紫色土;石灰(岩)土,G23;G21,TRUE,on purple rocks: 紫色土; on limestone: 石灰(岩)土,3,28
+菜园土,great_group,,,TRUE,"the parent soil, from the profile and the surrounding soils (潮土, 红壤 ...)",3,28
+红土,great_group,红粘土,G12,FALSE,"Shaanxi, Gansu: Tertiary red clay under eroded loess",3,28
+黄土,great_group,黄绵土,G11,FALSE,"Shaanxi, Inner Mongolia: loess without marked development",3,28
+灰棕壤,great_group,暗棕壤,B31,FALSE,,4,29
+山地灰化土,great_group,暗棕壤,B31,FALSE,,4,29
+山地生草灰化土,great_group,暗棕壤,B31,FALSE,,4,29
+棕色森林土,great_group,暗棕壤,B31,FALSE,,4,29
+暗棕色森林土,great_group,暗棕壤,B31,FALSE,,4,29
+浅色草甸土,great_group,潮土,H21,FALSE,"Shanxi, Hebei, Liaoning",4,29
+高山草甸土,great_group,草毡土,M11,FALSE,,4,29
+亚高山草甸土,great_group,黑毡土,M12,FALSE,,4,29
+高山草原土,great_group,寒钙土,M21,FALSE,,4,29
+亚高山草原土,great_group,冷钙土,M22,FALSE,,4,29
+草甸土型水稻土,subgroup,水稻土,L11,FALSE,"subgroup by water regime, from the profile",5,29
+黑土型水稻土,subgroup,水稻土,L11,FALSE,"subgroup by water regime, from the profile",5,29
+白浆土型水稻土,subgroup,水稻土,L11,FALSE,"subgroup by water regime, from the profile",5,29
+红壤性水稻土,subgroup,水稻土,L11,FALSE,"subgroup by water regime, from the profile",5,29
+紫色土型水稻土,subgroup,水稻土,L11,FALSE,"subgroup by water regime, from the profile",5,29
+冲积性水稻土,subgroup,水稻土,L11,FALSE,"subgroup by water regime, from the profile",5,29
+黄壤性水稻土,subgroup,水稻土,L11,FALSE,"subgroup by water regime, from the profile",5,29
+石灰土性水稻土,subgroup,水稻土,L11,FALSE,"subgroup by water regime, from the profile",5,29
+幼年水稻土,subgroup,水稻土,L11,FALSE,"subgroup by water regime, from the profile",5,29
+生草棕壤,subgroup,典型棕壤,B211,FALSE,,5,30
+草甸棕壤,subgroup,潮棕壤,B213,FALSE,,5,30
+草甸褐土,subgroup,潮褐土,C214,FALSE,,5,30
+褐土化潮土,subgroup,脱潮土,H213,FALSE,,5,30
+褐潮土,subgroup,脱潮土,H213,FALSE,,5,30
+淡褐土,subgroup,石灰性褐土,C212,FALSE,calcareous throughout (Shanxi),5,30
+碳酸盐褐土,subgroup,石灰性褐土,C212,FALSE,calcareous throughout (Shanxi),5,30
+沼泽化潮土,subgroup,湿潮土,H214,FALSE,,5,30
+黄潮土,subgroup,典型潮土,H211,FALSE,loessial alluvium,5,30
+准灰棕壤,subgroup,暗棕壤性土,B316,FALSE,,5,30
+脱沼泽草甸土,subgroup,潜育草甸土,H114,FALSE,,5,30
+灰草甸土,subgroup,石灰性草甸土,H112,FALSE,,5,30
+灰色草甸土,subgroup,石灰性草甸土,H112,FALSE,,5,30

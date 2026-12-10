@@ -235,3 +235,32 @@ test_that("a declared genetic notation stays the Chinese horizon notation of the
   expect_equal(classify_cst2001(p, on_missing = "silent")$name, r0)
   expect_equal(translate_cn_genetic_label(pedon = p)$code, "A11")
 })
+
+test_that("Second Survey names through the Third Survey norm (addendum)", {
+  t <- .cng_tables()
+  expect_equal(nrow(t$aliases), 49L)
+  # no alias is itself a name of the standard
+  expect_false(any(t$aliases$alias %in% t$codes$name_zh))
+  # every target code is in the standard with its name
+  tc <- unlist(strsplit(t$aliases$target_codes, ";", fixed = TRUE))
+  expect_true(all(tc %in% t$codes$code))
+  x <- tr(c("\u9ad8\u5c71\u8349\u7538\u571f",          # gaoshan caodian tu (Table 4)
+            "\u8910\u6f6e\u571f",                          # he chao tu (Table 5)
+            "\u5ca9\u6027\u571f",                          # yanxing tu (Table 3, conditional)
+            "\u83dc\u56ed\u571f",                          # caiyuan tu (no target)
+            "\u6cb3\u6de4\u571f",                          # heyu tu: alias and 2000 name
+            "\u9ecf\u78d0\u9ec4\u68d5\u58e4"))           # nianpan huangzong rang (Table 1)
+  expect_equal(x$status, c("read_alias", "read_alias", "ambiguous", "not_read", "ambiguous", "read_alias"))
+  expect_equal(x$code[1], "M11")
+  expect_equal(x$code[2], "H213")
+  expect_setequal(strsplit(x$code[3], "; ")[[1]], c("G23", "G21"))
+  expect_setequal(strsplit(x$code[5], "; ")[[1]], c("L1111114", "G132"))
+  expect_equal(x$code[6], "B12")
+  expect_match(x$flags[1], "alias_third_survey")
+  expect_match(x$notes[1], "alias (Third Survey norm, table 4, p. 29)", fixed = TRUE)
+  expect_match(x$notes[4], "Third Survey norm, table 3", fixed = TRUE)
+  # with a level, only the old names of that level: hong tu is an old great
+  # group (Table 3), not a soil species
+  expect_equal(tr("\u7ea2\u571f")$code, "G12")
+  expect_equal(tr("\u7ea2\u571f", level = "species")$status, "not_read")
+})

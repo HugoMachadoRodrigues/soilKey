@@ -31,7 +31,8 @@ them, one per label.}
 }
 \value{
 A data frame, one row per label: \code{label}, \code{edition},
-  \code{status} (\code{"read"}, \code{"read_variant"}, \code{"ambiguous"},
+  \code{status} (\code{"read"}, \code{"read_variant"}, \code{"read_alias"},
+  \code{"ambiguous"},
   \code{"user_extension"}, \code{"deleted_in_2009"},
   \code{"code_cancelled"}, \code{"not_read"}), \code{code} (the 2009
   code, candidates separated by "; "), \code{level}, \code{name_zh},
@@ -87,6 +88,17 @@ C112 and the soil species C2111411) gives every candidate, status
 then filled only where the candidates agree, the candidates being in the
 attribute \code{"candidates"}. The code C2131122, printed twice in the
 standard (p. 30), gives both species, flagged \code{duplicate_code}.
+
+\strong{Second Survey names}: an old county-level name that the Third
+National Soil Survey's norm for calibrating soil-type names maps to a
+GB/T 17296-2009 name (its Tables 1 to 5, partial examples; e.g. the old
+alpine meadow soil to the felty soils M11) is read through the table
+\code{second_survey_aliases.csv}, status \code{"read_alias"}, flagged
+\code{alias_third_survey}, the note naming the table and page. An alias
+whose target depends on the profile or the region gives its candidates
+without a default (status \code{"ambiguous"}); one assigned from the
+profile alone is not read. With \code{level}, only old names of that
+level (in the old classification) are read as aliases.
 
 \strong{English names} are given for orders, suborders and great groups
 (working translations, to be replaced by those of a published source) and

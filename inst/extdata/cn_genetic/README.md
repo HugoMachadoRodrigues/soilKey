@@ -108,6 +108,48 @@ Words of a subgroup name and the property they name, with the WRB 2022
 qualifier that would show it (item 2). A hint is inferred from the name; it
 is not a correspondence.
 
+## second_survey_aliases.csv (49 rows)
+
+Old names of the Second National Soil Survey (county soil maps and soil
+monographs) and the GB/T 17296-2009 names they stand for, from Tables 1 to 5
+of the Third National Soil Survey's norm for calibrating soil-type names:
+
+> 第三次全国土壤普查土壤类型名称校准技术规范（修订版） (Technical specification
+> for the calibration of soil type names of the Third National Soil Survey,
+> revised edition). In: 第三次全国土壤普查技术规程规范, pp. 24-65 (Tables 1-5,
+> pp. 27-30). 2023.
+
+The norm calls these tables partial examples (部分样例), so the list is not
+complete. Columns: `alias` (the old name as the norm prints it; 黏磐黄棕壤 also
+written with 粘), `alias_level` (its level in the old classification),
+`target_names` and `target_codes` (the GB class, ";" between the candidates
+of a conditional alias), `conditional` (the target depends on the profile or
+the region: no default), `condition` (the norm's condition, paraphrased),
+`table`, `page`. 菜园土 has no target: the norm assigns it to its parent soil
+from the profile. Old names that are themselves GB names are left to the GB
+table: 冲积土, 塿土, the 黑色, 红色 and 棕色石灰土, 盐土 (suborder K1), 盐碱土
+(order K), the ××性土 subgroups, and 灰化土, which the norm reads as 暗棕壤 in
+the north-east but which is the great group B42 of the standard. 河淤土 is
+both a Second Survey name (Table 1: 冲积土) and the 2000 name of the paddy
+species L1111114: both are returned.
+
+**The Third Survey's own classification.** The Third National Soil Survey
+(from 2022) maps with its provisional system, 第三次全国土壤普查暂行土壤分类系统
+（试行）, which the norm quotes only in excerpts and which is not in hand. Its
+orders, suborders, great groups and subgroups are those of GB/T 17296-2009
+(12, 30, 60 and 229; norm 2.1.1, 4.2.1, 4.3.1); its families and soil species
+may include names that are not in the GB table, and such a label is reported
+as not in GB/T 17296-2009, not as an error. A county subgroup the norm could
+not match keeps its old name, a new subgroup carrying the old name in
+brackets (4.3.1).
+
+**Counts.** The norm (5.1, p. 30) says the standard publishes 638 families
+and 3244 soil species; Table 1 as printed and parsed here has 639 families
+(41 of them zero-padded copies of classes not subdivided) and 3237 soil
+species (629 of them "其他" catch-alls; C2131122 printed twice). The
+difference is the norm's way of counting; the reader follows the table as
+printed.
+
 ## Finding on a dataset (not on the standard)
 
 The Guangxi soil-species database (Science Data Bank,
