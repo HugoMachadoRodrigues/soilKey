@@ -265,7 +265,29 @@ pro_fixture_catalog <- function() {
           "Plaggenesch" = "YE", "Rigosol" = "YY", "Treposol" = "YU", "Hortisol" = "YO", "Stagnogley" = "SG",
           "Haftpseudogley" = "SH", "Pseudogley" = "SS", "Podsol" = "PP", "Fahlerde" = "LF",
           "Parabraunerde" = "LL", "Braunerde" = "BB", "Terra rossa" = "CR", "Terra fusca" = "CF",
-          "Pelosol" = "DD", "... \u00fcber Fersiallit" = "VV", "... \u00fcber Ferrallit" = "VW")
+          "Pelosol" = "DD", "... \u00fcber Fersiallit" = "VV", "... \u00fcber Ferrallit" = "VW"),
+  # v0.9.503 (Hugo, 2026-12-09, at_oebs): the Austrian types (OeBS 2011)
+  oebs2011 = c(
+               "Grobmaterial-Rohboden" = "grobmaterial_rohboden",
+               "Feinmaterial-Rohboden" = "feinmaterial_rohboden", "Rendzina" = "rendzina",
+               "Kalklehm-Rendzina" = "kalklehm_rendzina", "Pararendzina" = "pararendzina",
+               "Ranker" = "ranker", "Tschernosem" = "tschernosem", "Paratschernosem" = "paratschernosem",
+               "Braunerde" = "braunerde", "Parabraunerde" = "parabraunerde", "Semipodsol" = "semipodsol",
+               "Podsol" = "podsol", "Staupodsol" = "staupodsol", "Kalkbraunlehm" = "kalkbraunlehm",
+               "Kalkrotlehm" = "kalkrotlehm", "Farb-Substratboden" = "farb_substratboden",
+               "Textur-Substratboden" = "textur_substratboden", "Frostmusterboden" = "frostmusterboden",
+               "Kolluvisol" = "kolluvisol", "Kultur-Rohboden" = "kultur_rohboden",
+               "Gartenboden" = "gartenboden", "Rigolboden" = "rigolboden",
+               "Sch\u00fcttungsboden" = "schuettungsboden", "Deponieboden" = "deponieboden",
+               "Typischer Pseudogley" = "typischer_pseudogley", "Stagnogley" = "stagnogley",
+               "Hangpseudogley" = "hangpseudogley", "Haftn\u00e4sse-Pseudogley" = "haftnaesse_pseudogley",
+               "Reliktpseudogley" = "reliktpseudogley", "Auboden" = "auboden", "Augley" = "augley",
+               "Schwemmboden" = "schwemmboden", "Rohauboden" = "rohauboden", "Gley" = "gley",
+               "Nassgley" = "nassgley", "Hanggley" = "hanggley", "Solontschak" = "solontschak",
+               "Solonetz" = "solonetz", "Solontschak-Solonetz" = "solontschak_solonetz",
+               "Hochmoor" = "hochmoor", "Niedermoor" = "niedermoor", "Anmoor" = "anmoor",
+               "Feuchtschwarzerde" = "feuchtschwarzerde", "Dy" = "dy", "Gyttja" = "gyttja",
+               "Sapropel" = "sapropel")
 )
 
 # Resolve a make_*_canonical() name, or a national example written

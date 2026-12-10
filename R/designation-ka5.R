@@ -152,7 +152,10 @@
 }
 
 # Does a declared key name the KA5 notation, an older edition, or the KA6?
-.ka5_key_is_ka5 <- function(key) !is.na(key) && grepl(.KA5_DECLARED_RE, key) && !.ka5_key_is_ka6(key)
+# v0.9.503 (Hugo, 2026-12-09, at_oebs item 14): "Bodensystematik 2000" (or
+# 2011) is the Austrian system, not the German one (R/designation-oebs.R).
+.ka5_key_is_ka5 <- function(key) !is.na(key) && grepl(.KA5_DECLARED_RE, key) && !.ka5_key_is_ka6(key) &&
+  !.oebs_key_is_declared(key)
 .ka5_key_is_old <- function(key) !is.na(key) && grepl(.KA5_DECLARED_OLD_RE, key)
 .ka5_key_is_ka6 <- function(key) !is.na(key) && grepl(.KA5_DECLARED_KA6_RE, key)
 
@@ -360,6 +363,15 @@
   r$ka6 <- m[2L]
   r$notes <- c(r$notes, sprintf("%s: a KA6 symbol, read as the KA5 %s", x, to))
   r
+}
+
+# v0.9.503 (Hugo, 2026-12-09, KA6 item 19): is a cleaned designation a bare E
+# or M (a layer numeral and trailing digits allowed, nothing else)?
+.ka5_ka6_bare <- function(s, voc) {
+  if (is.na(s)) return(FALSE)
+  bare <- as.character(unlist(voc$ka6_unread$bare_if_declared))
+  if (!length(bare)) return(FALSE)
+  grepl(sprintf("^(VIII|VII|III|IX|VI|IV|II)?(%s)[0-9]*$", paste(bare, collapse = "|")), s)
 }
 
 # Is a part a KA6 symbol or prefix with no KA5 reading?
@@ -914,6 +926,16 @@
       z$notes <- c(cl[[i]]$notes,
                    if (is.na(nt$ok) && keep$known && !is.na(keep$code))
                      sprintf("read as %s in the KA5 notation, which the profile may not be in", keep$code))
+    } else if (isTRUE(nt$ka6) && .ka5_ka6_bare(cl[[i]]$s %||% NA_character_, voc)) {
+      # v0.9.503 (Hugo, 2026-12-09, KA6 item 19): a bare E or M in a profile
+      # declared KA6 is not the KA5 Esch or colluvium; not read
+      s <- cl[[i]]$s
+      z <- .ka5_row(s)
+      z$read_as_ka5 <- NA_character_
+      z$unread <- s
+      z$notes <- c(cl[[i]]$notes, sprintf(paste(
+        "%s: a bare %s of the KA6 (eluvial horizon or floodplain material), not the KA5",
+        "Esch or colluvium; not read (KA6 item 19)"), s, sub("^(VIII|VII|III|IX|VI|IV|II)", "", gsub("[0-9]", "", s))))
     } else if (length(z$ka6) && !nt$ka6) {
       z$notes <- c(z$notes, "a KA6 symbol in a KA5 profile")
     }

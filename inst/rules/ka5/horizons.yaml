@@ -388,11 +388,20 @@ ka6:
   - {ka6: "De",  ka5: "E"}
   - {ka6: "Mm",  ka5: "aM"}
   - {ka6: "Pv",  ka5: "P"}
+  # v0.9.503 (Hugo, 2026-12-09, KA6 item 19): the KA6 Dh (compost or garden
+  # material, KA6 decks E14) is the KA5 Ex, one to one.
+  - {ka6: "Dh",  ka5: "Ex"}
 # KA6 masters, symbols and prefixes with no KA5 reading: unread, with a note.
+# v0.9.503 (Hugo, 2026-12-09, KA6 item 19): in a profile declared KA6, a bare
+# E or M (no prefix, no suffix) is not read: the KA6 E is an eluvial horizon
+# (the plaggen of the KA5 E is the KA6 De) and its M is floodplain material
+# (the colluvium of the KA5 M is the KA6 Dj) (KA6 decks E10, E14). Au stays
+# unread until the KA6 book is read.
 ka6_unread:
   masters: ["N", V, U, W, D, K]
   symbols: [Hn, Au]
   prefixes: [p, t, w, d, k, v]
+  bare_if_declared: [E, M]
 
 # Field codes of the KA5 description sheet that look like designations
 # (fields 30 and 31, p. 113; field 34, p. 116): features, never horizons. In a
