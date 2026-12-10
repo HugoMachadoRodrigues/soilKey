@@ -21,6 +21,9 @@
 # "Arenic/Clayic/Sulfidic", "Anthraquic/Irragric/Transportic" and
 # "Hortic/Plaggic/Pretic/Vitric" and split "Arenic/Clayic/Loamic/Siltic" in
 # two; the second column is now read after the first.
+#
+# v0.9.500: a slash with the space before it ("Neocambic /Neobrunic", p. 122)
+# is joined too; until then the Luvisols lost Neocambic/Neobrunic.
 import re, json, sys
 txt = open(sys.argv[1], encoding="utf-8").read()
 pages = txt.split("\f")
@@ -49,7 +52,10 @@ for pg in pages:
             dp, ds = abs(centre - pcol), abs(centre - scol)
             if min(dp, ds) > 22: continue
             if bare in RSG: name = bare; continue
-            q = re.sub(r"\d+$", "", tok).replace("/ ", "/")
+            # v0.9.500: the Luvisols page (p. 122) prints "Neocambic /Neobrunic",
+            # with the space before the slash, which the pattern below did not
+            # take, so the pair was dropped from the list
+            q = re.sub(r"\d+$", "", tok).replace("/ ", "/").replace(" /", "/")
             # qualifier tokens look like Capitalised words, optional "/Word", maybe a trailing "/"
             if not re.fullmatch(r"[A-Z][a-z]+(?:/[A-Z][a-z]+)*/?", q): continue
             col = "p" if dp < ds else "s"

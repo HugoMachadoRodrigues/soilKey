@@ -1,0 +1,478 @@
+# v0.9.503 (Hugo, 2026-12-09, at_oebs item 13 b): the subtypes of 2011 (79
+# Tab. 7 and the type texts) where their criterion is measured or recorded:
+# the carbonate subtypes (in the upper 100 cm, D20), the humus forms of the
+# Rendzina, Kalklehm-Rendzina, Pararendzina and Ranker (from the L, F, H
+# thicknesses and the humus form recorded, item 24), and the subtypes of the
+# Tschernosem, Braunerde, Parabraunerde, Podsol, Staupodsol, Frostmusterboden,
+# Schuettungsboden, Stagnogley, Gley, Nassgley, Hanggley and Niedermoor. A
+# first-match list per type, in the order of item 22 where the subtypes
+# overlap. The varieties are open lists (79 p. 27) and are not keyed.
+subtypes:
+  grobmaterial_rohboden:
+    - code: "grobmaterial_rohboden_cf"
+      name: "Carbonatfreier Grobmaterial-Rohboden"
+      page: "79 p. 33"
+      tests:
+        all_of:
+          - {carbonate_free_100_oebs: {}}
+    - code: "grobmaterial_rohboden_ch"
+      name: "Carbonathaltiger Grobmaterial-Rohboden"
+      page: "79 p. 33"
+      tests:
+        all_of:
+          - {none_of: [{carbonate_free_100_oebs: {}}]}
+  feinmaterial_rohboden:
+    - code: "feinmaterial_rohboden_cf"
+      name: "Carbonatfreier Feinmaterial-Rohboden"
+      page: "79 p. 35"
+      tests:
+        all_of:
+          - {carbonate_free_100_oebs: {}}
+    - code: "feinmaterial_rohboden_ch"
+      name: "Carbonathaltiger Feinmaterial-Rohboden"
+      page: "79 p. 35"
+      tests:
+        all_of:
+          - {none_of: [{carbonate_free_100_oebs: {}}]}
+  kolluvisol:
+    - code: "kolluvisol_cf"
+      name: "Carbonatfreier Kolluvisol"
+      page: "79 p. 62"
+      tests:
+        all_of:
+          - {carbonate_free_100_oebs: {}}
+    - code: "kolluvisol_ch"
+      name: "Carbonathaltiger Kolluvisol"
+      page: "79 p. 62"
+      tests:
+        all_of:
+          - {none_of: [{carbonate_free_100_oebs: {}}]}
+  kultur_rohboden:
+    - code: "kultur_rohboden_cf"
+      name: "Carbonatfreier Kultur-Rohboden"
+      page: "79 p. 63"
+      tests:
+        all_of:
+          - {carbonate_free_100_oebs: {}}
+    - code: "kultur_rohboden_ch"
+      name: "Carbonathaltiger Kultur-Rohboden"
+      page: "79 p. 63"
+      tests:
+        all_of:
+          - {none_of: [{carbonate_free_100_oebs: {}}]}
+  gartenboden:
+    - code: "gartenboden_cf"
+      name: "Carbonatfreier Gartenboden"
+      page: "79 p. 64"
+      tests:
+        all_of:
+          - {carbonate_free_100_oebs: {}}
+    - code: "gartenboden_ch"
+      name: "Carbonathaltiger Gartenboden"
+      page: "79 p. 64"
+      tests:
+        all_of:
+          - {none_of: [{carbonate_free_100_oebs: {}}]}
+  rigolboden:
+    - code: "rigolboden_cf"
+      name: "Carbonatfreier Rigolboden"
+      page: "79 p. 65"
+      tests:
+        all_of:
+          - {carbonate_free_100_oebs: {}}
+    - code: "rigolboden_ch"
+      name: "Carbonathaltiger Rigolboden"
+      page: "79 p. 65"
+      tests:
+        all_of:
+          - {none_of: [{carbonate_free_100_oebs: {}}]}
+  deponieboden:
+    - code: "deponieboden_cf"
+      name: "Carbonatfreier Deponieboden"
+      page: "79 p. 67"
+      tests:
+        all_of:
+          - {carbonate_free_100_oebs: {}}
+    - code: "deponieboden_ch"
+      name: "Carbonathaltiger Deponieboden"
+      page: "79 p. 67"
+      tests:
+        all_of:
+          - {none_of: [{carbonate_free_100_oebs: {}}]}
+  auboden:
+    - code: "auboden_cf"
+      name: "Carbonatfreier Auboden"
+      page: "79 p. 75"
+      tests:
+        all_of:
+          - {carbonate_free_100_oebs: {}}
+    - code: "auboden_ch"
+      name: "Carbonathaltiger Auboden"
+      page: "79 p. 75"
+      tests:
+        all_of:
+          - {none_of: [{carbonate_free_100_oebs: {}}]}
+  augley:
+    - code: "augley_cf"
+      name: "Carbonatfreier Augley"
+      page: "79 p. 76"
+      tests:
+        all_of:
+          - {carbonate_free_100_oebs: {}}
+    - code: "augley_ch"
+      name: "Carbonathaltiger Augley"
+      page: "79 p. 76"
+      tests:
+        all_of:
+          - {none_of: [{carbonate_free_100_oebs: {}}]}
+  schwemmboden:
+    - code: "schwemmboden_cf"
+      name: "Carbonatfreier Schwemmboden"
+      page: "79 p. 77"
+      tests:
+        all_of:
+          - {carbonate_free_100_oebs: {}}
+    - code: "schwemmboden_ch"
+      name: "Carbonathaltiger Schwemmboden"
+      page: "79 p. 77"
+      tests:
+        all_of:
+          - {none_of: [{carbonate_free_100_oebs: {}}]}
+  rohauboden:
+    - code: "rohauboden_cf"
+      name: "Carbonatfreier Rohauboden"
+      page: "79 p. 78"
+      tests:
+        all_of:
+          - {carbonate_free_100_oebs: {}}
+    - code: "rohauboden_ch"
+      name: "Carbonathaltiger Rohauboden"
+      page: "79 p. 78"
+      tests:
+        all_of:
+          - {none_of: [{carbonate_free_100_oebs: {}}]}
+  feuchtschwarzerde:
+    - code: "feuchtschwarzerde_cf"
+      name: "Carbonatfreie Feuchtschwarzerde"
+      page: "79 p. 90"
+      tests:
+        all_of:
+          - {carbonate_free_100_oebs: {}}
+    - code: "feuchtschwarzerde_ch"
+      name: "Carbonathaltige Feuchtschwarzerde"
+      page: "79 p. 90"
+      tests:
+        all_of:
+          - {none_of: [{carbonate_free_100_oebs: {}}]}
+  rendzina:
+    - code: "rendzina_fels"
+      name: "Carbonathaltiger Fels-Auflagehumusboden"
+      page: "79 p. 39"
+      tests:
+        all_of:
+          - {humus_layers_oebs: {form: "fels"}}
+    - code: "rendzina_pech"
+      name: "Pech-Rendzina"
+      page: "79 p. 38"
+      tests:
+        all_of:
+          - {humus_layers_oebs: {form: "pech"}}
+    - code: "rendzina_tangel"
+      name: "Tangel-Rendzina"
+      page: "79 p. 38"
+      tests:
+        all_of:
+          - {humus_layers_oebs: {form: "tangel"}}
+    - code: "rendzina_moder"
+      name: "Moder-Rendzina"
+      page: "79 p. 38"
+      tests:
+        all_of:
+          - {humus_layers_oebs: {form: "moder"}}
+    - code: "rendzina_proto"
+      name: "Proto-Rendzina"
+      page: "79 p. 37"
+      tests:
+        all_of:
+          - {proto_a_oebs: {}}
+    - code: "rendzina_mullartig"
+      name: "Mullartige Rendzina"
+      page: "79 p. 37"
+      tests:
+        all_of:
+          - {humus_form_oebs: {form: "mullartig"}}
+    - code: "rendzina_mull"
+      name: "Mull-Rendzina"
+      page: "79 p. 37"
+      tests:
+        all_of:
+          - {humus_form_oebs: {form: "mull"}}
+  kalklehm_rendzina:
+    - code: "kalklehm_rendzina_moder"
+      name: "Moder-Kalklehm-Rendzina"
+      page: "79 p. 40"
+      tests:
+        all_of:
+          - {humus_layers_oebs: {form: "moder"}}
+    - code: "kalklehm_rendzina_mull"
+      name: "Mull-Kalklehm-Rendzina"
+      page: "79 p. 40"
+      tests:
+        all_of:
+          - {humus_form_oebs: {form: "mull"}}
+  pararendzina:
+    - code: "pararendzina_moder"
+      name: "Moder-Pararendzina"
+      page: "79 p. 42"
+      tests:
+        all_of:
+          - {humus_layers_oebs: {form: "moder"}}
+    - code: "pararendzina_proto"
+      name: "Proto-Pararendzina"
+      page: "79 p. 42"
+      tests:
+        all_of:
+          - {proto_a_oebs: {}}
+    - code: "pararendzina_mull"
+      name: "Mull-Pararendzina"
+      page: "79 p. 42"
+      tests:
+        all_of:
+          - {humus_form_oebs: {form: "mull"}}
+  ranker:
+    - code: "ranker_fels"
+      name: "Carbonatfreier Fels-Auflagehumusboden"
+      page: "79 p. 44"
+      tests:
+        all_of:
+          - {humus_layers_oebs: {form: "fels"}}
+    - code: "ranker_proto"
+      name: "Proto-Ranker"
+      page: "79 p. 43"
+      tests:
+        all_of:
+          - {proto_a_oebs: {}}
+    - code: "ranker_typisch"
+      name: "Typischer Ranker"
+      page: "79 p. 43"
+      tests:
+        all_of:
+          - {none_of: [{humus_layers_oebs: {form: "fels"}}, {proto_a_oebs: {}}]}
+  tschernosem:
+    - code: "tschernosem_rumpf"
+      name: "Rumpf-Tschernosem"
+      page: "79 pp. 46-47"
+      tests:
+        all_of:
+          - {rumpf_tschernosem_oebs: {}}
+    - code: "tschernosem_braun"
+      name: "Brauner Tschernosem"
+      page: "79 p. 46"
+      tests:
+        all_of:
+          - {brown_a_oebs: {}}
+    - code: "tschernosem_typisch"
+      name: "Typischer Tschernosem"
+      page: "79 p. 45"
+      tests:
+        all_of:
+          - {none_of: [{brown_a_oebs: {}}]}
+  braunerde:
+    - code: "braunerde_relikt"
+      name: "Reliktbraunerde"
+      page: "79 p. 50"
+      tests:
+        all_of:
+          - {b_hue_oebs: {hue: "7.5YR", strict: false}}
+    - code: "braunerde_podsolig"
+      name: "Podsolige Braunerde"
+      page: "79 p. 50"
+      tests:
+        all_of:
+          - {podzolic_braunerde_oebs: {}}
+    - code: "braunerde_carbonat"
+      name: "Carbonathaltige Braunerde"
+      page: "79 p. 50"
+      tests:
+        all_of:
+          - {carbonate_solum_oebs: {}}
+    - code: "braunerde_typisch"
+      name: "Typische Braunerde"
+      page: "79 p. 50"
+      tests:
+        all_of:
+          - {none_of: [{b_hue_oebs: {hue: "7.5YR", strict: false}}, {podzolic_braunerde_oebs: {}}, {carbonate_solum_oebs: {}}]}
+  parabraunerde:
+    - code: "parabraunerde_relikt"
+      name: "Relikt-Parabraunerde"
+      page: "79 p. 52"
+      tests:
+        all_of:
+          - {b_hue_oebs: {hue: "7.5YR", strict: false}}
+    - code: "parabraunerde_rezent"
+      name: "Rezente Parabraunerde"
+      page: "79 p. 52"
+      tests:
+        all_of:
+          - {none_of: [{b_hue_oebs: {hue: "7.5YR", strict: false}}]}
+  podsol:
+    - code: "podsol_eisen_humus"
+      name: "Eisen-Humus-Podsol"
+      page: "79 p. 54"
+      tests:
+        all_of:
+          - {spodic_b_oebs: {kind: "bhs"}}
+    - code: "podsol_eisen"
+      name: "Eisen-Podsol"
+      page: "79 p. 54"
+      tests:
+        all_of:
+          - {spodic_b_oebs: {kind: "bs"}}
+    - code: "podsol_humus"
+      name: "Humus-Podsol"
+      page: "79 p. 54"
+      tests:
+        all_of:
+          - {spodic_b_oebs: {kind: "bh"}}
+  staupodsol:
+    - code: "staupodsol_eisen_humus"
+      name: "Eisen-Humus-Staupodsol"
+      page: "79 p. 54"
+      tests:
+        all_of:
+          - {spodic_b_oebs: {kind: "bhs"}}
+    - code: "staupodsol_eisen"
+      name: "Eisen-Staupodsol"
+      page: "79 p. 54"
+      tests:
+        all_of:
+          - {spodic_b_oebs: {kind: "bs"}}
+    - code: "staupodsol_humus"
+      name: "Humus-Staupodsol"
+      page: "79 p. 54"
+      tests:
+        all_of:
+          - {spodic_b_oebs: {kind: "bh"}}
+  frostmusterboden:
+    - code: "frost_ring"
+      name: "Steinringboden"
+      page: "79 p. 61"
+      tests:
+        all_of:
+          - {frost_form_oebs: {form: "ring"}}
+    - code: "frost_polygon"
+      name: "Steinpolygonboden"
+      page: "79 p. 61"
+      tests:
+        all_of:
+          - {frost_form_oebs: {form: "polygon"}}
+    - code: "frost_netz"
+      name: "Steinnetzboden"
+      page: "79 p. 61"
+      tests:
+        all_of:
+          - {frost_form_oebs: {form: "net"}}
+    - code: "frost_girlande"
+      name: "Girlandenboden"
+      page: "79 p. 61"
+      tests:
+        all_of:
+          - {frost_form_oebs: {form: "garland"}}
+    - code: "frost_streifen"
+      name: "Streifenboden"
+      page: "79 p. 61"
+      tests:
+        all_of:
+          - {frost_form_oebs: {form: "stripe"}}
+  schuettungsboden:
+    - code: "schuettung_halde"
+      name: "Haldenboden"
+      page: "79 p. 66"
+      tests:
+        all_of:
+          - {fill_origin_oebs: {origin: "halde"}}
+    - code: "schuettung_planie"
+      name: "Planieboden"
+      page: "79 p. 66"
+      tests:
+        all_of:
+          - {fill_origin_oebs: {origin: "planie"}}
+  stagnogley:
+    - code: "stagnogley_anmoorig"
+      name: "Anmooriger Stagnogley"
+      page: "79 p. 71"
+      tests:
+        all_of:
+          - {anmoor_agp_oebs: {}}
+    - code: "stagnogley_typisch"
+      name: "Typischer Stagnogley"
+      page: "79 p. 71"
+      tests:
+        all_of:
+          - {none_of: [{anmoor_agp_oebs: {}}]}
+  gley:
+    - code: "gley_braun"
+      name: "Brauner Gley"
+      page: "79 p. 81"
+      tests:
+        all_of:
+          - {brown_gley_oebs: {}}
+    - code: "gley_typisch"
+      name: "Typischer Gley"
+      page: "79 p. 81"
+      tests:
+        all_of:
+          - {none_of: [{brown_gley_oebs: {}}]}
+  nassgley:
+    - code: "nassgley_torf"
+      name: "Torf-Nassgley"
+      page: "79 pp. 82-83"
+      tests:
+        all_of:
+          - {peat_top_oebs: {}}
+    - code: "nassgley_anmoorig"
+      name: "Anmooriger Nassgley"
+      page: "79 pp. 82-83"
+      tests:
+        all_of:
+          - {anmoor_top_oebs: {}}
+          - {none_of: [{peat_top_oebs: {}}]}
+    - code: "nassgley_typisch"
+      name: "Typischer Nassgley"
+      page: "79 pp. 82-83"
+      tests:
+        all_of:
+          - {none_of: [{peat_top_oebs: {}}, {anmoor_top_oebs: {}}]}
+  hanggley:
+    - code: "hanggley_torf"
+      name: "Torf-Hanggley"
+      page: "79 pp. 82-83"
+      tests:
+        all_of:
+          - {peat_top_oebs: {}}
+    - code: "hanggley_anmoorig"
+      name: "Anmooriger Hanggley"
+      page: "79 pp. 82-83"
+      tests:
+        all_of:
+          - {anmoor_top_oebs: {}}
+          - {none_of: [{peat_top_oebs: {}}]}
+    - code: "hanggley_typisch"
+      name: "Typischer Hanggley"
+      page: "79 pp. 82-83"
+      tests:
+        all_of:
+          - {none_of: [{peat_top_oebs: {}}, {anmoor_top_oebs: {}}]}
+  niedermoor:
+    - code: "niedermoor_uebergang"
+      name: "Übergangsmoor"
+      page: "79 p. 88"
+      tests:
+        all_of:
+          - {transitional_moor_oebs: {}}
+    - code: "niedermoor_typisch"
+      name: "Typisches Niedermoor"
+      page: "79 p. 88"
+      tests:
+        all_of:
+          - {none_of: [{transitional_moor_oebs: {}}]}

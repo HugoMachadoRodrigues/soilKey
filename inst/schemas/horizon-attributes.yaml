@@ -579,9 +579,22 @@ attributes:
     section: "Australian system (ASC 3rd ed.)"
     unit: "%"
     description: "Exchangeable sodium percentage as the laboratory reports it, read when exchangeable Na or the CEC is not given; ASC sodic."
-    systems: [asc3, cpcs1967]
+    systems: [asc3, cpcs1967, sgp6]
     min: 0
     max: 100
+  - name: ph_saturation_extract
+    section: "Polish system (SGP6)"
+    unit: "pH"
+    description: "pH of the saturation extract (pHe). Polish SGP6 (sgp6): salinity (zasolenie) and salinity with sodicity ask for pHe below 8.5, sodicity (sodyfikacja) for 8.5 or more (pp. 51-52). Not recorded: those properties are undecided."
+    systems: [sgp6]
+    min: 0
+    max: 14
+  - name: sar
+    section: "Polish system (SGP6)"
+    unit: "-"
+    description: "Sodium adsorption ratio of the saturation extract (SARe). Polish SGP6 (sgp6): sodicity is SARe 13 or more (or ESP 15 % or more, pp. 51-52). Not recorded: esp_pct is read."
+    systems: [sgp6]
+    min: 0
   - name: soil_water_status
     section: "Australian system (ASC 3rd ed.)"
     unit: "-"
@@ -1924,3 +1937,37 @@ attributes:
     section: "SiBCS (BDsolos loader)"
     unit: "%"
     description: "Fragments of rock the description records in the horizon (% of the volume). The SiBCS cambissolicos ask 5 % or more in the B (exclusive BC) of the Argissolos and Luvissolos, any amount below the limits of the B incipiente in the Latossolos (pp. 126, 204-212, 215; audit D11, reading R23 a). The gravel fraction of the laboratory (coarse_fragments_pct) may be of any material and is not read as rock fragments. A field observation: not recorded, absent."
+  - name: organic_matter_class_nl
+    section: "Dutch system (De Bakker and Schelling 1989)"
+    unit: "-"
+    description: "The organic-matter class of the Dutch field description (89 pp. 58-59, fig. 16; 24 pp. 15-16, fig. 2.1): the moerig classes veen, zandig veen, kleiig veen, venig zand, venige klei (or moerig) and the mineral classes humusrijk, zeer humeus, matig humeus, humeus, matig humusarm, zeer humusarm, uiterst humusarm, humusarm. A recorded class prevails over loi_pct and oc_pct (nl_bodem item 14); kleiig veen and venige klei are kleiig, zandig veen and venig zand kleiarm (item 7)."
+    systems: [nlsc1989]
+    allowed: ["veen", "zandig veen", "kleiig veen", "venig zand", "venige klei", "moerig", "humusrijk", "zeer humeus", "matig humeus", "humeus", "matig humusarm", "zeer humusarm", "uiterst humusarm", "humusarm"]
+  - name: texture_class_nl
+    section: "Dutch system (De Bakker and Schelling 1989)"
+    unit: "-"
+    description: "The texture class of the Dutch field description (89 pp. 51-56, figs 14-15; 24 pp. 16-18, figs 2.3-2.4): sand classes by leem (< 50 um) and lutum, zavel and klei by lutum, leem by silt. Read only where clay_pct and silt_pct (or sand_pct) are not recorded; zand is less than 8 % lutum and less than 50 % leem."
+    systems: [nlsc1989]
+    allowed: ["zand", "leemarm zand", "zwak lemig zand", "sterk lemig zand", "zeer sterk lemig zand", "lemig zand", "kleiarm zand", "kleiig zand", "zavel", "lichte zavel", "zeer lichte zavel", "matig lichte zavel", "zware zavel", "klei", "lichte klei", "zware klei", "matig zware klei", "zeer zware klei", "leem", "zandige leem", "siltige leem"]
+  - name: ripening_class_nl
+    section: "Dutch system (De Bakker and Schelling 1989)"
+    unit: "-"
+    description: "The field ripening class (rijpingsklasse) of the Dutch description, by consistence (89 pp. 80-81, table 7; 24 p. 30, table 2.9): geheel ongerijpt, bijna ongerijpt, half gerijpt, bijna gerijpt, gerijpt (ongerijpt spans the first two). Decides the initial soils, slik versus gors and the niet-gerijpte ondergrond; not recorded, sand is ripe and the letters stand in with evidence grade C (item 15)."
+    systems: [nlsc1989]
+    allowed: ["geheel ongerijpt", "bijna ongerijpt", "ongerijpt", "half gerijpt", "bijna gerijpt", "gerijpt"]
+  - name: iron_coatings_nl
+    section: "Dutch system (De Bakker and Schelling 1989)"
+    unit: "-"
+    description: "Iron coatings on the sand grains (TRUE) or none (FALSE), 89 pp. 79-80, 24 p. 166. Not recorded, the y (present) and e (absent) of the notation stand in; u or no letter is undecided (item 17). Decides the hydropodzols and criterion (e) of the hydromorphic earth and vague soils."
+    systems: [nlsc1989]
+  - name: podzol_b_humus_nl
+    section: "Dutch system (De Bakker and Schelling 1989)"
+    unit: "-"
+    description: "The humus form of the podzol B (89 pp. 74-75): amorphous (humuspodzol-B) or moder (moderpodzol-B, with iron coatings). Not recorded, a humusrijk Bh is a humus podzol B and a podzol B with no h a moder podzol B, with evidence grade C (item 19)."
+    systems: [nlsc1989]
+    allowed: ["amorphous", "moder"]
+  - name: disturbed_layer
+    section: "Dutch system (De Bakker and Schelling 1989)"
+    unit: "-"
+    description: "The horizon is a disturbed (vergraven) layer: dug, deep-ploughed or mixed by man (89 pp. 67, 79; 24 pp. 28, 30; plaggen are not vergraven). A disturbed layer starting within 40 cm, continuing below 40 cm and thicker than 20 cm makes the Dutch A thin. A field observation: not recorded, not disturbed (item 20)."
+    systems: [nlsc1989]

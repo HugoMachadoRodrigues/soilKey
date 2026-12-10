@@ -163,14 +163,17 @@ test_that("the benchmark runs end to end on a synthetic cache", {
   expect_identical(b$status$labels, c(3L, 3L))
   expect_identical(b$status$read_unit, c(3L, 3L))
   expect_identical(b$status$with_subunit, c(0L, 1L))
-  expect_identical(b$status$error, c(1L, 0L))
+  # v0.9.500 (Hugo, 2026-12-09): XX004 has no layers, so no horizons: counted
+  # apart from the classification errors
+  expect_identical(b$status$error, c(0L, 0L))
+  expect_identical(b$status$no_horizons, c(1L, 0L))
   sc <- b$score
   expect_identical(unique(sc$level), c("grouping", "unit", "unit | grouping agrees"))
   expect_identical(sc$n[sc$level == "grouping"], c(2L, 3L))
   expect_true(all(sc$agree <= sc$n & sc$n_firm <= sc$n))
   # firm, provisional and stand-in count only labels soilKey classifies
   for (e in c("1974", "1988")) {
-    x <- b$records[b$records$edition == e & !b$records$error, ]
+    x <- b$records[b$records$edition == e & !b$records$error & !b$records$no_horizons, ]
     g <- sc[sc$edition == e & sc$level == "grouping", ]
     expect_identical(g$fall_through, sum(x$fall_through != "no"))
     expect_true(g$n_firm + g$provisional <= g$n - g$fall_through + g$stand_in)

@@ -1,0 +1,56 @@
+# The horizon notation of the Polish soil classification (SGP6, 2019), pp.
+# 19-22 and the field guide pp. A17-A21, as R/designation-sgp6.R reads it.
+# Meanings paraphrased. "polish_only": read only when the Polish notation is
+# declared or shown by a sign only it writes (item 9).
+
+masters:
+  O: {meaning: "organic horizon (litter, peat)"}
+  M: {meaning: "muck (mursz)", polish_only: true}
+  L: {meaning: "limnic material", polish_only: false}
+  A: {meaning: "humus horizon"}
+  E: {meaning: "eluvial horizon"}
+  B: {meaning: "subsurface horizon of alteration or accumulation"}
+  C: {meaning: "parent material"}
+  G: {meaning: "gley horizon, 95 % reductimorphic colours"}
+  R: {meaning: "continuous rock"}
+  W: {meaning: "water above the soil"}
+
+prefix: "Arabic number for a lithogenic discontinuity (2Bt); the 1 is not written; not used for alluvial stratification"
+
+suffixes:
+  a: {meaning: "sapric peat (Oa); artefacts on C or R (Ca, Ra#)", polish_only_on: [C, R]}
+  b: {meaning: "buried horizon"}
+  c: {meaning: "concretions (Ckc); gyttja on L (Lc)", polish_only_on: [L]}
+  ca: {meaning: "lithogenic carbonate material", polish_only: true}
+  cs: {meaning: "gypsum material", polish_only: true}
+  d: {meaning: "root mat (Ad, Md); hardened (Cd)"}
+  e: {meaning: "hemic peat (Oe)"}
+  f: {meaning: "fermentation litter (Of)"}
+  fh: {meaning: "fermentation-humus litter (Ofh)", polish_only: true}
+  g: {meaning: "stagnic gley (FAO: gley of either regime)", polish_only: true}
+  gg: {meaning: "groundwater gley", polish_only: true}
+  h: {meaning: "humus (Ah); illuvial humus (Bh); humus litter (Oh)"}
+  i: {meaning: "fibric peat (Oi); slickensides (Bi)"}
+  k: {meaning: "secondary carbonates"}
+  l: {meaning: "litter (Ol); lamellae (Btl); muck or mud on L (Ll)", polish_only_on: [L, B]}
+  m: {meaning: "lake marl on L (Lm); cementation (Bsm)", polish_only_on: [L]}
+  n: {meaning: "exchangeable sodium"}
+  o: {meaning: "red of a rubik (Bo)", polish_only: true}
+  p: {meaning: "ploughing"}
+  pl: {meaning: "placic layer", polish_only: true}
+  q: {meaning: "coarse material", polish_only: true}
+  r: {meaning: "groundwater Fe/Mn accumulation"}
+  s: {meaning: "eluvial (Es); illuvial sesquioxides (Bs)"}
+  t: {meaning: "eluvial (Et); illuvial clay (Bt)"}
+  u: {meaning: "muck in a mineral horizon (Au)", polish_only: true}
+  v: {meaning: "rusty sands (Bv)", polish_only: true}
+  w: {meaning: "brown (Bw)"}
+  x: {meaning: "fragipan"}
+  y: {meaning: "gypsum"}
+  z: {meaning: "salts"}
+  "@": {meaning: "cryoturbation", polish_only: true}
+  "^": {meaning: "periglacial pavement", polish_only: true}
+  "#": {meaning: "anthropogenic barrier (geomembrane, asphalt, concrete)", polish_only: true}
+
+strong_signs: [gg, Lc, Ll, Lm, Au, Bo, Ofh, pl, "@", "^", "#"]
+declared_values: [pl_sgp6, sgp, sgp6, ptg, systematyka gleb polski, polish, polska]

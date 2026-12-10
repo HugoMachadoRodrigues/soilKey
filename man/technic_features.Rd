@@ -2,48 +2,80 @@
 % Please edit documentation in R/diagnostics-materials-wrb.R
 \name{technic_features}
 \alias{technic_features}
-\title{Technic features (WRB 2022)}
+\title{Technic features (WRB 2022): the Technosols key}
 \usage{
 technic_features(
   pedon,
   artefacts_min_pct = 20,
   max_top_cm = 100,
   hardmaterial_min_pct = 95,
-  hardmaterial_max_top_cm = 5
+  hardmaterial_max_top_cm = 100,
+  layer_min_pct = 80,
+  layer_min_thickness_cm = 10,
+  layer_max_top_cm = 50,
+  limiting_max_top_cm = 10
 )
 }
 \arguments{
 \item{pedon}{A \code{\link{PedonRecord}}.}
 
-\item{artefacts_min_pct}{Minimum artefact percent (default 20).}
+\item{artefacts_min_pct}{Minimum weighted-average artefacts of criterion
+1.a.i (default 20).}
 
-\item{max_top_cm}{Maximum top depth (cm) for the artefact and
-geomembrane paths (default 100).}
+\item{max_top_cm}{Depth (cm) of the window of criterion 1.a.i and of the
+geomembrane (default 100).}
 
-\item{hardmaterial_min_pct}{Minimum hard-material coverage (\%)
-for the technic-hard-material path (default 95).}
+\item{hardmaterial_min_pct}{Minimum cover (\%) of technic hard material
+(default 95: continuous, or free space < 5\% of its horizontal
+extension, Ch 3.3.18).}
 
-\item{hardmaterial_max_top_cm}{Surface depth window (cm) for the
-technic-hard-material path (default 5).}
+\item{hardmaterial_max_top_cm}{Maximum upper limit (cm) of technic hard
+material (default 100; 5 until v0.9.499).}
+
+\item{layer_min_pct, layer_min_thickness_cm, layer_max_top_cm}{Criterion
+1.a.ii: artefacts (default 80\%), thickness (10 cm) and upper limit
+(50 cm) of the layer.}
+
+\item{limiting_max_top_cm}{Criterion 1.c: upper limit (cm) of a limiting
+layer that excludes the soil (default 10).}
 }
 \value{
-A \code{\link{DiagnosticResult}}.
+A \code{\link{DiagnosticResult}}; \code{evidence$criteria} holds
+        the answer of each criterion (\code{NA} where not evaluated
+        because the outcome was already settled).
 }
 \description{
-Tests for any of three WRB 2022 alternative qualifying conditions
-for Technosols:
-\enumerate{
-  \item Artefacts >= \code{artefacts_min_pct} (default 20\%) by
-        volume within the upper \code{max_top_cm} (default 100 cm).
-  \item A continuous geomembrane (\code{geomembrane_present == TRUE})
-        within the upper 100 cm.
-  \item Technic hard material (concrete, asphalt, mine spoil) with
-        \code{technic_hardmaterial_pct >= hardmaterial_min_pct}
-        (default 95\%) at the surface (top_cm <=
-        \code{hardmaterial_max_top_cm}, default 5).
+The key to the Technosols of WRB 2022 Chapter 4 (p. 97), as worded since
+v0.9.500. A soil passes with item 1 (1.a, 1.b and 1.c together) or
+item 2:
+\describe{
+  \item{1.a}{one or both of: (i) \eqn{\ge} \code{artefacts_min_pct}
+        (20\%) artefacts by volume, weighted average, in the upper
+        \code{max_top_cm} (100 cm) or to a limiting layer, whichever is
+        shallower; (ii) a layer \eqn{\ge} \code{layer_min_thickness_cm}
+        (10 cm) thick starting \eqn{\le} \code{layer_max_top_cm} (50 cm)
+        with \eqn{\ge} \code{layer_min_pct} (80\%) artefacts, weighted
+        average;}
+  \item{1.b}{no layer containing artefacts that qualifies as an argic,
+        duric, ferralic, ferric, fragic, hydragric, natric, nitic,
+        petrocalcic, petroduric, petrogypsic, petroplinthic,
+        pisoplinthic, plinthic, spodic or vertic horizon starting
+        \eqn{\le} 100 cm, unless buried (designation suffix \code{b});}
+  \item{1.c}{no limiting layer starting \eqn{\le}
+        \code{limiting_max_top_cm} (10 cm), unless it consists of
+        artefacts (technic hard material);}
+  \item{2}{a continuous geomembrane (\code{geomembrane_present}) or
+        technic hard material (\code{technic_hardmaterial_pct} \eqn{\ge}
+        \code{hardmaterial_min_pct}, 95\%, or an asphalt or concrete
+        designation, \code{\link{technic_hard_material}}) starting
+        \eqn{\le} \code{hardmaterial_max_top_cm} (100 cm).}
 }
-Either path qualifies.
+Artefacts, technic hard material and geomembranes are field
+observations: where they are not recorded they are read as absent, and
+\code{notes} says so. Until v0.9.499 only 1.a.i, the geomembrane and
+technic hard material starting \eqn{\le} 5 cm (the WRB 2014/2015 rule)
+were tested.
 }
 \references{
-IUSS Working Group WRB (2022), Chapter 5, Technosols.
+IUSS Working Group WRB (2022), Chapter 4, Technosols (p. 97).
 }
