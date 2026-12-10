@@ -1,3 +1,76 @@
+# soilKey 0.9.503
+
+The Austrian soil classification (Oesterreichische Bodensystematik 2000,
+revision of 2011) as the nineteenth system.
+
+## The Austrian soil classification: `classify_oebs2011()` (Hugo, 2026-12-09)
+
+* New system `oebs2011` (aliases `oebs`, `at_oebs`, `oebs2000`, `austria`):
+  the Oesterreichische Bodensystematik 2000 in its revision of 2011 (Nestroy
+  et al., Mitt. Oesterr. Bodenkundl. Ges. 79), keyed in the couplet order of
+  the only Austrian key, that of 2002 (Wagner et al., Heft 67, couplets
+  1-61), each couplet rewired to the classes, types and thresholds of 2011
+  (decision sheet item 1; the 35 differences between the two books and the
+  24 decisions in `inst/rules/oebs2011/readings.yaml`). The 61 couplets are
+  written as one first-match list of 71 exits, each carrying the couplets
+  of its path (`key.yaml`); the numbers are in `thresholds.yaml`, each with
+  its page.
+* Two orders, 13 classes, 46 types and 73 subtypes. The subtype is given
+  where its criterion is measured or recorded (carbonate in the upper 100
+  cm, humus form from the forest floor described, Rumpf-, Brauner,
+  Relikt-, podzolic, frost forms, Halden- and Planieboden, anmoorig and
+  Torf-); the varieties are open lists and are not keyed. The qualifiers
+  the key itself sends profiles to (vergleyt, pseudovergleyt, anmoorig) are
+  in `qualifiers$oebs_qualifiers`; the horizon read for each layer, with its
+  depth from the mineral top, in `qualifiers$oebs_horizons`.
+* The OeBS horizon notation (L F H M T A B C E G P S Y with their suffixes,
+  `inst/rules/oebs2011/horizons.yaml`) is read only where
+  `site$designation_system` declares it (oebs, OeBS 2011, AT, Austria,
+  Oesterreichische Bodensystematik, Bodensystematik 2000 or 2011; item 14).
+  Other profiles, and declared rows the reader cannot read, are read through
+  the KA5 horizon recogniser mapped to the OeBS horizons; its numbers stand
+  in where the OeBS prints none (P and S, B), and the evidence grade is then
+  C at most (item 12).
+* Missing data follow Hugo's rules: Hochmoor or Niedermoor without the
+  water supply or the kind of peat, Dy, Gyttja or Sapropel without the
+  sediment named, Typischer or Reliktpseudogley without the water regime
+  are left undecided between their candidates, with the class when they
+  share it (items 15, 18). A measured value beats the letter: OM decides an
+  Ai, rust and reduction colours decide Go, Gr and Go,r (items 5, 11).
+* Readings settled on 2026-12-09 (follow-ups): gypsum is read as a field
+  observation in the purity of the rock: with no sign of gypsum recorded
+  (no visible gypsum, no gypsum suffix such as the OeBS cs or a y after a
+  master, no evaporite in the lithology), CaSO4 not measured counts as
+  absent and the result says so; a sign of gypsum without a measurement
+  leaves pure carbonate (or sulphate) rock undecided; a measured CaSO4
+  always decides. A loose C counts as the substrate; a layer is technogenic at 50 % artefacts, soilKey's line and
+  not the text's, and a Deponieboden resting on it is graded C at most; the
+  cap of the KA5 route applies only to exits that test horizons, so Dy,
+  Gyttja and Sapropel keep their grade.
+* `make_oebs2011_example()` gives one profile per type in the OeBS notation.
+* New site attribute `water_regime_oebs` (section "Austrian system (OeBS)"):
+  the step of the OeBS water-regime scale, which separates the
+  Reliktpseudogley from the Typischer Pseudogley (item 18).
+* The KA5 no longer takes a declared "Bodensystematik 2000" (or 2011) as its
+  own notation: it is the Austrian one.
+* The Pro app lists the 46 Austrian examples.
+
+## KA6 symbols in the KA5 reader (Hugo, 2026-12-09, KA6 sheet item 19 b)
+
+* The KA6 `Dh` (compost or garden material) is read as the KA5 `Ex`, one to
+  one. In a profile declared KA6, a bare `E` or `M` (no prefix, no suffix)
+  is left unread with a note, since the KA6 E is eluvial and its M is
+  floodplain material, not the Esch and colluvium of the KA5. `Au` stays
+  unread until the KA6 book is read.
+
+* Effect: a new system, so no existing classification changes, except two
+  narrow cases in the KA5: a profile declared "Bodensystematik 2000" (or
+  2011) is no longer read as KA5 (its designations now read through the
+  KA5 data route, as for any other declared notation); and in a profile
+  declared KA6, a bare E or M no longer opens the Esch (Plaggenesch) or the
+  Kolluvisol, while Dh now does what Ex did. No loader of soilKey writes
+  either declaration, so the benchmarks do not move.
+
 # soilKey 0.9.502
 
 The Polish soil classification (Systematyka gleb Polski, 6th edition,
