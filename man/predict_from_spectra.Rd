@@ -48,7 +48,16 @@ canonical long-form schema.
 When \code{pedon_or_spectra} is a \code{PedonRecord}, this
 function delegates to \code{\link{fill_from_spectra}} with
 \code{method = "pretrained"} and the predictions are written back
-to the pedon (with \code{source = "predicted_spectra"} provenance).
+to the pedon (with \code{source = "predicted_spectra"} provenance,
+and a note naming the library the models were trained on and the
+95\% interval, e.g. \code{"OSSL v1.2 south_america/pretrained;
+PI95=[18.2, 41.7]"}).
+
+The interval of a \code{\link{train_pls_from_ossl}} model has a fixed
+width, the prediction plus or minus 1.96 times its cross-validated
+RMSE, the same for every horizon (see
+\code{\link{predict.soilKey_pls_model}}); it is not an interval
+specific to each sample.
 When \code{pedon_or_spectra} is a numeric matrix or vector, this
 function returns the prediction data.table directly without
 touching any pedon.

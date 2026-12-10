@@ -632,7 +632,10 @@ horizonte_A_moderado <- function(pedon) {
 #'         are needed.
 #' }
 #' Amounts and grades written as ranges are read by their lower end, the
-#' requirements being minima. Lamellae (item d) are not tested.
+#' requirements being minima. Lamellae (item d, v0.9.499): lamellae that
+#' together make 15 cm or more (\code{lamellae_cumulative_cm} of the layers
+#' below the A, a field observation, absent when not recorded) are a B
+#' textural; until v0.9.498 they were not tested.
 #'
 #' Until v0.9.240 this function was the WRB \code{\link{argic}} horizon, whose
 #' clay increase (6 percentage points, a ratio of 1.4 or 20 points, between a
@@ -687,8 +690,24 @@ B_textural <- function(pedon, ...) {
   dm  <- .desg_master(h$designation, site = pedon$site)
   ref <- "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 54-57"
   hm  <- data.table::copy(h); hm$designation <- dm
+  # v0.9.499 (Hugo, 2026-12-09, item 6; p. 55, item d): lamellae of
+  # francoarenosa or finer texture that together make 15 cm or more are a
+  # B textural (sand or areia franca between them allowed), read from
+  # lamellae_cumulative_cm of the layers below the A (a field observation:
+  # absent when not recorded). Fewer than 15 cm is the caracter of the
+  # Neossolos Quartzarenicos argissolicos (carater_lamelas_rq()). Until
+  # 0.9.498 lamellae were not tested.
+  lam <- h$lamellae_cumulative_cm %||% rep(NA_real_, nrow(h))
+  lam_rows <- which(!is.na(lam) & lam > 0 & !is.na(h$top_cm) &
+                      !(!is.na(dm) & grepl("^(A|O|H)", dm)))
+  lam_cm <- sum(lam[lam_rows])
   out <- function(passed, layers = integer(0), evidence = list(),
                   missing = character(0)) {
+    if (!isTRUE(passed) && lam_cm >= 15) {
+      evidence$item_d_lamellae <- list(passed = TRUE, layers = lam_rows,
+                                       lamellae_cm = lam_cm)
+      passed <- TRUE; layers <- lam_rows; missing <- character(0)
+    }
     # the morphological mode: a "t" in the designation of a B horizon
     if (!isTRUE(passed) && .morph_inference_enabled()) {
       ml <- .morph_layers(hm, "argic")
@@ -730,7 +749,7 @@ B_textural <- function(pedon, ...) {
   # and B together exceed 150 cm (item b) or the A or E right above the B is
   # areia or areia franca (item c); 7.5 cm otherwise (items a and e; the 10
   # % of item a never asks more). Until v0.9.449, 7.5 cm in every case.
-  # Lamellae (item d) are not tested.
+  # Lamellae (item d): in out(), v0.9.499.
   thickness <- sum(h$bottom_cm[bt] - h$top_cm[bt], na.rm = TRUE)
   ab_cm <- sum((h$bottom_cm - h$top_cm)[which((is_a | is_b) & !is.na(h$top_cm))],
                na.rm = TRUE)
@@ -930,6 +949,19 @@ B_textural <- function(pedon, ...) {
 #'   \item (h) cerosidade, if present, at most few and weak: a layer with a
 #'         larger amount or a higher grade is no B latossolico (a range
 #'         counts by its upper end, the requirement being a maximum);
+#'   \item (a) structure (v0.9.499): a layer whose recorded structure item
+#'         (a) rules out (angular blocks, prismatic, columnar, platy,
+#'         wedge-shaped, single grain; subangular blocks of strong grade;
+#'         granular medium or larger) is no B latossolico; a range is read by
+#'         its lower end. A structure not recorded, massive or "que se desfaz"
+#'         is read as met, and the result's notes say so;
+#'   \item (c) rock structure under 5 \% of the volume (v0.9.499):
+#'         \code{rock_structure_pct}, else \code{saprolite_pct}, a field
+#'         observation, absent when not recorded;
+#'   \item (f) under 4 \% weatherable minerals and under 6 \% muscovite
+#'         (v0.9.499): \code{weatherable_minerals_pct} and
+#'         \code{muscovite_pct} where recorded; not recorded, read as met, as
+#'         USDA reading L21, and the result's notes say so;
 #'   \item (b) a thickness of 50 cm or more, of the horizon: of the adjoining
 #'         sub-horizons that meet the other requirements, taken together;
 #'   \item it "nao apresenta caracteristicas diagnosticas de horizontes glei,
@@ -943,8 +975,9 @@ B_textural <- function(pedon, ...) {
 #'         profile.
 #' }
 #' Where the designations are recorded, only B horizons are candidates: the
-#' B latossolico is a subsurface horizon below the A. Items (a) structure,
-#' (c) rock structure and (f) weatherable minerals are not tested.
+#' B latossolico is a subsurface horizon below the A. Until v0.9.498 items
+#' (a) structure, (c) rock structure and (f) weatherable minerals were not
+#' tested.
 #'
 #' Until v0.9.240 the 50 cm were asked of each layer on its own, so that a
 #' B latossolico described as B1, B21 and B22 of 35 cm each was none; and
@@ -1010,9 +1043,9 @@ B_latossolico <- function(pedon, min_thickness = 50,
       res$passed  <- NA
       res$layers  <- integer(0)
       res$missing <- unique(c(res$missing, bt$missing))
-      res$notes   <- c(res$notes, paste0(
+      res$notes   <- paste(stats::na.omit(c(res$notes, paste0(
         "B textural undecided (", paste(bt$missing, collapse = ", "),
-        "): its layers would be no B latossolico"))
+        "): its layers would be no B latossolico"))), collapse = "; ")
     }
   }
   res
@@ -1058,8 +1091,18 @@ B_latossolico <- function(pedon, min_thickness = 50,
   # whose Ki is recorded above it is no B latossolico (v0.9.243)
   ki <- compute_ki(h$sio2_sulfuric_pct, h$al2o3_sulfuric_pct)
   ki_over <- which(!is.na(ki) & round(ki, 2) > 2.2)
+  # v0.9.499 (Hugo, 2026-12-09, items 6, 11 and 12; p. 59, items a, c, f): a
+  # layer whose recorded structure item (a) rules out, whose recorded rock
+  # structure is 5 % or more (c), or whose recorded weatherable minerals are
+  # 4 % or more, or muscovite 6 % or more (f), is no B latossolico. Not
+  # recorded: structure (and massive or "que se desfaz") and weatherable
+  # minerals are treated as met, flagged; rock structure is absent (a field
+  # observation). Until 0.9.498 the three items were not tested.
+  li <- .b_latossolico_layer_items(h)
+  items_out <- which(li$structure %in% "out" | li$rock_structure %in% FALSE |
+                       li$weatherable %in% FALSE)
   excluded <- unique(c(not_latossolic, pass_layers(pl), pass_layers(gl),
-                       pass_layers(bn), films_over, ki_over))
+                       pass_layers(bn), films_over, ki_over, items_out))
   cand <- setdiff(cand, excluded)
 
   tests$thickness <- test_minimum_thickness(h, min_cm = min_thickness,
@@ -1106,7 +1149,25 @@ B_latossolico <- function(pedon, min_thickness = 50,
     B_textural   = B_textural,
     films_above_few_and_weak = films_over,
     ki = ki, ki_above_2_2 = ki_over,
-    excluded_by  = list(plintico = pl, glei = gl, B_nitico = bn)))
+    excluded_by  = list(plintico = pl, glei = gl, B_nitico = bn),
+    item_a_structure = li$structure,
+    item_c_rock_structure = li$rock_structure,
+    item_f_weatherable_minerals = li$weatherable))
+  # v0.9.499: the readings that treat what is not recorded as met, said of
+  # the layers of the horizon found
+  notes <- NA_character_
+  if (isTRUE(passed) && length(layers)) {
+    nt <- character(0)
+    fl <- layers[li$structure[layers] %in% "flag"]
+    if (length(fl))
+      nt <- c(nt, sprintf(paste0("item (a): structure not recorded, massive or ",
+                                 "'que se desfaz' in %s, read as met (SiBCS reading, 0.9.499)"),
+                          paste(.b_lat_layer_names(h, fl), collapse = ", ")))
+    if (any(is.na(li$weatherable[layers])))
+      nt <- c(nt, paste0("item (f): weatherable minerals not recorded, read as met ",
+                         "(SiBCS reading, as USDA reading L21, 0.9.499)"))
+    if (length(nt)) notes <- paste(nt, collapse = "; ")
+  }
 
   # the morphological mode: a "Bw" or "Bo" of a tropical profile
   if (!isTRUE(passed) && .morph_inference_enabled()) {
@@ -1126,8 +1187,70 @@ B_latossolico <- function(pedon, min_thickness = 50,
     name = "B_latossolico", passed = passed,
     layers = if (isTRUE(passed)) layers else integer(0),
     evidence = evidence, missing = missing,
-    reference = "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 57-59"
+    reference = "Embrapa (2018), SiBCS 5a ed., Cap 2, p. 57-59",
+    notes = notes
   )
+}
+
+
+#' Items (a), (c) and (f) of the B latossolico for each layer (SiBCS 2018,
+#' Cap 2, p. 59; v0.9.499, Hugo, 2026-12-09, items 6, 11 and 12).
+#' \code{structure}: "fit" where the recorded structure is one item (a)
+#' lists (granular very small or small, of any grade; subangular blocks of
+#' weak or moderate grade), "out" where it is one item (a) rules out
+#' (angular blocks, prismatic, columnar, platy, wedge-shaped or
+#' parallelepipedic, single grain; subangular blocks of strong grade;
+#' granular medium or larger), "flag" otherwise (not recorded, massive, "que
+#' se desfaz", or a size or grade not recorded): such a layer is not
+#' excluded, and the result says so. A range is read by its lower end
+#' ("pequena a media" is pequena, "moderada a forte" moderada).
+#' \code{rock_structure}: FALSE where \code{rock_structure_pct} (else
+#' \code{saprolite_pct}) is 5 or more, TRUE otherwise (a field observation,
+#' absent when not recorded). \code{weatherable}: FALSE where
+#' \code{weatherable_minerals_pct} is 4 or more or \code{muscovite_pct} 6
+#' or more, TRUE where recorded below, NA where neither is recorded (read as
+#' met, as USDA reading L21).
+#' @noRd
+.b_latossolico_layer_items <- function(h) {
+  n <- nrow(h)
+  col <- function(k, na = NA_character_) if (is.null(h[[k]])) rep(na, n) else h[[k]]
+  st <- .field_term(col("structure_type"))
+  st[!is.na(st) & !nzchar(st)] <- NA_character_
+  gr <- .field_grade_class(col("structure_grade"))
+  sz <- .field_term(col("structure_size"))
+  sz <- ifelse(!is.na(sz) & grepl(" a ", sz), sub(" a .*", "", sz), sz)
+  size <- ifelse(is.na(sz), NA_integer_,
+          ifelse(grepl("^(muito pequena|ultrapequena|very fine|very thin)", sz), 1L,
+          ifelse(grepl("^(pequena|fine|thin)", sz), 2L,
+          ifelse(grepl("^(media|medium)", sz), 3L,
+          ifelse(grepl("^(muito grande|very coarse|very thick|extremamente)", sz), 5L,
+          ifelse(grepl("^(grande|coarse|thick)", sz), 4L, NA_integer_))))))
+  desfaz <- !is.na(st) & grepl("desfaz", st)
+  gran <- !is.na(st) & !desfaz & grepl("granul", st)
+  suba <- !is.na(st) & !desfaz & !gran & grepl("subangular|subarredond", st)
+  out_type <- !is.na(st) & !desfaz & !gran & !suba &
+    grepl(paste0("angular|prism|colun|column|laminar|platy|graos? simples|",
+                 "single grain|cuneif|wedge|paralelep"), st)
+  structure <- rep("flag", n)
+  structure[out_type] <- "out"
+  structure[gran & !is.na(size)] <- ifelse(size[gran & !is.na(size)] <= 2L, "fit", "out")
+  structure[suba & !is.na(gr)] <- ifelse(gr[suba & !is.na(gr)] <= 2L, "fit", "out")
+  rs <- col("rock_structure_pct", NA_real_)
+  sap <- col("saprolite_pct", NA_real_)
+  rs <- ifelse(is.na(rs), sap, rs)
+  rock_structure <- is.na(rs) | rs < 5
+  wm <- col("weatherable_minerals_pct", NA_real_)
+  mu <- col("muscovite_pct", NA_real_)
+  weatherable <- ifelse((!is.na(wm) & wm >= 4) | (!is.na(mu) & mu >= 6), FALSE,
+                        ifelse(is.na(wm) & is.na(mu), NA, TRUE))
+  list(structure = structure, rock_structure = rock_structure,
+       weatherable = weatherable)
+}
+
+# The designations of layers `i` (their row numbers where not recorded).
+.b_lat_layer_names <- function(h, i) {
+  d <- as.character(h$designation[i] %||% rep(NA_character_, length(i)))
+  ifelse(is.na(d) | !nzchar(trimws(d)), paste0("layer ", i), d)
 }
 
 

@@ -1286,7 +1286,9 @@ benchmark_nsd <- function(pedons, level = c("order", "group", "subgroup"), cores
                predicted_order = code_at("orders"), predicted_group = code_at("groups"),
                predicted_subgroup = code_at("subgroups"),
                predicted_name = if (is.null(r)) NA_character_ else as.character(r$name),
-               provisional = any(grepl(above, pb)),
+               # v0.9.499 (Hugo, 2026-12-09, item 8 follow-up): a level
+               # that stops ("<level>:none") is decided
+               provisional = any(grepl(above, .hier_undecided(pb))),
                provisional_because = paste(pb, collapse = " "),
                error = is.null(r), stringsAsFactors = FALSE)
   }

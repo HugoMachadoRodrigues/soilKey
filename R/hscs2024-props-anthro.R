@@ -715,7 +715,8 @@
     return(.hscs_prop(TRUE, layers = rows, note = paste("the buried soil could not be keyed:", conditionMessage(res))))
   ty <- res$levels$name[res$levels$level == "types"][1L]
   if (is.null(ty) || is.na(ty)) return(.hscs_prop(TRUE, layers = rows, note = "the buried soil keyed to no type"))
-  prov <- res$provisional_because
+  # v0.9.499 (Hugo, 2026-12-09, item 8 follow-up): a stop is not provisional
+  prov <- .hier_undecided(res$provisional_because)
   .hscs_prop(TRUE, label = paste("eltemetett", ty), layers = rows,
              note = sprintf("buried soil from %g cm keyed as %s%s", bt - s, ty,
                             if (length(prov)) paste0(" (provisional: ", paste(prov, collapse = ", "), ")") else ""))

@@ -454,7 +454,10 @@
        division = if (nrow(lv) > 1L) lv$code[2L] else NA_character_,
        # the trunk and the division only: an undecided type, or the original
        # soil of a chemozem (v0.9.342), is no answer of the keys 2.2 and 2.3
-       undecided = any(grepl("^(trunks|divisions):", r$provisional_because)))
+       # v0.9.499 (Hugo, 2026-12-09, item 8): a stop ("<level>:none") is no
+       # undecided class
+       undecided = any(grepl("^(trunks|divisions):", r$provisional_because) &
+                       !grepl(":none$", r$provisional_because)))
 }
 
 .kor_rules_cache <- new.env(parent = emptyenv())

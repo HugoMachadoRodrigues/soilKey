@@ -292,6 +292,9 @@ classify_kidpr2008 <- function(pedon, rules = NULL,
   # the level the original soil stops at, undecided below it, or not
   # provided by the Field Guide
   pb <- m$provisional_because %||% character(0)
+  # v0.9.499 (Hugo, 2026-12-09, item 8): "<level>:none" records a level that
+  # stops with nothing undecided; it is not an undecided class
+  pb <- pb[!grepl(":none$", pb)]
   und <- if (again) "soil"
          else if (k == 2L && any(startsWith(pb, "types:"))) "type"
          else if (k == 1L && any(startsWith(pb, "divisions:"))) "division"
@@ -324,9 +327,13 @@ classify_kidpr2008 <- function(pedon, rules = NULL,
   res$levels <- rbind(lv[1:2, , drop = FALSE], row)
   rownames(res$levels) <- NULL
   res$name <- en
-  if (length(m$provisional_because) || again) {
+  # v0.9.499 (Hugo, 2026-12-09, item 8 follow-up): a level of the original
+  # soil that stops ("<level>:none") is decided, so it neither marks the
+  # chemozem provisional nor caps its grade
+  m_und <- .hier_undecided(m$provisional_because)
+  if (length(m_und) || again) {
     res$provisional_because <- unique(c(res$provisional_because,
-                                        if (length(m$provisional_because)) paste0("original_soil:", m$provisional_because),
+                                        if (length(m_und)) paste0("original_soil:", m_und),
                                         if (again) "original_soil:divisions:CU"))
     # v0.9.495 (Hugo, 2026-12-08, audit C4): the original soil named past
     # classes the data leave undecided is inferred by elimination, so the
@@ -344,7 +351,7 @@ classify_kidpr2008 <- function(pedon, rules = NULL,
     "the profile keyed with the X horizon masked: %s, %s%s."), path, ml$name[k],
     switch(und, type = ", its type undecided (see $missing_data)", division = ", its division undecided (see $missing_data)",
            noprov = ", its division not provided by the Field Guide of 2008",
-           if (length(m$provisional_because)) ", provisional" else ""))
+           if (length(m_und)) ", provisional" else ""))
   if (!length(pol)) notes <- c(notes, "The pollutants of the X horizon are not recorded (`pollutants`).")
   carried <- grep("^The type is undecided|^Combination not provided|^Intergrade|not provided by the Field Guide",
                   m$warnings, value = TRUE)
@@ -372,7 +379,9 @@ classify_kidpr2008 <- function(pedon, rules = NULL,
       "surface formation, TPO), or a deposit over 40 cm that is not humified over a buried soil. The",
       "groups of technogenic surface formations (chapter 8) are not keyed."))
   }
-  undecided <- any(startsWith(res$provisional_because %||% character(0), "divisions:"))
+  # v0.9.499 (item 8): "divisions:none" is the stop itself, not a class left
+  # undecided
+  undecided <- any(startsWith(setdiff(res$provisional_because %||% character(0), "divisions:none"), "divisions:"))
   if (nrow(lv) == 1L && !identical(trunk, "E") && !undecided) {
     rock <- tryCatch(rock_within_kidpr(view, max_cm = 30)$passed, error = function(e) NA)
     notes <- c(notes, if (identical(trunk, "C") && isTRUE(rock)) paste(
