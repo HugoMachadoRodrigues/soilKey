@@ -662,7 +662,7 @@
     }
   }
   n_named <- if (is.na(prio)) 2L else 1L
-  named <- head(chosen, n_named)
+  named <- utils::head(chosen, n_named)
   extra <- chosen[-seq_len(min(length(chosen), n_named))]
   if (!length(named) && is.na(prio) && isTRUE(vals["t"] %in% TRUE)) named <- "t"
   nm_of <- function(i) { s <- lst[[match(i, ids)]]; s$name }
