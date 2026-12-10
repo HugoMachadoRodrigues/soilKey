@@ -17,7 +17,10 @@
   q$horizons <- ensure_horizon_schema(h); q
 }
 .reached <- new.env()
-.sgp <- function(r) grep("^subgroups:", r$provisional_because, value = TRUE)
+# v0.9.499 (Hugo, 2026-12-09, item 8): "subgroups:none" records a group whose
+# subgroups all fail (the name stops at the group); it is not an undecided
+# subgroup
+.sgp <- function(r) setdiff(grep("^subgroups:", r$provisional_because, value = TRUE), "subgroups:none")
 # the subgroup a profile keys to, decided; recorded for the coverage test
 .hit <- function(p, code) {
   r <- .key(p)

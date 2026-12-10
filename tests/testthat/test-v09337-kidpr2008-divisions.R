@@ -7,6 +7,11 @@
 # the data key 2.1 reads). The oracle (helper-kidpr-oracle.R) is a literal
 # walker of the two keys.
 
+# v0.9.499 (Hugo, 2026-12-09, item 8): a level that stops with no class and
+# nothing undecided is recorded as "<level>:none" in provisional_because; the
+# checks below that nothing was left undecided leave it out.
+.undecided499 <- function(pb) pb[!grepl(":none$", pb)]
+
 # A pedon in the Russian notation from tokens "CODE:thickness" (top-down from
 # `top`), with site fields and horizon columns (one value per layer).
 .ru_ped <- function(tokens, site = list(), top = 0, ...) {
@@ -184,7 +189,7 @@ test_that("each example keys to its division, decided, in the Russian notation",
     expect_identical(res$levels$code[1L], substr(d, 1L, 1L), info = d)
     expect_identical(res$levels$name[2L], names_of[[code]], info = d)
     expect_true(all(nzchar(res$levels$name_native)), info = d)
-    expect_length(res$provisional_because, 0L)
+    expect_length(.undecided499(res$provisional_because), 0L)
     expect_false(any(grepl("not provided|not a soil", res$warnings)), info = d)
   }
   # the view of the profile is dropped after the classification
@@ -213,7 +218,7 @@ test_that("trunk E, a thin layer of loose rock and a combination not provided", 
   r <- .ru_class(.ru_ped(c("AY:15", "BT:40", "C:30")))
   expect_identical(.ru_label(r), "C/-")
   expect_true(any(grepl("not provided by the Field Guide of 2008", r$warnings)))
-  expect_length(r$provisional_because, 0L)
+  expect_length(.undecided499(r$provisional_because), 0L)
 })
 
 
@@ -256,7 +261,7 @@ test_that("the repairs and Hugo's decisions key as decided, the literal key othe
     info <- paste(k[[1L]], collapse = " ")
     expect_identical(.ru_label(r), k[[3L]], info = info)
     # decided, but the alluvial mark with no landform leaves trunk B open
-    if (k[[2L]] || !any(grepl("~~", k[[1L]]))) expect_length(r$provisional_because, 0L)
+    if (k[[2L]] || !any(grepl("~~", k[[1L]]))) expect_length(.undecided499(r$provisional_because), 0L)
     pr <- .kor_profile(k[[1L]], floodplain = k[[2L]])
     expect_identical(.kor_label(.kor_walk(pr, FALSE)), k[[4L]], info = info)
     rep <- .kor_walk(pr, TRUE)
@@ -320,7 +325,7 @@ test_that("trunk B: a floodplain on alluvium, the ochre horizon BAN, a stratifie
                                                list(parent_material = "volcanic ash")))), "B/BB")
   r <- .ru_class(.ru_ped(c("H:15", "BAN:40", "C:30")))
   expect_identical(.ru_label(r), "B/BB")
-  expect_length(r$provisional_because, 0L)
+  expect_length(.undecided499(r$provisional_because), 0L)
   expect_identical(.ru_label(.ru_class(.ru_ped(c("AO:6", "BAN:40", "C:30")))), "B/BB")
   # stratozems: the agro horizon counted with the stratified horizon; a
   # buried soil under the deposit
@@ -360,7 +365,7 @@ test_that("the deposit of step 2 holds TPO and the deposit of key 2.1 position 3
                   c("\u0422\u041f\u041e:50", "[AU]:20", "[BM]:30"))) {
     r <- .ru_class(.ru_ped(tk))
     expect_identical(.ru_label(r), "E/-", info = paste(tk, collapse = " "))
-    expect_length(r$provisional_because, 0L)
+    expect_length(.undecided499(r$provisional_because), 0L)
     expect_true(any(grepl("not a soil", r$warnings)))
   }
   v <- soilKey:::.kidpr_dv_pedon(.ru_ped(c("TPO:60", "AY:20", "BT:40", "C:30")))
@@ -379,7 +384,7 @@ test_that("the deposit of step 2 holds TPO and the deposit of key 2.1 position 3
   expect_true(grepl("_deposit$", f$key_path[1L]))
   r <- .ru_class(p)
   expect_identical(.ru_label(r), "E/-")
-  expect_length(r$provisional_because, 0L)
+  expect_length(.undecided499(r$provisional_because), 0L)
   # the walker agrees: TPO and the deposit of 38b belong to the deposit
   for (tk in list(c("TPO:60", "[AY]:20", "[BT]:40"), c("_dep:60", "[AY]:20", "C:30"),
                   c("_dep:30", "[AY]:20", "[BM]:30", "C:30"))) {
@@ -424,7 +429,7 @@ test_that("the peat body: layers undecided between peats count, more than 50 cm"
   expect_identical(.ru_label(.ru_class(.ru_ped(c("TO:30", "TT:20.5", "G:30")))), "A/AA")
   r <- .ru_class(.ru_ped(c("TO:30", "TT:20", "G:30")))
   expect_identical(r$levels$code[1L], "C")
-  expect_length(r$provisional_because, 0L)
+  expect_length(.undecided499(r$provisional_because), 0L)
   expect_identical(load_rules("kidpr2008")$trunks[[3L]]$tests$all_of[[2L]], list(peat_body_kidpr = list(min_cm = 50L)))
 })
 
@@ -477,7 +482,7 @@ test_that("transitions on both routes: FAO AB, BC or E/B with no horizon, and ga
   expect_identical(v$kind[2L], "trans")
   r <- .ru_class(p)
   expect_identical(.ru_label(r), "C/CI")
-  expect_length(r$provisional_because, 0L)
+  expect_length(.undecided499(r$provisional_because), 0L)
   expect_identical(.ru_label(.ru_class(.ru_chernozem())), "C/CI")
   # the designations read as transitions, and those that are not
   tr <- soilKey:::.kidpr_dv_fao_transition(c("AB", "BA", "BC", "CB", "AE", "EB", "ABg", "2BC", "A/B", "E/Bt",
@@ -550,7 +555,7 @@ test_that("step 5 after the thickest-horizon rule; C.14 directly under; BMK out 
     r <- .ru_class(.ru_ped(tk))
     expect_identical(.ru_label(r), "C/-", info = paste(tk, collapse = " "))
     expect_true(any(grepl("not provided by the Field Guide of 2008", r$warnings)))
-    expect_length(r$provisional_because, 0L)
+    expect_length(.undecided499(r$provisional_because), 0L)
     expect_identical(.kor_label(.kor_walk(.kor_profile(tk), FALSE)), "C/-")
   }
   for (tk in list(c("O:8", "G:40", "CG:30"), c("T:30", "Q:40", "CQ:30"), c("PT:25", "T:15", "G:30", "CG:30"))) {
@@ -562,7 +567,7 @@ test_that("step 5 after the thickest-horizon rule; C.14 directly under; BMK out 
   r <- .ru_class(.ru_ped(c("AJ:15", "BMK:20", "C:30")))
   expect_identical(.ru_label(r), "C/-")
   expect_true(any(grepl("not provided by the Field Guide of 2008", r$warnings)))
-  expect_length(r$provisional_because, 0L)
+  expect_length(.undecided499(r$provisional_because), 0L)
   expect_identical(.ru_label(.ru_class(.ru_ped(c("AJ:15", "BMK:20", "BCA:40", "C:30")))), "C/CJ")
 })
 
@@ -634,7 +639,7 @@ test_that("fresh litter at the top counts as 0 cm for a truncated soil (Q19)", {
   expect_identical(v$desc_top, 0)
   r <- .ru_class(p)
   expect_identical(.ru_label(r), "C/CQ")
-  expect_length(r$provisional_because, 0L)
+  expect_length(.undecided499(r$provisional_because), 0L)
   # a description that starts below 0 cm stays undecided
   expect_true(is.na(starts_at_surface_kidpr(.ru_ped(c("BM:30", "C:40"), top = 2), "BM", from_ground_zero = TRUE)$passed))
 })
@@ -715,7 +720,7 @@ test_that("common soils of Russia by the data route key to their divisions", {
     expect_true(all(identify_horizons(p, "kidpr2008")$route == "data"))
     r <- .ru_class(p)
     expect_identical(.ru_label(r), names(prof)[k], info = paste(k, names(prof)[k]))
-    expect_length(r$provisional_because, 0L)
+    expect_length(.undecided499(r$provisional_because), 0L)
     expect_true(any(grepl("key 2.1 run on", r$warnings)))
   }
   # undecided layers: no designation and no land use leave the agro reading
@@ -944,7 +949,7 @@ test_that("every profile formula of chapter 4 reaches its own division", {
     if (substr(type[i], 1L, 2L) %in% c("CE", "CG")) site$frost_regime <- "permafrost"
     r <- .ru_class(.ru_ped(paste0(des, ":", th), site))
     expect_identical(r$levels$code[2L] %||% NA_character_, div[i], info = paste(type[i], fx$formula[i]))
-    expect_length(r$provisional_because, 0L)
+    expect_length(.undecided499(r$provisional_because), 0L)
   }
 })
 
