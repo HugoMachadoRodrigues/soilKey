@@ -223,3 +223,15 @@ test_that("with a pedon: site columns read; empty correspondence is not tested (
   expect_equal(x$compatible_cst2001, "not tested")
   expect_equal(x$compatible_wrb2022, "not tested")
 })
+
+test_that("a declared genetic notation stays the Chinese horizon notation of the CST (follow-up c)", {
+  # the column is a horizon notation, not a class label
+  expect_equal(.cst_notation(list(designation_system = "genetic")), "chinese")
+  expect_equal(.cst_notation(list(designation_system = "GSC")), "chinese")
+  # a genetic label in the site is read by the label reader only
+  p <- make_cst2001_example("K3")
+  r0 <- classify_cst2001(p, on_missing = "silent")$name
+  p$site$reference_cn_genetic <- "\u7816\u7ea2\u58e4"
+  expect_equal(classify_cst2001(p, on_missing = "silent")$name, r0)
+  expect_equal(translate_cn_genetic_label(pedon = p)$code, "A11")
+})

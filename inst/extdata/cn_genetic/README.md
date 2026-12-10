@@ -40,7 +40,7 @@ OCR of the page images.
 | `not_subdivided` | the code is padded with 0: the class keeps its parent's name (3.3.1) |
 | `other_99` | a species code ending in 99, the "other ..." catch-all of its family (3.3.3) |
 | `duplicate_code` | C2131122, printed twice on p. 30 for two species |
-| `homonym` | the name is used at another level with another code (11 names) |
+| `homonym` | the name is used at another level with another code (11 names; the reading sheet counted 13: one of its cases, 硅质黄色赤红壤, is the misprint A1221499, read as its catch-all, and the zero-padded copies of classes not subdivided are not homonyms) |
 | `glyph_corrected` | the name was corrected from the page image (see below) |
 | `misprint` | A1221499, printed without 其他 (p. 6), read as 其他硅质黄色赤红壤 |
 | `uncertain` | A1351414 鳑皮土: first glyph read from the image, uncertain |
@@ -62,7 +62,9 @@ literature on the Second National Soil Survey, to be replaced by those of a
 published source (Shi et al. 2010; Krasilnikov et al. 2009) when one is in
 hand. 203 of the 229 subgroups are composed from their modifier and the
 great group (典型 Typic, 盐化 Salinized, 潜育 Gleyed, ... 性土 Weakly developed);
-the other 26 are not a modifier plus the great-group name and have none.
+the other 26 are not a modifier plus the great-group name and have none:
+they get no hand translation until a published source gives one (decision
+of 2026-12-09, follow-up a).
 Families and soil species are local vernacular names and keep the Chinese.
 
 ## gbt17296_2000_to_2009.csv (Annex A, pp. 113-123; 370 rows)
@@ -105,3 +107,13 @@ otherwise). A label read through one is flagged `variant`.
 Words of a subgroup name and the property they name, with the WRB 2022
 qualifier that would show it (item 2). A hint is inferred from the name; it
 is not a correspondence.
+
+## Finding on a dataset (not on the standard)
+
+The Guangxi soil-species database (Science Data Bank,
+doi:10.11922/sciencedb.385; not shipped), measured on 2026-12-09, gives its
+own GB/T 17296-2009 subgroup codes. Three disagree with the standard: 滨海潮滩盐土
+is coded K122 (the standard: K123; K122 is 滨海沼泽盐土), 积钙红粘土 G123 (the
+standard: G122), and 石灰性潮土, a provincial subgroup not in the standard,
+H217 (H217 is 灌淤潮土). The reader follows the standard; a dataset's codes
+are checked against it, not taken as a second source.
