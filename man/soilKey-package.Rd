@@ -4,15 +4,15 @@
 \name{soilKey-package}
 \alias{soilKey}
 \alias{soilKey-package}
-\title{soilKey: Soil Profile Classification under WRB 2022, USDA, SiBCS and 17 Other Systems}
+\title{soilKey: Soil Profile Classification under WRB 2022, USDA, SiBCS and 18 Other Systems}
 \description{
-soilKey implements deterministic classification keys for twenty soil
+soilKey implements deterministic classification keys for twenty-one soil
 classification systems: the World Reference Base for Soil Resources 2022
 (4th edition), the FAO-Unesco legends of 1974 and 1988, USDA Soil
 Taxonomy (13th edition), the Brazilian System of Soil Classification
 (SiBCS, 5th edition) and the national systems of Canada, Australia, New
 Zealand, France (two), Germany, Russia, Hungary, Japan (two), South
-Africa, China, Poland, Austria and the Netherlands. It separates concerns
+Africa, China, Poland, Austria, the Netherlands and Cuba. It separates concerns
 strictly: the taxonomic key is a pure function of structured profile
 data, while optional modules provide vision-language extraction, spatial
 priors from SoilGrids, and gap-filling of soil attributes from Vis-NIR or
@@ -53,7 +53,7 @@ laboratory-measured and unambiguous and D is tentative or multimodal.
 
 \section{Systems}{
 
-\code{\link{soilkey_systems}} lists the twenty systems and the
+\code{\link{soilkey_systems}} lists the twenty-one systems and the
 function that keys each one; \code{\link{classify_all}} runs a profile
 through several of them at once. The keys most used are
 \code{\link{classify_wrb2022}}, \code{\link{classify_usda}} and

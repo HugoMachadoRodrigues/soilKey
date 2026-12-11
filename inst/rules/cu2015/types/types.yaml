@@ -1,0 +1,358 @@
+# The genetic types (tipos genéticos) of each agrupamiento, listed under its
+# code (p. 14). Names and codes as printed (pp. 38-80). Within an agrupamiento
+# the text gives no order: the Gleysoles are keyed GV, GNF, GH, GFL, the others
+# in the printed order (v0.9.506, Hugo, 2026-12-09, item 2). A profile that fits
+# no type stops at its agrupamiento: no residual class. Gates: type_cu2015() in
+# R/diagnostics-cu2015.R; criteria paraphrased.
+
+types:
+
+  "15":
+    - code: "TEK"
+      name: "Tecnosol Ekránico"
+      name_native: "Tecnosol Ekránico"
+      page: "p. 79"
+      tests:
+        all_of:
+          - type_cu2015: {type: "TEK"}
+      notes: "A hard impermeable layer from within 5 cm covering 95 % or more of the ground."
+    - code: "TEU"
+      name: "Tecnosol Úrbico"
+      name_native: "Tecnosol Úrbico"
+      page: "p. 79"
+      tests:
+        all_of:
+          - type_cu2015: {type: "TEU"}
+      notes: "A layer of 20 cm or more within 100 cm with 20 % or more artefacts."
+
+  "14":
+    - code: "Antorg"
+      name: "Antrosol con residuales orgánicos"
+      name_native: "Antrosol con residuales orgánicos"
+      page: "pp. 77-78"
+      tests:
+        all_of:
+          - type_cu2015: {type: "Antorg"}
+      notes: "Organic matter applied by man over 30 cm or more."
+    - code: "AntSS"
+      name: "Antrosol Salino Secundario"
+      name_native: "Antrosol Salino Secundario"
+      page: "pp. 77-78"
+      tests:
+        all_of:
+          - type_cu2015: {type: "AntSS"}
+      notes: "Secondary salinisation recorded, 1 % or more soluble salts within 150 cm, without the Solonchak morphology."
+    - code: "Ant Atc-Hdg"
+      name: "Antrosol Antrácuico-Hidrágrico"
+      name_native: "Antrosol Antrácuico-Hidrágrico"
+      page: "pp. 77-78"
+      tests:
+        all_of:
+          - type_cu2015: {type: "Ant Atc-Hdg"}
+      notes: "An antrácuico over a hidrágrico horizon."
+
+  "12":
+    - code: "HF"
+      name: "Histosol Fíbrico"
+      name_native: "Histosol Fíbrico"
+      page: "pp. 72-73"
+      tests:
+        all_of:
+          - type_cu2015: {type: "HF"}
+      notes: "The thickest part of the hístico is fibric (2/3 or more fibres)."
+    - code: "HM"
+      name: "Histosol Mésico"
+      name_native: "Histosol Mésico"
+      page: "pp. 72-73"
+      tests:
+        all_of:
+          - type_cu2015: {type: "HM"}
+      notes: "The thickest part of the hístico is mesic (1/3 to 2/3 fibres)."
+    - code: "HS"
+      name: "Histosol Sáprico"
+      name_native: "Histosol Sáprico"
+      page: "pp. 72-73"
+      tests:
+        all_of:
+          - type_cu2015: {type: "HS"}
+      notes: "The thickest part of the hístico is sapric (under 1/3 fibres)."
+
+  "10":
+    - code: "SN"
+      name: "Solonetz"
+      name_native: "Solonetz"
+      page: "pp. 68-70"
+      tests:
+        all_of:
+          - type_cu2015: {type: "SN"}
+      notes: "A nátrico horizon."
+    - code: "SCHK"
+      name: "Solonchak"
+      name_native: "Solonchak"
+      page: "pp. 68-70"
+      tests:
+        all_of:
+          - type_cu2015: {type: "SCHK"}
+      notes: "A sálico horizon."
+
+  "9":
+    - code: "GV"
+      name: "Gleysol Vértico"
+      name_native: "Gleysol Vértico"
+      page: "pp. 63-68"
+      tests:
+        all_of:
+          - type_cu2015: {type: "GV"}
+      notes: "A vértico horizon."
+    - code: "GNF"
+      name: "Gleysol Nodular Ferruginoso"
+      name_native: "Gleysol Nodular Ferruginoso"
+      page: "pp. 63-68"
+      tests:
+        all_of:
+          - type_cu2015: {type: "GNF"}
+      notes: "A nodular ferruginoso (or petroférrico) horizon within 100 cm."
+    - code: "GH"
+      name: "Gleysol Húmico"
+      name_native: "Gleysol Húmico"
+      page: "pp. 63-68"
+      tests:
+        all_of:
+          - type_cu2015: {type: "GH"}
+      notes: "A húmico horizon."
+    - code: "GFL"
+      name: "Gleysol Flúvico"
+      name_native: "Gleysol Flúvico"
+      page: "pp. 63-68"
+      tests:
+        all_of:
+          - type_cu2015: {type: "GFL"}
+      notes: "Fluvic properties within 50 cm."
+
+  "8":
+    - code: "VP"
+      name: "Vertisol Pélico"
+      name_native: "Vertisol Pélico"
+      page: "pp. 60-63"
+      tests:
+        all_of:
+          - type_cu2015: {type: "VP"}
+      notes: "Moist chroma or value of 2 or less in the vértico horizon."
+    - code: "VC"
+      name: "Vertisol Crómico"
+      name_native: "Vertisol Crómico"
+      page: "pp. 60-63"
+      tests:
+        all_of:
+          - type_cu2015: {type: "VC"}
+      notes: "Moist chroma and value above 2 in the vértico horizon."
+
+  "11":
+    - code: "FL"
+      name: "Fluvisol"
+      name_native: "Fluvisol"
+      page: "pp. 70-71"
+      tests:
+        all_of:
+          - type_cu2015: {type: "FL"}
+      notes: "Fluvic properties within 50 cm."
+
+  "1":
+    - code: "ABAR"
+      name: "Alítico de Baja Actividad Arcillosa Rojo"
+      name_native: "Alítico de Baja Actividad Arcillosa Rojo"
+      page: "pp. 38-43"
+      tests:
+        all_of:
+          - type_cu2015: {type: "ABAR"}
+      notes: "Argílico; CEC of the clay under 20 cmol/kg; red B."
+    - code: "ABARA"
+      name: "Alítico de Baja Actividad Arcillosa Rojo Amarillento"
+      name_native: "Alítico de Baja Actividad Arcillosa Rojo Amarillento"
+      page: "pp. 38-43"
+      tests:
+        all_of:
+          - type_cu2015: {type: "ABARA"}
+      notes: "Argílico; CEC of the clay under 20 cmol/kg; yellowish red (5YR) B."
+    - code: "ABAA"
+      name: "Alítico de Baja Actividad Arcillosa Amarillento"
+      name_native: "Alítico de Baja Actividad Arcillosa Amarillento"
+      page: "pp. 38-43"
+      tests:
+        all_of:
+          - type_cu2015: {type: "ABAA"}
+      notes: "Argílico; CEC of the clay under 20 cmol/kg; yellow B."
+    - code: "AAARA"
+      name: "Alítico de Alta Actividad Arcillosa Rojo Amarillento"
+      name_native: "Alítico de Alta Actividad Arcillosa Rojo Amarillento"
+      page: "pp. 38-43"
+      tests:
+        all_of:
+          - type_cu2015: {type: "AAARA"}
+      notes: "Argílico; CEC of the clay 20 cmol/kg or more; yellowish red (5YR) B."
+    - code: "AAAA"
+      name: "Alítico de Alta Actividad Arcillosa Amarillento"
+      name_native: "Alítico de Alta Actividad Arcillosa Amarillento"
+      page: "pp. 38-43"
+      tests:
+        all_of:
+          - type_cu2015: {type: "AAAA"}
+      notes: "Argílico; CEC of the clay 20 cmol/kg or more; yellow B."
+
+  "2":
+    - code: "FRO"
+      name: "Ferrítico Rojo Oscuro"
+      name_native: "Ferrítico Rojo Oscuro"
+      page: "pp. 43-45"
+      tests:
+        all_of:
+          - type_cu2015: {type: "FRO"}
+      notes: "Dark red B (red with a moist value of 3 or less)."
+    - code: "FA"
+      name: "Ferrítico Amarillento"
+      name_native: "Ferrítico Amarillento"
+      page: "pp. 43-45"
+      tests:
+        all_of:
+          - type_cu2015: {type: "FA"}
+      notes: "Yellow B, CEC of the clay under 10 cmol/kg, pH in water at or below pH KCl."
+
+  "3":
+    - code: "FRR"
+      name: "Ferralítico Rojo"
+      name_native: "Ferralítico Rojo"
+      page: "pp. 45-48"
+      tests:
+        all_of:
+          - type_cu2015: {type: "FRR"}
+      notes: "Red B, no argílico."
+    - code: "FRRL"
+      name: "Ferralítico Rojo Lixiviado"
+      name_native: "Ferralítico Rojo Lixiviado"
+      page: "pp. 45-48"
+      tests:
+        all_of:
+          - type_cu2015: {type: "FRRL"}
+      notes: "Red B with an argílico."
+    - code: "FRAL"
+      name: "Ferralítico Amarillento Lixiviado"
+      name_native: "Ferralítico Amarillento Lixiviado"
+      page: "pp. 45-48"
+      tests:
+        all_of:
+          - type_cu2015: {type: "FRAL"}
+      notes: "Yellow B with an argílico."
+
+  "4":
+    - code: "FRCR"
+      name: "Ferrálico Rojo"
+      name_native: "Ferrálico Rojo"
+      page: "pp. 48-49"
+      tests:
+        all_of:
+          - type_cu2015: {type: "FRCR"}
+      notes: "Red B."
+    - code: "FRCA"
+      name: "Ferrálico Amarillento"
+      name_native: "Ferrálico Amarillento"
+      page: "pp. 48-49"
+      tests:
+        all_of:
+          - type_cu2015: {type: "FRCA"}
+      notes: "Yellow B."
+
+  "5":
+    - code: "FrsPR"
+      name: "Fersialítico Pardo Rojizo"
+      name_native: "Fersialítico Pardo Rojizo"
+      page: "pp. 50-53"
+      tests:
+        all_of:
+          - type_cu2015: {type: "FrsPR"}
+      notes: "Reddish brown B (5YR, value and chroma 2 or more)."
+    - code: "FrsR"
+      name: "Fersialítico Rojo"
+      name_native: "Fersialítico Rojo"
+      page: "pp. 50-53"
+      tests:
+        all_of:
+          - type_cu2015: {type: "FrsR"}
+      notes: "Red B."
+    - code: "FrsA"
+      name: "Fersialítico Amarillento"
+      name_native: "Fersialítico Amarillento"
+      page: "pp. 50-53"
+      tests:
+        all_of:
+          - type_cu2015: {type: "FrsA"}
+      notes: "Yellow B."
+
+  "6":
+    - code: "P"
+      name: "Pardo"
+      name_native: "Pardo"
+      page: "pp. 53-57"
+      tests:
+        all_of:
+          - type_cu2015: {type: "P"}
+      notes: "Parent rock recorded and not acid igneous."
+    - code: "PG"
+      name: "Pardo Grisáceo"
+      name_native: "Pardo Grisáceo"
+      page: "pp. 53-57"
+      tests:
+        all_of:
+          - type_cu2015: {type: "PG"}
+      notes: "Parent rock recorded as acid igneous (granitoids)."
+
+  "7":
+    - code: "HC"
+      name: "Húmico Calcimórfico"
+      name_native: "Húmico Calcimórfico"
+      page: "pp. 57-60"
+      tests:
+        all_of:
+          - type_cu2015: {type: "HC"}
+      notes: "Marl, no hard rock."
+    - code: "RR"
+      name: "Rendzina Roja"
+      name_native: "Rendzina Roja"
+      page: "pp. 57-60"
+      tests:
+        all_of:
+          - type_cu2015: {type: "RR"}
+      notes: "Limestone with rock in the profile; red A (5YR or redder)."
+    - code: "RN"
+      name: "Rendzina Negra"
+      name_native: "Rendzina Negra"
+      page: "pp. 57-60"
+      tests:
+        all_of:
+          - type_cu2015: {type: "RN"}
+      notes: "Limestone with rock in the profile; dark A (yellower than 5YR)."
+
+  "13":
+    - code: "AR"
+      name: "Arenosol"
+      name_native: "Arenosol"
+      page: "pp. 74-76"
+      tests:
+        all_of:
+          - type_cu2015: {type: "AR"}
+      notes: "Sandy (loamy sand or coarser) to 100 cm or more, no B, under 35 % rock fragments, no contact."
+    - code: "LT"
+      name: "Litosol"
+      name_native: "Litosol"
+      page: "pp. 74-76"
+      tests:
+        all_of:
+          - type_cu2015: {type: "LT"}
+      notes: "Hard non-carbonate rock within 50 cm."
+    - code: "PRD"
+      name: "Protorrendzina"
+      name_native: "Protorrendzina"
+      page: "pp. 74-76"
+      tests:
+        all_of:
+          - type_cu2015: {type: "PRD"}
+      notes: "Limestone within 50 cm."

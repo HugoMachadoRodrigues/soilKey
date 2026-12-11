@@ -95,6 +95,12 @@ pro_fixture_catalog <- function() {
            "Gleby p\u0142owoziemne" = "plowoziemne", "Gleby bielicoziemne" = "bielicoziemne",
            "Gleby glejoziemne" = "glejoziemne", "Gleby brunatnoziemne" = "brunatnoziemne",
            "Gleby s\u0142abo ukszta\u0142towane" = "slabo_uksztaltowane", "Gleby rdzawe" = "rdzawe"),
+  cu2015 = c("Tecnosoles" = "tecnosol", "Antrosoles" = "antrosol", "Histosoles" = "histosol",
+             "Halom\u00f3rficos" = "halomorfico", "Gleysoles" = "gleysol", "Vertisoles" = "vertisol",
+             "Fluvisoles" = "fluvisol", "Al\u00edticos" = "alitico", "Ferr\u00edticos" = "ferritico",
+             "Ferral\u00edticos" = "ferralitico", "Ferr\u00e1licos" = "ferralico",
+             "Fersial\u00edticos" = "fersialitico", "Pardos Sial\u00edticos" = "pardo",
+             "H\u00famico Sial\u00edticos" = "humico_sialitico", "Poco Evolucionados" = "poco_evolucionado"),
   hscs2024 = stats::setNames(
     c("peat", "anthropogenic", "rocky_skeletal", "rock_influenced", "solonetz", "solonchak",
       "swelling_clay", "meadow", "carbonate", "steppe", "clay_illuvial", "sandy",

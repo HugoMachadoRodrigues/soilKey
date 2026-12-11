@@ -1,21 +1,21 @@
 Package: soilKey
 Type: Package
-Title: Soil Profile Classification under WRB 2022, USDA, 'SiBCS' and 17 Other
+Title: Soil Profile Classification under WRB 2022, USDA, 'SiBCS' and 18 Other
     Systems
-Version: 0.9.505
+Version: 0.9.506
 Date: 2026-12-07
 Authors@R:
     person("Hugo", "Rodrigues",
            email = "rodrigues.machado.hugo@gmail.com",
            role  = c("aut", "cre", "cph"),
            comment = c(ORCID = "0000-0002-8070-8126"))
-Description: Implements deterministic classification keys for twenty soil
+Description: Implements deterministic classification keys for twenty-one soil
     classification systems: the World Reference Base for Soil Resources 2022
     (4th edition), the FAO-Unesco legends of 1974 and 1988, USDA Soil Taxonomy
     (13th edition), the Brazilian System of Soil Classification ('SiBCS', 5th
     edition) and the national systems of Canada, Australia, New Zealand,
     France (two), Germany, Russia, Hungary, Japan (two), South Africa,
-    China, Poland, Austria and the Netherlands. Provides a unified profile representation with explicit
+    China, Poland, Austria, the Netherlands and Cuba. Provides a unified profile representation with explicit
     per-attribute provenance, multimodal extraction from field reports and
     photos via vision-language models, spatial priors from 'SoilGrids' and
     national soil maps, and gap-filling of soil attributes from Vis-NIR or MIR
