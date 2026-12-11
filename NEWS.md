@@ -1,3 +1,58 @@
+# soilKey 0.9.504
+
+The Dutch soil classification (De Bakker and Schelling, 1989) as the
+twentieth system.
+
+## The Dutch soil classification: `classify_nlsc1989()` (Hugo, 2026-12-09)
+
+* New system `nlsc1989` (aliases `nl_bodem`, `nl`, `netherlands`, `dutch`):
+  De Bakker and Schelling (1989), *Systeem van bodemclassificatie voor
+  Nederland*, 2nd ed., keyed on chapter 6 (steps 1-63), with each change of
+  the 2024 field handbook (WOt-technical report 273, table 2.11) taken or
+  refused as the decision sheet records (`inst/rules/nlsc1989/readings.yaml`,
+  items 1-28). Five orders, 13 suborders, 23 groups and 59 subgroups: the 58
+  of 1989 and the beekvaaggronden of 2024 (5.2.1.2, point code 5h; item 4).
+  The krijteerdgronden of 2024 are not keyed (item 3); step 34
+  (moerpodzolgronden met een zanddek, 2l), missing in 2024, is kept (item 5).
+* `classify_nlsc1989()` returns the Dutch plural names, an English gloss
+  (`levels$name_en`) and the point code of the subgroup
+  (`levels$point_code`, e.g. `5p`). The last class of each list is the
+  negation of those before, so an undecided criterion stops the name (item
+  27). `make_nlsc1989_example()` gives one profile per order and ten subgroup examples (15 in the
+  app's list); `nlsc1989_correspondence()` gives the documented correspondence of the
+  subgroups with the main units of the 1:50 000 map legend (2024 sec. 4.3.1)
+  and the WRB groups of table 2.12, never used to classify (item 24).
+* Horizon letters as evidence (item 18, a documented exception to the
+  general rule, for this system only): when colour is not recorded, a Bh or
+  Bs below 20 cm stands for a distinct podzol B, a g for rust, an Eg for a
+  grey E and a Bw for a vorstvaaggrond; likewise the ripening of a C from
+  its i (item 15), the humus form of the podzol B from its h (item 19) and
+  the iron coatings from y and e (item 17). A measured value beats the
+  letter; any decision that rests on a letter caps the evidence grade at C
+  and the result names the reading in its warnings. A and B horizons are
+  read as ripe (the i marks unripe C horizons only): noted, no grade cap.
+* The point code is the subgroup part only; the deposit prefix (M, R ..., as
+  in R5p) is deferred.
+* Organic-matter classes as straight lines in the triangle of 2024 fig. 2.1
+  (item 14; the moerig line reproduces the formula of p. 15); organic matter
+  from `loi_pct`, else `oc_pct` x 1.724; a recorded class prevails.
+* Six new horizon attributes (section "Dutch system"):
+  `organic_matter_class_nl`, `texture_class_nl`, `ripening_class_nl`,
+  `iron_coatings_nl`, `podzol_b_humus_nl`, `disturbed_layer`.
+* Registered in the systems registry (order 18), the app's example list and
+  the translations (en, pt).
+* Effect: a new, experimental system; no other system changes. Result on
+  the 51 example profiles of the 1989 book, encoded from their printed
+  descriptions: 25 of 51 key to the book's subgroup; the others stop at a
+  higher level where the description leaves a criterion undecided, and none
+  keys to a wrong order. With the omitted data supplied (lutum or ripening
+  of a layer, iron coatings, Mn concretions, CaCO3 of the rock, the content
+  of a transitional layer), 49 of 51. Known differences: the gooreerdgrond,
+  whose Ap of 10YR 3/2 meets the brown colours of table 2.6, keys as a
+  bruine beekeerdgrond (4h; the key's result is kept), and the
+  vlakvaaggrond is a beekvaaggrond under item 4. No labelled Dutch data are
+  available locally, so there is no benchmark yet.
+
 # soilKey 0.9.503
 
 The Austrian soil classification (Oesterreichische Bodensystematik 2000,

@@ -256,6 +256,12 @@ pro_fixture_catalog <- function() {
              "Trawal" = "trawal", "Augrabies" = "augrabies", "Brandvlei" = "brandvlei", "Coega" = "coega",
              "Knersvlakte" = "knersvlakte", "Glenrosa" = "glenrosa", "Mispah" = "mispah",
              "Dundee" = "dundee", "Namib" = "namib", "Witbank" = "witbank"),
+  # v0.9.504: the Dutch examples, one per order and ten subgroups (De Bakker and Schelling 1989)
+  nlsc1989 = c("Veengronden" = "veen", "Podzolgronden" = "podzol", "Brikgronden" = "brik",
+               "Eerdgronden" = "eerd", "Vaaggronden" = "vaag", "Meerveengronden" = "meer",
+               "Moerpodzolgronden" = "moer", "Veldpodzolgronden" = "veld", "Beemdbrikgronden" = "beemd",
+               "Tuineerdgronden" = "tuin", "Akkereerdgronden" = "akker", "Slikvaaggronden" = "slik",
+               "Duinvaaggronden" = "duin", "Vorstvaaggronden" = "vorst", "Ooivaaggronden" = "ooi"),
   # the German examples of the KA5 (2005), one per type of Tab. 51, labelled by
   # the type as printed
   ka5 = c("Erdniedermoor" = "KV", "Mulmniedermoor" = "KM", "Erdhochmoor" = "KH", "Hochmoor" = "HH",
