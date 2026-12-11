@@ -305,6 +305,9 @@ subgroups follow in later releases.
 - [`make_cst2001_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_cst2001_example.md)
   : Example pedons for the suborders, groups and subgroups of the
   Chinese Soil Taxonomy (2001)
+- [`translate_cn_genetic_label()`](https://hugomachadorodrigues.github.io/soilKey/reference/translate_cn_genetic_label.md)
+  : Read a label of the genetic soil classification of China (GB/T
+  17296)
 
 ## FAO-Unesco soil legend (experimental)
 

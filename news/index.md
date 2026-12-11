@@ -1,5 +1,95 @@
 # Changelog
 
+## soilKey 0.9.507
+
+A reader for the codes and names of the genetic soil classification of
+China (GB/T 17296-2009).
+
+### Labels of the genetic soil classification of China: `translate_cn_genetic_label()` (Hugo, 2026-12-09)
+
+- New reader
+  [`translate_cn_genetic_label()`](https://hugomachadorodrigues.github.io/soilKey/reference/translate_cn_genetic_label.md)
+  for the codes and Chinese names of GB/T 17296-2009 (*Classification
+  and codes for Chinese soil*, SAC). The standard defines no class
+  (pp. 1-2): it is a code table, not a key, so there is no `classify_`
+  function and no registry entry (decision sheet item 1). A code or a
+  name gives the class at all six levels (order, suborder, great group,
+  subgroup, family, soil species), with the printed page and flags.
+- The whole code table is shipped in `inst/extdata/cn_genetic/` (item
+  12; README with the citation): 4207 rows (12 orders, 30 suborders, 60
+  great groups, 229 subgroups, 639 families, 3237 soil species), Annex A
+  as a 2000 -\> 2009 table (370 rows), the 60-row great-group
+  correspondence, the variant list and the name hints. Built by
+  `data-raw/cn_genetic_build.py`.
+- Codes cut at any level are read to that level; a species code after
+  the listed ones is a user extension, read to its family; a 99 code is
+  the family’s catch-all; a code whose family does not exist is not read
+  (item 10). Codes and names of the 2000 edition are read through Annex
+  A: moved species get their 2009 code, deleted classes and cancelled
+  codes get no target (item 7). A name used at two levels returns every
+  candidate, flagged `ambiguous`, unless `level` is given; the code
+  C2131122, printed twice (p. 30), returns both species (item 5).
+  Spelling variants come only from an explicit list, flagged (item 8):
+  traditional characters, the great group G21 without its bracket, and
+  three variants measured on the Guangxi soil-species database.
+- Corrections of the standard (item 9): A1221499 read as the catch-all
+  其他硅质黄色赤红壤 (misprint, p. 6); glyphs recorded as the page
+  images show them (塿, 菴, 滃, 湴, and 墡 in 20 names the text layer
+  leaves unmapped); 鳑皮土 (A1351414) flagged uncertain.
+- English names (item 6): working names for the 102 orders, suborders
+  and great groups (to be replaced by a published source) and 203 of the
+  229 subgroups composed from modifier and great group; families and
+  species stay in Chinese.
+- The great-group correspondence to WRB 2022 and CST 2001 has its
+  columns but no candidate (`correspondence_source` “none yet”): Shi et
+  al. (2010) and a CST cross-reference table are not in hand, and
+  nothing is guessed (item 4). The subgroup name gives hints (salinity,
+  gleying …), flagged as inferred from the name (item 2). With `pedon`,
+  the profile is classified in CST 2001 and WRB 2022; compatibility is
+  “not tested” while the correspondence is empty or the result undecided
+  (item 3). Site columns `reference_cn_genetic`,
+  `reference_cn_genetic_code` and `reference_cn_genetic_edition` are
+  read.
+- The ISIS China labels: the comments of `R/cst-benchmark.R`,
+  `inst/benchmarks/cst2001_isis.R` and
+  `inst/rules/cst2001/readings.yaml` now call the first part of the
+  label the CSTC 1991 name (the first CST proposal), not a genetic name;
+  scores unchanged (item 11).
+- Readings in `inst/rules/cn_genetic/readings.yaml`; tests in
+  `tests/testthat/test-v09507-cn_genetic.R`.
+- Effect (Guangxi soil-species database, ScienceDB
+  <doi:10.11922/sciencedb.385>, not shipped): great-group names 15 of 15
+  read (codes agree 15 of 15); subgroup names 27 of 28 read (26 exact, 1
+  through a variant); family names 21 of 97 read (9 exact, 12 through a
+  variant), soil-species names 29 of 273 (18 exact, 11 through a
+  variant); the rest are provincial names absent from the national list.
+  Before: no reader.
+- `R/cst-readers.R`: the values “gsc” and “genetic” of
+  `site$designation_system` declare the horizon notation of the Second
+  National Soil Survey (P, W, G), which the CST reads as its Chinese
+  notation; a comment and a test now say so. No class label is read from
+  that column (a genetic label belongs in `reference_cn_genetic`, read
+  only by
+  [`translate_cn_genetic_label()`](https://hugomachadorodrigues.github.io/soilKey/reference/translate_cn_genetic_label.md)).
+  No code change: CST results and the ISIS benchmark unchanged
+  (follow-up c).
+- Second Survey names:
+  [`translate_cn_genetic_label()`](https://hugomachadorodrigues.github.io/soilKey/reference/translate_cn_genetic_label.md)
+  reads 49 old county-level names through the aliases of Tables 1 to 5
+  of the Third National Soil Survey’s norm for calibrating soil-type
+  names (2023, pp. 27-30; partial examples), shipped as
+  `second_survey_aliases.csv`: status `"read_alias"`, flag
+  `alias_third_survey`, the note naming the table and page; a
+  conditional alias gives its candidates without a default. The README
+  notes the Third Survey’s provisional system (not in hand) and the
+  norm’s counts of 638 families and 3244 soil species against the 639
+  and 3237 of the table as printed (addendum of 2026-12-09). With
+  `level`, only old names of that level are read as aliases. Effect on
+  the Guangxi database: no label gained with the level given; without
+  it, one species label (红土) is read as the old great group 红土 -\>
+  红粘土, which is not what the provincial name means there (a species
+  of 红壤).
+
 ## soilKey 0.9.506
 
 The Cuban soil classification (Nueva version de clasificacion genetica
