@@ -1,6 +1,8 @@
 # Key to the great groups of the Kurosols, ASC 3rd ed. (online version with errata).
 # The order page gives one list for all the colour suborders, repeated here; see
 # R/diagnostics-asc-great-groups-b.R and inst/rules/asc3/readings.yaml.
+# v0.9.505 (Hugo, 2026-12-09): Eutrophic follows the Kurosol page (p. 75), which
+# prints no clause on calcareous B and BC horizons (calcareous_clause: false).
 
 great_groups:
   "KU-AA":
@@ -50,8 +52,8 @@ great_groups:
       name: Eutrophic, Red Kurosol
       tests:
         all_of:
-          - base_status_asc: {class: eutrophic, window: b2t}
-      notes: "The major part of the B2t is eutrophic (above 15 cmol(+)/kg clay), and the B and BC horizons are not calcareous."
+          - base_status_asc: {class: eutrophic, window: b2t, calcareous_clause: false}
+      notes: "The major part of the B2t is eutrophic (above 15 cmol(+)/kg clay). The Kurosols print no clause on calcareous B and BC horizons (p. 75; v0.9.505, Hugo, 2026-12-09)."
 
   "KU-AB":
     - code: "EA"
@@ -100,8 +102,8 @@ great_groups:
       name: Eutrophic, Brown Kurosol
       tests:
         all_of:
-          - base_status_asc: {class: eutrophic, window: b2t}
-      notes: "The major part of the B2t is eutrophic (above 15 cmol(+)/kg clay), and the B and BC horizons are not calcareous."
+          - base_status_asc: {class: eutrophic, window: b2t, calcareous_clause: false}
+      notes: "The major part of the B2t is eutrophic (above 15 cmol(+)/kg clay). The Kurosols print no clause on calcareous B and BC horizons (p. 75; v0.9.505, Hugo, 2026-12-09)."
 
   "KU-AC":
     - code: "EA"
@@ -150,8 +152,8 @@ great_groups:
       name: Eutrophic, Yellow Kurosol
       tests:
         all_of:
-          - base_status_asc: {class: eutrophic, window: b2t}
-      notes: "The major part of the B2t is eutrophic (above 15 cmol(+)/kg clay), and the B and BC horizons are not calcareous."
+          - base_status_asc: {class: eutrophic, window: b2t, calcareous_clause: false}
+      notes: "The major part of the B2t is eutrophic (above 15 cmol(+)/kg clay). The Kurosols print no clause on calcareous B and BC horizons (p. 75; v0.9.505, Hugo, 2026-12-09)."
 
   "KU-AD":
     - code: "EA"
@@ -200,8 +202,8 @@ great_groups:
       name: Eutrophic, Grey Kurosol
       tests:
         all_of:
-          - base_status_asc: {class: eutrophic, window: b2t}
-      notes: "The major part of the B2t is eutrophic (above 15 cmol(+)/kg clay), and the B and BC horizons are not calcareous."
+          - base_status_asc: {class: eutrophic, window: b2t, calcareous_clause: false}
+      notes: "The major part of the B2t is eutrophic (above 15 cmol(+)/kg clay). The Kurosols print no clause on calcareous B and BC horizons (p. 75; v0.9.505, Hugo, 2026-12-09)."
 
   "KU-AE":
     - code: "EA"
@@ -250,5 +252,5 @@ great_groups:
       name: Eutrophic, Black Kurosol
       tests:
         all_of:
-          - base_status_asc: {class: eutrophic, window: b2t}
-      notes: "The major part of the B2t is eutrophic (above 15 cmol(+)/kg clay), and the B and BC horizons are not calcareous."
+          - base_status_asc: {class: eutrophic, window: b2t, calcareous_clause: false}
+      notes: "The major part of the B2t is eutrophic (above 15 cmol(+)/kg clay). The Kurosols print no clause on calcareous B and BC horizons (p. 75; v0.9.505, Hugo, 2026-12-09)."

@@ -138,13 +138,15 @@ test_that("B4b: a thin massive top over a massive A is part of a Massive surface
   expect_false(soilKey:::vertosol_surface_asc(p, "massive")$passed)
 })
 
-test_that("B5: an ESP over two classes takes the class of its weighted mean", {
+test_that("B5 (reviewed in 0.9.505, item 16): an ESP over two classes has no class", {
   skip_on_cran()
   p <- make_asc3_example("sodosols")
-  # upper 0.2 m of the B2t: 10 cm at ESP 10, 10 cm at ESP 20 (mean 15)
+  # upper 0.2 m of the B2t: 10 cm at ESP 10, 10 cm at ESP 20 (mean 15).
+  # v0.9.505 (Hugo, 2026-12-09, item 16): no class covers the major part, so
+  # none holds; 0.9.495 to 0.9.499 took the weighted mean (Mesonatric)
   q <- .set_cols(p, top_cm = c(0, 12, 30, 40, 80), bottom_cm = c(12, 30, 40, 80, 110),
                  cec_cmol = c(8, 5, 20, 20, 18), na_cmol = c(0.1, 0.1, 2, 4, 4))
-  expect_true(soilKey:::esp_great_group_asc(q, "mesonatric")$passed)
+  expect_false(soilKey:::esp_great_group_asc(q, "mesonatric")$passed)
   expect_false(soilKey:::esp_great_group_asc(q, "subnatric")$passed)
   expect_false(soilKey:::esp_great_group_asc(q, "hypernatric")$passed)
   # a class covering the major part still decides

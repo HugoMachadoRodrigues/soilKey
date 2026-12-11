@@ -9,7 +9,8 @@
 #   10 the rule engine refuses a tests block with two combinators, and a test
 #      entry that names two tests.
 #   14 ASC base status split between classes: the class of the
-#      thickness-weighted base status of the window.
+#      thickness-weighted base status of the window (withdrawn in 0.9.505,
+#      item 16: see test-v09505-asc.R).
 
 .asc499 <- function() make_asc3_example("chromosols")
 
@@ -175,53 +176,24 @@ test_that("item 8 follow-up: a stop is decided in the benchmarks and the print",
 
 # ---- item 14 ------------------------------------------------------------------
 
-test_that("item 14: a B2t split between base-status classes takes the weighted mean", {
+# v0.9.505 (Hugo, 2026-12-09, item 16): the weighted mean of item 14 is
+# withdrawn; a split B2t has no class and the name stops (see
+# test-v09505-asc.R). What stays of these tests: one class over the major
+# part decides, a horizon with no base status leaves the test undecided.
+test_that("item 14 (withdrawn by item 16 of 0.9.505): no mean; the major part decides", {
   skip_on_cran()
   p <- .asc499()
-  # B21t (25 cm) eutrophic, base status 37.9; B22t (25 cm) mesotrophic, 8.75:
-  # no class covers the major part; the weighted mean, 23.3, is eutrophic
   p$horizons$ca_cmol[4] <- 2; p$horizons$mg_cmol[4] <- 1.5; p$horizons$k_cmol[4] <- 0.3
   v <- vapply(c("dystrophic", "mesotrophic", "eutrophic"), function(k) base_status_asc(p, k, "b2t")$passed, NA)
-  expect_identical(unname(v), c(FALSE, FALSE, TRUE))
-  b <- base_status_asc(p, "eutrophic", "b2t")
-  expect_true(isTRUE(b$evidence$split_by_mean))
-  expect_match(b$notes, "thickness-weighted base status")
+  expect_identical(unname(v), c(FALSE, FALSE, FALSE))
   r <- classify_asc3(p, on_missing = "silent")
-  expect_match(r$name, "Eutrophic, Red Chromosol")
-  # a B21t of base status 20: the mean, 14.4, is mesotrophic
-  p$horizons$ca_cmol[3] <- 5; p$horizons$mg_cmol[3] <- 2.5
-  v <- vapply(c("dystrophic", "mesotrophic", "eutrophic"), function(k) base_status_asc(p, k, "b2t")$passed, NA)
-  expect_identical(unname(v), c(FALSE, TRUE, FALSE))
-  # a horizon of the window with no base status at all: undecided, and its
-  # cations named
-  p <- .asc499()
-  p$horizons$ca_cmol[4] <- 2; p$horizons$mg_cmol[4] <- 1.5; p$horizons$k_cmol[4] <- 0.3
+  expect_identical(r$name, "Red Chromosol")
   p$horizons$clay_pct[4] <- NA; p$horizons$field_texture[4] <- NA
   b <- base_status_asc(p, "eutrophic", "b2t")
   expect_true(is.na(b$passed))
   expect_true(all(c("clay_pct", "field_texture") %in% b$missing))
-  # one class over the major part: unchanged, no mean
   b <- base_status_asc(.asc499(), "eutrophic", "b2t")
   expect_true(isTRUE(b$passed))
-  expect_false(isTRUE(b$evidence$split_by_mean))
-})
-
-test_that("item 14: the B2 window (Dermosols, Ferrosols, Kandosols) too", {
-  skip_on_cran()
-  x <- list(b2 = c(FALSE, TRUE, TRUE), any_known = TRUE, maybe_b2 = c(FALSE, FALSE, FALSE),
-            thick = c(10, 20, 20), h = data.frame(top_cm = c(0, 10, 30), bottom_cm = c(10, 30, 50)))
-  bs <- list(lo = c(NA, 30, 8), hi = c(NA, 30, 8))
-  expect_true(.asc_base_status_by_mean(NULL, x, bs, "b2", "eutrophic"))
-  expect_false(.asc_base_status_by_mean(NULL, x, bs, "b2", "mesotrophic"))
-  # a cation not recorded in one row: the upper bound is open
-  bs$hi[3] <- Inf
-  expect_false(.asc_base_status_by_mean(NULL, x, bs, "b2", "dystrophic"))
-  expect_true(.asc_base_status_by_mean(NULL, x, bs, "b2", "eutrophic"))
-  bs$lo[3] <- 2; bs$lo[2] <- 9
-  expect_true(is.na(.asc_base_status_by_mean(NULL, x, bs, "b2", "mesotrophic")))
-  # a row with no base status: undecided
-  bs <- list(lo = c(NA, 30, NA), hi = c(NA, 30, NA))
-  expect_true(is.na(.asc_base_status_by_mean(NULL, x, bs, "b2", "eutrophic")))
 })
 
 # ---- item 10 ------------------------------------------------------------------
