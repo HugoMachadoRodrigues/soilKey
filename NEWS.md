@@ -1,3 +1,25 @@
+# soilKey 0.9.511
+
+Two fixes to the Irish peat soils found while writing the Irish chapter of
+the book.
+
+* WRB 2022, USDA and the other keys that read a frozen layer from the
+  designations no longer read the Irish peat symbols as frozen. In the Irish
+  notation (Simo et al. 2014, pp. 20-28) f is the fibrous peat (Of, Omf) and
+  the thin iron pan (Bf); Ireland has no permafrost. A site that declares the
+  Irish notation (`designation_system` "ie_sis", "irish_sis", "irish") or a
+  profile from Ireland (`country` IE, IRL) is frozen only where "permafrost"
+  is written (`.frozen_designation_pattern()`). Until 0.9.510 the package's
+  own Irish peat examples keyed to "Sapric Cryic Histosol (Hyperdystric)" and
+  "Drainic Sapric Cryic Histosol"; they are now "Sapric Histosol
+  (Hyperdystric)" and "Drainic Sapric Histosol".
+* Irish SIS 2014: a Minerotrophic Peat Soil with industrial extraction has no
+  code in Table 2 (p. 33) and stops at the great group with the note of item
+  28, as `readings.yaml` already said. Until 0.9.510 the subgroups of group
+  02 did not exclude industrial extraction, so such a peat keyed to Natural
+  (02.1.0) or Drained (02.7.0) Minerotrophic Peat Soils, grade A, with no
+  note.
+
 # soilKey 0.9.510
 
 The Irish Soil Information System classification (Irish SIS 2014) as the

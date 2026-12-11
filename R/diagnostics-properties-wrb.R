@@ -748,6 +748,14 @@ retic_properties <- function(pedon, pattern = "glossic|retic|albeluvic") {
   ctry <- toupper(trimws(as.character((site %||% list())$country %||% "")[1L]))
   if (!is.na(ctry) && ctry %in% c("BR", "BRA", "BRAZIL", "BRASIL"))
     return("[Pp][Ee][Rr][Mm][Aa]")
+  # v0.9.511: in the Irish notation (Simo et al. 2014, pp. 20-28) f is the
+  # fibrous peat (Of, Omf) and the thin iron pan (Bf), never a frozen layer,
+  # and Ireland has no permafrost: a site that declares the notation, or a
+  # profile from Ireland, is frozen only where "permafrost" is written.
+  # Until v0.9.510 the Irish peat examples keyed to Cryic Histosols in WRB.
+  if (.ie_declared(site) ||
+      (!is.na(ctry) && ctry %in% c("IE", "IRL", "IRELAND")))
+    return("[Pp][Ee][Rr][Mm][Aa]")
   cssc_pat <- "^[IVX]*[A-Z]+[a-z]*z|[Pp][Ee][Rr][Mm][Aa]"
   # v0.9.490: a profile from Canada that declares no notation is read in the
   # Canadian one, where f is the Fe and Al of a podzolic B (Bf, Bhf) and z

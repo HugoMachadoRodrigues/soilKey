@@ -55,7 +55,9 @@ subgroups:
       tests:
         all_of:
           - criterion_iesis: {name: cut_peat}
-      notes: "cut-over (Table 2, p. 33; text pp. 34-35)."
+          - none_of:
+              - criterion_iesis: {name: industrial_peat}
+      notes: "cut-over (Table 2, p. 33; text pp. 34-35); industrial extraction has no code in group 02 (item 28)."
 
     - code: "02.7.0"
       name: "Drained Minerotrophic Peat Soils"
@@ -63,14 +65,16 @@ subgroups:
         all_of:
           - criterion_iesis: {name: drained_peat}
           - none_of:
+              - criterion_iesis: {name: industrial_peat}
               - criterion_iesis: {name: cut_peat}
-      notes: "drained (Table 2, p. 33; text pp. 34-35)."
+      notes: "drained (Table 2, p. 33; text pp. 34-35); industrial extraction has no code in group 02 (item 28)."
 
     - code: "02.1.0"
       name: "Natural Minerotrophic Peat Soils"
       tests:
         all_of:
           - none_of:
+              - criterion_iesis: {name: industrial_peat}
               - criterion_iesis: {name: cut_peat}
               - criterion_iesis: {name: drained_peat}
       notes: "natural: not drained, hand-cut or industrially extracted (Table 2, p. 33; text pp. 34-35)."
