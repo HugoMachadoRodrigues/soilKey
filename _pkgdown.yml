@@ -303,6 +303,15 @@ reference:
       - make_fao_example
       - fao_crosswalk
 
+  - title: "Slovak soil classification MKSP 2014 (label reader)"
+    desc: >
+      Names and codes of the Morphogenetic Soil Classification System of
+      Slovakia (2014, and the 2000 edition), read to their class with the
+      WRB names proposed by Saksa and Fulajtar (2017), converted to WRB 2022.
+      No key: the 2014 criteria are not in hand.
+    contents:
+      - translate_sk_mksp_label
+
   - title: "Interoperability"
     desc: >
       Conversion to / from the canonical R soil-data ecosystem:
