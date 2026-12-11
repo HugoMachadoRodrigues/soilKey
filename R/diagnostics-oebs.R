@@ -95,12 +95,16 @@
     if (is.na(j)) return(list(codes = character(0), flags = character(0)))
     if (!is.na(kfr$code[j])) {
       m <- .oebs_from_ka5(kfr$code[j])
-      return(list(codes = if (is.na(m$code)) character(0) else m$code, flags = m$flags))
+      k <- list(codes = if (is.na(m$code)) character(0) else m$code, flags = m$flags)
+    } else {
+      cc <- unique(unlist(kfr$candidates[[j]]))
+      ms <- lapply(cc[!is.na(cc)], .oebs_from_ka5)
+      k <- list(codes = unique(stats::na.omit(vapply(ms, function(z) z$code, ""))),
+                flags = Reduce(intersect, lapply(ms, function(z) z$flags)) %||% character(0))
     }
-    cc <- unique(unlist(kfr$candidates[[j]]))
-    ms <- lapply(cc[!is.na(cc)], .oebs_from_ka5)
-    list(codes = unique(stats::na.omit(vapply(ms, function(z) z$code, ""))),
-         flags = Reduce(intersect, lapply(ms, function(z) z$flags)) %||% character(0))
+    kk <- if (!is.na(kfr$code[j])) kfr$code[j] else unique(unlist(kfr$candidates[[j]]))
+    pelosol <- any(vapply(kk[!is.na(kk)], function(z) "pelosol" %in% .oebs_from_ka5(z)$flags, NA))
+    .oebs_ka5_letters(k, if (is.null(h$designation)) NA_character_ else h$designation[i], pelosol)
   }
   for (i in seq_len(n)) {
     if (declared) {
@@ -124,6 +128,10 @@
     codes[[i]] <- k$codes; flags[[i]] <- k$flags
     # a layer neither notation reads (no designation, no KA5 evidence)
     if (!length(k$codes)) route[i] <- "none"
+    # v0.9.512 (Hugo, 2026-12-11, item 17 b)
+    if ("p_pelosol_or_pseudogley" %in% k$flags)
+      notes <- c(notes, sprintf(paste("'%s' in a notation not declared: the KA5 Pelosol horizon or the OeBS",
+                                      "perched-water P, undecided (79 p. 16; item 17)"), h$designation[i]))
   }
   om <- vapply(seq_len(n), function(i) {
     oc <- .oebs_num(h, i, "oc_pct")
@@ -198,10 +206,60 @@
 .oc_org <- function(x, ...) .oc_caps(x) %in% c("L", "F", "H", "M")
 .oc_has_master <- function(x, m) grepl(m, .oc_caps(x), fixed = TRUE)
 .oc_bleached <- function(x, ...) .oc_caps(x) == "E" || (.oc_caps(x) == "A" && any(c("e", "he", "eg") %in% .oc_sfx(x)))
-.oc_other_than_ac <- function(x, ...) {
-  cp <- .oc_caps(x); s <- .oc_sfx(x)
+.oc_other_than_ac <- function(x, ...) .oc_other_caps(.oc_caps(x), .oc_sfx(x))
+.oc_other_caps <- function(cp, s) {
   grepl("[EGPS]", cp) || (grepl("B", cp) && any(c("t", "s", "h") %in% s)) ||
     (cp == "A" && any(c("e", "he", "eg", "l", "gd") %in% s))
+}
+
+# v0.9.512 (Hugo, 2026-12-11, item 1): the terrestrial tests (couplets 4, 10
+# and 30) no longer refuse a P, S or G that does not make the soil
+# hydromorphic. A P (and the S under it) beginning at 50 cm or deeper of the
+# mineral soil leaves the soil terrestrial with the qualifier pseudovergleyt
+# (79 pp. 69-70, 72; D13-D14); a G is set aside when no Gr or Go,r begins
+# within 80 cm (79 p. 80; D12), and the soil keeps the qualifier vergleyt.
+# Per row: other-than-A-C as .oc_other_than_ac(), with those letters struck
+# out of the capitals where the row is set aside; NA where the depth or the
+# groundwater gate is undecided and the answer depends on it. attr "notes":
+# what was set aside. `also`: a code test OR-ed in per code (ai_only_oebs()).
+.oebs_terrestrial_other <- function(pedon, v, also = NULL) {
+  fr <- v$frame
+  pl <- .oebs_thr("p_within_cm")
+  gate <- groundwater_g_oebs(pedon)$passed
+  ign_g <- if (isTRUE(gate)) FALSE else if (isFALSE(gate)) TRUE else NA
+  set_ps <- FALSE; set_g <- FALSE
+  out <- vapply(seq_len(nrow(fr)), function(i) {
+    if (isTRUE(fr$buried[i])) return(FALSE)
+    cc <- fr$codes[[i]]
+    if (!length(cc)) return(NA)
+    ign_ps <- if (is.na(fr$top[i])) NA else fr$top[i] >= pl
+    m <- vapply(cc, function(x) {
+      if (!is.null(also) && isTRUE(also(x))) return(TRUE)
+      cp <- .oc_caps(x); s <- .oc_sfx(x)
+      full <- .oc_other_caps(cp, s)
+      if (!full) return(FALSE)
+      has_ps <- grepl("[PS]", cp); has_g <- grepl("G", cp)
+      if (!has_ps && !has_g) return(TRUE)
+      strike <- function(ps, g) {
+        k <- cp
+        if (ps) k <- gsub("[PS]", "", k)
+        if (g) k <- gsub("G", "", k)
+        if (!nzchar(k)) FALSE else .oc_other_caps(k, s)
+      }
+      opts <- unique(c(outer(if (is.na(ign_ps)) c(FALSE, TRUE) else ign_ps,
+                             if (is.na(ign_g)) c(FALSE, TRUE) else ign_g,
+                             Vectorize(function(a, b) strike(a && has_ps, b && has_g)))))
+      if (length(opts) > 1L) return(NA)
+      if (!opts && has_ps && isTRUE(ign_ps)) set_ps <<- TRUE
+      if (!opts && has_g && isTRUE(ign_g)) set_g <<- TRUE
+      opts
+    }, NA)
+    if (all(m %in% TRUE)) TRUE else if (all(m %in% FALSE)) FALSE else NA
+  }, NA)
+  attr(out, "notes") <- c(
+    if (set_ps) "a P (or S) beginning at 50 cm or deeper of the mineral soil leaves the soil terrestrial, qualifier pseudovergleyt (79 pp. 69-70, 72; D13-D14, item 1)",
+    if (set_g) "a G with no Gr or Go,r beginning within 80 cm leaves the soil terrestrial, qualifier vergleyt (79 p. 80; D12, item 1)")
+  out
 }
 .oc_B_brown <- function(x, ...) grepl("B", .oc_caps(x)) && !grepl("[EGPS]", .oc_caps(x)) &&
   !any(c("t", "s", "h") %in% .oc_sfx(x))
@@ -304,11 +362,41 @@ sediment_oebs <- function(pedon, kind, ...) {
 # a humified forest H over rock goes on to the Rendzina (item 22).
 peat_soil_oebs <- function(pedon, ...) {
   v <- .oebs_view(pedon)
-  m <- .oebs_rows(v, function(x, i) .oc_caps(x) == "T")
+  m <- .oebs_peat_rows(v)
   th <- .oebs_th(v, m, from = 0)
   ok <- .oebs_ge(th, .oebs_thr("peat_min_cm"))
+  by_om <- attr(m, "by_om")
   .oebs_p(ok, layers = which(m %in% TRUE),
-          missing = if (is.na(ok)) "designation" else character(0))
+          missing = if (is.na(ok)) "designation" else character(0),
+          notes = if (!isFALSE(ok) && any(by_om & m %in% TRUE)) sprintf(
+            "layer(s) %s written as mineral horizons read as peat by the organic matter measured (35 %% or more; 79 pp. 15-16, 87; item 2)",
+            paste(which(by_om & m %in% TRUE), collapse = ", ")))
+}
+# v0.9.512 (Hugo, 2026-12-11, item 2): the peat rows: a T, or a layer whose
+# measured organic matter is 35 % or more (the organic limit, 79 pp. 15-16;
+# D7), whatever its letter: the measured value beats the letter (an Ag of 40
+# cm with 36 % OM over a Gr is a Niedermoor, not a Brauner Gley). A forest
+# layer (L, F, H, M) is not peat (item 22): a row read only as a forest layer
+# stays out, a row whose reading leaves a forest layer open stays undecided.
+# attr "by_om": the rows taken by the measured organic matter alone.
+.oebs_peat_rows <- function(v) {
+  fr <- v$frame
+  lett <- .oebs_rows(v, function(x, i) .oc_caps(x) == "T")
+  lim <- .oebs_thr("organic_min_om_pct")
+  by_om <- logical(nrow(fr))
+  out <- vapply(seq_len(nrow(fr)), function(i) {
+    if (isTRUE(lett[i]) || isTRUE(fr$buried[i])) return(lett[i])
+    om <- fr$om[i]
+    if (is.na(om) || om < lim) return(lett[i])
+    cc <- fr$codes[[i]]
+    forest <- .oc_caps(cc) %in% c("L", "F", "H", "M")
+    if (length(cc) && all(forest)) return(FALSE)
+    if (any(forest)) return(NA)
+    by_om[i] <<- TRUE
+    TRUE
+  }, NA)
+  attr(out, "by_om") <- by_om
+  out
 }
 
 # The anmoor horizon: humous mineral horizons with 10 % OM or more (and under
@@ -441,15 +529,29 @@ saline_oebs <- function(pedon, ...) {
   v <- .oebs_view(pedon)
   h <- v$h
   rows <- .oebs_mineral_rows(v)
-  r <- vapply(rows, function(i) {
+  # v0.9.512 (Hugo, 2026-12-11, item 16): the salt content and the EC of the
+  # saturation extract measure the same property: one of them measured at
+  # or under its limit, with the other not measured, decides that the layer
+  # is not saline (79 pp. 84-86); the result notes it
+  one_sided <- logical(length(rows))
+  r <- vapply(seq_along(rows), function(k) {
+    i <- rows[k]
     s <- .oebs_num(h, i, "soluble_salts_pct"); e <- .oebs_num(h, i, "ec_dS_m")
-    .kidpr_or(if (is.na(s)) NA else s > .oebs_thr("salt_min_pct"),
-              if (is.na(e)) NA else e > .oebs_thr("ec_sat_min_dS_m"))
+    a <- if (is.na(s)) NA else s > .oebs_thr("salt_min_pct")
+    b <- if (is.na(e)) NA else e > .oebs_thr("ec_sat_min_dS_m")
+    if (isTRUE(a) || isTRUE(b)) return(TRUE)
+    if (is.na(a) && is.na(b)) return(NA)
+    if (is.na(a) || is.na(b)) one_sided[k] <<- TRUE
+    FALSE
   }, NA)
   other <- any(vapply(rows, function(i) !is.na(.oebs_num(h, i, "ec_1to5_dS_m")) || !is.na(.oebs_num(h, i, "ec_1to1_dS_m")), NA))
-  .oebs_p(if (length(r)) .kidpr_or(r) else NA, layers = rows[r %in% TRUE],
+  ok <- if (length(r)) .kidpr_or(r) else NA
+  .oebs_p(ok, layers = rows[r %in% TRUE],
           missing = if (!any(r %in% TRUE) && anyNA(r)) c("soluble_salts_pct", "ec_dS_m") else character(0),
-          notes = if (other && !any(r %in% TRUE)) "an EC of a 1:5 or 1:1 extract does not stand for the saturation extract (item 23)")
+          assumed = isFALSE(ok) && any(one_sided),
+          notes = c(if (other && !any(r %in% TRUE)) "an EC of a 1:5 or 1:1 extract does not stand for the saturation extract (item 23)",
+                    if (isFALSE(ok) && any(one_sided))
+                      "not saline: the salt content or the EC of the saturation extract measured under its limit, the other not measured (item 16)"))
 }
 
 # Sodic: Na saturation over 15 % or Mg saturation over 30 %, with a pH over
@@ -549,8 +651,11 @@ frost_form_oebs <- function(pedon, form, ...) {
 ai_only_oebs <- function(pedon, ...) {
   v <- .oebs_view(pedon)
   fr <- v$frame
-  dev <- .oebs_rows(v, function(x, i) (.oc_A(x) && .oc_caps(x) == "A" && !"i" %in% .oc_sfx(x)) ||
-                      .oc_caps(x) != "A" && grepl("[ABEGPS]", .oc_caps(x)))
+  # v0.9.512 (Hugo, 2026-12-11, item 1): the E, G, P and S as in the other
+  # terrestrial tests: a deep P or S, or a G without the groundwater gate,
+  # does not make a developed profile (D12-D14)
+  dev <- .oebs_terrestrial_other(pedon, v, also = function(x) (.oc_A(x) && .oc_caps(x) == "A" && !"i" %in% .oc_sfx(x)) ||
+                                   .oc_caps(x) != "A" && grepl("[AB]", .oc_caps(x)))
   ffh <- .oebs_rows(v, function(x, i) .oc_caps(x) %in% c("F", "H", "M", "T"))
   th <- .oebs_th(v, ffh)
   floor_ok <- if (th$min > .oebs_thr("ai_floor_max_cm")) FALSE else if (th$max <= .oebs_thr("ai_floor_max_cm")) TRUE else NA
@@ -694,7 +799,9 @@ g_within_100_oebs <- function(pedon, ...) {
 # (B, AB, BC) under 10 cm and under 15 % of the solum (67 p. 26; 79 p. 49).
 ac_profile_oebs <- function(pedon, ...) {
   v <- .oebs_view(pedon)
-  other <- .oebs_rows(v, .oc_other_than_ac)
+  # v0.9.512 (Hugo, 2026-12-11, item 1): a deep P or S, or a G without the
+  # groundwater gate, does not refuse the A-C profile (D12-D14)
+  other <- .oebs_terrestrial_other(pedon, v)
   rows <- .oebs_mineral_rows(v)
   oth <- if (any(other[rows] %in% TRUE)) FALSE else if (anyNA(other[rows])) NA else TRUE
   b <- .oebs_rows(v, .oc_B_brown)
@@ -704,8 +811,10 @@ ac_profile_oebs <- function(pedon, ...) {
   thin_lo <- th$min < lim && th$min < sh * sol
   thin_hi <- th$max < lim && th$max < sh * sol
   thin <- if (thin_hi) TRUE else if (!thin_lo) FALSE else NA
-  .oebs_p(.kidpr_and(oth, thin), layers = which(b %in% TRUE),
-          missing = if (anyNA(b[rows]) || anyNA(other[rows])) c("designation", "munsell_hue_moist") else character(0))
+  ok <- .kidpr_and(oth, thin)
+  .oebs_p(ok, layers = which(b %in% TRUE),
+          missing = if (anyNA(b[rows]) || anyNA(other[rows])) c("designation", "munsell_hue_moist") else character(0),
+          notes = if (!isFALSE(ok)) attr(other, "notes"))
 }
 
 # Couplet 12: Kultur-Rohboden: a humus horizon of 30 cm or less, ploughed (Ap)
@@ -916,12 +1025,15 @@ rumpf_tschernosem_oebs <- function(pedon, ...) {
 # AB, BC; no Bt, Bs, Bh, E, Ae, Ahe, Al, P, S, G); an Ahi is allowed (D22).
 bv_only_oebs <- function(pedon, ...) {
   v <- .oebs_view(pedon)
-  other <- .oebs_rows(v, .oc_other_than_ac)
+  # v0.9.512 (Hugo, 2026-12-11, item 1): a deep P or S, or a G without the
+  # groundwater gate, does not refuse the Braunerde path (D12-D14)
+  other <- .oebs_terrestrial_other(pedon, v)
   b <- .oebs_rows(v, .oc_B_brown)
   rows <- .oebs_mineral_rows(v)
   oth <- if (any(other[rows] %in% TRUE)) FALSE else if (anyNA(other[rows])) NA else TRUE
   hasb <- if (any(b[rows] %in% TRUE)) TRUE else if (anyNA(b[rows])) NA else FALSE
-  .oebs_p(.kidpr_and(oth, hasb), layers = which(b %in% TRUE))
+  ok <- .kidpr_and(oth, hasb)
+  .oebs_p(ok, layers = which(b %in% TRUE), notes = if (!isFALSE(ok)) attr(other, "notes"))
 }
 
 # Munsell hue as a number (R 0-10, YR 10-20, Y 20-30): smaller is redder.
@@ -1139,25 +1251,48 @@ carbonate_solum_oebs <- function(pedon, ...) {
 # Tangel L+F over 15 cm, Pech H over L+F with no A; the Fels-Auflagehumus-
 # boden L and F (L+F at least H) on the rock with no A (79 pp. 37-39, 44;
 # item 9). Layers not described: absent.
+# v0.9.512 (Hugo, 2026-12-11, item 3): each layer's thickness is known
+# between a least (the rows read as that layer) and a most (with the rows
+# whose reading leaves that layer open, such as an undeclared "T/F"); a row
+# with no reading at all is not counted as a forest layer.
 .oebs_floor <- function(v) {
   fr <- v$frame
-  th <- function(cp) { m <- .oebs_rows(v, function(x, i) .oc_caps(x) == cp); .oebs_th(v, m)$min }
+  th <- function(cp) {
+    m <- .oebs_rows(v, function(x, i) .oc_caps(x) == cp)
+    open <- vapply(fr$codes, function(cc) any(.oc_caps(cc) == cp), NA)
+    m[is.na(m) & !open] <- FALSE
+    r <- .oebs_th(v, m)
+    c(min = r$min, max = r$max)
+  }
   a <- .oebs_rows(v, function(x, i) .oc_A(x) && !grepl("[BEGPS]", .oc_caps(x)))
   list(L = th("L"), F = th("F"), H = th("H"), A = .oebs_th(v, a, from = 0))
 }
+# v0.9.512 (Hugo, 2026-12-11, item 3): three-valued: a layer left undecided
+# (an F read as "T/F") keeps the humus form undecided instead of counting as
+# absent (79 pp. 22, 37-39, 44; item 24).
 humus_layers_oebs <- function(pedon, form, ...) {
   v <- .oebs_view(pedon)
   f <- .oebs_floor(v)
   lf <- f$L + f$F
+  hh <- f$H
   m <- .oebs_thr("moder_lf_cm")
+  fl <- .oebs_thr("ai_floor_max_cm")
   no_a <- if (f$A$max < .oebs_thr("fah_a_max_cm")) TRUE else if (f$A$min >= .oebs_thr("fah_a_max_cm")) FALSE else NA
+  gt <- function(lo, hi, thr) if (lo > thr) TRUE else if (hi <= thr) FALSE else NA
+  # x >= y, x > y for two ranges
+  ge2 <- function(x, y) if (x[["min"]] >= y[["max"]]) TRUE else if (x[["max"]] < y[["min"]]) FALSE else NA
+  gt2 <- function(x, y) if (x[["min"]] > y[["max"]]) TRUE else if (x[["max"]] <= y[["min"]]) FALSE else NA
+  moder <- if (lf[["min"]] >= m[1L] && lf[["max"]] <= m[2L]) TRUE
+           else if (lf[["max"]] < m[1L] || lf[["min"]] > m[2L]) FALSE else NA
   ok <- switch(form,
-    fels = .kidpr_and(no_a, lf > .oebs_thr("ai_floor_max_cm"), lf >= f$H),
-    pech = .kidpr_and(no_a, f$H > lf),
-    tangel = lf > m[2L],
-    moder = lf >= m[1L] && lf <= m[2L],
+    fels = .kidpr_and(no_a, gt(lf[["min"]], lf[["max"]], fl), ge2(lf, hh)),
+    pech = .kidpr_and(no_a, gt2(hh, lf)),
+    tangel = gt(lf[["min"]], lf[["max"]], m[2L]),
+    moder = moder,
     NA)
-  .oebs_p(ok)
+  open <- lf[["max"]] > lf[["min"]] || hh[["max"]] > hh[["min"]]
+  .oebs_p(ok, missing = if (is.na(ok) && open) "designation" else character(0),
+          notes = if (is.na(ok) && open) "a forest-floor layer is read as undecided (L, F or H against another layer): the humus form stays undecided (item 3)")
 }
 # The Proto- subtypes: an A under 5 cm (79 p. 37).
 proto_a_oebs <- function(pedon, ...) {

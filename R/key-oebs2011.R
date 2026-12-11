@@ -157,6 +157,9 @@ classify_oebs2011 <- function(pedon, rules = NULL, on_missing = c("warn", "silen
       "they fail, so it is inferred by elimination and the evidence grade is at most C."),
       length(r$undecided), paste(r$undecided, collapse = ", ")))
   warnings <- c(warnings, prov_notes, .oebs_provisional_notes(trace, "assumed"))
+  # v0.9.512 (Hugo, 2026-12-11, item 16): a salt test decided by one of the
+  # two measures alone is reported wherever in the key it was read
+  warnings <- c(warnings, .oebs_test_notes(trace, "saline_oebs", "assumed"))
   if (ka5_cap)
     warnings <- c(warnings, paste("Some layers are not written in a declared OeBS notation: their horizons come",
                                   "from the KA5 recogniser, mapped to the OeBS horizons (items 12, 20)."))
@@ -222,6 +225,17 @@ classify_oebs2011 <- function(pedon, rules = NULL, on_missing = c("warn", "silen
     if (!isTRUE(e$passed)) return(NULL)
     walk(e$evidence)
   })))
+  unique(ev[!is.na(ev) & nzchar(ev)])
+}
+
+# The notes of one predicate wherever the key read it (passed or failed
+# exits), where the flag `field` is set.
+.oebs_test_notes <- function(trace, test, field) {
+  walk <- function(ev) unlist(lapply(ev %||% list(), function(z) {
+    if (!is.list(z)) return(NULL)
+    c(if (identical(z$test_name, test) && isTRUE(z[[field]])) z$notes, walk(z$evidence))
+  }))
+  ev <- unlist(lapply(trace, function(level) lapply(level, function(e) walk(e$evidence))))
   unique(ev[!is.na(ev) & nzchar(ev)])
 }
 

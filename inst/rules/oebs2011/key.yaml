@@ -12,6 +12,15 @@
 # list and then the subtypes (subtypes/subtypes.yaml). Names are as printed;
 # the criteria are paraphrased.
 
+# v0.9.512 (Hugo, 2026-12-11, item 2): every exit past couplet 2* (the
+# hydromorphic exits from couplet 15 on and the terrestrial exits from couplet
+# 30 on) now carries the failed couplet 2 (moor_gate_oebs) under none_of, as
+# the earlier exits did: with the peat read from the organic matter measured,
+# a peat soil whose Hochmoor and Niedermoor stay undecided is no longer named
+# a Gley by elimination. 58c:anmoor keeps its path (an anmoor type always
+# passes couplet 2, so the exit is reached only where couplet 2 is undecided).
+# 72 exits: one per path to a type (item 4).
+
 # The two orders, by the water regime (79 p. 27).
 orders:
   - {code: "terrestrisch", name: "Terrestrische Böden", name_en: "Terrestrial soils", page: "79 p. 27"}
@@ -472,7 +481,7 @@ key:
         - {hydromorphic_oebs: {}}
         - {fluvial_oebs: {}}
         - {poorly_sorted_oebs: {}}
-        - {none_of: [{subaqueous_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}]}
+        - {none_of: [{subaqueous_oebs: {}}, {moor_gate_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}]}
   - code: "48c:rohauboden"
     name: "Rohauboden"
     type: "rohauboden"
@@ -482,7 +491,7 @@ key:
         - {hydromorphic_oebs: {}}
         - {fluvial_oebs: {}}
         - {ai_humus_only_oebs: {}}
-        - {none_of: [{subaqueous_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {poorly_sorted_oebs: {}}]}
+        - {none_of: [{subaqueous_oebs: {}}, {moor_gate_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {poorly_sorted_oebs: {}}]}
   - code: "49c:augley"
     name: "Augley"
     type: "augley"
@@ -492,7 +501,7 @@ key:
         - {hydromorphic_oebs: {}}
         - {fluvial_oebs: {}}
         - {g_within_100_oebs: {}}
-        - {none_of: [{subaqueous_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {poorly_sorted_oebs: {}}, {ai_humus_only_oebs: {}}]}
+        - {none_of: [{subaqueous_oebs: {}}, {moor_gate_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {poorly_sorted_oebs: {}}, {ai_humus_only_oebs: {}}]}
   - code: "49c:auboden"
     name: "Auboden"
     type: "auboden"
@@ -501,7 +510,7 @@ key:
       all_of:
         - {hydromorphic_oebs: {}}
         - {fluvial_oebs: {}}
-        - {none_of: [{subaqueous_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {poorly_sorted_oebs: {}}, {ai_humus_only_oebs: {}}, {g_within_100_oebs: {}}]}
+        - {none_of: [{subaqueous_oebs: {}}, {moor_gate_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {poorly_sorted_oebs: {}}, {ai_humus_only_oebs: {}}, {g_within_100_oebs: {}}]}
   - code: "42:solontschak"
     name: "Solontschak"
     type: "solontschak"
@@ -511,7 +520,7 @@ key:
         - {hydromorphic_oebs: {}}
         - {groundwater_g_oebs: {}}
         - {saline_oebs: {}}
-        - {none_of: [{subaqueous_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {fluvial_oebs: {}}, {sodic_oebs: {}}]}
+        - {none_of: [{subaqueous_oebs: {}}, {moor_gate_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {fluvial_oebs: {}}, {sodic_oebs: {}}]}
   - code: "42:solontschak_solonetz"
     name: "Solontschak-Solonetz"
     type: "solontschak_solonetz"
@@ -522,7 +531,7 @@ key:
         - {groundwater_g_oebs: {}}
         - {saline_oebs: {}}
         - {sodic_oebs: {}}
-        - {none_of: [{subaqueous_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {fluvial_oebs: {}}]}
+        - {none_of: [{subaqueous_oebs: {}}, {moor_gate_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {fluvial_oebs: {}}]}
   - code: "42:solonetz"
     name: "Solonetz"
     type: "solonetz"
@@ -533,7 +542,7 @@ key:
         - {groundwater_g_oebs: {}}
         - {sodic_oebs: {}}
         - {columnar_b_oebs: {}}
-        - {none_of: [{subaqueous_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {fluvial_oebs: {}}, {saline_oebs: {}}]}
+        - {none_of: [{subaqueous_oebs: {}}, {moor_gate_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {fluvial_oebs: {}}, {saline_oebs: {}}]}
   - code: "58c:anmoor"
     name: "Anmoor"
     type: "anmoor"
@@ -555,7 +564,7 @@ key:
         - {groundwater_g_oebs: {}}
         - {a_deep_oebs: {}}
         - {feuchtschwarzerde_oebs: {}}
-        - {none_of: [{subaqueous_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {fluvial_oebs: {}}, {anmoor_type_oebs: {}}]}
+        - {none_of: [{subaqueous_oebs: {}}, {moor_gate_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {fluvial_oebs: {}}, {anmoor_type_oebs: {}}]}
   - code: "51:hanggley"
     name: "Hanggley (Quellgley)"
     type: "hanggley"
@@ -565,7 +574,7 @@ key:
         - {hydromorphic_oebs: {}}
         - {groundwater_g_oebs: {}}
         - {hanggley_oebs: {}}
-        - {none_of: [{subaqueous_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {fluvial_oebs: {}}]}
+        - {none_of: [{subaqueous_oebs: {}}, {moor_gate_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {fluvial_oebs: {}}]}
   - code: "52:gley"
     name: "Gley"
     type: "gley"
@@ -574,7 +583,7 @@ key:
       all_of:
         - {hydromorphic_oebs: {}}
         - {groundwater_g_oebs: {}}
-        - {none_of: [{subaqueous_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {fluvial_oebs: {}}, {hanggley_oebs: {}}, {ag_at_top_oebs: {}}]}
+        - {none_of: [{subaqueous_oebs: {}}, {moor_gate_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {fluvial_oebs: {}}, {hanggley_oebs: {}}, {ag_at_top_oebs: {}}]}
   - code: "52:nassgley"
     name: "Nassgley"
     type: "nassgley"
@@ -584,7 +593,7 @@ key:
         - {hydromorphic_oebs: {}}
         - {groundwater_g_oebs: {}}
         - {ag_at_top_oebs: {}}
-        - {none_of: [{subaqueous_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {fluvial_oebs: {}}, {hanggley_oebs: {}}]}
+        - {none_of: [{subaqueous_oebs: {}}, {moor_gate_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {fluvial_oebs: {}}, {hanggley_oebs: {}}]}
   - code: "43:haftnaesse_pseudogley"
     name: "Haftnässe-Pseudogley"
     type: "haftnaesse_pseudogley"
@@ -592,7 +601,7 @@ key:
     tests:
       all_of:
         - {hydromorphic_oebs: {}}
-        - {none_of: [{subaqueous_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {fluvial_oebs: {}}, {groundwater_g_oebs: {}}, {s_horizon_oebs: {}}]}
+        - {none_of: [{subaqueous_oebs: {}}, {moor_gate_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {fluvial_oebs: {}}, {groundwater_g_oebs: {}}, {s_horizon_oebs: {}}]}
   - code: "44:hangpseudogley"
     name: "Hangpseudogley"
     type: "hangpseudogley"
@@ -602,7 +611,7 @@ key:
         - {hydromorphic_oebs: {}}
         - {s_horizon_oebs: {}}
         - {hangpseudogley_oebs: {}}
-        - {none_of: [{subaqueous_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {fluvial_oebs: {}}, {groundwater_g_oebs: {}}]}
+        - {none_of: [{subaqueous_oebs: {}}, {moor_gate_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {fluvial_oebs: {}}, {groundwater_g_oebs: {}}]}
   - code: "45:stagnogley"
     name: "Stagnogley"
     type: "stagnogley"
@@ -612,7 +621,7 @@ key:
         - {hydromorphic_oebs: {}}
         - {s_horizon_oebs: {}}
         - {stagnic_at_top_oebs: {}}
-        - {none_of: [{subaqueous_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {fluvial_oebs: {}}, {groundwater_g_oebs: {}}, {hangpseudogley_oebs: {}}]}
+        - {none_of: [{subaqueous_oebs: {}}, {moor_gate_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {fluvial_oebs: {}}, {groundwater_g_oebs: {}}, {hangpseudogley_oebs: {}}]}
   - code: "46:typischer_pseudogley"
     name: "Typischer Pseudogley"
     type: "typischer_pseudogley"
@@ -621,7 +630,7 @@ key:
       all_of:
         - {hydromorphic_oebs: {}}
         - {s_horizon_oebs: {}}
-        - {none_of: [{subaqueous_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {fluvial_oebs: {}}, {groundwater_g_oebs: {}}, {hangpseudogley_oebs: {}}, {stagnic_at_top_oebs: {}}, {relict_regime_oebs: {}}]}
+        - {none_of: [{subaqueous_oebs: {}}, {moor_gate_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {fluvial_oebs: {}}, {groundwater_g_oebs: {}}, {hangpseudogley_oebs: {}}, {stagnic_at_top_oebs: {}}, {relict_regime_oebs: {}}]}
   - code: "46:reliktpseudogley"
     name: "Reliktpseudogley"
     type: "reliktpseudogley"
@@ -631,7 +640,7 @@ key:
         - {hydromorphic_oebs: {}}
         - {s_horizon_oebs: {}}
         - {relict_regime_oebs: {}}
-        - {none_of: [{subaqueous_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {fluvial_oebs: {}}, {groundwater_g_oebs: {}}, {hangpseudogley_oebs: {}}, {stagnic_at_top_oebs: {}}]}
+        - {none_of: [{subaqueous_oebs: {}}, {moor_gate_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {fluvial_oebs: {}}, {groundwater_g_oebs: {}}, {hangpseudogley_oebs: {}}, {stagnic_at_top_oebs: {}}]}
   - code: "31:auboden"
     name: "Auboden"
     type: "auboden"
@@ -640,7 +649,7 @@ key:
       all_of:
         - {bv_only_oebs: {}}
         - {fluvial_oebs: {}}
-        - {none_of: [{subaqueous_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {hydromorphic_oebs: {}}, {g_within_100_oebs: {}}]}
+        - {none_of: [{subaqueous_oebs: {}}, {moor_gate_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {hydromorphic_oebs: {}}, {g_within_100_oebs: {}}]}
   - code: "31:augley"
     name: "Augley"
     type: "augley"
@@ -650,7 +659,7 @@ key:
         - {bv_only_oebs: {}}
         - {fluvial_oebs: {}}
         - {g_within_100_oebs: {}}
-        - {none_of: [{subaqueous_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {hydromorphic_oebs: {}}]}
+        - {none_of: [{subaqueous_oebs: {}}, {moor_gate_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {hydromorphic_oebs: {}}]}
   - code: "32r:kalklehm_rendzina"
     name: "Kalklehm-Rendzina"
     type: "kalklehm_rendzina"
@@ -659,7 +668,7 @@ key:
       all_of:
         - {bv_only_oebs: {}}
         - {rock_pure_carbonate_oebs: {}}
-        - {none_of: [{subaqueous_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {hydromorphic_oebs: {}}, {fluvial_oebs: {}}, {b_ge10_oebs: {}}]}
+        - {none_of: [{subaqueous_oebs: {}}, {moor_gate_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {hydromorphic_oebs: {}}, {fluvial_oebs: {}}, {b_ge10_oebs: {}}]}
   - code: "36:kalkbraunlehm"
     name: "Kalkbraunlehm"
     type: "kalkbraunlehm"
@@ -669,7 +678,7 @@ key:
         - {bv_only_oebs: {}}
         - {rock_pure_carbonate_oebs: {}}
         - {b_ge10_oebs: {}}
-        - {none_of: [{subaqueous_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {hydromorphic_oebs: {}}, {fluvial_oebs: {}}, {b_hue_oebs: {hue: "7.5YR"}}]}
+        - {none_of: [{subaqueous_oebs: {}}, {moor_gate_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {hydromorphic_oebs: {}}, {fluvial_oebs: {}}, {b_hue_oebs: {hue: "7.5YR"}}]}
   - code: "36:kalkrotlehm"
     name: "Kalkrotlehm"
     type: "kalkrotlehm"
@@ -680,7 +689,7 @@ key:
         - {rock_pure_carbonate_oebs: {}}
         - {b_ge10_oebs: {}}
         - {b_hue_oebs: {hue: "7.5YR"}}
-        - {none_of: [{subaqueous_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {hydromorphic_oebs: {}}, {fluvial_oebs: {}}]}
+        - {none_of: [{subaqueous_oebs: {}}, {moor_gate_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {hydromorphic_oebs: {}}, {fluvial_oebs: {}}]}
   - code: "32:braunerde"
     name: "Braunerde"
     type: "braunerde"
@@ -688,7 +697,7 @@ key:
     tests:
       all_of:
         - {bv_only_oebs: {}}
-        - {none_of: [{subaqueous_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {hydromorphic_oebs: {}}, {fluvial_oebs: {}}, {rock_pure_carbonate_oebs: {}}]}
+        - {none_of: [{subaqueous_oebs: {}}, {moor_gate_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {hydromorphic_oebs: {}}, {fluvial_oebs: {}}, {rock_pure_carbonate_oebs: {}}]}
   - code: "33:parabraunerde"
     name: "Parabraunerde"
     type: "parabraunerde"
@@ -696,7 +705,7 @@ key:
     tests:
       all_of:
         - {parabraunerde_oebs: {}}
-        - {none_of: [{subaqueous_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {hydromorphic_oebs: {}}, {bv_only_oebs: {}}]}
+        - {none_of: [{subaqueous_oebs: {}}, {moor_gate_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {hydromorphic_oebs: {}}, {bv_only_oebs: {}}]}
   - code: "34:semipodsol"
     name: "Semipodsol"
     type: "semipodsol"
@@ -705,7 +714,7 @@ key:
       all_of:
         - {spodic_b_oebs: {}}
         - {semipodsol_bleach_oebs: {}}
-        - {none_of: [{subaqueous_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {hydromorphic_oebs: {}}, {bv_only_oebs: {}}, {parabraunerde_oebs: {}}, {podsol_bleach_oebs: {}}]}
+        - {none_of: [{subaqueous_oebs: {}}, {moor_gate_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {hydromorphic_oebs: {}}, {bv_only_oebs: {}}, {parabraunerde_oebs: {}}, {podsol_bleach_oebs: {}}]}
   - code: "35:podsol"
     name: "Podsol"
     type: "podsol"
@@ -714,7 +723,7 @@ key:
       all_of:
         - {spodic_b_oebs: {}}
         - {podsol_bleach_oebs: {}}
-        - {none_of: [{subaqueous_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {hydromorphic_oebs: {}}, {bv_only_oebs: {}}, {parabraunerde_oebs: {}}, {staupodsol_oebs: {}}]}
+        - {none_of: [{subaqueous_oebs: {}}, {moor_gate_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {hydromorphic_oebs: {}}, {bv_only_oebs: {}}, {parabraunerde_oebs: {}}, {staupodsol_oebs: {}}]}
   - code: "35:staupodsol"
     name: "Staupodsol"
     type: "staupodsol"
@@ -724,7 +733,7 @@ key:
         - {spodic_b_oebs: {}}
         - {podsol_bleach_oebs: {}}
         - {staupodsol_oebs: {}}
-        - {none_of: [{subaqueous_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {hydromorphic_oebs: {}}, {bv_only_oebs: {}}, {parabraunerde_oebs: {}}]}
+        - {none_of: [{subaqueous_oebs: {}}, {moor_gate_oebs: {}}, {ai_only_oebs: {}}, {placed_natural_oebs: {}}, {garden_soil_oebs: {}}, {trenched_oebs: {}}, {ac_profile_oebs: {}}, {hydromorphic_oebs: {}}, {bv_only_oebs: {}}, {parabraunerde_oebs: {}}]}
 
 # The types of 2011 (79 Tab. 7, pp. 28-31): their class and the code of 2002
 # (67 p. 9), kept only to read the labels of BORIS (D2).
