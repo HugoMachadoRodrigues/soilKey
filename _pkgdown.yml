@@ -286,6 +286,7 @@ reference:
     contents:
       - classify_cst2001
       - make_cst2001_example
+      - translate_cn_genetic_label
 
   - title: "FAO-Unesco soil legend (experimental)"
     desc: >
