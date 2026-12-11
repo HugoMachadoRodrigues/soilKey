@@ -52,7 +52,7 @@ readings:
   - item: 12
     topic: "Fe and Al increase with depth"
     page: "Figure 5; p. 24; p. 30; p. 85"
-    reading: "A B horizon (or one with no designation) starting within 120 cm, or an iron pan: pyrophosphate Fe + Al above 0.3 % and at least 5 % of the clay, with moist value or chroma 4 or more. Without pyrophosphate, the WRB 2022 oxalate test (Al + 1/2 Fe 0.5 % or more and twice the overlying mineral horizon), with evidence grade C. Without either, the designation (Bs, Bh, Bf; any other B is not), also grade C. The measurement wins over the letter."
+    reading: "A B horizon (or one with no designation) starting within 120 cm, or an iron pan: pyrophosphate Fe + Al above 0.3 % and at least 5 % of the clay, with moist value or chroma 4 or more. Without pyrophosphate, the WRB 2022 oxalate test (Al + 1/2 Fe 0.5 % or more and twice the overlying mineral horizon), with evidence grade C. Without either, the designation (Bs, Bh, Bf; any other B is not), also grade C. The measurement wins over the letter. A designated profile with no B horizon (and no iron pan; a transitional AB or A/B counts as a B) has no Fe and Al accumulation, with no grade cap: there is nothing to measure, so no stand-in (Hugo, 2026-12-11, v0.9.512)."
   - item: 13
     topic: "E horizon clearly present"
     page: "Figure 5; pp. 22, 40"
@@ -92,7 +92,7 @@ readings:
   - item: 22
     topic: "Gleyic and stagnic features"
     page: "pp. 29-30"
-    reading: "Stagnic: the stagnic colour pattern (bleached ped coatings, or redox segregations inside the peds or in the matrix) in a subsurface horizon 15 cm or more within 80 cm, without asking for the slowly permeable layer; no mottles is not stagnic. Gleyic: a gleyed horizon (item 9) at least 5 cm thick, extending below 30 cm and starting within 80 cm, only where the stagnic feature failed."
+    reading: "Stagnic: the stagnic colour pattern (bleached ped coatings, or redox segregations inside the peds or in the matrix) in a subsurface horizon 15 cm or more within 80 cm, without asking for the slowly permeable layer; no mottles is not stagnic. A horizon with less than 15 cm within 80 cm is not stagnic by its thickness alone, whatever its pattern, also when the location of its mottles is not recorded (Hugo, 2026-12-11, v0.9.512). Gleyic: a gleyed horizon (item 9) at least 5 cm thick, extending below 30 cm and starting within 80 cm, only where the stagnic feature failed."
   - item: 23
     topic: "Horizon notation"
     page: "pp. 18-28"
