@@ -214,6 +214,19 @@ notation when it is declared or shown by its own symbols.
 - [`make_ro_srts2012_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_ro_srts2012_example.md)
   : Example pedons for the Romanian soil taxonomy (SRTS 2012)
 
+## Irish Soil Classification, Irish SIS 2014 (experimental)
+
+The 11 Great Soil Groups of the Irish Soil Information System (Simo et
+al. 2014, Final Technical Report 10) and the subgroups of its Table 2,
+keyed with the Irish thresholds (40 cm of peat within 80 cm, 30 cm to
+rock, gleying within 40 cm, the humose line of Annex III). Reads the
+Irish horizon notation when declared. Soil series are not keyed.
+
+- [`classify_ie_sis2014()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_ie_sis2014.md)
+  : Classify a pedon in the Irish Soil Classification (Irish SIS, 2014)
+- [`make_ie_sis2014_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_ie_sis2014_example.md)
+  : Example pedons for the Irish Great Soil Groups
+
 ## French Referentiel pedologique 2008 (experimental)
 
 The references of the Referentiel pedologique 2008 (AFES), named in
@@ -1894,4 +1907,4 @@ pública curada.
 - [`soilKey`](https://hugomachadorodrigues.github.io/soilKey/reference/soilKey-package.md)
   [`soilKey-package`](https://hugomachadorodrigues.github.io/soilKey/reference/soilKey-package.md)
   : soilKey: Soil Profile Classification under WRB 2022, USDA, SiBCS and
-  19 Other Systems
+  20 Other Systems

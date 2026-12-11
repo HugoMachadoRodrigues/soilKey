@@ -23,14 +23,15 @@ Twitter](https://img.shields.io/badge/X-%40Hugo__MRodrigues-000000.svg?style=fla
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--8070--8126-A6CE39.svg?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0000-0002-8070-8126)
 [![ResearchGate](https://img.shields.io/badge/ResearchGate-Hugo--Rodrigues--12-00CCBB.svg?style=flat-square&logo=researchgate&logoColor=white)](https://www.researchgate.net/profile/Hugo-Rodrigues-12)
 
-> **Automated soil profile classification under twenty-two systems: the
-> World Reference Base (WRB 2022) and the FAO-Unesco legends of 1974 and
-> 1988, and the national systems of the United States, Brazil, Canada,
-> Australia, New Zealand, France (two), Germany, Russia, Hungary, Japan
-> (two), South Africa, China, Poland, Austria, the Netherlands, Cuba and
-> Romania.** Each key is read from its published text and runs in pure R
-> from versioned YAML rules. A language model may help extract data from
-> field reports and photos, but it never applies the key.
+> **Automated soil profile classification under twenty-three systems:
+> the World Reference Base (WRB 2022) and the FAO-Unesco legends of 1974
+> and 1988, and the national systems of the United States, Brazil,
+> Canada, Australia, New Zealand, France (two), Germany, Russia,
+> Hungary, Japan (two), South Africa, China, Poland, Austria, the
+> Netherlands, Cuba, Romania and Ireland.** Each key is read from its
+> published text and runs in pure R from versioned YAML rules. A
+> language model may help extract data from field reports and photos,
+> but it never applies the key.
 
 **▶ Try it live — no install: [soilkeypro.com](https://soilkeypro.com)**
  ·  on CRAN (`install.packages("soilKey")`)  ·  development on GitHub.
@@ -1179,6 +1180,19 @@ notation when it is declared or shown by its own symbols.
   : Classify a profile in the Romanian soil taxonomy (SRTS 2012)
 - [`make_ro_srts2012_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_ro_srts2012_example.md)
   : Example pedons for the Romanian soil taxonomy (SRTS 2012)
+
+## Irish Soil Classification, Irish SIS 2014 (experimental)
+
+The 11 Great Soil Groups of the Irish Soil Information System (Simo et
+al. 2014, Final Technical Report 10) and the subgroups of its Table 2,
+keyed with the Irish thresholds (40 cm of peat within 80 cm, 30 cm to
+rock, gleying within 40 cm, the humose line of Annex III). Reads the
+Irish horizon notation when declared. Soil series are not keyed.
+
+- [`classify_ie_sis2014()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_ie_sis2014.md)
+  : Classify a pedon in the Irish Soil Classification (Irish SIS, 2014)
+- [`make_ie_sis2014_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_ie_sis2014_example.md)
+  : Example pedons for the Irish Great Soil Groups
 
 ## French Referentiel pedologique 2008 (experimental)
 
@@ -2860,7 +2874,7 @@ pública curada.
 - [`soilKey`](https://hugomachadorodrigues.github.io/soilKey/reference/soilKey-package.md)
   [`soilKey-package`](https://hugomachadorodrigues.github.io/soilKey/reference/soilKey-package.md)
   : soilKey: Soil Profile Classification under WRB 2022, USDA, SiBCS and
-  19 Other Systems
+  20 Other Systems
 
 # Articles
 

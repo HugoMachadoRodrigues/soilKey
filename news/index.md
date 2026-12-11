@@ -1,5 +1,101 @@
 # Changelog
 
+## soilKey 0.9.510
+
+The Irish Soil Information System classification (Irish SIS 2014) as the
+twenty-third system.
+
+### Irish Soil Classification: Irish SIS 2014, `classify_ie_sis2014()` (Hugo, 2026-12-09)
+
+- New system `ie_sis2014` (aliases `ie_sis`, `irish_sis`, `irish`,
+  `ireland`; order 23 in the registry, experimental):
+  [`classify_ie_sis2014()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_ie_sis2014.md)
+  keys a pedon through the Irish Soil Classification of the Irish Soil
+  Information System (Simo et al. 2014, EPA STRIVE Final Technical
+  Report 10). It decides the 11 Great Soil Groups of the key of Figure 5
+  (p. 17) in the order of Table 1 (01 Ombrotrophic Peat to 11 Brown
+  Earth), then the 67 subgroups of Table 2 (p. 33), coded great group,
+  dominant feature and secondary feature. Soil series are not keyed.
+  [`make_ie_sis2014_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_ie_sis2014_example.md)
+  gives one example per great group; each keys to its subgroup with
+  evidence grade A.
+- The thresholds are the Irish ones, in functions of their own
+  (`R/diagnostics-ie_sis2014.R`), not the WRB functions:
+  - 40 cm of peat (OC \> 20 %) summed within 80 cm for the peat soils
+    (item 4, pp. 11, 34);
+  - pH below 4.0 in CaCl2 (4.5 in water) in every peat row for the
+    ombrotrophic peat (item 5, p. 34);
+  - rock, Cr or 80 % coarse fragments starting above 30 cm for the
+    shallow soils (item 6, pp. 35-36);
+  - 2.0 % CaCO3 for the Rendzina (item 7) and the calcareous feature
+    (item 21);
+  - a gleyed horizon starting within 40 cm, or alluvium, for the soils
+    influenced by water (items 8-10);
+  - pyrophosphate Fe + Al for the Bs (item 12, p. 24);
+  - an E with moist value above 4 for the Podzol (item 13);
+  - a clay increase of 1.2 times (3 points under 15 % clay) for the
+    Luvisol (item 14);
+  - 7.5 cm of surface peat for the histic feature (item 19, p. 29);
+  - the humose line of Annex III, OC 3.5 + 0.05 x clay, for the humic
+    feature (item 20, pp. 30, 84). The readings decided on 2026-12-09
+    are in `inst/rules/ie_sis2014/readings.yaml` (items 1-31).
+- Provisional stand-ins cap the evidence grade at C and are named in a
+  warning:
+  - oxalate Al + 1/2 Fe, or the designation (Bs, Bh, Bf), in place of
+    pyrophosphate (item 12);
+  - an O horizon with no organic carbon read as peat (item 4);
+  - a floodplain landform in place of the parent material (item 10). A
+    feature the code does not carry, a Brown Earth with no Bw, and the
+    base saturation of a Luvisol under 35 % are reported as notes (items
+    14-16).
+- The Irish horizon notation (pp. 20-28; `R/designation-ie.R`,
+  `inst/rules/ie_sis2014/notation.yaml`) is read when
+  `site$designation_system` declares it (`ie_sis`, `ie_sis2014`,
+  `irish_sis`, `irish`). Only then are T (terric), CG and Bf (thin iron
+  pan) read as Irish symbols. A letter in brackets, as in Bw(g), is
+  never read as the suffix (item 23).
+- New site attribute `peat_extraction` (`hand-cut`, `industrial`,
+  `none`) for the management features of the peat soils (item 24).
+  Before it, the key reads `artificially_drained`, then the words of
+  `land_use`.
+- The app lists the Irish examples, and accepts an underscore in a
+  system id in its fixture and error patterns.
+- Revised readings, 2026-12-09, under Hugo’s standing rules (follow the
+  text; a field observation not recorded is absent):
+  - Gleying (item 9) also follows the colour rules of the Bg horizon
+    (p. 23). A horizon is gleyed if it has moist chroma 1 or less; or
+    chroma 2 or less with distinct or prominent mottles; or value 5 with
+    chroma 3, or value 6 or more with chroma 4 or less, plus common or
+    many prominent mottles; or a hue of 5YR or redder with common or
+    many distinct or prominent mottles. An ochreous matrix with value
+    below 5 stays not gleyed. `mottle_contrast` is now read by the Irish
+    key.
+  - A contact starting exactly at 30 cm is shallow (item 6). The text
+    puts the rock “at or above 30 cm” (p. 35).
+  - No CaCO3 and no reaction recorded is read as no effervescence, with
+    a note (item 21; also the Rendzina test, item 7).
+  - The ombrotrophic test stays on the peat body, the Reference Section
+    of 40 to 80 cm (p. 10). A limed or drained surface is not read (item
+    5).
+- Effect, measured on the 196 labelled representative profiles of Irish
+  SIS Final Technical Report 9 (Creamer et al. 2014). The profiles were
+  parsed from the report’s site, horizon and laboratory sections, and no
+  data are kept in the package.
+  - Great group: decided for 138 profiles, of which 101 agree with the
+    printed group. For grade A the agreement is 44 of 57; for grade C it
+    is 57 of 81.
+  - The other 58 profiles stop undecided at the great group. For 34 of
+    them the printed group is among the candidates left. The usual
+    reason is no record of a slowly permeable layer, the question that
+    separates the Surface-water Gleys.
+  - Subgroup: decided for 80 profiles, of which 36 agree. For grade A
+    the agreement is 15 of 44; for grade C it is 21 of 36. Among the
+    profiles with the right great group, 36 of 60 subgroups agree.
+  - Most of the undecided subgroups stop at the stagnic feature, because
+    the report records no ped-face pattern and no redox location.
+  - Before these revisions the great group was decided for 131 profiles
+    (92 agreeing) and the subgroup for 39 (16 agreeing).
+
 ## soilKey 0.9.509
 
 The Romanian soil taxonomy (SRTS 2012) as the twenty-second system.

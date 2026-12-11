@@ -57,6 +57,7 @@ soilkey_systems()
 #> 20    oebs2011
 #> 21      cu2015
 #> 22 ro_srts2012
+#> 23  ie_sis2014
 #>                                                                       name
 #> 1                                                                 WRB 2022
 #> 2                                                       SiBCS, 5th edition
@@ -80,6 +81,7 @@ soilkey_systems()
 #> 20                  Austrian soil classification (OeBS 2000, revised 2011)
 #> 21   Cuban soil classification (Clasificación de los Suelos de Cuba, 2015)
 #> 22                                      Romanian soil taxonomy (SRTS 2012)
+#> 23                 Irish Soil Classification (Irish SIS, Simo et al. 2014)
 #>                                                                                                             edition
 #> 1                                                                                                4th edition (2022)
 #> 2                                                                                                5th edition (2018)
@@ -103,6 +105,7 @@ soilkey_systems()
 #> 20 Österreichische Bodensystematik 2000, revidierte Fassung von 2011 (Mitt. Österr. Bodenkundl. Ges. 79, Wien 2011)
 #> 21                                                  Clasificación de los Suelos de Cuba 2015, Ediciones INCA (2015)
 #> 22                    Sistemul Român de Taxonomie a Solurilor (SRTS), 2012, pre-editorial version (ICPA, Bucureşti)
+#> 23                                      Irish Soil Information System, Final Technical Report 10 (EPA STRIVE, 2014)
 #>          status           classifier
 #> 1        stable     classify_wrb2022
 #> 2        stable       classify_sibcs
@@ -126,6 +129,7 @@ soilkey_systems()
 #> 20 experimental    classify_oebs2011
 #> 21 experimental      classify_cu2015
 #> 22 experimental classify_ro_srts2012
+#> 23 experimental  classify_ie_sis2014
 #>                                            levels
 #> 1                                            rsgs
 #> 2    ordens, subordens, grandes_grupos, subgrupos
@@ -149,6 +153,7 @@ soilkey_systems()
 #> 20               orders, classes, types, subtypes
 #> 21                               groupings, types
 #> 22                                 classes, types
+#> 23                        great_groups, subgroups
 #>                                       aliases default
 #> 1                                         wrb    TRUE
 #> 2                                       sibcs    TRUE
@@ -172,4 +177,5 @@ soilkey_systems()
 #> 20           oebs, at_oebs, oebs2000, austria   FALSE
 #> 21   cu_2015, cuba, cuban, clasificacion_cuba   FALSE
 #> 22          srts, srts2012, romania, romanian   FALSE
+#> 23          ie_sis, irish_sis, irish, ireland   FALSE
 ```
