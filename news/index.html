@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.502</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.503</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,6 +52,31 @@
       <small>Source: <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.503" id="soilkey-09503">soilKey 0.9.503<a class="anchor" aria-label="anchor" href="#soilkey-09503"></a></h2>
+<p>The Austrian soil classification (Oesterreichische Bodensystematik 2000, revision of 2011) as the nineteenth system.</p>
+<div class="section level3">
+<h3 id="the-austrian-soil-classification-classify_oebs2011-hugo-0-9-503">The Austrian soil classification: <code>classify_oebs2011()</code> (Hugo, 2026-12-09)<a class="anchor" aria-label="anchor" href="#the-austrian-soil-classification-classify_oebs2011-hugo-0-9-503"></a></h3>
+<ul><li>New system <code>oebs2011</code> (aliases <code>oebs</code>, <code>at_oebs</code>, <code>oebs2000</code>, <code>austria</code>): the Oesterreichische Bodensystematik 2000 in its revision of 2011 (Nestroy et al., Mitt. Oesterr. Bodenkundl. Ges. 79), keyed in the couplet order of the only Austrian key, that of 2002 (Wagner et al., Heft 67, couplets 1-61), each couplet rewired to the classes, types and thresholds of 2011 (decision sheet item 1; the 35 differences between the two books and the 24 decisions in <code>inst/rules/oebs2011/readings.yaml</code>). The 61 couplets are written as one first-match list of 71 exits, each carrying the couplets of its path (<code>key.yaml</code>); the numbers are in <code>thresholds.yaml</code>, each with its page.</li>
+<li>Two orders, 13 classes, 46 types and 73 subtypes. The subtype is given where its criterion is measured or recorded (carbonate in the upper 100 cm, humus form from the forest floor described, Rumpf-, Brauner, Relikt-, podzolic, frost forms, Halden- and Planieboden, anmoorig and Torf-); the varieties are open lists and are not keyed. The qualifiers the key itself sends profiles to (vergleyt, pseudovergleyt, anmoorig) are in <code>qualifiers$oebs_qualifiers</code>; the horizon read for each layer, with its depth from the mineral top, in <code>qualifiers$oebs_horizons</code>.</li>
+<li>The OeBS horizon notation (L F H M T A B C E G P S Y with their suffixes, <code>inst/rules/oebs2011/horizons.yaml</code>) is read only where <code>site$designation_system</code> declares it (oebs, OeBS 2011, AT, Austria, Oesterreichische Bodensystematik, Bodensystematik 2000 or 2011; item 14). Other profiles, and declared rows the reader cannot read, are read through the KA5 horizon recogniser mapped to the OeBS horizons; its numbers stand in where the OeBS prints none (P and S, B), and the evidence grade is then C at most (item 12).</li>
+<li>Missing data follow Hugo’s rules: Hochmoor or Niedermoor without the water supply or the kind of peat, Dy, Gyttja or Sapropel without the sediment named, Typischer or Reliktpseudogley without the water regime are left undecided between their candidates, with the class when they share it (items 15, 18). A measured value beats the letter: OM decides an Ai, rust and reduction colours decide Go, Gr and Go,r (items 5, 11).</li>
+<li>Readings settled on 2026-12-09 (follow-ups): gypsum is read as a field observation in the purity of the rock: with no sign of gypsum recorded (no visible gypsum, no gypsum suffix such as the OeBS cs or a y after a master, no evaporite in the lithology), CaSO4 not measured counts as absent and the result says so; a sign of gypsum without a measurement leaves pure carbonate (or sulphate) rock undecided; a measured CaSO4 always decides. A loose C counts as the substrate; a layer is technogenic at 50 % artefacts, soilKey’s line and not the text’s, and a Deponieboden resting on it is graded C at most; the cap of the KA5 route applies only to exits that test horizons, so Dy, Gyttja and Sapropel keep their grade.</li>
+<li>
+<code><a href="../reference/make_oebs2011_example.html">make_oebs2011_example()</a></code> gives one profile per type in the OeBS notation.</li>
+<li>New site attribute <code>water_regime_oebs</code> (section “Austrian system (OeBS)”): the step of the OeBS water-regime scale, which separates the Reliktpseudogley from the Typischer Pseudogley (item 18).</li>
+<li>The KA5 no longer takes a declared “Bodensystematik 2000” (or 2011) as its own notation: it is the Austrian one.</li>
+<li>The Pro app lists the 46 Austrian examples.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="ka6-symbols-in-the-ka5-reader-hugo-ka6-sheet-item-b-0-9-503">KA6 symbols in the KA5 reader (Hugo, 2026-12-09, KA6 sheet item 19 b)<a class="anchor" aria-label="anchor" href="#ka6-symbols-in-the-ka5-reader-hugo-ka6-sheet-item-b-0-9-503"></a></h3>
+<ul><li><p>The KA6 <code>Dh</code> (compost or garden material) is read as the KA5 <code>Ex</code>, one to one. In a profile declared KA6, a bare <code>E</code> or <code>M</code> (no prefix, no suffix) is left unread with a note, since the KA6 E is eluvial and its M is floodplain material, not the Esch and colluvium of the KA5. <code>Au</code> stays unread until the KA6 book is read.</p></li>
+<li>
+<p>Effect: a new system, so no existing classification changes, except two narrow cases in the KA5: a profile declared “Bodensystematik 2000” (or</p>
+<ol start="2011" style="list-style-type: decimal"><li>is no longer read as KA5 (its designations now read through the KA5 data route, as for any other declared notation); and in a profile declared KA6, a bare E or M no longer opens the Esch (Plaggenesch) or the Kolluvisol, while Dh now does what Ex did. No loader of soilKey writes either declaration, so the benchmarks do not move.</li>
+</ol></li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.502" id="soilkey-09502">soilKey 0.9.502<a class="anchor" aria-label="anchor" href="#soilkey-09502"></a></h2>
 <p>The Polish soil classification (Systematyka gleb Polski, 6th edition, 2019) as the eighteenth system, with the readings Hugo accepted on 2026-12-09.</p>

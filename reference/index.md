@@ -249,6 +249,17 @@ notation when it is declared or shown by its own signs.
 - [`make_sgp6_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_sgp6_example.md)
   : Example pedons for the Polish soil classification (SGP6)
 
+## Austrian soil classification, OeBS 2011 (experimental)
+
+The orders, classes and soil types of the Austrian soil classification
+(Oesterreichische Bodensystematik 2000, revised 2011), named in German
+as printed. Reads the Austrian horizon notation where it is declared.
+
+- [`classify_oebs2011()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_oebs2011.md)
+  : Classify a pedon in the Austrian soil classification (OeBS 2011)
+- [`make_oebs2011_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_oebs2011_example.md)
+  : Example profiles of the Austrian soil classification (OeBS 2011)
+
 ## Chinese Soil Taxonomy 2001 (experimental)
 
 The 14 orders and 39 suborders of the Chinese Soil Taxonomy (Cooperative
@@ -1827,4 +1838,4 @@ pública curada.
 - [`soilKey`](https://hugomachadorodrigues.github.io/soilKey/reference/soilKey-package.md)
   [`soilKey-package`](https://hugomachadorodrigues.github.io/soilKey/reference/soilKey-package.md)
   : soilKey: Soil Profile Classification under WRB 2022, USDA, SiBCS and
-  15 Other Systems
+  16 Other Systems
