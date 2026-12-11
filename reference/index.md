@@ -202,6 +202,18 @@ horizons on the data by the Field Guide’s key to horizons.
 - [`make_kidpr2008_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_kidpr2008_example.md)
   : Example pedons for the divisions of the Russian soil classification
 
+## Romanian soil taxonomy, SRTS 2012 (experimental)
+
+The 12 classes and 29 types of the Romanian soil taxonomy (SRTS 2012,
+ICPA), named in Romanian as printed, with the subtype given as the set
+of qualifiers of the type’s list that apply. Reads the Romanian horizon
+notation when it is declared or shown by its own symbols.
+
+- [`classify_ro_srts2012()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_ro_srts2012.md)
+  : Classify a profile in the Romanian soil taxonomy (SRTS 2012)
+- [`make_ro_srts2012_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_ro_srts2012_example.md)
+  : Example pedons for the Romanian soil taxonomy (SRTS 2012)
+
 ## French Referentiel pedologique 2008 (experimental)
 
 The references of the Referentiel pedologique 2008 (AFES), named in
@@ -1882,4 +1894,4 @@ pública curada.
 - [`soilKey`](https://hugomachadorodrigues.github.io/soilKey/reference/soilKey-package.md)
   [`soilKey-package`](https://hugomachadorodrigues.github.io/soilKey/reference/soilKey-package.md)
   : soilKey: Soil Profile Classification under WRB 2022, USDA, SiBCS and
-  18 Other Systems
+  19 Other Systems

@@ -34,28 +34,29 @@ in that system), `levels` and `aliases` (both comma-separated), and
 
 ``` r
 soilkey_systems()
-#>           id
-#> 1    wrb2022
-#> 2     sibcs5
-#> 3       usda
-#> 4      cssc3
-#> 5       asc3
-#> 6      nzsc4
-#> 7   hscs2024
-#> 8   scsj2017
-#> 9   cscj2011
-#> 10  cpcs1967
-#> 11 kidpr2008
-#> 12    rp2008
-#> 13       ka5
-#> 14    za1991
-#> 15   cst2001
-#> 16   fao1988
-#> 17   fao1974
-#> 18  nlsc1989
-#> 19      sgp6
-#> 20  oebs2011
-#> 21    cu2015
+#>             id
+#> 1      wrb2022
+#> 2       sibcs5
+#> 3         usda
+#> 4        cssc3
+#> 5         asc3
+#> 6        nzsc4
+#> 7     hscs2024
+#> 8     scsj2017
+#> 9     cscj2011
+#> 10    cpcs1967
+#> 11   kidpr2008
+#> 12      rp2008
+#> 13         ka5
+#> 14      za1991
+#> 15     cst2001
+#> 16     fao1988
+#> 17     fao1974
+#> 18    nlsc1989
+#> 19        sgp6
+#> 20    oebs2011
+#> 21      cu2015
+#> 22 ro_srts2012
 #>                                                                       name
 #> 1                                                                 WRB 2022
 #> 2                                                       SiBCS, 5th edition
@@ -78,6 +79,7 @@ soilkey_systems()
 #> 19     Polish soil classification (Systematyka gleb Polski, 6th ed., 2019)
 #> 20                  Austrian soil classification (OeBS 2000, revised 2011)
 #> 21   Cuban soil classification (Clasificación de los Suelos de Cuba, 2015)
+#> 22                                      Romanian soil taxonomy (SRTS 2012)
 #>                                                                                                             edition
 #> 1                                                                                                4th edition (2022)
 #> 2                                                                                                5th edition (2018)
@@ -100,28 +102,30 @@ soilkey_systems()
 #> 19                                    Systematyka gleb Polski, 6th edition (Polskie Towarzystwo Gleboznawcze, 2019)
 #> 20 Österreichische Bodensystematik 2000, revidierte Fassung von 2011 (Mitt. Österr. Bodenkundl. Ges. 79, Wien 2011)
 #> 21                                                  Clasificación de los Suelos de Cuba 2015, Ediciones INCA (2015)
-#>          status         classifier
-#> 1        stable   classify_wrb2022
-#> 2        stable     classify_sibcs
-#> 3        stable      classify_usda
-#> 4  experimental     classify_cssc3
-#> 5  experimental      classify_asc3
-#> 6  experimental     classify_nzsc4
-#> 7  experimental  classify_hscs2024
-#> 8  experimental  classify_scsj2017
-#> 9  experimental  classify_cscj2011
-#> 10 experimental  classify_cpcs1967
-#> 11 experimental classify_kidpr2008
-#> 12 experimental    classify_rp2008
-#> 13 experimental       classify_ka5
-#> 14 experimental    classify_za1991
-#> 15 experimental   classify_cst2001
-#> 16 experimental   classify_fao1988
-#> 17 experimental   classify_fao1974
-#> 18 experimental  classify_nlsc1989
-#> 19 experimental      classify_sgp6
-#> 20 experimental  classify_oebs2011
-#> 21 experimental    classify_cu2015
+#> 22                    Sistemul Român de Taxonomie a Solurilor (SRTS), 2012, pre-editorial version (ICPA, Bucureşti)
+#>          status           classifier
+#> 1        stable     classify_wrb2022
+#> 2        stable       classify_sibcs
+#> 3        stable        classify_usda
+#> 4  experimental       classify_cssc3
+#> 5  experimental        classify_asc3
+#> 6  experimental       classify_nzsc4
+#> 7  experimental    classify_hscs2024
+#> 8  experimental    classify_scsj2017
+#> 9  experimental    classify_cscj2011
+#> 10 experimental    classify_cpcs1967
+#> 11 experimental   classify_kidpr2008
+#> 12 experimental      classify_rp2008
+#> 13 experimental         classify_ka5
+#> 14 experimental      classify_za1991
+#> 15 experimental     classify_cst2001
+#> 16 experimental     classify_fao1988
+#> 17 experimental     classify_fao1974
+#> 18 experimental    classify_nlsc1989
+#> 19 experimental        classify_sgp6
+#> 20 experimental    classify_oebs2011
+#> 21 experimental      classify_cu2015
+#> 22 experimental classify_ro_srts2012
 #>                                            levels
 #> 1                                            rsgs
 #> 2    ordens, subordens, grandes_grupos, subgrupos
@@ -144,6 +148,7 @@ soilkey_systems()
 #> 19                                  orders, types
 #> 20               orders, classes, types, subtypes
 #> 21                               groupings, types
+#> 22                                 classes, types
 #>                                       aliases default
 #> 1                                         wrb    TRUE
 #> 2                                       sibcs    TRUE
@@ -166,4 +171,5 @@ soilkey_systems()
 #> 19  pl_sgp6, sgp, poland, polish, systematyka   FALSE
 #> 20           oebs, at_oebs, oebs2000, austria   FALSE
 #> 21   cu_2015, cuba, cuban, clasificacion_cuba   FALSE
+#> 22          srts, srts2012, romania, romanian   FALSE
 ```

@@ -23,12 +23,12 @@ Twitter](https://img.shields.io/badge/X-%40Hugo__MRodrigues-000000.svg?style=fla
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--8070--8126-A6CE39.svg?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0000-0002-8070-8126)
 [![ResearchGate](https://img.shields.io/badge/ResearchGate-Hugo--Rodrigues--12-00CCBB.svg?style=flat-square&logo=researchgate&logoColor=white)](https://www.researchgate.net/profile/Hugo-Rodrigues-12)
 
-> **Automated soil profile classification under twenty-one systems: the
+> **Automated soil profile classification under twenty-two systems: the
 > World Reference Base (WRB 2022) and the FAO-Unesco legends of 1974 and
 > 1988, and the national systems of the United States, Brazil, Canada,
 > Australia, New Zealand, France (two), Germany, Russia, Hungary, Japan
-> (two), South Africa, China, Poland, Austria, the Netherlands and
-> Cuba.** Each key is read from its published text and runs in pure R
+> (two), South Africa, China, Poland, Austria, the Netherlands, Cuba and
+> Romania.** Each key is read from its published text and runs in pure R
 > from versioned YAML rules. A language model may help extract data from
 > field reports and photos, but it never applies the key.
 
@@ -1167,6 +1167,18 @@ horizons on the data by the Field Guide’s key to horizons.
   2008)
 - [`make_kidpr2008_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_kidpr2008_example.md)
   : Example pedons for the divisions of the Russian soil classification
+
+## Romanian soil taxonomy, SRTS 2012 (experimental)
+
+The 12 classes and 29 types of the Romanian soil taxonomy (SRTS 2012,
+ICPA), named in Romanian as printed, with the subtype given as the set
+of qualifiers of the type’s list that apply. Reads the Romanian horizon
+notation when it is declared or shown by its own symbols.
+
+- [`classify_ro_srts2012()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_ro_srts2012.md)
+  : Classify a profile in the Romanian soil taxonomy (SRTS 2012)
+- [`make_ro_srts2012_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_ro_srts2012_example.md)
+  : Example pedons for the Romanian soil taxonomy (SRTS 2012)
 
 ## French Referentiel pedologique 2008 (experimental)
 
@@ -2848,7 +2860,7 @@ pública curada.
 - [`soilKey`](https://hugomachadorodrigues.github.io/soilKey/reference/soilKey-package.md)
   [`soilKey-package`](https://hugomachadorodrigues.github.io/soilKey/reference/soilKey-package.md)
   : soilKey: Soil Profile Classification under WRB 2022, USDA, SiBCS and
-  18 Other Systems
+  19 Other Systems
 
 # Articles
 

@@ -1,5 +1,79 @@
 # Changelog
 
+## soilKey 0.9.509
+
+The Romanian soil taxonomy (SRTS 2012) as the twenty-second system.
+
+### Romanian soil taxonomy: SRTS 2012, `classify_ro_srts2012()` (Hugo, 2026-12-09)
+
+- New system `ro_srts2012` (aliases `srts`, `srts2012`, `romania`,
+  `romanian`; order 22 in the registry, experimental):
+  [`classify_ro_srts2012()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_ro_srts2012.md)
+  keys a pedon to the 12 classes of Table 6.1 (pp. 78-79) and the 29
+  types of Tables 6.2.1-6.2.12 (pp. 80-88) of the Sistemul Roman de
+  Taxonomie a Solurilor (Florea and Munteanu, coord., 2012; read from
+  the pre-editorial version). Orders 18-20 are taken by Poland, Austria
+  and the Netherlands and Cuba takes the next free order on its branch,
+  so Romania takes 22.
+- The subtype is reported as the set of qualifiers of the type’s list
+  (Table 5.3, pp. 69-75; 266 slots for the 29 types) that apply, in the
+  printed order, with their depth prefixes (proxi-, epi-, endo-, bati-;
+  hiposalic, hiponatric, hipostagnic) and “tipic” only when no other
+  applies (ro_srts2012 items 2, 23, 24). The SRTS user picks 1 to 3 of
+  them; soilKey gives them all, in `res$levels` (level “subtypes”), in
+  `res$name` and in `res$qualifiers` (the subtype code, as CZcb-gc, and
+  the TRUE / FALSE / NA status of every qualifier of the type). Species,
+  family, variant and the quantitative varieties are not given.
+- The diagnostics are the SRTS ones (`R/diagnostics-srts.R`): Am, Au,
+  Amf, Ame, E (albic, luvic), Bt (argic, with the lamellae and the thin
+  Bt), Btna, Bv, spodic and cryptospodic B, Cca, Bzy and z, andic
+  (through soilKey’s USDA andic layer status), Gr, Gox, W and w with
+  their water source, salic, salinised, natric and alkalised horizons,
+  skeletal and calcareous skeletal material, peat, anthropogenic
+  material. Organic matter is organic carbon x 1.724; V is read at pH
+  8.3 where recorded, else from `bs_pct` with a note; depths are counted
+  from the mineral surface (items 5, 6, 27).
+- The Romanian horizon notation (`R/designation-srts.R`,
+  `inst/rules/ro_srts2012/notation.yaml`) is read when
+  `site$designation_system` declares it (`ro_srts2012`, `srts`,
+  `srts2012`, `ro`, `romanian`, `romania`) or the designations hold two
+  symbols only it writes (Gox, Elv, Bcp, Bpp, Amf, Ame, Btna, Cca, sc,
+  ac); never from the country (item 26). A declared SRTS notation is a
+  notation of today for the other keys (`.desg_declared_notation()`: no
+  A2 = E, B3 = BC or (B) = Bi).
+- An undecided class or type does not stop the key: the name is
+  provisional (evidence grade C) with the alternatives listed (item 3).
+  Readings that take something unrecorded as met are listed in the
+  warnings (“Read as met although not recorded: …”). Hard rock within 4
+  cm of the surface is ground without soil, with no class (item 9).
+- Every reading is in `inst/rules/ro_srts2012/readings.yaml`: the 30
+  items of the reading sheet decided by Hugo on 2026-12-09 and 13
+  readings of the implementation (R1-R13), all now settled by Hugo’s
+  rules (2026-12-09). The Humosiosol needs positive evidence of
+  segregable organic matter (an os suffix or a moder or mor humus form);
+  with none recorded the type is the Nigrosol, the key’s “other
+  Umbrisoluri” (Table 6.2.11, p. 87), with a note. A decision that rests
+  on a number the text does not give caps the evidence grade at C, with
+  a warning: the andic proxy Al_ox + Fe_ox/2 of 1 % (R6), the artefact
+  limits of 20 % and 50 % for anthropogenic material (R4) and the 2 %
+  slope of the clinogleic qualifier (R7).
+- [`make_ro_srts2012_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_ro_srts2012_example.md)
+  gives one example per class (12), written from the definitions; each
+  keys to its class and type with evidence grade A.
+- Registered in the Pro app examples, the translations (en, pt), the
+  site attribute schema (`designation_system`) and `inst/ATTRIBUTES.md`,
+  and the pkgdown reference index. The Pro app reads a system id with an
+  underscore in its example names
+  (`make_ro_srts2012_example:cernisoluri`).
+- Effect: a new key, experimental. No other key changes its result; the
+  only change outside the new files is that a declared Romanian notation
+  is now read as a notation of today by the WRB, SiBCS, FAO-Unesco and
+  Chinese diagnostics (before, the value was unknown and the
+  designations decided). No labelled Romanian profiles are held locally:
+  the key is tested on the 12 examples and on synthetic profiles just
+  inside and just outside its decision points
+  (`tests/testthat/test-v09509-ro_srts2012.R`).
+
 ## soilKey 0.9.508
 
 A reader for the names and codes of the Slovak soil classification (MKSP

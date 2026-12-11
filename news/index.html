@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.508</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.509</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,6 +52,23 @@
       <small>Source: <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.509" id="soilkey-09509">soilKey 0.9.509<a class="anchor" aria-label="anchor" href="#soilkey-09509"></a></h2>
+<p>The Romanian soil taxonomy (SRTS 2012) as the twenty-second system.</p>
+<div class="section level3">
+<h3 id="romanian-soil-taxonomy-srts-classify_ro_srts2012-hugo-0-9-509">Romanian soil taxonomy: SRTS 2012, <code>classify_ro_srts2012()</code> (Hugo, 2026-12-09)<a class="anchor" aria-label="anchor" href="#romanian-soil-taxonomy-srts-classify_ro_srts2012-hugo-0-9-509"></a></h3>
+<ul><li>New system <code>ro_srts2012</code> (aliases <code>srts</code>, <code>srts2012</code>, <code>romania</code>, <code>romanian</code>; order 22 in the registry, experimental): <code><a href="../reference/classify_ro_srts2012.html">classify_ro_srts2012()</a></code> keys a pedon to the 12 classes of Table 6.1 (pp. 78-79) and the 29 types of Tables 6.2.1-6.2.12 (pp. 80-88) of the Sistemul Roman de Taxonomie a Solurilor (Florea and Munteanu, coord., 2012; read from the pre-editorial version). Orders 18-20 are taken by Poland, Austria and the Netherlands and Cuba takes the next free order on its branch, so Romania takes 22.</li>
+<li>The subtype is reported as the set of qualifiers of the type’s list (Table 5.3, pp. 69-75; 266 slots for the 29 types) that apply, in the printed order, with their depth prefixes (proxi-, epi-, endo-, bati-; hiposalic, hiponatric, hipostagnic) and “tipic” only when no other applies (ro_srts2012 items 2, 23, 24). The SRTS user picks 1 to 3 of them; soilKey gives them all, in <code>res$levels</code> (level “subtypes”), in <code>res$name</code> and in <code>res$qualifiers</code> (the subtype code, as CZcb-gc, and the TRUE / FALSE / NA status of every qualifier of the type). Species, family, variant and the quantitative varieties are not given.</li>
+<li>The diagnostics are the SRTS ones (<code>R/diagnostics-srts.R</code>): Am, Au, Amf, Ame, E (albic, luvic), Bt (argic, with the lamellae and the thin Bt), Btna, Bv, spodic and cryptospodic B, Cca, Bzy and z, andic (through soilKey’s USDA andic layer status), Gr, Gox, W and w with their water source, salic, salinised, natric and alkalised horizons, skeletal and calcareous skeletal material, peat, anthropogenic material. Organic matter is organic carbon x 1.724; V is read at pH 8.3 where recorded, else from <code>bs_pct</code> with a note; depths are counted from the mineral surface (items 5, 6, 27).</li>
+<li>The Romanian horizon notation (<code>R/designation-srts.R</code>, <code>inst/rules/ro_srts2012/notation.yaml</code>) is read when <code>site$designation_system</code> declares it (<code>ro_srts2012</code>, <code>srts</code>, <code>srts2012</code>, <code>ro</code>, <code>romanian</code>, <code>romania</code>) or the designations hold two symbols only it writes (Gox, Elv, Bcp, Bpp, Amf, Ame, Btna, Cca, sc, ac); never from the country (item 26). A declared SRTS notation is a notation of today for the other keys (<code>.desg_declared_notation()</code>: no A2 = E, B3 = BC or (B) = Bi).</li>
+<li>An undecided class or type does not stop the key: the name is provisional (evidence grade C) with the alternatives listed (item 3). Readings that take something unrecorded as met are listed in the warnings (“Read as met although not recorded: …”). Hard rock within 4 cm of the surface is ground without soil, with no class (item 9).</li>
+<li>Every reading is in <code>inst/rules/ro_srts2012/readings.yaml</code>: the 30 items of the reading sheet decided by Hugo on 2026-12-09 and 13 readings of the implementation (R1-R13), all now settled by Hugo’s rules (2026-12-09). The Humosiosol needs positive evidence of segregable organic matter (an os suffix or a moder or mor humus form); with none recorded the type is the Nigrosol, the key’s “other Umbrisoluri” (Table 6.2.11, p. 87), with a note. A decision that rests on a number the text does not give caps the evidence grade at C, with a warning: the andic proxy Al_ox + Fe_ox/2 of 1 % (R6), the artefact limits of 20 % and 50 % for anthropogenic material (R4) and the 2 % slope of the clinogleic qualifier (R7).</li>
+<li>
+<code><a href="../reference/make_ro_srts2012_example.html">make_ro_srts2012_example()</a></code> gives one example per class (12), written from the definitions; each keys to its class and type with evidence grade A.</li>
+<li>Registered in the Pro app examples, the translations (en, pt), the site attribute schema (<code>designation_system</code>) and <code>inst/ATTRIBUTES.md</code>, and the pkgdown reference index. The Pro app reads a system id with an underscore in its example names (<code>make_ro_srts2012_example:cernisoluri</code>).</li>
+<li>Effect: a new key, experimental. No other key changes its result; the only change outside the new files is that a declared Romanian notation is now read as a notation of today by the WRB, SiBCS, FAO-Unesco and Chinese diagnostics (before, the value was unknown and the designations decided). No labelled Romanian profiles are held locally: the key is tested on the 12 examples and on synthetic profiles just inside and just outside its decision points (<code>tests/testthat/test-v09509-ro_srts2012.R</code>).</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.508" id="soilkey-09508">soilKey 0.9.508<a class="anchor" aria-label="anchor" href="#soilkey-09508"></a></h2>
 <p>A reader for the names and codes of the Slovak soil classification (MKSP 2014 and 2000).</p>
