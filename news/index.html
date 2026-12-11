@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.510</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.511</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,6 +52,12 @@
       <small>Source: <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.511" id="soilkey-09511">soilKey 0.9.511<a class="anchor" aria-label="anchor" href="#soilkey-09511"></a></h2>
+<p>Two fixes to the Irish peat soils found while writing the Irish chapter of the book.</p>
+<ul><li>WRB 2022, USDA and the other keys that read a frozen layer from the designations no longer read the Irish peat symbols as frozen. In the Irish notation (Simo et al. 2014, pp. 20-28) f is the fibrous peat (Of, Omf) and the thin iron pan (Bf); Ireland has no permafrost. A site that declares the Irish notation (<code>designation_system</code> “ie_sis”, “irish_sis”, “irish”) or a profile from Ireland (<code>country</code> IE, IRL) is frozen only where “permafrost” is written (<code>.frozen_designation_pattern()</code>). Until 0.9.510 the package’s own Irish peat examples keyed to “Sapric Cryic Histosol (Hyperdystric)” and “Drainic Sapric Cryic Histosol”; they are now “Sapric Histosol (Hyperdystric)” and “Drainic Sapric Histosol”.</li>
+<li>Irish SIS 2014: a Minerotrophic Peat Soil with industrial extraction has no code in Table 2 (p. 33) and stops at the great group with the note of item 28, as <code>readings.yaml</code> already said. Until 0.9.510 the subgroups of group 02 did not exclude industrial extraction, so such a peat keyed to Natural (02.1.0) or Drained (02.7.0) Minerotrophic Peat Soils, grade A, with no note.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.510" id="soilkey-09510">soilKey 0.9.510<a class="anchor" aria-label="anchor" href="#soilkey-09510"></a></h2>
 <p>The Irish Soil Information System classification (Irish SIS 2014) as the twenty-third system.</p>
