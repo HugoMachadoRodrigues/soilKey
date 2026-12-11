@@ -1,3 +1,495 @@
+# soilKey 0.9.509
+
+The Romanian soil taxonomy (SRTS 2012) as the twenty-second system.
+
+## Romanian soil taxonomy: SRTS 2012, `classify_ro_srts2012()` (Hugo, 2026-12-09)
+
+* New system `ro_srts2012` (aliases `srts`, `srts2012`, `romania`,
+  `romanian`; order 22 in the registry, experimental):
+  `classify_ro_srts2012()` keys a pedon to the 12 classes of Table 6.1
+  (pp. 78-79) and the 29 types of Tables 6.2.1-6.2.12 (pp. 80-88) of the
+  Sistemul Roman de Taxonomie a Solurilor (Florea and Munteanu, coord.,
+  2012; read from the pre-editorial version). Orders 18-20 are taken by
+  Poland, Austria and the Netherlands and Cuba takes the next free order on
+  its branch, so Romania takes 22.
+* The subtype is reported as the set of qualifiers of the type's list
+  (Table 5.3, pp. 69-75; 266 slots for the 29 types) that apply, in the
+  printed order, with their depth prefixes (proxi-, epi-, endo-, bati-;
+  hiposalic, hiponatric, hipostagnic) and "tipic" only when no other
+  applies (ro_srts2012 items 2, 23, 24). The SRTS user picks 1 to 3 of
+  them; soilKey gives them all, in `res$levels` (level "subtypes"), in
+  `res$name` and in `res$qualifiers` (the subtype code, as CZcb-gc, and the
+  TRUE / FALSE / NA status of every qualifier of the type). Species,
+  family, variant and the quantitative varieties are not given.
+* The diagnostics are the SRTS ones (`R/diagnostics-srts.R`): Am, Au, Amf,
+  Ame, E (albic, luvic), Bt (argic, with the lamellae and the thin Bt), Btna,
+  Bv, spodic and cryptospodic B, Cca, Bzy and z, andic (through soilKey's
+  USDA andic layer status), Gr, Gox, W and w with their water source, salic,
+  salinised, natric and alkalised horizons, skeletal and calcareous skeletal
+  material, peat, anthropogenic material. Organic matter is organic carbon
+  x 1.724; V is read at pH 8.3 where recorded, else from `bs_pct` with a
+  note; depths are counted from the mineral surface (items 5, 6, 27).
+* The Romanian horizon notation (`R/designation-srts.R`,
+  `inst/rules/ro_srts2012/notation.yaml`) is read when
+  `site$designation_system` declares it (`ro_srts2012`, `srts`, `srts2012`,
+  `ro`, `romanian`, `romania`) or the designations hold two symbols only it
+  writes (Gox, Elv, Bcp, Bpp, Amf, Ame, Btna, Cca, sc, ac); never from the
+  country (item 26). A declared SRTS notation is a notation of today for the
+  other keys (`.desg_declared_notation()`: no A2 = E, B3 = BC or (B) = Bi).
+* An undecided class or type does not stop the key: the name is
+  provisional (evidence grade C) with the alternatives listed (item 3).
+  Readings that take something unrecorded as met are listed in the
+  warnings ("Read as met although not recorded: ..."). Hard rock within
+  4 cm of the surface is ground without soil, with no class (item 9).
+* Every reading is in `inst/rules/ro_srts2012/readings.yaml`: the 30 items
+  of the reading sheet decided by Hugo on 2026-12-09 and 13 readings of the
+  implementation (R1-R13), all now settled by Hugo's rules (2026-12-09).
+  The Humosiosol needs positive evidence of segregable organic matter (an os
+  suffix or a moder or mor humus form); with none recorded the type is the
+  Nigrosol, the key's "other Umbrisoluri" (Table 6.2.11, p. 87), with a
+  note. A decision that rests on a number the text does not give caps the
+  evidence grade at C, with a warning: the andic proxy Al_ox + Fe_ox/2 of
+  1 % (R6), the artefact limits of 20 % and 50 % for anthropogenic material
+  (R4) and the 2 % slope of the clinogleic qualifier (R7).
+* `make_ro_srts2012_example()` gives one example per class (12), written
+  from the definitions; each keys to its class and type with evidence
+  grade A.
+* Registered in the Pro app examples, the translations (en, pt), the site
+  attribute schema (`designation_system`) and `inst/ATTRIBUTES.md`, and the
+  pkgdown reference index. The Pro app reads a system id with an underscore
+  in its example names (`make_ro_srts2012_example:cernisoluri`).
+* Effect: a new key, experimental. No other key changes its result; the only
+  change outside the new files is that a declared Romanian notation is now
+  read as a notation of today by the WRB, SiBCS, FAO-Unesco and Chinese
+  diagnostics (before, the value was unknown and the designations decided).
+  No labelled Romanian profiles are held locally: the key is tested on the
+  12 examples and on synthetic profiles just inside and just outside its
+  decision points (`tests/testthat/test-v09509-ro_srts2012.R`).
+
+# soilKey 0.9.508
+
+A reader for the names and codes of the Slovak soil classification
+(MKSP 2014 and 2000).
+
+## Labels of the Slovak soil classification: `translate_sk_mksp_label()` (Hugo, 2026-12-09)
+
+* New reader `translate_sk_mksp_label()` for the names and codes of the
+  Morphogenetic Soil Classification System of Slovakia (MKSP). The edition in
+  force, MKSP 2014 (SPS, 2nd revised edition), is not in hand, so there is no
+  key, no `classify_` function and no registry entry (item 1). A name gives
+  the class (group, type, subtype, mandatory variety) with the WRB names
+  proposed for it, flags and notes.
+* The classes are those of Saksa & Fulajtar (2017, *Vedecke prace VUPOP* 39,
+  Table 1, pp. 65-71): 14 groups, 24 types, 141 subtypes, 67 mandatory
+  varieties, in `inst/extdata/sk_mksp/mksp2014.csv` (item 2; README with the
+  sources). Names are matched with or without diacritics and whatever the
+  gender ending of the subtype; a subtype written before the type is read,
+  flagged `word_order`; Windows-1250 labels read as Latin-1 are recoded
+  (item 10).
+* Correspondence (items 3, 4, 7): the WRB 2015 names of the same table, a
+  published but unofficial correspondence (the official one is in the 2014
+  book), one row per alternative with the condition the prose gives
+  (pp. 57-64), converted to WRB 2022 with the 0.9.501 edition tables and
+  stored (`mksp2014_wrb.csv`, 330 rows: 306 names, 24 classes printed "-",
+  3 candidates from the prose: Calcisols and Regosols for the Fluvizem,
+  Cambisols for the Pararendzina). No default among alternatives; the
+  correspondence comes from the deepest level read that has a proposal.
+  Misprints "Hyperskeltic" and "Dytric" are read as Hyperskeletic and
+  Dystric; Haplic Andosol (Fulvic/Melanic) has no 2022 reading of its
+  qualifier (flagged).
+* Codes (item 5): SF 2017 prints none; codes are read with the MKSP 2000 list
+  (pp. 33-37, case-sensitive subtype letters) and flagged
+  `code_read_as_2000` under the 2014 edition. Umbrizem, Hortizem, Technozem
+  and the 37 new subtypes have no code.
+* MKSP 2000 labels (item 6; `mksp2000.csv`, 147 rows): names and codes of the
+  2000 edition go to the 2014 class of the same name; the 12 subtypes the
+  2014 list no longer has (the rubified ones, Kambizem podzolova, three
+  Cernozem subtypes, Antrozem modalna and prekryvna) are read to their type
+  (status `subtype_not_in_2014`); the 2000 group of anthropic soils gives
+  both 2014 groups (`ambiguous`). Names checked against an OCR of the MKSP
+  2000 page images, whose text layer drops s-, z- and t-caron (item 9).
+* The group printed "hygromorfnych" in Table 1 is also read as
+  "hydromorfnych" (MKSP 2000, SF 2017 p. 63), flagged (item 8).
+* With `pedon`, the profile is classified in WRB 2022 and set against the
+  candidates; no candidate or no group is "not tested". Site columns
+  `reference_sk_mksp` and `reference_sk_mksp_edition` are read.
+* Readings in `inst/rules/sk_mksp/readings.yaml` (10 items); tests in
+  `tests/testthat/test-v09508-sk_mksp.R`; build scripts
+  `data-raw/sk_mksp_tables.py` and `data-raw/sk_mksp_wrb2022.R`.
+* Effect: before, no reader. All 246 classes of 2014 and all 137 type and
+  subtype names and codes of 2000 are read back to their class. On the 7
+  Slovak ISIS profiles (local names, not shipped), 3 labels are MKSP names
+  and are read (Cernozem, Ciernica, Hnedozemna Cernozem); ISRIC's WRB group
+  is among the candidates for all 3. The other 4 are names of the older
+  Czechoslovak classification (illimerizovana poda, luzna poda) and are not
+  read.
+
+# soilKey 0.9.507
+
+A reader for the codes and names of the genetic soil classification of China
+(GB/T 17296-2009).
+
+## Labels of the genetic soil classification of China: `translate_cn_genetic_label()` (Hugo, 2026-12-09)
+
+* New reader `translate_cn_genetic_label()` for the codes and Chinese names
+  of GB/T 17296-2009 (*Classification and codes for Chinese soil*, SAC). The
+  standard defines no class (pp. 1-2): it is a code table, not a key, so there
+  is no `classify_` function and no registry entry (decision sheet item 1). A
+  code or a name gives the class at all six levels (order, suborder, great
+  group, subgroup, family, soil species), with the printed page and flags.
+* The whole code table is shipped in `inst/extdata/cn_genetic/` (item 12;
+  README with the citation): 4207 rows (12 orders, 30 suborders, 60 great
+  groups, 229 subgroups, 639 families, 3237 soil species), Annex A as a
+  2000 -> 2009 table (370 rows), the 60-row great-group correspondence, the
+  variant list and the name hints. Built by `data-raw/cn_genetic_build.py`.
+* Codes cut at any level are read to that level; a species code after the
+  listed ones is a user extension, read to its family; a 99 code is the
+  family's catch-all; a code whose family does not exist is not read (item
+  10). Codes and names of the 2000 edition are read through Annex A: moved
+  species get their 2009 code, deleted classes and cancelled codes get no
+  target (item 7). A name used at two levels returns every candidate,
+  flagged `ambiguous`, unless `level` is given; the code C2131122, printed
+  twice (p. 30), returns both species (item 5). Spelling variants come only
+  from an explicit list, flagged (item 8): traditional characters, the great
+  group G21 without its bracket, and three variants measured on the Guangxi
+  soil-species database.
+* Corrections of the standard (item 9): A1221499 read as the catch-all
+  其他硅质黄色赤红壤 (misprint, p. 6); glyphs recorded as the page images show
+  them (塿, 菴, 滃, 湴, and 墡 in 20 names the text layer leaves unmapped);
+  鳑皮土 (A1351414) flagged uncertain.
+* English names (item 6): working names for the 102 orders, suborders and
+  great groups (to be replaced by a published source) and 203 of the 229
+  subgroups composed from modifier and great group; families and species stay
+  in Chinese.
+* The great-group correspondence to WRB 2022 and CST 2001 has its columns but
+  no candidate (`correspondence_source` "none yet"): Shi et al. (2010) and a
+  CST cross-reference table are not in hand, and nothing is guessed (item 4).
+  The subgroup name gives hints (salinity, gleying ...), flagged as inferred
+  from the name (item 2). With `pedon`, the profile is classified in CST 2001
+  and WRB 2022; compatibility is "not tested" while the correspondence is
+  empty or the result undecided (item 3). Site columns
+  `reference_cn_genetic`, `reference_cn_genetic_code` and
+  `reference_cn_genetic_edition` are read.
+* The ISIS China labels: the comments of `R/cst-benchmark.R`,
+  `inst/benchmarks/cst2001_isis.R` and `inst/rules/cst2001/readings.yaml` now
+  call the first part of the label the CSTC 1991 name (the first CST
+  proposal), not a genetic name; scores unchanged (item 11).
+* Readings in `inst/rules/cn_genetic/readings.yaml`; tests in
+  `tests/testthat/test-v09507-cn_genetic.R`.
+* Effect (Guangxi soil-species database, ScienceDB doi:10.11922/sciencedb.385,
+  not shipped): great-group names 15 of 15 read (codes agree 15 of 15);
+  subgroup names 27 of 28 read (26 exact, 1 through a variant); family names
+  21 of 97 read (9 exact, 12 through a variant), soil-species names 29 of 273
+  (18 exact, 11 through a variant); the rest are provincial names absent from
+  the national list. Before: no reader.
+* `R/cst-readers.R`: the values "gsc" and "genetic" of `site$designation_system`
+  declare the horizon notation of the Second National Soil Survey (P, W, G),
+  which the CST reads as its Chinese notation; a comment and a test now say
+  so. No class label is read from that column (a genetic label belongs in
+  `reference_cn_genetic`, read only by `translate_cn_genetic_label()`). No
+  code change: CST results and the ISIS benchmark unchanged (follow-up c).
+* Second Survey names: `translate_cn_genetic_label()` reads 49 old county-level
+  names through the aliases of Tables 1 to 5 of the Third National Soil
+  Survey's norm for calibrating soil-type names (2023, pp. 27-30; partial
+  examples), shipped as `second_survey_aliases.csv`: status `"read_alias"`,
+  flag `alias_third_survey`, the note naming the table and page; a
+  conditional alias gives its candidates without a default. The README notes
+  the Third Survey's provisional system (not in hand) and the norm's counts of
+  638 families and 3244 soil species against the 639 and 3237 of the table as
+  printed (addendum of 2026-12-09).
+  With `level`, only old names of that level are read as aliases. Effect on
+  the Guangxi database: no label gained with the level given; without it, one
+  species label (红土) is read as the old great group 红土 -> 红粘土, which is
+  not what the provincial name means there (a species of 红壤).
+
+# soilKey 0.9.506
+
+The Cuban soil classification (Nueva version de clasificacion genetica de
+los suelos de Cuba, 2015) as the twenty-first system.
+
+## Cuban soil classification: Clasificación de los Suelos de Cuba 2015, `classify_cu2015()` (Hugo, 2026-12-09)
+
+* New system `cu2015` (aliases `cu_2015`, `cuba`, `cuban`,
+  `clasificacion_cuba`; order 21 in the registry, experimental): `classify_cu2015()` keys a pedon to the 15
+  agrupamientos and 40 genetic types of Hernández Jiménez et al. (2015,
+  Ediciones INCA), then to the 193 subtypes of the type tables and of the
+  summary table, and adds the part of the genus the data decide: carbonate
+  leaching (carbonatado, medianamente lavado, lavado, sin carbonatos) and
+  éutrico or dístrico, for the types whose table names them (cu_2015 items
+  3, 30 and 31). The genera by parent material, the species and the
+  variety are not given. Names in Spanish, as printed.
+  `make_cu2015_example()` gives one example per agrupamiento (15); each
+  keys to a subtype, and to its genus where the type has one, with
+  evidence grade A.
+* The text gives no key. The agrupamientos are keyed in an order inferred
+  from the precedences the book itself shows (item 1; pages in
+  `inst/rules/cu2015/readings.yaml`): Tecnosoles, Antrosoles, Histosoles,
+  Halomórficos, Gleysoles, Vertisoles, Fluvisoles, Alíticos, Ferríticos,
+  Ferralíticos, Ferrálicos, Fersialíticos, Pardos Sialíticos, Húmico
+  Sialíticos, Poco Evolucionados. Types in the printed order, the
+  Gleysoles GV, GNF, GH, GFL (item 2). A profile that fits no type stops at
+  its agrupamiento, and one whose adjectives are not a listed combination
+  stops at its type: no residual class.
+* The main B horizons (`R/diagnostics-cu2015.R`) have decisive and
+  confirmatory criteria (item 6): the CEC of the clay (CEC x 100 / clay,
+  no organic-matter correction; ferralítico under 20, ferrálico 20 to 30,
+  fersiálico and siálico above 30; item 7), Al saturation on Al + bases
+  and pH KCl (alítico, item 8), Fe2O3 (férrico, item 10), free and total
+  iron (fersiálico, siálico). Where free iron is not measured, the colour
+  of the B stands in for it, and the evidence grade is then C at most,
+  with a warning (item 11). The colour classes of p. 32 and their
+  readings (rojo, rojo oscuro, rojo amarillento, amarillo, pardo rojizo;
+  item 9) are read in the thickest B row carrying the main code.
+* Subtypes (`R/cu2015-subtypes.R`, `inst/rules/cu2015/subtypes.yaml`): a
+  closed list (item 3); one qualifier of the A by the precedence erogénico,
+  agrogénico, hiperhúmico, húmico, with mullido and arénico added (item 5);
+  an undecided adjective is completed both ways and the subtype is given
+  only when every completion gives the same one. Agrogénico and erogénico
+  need a recorded history (an Ap or a cropping land use; an erosion degree
+  of Eg2 or more) and are otherwise absent, with a warning (item 23);
+  compactado needs the penetration resistance (item 24).
+* The diagnostic-profile formula of the book (pp. 36-37) is written from the
+  data in `trace$perfil_diagnostico` and a warning line (item 4); diagnostic
+  codes written in an input designation are never read as proof.
+* 38 readings in `inst/rules/cu2015/readings.yaml`: the 32 items of the
+  reading sheet and 5 readings of the implementation (items 33-37), all
+  accepted by Hugo on 2026-12-09, and a finding (item 38): the adjective
+  combinations of real profiles the closed list lacks. An EC measured, or
+  bounded, below 15 dS/m rules the sálico out whatever the soluble salts
+  (item 13). The agrogénico thresholds of 20 mm and 1.40 g/cm3 are
+  soilKey's, flagged; a subtype resting on them is graded C at most
+  (item 34).
+* Shared files: `NAMESPACE` (two exports), `inst/i18n/translations.yaml`
+  (`classify.sys_cu2015`, `classify.edition_cu2015`,
+  `classify.level_groupings`, `classify.level_genera`, en and pt),
+  `inst/shiny/classify_app_pro/R/utils_ui.R` (the 15 examples in the app),
+  `_pkgdown.yml` (a reference section).
+* Effect: no existing classification changes; `soilkey_systems()` lists one
+  more system, and `classify_all()` runs it only when asked. On the 22
+  Cuban profiles of ISIS, 21 reach an agrupamiento, 15 a type and 1 a
+  subtype and its genus; 9 have evidence grade A and 13 grade C (the
+  Halomórficos or another earlier class undecided, or free iron read from
+  the colour in 6). 11 stop at the type because their adjectives are a
+  combination the text does not list (item 38). No agreement is scored:
+  the profiles carry names of the 1975 classification and no sourced table
+  to the 2015 names exists (item 32).
+
+# soilKey 0.9.505
+
+The Australian Soil Classification: the last decisions of 2026-12-09
+(items 15, 16 and 18, and the Eutrophic Kurosols).
+
+## ASC: decisions of 2026-12-09, group 3 (items 15, 16, 18; Kurosols Eutrophic)
+
+* **ESP of very low charge is undecided (item 18).** Where the CEC (the
+  effective CEC where that is the denominator) is 3 cmol(+)/kg or less
+  and/or exchangeable Na is 0.3 or less, the glossary (ESP, p. 129) advises
+  against computing an ESP, as it would be "quite misleading" as an
+  indicator of sodicity, and gives no verdict. Such a horizon now has no ESP
+  and its sodicity is undecided. Either limit alone is enough, as the printed
+  text writes "and/or" (Hugo, 2026-12-09, following the printed text). Up to
+  0.9.499 a horizon was set apart only when both limits held, and it was
+  then read as not sodic; a horizon with Na 0.3 or less and a larger CEC had
+  its ESP computed. This reaches the Sodosol order gate, Natric and
+  Magnesic-Natric, the ESP great groups of the Sodosols, the Sodic
+  subgroups, the Hydrosols' Sodosolic great group, the hypersodic solum and
+  Episodic subgroups of the Vertosols (a low-charge horizon there may hold
+  any ESP, no longer ESP 0). An undecided sodic test in a profile with such
+  a horizon carries a note in the result and the trace. The denominator is
+  unchanged and is the glossary's: the effective CEC (method 15J1) where the
+  pHw is 5.5 or less ("around 5.5 or less"). Four examples of
+  `make_asc3_example()` (dermosols, kandosols, ferrosols, calcarosols) keep
+  their names but go from grade A to C: their B horizons have Na 0.3 or less,
+  so their sodic subgroups are undecided.
+* **No base-status class over the major part of the B2t or B2: the name
+  stops (item 16).** The thickness-weighted mean of 0.9.499 (item 14) is
+  withdrawn: when the base status of the window spreads over the classes and
+  none covers its major part (glossary "Major part", p. 135), Dystrophic,
+  Mesotrophic and Eutrophic all fail, the name stops at the suborder (the
+  great group for the Sodosol and Hydrosol subgroups), and the engine records
+  the stop (item 8). The text gives no class for it, and a level with no
+  suitable class "is not applied", code ZZ ("Operation and nomenclature",
+  step 5 and the codes, pp. 8-9; Appendix 1, p. 155). The glossary's
+  "Weighted average" is a term of its own, used only where the text prints
+  it. Item 14 of 0.9.499 is withdrawn by this decision (Hugo, 2026-12-09:
+  item 16 prevails over item 14).
+* **ESP great groups of the Sodosols read the same way (item 16, audit B5
+  reviewed).** Subnatric, Mesonatric and Hypernatric (and their Mottled
+  forms) hold only over the major part of the upper 0.2 m of the B2t (p.
+  101). An upper B2t whose ESP spreads over the classes with none over its
+  major part fits none and the name stops at the suborder (ZZ, recorded);
+  one left open by a horizon of unknown ESP, or of very low charge, is
+  undecided. The thickness-weighted ESP of 0.9.495 (audit B5, 2026-12-08) is
+  withdrawn by the same decision (item 16 prevails).
+* **Kurosols, Eutrophic: no calcareous clause.** The Kurosol page writes
+  "the major part of the B2t horizon is eutrophic" with no clause on
+  calcareous B and BC horizons (p. 75), unlike the other orders. The
+  Kurosols' Eutrophic now follows the text (`base_status_asc(...,
+  calcareous_clause = FALSE)` in `great-groups/kurosols.yaml`); up to
+  0.9.499 a calcareous or unrecorded B or BC could rule it out or leave it
+  undecided.
+* **Base-status window (item 15): no change.** The window stays the whole
+  B2t (Kurosols p. 75, Chromosols p. 37, Sodosol subgroups p. 102) or B2
+  (Dermosols p. 43, Ferrosols p. 49, Hydrosols p. 64, Kandosols p. 69);
+  Appendix 4 (p. 169) puts the cations in the major part of the B2 and the
+  ESP in its upper 0.2 m. `inst/rules/asc3/readings.yaml` now says so as a
+  reading, not an open question.
+* Readings updated in `inst/rules/asc3/readings.yaml` ("Sodic and ESP",
+  "Great groups of the B2t and B2", "Sodosol great groups"). Tests in
+  `tests/testthat/test-v09505-asc.R`; the old tests of item 14, audit B5 and
+  the low-charge order are updated with a comment naming the item.
+* **Effect (release/0.9.499 -> 0.9.505; NatSoil 9,703 and SALI 5,716
+  pedons).** Names: NatSoil 36 change, SALI 18. Orders: NatSoil 11 and SALI 4
+  go from Sodosol to Chromosol (the Sodosols now undecided before them, so
+  grade C); of these, the surveyors had Sodosol in 4 NatSoil and 3 SALI and
+  Chromosol in 1 NatSoil, so order agreement goes NatSoil 4,294 -> 4,291 and
+  SALI 2,168 -> 2,165. The rest are great groups and subgroups: the Kurosols
+  that gain Eutrophic (NatSoil 4, SALI 2), the great groups item 14 gave
+  that are withdrawn (NatSoil 5, SALI 1, the latter a Mesotrophic Red
+  Ferrosol that agreed with the surveyor), the ESP great groups that stop or
+  move. Grades: NatSoil 123 A -> C and 1 C -> A; SALI 30 A -> C and 2 C -> A.
+  Results with a new undecided class: NatSoil 540 (first at the order 194,
+  great group 44, subgroup 302), SALI 272 (66, 33, 173). Recorded
+  great-group stops: NatSoil 61 -> 62, SALI 67 -> 69. Book tables, compared
+  / agreement / decided / decided agreement: NatSoil order 9,700 / 44.3 % /
+  1,329 / 74.4 % -> 9,700 / 44.2 % / 1,173 / 74.6 %; suborder 3,730 / 76.4
+  / 710 / 95.6 -> 3,727 / 76.3 / 597 / 95.6; great group 2,713 / 33.2 / 419
+  / 77.3 -> 2,710 / 33.1 / 383 / 76.5; subgroup 875 / 33.1 / 20 / 25.0 ->
+  872 / 33.1 / 20 / 25.0. SALI order 5,716 / 37.9 / 1,095 / 83.9 -> 5,716 /
+  37.9 / 1,046 / 84.5; suborder 2,072 / 83.1 / 633 / 91.8 -> 2,069 / 83.0 /
+  598 / 91.5; great group 1,267 / 40.3 / 355 / 73.0 -> 1,265 / 40.4 / 330 /
+  73.9; subgroup 482 / 41.1 / 2 / 100 unchanged. Order agreement counting
+  the Arenosols: NatSoil 46.1 % unchanged, SALI 39.7 -> 39.6 %. All
+  assertions of the book's ASC chapter hold on these results.
+
+# soilKey 0.9.504
+
+The Dutch soil classification (De Bakker and Schelling, 1989) as the
+twentieth system.
+
+## The Dutch soil classification: `classify_nlsc1989()` (Hugo, 2026-12-09)
+
+* New system `nlsc1989` (aliases `nl_bodem`, `nl`, `netherlands`, `dutch`):
+  De Bakker and Schelling (1989), *Systeem van bodemclassificatie voor
+  Nederland*, 2nd ed., keyed on chapter 6 (steps 1-63), with each change of
+  the 2024 field handbook (WOt-technical report 273, table 2.11) taken or
+  refused as the decision sheet records (`inst/rules/nlsc1989/readings.yaml`,
+  items 1-28). Five orders, 13 suborders, 23 groups and 59 subgroups: the 58
+  of 1989 and the beekvaaggronden of 2024 (5.2.1.2, point code 5h; item 4).
+  The krijteerdgronden of 2024 are not keyed (item 3); step 34
+  (moerpodzolgronden met een zanddek, 2l), missing in 2024, is kept (item 5).
+* `classify_nlsc1989()` returns the Dutch plural names, an English gloss
+  (`levels$name_en`) and the point code of the subgroup
+  (`levels$point_code`, e.g. `5p`). The last class of each list is the
+  negation of those before, so an undecided criterion stops the name (item
+  27). `make_nlsc1989_example()` gives one profile per order and ten subgroup examples (15 in the
+  app's list); `nlsc1989_correspondence()` gives the documented correspondence of the
+  subgroups with the main units of the 1:50 000 map legend (2024 sec. 4.3.1)
+  and the WRB groups of table 2.12, never used to classify (item 24).
+* Horizon letters as evidence (item 18, a documented exception to the
+  general rule, for this system only): when colour is not recorded, a Bh or
+  Bs below 20 cm stands for a distinct podzol B, a g for rust, an Eg for a
+  grey E and a Bw for a vorstvaaggrond; likewise the ripening of a C from
+  its i (item 15), the humus form of the podzol B from its h (item 19) and
+  the iron coatings from y and e (item 17). A measured value beats the
+  letter; any decision that rests on a letter caps the evidence grade at C
+  and the result names the reading in its warnings. A and B horizons are
+  read as ripe (the i marks unripe C horizons only): noted, no grade cap.
+* The point code is the subgroup part only; the deposit prefix (M, R ..., as
+  in R5p) is deferred.
+* Organic-matter classes as straight lines in the triangle of 2024 fig. 2.1
+  (item 14; the moerig line reproduces the formula of p. 15); organic matter
+  from `loi_pct`, else `oc_pct` x 1.724; a recorded class prevails.
+* Six new horizon attributes (section "Dutch system"):
+  `organic_matter_class_nl`, `texture_class_nl`, `ripening_class_nl`,
+  `iron_coatings_nl`, `podzol_b_humus_nl`, `disturbed_layer`.
+* Registered in the systems registry (order 18), the app's example list and
+  the translations (en, pt).
+* Effect: a new, experimental system; no other system changes. Result on
+  the 51 example profiles of the 1989 book, encoded from their printed
+  descriptions: 25 of 51 key to the book's subgroup; the others stop at a
+  higher level where the description leaves a criterion undecided, and none
+  keys to a wrong order. With the omitted data supplied (lutum or ripening
+  of a layer, iron coatings, Mn concretions, CaCO3 of the rock, the content
+  of a transitional layer), 49 of 51. Known differences: the gooreerdgrond,
+  whose Ap of 10YR 3/2 meets the brown colours of table 2.6, keys as a
+  bruine beekeerdgrond (4h; the key's result is kept), and the
+  vlakvaaggrond is a beekvaaggrond under item 4. No labelled Dutch data are
+  available locally, so there is no benchmark yet.
+
+# soilKey 0.9.503
+
+The Austrian soil classification (Oesterreichische Bodensystematik 2000,
+revision of 2011) as the nineteenth system.
+
+## The Austrian soil classification: `classify_oebs2011()` (Hugo, 2026-12-09)
+
+* New system `oebs2011` (aliases `oebs`, `at_oebs`, `oebs2000`, `austria`):
+  the Oesterreichische Bodensystematik 2000 in its revision of 2011 (Nestroy
+  et al., Mitt. Oesterr. Bodenkundl. Ges. 79), keyed in the couplet order of
+  the only Austrian key, that of 2002 (Wagner et al., Heft 67, couplets
+  1-61), each couplet rewired to the classes, types and thresholds of 2011
+  (decision sheet item 1; the 35 differences between the two books and the
+  24 decisions in `inst/rules/oebs2011/readings.yaml`). The 61 couplets are
+  written as one first-match list of 71 exits, each carrying the couplets
+  of its path (`key.yaml`); the numbers are in `thresholds.yaml`, each with
+  its page.
+* Two orders, 13 classes, 46 types and 73 subtypes. The subtype is given
+  where its criterion is measured or recorded (carbonate in the upper 100
+  cm, humus form from the forest floor described, Rumpf-, Brauner,
+  Relikt-, podzolic, frost forms, Halden- and Planieboden, anmoorig and
+  Torf-); the varieties are open lists and are not keyed. The qualifiers
+  the key itself sends profiles to (vergleyt, pseudovergleyt, anmoorig) are
+  in `qualifiers$oebs_qualifiers`; the horizon read for each layer, with its
+  depth from the mineral top, in `qualifiers$oebs_horizons`.
+* The OeBS horizon notation (L F H M T A B C E G P S Y with their suffixes,
+  `inst/rules/oebs2011/horizons.yaml`) is read only where
+  `site$designation_system` declares it (oebs, OeBS 2011, AT, Austria,
+  Oesterreichische Bodensystematik, Bodensystematik 2000 or 2011; item 14).
+  Other profiles, and declared rows the reader cannot read, are read through
+  the KA5 horizon recogniser mapped to the OeBS horizons; its numbers stand
+  in where the OeBS prints none (P and S, B), and the evidence grade is then
+  C at most (item 12).
+* Missing data follow Hugo's rules: Hochmoor or Niedermoor without the
+  water supply or the kind of peat, Dy, Gyttja or Sapropel without the
+  sediment named, Typischer or Reliktpseudogley without the water regime
+  are left undecided between their candidates, with the class when they
+  share it (items 15, 18). A measured value beats the letter: OM decides an
+  Ai, rust and reduction colours decide Go, Gr and Go,r (items 5, 11).
+* Readings settled on 2026-12-09 (follow-ups): gypsum is read as a field
+  observation in the purity of the rock: with no sign of gypsum recorded
+  (no visible gypsum, no gypsum suffix such as the OeBS cs or a y after a
+  master, no evaporite in the lithology), CaSO4 not measured counts as
+  absent and the result says so; a sign of gypsum without a measurement
+  leaves pure carbonate (or sulphate) rock undecided; a measured CaSO4
+  always decides. A loose C counts as the substrate; a layer is technogenic at 50 % artefacts, soilKey's line and
+  not the text's, and a Deponieboden resting on it is graded C at most; the
+  cap of the KA5 route applies only to exits that test horizons, so Dy,
+  Gyttja and Sapropel keep their grade.
+* `make_oebs2011_example()` gives one profile per type in the OeBS notation.
+* New site attribute `water_regime_oebs` (section "Austrian system (OeBS)"):
+  the step of the OeBS water-regime scale, which separates the
+  Reliktpseudogley from the Typischer Pseudogley (item 18).
+* The KA5 no longer takes a declared "Bodensystematik 2000" (or 2011) as its
+  own notation: it is the Austrian one.
+* The Pro app lists the 46 Austrian examples.
+
+## KA6 symbols in the KA5 reader (Hugo, 2026-12-09, KA6 sheet item 19 b)
+
+* The KA6 `Dh` (compost or garden material) is read as the KA5 `Ex`, one to
+  one. In a profile declared KA6, a bare `E` or `M` (no prefix, no suffix)
+  is left unread with a note, since the KA6 E is eluvial and its M is
+  floodplain material, not the Esch and colluvium of the KA5. `Au` stays
+  unread until the KA6 book is read.
+
+* Effect: a new system, so no existing classification changes, except two
+  narrow cases in the KA5: a profile declared "Bodensystematik 2000" (or
+  2011) is no longer read as KA5 (its designations now read through the
+  KA5 data route, as for any other declared notation); and in a profile
+  declared KA6, a bare E or M no longer opens the Esch (Plaggenesch) or the
+  Kolluvisol, while Dh now does what Ex did. No loader of soilKey writes
+  either declaration, so the benchmarks do not move.
+
 # soilKey 0.9.502
 
 The Polish soil classification (Systematyka gleb Polski, 6th edition,
