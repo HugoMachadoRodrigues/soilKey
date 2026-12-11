@@ -311,7 +311,14 @@ pro_fixture_catalog <- function() {
                "Solonetz" = "solonetz", "Solontschak-Solonetz" = "solontschak_solonetz",
                "Hochmoor" = "hochmoor", "Niedermoor" = "niedermoor", "Anmoor" = "anmoor",
                "Feuchtschwarzerde" = "feuchtschwarzerde", "Dy" = "dy", "Gyttja" = "gyttja",
-               "Sapropel" = "sapropel")
+               "Sapropel" = "sapropel"),
+  # the Irish examples (Irish SIS 2014), one per Great Soil Group, labelled
+  # by the great group
+  ie_sis2014 = c("Ombrotrophic Peat" = "ombrotrophic", "Minerotrophic Peat" = "minerotrophic",
+                 "Rendzina" = "rendzina", "Lithosol" = "lithosol", "Alluvial" = "alluvial",
+                 "Groundwater Gley" = "groundwater_gley", "Surface-water Gley" = "surface_water_gley",
+                 "Podzol" = "podzol", "Brown Podzolic" = "brown_podzolic", "Luvisol" = "luvisol",
+                 "Brown Earth" = "brown_earth")
 )
 
 # Resolve a make_*_canonical() name, or a national example written

@@ -154,7 +154,7 @@
   "^((fao|faowrb|wrbfao|faoguidelines|guidelines|wrb)([0-9]{4})?|",
   "(usda|kst|soiltaxonomy|keystosoiltaxonomy|nasis|ncss|ssm|soilsurveymanual)([0-9]{1,4})?|",
   "(sibcs|santos)([0-9]{1,4})?|cssc[0-9]*|canadian|canada|nzsc[0-9]*|nz|newzealand|",
-  "(scsj|cscj)[0-9]*|cst[0-9]*|hscs[0-9]*|(soviet|ussr)[0-9]*)$")
+  "(scsj|cscj)[0-9]*|cst[0-9]*|hscs[0-9]*|(soviet|ussr)[0-9]*|iesis[0-9]*|irishsis|irish)$")
 
 # Declared values that declare nothing, so that the marks decide: the
 # missing-value words, SA and RSA (the country, not a notation), and

@@ -1,0 +1,131 @@
+# How soilKey reads the Irish Soil Classification (Simo et al. 2014, Irish SIS
+# Final Technical Report 10, "TR10") where the text is silent, informal or
+# self-contradictory. Summarised in soilKey's own words. Items are those of the
+# decision sheet (novos_sistemas/leituras/ie_sis2014/sheet.md), all decided by
+# Hugo on 2026-12-09 as recommended; items 28 to 31 are readings the
+# implementation needed beyond the sheet. Pages are the printed pages of TR10.
+readings:
+  - item: 1
+    topic: "Edition"
+    page: "TR10, pp. 8, 87"
+    reading: "TR10 alone is the system (the classification of 2013/14). The interim classification of Technical Report 2 is not read; its series criteria are not used (item 26)."
+  - item: 2
+    topic: "Level"
+    page: "pp. 8, 33"
+    reading: "Keyed to the subgroup (11 Great Soil Groups, 67 codes of Table 2). Series are not keyed and no series name is offered."
+  - item: 3
+    topic: "Organic carbon from loss on ignition"
+    page: "p. 11"
+    reading: "oc_pct first. Without it, LOI is read with both factors 0.5 and 0.58: a threshold is decided only when both give the same answer, otherwise it is undecided."
+  - item: 4
+    topic: "Organic profile"
+    page: "pp. 11, 34"
+    reading: "40 cm or more of peat (OC above 20 %), summed over the upper 80 cm, need not be continuous. Peat of less than 40 cm over rock is not an organic profile: it keys to Rendzina or Lithosol with the histic feature. An O horizon with no OC or LOI recorded is read as peat with evidence grade C; a mineral master (A, E, B, C, R, T) with none recorded is read as mineral."
+  - item: 5
+    topic: "Ombrotrophic versus minerotrophic"
+    page: "p. 34; Reference Section p. 10"
+    reading: "pH in CaCl2 below 4.0 (in water below 4.5 where CaCl2 is not recorded) in every horizon of the Reference Section of peat soils (40-80 cm, or the 40 cm above a shallower mineral substratum) is ombrotrophic; 4.0 or more (4.5 in water) in any horizon is minerotrophic, so 4.0 exactly is minerotrophic. A horizon of the section with no pH, and none at 4.0 or more, leaves the group undecided. Confirmed 2026-12-09 (coordinator, with Hugo's standing rules): the text tests the peat body, the Reference Section of 40 to 80 cm (p. 10, text page 9: 'from 40 to 80 cm below the surface'), not the surface, so a limed, cultivated or drained surface above 40 cm is not read; a limed peat whose body is 4.0 or more in CaCl2 (4.5 in water) stays minerotrophic."
+  - item: 6
+    topic: "Profile less than 30 cm"
+    page: "Figure 5; pp. 13, 35-36"
+    reading: "The top of R or Cr, or of a layer with coarse_fragments_pct 80 or more, at or above 30 cm: 30 cm exactly is shallow (revised 2026-12-09 by the coordinator with Hugo's standing rules: the contact lies 'at or above 30 cm', p. 35, and the deeper soils over lithoskeletal material have a depth '> 30 cm', p. 13; TR9 prints Cr at 30 cm as Rendzina). The lithoskeletal rule of p. 13 is a substrate rule for series and is not used. Coarse fragments not recorded in a horizon designated other than R or Cr are read as below 80 %, with a note. The Rendzina series Seafield (sandy stoneless drift) and Crush (over gravel) of Table 4 cannot pass this test: anomalies of Table 4."
+  - item: 7
+    topic: "Rendzina test"
+    page: "Figure 5; pp. 35, 82"
+    reading: "Measured CaCO3 of 2.0 % or more in some mineral horizon above the contact; where CaCO3 is not measured, visible effervescence with 10 % HCl (moderate or stronger; a slight, audible reaction is below 2 %, FAO 2006). The measurement wins over the reaction; pH above 7 alone decides nothing. With no mineral horizon above the contact (peat over rock) the soil is not calcareous."
+  - item: 8
+    topic: "Influenced by water"
+    page: "Figure 5; pp. 36-39"
+    reading: "A gleyed horizon (item 9) starting within 40 cm, or alluvium recorded as parent material whatever the drainage, so that the Drained Alluvial soils (05.7.x) are reachable. Gleying at 40-80 cm in the other groups is the gleyic feature (item 22). With no gleying within 40 cm and no record of the parent material, the question is undecided."
+  - item: 9
+    topic: "Gley colours"
+    page: "pp. 23, 29, 37 (text pages 22, 28, 36)"
+    reading: "The dominant moist matrix colour of a subsurface horizon at least 5 cm thick: hue 7.5YR with chroma 1 or less; 10YR or yellower with chroma 2 or less; N, GY, G, BG or B at any chroma; 5YR or redder only with a g in the designation and mottles recorded. A, O, R, T and E horizons without g (Ea, pale from eluviation, p. 22) are not read. A positive dipyridyl test (childs_test) is support only, never enough. Revised 2026-12-09 (coordinator, with Hugo's standing rules: follow the text): the colour requirements of the Bg horizon on p. 23 are read as a second way, for any of these rows: 'Moist chroma 1 or less dominant on ped faces, or in the matrix'; chroma 2 or less with distinct or prominent mottles; moist value 5 and chroma 3, or value 6 or more and chroma 4 or less, with 'common or many prominent mottles' (5 % or more); hue 5YR or redder with common or many distinct or prominent mottles. The contrast is read from mottle_contrast, else from the words of mottle_colors; a contrast or abundance not recorded is absent. The other Bg requirements (peds, more clay or less CaCO3 than below) are not asked. An ochreous matrix with value below 5 (as 7.5YR 4/4) and grey mottles stays not gleyed: p. 23 requires a pale or grey dominant colour."
+  - item: 10
+    topic: "Stratified by fluvial transport"
+    page: "Figure 5; p. 46"
+    reading: "parent_material naming river, lake, estuarine or marine alluvium or marl (glacial deposits excluded), or layer_origin / rock_origin fluvic, marine or lacustrine in a layer extending below 30 cm. A floodplain landform alone gives a provisional answer (grade C); nothing recorded leaves it undecided."
+  - item: 11
+    topic: "Groundwater versus surface-water gley"
+    page: "Figure 5; pp. 37-39"
+    reading: "A water table recorded that is not perched (groundwater_kind observed or apparent, or a groundwater depth with no kind) makes a Groundwater Gley, even over a slowly permeable layer, which then gives the stagnic subgroup. With no water table recorded, none observed or a perched one, evidence of a slowly permeable layer (Btg, an x horizon, a fragipan, packing_degree high or more, air_capacity_pct below 5, read in % by volume though the text gives % w/w) makes a Surface-water Gley; with no such evidence the group is undecided."
+  - item: 12
+    topic: "Fe and Al increase with depth"
+    page: "Figure 5; p. 24; p. 30; p. 85"
+    reading: "A B horizon (or one with no designation) starting within 120 cm, or an iron pan: pyrophosphate Fe + Al above 0.3 % and at least 5 % of the clay, with moist value or chroma 4 or more. Without pyrophosphate, the WRB 2022 oxalate test (Al + 1/2 Fe 0.5 % or more and twice the overlying mineral horizon), with evidence grade C. Without either, the designation (Bs, Bh, Bf; any other B is not), also grade C. The measurement wins over the letter."
+  - item: 13
+    topic: "E horizon clearly present"
+    page: "Figure 5; pp. 22, 40"
+    reading: "A horizon designated E with moist value above 4. An E with value 4 or less is not albic (Brown Podzolic); an E with no colour recorded leaves the group undecided."
+  - item: 14
+    topic: "Clay increase with depth"
+    page: "Figure 5; pp. 24-25, 41"
+    reading: "From an overlying A or E to a B within 30 cm: 3 % (absolute) more clay when the upper horizon has less than 15 %, a ratio of 1.2 or more from 15 %. Across a lithological discontinuity, clay coatings or bridges are enough (p. 25). Base saturation is not asked; 35 % or less gives a note and keeps the class."
+  - item: 15
+    topic: "Brown Earth as the residual"
+    page: "Figure 5; p. 42"
+    reading: "Brown Earth is what the key leaves; a Bw is not asked. A note says so when there is no Bw."
+  - item: 16
+    topic: "Dominant and secondary features"
+    page: "pp. 8, 32-33"
+    reading: "At most two features, in the order every code of Table 2 obeys: calcareous > anthropic > drained > Fe accumulation > stagnic > gleyic > humic > histic. The dominant is the highest feature that leads a code of the group; the secondary the highest one that code allows. Features present that no code of the group takes are noted in the result."
+  - item: 17
+    topic: "The eight codes with no text"
+    page: "Table 2, p. 33"
+    reading: "05.7.6, 08.9.0, 09.9.0, 10.9.0, 11.5.9, 11.9.2, 11.9.3 and 11.9.6 are composed from their features and their group: Humic Drained Alluvial Soils, Anthropic Podzols, Anthropic Brown Podzolic Soils, Anthropic Luvisols, Anthropic Calcareous Brown Earths, Gleyic, Stagnic and Humic Anthropic Brown Earths."
+  - item: 18
+    topic: "The example of p. 32"
+    page: "pp. 32-33"
+    reading: "Table 2 is followed: a Calcareous Humic Brown Earth is 11.5.6; the 11.6.2 of the example is a misprint."
+  - item: 19
+    topic: "Histic feature"
+    page: "pp. 29, 34-43"
+    reading: "Peat (OC above 20 %) at the surface, below L and F, from 7.5 cm to less than 40 cm thick."
+  - item: 20
+    topic: "Humic feature"
+    page: "p. 30; Annex III, p. 84; p. 40"
+    reading: "From the surface, H, O and A horizons more than 15 cm thick (10 cm or more directly over R or Cr), humose (OC at least 3.5 + 0.05 x clay, 6.0 % from 50 % clay; with clay not recorded, decided only outside 3.5-6.0) or organic where the organic part is less than 7.5 cm, with moist rubbed value and chroma 3 or less; where no rubbed colour is recorded the moist matrix colour is read, with a note. In the Podzols the humic feature is a Bh with 0.6 % OC or more, more than 2.5 cm thick."
+  - item: 21
+    topic: "Calcareous feature"
+    page: "p. 30; Annex I, p. 82"
+    reading: "A subsurface horizon (not the A, not organic) starting within 40 cm with CaCO3 of 2.0 % or more or, not measured, visible effervescence. Neither CaCO3 nor a reaction to HCl recorded is read as no effervescence, with a note (revised 2026-12-09, Hugo's standing rule: a field observation not recorded is absent); this applies to the Rendzina test (item 7) as well. Formation in calcareous parent material is not tested."
+  - item: 22
+    topic: "Gleyic and stagnic features"
+    page: "pp. 29-30"
+    reading: "Stagnic: the stagnic colour pattern (bleached ped coatings, or redox segregations inside the peds or in the matrix) in a subsurface horizon 15 cm or more within 80 cm, without asking for the slowly permeable layer; no mottles is not stagnic. Gleyic: a gleyed horizon (item 9) at least 5 cm thick, extending below 30 cm and starting within 80 cm, only where the stagnic feature failed."
+  - item: 23
+    topic: "Horizon notation"
+    page: "pp. 18-28"
+    reading: "A reader of its own (R/designation-ie.R). A letter in brackets, as in Bw(g), is gleying too slight for the suffix and never counts as g. T (terric), CG and the Bf thin iron pan are read only when site$designation_system declares the Irish notation (ie_sis, ie_sis2014, irish_sis, irish); otherwise the designations are read as in the FAO Guidelines."
+  - item: 24
+    topic: "Drained, cut-over and anthropic features"
+    page: "p. 31; Table 12, p. 64"
+    reading: "In the peat soils these are management history: hand cutting and industrial extraction from the site field peat_extraction (hand-cut, industrial, none), else from unambiguous words of land_use (cutover; milled, cutaway, industrial); drained from artificially_drained with an earthy Op or Oh surface of 20 cm or more with less than 15 % rubbed fibre. Not recorded, undecided. In mineral soils the anthropic feature is a T horizon of 40 cm or more (fewer than 20 % artefacts and base saturation 50 % or more where recorded), anthropic material recorded, or inversion recorded; with designations and no such record it is read as absent, with a note."
+  - item: 25
+    topic: "Fe accumulation within the Podzols"
+    page: "pp. 30, 40"
+    reading: "In group 08, feature 4 is a thin iron pan (Bf, or pan_type thin ironpan) directly under a gleyed E (Eg, Eag or an E with gley colours); its code is always 08.4.3."
+  - item: 26
+    topic: "Series"
+    page: "pp. 44-57"
+    reading: "Not implemented."
+  - item: 27
+    topic: "Organic texture classes"
+    page: "p. 12"
+    reading: "20 < OC < 50 for sandy and loamy peat, and peaty loam with sand below 50 %. Used by series only, so not keyed."
+  - item: 28
+    topic: "Order of the management features of the peat soils"
+    page: "pp. 31, 33-35"
+    reading: "Table 2 never combines them: industrial extraction (9) is keyed before hand cutting (8) and both before drainage (7); a peat soil with none of the three is Natural (x.1.0). A minerotrophic peat with industrial extraction has no code and stops at the great group, with a note."
+  - item: 29
+    topic: "The Drained Alluvial soils"
+    page: "p. 36; Table 2"
+    reading: "The Alluvial soils are split first into the two main groups of p. 36: the Drained Alluvial soils (05.7.x) are those with no gleying within 40 cm, since every other code (05.0 to 05.6) asks for gleying within 40 cm; artificially_drained is not asked. A calcareous Drained Alluvial soil has no code and is 05.7.x with a note."
+  - item: 30
+    topic: "Names"
+    page: "pp. 34-43; Tables 1, 2, 4"
+    reading: "Great groups as named in Table 1; subgroups as headed on pp. 34-43, in the plural throughout and with Mineratrophic read Minerotrophic; 01.9.0 is Anthropic (Table 2), called Industrial in Table 4."
+  - item: 31
+    topic: "Stagnic in the Groundwater Gleys"
+    page: "pp. 37-38"
+    reading: "In group 06 the stagnic feature is the colour pattern or evidence of a slowly permeable layer (item 11: groundwater over a slowly permeable layer is 06.3.x)."

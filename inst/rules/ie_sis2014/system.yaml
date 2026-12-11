@@ -1,0 +1,36 @@
+# Registry entry for this classification system (read by R/systems-registry.R).
+# v0.9.510 (Hugo, 2026-12-09): order 23; orders 18 to 22 are taken by the
+# other new national keys of the same round. Never called "ISIS" here:
+# soilKey's ISIS is ISRIC's World Soil Reference Collection (R/isis-graphql.R).
+id: ie_sis2014
+order: 23
+aliases: [ie_sis, irish_sis, irish, ireland]
+legacy: false
+default: false
+status: experimental
+namespace: iesis
+classifier: classify_ie_sis2014
+result_slot: ie_sis2014
+top_level: great_groups
+levels: [great_groups, subgroups]
+display:
+  en: "Irish Soil Classification (Irish SIS, Simo et al. 2014)"
+  pt: "Classificação de solos da Irlanda (Irish SIS, Simo et al. 2014)"
+  native: "Irish Soil Classification System"
+  result: "Irish SIS 2014"
+edition: "Irish Soil Information System, Final Technical Report 10 (EPA STRIVE, 2014)"
+citation: >
+  Simo, I., Creamer, R.E., Reidy, B., Jahns, G., Massey, P., Hamilton, B.,
+  Hannam, J.A., McDonald, E., Sills, P. and Spaargaren, O. (2014). Irish
+  Soil Information System. Soil Profile Handbook. Final Technical Report 10.
+  EPA STRIVE Programme 2007-2013, project 2007-S-CD-1-S1. Environmental
+  Protection Agency, Johnstown Castle, Wexford.
+citation_short: "Simo et al. 2014, Irish SIS Final Technical Report 10"
+version: "Simo et al. (2014), the key of Figure 5 (p. 17) and Table 2 (p. 33); readings of 2026-12-09 (readings.yaml)"
+implementation_status: "soilKey v0.9.510 -- the 11 Great Soil Groups of Figure 5 and the 67 subgroup codes of Table 2 (59 with a text, 8 composed from their features, item 17); series are not keyed (item 26)"
+source: |
+  Simo et al. (2014), Irish SIS Final Technical Report 10: Reference
+  Section (p. 10), substrates (pp. 11-14), Table 1 and Figure 5 (pp. 15-17),
+  horizon definitions (pp. 20-28), diagnostic features (pp. 29-31), Table 2
+  (p. 33), Great Groups and subgroups (pp. 34-43), Annexes I and III
+  (pp. 82, 84).

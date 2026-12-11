@@ -1,0 +1,121 @@
+# The Irish Soil Classification (Simo et al. 2014, Irish SIS Final Technical
+# Report 10): the key to the 11 Great Soil Groups, Figure 5 (p. 17), in the
+# order of Table 1 (p. 15). Figure 5 is a binary tree, so each group carries
+# the answers of the questions above it; a question left undecided stops the
+# name there. Each question is criterion_iesis() (R/diagnostics-ie_sis2014.R);
+# readings.yaml records the readings (items of the decision sheet).
+
+version: "Simo et al. (2014), Irish SIS Final Technical Report 10, Figure 5"
+source: "Simo, I. et al. (2014). Irish Soil Information System. Final Technical Report 10. EPA STRIVE, Johnstown Castle. Figure 5 (p. 17), Table 1 (p. 15), pp. 34-43."
+
+great_groups:
+  - code: "01"
+    name: "Ombrotrophic Peat"
+    tests:
+      all_of:
+        - criterion_iesis: {name: organic}
+        - criterion_iesis: {name: ombrotrophic}
+    notes: "Organic profile (40 cm or more of peat within 80 cm, item 4) with pH below 4.0 in CaCl2 (4.5 in water) throughout the Reference Section (item 5; p. 34)."
+
+  - code: "02"
+    name: "Minerotrophic Peat"
+    tests:
+      all_of:
+        - criterion_iesis: {name: organic}
+        - criterion_iesis: {name: ombrotrophic, negate: true}
+    notes: "Organic profile with pH 4.0 or more (CaCl2) in some part of the Reference Section (item 5; p. 34)."
+
+  - code: "03"
+    name: "Rendzina"
+    tests:
+      all_of:
+        - criterion_iesis: {name: organic, negate: true}
+        - criterion_iesis: {name: shallow}
+        - criterion_iesis: {name: calcareous_rendzina}
+    notes: "Shallow (R, Cr or 80 % coarse fragments above 30 cm, item 6) and calcareous above the contact (item 7; p. 35)."
+
+  - code: "04"
+    name: "Lithosol"
+    tests:
+      all_of:
+        - criterion_iesis: {name: organic, negate: true}
+        - criterion_iesis: {name: shallow}
+        - criterion_iesis: {name: calcareous_rendzina, negate: true}
+    notes: "Shallow and not calcareous (pp. 35-36)."
+
+  - code: "05"
+    name: "Alluvial"
+    tests:
+      all_of:
+        - criterion_iesis: {name: organic, negate: true}
+        - criterion_iesis: {name: shallow, negate: true}
+        - criterion_iesis: {name: water}
+        - criterion_iesis: {name: alluvium}
+    notes: "Influenced by water (gleying within 40 cm or alluvium, item 8) and stratified by fluvial transport (alluvium recorded, item 10; pp. 36-37)."
+
+  - code: "06"
+    name: "Groundwater Gley"
+    tests:
+      all_of:
+        - criterion_iesis: {name: organic, negate: true}
+        - criterion_iesis: {name: shallow, negate: true}
+        - criterion_iesis: {name: water}
+        - criterion_iesis: {name: alluvium, negate: true}
+        - criterion_iesis: {name: groundwater}
+    notes: "Influenced by water, not alluvial, a water table recorded that is not perched (item 11; pp. 37-38)."
+
+  - code: "07"
+    name: "Surface-water Gley"
+    tests:
+      all_of:
+        - criterion_iesis: {name: organic, negate: true}
+        - criterion_iesis: {name: shallow, negate: true}
+        - criterion_iesis: {name: water}
+        - criterion_iesis: {name: alluvium, negate: true}
+        - criterion_iesis: {name: groundwater, negate: true}
+        - criterion_iesis: {name: slowly_permeable}
+    notes: "Influenced by water, no groundwater (or a perched one) and evidence of a slowly permeable layer (item 11; p. 39); with no such evidence the group is undecided."
+
+  - code: "08"
+    name: "Podzol"
+    tests:
+      all_of:
+        - criterion_iesis: {name: organic, negate: true}
+        - criterion_iesis: {name: shallow, negate: true}
+        - criterion_iesis: {name: water, negate: true}
+        - criterion_iesis: {name: fe_al}
+        - criterion_iesis: {name: albic_e}
+    notes: "Fe and Al increase with depth (Bs, item 12) under an E with moist value above 4 (item 13; p. 40)."
+
+  - code: "09"
+    name: "Brown Podzolic"
+    tests:
+      all_of:
+        - criterion_iesis: {name: organic, negate: true}
+        - criterion_iesis: {name: shallow, negate: true}
+        - criterion_iesis: {name: water, negate: true}
+        - criterion_iesis: {name: fe_al}
+        - criterion_iesis: {name: albic_e, negate: true}
+    notes: "A Bs with no albic E (items 12, 13; pp. 40-41)."
+
+  - code: "10"
+    name: "Luvisol"
+    tests:
+      all_of:
+        - criterion_iesis: {name: organic, negate: true}
+        - criterion_iesis: {name: shallow, negate: true}
+        - criterion_iesis: {name: water, negate: true}
+        - criterion_iesis: {name: fe_al, negate: true}
+        - criterion_iesis: {name: clay_increase}
+    notes: "Clay increase to a Bt (item 14; pp. 24-25, 41); base saturation is not asked (a note when 35 % or less)."
+
+  - code: "11"
+    name: "Brown Earth"
+    tests:
+      all_of:
+        - criterion_iesis: {name: organic, negate: true}
+        - criterion_iesis: {name: shallow, negate: true}
+        - criterion_iesis: {name: water, negate: true}
+        - criterion_iesis: {name: fe_al, negate: true}
+        - criterion_iesis: {name: clay_increase, negate: true}
+    notes: "The residual of the key (item 15; p. 42); a Bw is not asked (a note when there is none)."

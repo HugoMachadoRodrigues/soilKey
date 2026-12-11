@@ -187,7 +187,7 @@ classify_ui <- function(id) {
     warning = function(w) {
       m <- conditionMessage(w)
       if (grepl("^classify_[a-z0-9]+ failed: ", m)) {
-        k <- sub("^classify_([a-z0-9]+) failed: .*$", "\\1", m)
+        k <- sub("^classify_([a-z0-9_]+) failed: .*$", "\\1", m)
         if (k == "wrb2022") k <- "wrb"
         failed[[k]] <<- sub("^classify_[a-z0-9]+ failed: ", "", m)
       }

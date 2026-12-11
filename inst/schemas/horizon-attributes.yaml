@@ -474,7 +474,7 @@ attributes:
     section: "Canadian system (CSSC 3rd ed.)"
     unit: "-"
     description: "Contrast of the mottles with the matrix colour (faint / distinct / prominent); CSSC gleying, ASC mottled horizon."
-    systems: [cssc3, asc3]
+    systems: [cssc3, asc3, ie_sis2014]
     allowed: [faint, distinct, prominent]
   - name: field_texture
     section: "Australian system (ASC 3rd ed.)"

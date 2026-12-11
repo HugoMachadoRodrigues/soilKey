@@ -1,0 +1,19 @@
+# v0.9.510 (Hugo, 2026-12-09, ie_sis2014 item 23): the horizon notation of the
+# Irish SIS (TR10, pp. 18-28) as soilKey reads it (R/designation-ie.R).
+notation:
+  masters:
+    L: "fresh litter; L and F at the top are set aside and depths counted from the horizon below"
+    F: "partly decomposed litter"
+    H: "well decomposed litter, often mixed with mineral matter; part of a humic sequence"
+    O: "peat: Of fibrous, Omf semi-fibrous, Oh humified, Op cultivated"
+    A: "mineral surface horizon: Ah, Ap, Ahg, Apg"
+    E: "eluvial horizon: Ea, Eb, Eg, Eag; Eb(g) slightly gleyed"
+    B: "Bf thin iron pan, Bg, Bh, Bs, Bt, Btg, Bw, Bx, Btx, Btgx; Bs(g), Bt(g), Bw(g) slightly gleyed"
+    C: "Cu, Cr (weakly consolidated, a contact), Ck, Cg; CG intensely gleyed (Avery)"
+    R: "hard bedrock (a contact)"
+    T: "terric horizon, human-induced (p. 28)"
+  rules:
+    - "A letter in brackets is gleying too slight for the suffix: Bw(g) is not g."
+    - "A leading digit is a lithological discontinuity (2C); trailing digits are sub-horizons (A1, B2)."
+    - "T, CG and Bf as an iron pan are read only when site$designation_system declares the Irish notation (ie_sis, ie_sis2014, irish_sis, irish)."
+    - "A slash (Eb/Bw) is read by its first part."
