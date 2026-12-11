@@ -1,5 +1,84 @@
 # Changelog
 
+## soilKey 0.9.506
+
+The Cuban soil classification (Nueva version de clasificacion genetica
+de los suelos de Cuba, 2015) as the twenty-first system.
+
+### Cuban soil classification: Clasificación de los Suelos de Cuba 2015, `classify_cu2015()` (Hugo, 2026-12-09)
+
+- New system `cu2015` (aliases `cu_2015`, `cuba`, `cuban`,
+  `clasificacion_cuba`; order 21 in the registry, experimental):
+  [`classify_cu2015()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_cu2015.md)
+  keys a pedon to the 15 agrupamientos and 40 genetic types of Hernández
+  Jiménez et al. (2015, Ediciones INCA), then to the 193 subtypes of the
+  type tables and of the summary table, and adds the part of the genus
+  the data decide: carbonate leaching (carbonatado, medianamente lavado,
+  lavado, sin carbonatos) and éutrico or dístrico, for the types whose
+  table names them (cu_2015 items 3, 30 and 31). The genera by parent
+  material, the species and the variety are not given. Names in Spanish,
+  as printed.
+  [`make_cu2015_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_cu2015_example.md)
+  gives one example per agrupamiento (15); each keys to a subtype, and
+  to its genus where the type has one, with evidence grade A.
+- The text gives no key. The agrupamientos are keyed in an order
+  inferred from the precedences the book itself shows (item 1; pages in
+  `inst/rules/cu2015/readings.yaml`): Tecnosoles, Antrosoles,
+  Histosoles, Halomórficos, Gleysoles, Vertisoles, Fluvisoles, Alíticos,
+  Ferríticos, Ferralíticos, Ferrálicos, Fersialíticos, Pardos
+  Sialíticos, Húmico Sialíticos, Poco Evolucionados. Types in the
+  printed order, the Gleysoles GV, GNF, GH, GFL (item 2). A profile that
+  fits no type stops at its agrupamiento, and one whose adjectives are
+  not a listed combination stops at its type: no residual class.
+- The main B horizons (`R/diagnostics-cu2015.R`) have decisive and
+  confirmatory criteria (item 6): the CEC of the clay (CEC x 100 / clay,
+  no organic-matter correction; ferralítico under 20, ferrálico 20 to
+  30, fersiálico and siálico above 30; item 7), Al saturation on Al +
+  bases and pH KCl (alítico, item 8), Fe2O3 (férrico, item 10), free and
+  total iron (fersiálico, siálico). Where free iron is not measured, the
+  colour of the B stands in for it, and the evidence grade is then C at
+  most, with a warning (item 11). The colour classes of p. 32 and their
+  readings (rojo, rojo oscuro, rojo amarillento, amarillo, pardo rojizo;
+  item 9) are read in the thickest B row carrying the main code.
+- Subtypes (`R/cu2015-subtypes.R`, `inst/rules/cu2015/subtypes.yaml`): a
+  closed list (item 3); one qualifier of the A by the precedence
+  erogénico, agrogénico, hiperhúmico, húmico, with mullido and arénico
+  added (item 5); an undecided adjective is completed both ways and the
+  subtype is given only when every completion gives the same one.
+  Agrogénico and erogénico need a recorded history (an Ap or a cropping
+  land use; an erosion degree of Eg2 or more) and are otherwise absent,
+  with a warning (item 23); compactado needs the penetration resistance
+  (item 24).
+- The diagnostic-profile formula of the book (pp. 36-37) is written from
+  the data in `trace$perfil_diagnostico` and a warning line (item 4);
+  diagnostic codes written in an input designation are never read as
+  proof.
+- 38 readings in `inst/rules/cu2015/readings.yaml`: the 32 items of the
+  reading sheet and 5 readings of the implementation (items 33-37), all
+  accepted by Hugo on 2026-12-09, and a finding (item 38): the adjective
+  combinations of real profiles the closed list lacks. An EC measured,
+  or bounded, below 15 dS/m rules the sálico out whatever the soluble
+  salts (item 13). The agrogénico thresholds of 20 mm and 1.40 g/cm3 are
+  soilKey’s, flagged; a subtype resting on them is graded C at most
+  (item 34).
+- Shared files: `NAMESPACE` (two exports), `inst/i18n/translations.yaml`
+  (`classify.sys_cu2015`, `classify.edition_cu2015`,
+  `classify.level_groupings`, `classify.level_genera`, en and pt),
+  `inst/shiny/classify_app_pro/R/utils_ui.R` (the 15 examples in the
+  app), `_pkgdown.yml` (a reference section).
+- Effect: no existing classification changes;
+  [`soilkey_systems()`](https://hugomachadorodrigues.github.io/soilKey/reference/soilkey_systems.md)
+  lists one more system, and
+  [`classify_all()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_all.md)
+  runs it only when asked. On the 22 Cuban profiles of ISIS, 21 reach an
+  agrupamiento, 15 a type and 1 a subtype and its genus; 9 have evidence
+  grade A and 13 grade C (the Halomórficos or another earlier class
+  undecided, or free iron read from the colour in 6). 11 stop at the
+  type because their adjectives are a combination the text does not list
+  (item 38). No agreement is scored: the profiles carry names of the
+  1975 classification and no sourced table to the 2015 names exists
+  (item 32).
+
 ## soilKey 0.9.505
 
 The Australian Soil Classification: the last decisions of 2026-12-09

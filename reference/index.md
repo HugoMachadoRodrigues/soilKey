@@ -172,6 +172,22 @@ with depth.
 - [`make_cpcs1967_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_cpcs1967_example.md)
   : Example pedons for the CPCS 1967 classes
 
+## Cuban soil classification 2015 (experimental)
+
+The 15 agrupamientos, 40 genetic types and 193 subtypes of the
+Clasificacion de los Suelos de Cuba 2015 (Ediciones INCA), named in
+Spanish as printed, and the part of the genus the data decide (carbonate
+leaching, eutric or dystric). The text gives no key: the agrupamientos
+are keyed in an order built from its statements of precedence. Reads the
+CEC of the clay, Al saturation, free and total iron, the colour and
+structure of the B, and writes the diagnostic-profile formula of the
+book.
+
+- [`classify_cu2015()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_cu2015.md)
+  : Classify a pedon under the Cuban soil classification (2015)
+- [`make_cu2015_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_cu2015_example.md)
+  : Example pedons for the Cuban soil classification (2015)
+
 ## Russian soil classification, Field Guide 2008 (experimental)
 
 The five trunks and 27 divisions of the Field Guide of Russian soils
@@ -1853,4 +1869,4 @@ pública curada.
 - [`soilKey`](https://hugomachadorodrigues.github.io/soilKey/reference/soilKey-package.md)
   [`soilKey-package`](https://hugomachadorodrigues.github.io/soilKey/reference/soilKey-package.md)
   : soilKey: Soil Profile Classification under WRB 2022, USDA, SiBCS and
-  17 Other Systems
+  18 Other Systems

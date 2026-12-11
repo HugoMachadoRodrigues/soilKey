@@ -55,6 +55,7 @@ soilkey_systems()
 #> 18  nlsc1989
 #> 19      sgp6
 #> 20  oebs2011
+#> 21    cu2015
 #>                                                                       name
 #> 1                                                                 WRB 2022
 #> 2                                                       SiBCS, 5th edition
@@ -76,6 +77,7 @@ soilkey_systems()
 #> 18                Dutch soil classification (De Bakker and Schelling 1989)
 #> 19     Polish soil classification (Systematyka gleb Polski, 6th ed., 2019)
 #> 20                  Austrian soil classification (OeBS 2000, revised 2011)
+#> 21   Cuban soil classification (Clasificación de los Suelos de Cuba, 2015)
 #>                                                                                                             edition
 #> 1                                                                                                4th edition (2022)
 #> 2                                                                                                5th edition (2018)
@@ -97,6 +99,7 @@ soilkey_systems()
 #> 18                                      2nd edition (1989), with the key as used in WOt-technical report 273 (2024)
 #> 19                                    Systematyka gleb Polski, 6th edition (Polskie Towarzystwo Gleboznawcze, 2019)
 #> 20 Österreichische Bodensystematik 2000, revidierte Fassung von 2011 (Mitt. Österr. Bodenkundl. Ges. 79, Wien 2011)
+#> 21                                                  Clasificación de los Suelos de Cuba 2015, Ediciones INCA (2015)
 #>          status         classifier
 #> 1        stable   classify_wrb2022
 #> 2        stable     classify_sibcs
@@ -118,6 +121,7 @@ soilkey_systems()
 #> 18 experimental  classify_nlsc1989
 #> 19 experimental      classify_sgp6
 #> 20 experimental  classify_oebs2011
+#> 21 experimental    classify_cu2015
 #>                                            levels
 #> 1                                            rsgs
 #> 2    ordens, subordens, grandes_grupos, subgrupos
@@ -139,6 +143,7 @@ soilkey_systems()
 #> 18           orders, suborders, groups, subgroups
 #> 19                                  orders, types
 #> 20               orders, classes, types, subtypes
+#> 21                               groupings, types
 #>                                       aliases default
 #> 1                                         wrb    TRUE
 #> 2                                       sibcs    TRUE
@@ -160,4 +165,5 @@ soilkey_systems()
 #> 18           nl_bodem, nl, netherlands, dutch   FALSE
 #> 19  pl_sgp6, sgp, poland, polish, systematyka   FALSE
 #> 20           oebs, at_oebs, oebs2000, austria   FALSE
+#> 21   cu_2015, cuba, cuban, clasificacion_cuba   FALSE
 ```

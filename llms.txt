@@ -23,13 +23,13 @@ Twitter](https://img.shields.io/badge/X-%40Hugo__MRodrigues-000000.svg?style=fla
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--8070--8126-A6CE39.svg?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0000-0002-8070-8126)
 [![ResearchGate](https://img.shields.io/badge/ResearchGate-Hugo--Rodrigues--12-00CCBB.svg?style=flat-square&logo=researchgate&logoColor=white)](https://www.researchgate.net/profile/Hugo-Rodrigues-12)
 
-> **Automated soil profile classification under twenty systems: the
+> **Automated soil profile classification under twenty-one systems: the
 > World Reference Base (WRB 2022) and the FAO-Unesco legends of 1974 and
 > 1988, and the national systems of the United States, Brazil, Canada,
 > Australia, New Zealand, France (two), Germany, Russia, Hungary, Japan
-> (two), South Africa, China, Poland, Austria and the Netherlands.**
-> Each key is read from its published text and runs in pure R from
-> versioned YAML rules. A language model may help extract data from
+> (two), South Africa, China, Poland, Austria, the Netherlands and
+> Cuba.** Each key is read from its published text and runs in pure R
+> from versioned YAML rules. A language model may help extract data from
 > field reports and photos, but it never applies the key.
 
 **▶ Try it live — no install: [soilkeypro.com](https://soilkeypro.com)**
@@ -1137,6 +1137,22 @@ with depth.
   : Classify a pedon under the French soil classification (CPCS 1967)
 - [`make_cpcs1967_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_cpcs1967_example.md)
   : Example pedons for the CPCS 1967 classes
+
+## Cuban soil classification 2015 (experimental)
+
+The 15 agrupamientos, 40 genetic types and 193 subtypes of the
+Clasificacion de los Suelos de Cuba 2015 (Ediciones INCA), named in
+Spanish as printed, and the part of the genus the data decide (carbonate
+leaching, eutric or dystric). The text gives no key: the agrupamientos
+are keyed in an order built from its statements of precedence. Reads the
+CEC of the clay, Al saturation, free and total iron, the colour and
+structure of the B, and writes the diagnostic-profile formula of the
+book.
+
+- [`classify_cu2015()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_cu2015.md)
+  : Classify a pedon under the Cuban soil classification (2015)
+- [`make_cu2015_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_cu2015_example.md)
+  : Example pedons for the Cuban soil classification (2015)
 
 ## Russian soil classification, Field Guide 2008 (experimental)
 
@@ -2819,7 +2835,7 @@ pública curada.
 - [`soilKey`](https://hugomachadorodrigues.github.io/soilKey/reference/soilKey-package.md)
   [`soilKey-package`](https://hugomachadorodrigues.github.io/soilKey/reference/soilKey-package.md)
   : soilKey: Soil Profile Classification under WRB 2022, USDA, SiBCS and
-  17 Other Systems
+  18 Other Systems
 
 # Articles
 

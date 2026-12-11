@@ -15,7 +15,7 @@ classify_all accept; the aliases are accepted too."><meta property="og:image" co
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.505</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.506</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -112,6 +112,7 @@ entry. The <code>id</code> is what <code><a href="load_rules.html">load_rules</a
 <span class="r-out co"><span class="r-pr">#&gt;</span> 18  nlsc1989</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 19      sgp6</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 20  oebs2011</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21    cu2015</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                                                       name</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1                                                                 WRB 2022</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2                                                       SiBCS, 5th edition</span>
@@ -133,6 +134,7 @@ entry. The <code>id</code> is what <code><a href="load_rules.html">load_rules</a
 <span class="r-out co"><span class="r-pr">#&gt;</span> 18                Dutch soil classification (De Bakker and Schelling 1989)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 19     Polish soil classification (Systematyka gleb Polski, 6th ed., 2019)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 20                  Austrian soil classification (OeBS 2000, revised 2011)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21   Cuban soil classification (Clasificación de los Suelos de Cuba, 2015)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                                             edition</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1                                                                                                4th edition (2022)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2                                                                                                5th edition (2018)</span>
@@ -154,6 +156,7 @@ entry. The <code>id</code> is what <code><a href="load_rules.html">load_rules</a
 <span class="r-out co"><span class="r-pr">#&gt;</span> 18                                      2nd edition (1989), with the key as used in WOt-technical report 273 (2024)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 19                                    Systematyka gleb Polski, 6th edition (Polskie Towarzystwo Gleboznawcze, 2019)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 20 Österreichische Bodensystematik 2000, revidierte Fassung von 2011 (Mitt. Österr. Bodenkundl. Ges. 79, Wien 2011)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21                                                  Clasificación de los Suelos de Cuba 2015, Ediciones INCA (2015)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>          status         classifier</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1        stable   classify_wrb2022</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2        stable     classify_sibcs</span>
@@ -175,6 +178,7 @@ entry. The <code>id</code> is what <code><a href="load_rules.html">load_rules</a
 <span class="r-out co"><span class="r-pr">#&gt;</span> 18 experimental  classify_nlsc1989</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 19 experimental      classify_sgp6</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 20 experimental  classify_oebs2011</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21 experimental    classify_cu2015</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                            levels</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1                                            rsgs</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2    ordens, subordens, grandes_grupos, subgrupos</span>
@@ -196,6 +200,7 @@ entry. The <code>id</code> is what <code><a href="load_rules.html">load_rules</a
 <span class="r-out co"><span class="r-pr">#&gt;</span> 18           orders, suborders, groups, subgroups</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 19                                  orders, types</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 20               orders, classes, types, subtypes</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21                               groupings, types</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                       aliases default</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1                                         wrb    TRUE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2                                       sibcs    TRUE</span>
@@ -217,6 +222,7 @@ entry. The <code>id</code> is what <code><a href="load_rules.html">load_rules</a
 <span class="r-out co"><span class="r-pr">#&gt;</span> 18           nl_bodem, nl, netherlands, dutch   FALSE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 19  pl_sgp6, sgp, poland, polish, systematyka   FALSE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 20           oebs, at_oebs, oebs2000, austria   FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21   cu_2015, cuba, cuban, clasificacion_cuba   FALSE</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
