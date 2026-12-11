@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.507</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.508</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,6 +52,22 @@
       <small>Source: <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.508" id="soilkey-09508">soilKey 0.9.508<a class="anchor" aria-label="anchor" href="#soilkey-09508"></a></h2>
+<p>A reader for the names and codes of the Slovak soil classification (MKSP 2014 and 2000).</p>
+<div class="section level3">
+<h3 id="labels-of-the-slovak-soil-classification-translate_sk_mksp_label-hugo-0-9-508">Labels of the Slovak soil classification: <code>translate_sk_mksp_label()</code> (Hugo, 2026-12-09)<a class="anchor" aria-label="anchor" href="#labels-of-the-slovak-soil-classification-translate_sk_mksp_label-hugo-0-9-508"></a></h3>
+<ul><li>New reader <code><a href="../reference/translate_sk_mksp_label.html">translate_sk_mksp_label()</a></code> for the names and codes of the Morphogenetic Soil Classification System of Slovakia (MKSP). The edition in force, MKSP 2014 (SPS, 2nd revised edition), is not in hand, so there is no key, no <code>classify_</code> function and no registry entry (item 1). A name gives the class (group, type, subtype, mandatory variety) with the WRB names proposed for it, flags and notes.</li>
+<li>The classes are those of Saksa &amp; Fulajtar (2017, <em>Vedecke prace VUPOP</em> 39, Table 1, pp. 65-71): 14 groups, 24 types, 141 subtypes, 67 mandatory varieties, in <code>inst/extdata/sk_mksp/mksp2014.csv</code> (item 2; README with the sources). Names are matched with or without diacritics and whatever the gender ending of the subtype; a subtype written before the type is read, flagged <code>word_order</code>; Windows-1250 labels read as Latin-1 are recoded (item 10).</li>
+<li>Correspondence (items 3, 4, 7): the WRB 2015 names of the same table, a published but unofficial correspondence (the official one is in the 2014 book), one row per alternative with the condition the prose gives (pp. 57-64), converted to WRB 2022 with the 0.9.501 edition tables and stored (<code>mksp2014_wrb.csv</code>, 330 rows: 306 names, 24 classes printed “-”, 3 candidates from the prose: Calcisols and Regosols for the Fluvizem, Cambisols for the Pararendzina). No default among alternatives; the correspondence comes from the deepest level read that has a proposal. Misprints “Hyperskeltic” and “Dytric” are read as Hyperskeletic and Dystric; Haplic Andosol (Fulvic/Melanic) has no 2022 reading of its qualifier (flagged).</li>
+<li>Codes (item 5): SF 2017 prints none; codes are read with the MKSP 2000 list (pp. 33-37, case-sensitive subtype letters) and flagged <code>code_read_as_2000</code> under the 2014 edition. Umbrizem, Hortizem, Technozem and the 37 new subtypes have no code.</li>
+<li>MKSP 2000 labels (item 6; <code>mksp2000.csv</code>, 147 rows): names and codes of the 2000 edition go to the 2014 class of the same name; the 12 subtypes the 2014 list no longer has (the rubified ones, Kambizem podzolova, three Cernozem subtypes, Antrozem modalna and prekryvna) are read to their type (status <code>subtype_not_in_2014</code>); the 2000 group of anthropic soils gives both 2014 groups (<code>ambiguous</code>). Names checked against an OCR of the MKSP 2000 page images, whose text layer drops s-, z- and t-caron (item 9).</li>
+<li>The group printed “hygromorfnych” in Table 1 is also read as “hydromorfnych” (MKSP 2000, SF 2017 p. 63), flagged (item 8).</li>
+<li>With <code>pedon</code>, the profile is classified in WRB 2022 and set against the candidates; no candidate or no group is “not tested”. Site columns <code>reference_sk_mksp</code> and <code>reference_sk_mksp_edition</code> are read.</li>
+<li>Readings in <code>inst/rules/sk_mksp/readings.yaml</code> (10 items); tests in <code>tests/testthat/test-v09508-sk_mksp.R</code>; build scripts <code>data-raw/sk_mksp_tables.py</code> and <code>data-raw/sk_mksp_wrb2022.R</code>.</li>
+<li>Effect: before, no reader. All 246 classes of 2014 and all 137 type and subtype names and codes of 2000 are read back to their class. On the 7 Slovak ISIS profiles (local names, not shipped), 3 labels are MKSP names and are read (Cernozem, Ciernica, Hnedozemna Cernozem); ISRIC’s WRB group is among the candidates for all 3. The other 4 are names of the older Czechoslovak classification (illimerizovana poda, luzna poda) and are not read.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.507" id="soilkey-09507">soilKey 0.9.507<a class="anchor" aria-label="anchor" href="#soilkey-09507"></a></h2>
 <p>A reader for the codes and names of the genetic soil classification of China (GB/T 17296-2009).</p>

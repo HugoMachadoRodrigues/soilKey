@@ -1,5 +1,66 @@
 # Changelog
 
+## soilKey 0.9.508
+
+A reader for the names and codes of the Slovak soil classification (MKSP
+2014 and 2000).
+
+### Labels of the Slovak soil classification: `translate_sk_mksp_label()` (Hugo, 2026-12-09)
+
+- New reader
+  [`translate_sk_mksp_label()`](https://hugomachadorodrigues.github.io/soilKey/reference/translate_sk_mksp_label.md)
+  for the names and codes of the Morphogenetic Soil Classification
+  System of Slovakia (MKSP). The edition in force, MKSP 2014 (SPS, 2nd
+  revised edition), is not in hand, so there is no key, no `classify_`
+  function and no registry entry (item 1). A name gives the class
+  (group, type, subtype, mandatory variety) with the WRB names proposed
+  for it, flags and notes.
+- The classes are those of Saksa & Fulajtar (2017, *Vedecke prace VUPOP*
+  39, Table 1, pp. 65-71): 14 groups, 24 types, 141 subtypes, 67
+  mandatory varieties, in `inst/extdata/sk_mksp/mksp2014.csv` (item 2;
+  README with the sources). Names are matched with or without diacritics
+  and whatever the gender ending of the subtype; a subtype written
+  before the type is read, flagged `word_order`; Windows-1250 labels
+  read as Latin-1 are recoded (item 10).
+- Correspondence (items 3, 4, 7): the WRB 2015 names of the same table,
+  a published but unofficial correspondence (the official one is in the
+  2014 book), one row per alternative with the condition the prose gives
+  (pp. 57-64), converted to WRB 2022 with the 0.9.501 edition tables and
+  stored (`mksp2014_wrb.csv`, 330 rows: 306 names, 24 classes printed
+  “-”, 3 candidates from the prose: Calcisols and Regosols for the
+  Fluvizem, Cambisols for the Pararendzina). No default among
+  alternatives; the correspondence comes from the deepest level read
+  that has a proposal. Misprints “Hyperskeltic” and “Dytric” are read as
+  Hyperskeletic and Dystric; Haplic Andosol (Fulvic/Melanic) has no 2022
+  reading of its qualifier (flagged).
+- Codes (item 5): SF 2017 prints none; codes are read with the MKSP 2000
+  list (pp. 33-37, case-sensitive subtype letters) and flagged
+  `code_read_as_2000` under the 2014 edition. Umbrizem, Hortizem,
+  Technozem and the 37 new subtypes have no code.
+- MKSP 2000 labels (item 6; `mksp2000.csv`, 147 rows): names and codes
+  of the 2000 edition go to the 2014 class of the same name; the 12
+  subtypes the 2014 list no longer has (the rubified ones, Kambizem
+  podzolova, three Cernozem subtypes, Antrozem modalna and prekryvna)
+  are read to their type (status `subtype_not_in_2014`); the 2000 group
+  of anthropic soils gives both 2014 groups (`ambiguous`). Names checked
+  against an OCR of the MKSP 2000 page images, whose text layer drops
+  s-, z- and t-caron (item 9).
+- The group printed “hygromorfnych” in Table 1 is also read as
+  “hydromorfnych” (MKSP 2000, SF 2017 p. 63), flagged (item 8).
+- With `pedon`, the profile is classified in WRB 2022 and set against
+  the candidates; no candidate or no group is “not tested”. Site columns
+  `reference_sk_mksp` and `reference_sk_mksp_edition` are read.
+- Readings in `inst/rules/sk_mksp/readings.yaml` (10 items); tests in
+  `tests/testthat/test-v09508-sk_mksp.R`; build scripts
+  `data-raw/sk_mksp_tables.py` and `data-raw/sk_mksp_wrb2022.R`.
+- Effect: before, no reader. All 246 classes of 2014 and all 137 type
+  and subtype names and codes of 2000 are read back to their class. On
+  the 7 Slovak ISIS profiles (local names, not shipped), 3 labels are
+  MKSP names and are read (Cernozem, Ciernica, Hnedozemna Cernozem);
+  ISRIC’s WRB group is among the candidates for all 3. The other 4 are
+  names of the older Czechoslovak classification (illimerizovana poda,
+  luzna poda) and are not read.
+
 ## soilKey 0.9.507
 
 A reader for the codes and names of the genetic soil classification of

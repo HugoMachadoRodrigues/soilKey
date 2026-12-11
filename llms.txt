@@ -1295,6 +1295,16 @@ diagnostic horizons and properties of its edition read on the data.
 - [`fao_crosswalk()`](https://hugomachadorodrigues.github.io/soilKey/reference/fao_crosswalk.md)
   : The correspondence between the FAO-Unesco legends of 1974 and 1988
 
+## Slovak soil classification MKSP 2014 (label reader)
+
+Names and codes of the Morphogenetic Soil Classification System of
+Slovakia (2014, and the 2000 edition), read to their class with the WRB
+names proposed by Saksa and Fulajtar (2017), converted to WRB 2022. No
+key: the 2014 criteria are not in hand.
+
+- [`translate_sk_mksp_label()`](https://hugomachadorodrigues.github.io/soilKey/reference/translate_sk_mksp_label.md)
+  : Read a label of the Slovak soil classification (MKSP 2014 and 2000)
+
 ## Interoperability
 
 Conversion to / from the canonical R soil-data ecosystem:
