@@ -124,6 +124,13 @@ pro_fixture_catalog <- function() {
                "Sols brunifi\u00e9s" = "brunified", "Sols podzolis\u00e9s" = "podzolised",
                "Sols \u00e0 sesquioxydes de fer et mangan\u00e8se" = "sesquioxide", "Sols ferrallitiques" = "ferrallitic",
                "Sols hydromorphes" = "hydromorphic", "Sols sodiques" = "sodic"),
+  # the Romanian examples, one per class of the SRTS 2012 key
+  ro_srts2012 = c("Histisoluri" = "histisoluri", "Antrisoluri" = "antrisoluri",
+                  "Vertisoluri" = "vertisoluri", "Protisoluri" = "protisoluri",
+                  "Salsodisoluri" = "salsodisoluri", "Spodisoluri" = "spodisoluri",
+                  "Andisoluri" = "andisoluri", "Hidrisoluri" = "hidrisoluri",
+                  "Cernisoluri" = "cernisoluri", "Umbrisoluri" = "umbrisoluri",
+                  "Luvisoluri" = "luvisoluri", "Cambisoluri" = "cambisoluri"),
   # the Russian examples, one per division, labelled by the division (its
   # English gloss, the name the result gives)
   kidpr2008 = c("Peat soils" = "AA", "Peatozems" = "AB", "Alluvial soils" = "BA",
@@ -319,7 +326,7 @@ pro_load_fixture <- function(fn_name) {
 # The national system of a national example ("make_cssc3_example:brunisolic"
 # -> "cssc3"); NA for any other fixture.
 pro_fixture_system <- function(fn_name) {
-  m <- regmatches(fn_name, regexec("^make_([a-z0-9]+)_example:", fn_name))[[1L]]
+  m <- regmatches(fn_name, regexec("^make_([a-z0-9_]+)_example:", fn_name))[[1L]]
   if (length(m)) m[2L] else NA_character_
 }
 

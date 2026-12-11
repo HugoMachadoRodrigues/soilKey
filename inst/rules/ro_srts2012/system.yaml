@@ -1,0 +1,34 @@
+# Registry entry for this classification system (read by R/systems-registry.R).
+# v0.9.509 (Hugo, 2026-12-09, ro_srts2012): order 22. Poland (18), Austria
+# (19) and the Netherlands (20) are taken by the keys in flight, and Cuba
+# takes the next free order on its branch, so Romania takes 22.
+id: ro_srts2012
+order: 22
+aliases: [srts, srts2012, romania, romanian]
+legacy: false
+default: false
+status: experimental
+namespace: srts
+classifier: classify_ro_srts2012
+result_slot: ro_srts2012
+top_level: classes
+levels: [classes, types]   # the subtype (the set of qualifiers that apply): R/srts-subtypes.R (v0.9.509, items 2 and 23)
+display:
+  en: "Romanian soil taxonomy (SRTS 2012)"
+  pt: "Taxonomia romena de solos (SRTS 2012)"
+  native: "Sistemul Român de Taxonomie a Solurilor (SRTS 2012)"
+  result: "SRTS 2012"
+edition: "Sistemul Român de Taxonomie a Solurilor (SRTS), 2012, pre-editorial version (ICPA, Bucureşti)"
+citation: >
+  Florea N., Munteanu I. (coord.), with Rusu C., Dumitru M., Ianoş Gh.,
+  Răducu D., Rogobete Gh. and Ţărău D. (2012). Sistemul Român de Taxonomie a
+  Solurilor (SRTS). ICPA, Bucureşti; Editura Sitech, Craiova
+  (ISBN 978-606-11-2090-1). Read from the pre-editorial version of 2012.
+citation_short: "Florea N., Munteanu I. (coord.) (2012). Sistemul Român de Taxonomie a Solurilor (SRTS). Sitech, Craiova."
+version: "SRTS 2012 (pre-editorial PDF of 8 Sep 2012); pages are its printed pages"
+implementation_status: "soilKey v0.9.509 -- the 12 classes of Table 6.1 and the 29 types of Tables 6.2.1-6.2.12, in the key's order, with the numeric conditions of Tables 5.1 and 5.2 added where the key omits them; the subtype as the set of qualifiers of the type's list that apply (Table 5.3), with their depth prefixes; species, family, variant and the quantitative varieties (indicators 14-19) are not given"
+source: |
+  SRTS 2012: horizon notation pp. 19-24 and Table 3.1 (pp. 43-46);
+  diagnostics pp. 25-42; classes Table 5.1 (pp. 54-58); types and their
+  qualifiers Table 5.2 (pp. 59-68); qualifiers Table 5.3 (pp. 69-75);
+  keys Tables 6.1 and 6.2.1-6.2.12 (pp. 77-88); open questions ch. 10.

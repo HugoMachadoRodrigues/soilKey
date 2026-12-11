@@ -207,6 +207,16 @@ reference:
       - classify_kidpr2008
       - make_kidpr2008_example
 
+  - title: "Romanian soil taxonomy, SRTS 2012 (experimental)"
+    desc: >
+      The 12 classes and 29 types of the Romanian soil taxonomy (SRTS 2012,
+      ICPA), named in Romanian as printed, with the subtype given as the set
+      of qualifiers of the type's list that apply. Reads the Romanian
+      horizon notation when it is declared or shown by its own symbols.
+    contents:
+      - classify_ro_srts2012
+      - make_ro_srts2012_example
+
   - title: "French Referentiel pedologique 2008 (experimental)"
     desc: >
       The references of the Referentiel pedologique 2008 (AFES), named in French
