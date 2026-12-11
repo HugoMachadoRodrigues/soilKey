@@ -23,14 +23,14 @@ Twitter](https://img.shields.io/badge/X-%40Hugo__MRodrigues-000000.svg?style=fla
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--8070--8126-A6CE39.svg?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0000-0002-8070-8126)
 [![ResearchGate](https://img.shields.io/badge/ResearchGate-Hugo--Rodrigues--12-00CCBB.svg?style=flat-square&logo=researchgate&logoColor=white)](https://www.researchgate.net/profile/Hugo-Rodrigues-12)
 
-> **Automated soil profile classification under nineteen systems: the
+> **Automated soil profile classification under twenty systems: the
 > World Reference Base (WRB 2022) and the FAO-Unesco legends of 1974 and
 > 1988, and the national systems of the United States, Brazil, Canada,
 > Australia, New Zealand, France (two), Germany, Russia, Hungary, Japan
-> (two), South Africa, China, Poland and Austria.** Each key is read
-> from its published text and runs in pure R from versioned YAML rules.
-> A language model may help extract data from field reports and photos,
-> but it never applies the key.
+> (two), South Africa, China, Poland, Austria and the Netherlands.**
+> Each key is read from its published text and runs in pure R from
+> versioned YAML rules. A language model may help extract data from
+> field reports and photos, but it never applies the key.
 
 **▶ Try it live — no install: [soilkeypro.com](https://soilkeypro.com)**
  ·  on CRAN (`install.packages("soilKey")`)  ·  development on GitHub.

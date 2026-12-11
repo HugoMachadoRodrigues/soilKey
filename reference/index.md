@@ -260,6 +260,21 @@ as printed. Reads the Austrian horizon notation where it is declared.
 - [`make_oebs2011_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_oebs2011_example.md)
   : Example profiles of the Austrian soil classification (OeBS 2011)
 
+## Dutch soil classification, De Bakker and Schelling 1989 (experimental)
+
+The orders, suborders, groups and subgroups of the Dutch soil
+classification (Systeem van bodemclassificatie voor Nederland, 2nd
+edition, 1989), named in Dutch as printed, and its correspondence with
+other systems.
+
+- [`classify_nlsc1989()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_nlsc1989.md)
+  : Classify a pedon in the Dutch soil classification (De Bakker and
+  Schelling 1989)
+- [`make_nlsc1989_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_nlsc1989_example.md)
+  : Example pedons for the Dutch orders
+- [`nlsc1989_correspondence()`](https://hugomachadorodrigues.github.io/soilKey/reference/nlsc1989_correspondence.md)
+  : Correspondence of the Dutch subgroups with other codes
+
 ## Chinese Soil Taxonomy 2001 (experimental)
 
 The 14 orders and 39 suborders of the Chinese Soil Taxonomy (Cooperative
@@ -1838,4 +1853,4 @@ pública curada.
 - [`soilKey`](https://hugomachadorodrigues.github.io/soilKey/reference/soilKey-package.md)
   [`soilKey-package`](https://hugomachadorodrigues.github.io/soilKey/reference/soilKey-package.md)
   : soilKey: Soil Profile Classification under WRB 2022, USDA, SiBCS and
-  16 Other Systems
+  17 Other Systems

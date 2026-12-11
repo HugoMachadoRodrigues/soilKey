@@ -52,8 +52,9 @@ soilkey_systems()
 #> 15   cst2001
 #> 16   fao1988
 #> 17   fao1974
-#> 18      sgp6
-#> 19  oebs2011
+#> 18  nlsc1989
+#> 19      sgp6
+#> 20  oebs2011
 #>                                                                       name
 #> 1                                                                 WRB 2022
 #> 2                                                       SiBCS, 5th edition
@@ -72,8 +73,9 @@ soilkey_systems()
 #> 15                           Chinese Soil Taxonomy (2001, English edition)
 #> 16                                        FAO-Unesco Revised Legend (1988)
 #> 17                                                FAO-Unesco Legend (1974)
-#> 18     Polish soil classification (Systematyka gleb Polski, 6th ed., 2019)
-#> 19                  Austrian soil classification (OeBS 2000, revised 2011)
+#> 18                Dutch soil classification (De Bakker and Schelling 1989)
+#> 19     Polish soil classification (Systematyka gleb Polski, 6th ed., 2019)
+#> 20                  Austrian soil classification (OeBS 2000, revised 2011)
 #>                                                                                                             edition
 #> 1                                                                                                4th edition (2022)
 #> 2                                                                                                5th edition (2018)
@@ -92,8 +94,9 @@ soilkey_systems()
 #> 15                                                       Chinese Soil Taxonomy, English edition, Science Press 2001
 #> 16                World Soil Resources Report 60, FAO 1988; corrected reprint 1990; ISRIC Technical Paper 20 (1997)
 #> 17                                              Soil Map of the World 1:5 000 000, Vol. I Legend, Unesco Paris 1974
-#> 18                                    Systematyka gleb Polski, 6th edition (Polskie Towarzystwo Gleboznawcze, 2019)
-#> 19 Österreichische Bodensystematik 2000, revidierte Fassung von 2011 (Mitt. Österr. Bodenkundl. Ges. 79, Wien 2011)
+#> 18                                      2nd edition (1989), with the key as used in WOt-technical report 273 (2024)
+#> 19                                    Systematyka gleb Polski, 6th edition (Polskie Towarzystwo Gleboznawcze, 2019)
+#> 20 Österreichische Bodensystematik 2000, revidierte Fassung von 2011 (Mitt. Österr. Bodenkundl. Ges. 79, Wien 2011)
 #>          status         classifier
 #> 1        stable   classify_wrb2022
 #> 2        stable     classify_sibcs
@@ -112,8 +115,9 @@ soilkey_systems()
 #> 15 experimental   classify_cst2001
 #> 16 experimental   classify_fao1988
 #> 17 experimental   classify_fao1974
-#> 18 experimental      classify_sgp6
-#> 19 experimental  classify_oebs2011
+#> 18 experimental  classify_nlsc1989
+#> 19 experimental      classify_sgp6
+#> 20 experimental  classify_oebs2011
 #>                                            levels
 #> 1                                            rsgs
 #> 2    ordens, subordens, grandes_grupos, subgrupos
@@ -132,8 +136,9 @@ soilkey_systems()
 #> 15           orders, suborders, groups, subgroups
 #> 16                            major_groups, units
 #> 17                            major_groups, units
-#> 18                                  orders, types
-#> 19               orders, classes, types, subtypes
+#> 18           orders, suborders, groups, subgroups
+#> 19                                  orders, types
+#> 20               orders, classes, types, subtypes
 #>                                       aliases default
 #> 1                                         wrb    TRUE
 #> 2                                       sibcs    TRUE
@@ -152,6 +157,7 @@ soilkey_systems()
 #> 15                        cst, china, chinese   FALSE
 #> 16                 fao, fao88, revised_legend   FALSE
 #> 17                     fao74, fao_unesco_1974   FALSE
-#> 18  pl_sgp6, sgp, poland, polish, systematyka   FALSE
-#> 19           oebs, at_oebs, oebs2000, austria   FALSE
+#> 18           nl_bodem, nl, netherlands, dutch   FALSE
+#> 19  pl_sgp6, sgp, poland, polish, systematyka   FALSE
+#> 20           oebs, at_oebs, oebs2000, austria   FALSE
 ```

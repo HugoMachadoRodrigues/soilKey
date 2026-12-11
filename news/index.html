@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.503</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.504</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,6 +52,22 @@
       <small>Source: <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.504" id="soilkey-09504">soilKey 0.9.504<a class="anchor" aria-label="anchor" href="#soilkey-09504"></a></h2>
+<p>The Dutch soil classification (De Bakker and Schelling, 1989) as the twentieth system.</p>
+<div class="section level3">
+<h3 id="the-dutch-soil-classification-classify_nlsc1989-hugo-0-9-504">The Dutch soil classification: <code>classify_nlsc1989()</code> (Hugo, 2026-12-09)<a class="anchor" aria-label="anchor" href="#the-dutch-soil-classification-classify_nlsc1989-hugo-0-9-504"></a></h3>
+<ul><li>New system <code>nlsc1989</code> (aliases <code>nl_bodem</code>, <code>nl</code>, <code>netherlands</code>, <code>dutch</code>): De Bakker and Schelling (1989), <em>Systeem van bodemclassificatie voor Nederland</em>, 2nd ed., keyed on chapter 6 (steps 1-63), with each change of the 2024 field handbook (WOt-technical report 273, table 2.11) taken or refused as the decision sheet records (<code>inst/rules/nlsc1989/readings.yaml</code>, items 1-28). Five orders, 13 suborders, 23 groups and 59 subgroups: the 58 of 1989 and the beekvaaggronden of 2024 (5.2.1.2, point code 5h; item 4). The krijteerdgronden of 2024 are not keyed (item 3); step 34 (moerpodzolgronden met een zanddek, 2l), missing in 2024, is kept (item 5).</li>
+<li>
+<code><a href="../reference/classify_nlsc1989.html">classify_nlsc1989()</a></code> returns the Dutch plural names, an English gloss (<code>levels$name_en</code>) and the point code of the subgroup (<code>levels$point_code</code>, e.g. <code>5p</code>). The last class of each list is the negation of those before, so an undecided criterion stops the name (item 27). <code><a href="../reference/make_nlsc1989_example.html">make_nlsc1989_example()</a></code> gives one profile per order and ten subgroup examples (15 in the app’s list); <code><a href="../reference/nlsc1989_correspondence.html">nlsc1989_correspondence()</a></code> gives the documented correspondence of the subgroups with the main units of the 1:50 000 map legend (2024 sec. 4.3.1) and the WRB groups of table 2.12, never used to classify (item 24).</li>
+<li>Horizon letters as evidence (item 18, a documented exception to the general rule, for this system only): when colour is not recorded, a Bh or Bs below 20 cm stands for a distinct podzol B, a g for rust, an Eg for a grey E and a Bw for a vorstvaaggrond; likewise the ripening of a C from its i (item 15), the humus form of the podzol B from its h (item 19) and the iron coatings from y and e (item 17). A measured value beats the letter; any decision that rests on a letter caps the evidence grade at C and the result names the reading in its warnings. A and B horizons are read as ripe (the i marks unripe C horizons only): noted, no grade cap.</li>
+<li>The point code is the subgroup part only; the deposit prefix (M, R …, as in R5p) is deferred.</li>
+<li>Organic-matter classes as straight lines in the triangle of 2024 fig. 2.1 (item 14; the moerig line reproduces the formula of p. 15); organic matter from <code>loi_pct</code>, else <code>oc_pct</code> x 1.724; a recorded class prevails.</li>
+<li>Six new horizon attributes (section “Dutch system”): <code>organic_matter_class_nl</code>, <code>texture_class_nl</code>, <code>ripening_class_nl</code>, <code>iron_coatings_nl</code>, <code>podzol_b_humus_nl</code>, <code>disturbed_layer</code>.</li>
+<li>Registered in the systems registry (order 18), the app’s example list and the translations (en, pt).</li>
+<li>Effect: a new, experimental system; no other system changes. Result on the 51 example profiles of the 1989 book, encoded from their printed descriptions: 25 of 51 key to the book’s subgroup; the others stop at a higher level where the description leaves a criterion undecided, and none keys to a wrong order. With the omitted data supplied (lutum or ripening of a layer, iron coatings, Mn concretions, CaCO3 of the rock, the content of a transitional layer), 49 of 51. Known differences: the gooreerdgrond, whose Ap of 10YR 3/2 meets the brown colours of table 2.6, keys as a bruine beekeerdgrond (4h; the key’s result is kept), and the vlakvaaggrond is a beekvaaggrond under item 4. No labelled Dutch data are available locally, so there is no benchmark yet.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.503" id="soilkey-09503">soilKey 0.9.503<a class="anchor" aria-label="anchor" href="#soilkey-09503"></a></h2>
 <p>The Austrian soil classification (Oesterreichische Bodensystematik 2000, revision of 2011) as the nineteenth system.</p>
