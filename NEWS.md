@@ -1,3 +1,219 @@
+# soilKey 0.9.505
+
+The Australian Soil Classification: the last decisions of 2026-12-09
+(items 15, 16 and 18, and the Eutrophic Kurosols).
+
+## ASC: decisions of 2026-12-09, group 3 (items 15, 16, 18; Kurosols Eutrophic)
+
+* **ESP of very low charge is undecided (item 18).** Where the CEC (the
+  effective CEC where that is the denominator) is 3 cmol(+)/kg or less
+  and/or exchangeable Na is 0.3 or less, the glossary (ESP, p. 129) advises
+  against computing an ESP, as it would be "quite misleading" as an
+  indicator of sodicity, and gives no verdict. Such a horizon now has no ESP
+  and its sodicity is undecided. Either limit alone is enough, as the printed
+  text writes "and/or" (Hugo, 2026-12-09, following the printed text). Up to
+  0.9.499 a horizon was set apart only when both limits held, and it was
+  then read as not sodic; a horizon with Na 0.3 or less and a larger CEC had
+  its ESP computed. This reaches the Sodosol order gate, Natric and
+  Magnesic-Natric, the ESP great groups of the Sodosols, the Sodic
+  subgroups, the Hydrosols' Sodosolic great group, the hypersodic solum and
+  Episodic subgroups of the Vertosols (a low-charge horizon there may hold
+  any ESP, no longer ESP 0). An undecided sodic test in a profile with such
+  a horizon carries a note in the result and the trace. The denominator is
+  unchanged and is the glossary's: the effective CEC (method 15J1) where the
+  pHw is 5.5 or less ("around 5.5 or less"). Four examples of
+  `make_asc3_example()` (dermosols, kandosols, ferrosols, calcarosols) keep
+  their names but go from grade A to C: their B horizons have Na 0.3 or less,
+  so their sodic subgroups are undecided.
+* **No base-status class over the major part of the B2t or B2: the name
+  stops (item 16).** The thickness-weighted mean of 0.9.499 (item 14) is
+  withdrawn: when the base status of the window spreads over the classes and
+  none covers its major part (glossary "Major part", p. 135), Dystrophic,
+  Mesotrophic and Eutrophic all fail, the name stops at the suborder (the
+  great group for the Sodosol and Hydrosol subgroups), and the engine records
+  the stop (item 8). The text gives no class for it, and a level with no
+  suitable class "is not applied", code ZZ ("Operation and nomenclature",
+  step 5 and the codes, pp. 8-9; Appendix 1, p. 155). The glossary's
+  "Weighted average" is a term of its own, used only where the text prints
+  it. Item 14 of 0.9.499 is withdrawn by this decision (Hugo, 2026-12-09:
+  item 16 prevails over item 14).
+* **ESP great groups of the Sodosols read the same way (item 16, audit B5
+  reviewed).** Subnatric, Mesonatric and Hypernatric (and their Mottled
+  forms) hold only over the major part of the upper 0.2 m of the B2t (p.
+  101). An upper B2t whose ESP spreads over the classes with none over its
+  major part fits none and the name stops at the suborder (ZZ, recorded);
+  one left open by a horizon of unknown ESP, or of very low charge, is
+  undecided. The thickness-weighted ESP of 0.9.495 (audit B5, 2026-12-08) is
+  withdrawn by the same decision (item 16 prevails).
+* **Kurosols, Eutrophic: no calcareous clause.** The Kurosol page writes
+  "the major part of the B2t horizon is eutrophic" with no clause on
+  calcareous B and BC horizons (p. 75), unlike the other orders. The
+  Kurosols' Eutrophic now follows the text (`base_status_asc(...,
+  calcareous_clause = FALSE)` in `great-groups/kurosols.yaml`); up to
+  0.9.499 a calcareous or unrecorded B or BC could rule it out or leave it
+  undecided.
+* **Base-status window (item 15): no change.** The window stays the whole
+  B2t (Kurosols p. 75, Chromosols p. 37, Sodosol subgroups p. 102) or B2
+  (Dermosols p. 43, Ferrosols p. 49, Hydrosols p. 64, Kandosols p. 69);
+  Appendix 4 (p. 169) puts the cations in the major part of the B2 and the
+  ESP in its upper 0.2 m. `inst/rules/asc3/readings.yaml` now says so as a
+  reading, not an open question.
+* Readings updated in `inst/rules/asc3/readings.yaml` ("Sodic and ESP",
+  "Great groups of the B2t and B2", "Sodosol great groups"). Tests in
+  `tests/testthat/test-v09505-asc.R`; the old tests of item 14, audit B5 and
+  the low-charge order are updated with a comment naming the item.
+* **Effect (release/0.9.499 -> 0.9.505; NatSoil 9,703 and SALI 5,716
+  pedons).** Names: NatSoil 36 change, SALI 18. Orders: NatSoil 11 and SALI 4
+  go from Sodosol to Chromosol (the Sodosols now undecided before them, so
+  grade C); of these, the surveyors had Sodosol in 4 NatSoil and 3 SALI and
+  Chromosol in 1 NatSoil, so order agreement goes NatSoil 4,294 -> 4,291 and
+  SALI 2,168 -> 2,165. The rest are great groups and subgroups: the Kurosols
+  that gain Eutrophic (NatSoil 4, SALI 2), the great groups item 14 gave
+  that are withdrawn (NatSoil 5, SALI 1, the latter a Mesotrophic Red
+  Ferrosol that agreed with the surveyor), the ESP great groups that stop or
+  move. Grades: NatSoil 123 A -> C and 1 C -> A; SALI 30 A -> C and 2 C -> A.
+  Results with a new undecided class: NatSoil 540 (first at the order 194,
+  great group 44, subgroup 302), SALI 272 (66, 33, 173). Recorded
+  great-group stops: NatSoil 61 -> 62, SALI 67 -> 69. Book tables, compared
+  / agreement / decided / decided agreement: NatSoil order 9,700 / 44.3 % /
+  1,329 / 74.4 % -> 9,700 / 44.2 % / 1,173 / 74.6 %; suborder 3,730 / 76.4
+  / 710 / 95.6 -> 3,727 / 76.3 / 597 / 95.6; great group 2,713 / 33.2 / 419
+  / 77.3 -> 2,710 / 33.1 / 383 / 76.5; subgroup 875 / 33.1 / 20 / 25.0 ->
+  872 / 33.1 / 20 / 25.0. SALI order 5,716 / 37.9 / 1,095 / 83.9 -> 5,716 /
+  37.9 / 1,046 / 84.5; suborder 2,072 / 83.1 / 633 / 91.8 -> 2,069 / 83.0 /
+  598 / 91.5; great group 1,267 / 40.3 / 355 / 73.0 -> 1,265 / 40.4 / 330 /
+  73.9; subgroup 482 / 41.1 / 2 / 100 unchanged. Order agreement counting
+  the Arenosols: NatSoil 46.1 % unchanged, SALI 39.7 -> 39.6 %. All
+  assertions of the book's ASC chapter hold on these results.
+
+# soilKey 0.9.504
+
+The Dutch soil classification (De Bakker and Schelling, 1989) as the
+twentieth system.
+
+## The Dutch soil classification: `classify_nlsc1989()` (Hugo, 2026-12-09)
+
+* New system `nlsc1989` (aliases `nl_bodem`, `nl`, `netherlands`, `dutch`):
+  De Bakker and Schelling (1989), *Systeem van bodemclassificatie voor
+  Nederland*, 2nd ed., keyed on chapter 6 (steps 1-63), with each change of
+  the 2024 field handbook (WOt-technical report 273, table 2.11) taken or
+  refused as the decision sheet records (`inst/rules/nlsc1989/readings.yaml`,
+  items 1-28). Five orders, 13 suborders, 23 groups and 59 subgroups: the 58
+  of 1989 and the beekvaaggronden of 2024 (5.2.1.2, point code 5h; item 4).
+  The krijteerdgronden of 2024 are not keyed (item 3); step 34
+  (moerpodzolgronden met een zanddek, 2l), missing in 2024, is kept (item 5).
+* `classify_nlsc1989()` returns the Dutch plural names, an English gloss
+  (`levels$name_en`) and the point code of the subgroup
+  (`levels$point_code`, e.g. `5p`). The last class of each list is the
+  negation of those before, so an undecided criterion stops the name (item
+  27). `make_nlsc1989_example()` gives one profile per order and ten subgroup examples (15 in the
+  app's list); `nlsc1989_correspondence()` gives the documented correspondence of the
+  subgroups with the main units of the 1:50 000 map legend (2024 sec. 4.3.1)
+  and the WRB groups of table 2.12, never used to classify (item 24).
+* Horizon letters as evidence (item 18, a documented exception to the
+  general rule, for this system only): when colour is not recorded, a Bh or
+  Bs below 20 cm stands for a distinct podzol B, a g for rust, an Eg for a
+  grey E and a Bw for a vorstvaaggrond; likewise the ripening of a C from
+  its i (item 15), the humus form of the podzol B from its h (item 19) and
+  the iron coatings from y and e (item 17). A measured value beats the
+  letter; any decision that rests on a letter caps the evidence grade at C
+  and the result names the reading in its warnings. A and B horizons are
+  read as ripe (the i marks unripe C horizons only): noted, no grade cap.
+* The point code is the subgroup part only; the deposit prefix (M, R ..., as
+  in R5p) is deferred.
+* Organic-matter classes as straight lines in the triangle of 2024 fig. 2.1
+  (item 14; the moerig line reproduces the formula of p. 15); organic matter
+  from `loi_pct`, else `oc_pct` x 1.724; a recorded class prevails.
+* Six new horizon attributes (section "Dutch system"):
+  `organic_matter_class_nl`, `texture_class_nl`, `ripening_class_nl`,
+  `iron_coatings_nl`, `podzol_b_humus_nl`, `disturbed_layer`.
+* Registered in the systems registry (order 18), the app's example list and
+  the translations (en, pt).
+* Effect: a new, experimental system; no other system changes. Result on
+  the 51 example profiles of the 1989 book, encoded from their printed
+  descriptions: 25 of 51 key to the book's subgroup; the others stop at a
+  higher level where the description leaves a criterion undecided, and none
+  keys to a wrong order. With the omitted data supplied (lutum or ripening
+  of a layer, iron coatings, Mn concretions, CaCO3 of the rock, the content
+  of a transitional layer), 49 of 51. Known differences: the gooreerdgrond,
+  whose Ap of 10YR 3/2 meets the brown colours of table 2.6, keys as a
+  bruine beekeerdgrond (4h; the key's result is kept), and the
+  vlakvaaggrond is a beekvaaggrond under item 4. No labelled Dutch data are
+  available locally, so there is no benchmark yet.
+
+# soilKey 0.9.503
+
+The Austrian soil classification (Oesterreichische Bodensystematik 2000,
+revision of 2011) as the nineteenth system.
+
+## The Austrian soil classification: `classify_oebs2011()` (Hugo, 2026-12-09)
+
+* New system `oebs2011` (aliases `oebs`, `at_oebs`, `oebs2000`, `austria`):
+  the Oesterreichische Bodensystematik 2000 in its revision of 2011 (Nestroy
+  et al., Mitt. Oesterr. Bodenkundl. Ges. 79), keyed in the couplet order of
+  the only Austrian key, that of 2002 (Wagner et al., Heft 67, couplets
+  1-61), each couplet rewired to the classes, types and thresholds of 2011
+  (decision sheet item 1; the 35 differences between the two books and the
+  24 decisions in `inst/rules/oebs2011/readings.yaml`). The 61 couplets are
+  written as one first-match list of 71 exits, each carrying the couplets
+  of its path (`key.yaml`); the numbers are in `thresholds.yaml`, each with
+  its page.
+* Two orders, 13 classes, 46 types and 73 subtypes. The subtype is given
+  where its criterion is measured or recorded (carbonate in the upper 100
+  cm, humus form from the forest floor described, Rumpf-, Brauner,
+  Relikt-, podzolic, frost forms, Halden- and Planieboden, anmoorig and
+  Torf-); the varieties are open lists and are not keyed. The qualifiers
+  the key itself sends profiles to (vergleyt, pseudovergleyt, anmoorig) are
+  in `qualifiers$oebs_qualifiers`; the horizon read for each layer, with its
+  depth from the mineral top, in `qualifiers$oebs_horizons`.
+* The OeBS horizon notation (L F H M T A B C E G P S Y with their suffixes,
+  `inst/rules/oebs2011/horizons.yaml`) is read only where
+  `site$designation_system` declares it (oebs, OeBS 2011, AT, Austria,
+  Oesterreichische Bodensystematik, Bodensystematik 2000 or 2011; item 14).
+  Other profiles, and declared rows the reader cannot read, are read through
+  the KA5 horizon recogniser mapped to the OeBS horizons; its numbers stand
+  in where the OeBS prints none (P and S, B), and the evidence grade is then
+  C at most (item 12).
+* Missing data follow Hugo's rules: Hochmoor or Niedermoor without the
+  water supply or the kind of peat, Dy, Gyttja or Sapropel without the
+  sediment named, Typischer or Reliktpseudogley without the water regime
+  are left undecided between their candidates, with the class when they
+  share it (items 15, 18). A measured value beats the letter: OM decides an
+  Ai, rust and reduction colours decide Go, Gr and Go,r (items 5, 11).
+* Readings settled on 2026-12-09 (follow-ups): gypsum is read as a field
+  observation in the purity of the rock: with no sign of gypsum recorded
+  (no visible gypsum, no gypsum suffix such as the OeBS cs or a y after a
+  master, no evaporite in the lithology), CaSO4 not measured counts as
+  absent and the result says so; a sign of gypsum without a measurement
+  leaves pure carbonate (or sulphate) rock undecided; a measured CaSO4
+  always decides. A loose C counts as the substrate; a layer is technogenic at 50 % artefacts, soilKey's line and
+  not the text's, and a Deponieboden resting on it is graded C at most; the
+  cap of the KA5 route applies only to exits that test horizons, so Dy,
+  Gyttja and Sapropel keep their grade.
+* `make_oebs2011_example()` gives one profile per type in the OeBS notation.
+* New site attribute `water_regime_oebs` (section "Austrian system (OeBS)"):
+  the step of the OeBS water-regime scale, which separates the
+  Reliktpseudogley from the Typischer Pseudogley (item 18).
+* The KA5 no longer takes a declared "Bodensystematik 2000" (or 2011) as its
+  own notation: it is the Austrian one.
+* The Pro app lists the 46 Austrian examples.
+
+## KA6 symbols in the KA5 reader (Hugo, 2026-12-09, KA6 sheet item 19 b)
+
+* The KA6 `Dh` (compost or garden material) is read as the KA5 `Ex`, one to
+  one. In a profile declared KA6, a bare `E` or `M` (no prefix, no suffix)
+  is left unread with a note, since the KA6 E is eluvial and its M is
+  floodplain material, not the Esch and colluvium of the KA5. `Au` stays
+  unread until the KA6 book is read.
+
+* Effect: a new system, so no existing classification changes, except two
+  narrow cases in the KA5: a profile declared "Bodensystematik 2000" (or
+  2011) is no longer read as KA5 (its designations now read through the
+  KA5 data route, as for any other declared notation); and in a profile
+  declared KA6, a bare E or M no longer opens the Esch (Plaggenesch) or the
+  Kolluvisol, while Dh now does what Ex did. No loader of soilKey writes
+  either declaration, so the benchmarks do not move.
+
 # soilKey 0.9.502
 
 The Polish soil classification (Systematyka gleb Polski, 6th edition,
