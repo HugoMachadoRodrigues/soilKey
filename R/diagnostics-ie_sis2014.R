@@ -106,6 +106,7 @@
   x$bot <- as.numeric(g("bottom_cm")) - x$surf
   x$thick <- x$bot - x$top
   x$des_any <- any(d$known)
+  x$raw_des <- as.character(g("designation"))
   x$M <- function(m) d$known & d$master == m
   x$rock <- d$known & (d$master == "R" | (d$master == "C" & !d$trans & .ie_has(d$suffix, "r")))
 
@@ -477,7 +478,14 @@
   cand <- which(x$top < 120 & x$top > 0 & !(x$peat %in% TRUE) & !x$rock &
                 ((d$known & d$master == "B") | !d$known | ironpan_row))
   f$fe_al <- if (length(cand)) do.call(.ie_or, lapply(cand, feal_row))
-    else if (x$des_any) .ie_tv(FALSE, caps = cap_des)
+    # v0.9.512 (Hugo, 2026-12-11, item 10): no B horizon in a designated
+    # profile leaves nothing to measure; the absence of a B is not a
+    # stand-in for pyrophosphate, so the grade cap of item 12 applies only
+    # where there are B layers (a transitional AB or A/B counts as one)
+    else if (x$des_any) {
+      b_like <- any(!is.na(x$raw_des) & grepl("B", x$raw_des, fixed = TRUE) & x$top < 120 & !x$rock)
+      if (b_like) .ie_tv(FALSE, caps = cap_des) else .ie_tv(FALSE)
+    }
     else .ie_tv(NA, c("designation", "fe_pyro_pct", "al_pyro_pct"))
 
   # v0.9.510 (Hugo, 2026-12-09, ie_sis2014 item 13): 7. albic E (pp. 22, 40): an E with moist value above 4
@@ -562,8 +570,14 @@
   sc <- .ie_gley_candidates(x)
   sc <- sc[x$top[sc] < 80]
   srows <- lapply(sc, function(i) {
+    # v0.9.512 (Hugo, 2026-12-11, item 9): a horizon thinner than 15 cm
+    # within 80 cm (p. 30) is not stagnic whatever its pattern; the
+    # thickness alone decides, also when the pattern is undecided
+    # (a row with no lower depth keeps the reading of 0.9.510)
+    th <- x$ov(0, 80)[i]
+    if (!is.na(x$bot[i]) && th < 15) return(.ie_tv(FALSE))
     r <- stag_row(i)
-    if (isTRUE(r$value) && x$ov(0, 80)[i] < 15) r <- .ie_tv(FALSE)
+    if (isTRUE(r$value) && th < 15) r <- .ie_tv(FALSE)
     r
   })
   f$stagnic <- .ie_any(srows)
