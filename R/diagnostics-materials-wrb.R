@@ -519,6 +519,22 @@ technic_features <- function(pedon,
       paste(sprintf("%s in layer(s) %s", names(read_absent),
                     vapply(read_absent, paste, "", collapse = ",")),
             collapse = "; "), ".")
+  # v0.9.512 (Hugo, 2026-12-11, item 13): criterion 1.b decided from the
+  # designations where clay is not recorded; the reading is named in the
+  # notes and in evidence$designation_reading, and classify_wrb2022() caps
+  # the grade of a Technosol that rests on it at C.
+  desg_read <- if (isTRUE(passed) && !item2) b_eval$designation_reading else NULL
+  if (length(desg_read)) {
+    dn <- paste0(
+      "Criterion 1.b read from the designations (clay not recorded; Hugo, ",
+      "2026-12-11, item 13): no B master horizon, so not part of ",
+      paste(sprintf("a%s %s horizon in layer(s) %s",
+                    ifelse(grepl("^[aeiou]", names(desg_read)), "n", ""),
+                    names(desg_read),
+                    vapply(desg_read, paste, "", collapse = ",")),
+            collapse = "; "), ".")
+    notes <- if (is.na(notes)) dn else paste(notes, dn)
+  }
 
   DiagnosticResult$new(
     name      = "technic_features",
@@ -532,7 +548,8 @@ technic_features <- function(pedon,
       limiting_layers = lim, natural_limiting_layers_10cm = natural_lim,
       geomembrane = geomembrane, hardmaterial = hardmaterial,
       hardmaterial_by_designation = thm_desg,
-      read_as_absent = read_absent),
+      read_as_absent = read_absent,
+      designation_reading = desg_read %||% list()),
     missing   = missing,
     reference = ref,
     notes     = notes
@@ -620,9 +637,13 @@ technic_features <- function(pedon,
   with_art <- which(art > 0 & !.wrb_buried_layers(h))
   if (!length(with_art))
     return(list(passed = TRUE, present = character(0), undecided = character(0),
-                missing = character(0), layers_with_artefacts = integer(0)))
+                missing = character(0), layers_with_artefacts = integer(0),
+                designation_reading = list()))
   shallow <- which(!is.na(top) & top <= max_top)
   present <- character(0); undecided <- character(0); missing <- character(0)
+  no_b <- .wrb_no_b_master_read(h, site = pedon$site)
+  clay <- suppressWarnings(as.numeric(h$clay_pct %||% rep(NA_real_, nrow(h))))
+  read_desg <- list()
   for (nm in names(.WRB_TECHNOSOL_EXCLUDED)) {
     fn <- get(.WRB_TECHNOSOL_EXCLUDED[[nm]], envir = asNamespace("soilKey"))
     d <- tryCatch(fn(pedon), error = function(e) NULL)
@@ -637,16 +658,70 @@ technic_features <- function(pedon,
       if (hit) present <- c(present, nm)
     } else if (is.na(d$passed)) {
       cand <- if (length(d$layers)) d$layers else shallow
-      if (any(cand %in% intersect(with_art, shallow))) {
+      hits <- intersect(cand, intersect(with_art, shallow))
+      # v0.9.512 (Hugo, 2026-12-11, item 13): clay not recorded, the
+      # designations decide. A layer whose designation names no B master
+      # horizon is not part of an argic, natric, nitic or ferralic horizon
+      # (.wrb_no_b_master_read()), so it no longer leaves 1.b undecided.
+      if (length(hits) && nm %in% names(.WRB_TECHNOSOL_B_ONLY)) {
+        by_desg <- hits[no_b[hits] %in% TRUE & is.na(clay[hits])]
+        if (length(by_desg)) {
+          read_desg[[nm]] <- by_desg
+          hits <- setdiff(hits, by_desg)
+        }
+      }
+      if (length(hits)) {
         undecided <- c(undecided, nm)
         missing <- c(missing, d$missing)
       }
     }
   }
   passed <- if (length(present)) FALSE else if (length(undecided)) NA else TRUE
+  # the reading counts only where it decided 1.b (TRUE, not undecided)
+  if (!isTRUE(passed)) read_desg <- list()
   list(passed = passed, present = present, undecided = undecided,
        missing = if (is.na(passed)) unique(missing) else character(0),
-       layers_with_artefacts = with_art)
+       layers_with_artefacts = with_art,
+       designation_reading = read_desg)
+}
+
+# v0.9.512 (Hugo, 2026-12-11, item 13): the horizons of criterion 1.b that
+# only a B horizon can hold. WRB 2022 Annex 3, Table 10.1 (p. 225) gives the B
+# master symbol to a mineral horizon formed below an A or E horizon by the
+# formation of clay minerals and/or oxides or by the illuviation of clay,
+# Fe, Al and organic matter, and the C symbol to a layer with no soil
+# formation or one that does not meet the criteria of the A, E and B
+# horizons. The argic (Ch 3.1.3, p. 35), natric (3.1.21, p. 53) and nitic
+# (3.1.22, p. 55) horizons are subsurface horizons of illuvial or
+# clay-rich material, and the ferralic horizon (3.1.10, p. 44) a subsurface
+# horizon of long and intense weathering: none is part of an A, E or C
+# layer. An A horizon was already not part of the argic, natric and nitic
+# horizons (.wrb_not_subsurface(), Hugo 2026-10-29).
+.WRB_TECHNOSOL_B_ONLY <- c(argic = "argic", natric = "natric_horizon",
+                           nitic = "nitic_horizon", ferralic = "ferralic")
+
+# v0.9.512 (Hugo, 2026-12-11, item 13): per layer, TRUE when the designation
+# names no B master horizon (Au, C1, 2C, E, R: no B among the capital letters
+# once the material number is dropped; AB, BC, E/Bt and B/C name one), FALSE
+# when it names one, NA with no designation. Read only in the notations whose
+# master letters are those of the FAO Guidelines and WRB Annex 3: a profile
+# that declares none, or a notation of today or of before 1988 that soilKey
+# reads with those letters (.desg_declared_notation()); not in the KA5, KA6,
+# Russian (2004), French RP, Serbian, South African or an unknown notation,
+# where letters other than B name subsurface horizons (KA5 S, G, P).
+.wrb_no_b_master_read <- function(h, site = NULL) {
+  n <- nrow(h)
+  d <- as.character(h$designation %||% rep(NA_character_, n))
+  out <- rep(NA, n)
+  k <- .desg_declared_key(site)
+  ok_notation <- is.na(k) || k %in% .DESG_OLD_DECLARED || .asc_key_is_asc(k) ||
+    grepl(.DESG_PRESENT_DECLARED_RE, k)
+  if (!ok_notation || !n) return(out)
+  m <- .desg_master(d, site = site)
+  has <- !is.na(m) & nzchar(trimws(m))
+  caps <- gsub("[^A-Z]", "", m[has])
+  out[has] <- nzchar(caps) & !grepl("B", caps, fixed = TRUE)
+  out
 }
 
 

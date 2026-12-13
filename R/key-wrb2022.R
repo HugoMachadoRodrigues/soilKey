@@ -157,6 +157,22 @@ classify_wrb2022 <- function(pedon,
       "is at most C. See $ambiguities and $missing_data."),
       length(past), paste(past, collapse = ", ")))
   }
+  # v0.9.512 (Hugo, 2026-12-11, item 13): a Technosol whose criterion 1.b
+  # (WRB 2022 Ch 4, p. 97) was decided from the designations, clay not
+  # recorded, rests on a designation reading: grade C at most, with a
+  # warning, as the designation readings of the other keys are graded.
+  if (identical(rsg$code, "TC")) {
+    tc_read <- .wrb_tc_designation_reading(key_result$trace[["TC"]])
+    if (length(tc_read)) {
+      if (!is.na(grade) && grade %in% c("A", "B")) grade <- "C"
+      warnings <- c(warnings, paste0(
+        "Technosols: criterion 1.b was decided from the designations, as ",
+        "clay is not recorded (no B master horizon in the layers with ",
+        "artefacts, so no ", paste(names(tc_read), collapse = ", "),
+        " horizon there): a designation reading, so the evidence grade is ",
+        "at most C (item 13)."))
+    }
+  }
   if (is_default) {
     passed_diag_names <- names(diags)[vapply(diags, function(d) {
       !is.null(d) && isTRUE(d$passed)
@@ -278,6 +294,20 @@ classify_wrb2022 <- function(pedon,
     if (is.list(e) && length(e$passed) == 1L && is.na(e$passed)) out <- c(out, e$code)
   }
   out
+}
+
+# v0.9.512 (Hugo, 2026-12-11, item 13): the horizons of Technosols criterion
+# 1.b decided from the designations, from the TC entry of the key trace
+# (technic_features() evidence$designation_reading); an empty list if none.
+.wrb_tc_designation_reading <- function(entry) {
+  if (!is.list(entry) || !isTRUE(entry$passed)) return(list())
+  for (ev in entry$evidence %||% list()) {
+    if (!is.list(ev) || !identical(ev$test_name, "technic_features")) next
+    if (!isTRUE(ev$passed)) next
+    dr <- ev$evidence$designation_reading
+    if (length(dr)) return(dr)
+  }
+  list()
 }
 
 #' Compose the v0.1 classification name with disambiguation hints

@@ -16,11 +16,18 @@ display:
   native: "Systematyka gleb Polski, wydanie szóste (2019)"
   result: "SGP6"
 edition: "Systematyka gleb Polski, 6th edition (Polskie Towarzystwo Gleboznawcze, 2019)"
+# v0.9.512 (Hugo, 2026-12-11, item 5): the 6th edition is a book, not an
+# issue of Soil Science Annual (colophon: ISBN 978-83-7717-321-3); the
+# English article that presents it is cited apart, in citation_article.
 citation: >
   Polskie Towarzystwo Gleboznawcze, Komisja Genezy, Klasyfikacji i Kartografii
-  Gleb (2019). Systematyka gleb Polski. Wydanie szóste. Soil Science Annual
-  70(3), 1-300. Polskie Towarzystwo Gleboznawcze, Wrocław - Warszawa.
-citation_short: "Polskie Towarzystwo Gleboznawcze (2019). Systematyka gleb Polski, wydanie 6. Soil Science Annual 70(3)."
+  Gleb (2019). Systematyka gleb Polski. Wydanie szóste. Polskie Towarzystwo
+  Gleboznawcze and Wydawnictwo Uniwersytetu Przyrodniczego we Wrocławiu,
+  Wrocław - Warszawa. ISBN 978-83-7717-321-3.
+citation_short: "Polskie Towarzystwo Gleboznawcze (2019). Systematyka gleb Polski, wydanie 6. PTG and Wydawnictwo UP Wrocław, Wrocław - Warszawa. ISBN 978-83-7717-321-3."
+citation_article: >
+  Kabała C. et al. (2019). Polish Soil Classification, 6th edition.
+  Soil Science Annual 70(2): 71-97. doi:10.2478/ssa-2019-0009.
 version: "SGP6, 2019"
 implementation_status: "soilKey v0.9.502 -- the key of chapter 4 (pp. 55-70) to the 9 orders and 30 types, the subtypes of each type with the naming rules of pp. 15-16, and the computable varieties of chapter 5 (pp. 73-77) as an additive level; the genus and species are not given"
 source: |

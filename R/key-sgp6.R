@@ -172,8 +172,18 @@ spodik_order_sgp6 <- function(pedon) {
   cm <- .sgp6_coarse_material(x)
   coarse_top <- length(x$ord) && cm[x$ord[x$mineral[x$ord]][1L]] %in% TRUE
   s <- .sgp6_spodik(x, pedon, top_max = if (coarse_top) 75 else 100)
-  .sgp6_gate("spodik from 100 cm (SGP6 6)", s$passed, x,
-             c("munsell_hue_moist", "ph_h2o", "oc_pct", "al_ox_pct", "fe_ox_pct"), "p. 63", layers = s$layers)
+  g <- .sgp6_gate("spodik from 100 cm (SGP6 6)", s$passed, x,
+                  c("munsell_hue_moist", "ph_h2o", "oc_pct", "al_ox_pct", "fe_ox_pct"), "p. 63", layers = s$layers)
+  # v0.9.512 (Hugo, 2026-12-11, item 14): the gate failed only by reading 50
+  # (path 3b of the spodik, pp. 32-33, with none of its tests recorded)
+  if (length(s$read_50)) {
+    g$notes <- sprintf(paste(
+      "Reading 50 (item 14): path 3b of the spodik (pp. 32-33) has none of its tests recorded",
+      "(cementation, cracked coatings, Alo + 1/2 Feo, ODOE) in row(s) %s and is read as not met;",
+      "undecided otherwise. The grade is at most B."), paste(s$read_50, collapse = ", "))
+    g$evidence$reading_50 <- s$read_50
+  }
+  g
 }
 
 # Gley (groundwater) and stagnic gley layers, with the depth windows of the
@@ -473,7 +483,12 @@ arenosole_sgp6 <- function(pedon) {
 #'   Polish name; \code{qualifiers} holds the subtypes, the varieties and
 #'   their status (TRUE, FALSE or NA for every subtype of the type).
 #' @references Polskie Towarzystwo Gleboznawcze (2019). Systematyka gleb
-#'   Polski, wydanie 6. Soil Science Annual 70(3).
+#'   Polski, wydanie 6. Polskie Towarzystwo Gleboznawcze and Wydawnictwo
+#'   Uniwersytetu Przyrodniczego we Wroclawiu, Wroclaw - Warszawa. ISBN
+#'   978-83-7717-321-3.
+#'
+#'   Kabala C. et al. (2019). Polish Soil Classification, 6th edition. Soil
+#'   Science Annual 70(2): 71-97. \doi{10.2478/ssa-2019-0009}.
 #' @examples
 #' res <- classify_sgp6(make_sgp6_example("plowoziemne"), on_missing = "silent")
 #' res$name
@@ -495,8 +510,20 @@ classify_sgp6 <- function(pedon, rules = NULL,
         "the readings that hold only in the Polish notation (M, Lc, Ll, Lm, Au, g vs gg, o, q, #) are undecided (item 9)."))
     fl <- ls(x$flags)
     fl <- fl[!startsWith(fl, "\001")]
+    # v0.9.512 (Hugo, 2026-12-11, item 14): readings that take something not
+    # recorded as not met are flagged with a leading \002; reading 50 (the
+    # spodik, path 3b) caps the evidence grade at B
+    nm <- fl[startsWith(fl, "\002")]
+    fl <- setdiff(fl, nm)
     if (length(fl))
       res$warnings <- c(res$warnings, paste("Read as met although not recorded:", sort(fl)))
+    if (length(nm)) {
+      res$warnings <- c(res$warnings, paste("Read as not met although not recorded:",
+                                            sort(substring(nm, 2L))))
+      if (any(grepl("reading 50", nm, fixed = TRUE)) && !is.na(res$evidence_grade) &&
+          res$evidence_grade == "A")
+        res$evidence_grade <- "B"
+    }
   }
   res
 }

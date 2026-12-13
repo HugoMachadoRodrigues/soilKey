@@ -583,13 +583,25 @@
     b_extra <- .sgp6_or(.sgp6_or(cemented, ifelse(is.na(cc), NA, cc >= 10)),
                         .sgp6_or(.sgp6_and(ifelse(is.na(alfe), NA, alfe >= 0.5), above_ratio(alfe)),
                                  .sgp6_and(ifelse(is.na(od), NA, od >= 0.25), above_ratio(od))))
-    b_extra[is.na(b_extra) & !cemented & is.na(cc) & is.na(alfe) & is.na(od)] <- FALSE
+    # v0.9.512 (Hugo, 2026-12-11, item 14): path 3b (pp. 32-33) with none of
+    # its four laboratory or micromorphological tests recorded (cementation,
+    # cracked coatings, Alo + 1/2 Feo, ODOE) is read as not met: reading 50 of
+    # readings.yaml, option (a). A row it decides is kept in
+    # "spodik_read_rows"; classify_sgp6() then caps the grade at B and the
+    # spodik gates name the reading in their notes. A partial record is
+    # tested as it stands (undecided where it does not decide).
+    unrec <- is.na(b_extra) & !cemented & is.na(cc) & is.na(alfe) & is.na(od)
+    strict_b <- b_extra
+    b_extra[unrec] <- FALSE
     c3 <- .sgp6_or(.sgp6_and(alb_above, colA), .sgp6_and(colB, b_extra))
+    c3_strict <- .sgp6_or(.sgp6_and(alb_above, colA), .sgp6_and(colB, strict_b))
     # a Bs or Bhs (FAO notation too) under an E is the evidence where the
     # colour is not recorded
     bs <- !is.na(x$master) & x$master == "B" & x$p$s & !x$p$t
     c3[is.na(c3) & bs & alb_above %in% TRUE & is.na(vm)] <- NA
+    c3_strict[is.na(c3_strict) & bs & alb_above %in% TRUE & is.na(vm)] <- NA
     ok <- .sgp6_and(.sgp6_and(c1, c2), c3)
+    ok_strict <- .sgp6_and(.sgp6_and(c1, c2), c3_strict)
     cont <- .sgp6_chr(h$horizon_continuity, n)
     lat <- .sgp6_num(h$lateral_cover_pct, n)
     bt <- .sgp6_chr(h$boundary_topography, n)
@@ -597,11 +609,35 @@
               (!is.na(bt) & grepl("broken|interrupt", bt))
     ok[broken] <- FALSE
     ok[!x$mineral] <- FALSE
+    read <- which(is.na(ok_strict) & ok %in% FALSE & !broken & x$mineral)
+    if (!is.null(x$flags)) assign("\001spodik_read_rows", read, envir = x$flags)
     as.logical(ok)
   })
 }
-.sgp6_spodik <- function(x, pedon, top_max = Inf, ref = "ms")
-  .sgp6_runs(x, .sgp6_spodik_rows(x, pedon), min_th = 2.5, top_max = top_max, ref = ref)
+.sgp6_spodik <- function(x, pedon, top_max = Inf, ref = "ms") {
+  out <- .sgp6_runs(x, .sgp6_spodik_rows(x, pedon), min_th = 2.5, top_max = top_max, ref = ref)
+  # v0.9.512 (Hugo, 2026-12-11, item 14): a spodik that fails only because
+  # reading 50 took the unrecorded tests of path 3b as not met: the same
+  # rows with those rows undecided would leave it undecided.
+  read <- .sgp6_spodik_read_rows(x)
+  if (isFALSE(out$passed) && length(read)) {
+    rows <- .sgp6_spodik_rows(x, pedon)
+    rows[read] <- NA
+    alt <- .sgp6_runs(x, rows, min_th = 2.5, top_max = top_max, ref = ref)
+    if (is.na(alt$passed)) {
+      out$read_50 <- read
+      .sgp6_flag(x, paste0("\002spodik, path 3b: cementation, cracked coatings, Alo + 1/2 Feo and ",
+                           "ODOE not recorded, read as not met (reading 50, item 14; grade at most B)"))
+    }
+  }
+  out
+}
+# The rows whose spodik status reading 50 decided (item 14).
+.sgp6_spodik_read_rows <- function(x) {
+  if (is.null(x$flags)) return(integer(0))
+  k <- "\001spodik_read_rows"
+  if (exists(k, envir = x$flags, inherits = FALSE)) get(k, envir = x$flags) else integer(0)
+}
 
 
 # ---- wertik, fragipan, lamellae, tongues -------------------------------------------
