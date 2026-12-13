@@ -94,9 +94,12 @@ qual_glossic <- function(pedon) {
 #' against the cambic criteria of Ch 3.1.5 (p. 39-40):
 #' \itemize{
 #'   \item criterion 1 failed: sand or loamy sand, and not very fine sand or
-#'         loamy very fine sand (criterion 1.b). soilKey records no sand
-#'         fractions, so a sand or loamy sand layer is undecided (NA), as for
-#'         Neobrunic; a layer of sandy loam or finer is not Brunic;
+#'         loamy very fine sand (criterion 1.b). Since v0.9.512 this is read
+#'         from \code{sand_pct} and \code{very_fine_sand_pct} (\% of the fine
+#'         earth): \eqn{\ge} 50\% very fine sand meets criterion 1, less
+#'         fails it in a sand or loamy sand (Annex 1, Table 8.40, p. 183);
+#'         without both the layer is undecided (NA), as for Neobrunic; a
+#'         layer of sandy loam or finer is not Brunic;
 #'   \item criterion 3, evidence of soil formation, from the Munsell colours
 #'         (moist), clay, CaCO3 and Fe against the layers above and below
 #'         (test_cambic_soil_formation()); the cambic horizon itself does not
@@ -107,8 +110,8 @@ qual_glossic <- function(pedon) {
 #'         lists (.wrb_cambic_part_of_other());
 #'   \item not claric material (test_claric_munsell(), per layer).
 #' }
-#' The layer is made of adjoining horizons that each qualify. The result is
-#' therefore FALSE or NA until the very fine sand subclasses are recorded.
+#' The layer is made of adjoining horizons that each qualify. Without the
+#' very fine sand recorded the result is FALSE or NA.
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @noRd
 qual_brunic <- function(pedon) {
@@ -124,11 +127,24 @@ qual_brunic <- function(pedon) {
                   !is.na(h$top_cm) & !is.na(h$bottom_cm) & h$bottom_cm > ms)
   st <- rep(FALSE, n)
   # criterion 1 failed: sandy loam or finer meets it; sand or loamy sand may be
-  # very fine sand (criterion 1.b), which no column tells
+  # very fine sand (criterion 1.b)
   fine <- .wrb_sandy_loam_or_finer(h, cand)
+  coarse_known <- cand[fine %in% FALSE]
   cand <- cand[!(fine %in% TRUE)]
   if (length(cand)) {
-    c1_fail <- rep(NA, length(cand))
+    # v0.9.512 (Hugo, 2026-12-11, item 7): criterion 1.b decided from the
+    # sand fractions. WRB 2022 Annex 1, Table 8.40 (p. 183): a sand or loamy
+    # sand is the subclass very fine sand or loamy very fine sand with >= 50 %
+    # very fine sand, "related to the entire fine earth (not related to
+    # sand)"; very_fine_sand_pct is a % of the fine earth. With sand_pct and
+    # very_fine_sand_pct recorded, >= 50 % meets criterion 1 (whatever the
+    # class); a sand or loamy sand with < 50 % fails it. Until now every sand
+    # and loamy sand was left undecided.
+    vfs <- suppressWarnings(as.numeric(h$very_fine_sand_pct %||% rep(NA_real_, n)))[cand]
+    sand <- suppressWarnings(as.numeric(h$sand_pct %||% rep(NA_real_, n)))[cand]
+    known <- !is.na(vfs) & !is.na(sand)
+    c1_fail <- ifelse(known & vfs >= 50, FALSE,
+               ifelse(known & cand %in% coarse_known, TRUE, NA))
     # criterion 3
     sf <- test_cambic_soil_formation(h, candidate_layers = cand)
     c3 <- ifelse(cand %in% sf$layers, TRUE, NA)
@@ -149,7 +165,7 @@ qual_brunic <- function(pedon) {
     evidence = list(layer_status = st, candidate_layers = cand,
                     mineral_surface_cm = ms),
     missing = if (is.na(run$passed))
-                c("sand fractions (very fine sand, WRB Annex 1 Table 8.40)",
+                c("very_fine_sand_pct", "sand_pct",
                   "munsell_hue_moist", "munsell_value_moist", "munsell_chroma_moist")
               else character(0),
     reference = ref

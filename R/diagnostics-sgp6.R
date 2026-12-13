@@ -18,7 +18,9 @@
 # written \uXXXX.
 # =============================================================================
 
-.SGP6_REF <- "Systematyka gleb Polski, wyd. 6 (Soil Science Annual 70(3), 2019)."
+# v0.9.512 (Hugo, 2026-12-11, item 5): the book, not Soil Science Annual
+# 70(3); the English article is Soil Science Annual 70(2): 71-97.
+.SGP6_REF <- "Systematyka gleb Polski, wyd. 6 (PTG and Wydawnictwo UP Wroc\u0142aw, Wroc\u0142aw - Warszawa 2019, ISBN 978-83-7717-321-3)."
 
 # A DiagnosticResult of a SGP6 test; `missing` names what is not recorded
 # and would decide an undecided test.

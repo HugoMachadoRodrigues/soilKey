@@ -2,6 +2,8 @@
 # 6th ed., 2019; SGP6) where the text is silent or leaves a choice: the 41
 # items of the reading sheet, all accepted by Hugo on 2026-12-09 (v0.9.502),
 # and the 8 follow-up questions of the implementation (items 42-49).
+# v0.9.512 adds items 50 and 51 (DECISOES items 14 and 22, Hugo,
+# 2026-12-11).
 # Summarised in soilKey's own words; the text is the authors'.
 readings:
   - item: 1
@@ -251,3 +253,13 @@ readings:
     page: "pp. 51-52"
     decided: "Hugo, 2026-12-09"
     reading: "Salinity and sodicity are measurements: where ECe (and pHe and SARe or ESP, where the criterion needs them) is not recorded, the varieties zasolone, slono-sodowe and sodowo-alkaliczne are undecided, not absent, unless a measured value already decides them (ECe below 4 rules out the saline ones). This replaces the reading of absence first implemented."
+  - item: 50
+    topic: "Spodik, path 3b: laboratory and micromorphology not recorded"
+    page: "pp. 32-33"
+    decided: "Hugo, 2026-12-11 (item 14, option a)"
+    reading: "Path 3b of the spodik asks, besides its colour, for one of four tests: cementation, cracked coatings on 10 % or more of the grains, Alo + 1/2 Feo of 0.5 % or more and twice the layer above, or ODOE of 0.25 or more and twice the layer above. Where none of the four is recorded in a row, path 3b is read as not met, as the WRB ferralic reading takes unrecorded weatherable minerals (Hugo, 2026-12-09). It is a reading of something not recorded: when it decides a spodik test that would otherwise be undecided, the gate's notes and the warnings name it and the evidence grade is at most B. A row with some of the four recorded is tested as it stands, and is undecided where they do not decide, so a partial record can still leave the podzolic order undecided (grade C)."
+  - item: 51
+    topic: "A grey Bv where no groundwater is observed"
+    page: "p. 49; key, p. 64"
+    decided: "Hugo, 2026-12-11 (item 22)"
+    reading: "A Bv of hue 2.5Y with a chroma of 2 or less meets the reductimorphic colours of p. 49 and keys to the groundwater gley soils (GG) even where site$groundwater_kind records no groundwater: soilKey follows the text, which reads the colours, not the water table. A surveyor would first look for another cause (a grey parent material, a lithochromic colour, a former water table); the name is then worth checking against the site."
