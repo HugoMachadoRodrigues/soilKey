@@ -1,3 +1,215 @@
+# soilKey 0.9.512
+
+The decisions of 2026-12-11 on the audits of the Austrian, Polish, Cuban,
+Irish, Dutch and Romanian keys, and two WRB 2022 readings (Brunic and the
+Technosols without clay).
+
+## Austrian soil classification (OeBS 2011, `oebs2011`): decisions of 2026-12-11 (items 1-4, 16, 17)
+
+* A terrestrial soil with a deep P or a G without groundwater is classified
+  (item 1; Heft 79 pp. 69-70, 72, 80; readings D12-D14). The terrestrial
+  tests (`ai_only_oebs()`, `ac_profile_oebs()`, `bv_only_oebs()`) refused
+  any E, G, P or S anywhere in the profile, so a Braunerde with a P from
+  60 cm, or with a Go from 50 cm and a Gr from 90 cm, came out with no
+  name. They now set aside a P or S beginning at 50 cm or deeper of the
+  mineral soil, and every G when no Gr or Go,r begins within 80 cm; those
+  horizons give the qualifier pseudovergleyt or vergleyt. A depth or a
+  groundwater gate left undecided leaves the test undecided.
+* Peat is also read from the organic matter measured (item 2; 79 pp.
+  15-16, 87; D7, D10). A layer with 35 % OM or more counts toward the
+  30 cm of peat whatever its letter (forest layers L, F, H, M excepted), so
+  an Ag of 40 cm with 36 % OM over a Gr is a peat soil, not a Brauner Gley.
+  Every exit past couplet 2* now carries the failed couplet 2 under
+  `none_of`, as the earlier exits did, so a peat soil whose Hochmoor and
+  Niedermoor stay undecided is reported undecided between them rather than
+  named a Gley by elimination. No example changes with this.
+* The humus forms are three-valued (item 3; 79 pp. 22, 37-39, 44). An F
+  (or L, H) left undecided, such as an undeclared F read as "T/F", leaves
+  the Moder, Tangel, Pech and Fels-Auflagehumus subtypes undecided instead
+  of failing them.
+* The key has 72 exits, not 71 (item 4): one per path to a type, so the
+  46 types take 72 exits, 17 types having two or three paths; no two exits
+  share a path. `readings.yaml` and `system.yaml` corrected (the NEWS
+  entry of 0.9.503 also says 71).
+* A salt content or an EC of the saturation extract measured at or under
+  its limit, with the other not measured, decides that a layer is not
+  saline (item 16; 79 pp. 84-86); the result says so in its warnings. A
+  Gley with only 0.05 % salts measured is now grade A (was C).
+* The undeclared (KA5) route keeps two letters (item 17; 79 pp. 16, 63).
+  (a) An A written with the plough sign (Ap, A1p) stays an Ap, so the
+  undeclared Kultur-Rohboden is a Kultur-Rohboden again, not a
+  Pararendzina. (b) A P written where the KA5 recogniser reads its Pelosol
+  horizon is undecided between that Pelosol (a B) and the OeBS
+  perched-water P, with a warning; the undeclared Haftnaesse-Pseudogley is
+  now undecided between the Haftnaesse-Pseudogley and the Braunerde
+  instead of a Braunerde. Option (c), a clay rise in a relict horizon, was
+  not taken: the undeclared Kalkbraunlehm and Kalkrotlehm still reach the
+  Parabraunerde.
+* Effect, measured on the 46 examples of `make_oebs2011_example()`:
+  declared, 46 of 46 keep their type, grades unchanged (40 A, 6 C).
+  Undeclared, own type 15 -> 16, another type 4 -> 2, undecided 27 -> 28,
+  no name 0 -> 0, grades unchanged (3 A, 43 C). Names that change, all
+  undeclared: Kultur-Rohboden (Pararendzina -> Carbonathaltiger
+  Kultur-Rohboden), Haftnaesse-Pseudogley (Braunerde -> undecided between
+  Haftnaesse-Pseudogley and Braunerde), and the candidate lists of the
+  Stagnogley, Nassgley and Anmoor (Grobmaterial- and Feinmaterial-Rohboden
+  added, since their G now leaves the raw-soil test undecided where the
+  groundwater gate is undecided).
+
+## National keys: Cuba, Ireland, the Netherlands, Romania (Hugo, 2026-12-11)
+
+* Cuba (`cu2015`, item 8): without designations, a row of single-grain
+  structure or of loamy sand or coarser (the sandy limit of p. 35) is no
+  longer taken as a possible B. A main horizon that would pass there
+  (siálico, fersiálico and the others, pp. 20-22) is left undecided, with a
+  note. A quartz sand without designations was a Pardo Sialítico through
+  the colour stand-in. It is now an Arenosol ("AR háplico, sin carbonatos y
+  éutrico", grade C). A Rendzina-like profile without designations whose AC
+  is blocky and clayey is still read as a Pardo, because its rows are
+  neither single grain nor sandy.
+* Cuba (items 20 and 21, confirmed, no code change): a ferralitic B at
+  7.5YR 3/6 has no colour class of p. 32, so it is not ferralítico and the
+  profile gets no agrupamiento. An FRR with a húmico desaturado A is FRR
+  háplico, because that adjective is not in the FRR vocabulary (p. 15).
+  Both are now noted in `readings.yaml` (items 3 and 9).
+* Ireland (`ie_sis2014`, item 9): a horizon with less than 15 cm within
+  80 cm is not stagnic by its thickness alone (p. 30), also when the
+  location of its mottles is not recorded. Example: a Luvisol whose Bt
+  (40-50 cm) has 10 % mottles was "Luvisol" (subgroup undecided) and is now
+  "Typical Luvisols".
+* Ireland (item 10): in a designated profile with no B horizon (a
+  transitional AB or A/B counts as one), "no Fe and Al accumulation" no
+  longer carries the item 12 grade cap, because there is nothing to
+  measure. The Rendzina with the rock at 31 cm is still "Humic Brown
+  Earths", now with grade A instead of C.
+* The Netherlands (`nlsc1989`, item 23, no change in behaviour): the A
+  "dunner dan 50 cm" of hydromorphic criteria (e) and (f) (1989, p. 80) is
+  the complement of the dikke A (more than 50 cm, p. 67), that is, an A of
+  50 cm or less. The key uses the same words for that complement:
+  "Overige eerdgronden (nl. die met een A dunner dan 50 cm)" (step 9b,
+  p. 106), and likewise in steps 2a (p. 101), 23b and 24b. The code
+  already read it so. The readings and the code comment now say it, and
+  the paraphrase "A < 50" is corrected.
+* The Netherlands (item 11):
+  - The Bw of a vorstvaaggrond is the horizon the text names (pp. 38,
+    159). Its letter stands in for the brown colour (item 18, grade C) only
+    when no moist colour of the Bw is recorded. The `vorst` example moves
+    from grade C to grade A and no longer warns that its colour was not
+    recorded.
+  - When the order is undecided, the name drops "or not classified" if
+    `moerige_gronden` or `krijt40` is decided FALSE. In that case one of
+    the candidate orders must hold, because the vaaggronden are the
+    complement among the mineral soils (step 4b, p. 102).
+  - Without designations, `missing_data` (`by_class`, `orders:4`) now
+    lists `designation`. The eerdlaag is sought in the A horizons, which
+    are found from the letters.
+* Romania (`ro_srts2012`, item 15):
+  - (a) Reading R14: an Am over an AC of any colour passes the Cernisoluri
+    when a Cca starts within 125 cm (200 cm under a coarse Am). This is
+    the carbonate window of the Kastanoziom and Cernoziom types (p. 82).
+    The Amf path of p. 79 already takes an AC of any colour over a Cca.
+    Example: the Cernoziom example with its AC at 4/3 had no class and is
+    now "Cernoziom tipic". The same holds when the colour of the AC is not
+    recorded, which was undecided before.
+  - (b) Reading R15: under an Ao the Cca no longer closes the Protisoluri.
+    An Ao over an AC over a Cca is a Regosol (pp. 59, 85). The calcaric
+    subtype comes only from carbonates in the A (p. 69), and the Regosol
+    list has no calcic subtype. Example: the Cernoziom example with its Am
+    at chroma 4, or with OC 0.57 %, had no class and is now "Regosol
+    eutric".
+  - Both readings are reported in the warnings ("Reading of the key"),
+    with no grade cap. An A of unknown kind leaves the Cca undecided for
+    the Protisoluri.
+* Effect, measured on every example of the four systems, each as given and
+  with its designations removed (106 runs):
+  - 14 runs change. As given, only the Dutch `vorst` example changes, from
+    grade C to grade A, with the same name. Without designations, 11 Dutch
+    names lose "or not classified" and the Cuban sand changes from "Pardo"
+    to "AR háplico, sin carbonatos y éutrico".
+  - Grades: A 70 -> 71, C 36 -> 35.
+* Effect on the 196 labelled representative profiles of Irish SIS Technical
+  Report 9:
+  - Great group: decided for 138 profiles before and after, 101 of them in
+    agreement. Among the decided great groups, grade A went from 57 (44
+    agree) to 64 (47 agree) and grade C from 81 (57 agree) to 74 (54
+    agree).
+  - Subgroup: decided for 78 -> 81 profiles, agreeing 36 -> 38. Among
+    profiles with the right great group, 38 of 63 subgroups agree (was
+    36 of 60).
+  - Overall grades: A 57 -> 64, C 138 -> 131.
+  - Ten profiles change. Seven keep their name and move from grade C to
+    grade A (no B horizon). Three gain a subgroup through the thin-horizon
+    rule: Luvisol -> Typical Luvisols, Brown Earth -> Typical Brown Earths,
+    and Brown Earth -> Humic Gleyic Brown Earths.
+
+## WRB 2022 and the Polish key: decisions of 2026-12-11 (items 5, 6, 7, 13, 14, 22)
+
+* **WRB Brunic decides criterion 1.b from the sand fractions (item 7).**
+  `qual_brunic()` left every sand and loamy sand layer undecided, because
+  "no column" said whether it was very fine sand. It now reads `sand_pct`
+  and `very_fine_sand_pct`, as WRB 2022 Annex 1, Table 8.40 (p. 183)
+  defines the subclasses: a sand or loamy sand is very fine sand or loamy
+  very fine sand with 50 % or more very fine sand, the percentage taken of
+  the whole fine earth, not of the sand. With both recorded, 50 % or more
+  meets criterion 1 of the cambic horizon (not Brunic), and less fails it in
+  a sand or loamy sand, so the layer can be Brunic. Without them the layer
+  stays undecided, and `very_fine_sand_pct` and `sand_pct` are listed as
+  missing. The Polish rusty example with 8-10 % very fine sand recorded
+  goes from *Eutric Arenosol (Ochric)* to *Eutric Brunic Arenosol
+  (Ochric)*, the Brunic Arenosol of WRB 2015 (p. 120).
+* **WRB Technosols, criterion 1.b, read from the designations when clay is
+  missing (item 13).** Without clay, an argic, natric or ferralic horizon
+  could not be ruled out in the layers with artefacts, so the Technosols
+  were undecided and the key went on. A layer whose designation names no B
+  master horizon (Au, C1, 2C, E, R; not AB, BC or E/Bt) now cannot be part
+  of an argic, natric, nitic or ferralic horizon. Annex 3, Table 10.1
+  (p. 225) gives clay illuviation and the formation of clay minerals and
+  oxides to B horizons and leaves C layers without that soil formation. The
+  reading applies only to layers with no `clay_pct`, and only in notations
+  that use the FAO and WRB master letters (none declared, or a notation of
+  today or of before 1988); it is not used in the KA5, KA6, Russian, French
+  RP, Serbian, South African or an unknown notation. It is named in the
+  notes of `technic_features()` and in `evidence$designation_reading`. A
+  Technosol that rests on it has a warning and grade C at most.
+  `make_technosol_canonical()` with no clay goes from *Terric Phaeozem
+  (Humic, Hypertechnic)* to *Technosol (Eutric, Humic, Mollic, Terric)*,
+  grade C.
+* **Polish key: the citation is the book (item 5).** `system.yaml`
+  (`citation`, `citation_short`), `.SGP6_REF` (the trace references) and
+  `?classify_sgp6` cited "Soil Science Annual 70(3), 1-300". The 6th edition
+  is a book: Polskie Towarzystwo Gleboznawcze and Wydawnictwo Uniwersytetu
+  Przyrodniczego we Wroclawiu, Wroclaw - Warszawa 2019, ISBN
+  978-83-7717-321-3. The English article, Kabala et al. (2019), Soil Science
+  Annual 70(2): 71-97, doi:10.2478/ssa-2019-0009, is cited apart
+  (`citation_article` in `system.yaml`, and `?classify_sgp6`).
+* **Polish key: `varieties.yaml` numbers its entries with `"n"` (item 6).**
+  The field was `no`, which R's yaml reads as the logical `FALSE`. A bare
+  `n` is read as `FALSE` too, so the key is quoted. No code reads the field.
+* **Polish key: reading 50, path 3b of the spodik with nothing recorded
+  (item 14, option a).** The spodik's path 3b (pp. 32-33) asks for its
+  colour and one of four tests: cementation, cracked coatings, Alo + 1/2
+  Feo, or ODOE. Where none of the four is recorded, the path is still read
+  as not met, but this is now a documented reading (`readings.yaml`, item
+  50). When it decides a spodik test that would otherwise be undecided, the
+  gate's notes in the trace name it, a warning says "Read as not met
+  although not recorded", and the grade is B at most. A partial record is
+  tested as it stands. The rusty example (*Gleby rdzawe typowe*) goes from
+  grade A to grade B.
+* **Polish key: reading 51, a grey Bv where no groundwater is observed
+  (item 22).** A note in `readings.yaml`: a Bv of hue 2.5Y and chroma 2 or
+  less meets the reductimorphic colours of p. 49 and keys to the
+  groundwater gley soils (GG, p. 64) even where no groundwater is recorded.
+  soilKey follows the text; a surveyor would first look for another cause.
+  The behaviour does not change.
+* **Effect.** ISIS (974 profiles), WRB 2022: names 0 -> 0 changed,
+  reference soil groups 0 -> 0, grades 0 -> 0. No ISIS profile records
+  `very_fine_sand_pct` or artefacts, so neither reading is reached. The 44
+  canonical profiles keep their WRB names and grades. With `clay_pct`
+  erased from all 44, 1 group changes (the Technosol: Phaeozems ->
+  Technosols, grade C). The ten `make_sgp6_example()` profiles keep their
+  names; grades go from A 10 to A 9 and B 1 (`rdzawe`). Their WRB names
+  and grades are unchanged.
+
 # soilKey 0.9.511
 
 Two fixes to the Irish peat soils found while writing the Irish chapter of
