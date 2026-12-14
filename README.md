@@ -230,7 +230,7 @@ Highlights of the release series (full per-release diff in [`NEWS.md`](https://g
 
 ## ✦ Why soilKey?
 
-There is no public, maintained, end-to-end implementation of any of the three major soil classification systems. WRB acknowledges (in the 4th-edition preface) that internal classification algorithms exist within the IUSS Working Group but have not been released. The U.S. `SoilTaxonomy` package on CRAN provides lookup tables but not the key. There is **zero** public software for SiBCS in any language — until soilKey.
+There is no public, maintained, end-to-end implementation of any of the three major soil classification systems. WRB acknowledges (in the 4th-edition preface) that internal classification algorithms exist within the IUSS Working Group but have not been released. For Soil Taxonomy, the `SoilTaxonomy` package on CRAN (Andrew Brown and Dylan Beaudette, USDA-NRCS) holds the taxonomic hierarchy and the parsed criteria of the *Keys to Soil Taxonomy*; soilKey reads the Keys' criteria from it and adds the key itself, the code that runs those criteria on a profile. There is **zero** public software for SiBCS in any language — until soilKey.
 
 `soilKey` closes that gap with three principles:
 
@@ -595,6 +595,8 @@ When you use **`benchmark_redape()`** or **`load_redape_pedons()`**:
 ## ✦ Acknowledgements
 
 soilKey was developed at the **Universidade Federal Rural do Rio de Janeiro (UFRRJ), Departamento de Solos.** The benchmark datasets were generously made public by ISRIC (AfSP, WoSIS), USDA-NRCS (KSSL Lab Data Mart, NASIS Morphological), the European Soil Data Centre (LUCAS), Embrapa (BDsolos, Redape, SmartSolos Expert API), and the FEBR consortium (UFSM). The deterministic-key separation is inspired by the IUSS Working Group WRB's stated commitment to *open* taxonomic logic.
+
+Special thanks to **Andrew Brown** and **Dylan Beaudette** (USDA-NRCS, NCSS-tech) for the `SoilTaxonomy` and `aqp` packages: soilKey reads the parsed criteria of the *Keys to Soil Taxonomy* and of WRB 2022 from `SoilTaxonomy`, and uses `aqp` for its optional diagnostic engine.
 
 Special thanks to **Glauber José Vaz** and colleagues at Embrapa for opening up the SmartSolos Expert REST API and curating the Redape gold-standard SiBCS dataset — both directly enable the soilKey cross-validation and benchmark axes for the Brazilian system.
 

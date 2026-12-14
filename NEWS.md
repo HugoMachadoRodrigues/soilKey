@@ -1,3 +1,11 @@
+# soilKey 0.9.516
+
+* Credit: the README and the documentation of `canonical_reference()`,
+  `kst13_canonical()` and `wrb2022_canonical()` now name Andrew Brown and Dylan Beaudette (USDA-NRCS) as the authors of the
+  `SoilTaxonomy` package, whose parsed criteria of the *Keys to Soil
+  Taxonomy* and WRB 2022 soilKey reads, and cite it. The README no longer
+  describes that package as lookup tables only.
+
 # soilKey 0.9.515
 
 Differences between the package and the editions found while writing the

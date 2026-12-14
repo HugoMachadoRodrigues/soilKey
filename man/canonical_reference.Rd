@@ -25,6 +25,11 @@ Reads one of the parsed WRB 2022 / Keys to Soil Taxonomy datasets from the
 installed \pkg{SoilTaxonomy} package (NCSS-tech, GPL-3). soilKey ships no
 copy of these data: install SoilTaxonomy from CRAN to use this function.
 }
+\references{
+Brown, A. and Beaudette, D. (2025). \emph{SoilTaxonomy: A System of
+  Soil Classification for Making and Interpreting Soil Surveys}. R package
+  version 0.2.8. \url{https://CRAN.R-project.org/package=SoilTaxonomy}
+}
 \seealso{
 \code{\link{wrb2022_canonical}}, \code{\link{kst13_canonical}},
   \code{\link{st_features_canonical}}.
