@@ -966,6 +966,28 @@ sg_ent_durinodes_usda <- function(pedon) {
              ref = .sg_ie_ref("p. 172 (Duric Torrifluvents)"))
 }
 
+# v0.9.513 (Hugo, 2026-12-14, item 12): does the suffix v of the designations
+# mean plinthite? TRUE in the FAO and USDA notations and when nothing is
+# declared (and no sign of the Polish notation is written); FALSE in the
+# notations that write v for something else (Polish SGP6, German KA5 and
+# KA6, Austrian OeBS, Romanian SRTS, Canadian CSSC); NA in a declared
+# notation soilKey does not know.
+.usda_v_is_plinthite <- function(pedon) {
+  site <- pedon$site %||% list()
+  k <- .desg_declared_key(site)
+  if (is.na(k)) {
+    pl <- tryCatch(.sgp6_notation(pedon)$pl, error = function(e) FALSE)
+    return(!isTRUE(pl))
+  }
+  if (grepl("^(fao|faowrb|wrbfao|faoguidelines|guidelines|wrb|usda|kst|soiltaxonomy|keystosoiltaxonomy|nasis|ncss|ssm|soilsurveymanual)[0-9]*$", k))
+    return(TRUE)
+  if (grepl(.SGP6_DECLARED_RE, k) || .ka5_key_is_ka5(k) || .ka5_key_is_ka6(k) ||
+      .oebs_key_is_declared(k) || .srts_key_is_srts(k) ||
+      grepl("^(cssc[0-9]*|canadian|canada)$", k))
+    return(FALSE)
+  NA
+}
+
 #' Plinthite in the subgroups (Plinthic Petraquepts, p. 214: half or more of
 #' a horizon within 125 cm; Plinthic Quartzipsamments, p. 182: 5 \% or more
 #' within 100 cm). A field estimate: plinthite_pct, or a v suffix (plinthite
@@ -979,8 +1001,17 @@ sg_incept_plinthite_usda <- function(pedon, min_pct = 50, max_cm = 125) {
   k <- .sg_ie_window(h, ms, ms + max_cm)
   pp <- .sg_ie_num(h, "plinthite_pct")[k]
   d <- .usda_desig(h$designation)
+  # v0.9.513 (Hugo, 2026-12-14, item 12): the suffix v is plinthite only in
+  # the FAO and USDA notations (.usda_v_is_plinthite()); a notation that
+  # writes v for something else (the Polish rusty Bv, the German and
+  # Austrian verbraunt Bv, the Romanian cambic Bv, the Canadian vertic v)
+  # reads no plinthite from it, and an unknown notation leaves it undecided,
+  # as plinthite_fao88() does. Up to v0.9.512 the Polish rusty sand keyed
+  # out as a Plinthic Quartzipsamment.
+  vp <- .usda_v_is_plinthite(pedon)
+  hit_v <- if (isFALSE(vp)) FALSE else if (is.na(vp)) NA else if (min_pct <= 5) TRUE else NA
   v <- ifelse(!is.na(pp), pp >= min_pct,
-         ifelse(!is.na(d$suffix[k]) & grepl("v", d$suffix[k]), if (min_pct <= 5) TRUE else NA, FALSE))
+         ifelse(!is.na(d$suffix[k]) & grepl("v", d$suffix[k]), hit_v, FALSE))
   passed <- .usda_any3(v)
   .sg_ie_res("sg_incept_plinthite_usda", passed, layers = k[v %in% TRUE], missing = "plinthite_pct",
              ref = .sg_ie_ref("pp. 182 and 214 (Plinthic subgroups)"))
