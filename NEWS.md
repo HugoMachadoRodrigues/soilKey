@@ -1,3 +1,45 @@
+# soilKey 0.9.514
+
+A reader of names of the Soviet soil classification of 1977 (roadmap item
+16; Hugo's decisions of 2026-12-14).
+
+## Soviet soil classification of 1977: `translate_ussr1977_label()`
+
+* New `translate_ussr1977_label()` reads a name of the classification of the
+  USSR of 1977 (Egorov et al., *Klassifikatsiya i diagnostika pochv SSSR*,
+  Kolos, 1977) to its type and genetic subtype, with the page of the book,
+  and gives the types of the Russian classification of 2008 that correspond
+  to it. The 1977 system is not in force, so it has no key: its names are
+  read, as `translate_sk_mksp_label()` reads the Slovak ones.
+* The classes are in `inst/rules/ussr1977/classes.yaml`: the 72 types and
+  185 genetic subtypes of the book, the thermal facies and use words, the
+  terms of appendices 1-10 and the other names the book prints, read from
+  the book with the slips of its text layer corrected from the page images.
+  Names and pages only; no text of the book is shipped.
+* The types of 2008 come from the correlation of chapter 6 of the Field
+  Guide of 2008 (`correlation_1977.yaml`, 0.9.347), read the other way
+  round: the rows that name the subtype, else its lower units (the solonetz
+  are named by subtype and species), else the type; for a type, the rows of
+  the type and of its subtypes; for a group (the solonetz, the alluvial
+  soils), those of its types, narrowed by the words that follow.
+* A name that is not of 1977 but is a type of 2004/2008 (podzols, podburs,
+  palevye soils of the 1988 map legend) is read as that type, status
+  `read_2008` (decision D1). A type of 1977 that the table of 2008 does not
+  name (the sierozems, takyrs, zheltozems, krasnozems and the irrigated
+  soils of Central Asia, the Caucasus and the subtropics) is read with no
+  type of 2008 (D2). No WRB name is given until a published correlation is
+  in hand (D5).
+* The synonyms the book prints (burozemy for the brown forest soils, p. 62)
+  are read, flagged `synonym_book`; a name written with or without a hyphen
+  where the book writes it otherwise is flagged `spelling_variant`; the
+  floodplain soils of later maps (poimennye) are read as the alluvial soils
+  of 1977, soilKey's reading, flagged `synonym_soilkey` (D6).
+* On the 862 profiles of the Unified State Register of Soil Resources of
+  Russia (EGRPR), whose names follow the legend of the 1988 soil map of the
+  RSFSR, 532 names are read as names of 1977 (527 of them with a type of
+  2008), 121 as types of 2008, and 209 are not read (names of the 1988
+  legend that are neither: volcanic, brown taiga, taiga, tundra and arctic
+  soils). The data are not shipped; only these totals.
 # soilKey 0.9.513
 
 Two USDA names on the Polish examples (item 12 of the national audits,
