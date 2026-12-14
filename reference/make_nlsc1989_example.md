@@ -8,8 +8,8 @@ descriptions of De Bakker and Schelling (1989): a koopveengrond (veen,
 3i), a bruine enkeerdgrond (eerd, 4r) and a poldervaaggrond in marine
 clay (vaag, 5p). Ten more show other subgroups: `"meer"` (1t), `"moer"`
 (2n), `"veld"` (2r), `"beemd"` (3b), `"tuin"` (4w), `"akker"` (4t),
-`"slik"` (5f), `"duin"` (5t), `"vorst"` (5v, read from its Bw: grade C)
-and `"ooi"` (5x). They are not real profiles.
+`"slik"` (5f), `"duin"` (5t), `"vorst"` (5v, keyed by its Bw) and
+`"ooi"` (5x). They are not real profiles.
 
 ## Usage
 

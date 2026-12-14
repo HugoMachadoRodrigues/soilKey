@@ -62,7 +62,12 @@ something not recorded as met are reported in the warnings.
 ## References
 
 Polskie Towarzystwo Gleboznawcze (2019). Systematyka gleb Polski,
-wydanie 6. Soil Science Annual 70(3).
+wydanie 6. Polskie Towarzystwo Gleboznawcze and Wydawnictwo Uniwersytetu
+Przyrodniczego we Wroclawiu, Wroclaw - Warszawa. ISBN 978-83-7717-321-3.
+
+Kabala C. et al. (2019). Polish Soil Classification, 6th edition. Soil
+Science Annual 70(2): 71-97.
+[doi:10.2478/ssa-2019-0009](https://doi.org/10.2478/ssa-2019-0009) .
 
 ## Examples
 

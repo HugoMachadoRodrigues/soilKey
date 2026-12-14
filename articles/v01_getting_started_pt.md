@@ -609,6 +609,9 @@ res_wrb$trace
 #> [1] 1 2 3
 #> 
 #> 
+#> $TC$evidence[[1]]$evidence$designation_reading
+#> list()
+#> 
 #> 
 #> $TC$evidence[[1]]$reference
 #> [1] "IUSS Working Group WRB (2022), Chapter 4, Technosols (p. 97)"
