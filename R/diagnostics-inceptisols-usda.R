@@ -653,21 +653,41 @@ eutric_inceptisol_usda <- function(pedon, min_bs = 60) {
     if (length(above)) band <- union(band, above[which.max(h$bottom_cm[above])])
   }
   bs <- h$bs_pct[band]
-  b <- if (any(bs >= min_bs, na.rm = TRUE)) TRUE
-       else if (!length(band) || anyNA(bs)) NA else FALSE
+  # free carbonates of a layer: caco3_pct above 0, else the recorded
+  # effervescence (a field test); NA when neither is recorded
+  ca_all <- .usda_col(h, "caco3_pct", NA_real_)
+  ef_all <- tolower(as.character(.usda_col(h, "effervescence_class", NA_character_)))
+  carb_all <- ifelse(!is.na(ca_all), ca_all > 0,
+              ifelse(!is.na(ef_all), !grepl("^none|^non|^no ", ef_all), NA))
+  # v0.9.513 (Hugo, 2026-12-14, item 12): a layer of the band with free
+  # carbonates and no base saturation recorded is read as saturated (the
+  # NH4OAc base saturation of a calcareous layer is 100 %), so item 2 is met;
+  # the reading is an inference and caps the grade at C. Up to v0.9.512 a
+  # calcareous chernozem with carbonates from 45 cm and bs_pct not measured
+  # left the Eutrudepts undecided and keyed out as a Dystrudept.
+  carb_band <- carb_all[band] %in% TRUE & is.na(bs)
+  bs_read <- bs
+  bs_read[carb_band] <- 100
+  b <- if (any(bs_read >= min_bs, na.rm = TRUE)) TRUE
+       else if (!length(band) || anyNA(bs_read)) NA else FALSE
+  from_carb <- isTRUE(b) && !any(bs >= min_bs, na.rm = TRUE)
   mineral <- which(!is.na(h$top_cm) & h$top_cm >= ms &
                      !(.usda_desig(h$designation)$master %in% c("R")))
-  ca <- .usda_col(h, "caco3_pct", NA_real_)[mineral]
-  ef <- tolower(as.character(.usda_col(h, "effervescence_class", NA_character_)))[mineral]
-  carb_i <- ifelse(!is.na(ca), ca > 0,
-            ifelse(!is.na(ef), !grepl("^none|^non|^no ", ef), FALSE))
+  carb_i <- carb_all[mineral]
+  carb_i[is.na(carb_i)] <- FALSE
   carb <- length(mineral) > 0L && all(carb_i)
   passed <- .usda_any3(c(carb, b))
+  inference <- if (isTRUE(passed) && !isTRUE(carb) && from_carb)
+    sprintf(paste("base saturation of %s read as 100 %% from free carbonates",
+                  "(bs_pct not recorded)"),
+            paste(h$designation[band[carb_band]], collapse = ", "))
+  ev <- list(threshold = min_bs, band = band, bs = bs,
+             carbonates_throughout = carb)
+  if (!is.null(inference)) ev$inference <- inference
   DiagnosticResult$new(
     name = "eutric_inceptisol_usda", passed = passed,
-    layers = band[!is.na(bs) & bs >= min_bs],
-    evidence = list(threshold = min_bs, band = band, bs = bs,
-                    carbonates_throughout = carb),
+    layers = band[!is.na(bs_read) & bs_read >= min_bs],
+    evidence = ev,
     missing = if (is.na(passed)) "bs_pct" else character(0),
     reference = "Soil Survey Staff (2022), KST 13th ed., Ch. 11, item KFF (p. 223)"
   )
