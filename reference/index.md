@@ -364,6 +364,16 @@ key: the 2014 criteria are not in hand.
 - [`translate_sk_mksp_label()`](https://hugomachadorodrigues.github.io/soilKey/reference/translate_sk_mksp_label.md)
   : Read a label of the Slovak soil classification (MKSP 2014 and 2000)
 
+## Soviet soil classification of 1977 (label reader)
+
+Names of the classification of the USSR of 1977 (Egorov et al. 1977),
+read to their type and genetic subtype, with the types of the Russian
+classification of 2008 from chapter 6 of the Field Guide of 2008. No key
+and no WRB: the 1977 system is not in force.
+
+- [`translate_ussr1977_label()`](https://hugomachadorodrigues.github.io/soilKey/reference/translate_ussr1977_label.md)
+  : Read a name of the Soviet soil classification of 1977
+
 ## Interoperability
 
 Conversion to / from the canonical R soil-data ecosystem:

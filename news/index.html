@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.513</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.514</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -53,12 +53,23 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.9.513" id="soilkey-09513">soilKey 0.9.513<a class="anchor" aria-label="anchor" href="#soilkey-09513"></a></h2>
-<p>Two USDA names on the Polish examples (item 12 of the national audits, decided on 2026-12-11).</p>
+<h2 class="pkg-version" data-toc-text="0.9.514" id="soilkey-09514">soilKey 0.9.514<a class="anchor" aria-label="anchor" href="#soilkey-09514"></a></h2>
+<p>A reader of names of the Soviet soil classification of 1977 (roadmap item 16; Hugo’s decisions of 2026-12-14).</p>
+<div class="section level3">
+<h3 id="soviet-soil-classification-of-translate_ussr1977_label-0-9-514">Soviet soil classification of 1977: <code>translate_ussr1977_label()</code>
+<a class="anchor" aria-label="anchor" href="#soviet-soil-classification-of-translate_ussr1977_label-0-9-514"></a></h3>
+<ul><li>New <code><a href="../reference/translate_ussr1977_label.html">translate_ussr1977_label()</a></code> reads a name of the classification of the USSR of 1977 (Egorov et al., <em>Klassifikatsiya i diagnostika pochv SSSR</em>, Kolos, 1977) to its type and genetic subtype, with the page of the book, and gives the types of the Russian classification of 2008 that correspond to it. The 1977 system is not in force, so it has no key: its names are read, as <code><a href="../reference/translate_sk_mksp_label.html">translate_sk_mksp_label()</a></code> reads the Slovak ones.</li>
+<li>The classes are in <code>inst/rules/ussr1977/classes.yaml</code>: the 72 types and 185 genetic subtypes of the book, the thermal facies and use words, the terms of appendices 1-10 and the other names the book prints, read from the book with the slips of its text layer corrected from the page images. Names and pages only; no text of the book is shipped.</li>
+<li>The types of 2008 come from the correlation of chapter 6 of the Field Guide of 2008 (<code>correlation_1977.yaml</code>, 0.9.347), read the other way round: the rows that name the subtype, else its lower units (the solonetz are named by subtype and species), else the type; for a type, the rows of the type and of its subtypes; for a group (the solonetz, the alluvial soils), those of its types, narrowed by the words that follow.</li>
+<li>A name that is not of 1977 but is a type of 2004/2008 (podzols, podburs, palevye soils of the 1988 map legend) is read as that type, status <code>read_2008</code> (decision D1). A type of 1977 that the table of 2008 does not name (the sierozems, takyrs, zheltozems, krasnozems and the irrigated soils of Central Asia, the Caucasus and the subtropics) is read with no type of 2008 (D2). No WRB name is given until a published correlation is in hand (D5).</li>
+<li>The synonyms the book prints (burozemy for the brown forest soils, p. 62) are read, flagged <code>synonym_book</code>; a name written with or without a hyphen where the book writes it otherwise is flagged <code>spelling_variant</code>; the floodplain soils of later maps (poimennye) are read as the alluvial soils of 1977, soilKey’s reading, flagged <code>synonym_soilkey</code> (D6).</li>
+<li>On the 862 profiles of the Unified State Register of Soil Resources of Russia (EGRPR), whose names follow the legend of the 1988 soil map of the RSFSR, 532 names are read as names of 1977 (527 of them with a type of 2008), 121 as types of 2008, and 209 are not read (names of the 1988 legend that are neither: volcanic, brown taiga, taiga, tundra and arctic soils). The data are not shipped; only these totals. # soilKey 0.9.513</li>
+</ul><p>Two USDA names on the Polish examples (item 12 of the national audits, decided on 2026-12-11).</p>
 <ul><li>
 <code>eutric_inceptisol_usda()</code> (Eutrudepts, KST 13th ed., item KFF): a layer between 25 and 75 cm with free carbonates (<code>caco3_pct</code> above 0 or a recorded effervescence) and no <code>bs_pct</code> is read as base-saturated, since the NH4OAc base saturation of a calcareous layer is 100 %. The reading is an inference: it is listed in <code>$warnings</code> and caps the evidence grade at C. A measured base saturation always wins. Up to 0.9.512 the calcareous chernozem of <code>make_sgp6_example("czarnoziemne")</code> (8 to 18 % CaCO3 from 45 cm) keyed out as “Fluventic Humic Dystrudepts”; it is now “Fluventic Eutrudepts”.</li>
 <li>The Plinthic subgroups (<code>sg_incept_plinthite_usda()</code>, Plinthic Quartzipsamments and Petraquepts) read the suffix v as plinthite only in the FAO and USDA notations, or when nothing is declared. In a notation that writes v for something else (Polish SGP6 rusty Bv, German KA5 and KA6 and Austrian OeBS verbraunt Bv, Romanian SRTS cambic Bv, Canadian vertic v) no plinthite is read from it, and in a declared notation soilKey does not know the test is left undecided, as <code>plinthite_fao88()</code> already does. The rusty sand of <code>make_sgp6_example("rdzawe")</code> was a “Plinthic Quartzipsamment” with no plinthite; it is now “Typic Quartzipsamments”.</li>
 </ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.512" id="soilkey-09512">soilKey 0.9.512<a class="anchor" aria-label="anchor" href="#soilkey-09512"></a></h2>
 <p>The decisions of 2026-12-11 on the audits of the Austrian, Polish, Cuban, Irish, Dutch and Romanian keys, and two WRB 2022 readings (Brunic and the Technosols without clay).</p>
