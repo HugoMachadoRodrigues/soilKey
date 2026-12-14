@@ -26,7 +26,7 @@ The requirements of the book that the data of a profile can show
 
 - \(c\) rock structure under 5 % of the volume (v0.9.499):
   `rock_structure_pct`, else `saprolite_pct`, a field observation,
-  absent when not recorded;
+  absent when not recorded (since v0.9.515 the result's notes say so);
 
 - \(f\) under 4 % weatherable minerals and under 6 % muscovite
   (v0.9.499): `weatherable_minerals_pct` and `muscovite_pct` where

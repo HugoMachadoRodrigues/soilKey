@@ -110,18 +110,21 @@ library passed as `ossl_library` (its `metadata$source`, e.g.
 or the `source_label` of
 [`read_spectral_library`](https://hugomachadorodrigues.github.io/soilKey/reference/read_spectral_library.md),
 followed by the library's region when it records one), or, for
-`method = "pretrained"`, the library the model was trained on (recorded
-by
-[`train_pls_from_ossl`](https://hugomachadorodrigues.github.io/soilKey/reference/train_pls_from_ossl.md);
-`"user-supplied models"` when the model carries no record). Without a
+`method = "pretrained"`, the user's model:
+`"user model trained on <library>"` when the model records the library
+it was trained on
+([`train_pls_from_ossl`](https://hugomachadorodrigues.github.io/soilKey/reference/train_pls_from_ossl.md)
+does), and `"user model"` otherwise. Every model of the pretrained path
+is the user's (passed as `ossl_models`); soilKey ships none. Without a
 library or models the note reads `"SYNTHETIC/<method>/<region>"`.
 
 The 95% interval is the backend's. For the pretrained PLS models of
 [`train_pls_from_ossl`](https://hugomachadorodrigues.github.io/soilKey/reference/train_pls_from_ossl.md)
-it is a normal interval of fixed width, the prediction plus or minus
-1.96 times the cross-validated RMSE of the model: the same width for
-every horizon, narrowed only where it is clipped to the physical limits
-of the property (see
+it is not specific to each sample: it is a normal interval of fixed
+width, the prediction plus or minus 1.96 times the cross-validated RMSE
+(RMSE_CV) of the model, the same width for every horizon and every
+spectrum, narrowed only where it is clipped to the physical limits of
+the property (see
 [`predict.soilKey_pls_model`](https://hugomachadorodrigues.github.io/soilKey/reference/predict.soilKey_pls_model.md)).
 The memory-based backends (`"mbl"`, `"plsr_local"`) build theirs from
 the standard deviation

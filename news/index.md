@@ -1,5 +1,33 @@
 # Changelog
 
+## soilKey 0.9.515
+
+Differences between the package and the editions found while writing the
+book’s equations (review of 9 December 2026), as decided on 14 December.
+Most had already been settled in 0.9.499; these are the remaining ones.
+
+- Canadian system: the Rego subgroups count only the B horizons the
+  edition names. Rego Gleysols need no Bg or Btjg; Rego Chernozems need
+  no Bm, Btj or Bt. Before, any B horizon kept a profile out of Rego.
+  For example, Ah/Bk/Cca is now Rego Dark Brown Chernozem, not Orthic.
+- SiBCS B latossolico: rock structure not recorded is still read as
+  under 5 %, and the notes now say so and name the layers (p. 59).
+- [`harmonize_to_gsm()`](https://hugomachadorodrigues.github.io/soilKey/reference/harmonize_to_gsm.md),
+  categorical mode: a slice gets a class only when horizons with a value
+  cover more than half of the depth the profile reaches in it; otherwise
+  `NA`. Among the recorded parts the class is the thickness-weighted
+  mode, as before.
+- Spectra: predictions by models passed in now say so in their
+  provenance notes (“user model trained on OSSL ICRAF-ISRIC/pretrained”,
+  or “user model/pretrained”). The documentation says plainly that the
+  95 % interval is the prediction plus or minus 1.96 RMSE_CV, the same
+  width for every horizon.
+- Spectra: the synthetic fallback no longer fails with “supplied seed is
+  not a valid integer” when the hashed seed is near the integer limit.
+- Comments only: the USDA Mollisol base-saturation zone (already the
+  Keys’ rule, p. 70) and the FAO 1974 oxic B CEC limit (already \<= 16,
+  p. 27).
+
 ## soilKey 0.9.514
 
 A reader of names of the Soviet soil classification of 1977 (roadmap

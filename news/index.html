@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.514</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.515</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,6 +52,17 @@
       <small>Source: <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.515" id="soilkey-09515">soilKey 0.9.515<a class="anchor" aria-label="anchor" href="#soilkey-09515"></a></h2>
+<p>Differences between the package and the editions found while writing the book’s equations (review of 9 December 2026), as decided on 14 December. Most had already been settled in 0.9.499; these are the remaining ones.</p>
+<ul><li>Canadian system: the Rego subgroups count only the B horizons the edition names. Rego Gleysols need no Bg or Btjg; Rego Chernozems need no Bm, Btj or Bt. Before, any B horizon kept a profile out of Rego. For example, Ah/Bk/Cca is now Rego Dark Brown Chernozem, not Orthic.</li>
+<li>SiBCS B latossolico: rock structure not recorded is still read as under 5 %, and the notes now say so and name the layers (p. 59).</li>
+<li>
+<code><a href="../reference/harmonize_to_gsm.html">harmonize_to_gsm()</a></code>, categorical mode: a slice gets a class only when horizons with a value cover more than half of the depth the profile reaches in it; otherwise <code>NA</code>. Among the recorded parts the class is the thickness-weighted mode, as before.</li>
+<li>Spectra: predictions by models passed in now say so in their provenance notes (“user model trained on OSSL ICRAF-ISRIC/pretrained”, or “user model/pretrained”). The documentation says plainly that the 95 % interval is the prediction plus or minus 1.96 RMSE_CV, the same width for every horizon.</li>
+<li>Spectra: the synthetic fallback no longer fails with “supplied seed is not a valid integer” when the hashed seed is near the integer limit.</li>
+<li>Comments only: the USDA Mollisol base-saturation zone (already the Keys’ rule, p. 70) and the FAO 1974 oxic B CEC limit (already &lt;= 16, p. 27).</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.514" id="soilkey-09514">soilKey 0.9.514<a class="anchor" aria-label="anchor" href="#soilkey-09514"></a></h2>
 <p>A reader of names of the Soviet soil classification of 1977 (roadmap item 16; Hugo’s decisions of 2026-12-14).</p>

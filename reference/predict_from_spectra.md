@@ -65,14 +65,16 @@ columns `horizon_idx`, `property`, `value`, `pi95_low`, `pi95_high`,
 When `pedon_or_spectra` is a `PedonRecord`, this function delegates to
 [`fill_from_spectra`](https://hugomachadorodrigues.github.io/soilKey/reference/fill_from_spectra.md)
 with `method = "pretrained"` and the predictions are written back to the
-pedon (with `source = "predicted_spectra"` provenance, and a note naming
-the library the models were trained on and the 95% interval, e.g.
-`"OSSL v1.2 south_america/pretrained; PI95=[18.2, 41.7]"`).
+pedon (with `source = "predicted_spectra"` provenance, and a note saying
+the models are the user's, naming the library they were trained on, and
+giving the 95% interval, e.g.
+`"user model trained on OSSL v1.2 south_america/pretrained; PI95=[18.2, 41.7]"`).
 
 The interval of a
 [`train_pls_from_ossl`](https://hugomachadorodrigues.github.io/soilKey/reference/train_pls_from_ossl.md)
-model has a fixed width, the prediction plus or minus 1.96 times its
-cross-validated RMSE, the same for every horizon (see
+model is a normal interval of fixed width, the prediction plus or minus
+1.96 times its cross-validated RMSE (RMSE_CV), the same for every
+horizon and every spectrum (see
 [`predict.soilKey_pls_model`](https://hugomachadorodrigues.github.io/soilKey/reference/predict.soilKey_pls_model.md));
 it is not an interval specific to each sample. When `pedon_or_spectra`
 is a numeric matrix or vector, this function returns the prediction

@@ -19,7 +19,7 @@ so that downstream classification can derive an evidence grade."><meta property=
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.514</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.515</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -178,15 +178,18 @@ number: the library passed as <code>ossl_library</code> (its
 <code>metadata$source</code>, e.g. <code>"OSSL v1.2"</code> from
 <code><a href="download_ossl_subset.html">download_ossl_subset</a></code> or the <code>source_label</code> of
 <code><a href="read_spectral_library.html">read_spectral_library</a></code>, followed by the library's region
-when it records one), or, for <code>method = "pretrained"</code>, the library
-the model was trained on (recorded by <code><a href="train_pls_from_ossl.html">train_pls_from_ossl</a></code>;
-<code>"user-supplied models"</code> when the model carries no record). Without
-a library or models the note reads <code>"SYNTHETIC/&lt;method&gt;/&lt;region&gt;"</code>.</p>
+when it records one), or, for <code>method = "pretrained"</code>, the user's
+model: <code>"user model trained on &lt;library&gt;"</code> when the model records
+the library it was trained on (<code><a href="train_pls_from_ossl.html">train_pls_from_ossl</a></code> does),
+and <code>"user model"</code> otherwise. Every model of the pretrained path is
+the user's (passed as <code>ossl_models</code>); soilKey ships none. Without a
+library or models the note reads <code>"SYNTHETIC/&lt;method&gt;/&lt;region&gt;"</code>.</p>
 <p>The 95% interval is the backend's. For the pretrained PLS models of
-<code><a href="train_pls_from_ossl.html">train_pls_from_ossl</a></code> it is a normal interval of fixed width,
-the prediction plus or minus 1.96 times the cross-validated RMSE of the
-model: the same width for every horizon, narrowed only where it is
-clipped to the physical limits of the property (see
+<code><a href="train_pls_from_ossl.html">train_pls_from_ossl</a></code> it is not specific to each sample: it
+is a normal interval of fixed width, the prediction plus or minus 1.96
+times the cross-validated RMSE (RMSE_CV) of the model, the same width for
+every horizon and every spectrum, narrowed only where it is clipped to
+the physical limits of the property (see
 <code><a href="predict.soilKey_pls_model.html">predict.soilKey_pls_model</a></code>). The memory-based backends
 (<code>"mbl"</code>, <code>"plsr_local"</code>) build theirs from the standard
 deviation <code><a href="https://l-ramirez-lopez.github.io/resemble/reference/mbl.html" class="external-link">resemble::mbl()</a></code> gives for each sample.

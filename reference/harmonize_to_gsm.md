@@ -73,12 +73,20 @@ systematically.
 the horizon schema) cannot be splined. Instead, for each target GSM
 interval, we pick the modal value weighted by the depth-overlap fraction
 with the input horizons. Ties broken by uppermost-input-horizon
-precedence. Since v0.9.499 the horizons that record no value count as
-one more value, "not recorded": the leading value is taken only when its
-overlap exceeds theirs, and the slice is `NA` otherwise (absent for a
-field observation such as clay films, undecided for a colour or a
-structure). The depth of a slice below the deepest horizon is not
-counted, as for the numeric attributes.
+precedence. Since v0.9.515 a slice gets a class only when the horizons
+that record a value cover more than half of it; otherwise the slice is
+`NA` (absent for a field observation such as clay films, undecided for a
+colour or a structure). Among the parts that record a value, the class
+is the thickness-weighted mode above. "The slice" here is the part of it
+the profile reaches: the depth of a slice below the deepest horizon (or
+above the uppermost one) is not counted, as for the numeric attributes,
+while a gap between horizons counts as depth without a value. So the
+100-200 cm slice of a profile whose Bt2 enters it by 5 cm with common
+clay films and whose C, with no clay films recorded, fills the next 45
+cm has no clay films (5 of 50 cm), and a 0-100 cm slice split between
+two recorded values over 30 cm each and 40 cm with nothing recorded
+takes the value of the upper one (60 of 100 cm recorded, a tie between
+the two).
 
 ## References
 
