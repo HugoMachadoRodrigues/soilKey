@@ -151,7 +151,7 @@
           else if (startsWith(rest, "i")) "Ai" else if (startsWith(rest, "a")) "Ag" else "A",
     "B" = if (grepl("t", rest)) "Bt" else if (grepl("h", rest) && grepl("s", rest)) "Bh,s"
           else if (grepl("s", rest)) "Bs" else if (grepl("h", rest)) "Bh" else "Bv",
-    "P" = "Bv",
+    "P" = { flags <- c(flags, "pelosol"); "Bv" },
     "T" = { flags <- c(flags, "terra"); "Bv" },
     "S" = if (grepl("d", rest)) "S" else "P",
     "G" = if (grepl("^or", rest)) "Go,r" else if (grepl("^ro", rest)) "Gr,o"
@@ -175,4 +175,29 @@
     oc <- paste0("A", oc)
   }
   list(code = oc, flags = unique(flags))
+}
+
+# v0.9.512 (Hugo, 2026-12-11, item 17): two letters of a designation that the
+# KA5 route loses, read from the designation as written. (a) The plough sign:
+# an A written with p (Ap, A1p, 2Ap) stays an Ap, whatever A the recogniser
+# read from the data, so the Kultur-Rohboden, Rumpf-Tschernosem and
+# Paratschernosem keep their plough sign (79 pp. 46-47, 63; D32, item 6).
+# (b) A P written where the notation is not declared is the KA5 Pelosol
+# horizon or the OeBS perched-water P (79 p. 16): where the recogniser read
+# it as the Pelosol (mapped to Bv), the OeBS P stays a candidate, so the
+# horizon is undecided between the two. `k` is ka5_row()'s list(codes,
+# flags); `pelosol`: the KA5 reading is (or may be) the Pelosol P.
+.oebs_ka5_letters <- function(k, designation, pelosol = FALSE) {
+  if (length(designation) != 1L || is.na(designation) || !length(k$codes)) return(k)
+  d <- gsub("[[:space:]]", "", as.character(designation))
+  d <- sub("^(I{1,3}|IV|V|[0-9]+)(?=[A-Z])", "", d, perl = TRUE)
+  if (grepl("^A[0-9]*p", d) && any(k$codes == "A")) {
+    k$codes <- unique(ifelse(k$codes == "A", "Ap", k$codes))
+    k$flags <- unique(c(k$flags, "plough_written"))
+  }
+  if (isTRUE(pelosol) && grepl("^P([^A-Z]|$)", d) && !any(grepl("P", .oc_caps(k$codes)))) {
+    k$codes <- unique(c(k$codes, "P"))
+    k$flags <- unique(c(k$flags, "p_pelosol_or_pseudogley"))
+  }
+  k
 }

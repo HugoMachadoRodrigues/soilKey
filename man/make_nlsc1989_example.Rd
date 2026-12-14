@@ -29,7 +29,7 @@ a bruine enkeerdgrond (eerd, 4r) and a poldervaaggrond in marine clay
 (vaag, 5p). Ten more show other subgroups: \code{"meer"} (1t),
 \code{"moer"} (2n), \code{"veld"} (2r), \code{"beemd"} (3b),
 \code{"tuin"} (4w), \code{"akker"} (4t), \code{"slik"} (5f),
-\code{"duin"} (5t), \code{"vorst"} (5v, read from its Bw: grade C) and
+\code{"duin"} (5t), \code{"vorst"} (5v, keyed by its Bw) and
 \code{"ooi"} (5x). They are not real profiles.
 }
 \examples{

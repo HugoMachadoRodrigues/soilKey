@@ -20,7 +20,7 @@ readings:
     topic: "Subtypes: a closed list"
     page: "pp. 11, 15; type tables"
     decided: "Hugo, 2026-12-09"
-    reading: "The set of adjectives of the profile that pass, within the vocabulary of the type, must equal one listed subtype; otherwise the subtype is 'combination not listed', the adjectives go in a warning and the name stops at the type. Háplico only where listed and only when no adjective of the type passes. An undecided adjective: every completion is tried, and the subtype is given only when all give the same one."
+    reading: "The set of adjectives of the profile that pass, within the vocabulary of the type, must equal one listed subtype; otherwise the subtype is 'combination not listed', the adjectives go in a warning and the name stops at the type. Háplico only where listed and only when no adjective of the type passes. An undecided adjective: every completion is tried, and the subtype is given only when all give the same one. Confirmed by Hugo, 2026-12-11 (v0.9.512, item 21): an adjective outside the vocabulary of the type is not tested, so a Ferralítico Rojo (FRR) whose A is húmico desaturado (organic matter 4 % or more, base saturation under 50 %) is FRR háplico, since húmico desaturado is not among the FRR adjectives (p. 15)."
   - item: 4
     topic: "The diagnostic-profile formula is output"
     page: "pp. 36-37"
@@ -50,7 +50,7 @@ readings:
     topic: "Colour classes"
     page: "p. 32; chapters"
     decided: "Hugo, 2026-12-09"
-    reading: "Rojo: hue redder than 5YR, moist value 6 or less, chroma above 2, dry value not more than one unit above the moist one where recorded. Rojo amarillento: hue 5YR (Alíticos). Amarillo and amarillento: 7.5YR or yellower, value 4 or more, chroma 5 or more. Rojo oscuro: rojo with a moist value of 3 or less (soilKey's value, not in the text). Pardo rojizo: 5YR, value and chroma 2 or more. The colour is read in the thickest B row carrying the main code. 7.5YR with a chroma under 5 has no class: the type is undecided."
+    reading: "Rojo: hue redder than 5YR, moist value 6 or less, chroma above 2, dry value not more than one unit above the moist one where recorded. Rojo amarillento: hue 5YR (Alíticos). Amarillo and amarillento: 7.5YR or yellower, value 4 or more, chroma 5 or more. Rojo oscuro: rojo with a moist value of 3 or less (soilKey's value, not in the text). Pardo rojizo: 5YR, value and chroma 2 or more. The colour is read in the thickest B row carrying the main code. 7.5YR with a chroma under 5 has no class: the type is undecided. Confirmed by Hugo, 2026-12-11 (v0.9.512, item 20): the colour is decisive for the ferralítico horizon, so a B in none of the classes of p. 32, such as 7.5YR 3/6 (yellow asks a value of 4 or more), is not ferralítico even with a CEC of the clay of 16, and with no residual class (item 2) such a profile gets no agrupamiento."
   - item: 10
     topic: "Férrico"
     page: "pp. 20-21, 43-44"
@@ -170,7 +170,7 @@ readings:
     topic: "Placing the horizons"
     page: "pp. 16-19, 36-37"
     decided: "Hugo, 2026-12-09"
-    reading: "The B is the B, BA, (B), Bw and BC rows starting within 100 cm (the AB rows are not B); without designations, the mineral rows under the first one. A leading Roman or Arabic numeral (discontinuity) is dropped. The A is the run of A rows from the mineral surface (the first mineral row without designations). Without designations the Poco Evolucionados (no B) and the Húmico Sialíticos (no defined B) are undecided, unless an argílico (a B) or a sandy profile to 100 cm (no B) decides it."
+    reading: "The B is the B, BA, (B), Bw and BC rows starting within 100 cm (the AB rows are not B); without designations, the mineral rows under the first one. A leading Roman or Arabic numeral (discontinuity) is dropped. The A is the run of A rows from the mineral surface (the first mineral row without designations). Without designations the Poco Evolucionados (no B) and the Húmico Sialíticos (no defined B) are undecided, unless an argílico (a B) or a sandy profile to 100 cm (no B) decides it. Without designations a row of single-grain structure or of loamy sand or coarser (the sandy limit of p. 35, item 19) is not taken as a B: a main horizon that would pass there is undecided, with a note (Hugo, 2026-12-11, v0.9.512, item 8; before, a quartz sand without designations became a Pardo Sialítico through the colour stand-in of item 11). A Rendzina-like profile without designations whose AC is blocky and clayey is still read as a Pardo: its rows are neither single grain nor sandy."
   - item: 34
     topic: "Agrogénico thresholds"
     page: "p. 25"

@@ -31,7 +31,7 @@ citation: >
   Österreichischen Bodenkundlichen Gesellschaft 67, Wien.
 citation_short: "Nestroy et al. (2011). Österreichische Bodensystematik 2000 in der revidierten Fassung von 2011. Mitt. Österr. Bodenkundl. Ges. 79."
 version: "Revision of 2011 (Heft 79), keyed in the couplet order of the key of 2002 (Heft 67) rewired to the classes and thresholds of 2011"
-implementation_status: "soilKey v0.9.503 -- the 2 orders, 13 classes and 46 types of 2011, keyed by the 61 couplets of 2002 written as 71 exits, and the 73 subtypes where their criterion is measured or recorded; the varieties are open lists and are not keyed. The OeBS notation is read where it is declared; other profiles are read through the KA5 recogniser, whose numbers stand in where the OeBS prints none (provisional)."
+implementation_status: "soilKey v0.9.503 -- the 2 orders, 13 classes and 46 types of 2011, keyed by the 61 couplets of 2002 written as 72 exits (one per path to a type; 71 until 0.9.511 was a miscount, item 4 of 2026-12-11), and the 73 subtypes where their criterion is measured or recorded; the varieties are open lists and are not keyed. The OeBS notation is read where it is declared; other profiles are read through the KA5 recogniser, whose numbers stand in where the OeBS prints none (provisional)."
 source: |
   Heft 79 (2011): the classes, types, subtypes and thresholds in force; Heft
   67 (2002): the only key, its couplets 1-61 (pp. 23-43). The 35 differences

@@ -95,6 +95,17 @@
   bv <- .srts_cambic(x)$passed
   sp <- .srts_or(.srts_spodic(x)$passed, .srts_bcp(x)$passed)
   cca <- .srts_cca(x)$passed
+  # v0.9.512 (Hugo, 2026-12-11, item 15 (b), reading R15): under an Ao (an
+  # A that is neither Am nor Au) the Cca does not close the Protisoluri: an
+  # Ao over an AC over a Cca is a Regosol (pp. 59, 85, which allow other
+  # horizons too weakly expressed; its carbonates give the calcaric subtype
+  # when they reach the A, p. 69). Under an Am or Au the Cca stays specific
+  # (an Am over an AC and a Cca is a Cernisol, reading R14); an A of unknown
+  # kind leaves it undecided.
+  if (isTRUE(cca)) {
+    ak <- .srts_a_kind(x)
+    if (identical(ak, "o")) cca <- FALSE else if (is.na(ak)) cca <- NA
+  }
   bzy <- .srts_runs(x, .srts_bzy_rows(x), min_th = 25, open = FALSE)$passed
   an <- .srts_runs(x, .srts_andic_rows(x), min_th = 30, top_max = 25, open = FALSE)$passed
   g <- .srts_redox_within(x, "Gr", 50)$passed
@@ -187,6 +198,8 @@ protisoluri_srts <- function(pedon) {
     if (is.na(first_c)) FALSE else all(k[seq_len(first_c - 1L)] %in% c("A", "AC"))
   }
   v <- .srts_and(.srts_not(sp), .srts_any(c(p1, p2, p3, p4)))
+  if (isTRUE(v) && isTRUE(.srts_cca(x)$passed))
+    .srts_flag(x, "Cca under an Ao not counted as a specific horizon: Protisoluri (reading R15)")
   .srts_gate("no specific diagnostic horizon; rock, skeleton or A over C (PRO)", v, x,
              c("designation", "clay_pct", "coarse_fragments_pct"), "p. 78")
 }
@@ -256,8 +269,25 @@ cernisoluri_srts <- function(pedon) {
   amf <- .srts_amf(x)
   ac_bv <- .srts_or(.srts_cambic(x)$passed, any(x$masters %in% c("AC")))
   p2 <- .srts_all(c(amf, ac_bv, .srts_cca(x, top_max = 90)$passed))
-  v <- .srts_or(p1, p2)
-  .srts_gate("Am over AC, AR, Bv or Bt with mollic colours; or Amf and Cca from 90 cm (CER)", v, x,
+  # v0.9.512 (Hugo, 2026-12-11, item 15 (a), reading R14): an Am over an AC
+  # of any colour passes when a Cca starts within 125 cm (200 cm under a
+  # coarse Am), the carbonate window of the Kastanoziom and Cernoziom (p.
+  # 82), as the Amf path of p. 79 takes an AC or Bv of any colour over a
+  # Cca. Without it such steppe soils got no class: the AC failed the colour
+  # test, the Luvisoluri and Cambisoluri need a Bt or Bv, and the Cca
+  # closed the Protisoluri (reading R12). Flagged, no grade cap.
+  p3 <- FALSE
+  am <- .srts_dark_a(x, "m")
+  if (!(am$passed %in% FALSE) && length(am$rows)) {
+    nxt <- .srts_below(x, am$rows[length(am$rows)])
+    ac <- if (is.na(nxt)) FALSE else if (is.na(x$masters[nxt])) NA else x$masters[nxt] == "AC"
+    lim <- if (isTRUE(.srts_a_coarse(x))) 200 else 125
+    p3 <- .srts_all(c(am$passed, ac, .srts_cca(x, top_max = lim)$passed))
+    if (isTRUE(p3) && !isTRUE(p1) && !isTRUE(p2))
+      .srts_flag(x, "Am over an AC of any colour with a Cca within 125 cm (200 cm coarse): Cernisoluri (reading R14)")
+  }
+  v <- .srts_or(p1, .srts_or(p2, p3))
+  .srts_gate("Am over AC, AR, Bv or Bt with mollic colours; or Amf and Cca from 90 cm; or Am over AC and Cca from 125 cm (CER)", v, x,
              c("munsell_value_moist", "munsell_chroma_moist", "oc_pct", "bs_pct", "coatings_value_moist"), "p. 79")
 }
 
@@ -624,6 +654,11 @@ classify_ro_srts2012 <- function(pedon, rules = NULL,
     res$warnings <- c(res$warnings, paste("Rests on a number the text does not give (evidence grade C at best):", sort(cp)))
   }
   fl <- ls(x$flags)
+  # v0.9.512 (Hugo, 2026-12-11, item 15): readings R14 and R15 take nothing
+  # unrecorded as met; they are reported as readings
+  rd <- grepl("\\(reading R1[45]\\)$", fl)
+  if (any(rd)) res$warnings <- c(res$warnings, paste("Reading of the key (Hugo, 2026-12-11):", sort(fl[rd])))
+  fl <- fl[!rd]
   if (length(fl)) res$warnings <- c(res$warnings, paste("Read as met although not recorded:", sort(fl)))
   res
 }

@@ -89,7 +89,7 @@ readings:
   - item: 21
     topic: "Duinvaag versus vorstvaag"
     page: "89 p. 159, step 62; p. 38"
-    reading: "A Bw makes a vorstvaaggrond (letter, grade C); without one, a layer_origin naming dune, drift sand or stuifzand makes a duinvaaggrond; neither recorded, the subgroup is undecided."
+    reading: "A Bw makes a vorstvaaggrond; without one, a layer_origin naming dune, drift sand or stuifzand makes a duinvaaggrond; neither recorded, the subgroup is undecided. The Bw is the horizon the text names (89 pp. 38, 159); its letter stands in for the brown colour (item 18, grade C) only when no moist colour of the Bw is recorded (Hugo, 2026-12-11, v0.9.512; before, the letter reading and its grade cap were attached even with the colour recorded)."
   - item: 22
     topic: "Calcareous rock within 40 cm"
     page: "89 pp. 67, 92"
@@ -129,7 +129,7 @@ readings:
   - item: extra
     topic: "Hydromorphic characteristics of earth and vague soils"
     page: "89 p. 80; 24 p. 30"
-    reading: "(a) a Cr starting within 80 cm; (b) a niet-gerijpte ondergrond; (c) a moerige bovengrond; (d) a moerig layer starting within 80 cm; (e) sand with an A under 50 cm: no iron coatings in the first row under the A that records them; (f) zavel or klei with an A under 50 cm: rust starting within 50 cm in a matrix of chroma 2 or less (item 18: a g in a row without colour)."
+    reading: "(a) a Cr starting within 80 cm; (b) a niet-gerijpte ondergrond; (c) a moerige bovengrond; (d) a moerig layer starting within 80 cm; (e) sand with an A under 50 cm: no iron coatings in the first row under the A that records them; (f) zavel or klei with an A under 50 cm: rust starting within 50 cm in a matrix of chroma 2 or less (item 18: a g in a row without colour). 'Under 50 cm' renders the book's 'dunner dan 50 cm' (89 p. 80) and means an A of 50 cm or less, that is, not a dikke A (more than 50 cm, p. 67): the key names the complement of the dikke A with the same words ('Overige eerdgronden (nl. die met een A dunner dan 50 cm)', step 9b, p. 106; also step 2a, p. 101, and steps 23b and 24b), so an A of exactly 50 cm is tested by (e) and (f) (Hugo, 2026-12-11, v0.9.512, item 23; the reading of 0.9.504, unchanged); a vergraven topsoil counts as thin."
   - item: extra
     topic: "Podzol B"
     page: "89 pp. 72-76; 24 p. 29"
@@ -142,3 +142,7 @@ readings:
     topic: "Known difference from the book: the gooreerdgrond"
     page: "89 pp. 146-147; 24 p. 28, table 2.6"
     reading: "The gooreerdgrond printed on p. 147 has an Ap of 10YR 3/2, which meets the brown colours of table 2.6 (value plus chroma 5, above 4.5, chroma 2): the key makes it a bruine beekeerdgrond (4.2.2.1, 4h), not a gooreerdgrond (4.2.2.2). Hugo, 2026-12-09: the key's result is kept, with no exception; the difference from the printed label is recorded here and in the tests."
+  - item: extra
+    topic: "Undecided orders: candidates or not classified"
+    page: "89 p. 102, steps 4a-4b"
+    reading: "When the order is undecided, the name lists the candidate orders and adds 'or not classified' only when some completion of the undecided criteria could leave every order failing. The vaaggronden are the complement among the mineral soils, and a peaty soil that is not veen is an eerdgrond unless consolidated chalk lies within 40 cm; so when moerige_gronden or krijt40 is decided FALSE, one of the candidates holds and 'or not classified' is dropped. Rows without a designation that may belong to the A make the minerale eerdlaag undecided for want of the designation too, and missing_data lists it (Hugo, 2026-12-11, v0.9.512, item 11)."

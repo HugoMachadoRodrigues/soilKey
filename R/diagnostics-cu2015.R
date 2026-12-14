@@ -331,8 +331,21 @@
   c30 <- ifelse(is.na(x$cecc), NA, x$cecc > 30)
   frs <- f(ifelse(.cu_confirm(x, "frs"), .cu_vand(c30, fe_frs), FALSE))
   sial <- f(ifelse(.cu_confirm(x, "sial"), .cu_vand(c30, fe_sial), FALSE))
+  # v0.9.512 (Hugo, 2026-12-11, item 8): without designations every mineral
+  # row under the first is taken as a possible B; a row of single-grain
+  # structure, or of loamy sand or coarser (the sandy limit of p. 35, item
+  # 19), cannot be shown to be a B (the main horizons of pp. 20-22 all have
+  # a B structure), so a main horizon that would pass there is undecided
+  doubt <- rep(FALSE, x$n)
+  if (!x$designated) {
+    sg <- !is.na(x$st) & grepl("single ?grain|loose", x$st)
+    sandy <- !is.na(x$tex) & toupper(x$tex) %in% c("S", "LS")
+    doubt <- inB & (sg | sandy)
+    und <- function(v) ifelse(doubt & v %in% TRUE, NA, v)
+    al <- und(al); frt <- und(frt); fral <- und(fral); frc <- und(frc); frs <- und(frs); sial <- und(sial)
+  }
   list(B = b, al = al, frt = frt, fral = fral, frc = frc, frs = frs, sial = sial,
-       frs_si = inB & si & !(c30 %in% FALSE), sial_si = inB & si & !(c30 %in% FALSE))
+       frs_si = inB & si & !(c30 %in% FALSE), sial_si = inB & si & !(c30 %in% FALSE), doubt = doubt)
 }
 
 # The thickest B row carrying a main code (item 9: the colour and the CEC of
@@ -366,8 +379,14 @@
   }
   .cu_result(name, passed, which(v %in% TRUE),
              list(B_rows = m$B, rows = which(v %in% TRUE), stand_in = length(si) > 0L),
-             if (is.na(passed)) .CU_MAIN_COLS[[code]] else character(0), where,
-             notes = if (length(si)) si else if (!length(m$B)) "No B horizon within 100 cm." else NA_character_)
+             if (is.na(passed)) c(.CU_MAIN_COLS[[code]], if (any(m$doubt[m$B])) "designation") else character(0), where,
+             notes = {
+               dn <- if (any(m$doubt[m$B] & is.na(v[m$B]))) paste(
+                 "No designations (item 8): rows of single-grain structure or of loamy sand or coarser",
+                 "are not taken as a B; the horizon is undecided there.") else character(0)
+               nn <- c(si, dn)
+               if (length(nn)) paste(nn, collapse = " ") else if (!length(m$B)) "No B horizon within 100 cm." else NA_character_
+             })
 }
 
 # ---- other horizons and properties --------------------------------------------------

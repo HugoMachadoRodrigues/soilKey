@@ -212,13 +212,14 @@ test_that("v0.9.316 Brunic: a whole cambic horizon is not Brunic; sand layers st
                 munsell_value_moist = c(3, 4, 5), munsell_chroma_moist = c(2, 6, 4))
   expect_false(qual_brunic(p)$passed)
   # a brown sandy B over a paler sand: criterion 1 fails unless the sand is very
-  # fine, which soilKey cannot tell, so undecided
+  # fine; with very_fine_sand_pct not recorded it stays undecided (v0.9.512,
+  # item 7: the column is now named as missing)
   s <- p$clone(deep = TRUE)
   s$horizons$clay_pct <- c(3, 3, 1); s$horizons$silt_pct <- c(6, 6, 3)
   s$horizons$sand_pct <- c(91, 91, 96)
   r <- qual_brunic(s)
   expect_true(is.na(r$passed))
-  expect_true(any(grepl("very fine sand", r$missing)))
+  expect_true(any(grepl("very_fine_sand", r$missing)))
   # the only sandy layer is a plough layer (criterion 4): not Brunic
   ap <- s$clone(deep = TRUE); ap$horizons$designation <- c("Ap1", "Ap2", "C")
   ap$horizons$clay_pct <- c(10, 3, 8); ap$horizons$silt_pct <- c(30, 6, 25)

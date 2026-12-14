@@ -489,8 +489,9 @@ test_that("the subgroup examples key to their subgroup", {
   for (o in names(want)) {
     r <- classify_nlsc1989(make_nlsc1989_example(o), on_missing = "silent")
     expect_identical(utils::tail(r$levels$point_code, 1L), want[[o]], info = o)
-    # only the vorstvaaggrond rests on a letter (its Bw, item 21)
-    expect_identical(r$evidence_grade, if (o == "vorst") "C" else "A", info = o)
+    # v0.9.512 (Hugo, 2026-12-11, item 11): the Bw of the vorstvaaggrond has
+    # its colour recorded, so no letter reading caps it any more (was "C")
+    expect_identical(r$evidence_grade, "A", info = o)
   }
 })
 

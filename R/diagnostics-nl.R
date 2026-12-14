@@ -464,14 +464,19 @@
 
   # ---- minerale eerdlaag (89 pp. 65-67; 24 p. 28) ---------------------------
   ar <- a_rows
+  # v0.9.512 (Hugo, 2026-12-11, item 11): the eerdlaag is sought in the A
+  # horizons, found from the letters (89 pp. 65-67); rows without a
+  # designation that may belong to the A leave it undecided for want of the
+  # designation too, and the missing data say so
+  a_des <- if (!is.na(a_max) && a_max > a_min) M_DES else character(0)
   t1 <- sum(x$thick[ar][x$rank_lo[ar] >= 6], na.rm = TRUE)
   t1p <- sum(x$thick[ar][x$rank_hi[ar] >= 6], na.rm = TRUE) + (a_max - a_min)
-  r1 <- .nl_tv(if (t1 >= 15) TRUE else if (t1p < 15) FALSE else NA, M_OM)
+  r1 <- .nl_tv(if (t1 >= 15) TRUE else if (t1p < 15) FALSE else NA, c(M_OM, a_des))
   ok2 <- x$rank_lo[ar] >= 3 & !is.na(x$val[ar]) & x$val[ar] < 3.5 & !is.na(c_val) & x$val[ar] <= c_val - 1
   pos2 <- x$rank_hi[ar] >= 3 & (is.na(x$val[ar]) | x$val[ar] < 3.5) & (is.na(c_val) | is.na(x$val[ar]) | x$val[ar] <= c_val - 1)
   t2 <- sum(x$thick[ar][ok2], na.rm = TRUE)
   t2p <- sum(x$thick[ar][pos2], na.rm = TRUE) + (a_max - a_min)
-  r2 <- .nl_tv(if (t2 >= 15) TRUE else if (t2p < 15) FALSE else NA, c(M_OM, M_COL))
+  r2 <- .nl_tv(if (t2 >= 15) TRUE else if (t2p < 15) FALSE else NA, c(M_OM, M_COL, a_des))
   a_nonmoerig <- if (!length(ar)) .nl_tv(FALSE) else if (any(x$moerig[ar] %in% TRUE)) .nl_tv(FALSE)
                  else if (all(x$moerig[ar] %in% FALSE)) .nl_tv(TRUE) else .nl_tv(NA, M_OM)
   r3 <- .nl_and(f$dikke_a, a_nonmoerig)
@@ -793,6 +798,12 @@
                 c(M_COL, "redoximorphic_features_pct"),
                 letters = if (any(flet[fv %in% TRUE]) && !any(fv[!flet] %in% TRUE)) L18("rust in a low-chroma matrix within 50 cm (g)")
                           else if (!any(fv %in% TRUE) && any(flet)) L18("no rust in a low-chroma matrix within 50 cm (no g)") else character(0))
+  # v0.9.512 (Hugo, 2026-12-11, item 23): "een A dunner dan 50 cm" of
+  # criteria (e) and (f) (89 p. 80) is read as "not a dikke A", an A of 50
+  # cm or less: the key names the complement of the dikke A (more than 50
+  # cm, p. 67) with the same words, "Overige eerdgronden (nl. die met een A
+  # dunner dan 50 cm)" (step 9b, p. 106), and so in step 2a (p. 101) and
+  # steps 23b and 24b; the reading of 0.9.504, unchanged, now stated
   thinA <- .nl_not(f$dikke_a)
   h_ef <- .nl_or(.nl_and(f$zandgrond, thinA, h_e), .nl_and(.nl_not(f$zandgrond), thinA, h_f))
   f$hydro_eerd_vaag <- .nl_or(h_a, f$niet_gerijpte_ondergrond, f$moerige_bovengrond, h_d, h_ef)
@@ -838,8 +849,14 @@
   # ---- duin and vorst (item 21) --------------------------------------------------
   bw <- which(x$masterB & .nl_has(d$suffix, "w"))
   dune <- grepl("dune|duin|drift|stuif", x$origin)
-  f$vorst <- if (length(bw)) .nl_tv(TRUE, letters = L18("a brown Bw")) else .nl_tv(FALSE)
-  f$duin <- if (length(bw)) .nl_tv(FALSE, letters = L18("a brown Bw"))
+  # v0.9.512 (Hugo, 2026-12-11, item 11): the Bw is the horizon the text
+  # names (89 pp. 38, 159: "de duidelijk bruin gekleurde horizont is een
+  # Bw-horizont"); the letter stands in for its brown colour (item 18, grade
+  # C) only when no moist colour of the Bw is recorded
+  bw_lets <- if (length(bw) && any(is.na(x$val[bw]) | is.na(x$chroma[bw]))) L18("a brown Bw") else character(0)
+  bw_note <- if (length(bw) && !length(bw_lets)) "a Bw with its moist colour recorded (89 pp. 38, 159)" else character(0)
+  f$vorst <- if (length(bw)) .nl_tv(TRUE, letters = bw_lets, notes = bw_note) else .nl_tv(FALSE)
+  f$duin <- if (length(bw)) .nl_tv(FALSE, letters = bw_lets, notes = bw_note)
     else if (any(dune)) .nl_tv(TRUE) else .nl_tv(NA, "layer_origin", notes = "duin or vorst: neither a Bw nor a dune or drift-sand origin is recorded (item 21)")
 
   f$mineraal <- .nl_and(.nl_not(f$veen), .nl_not(f$moerige_gronden))

@@ -47,7 +47,8 @@ test_that("the system is registered", {
   r <- classify_sgp6(make_sgp6_example("brunatnoziemne"), on_missing = "silent")
   expect_identical(r$system_id, "sgp6")
   rd <- yaml::read_yaml(system.file("rules", "sgp6", "readings.yaml", package = "soilKey"))$readings
-  expect_length(rd, 49L)
+  # v0.9.512 (Hugo, 2026-12-11, items 14 and 22): readings 50 and 51 added
+  expect_length(rd, 51L)
   st <- yaml::read_yaml(system.file("rules", "sgp6", "subtypes.yaml", package = "soilKey"))
   expect_identical(sum(lengths(st$subtypes)), 183L)
   expect_length(st$subtypes, 30L)
@@ -62,7 +63,9 @@ test_that("each example keys to its order and type with nothing undecided", {
   for (t in names(want)) {
     k <- sgp6_codes(make_sgp6_example(t))
     expect_identical(paste(k$order, k$type, sep = "/"), want[[t]], info = t)
-    expect_identical(k$grade, "A", info = t)
+    # v0.9.512 (Hugo, 2026-12-11, item 14): the rusty soil has no laboratory
+    # data for path 3b of the spodik; reading 50 decides it, grade B
+    expect_identical(k$grade, if (t == "rdzawe") "B" else "A", info = t)
     expect_length(k$res$provisional_because %||% character(0), 0L)
   }
   expect_match(sgp6_codes(make_sgp6_example("plowoziemne"))$name, "^Gleby p\u0142owe typowe")

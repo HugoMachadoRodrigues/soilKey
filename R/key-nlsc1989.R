@@ -94,6 +94,24 @@ classify_nlsc1989 <- function(pedon, rules = NULL,
   }
   attr(res$missing_data, "by_class") <- by_class
 
+  # v0.9.512 (Hugo, 2026-12-11, item 11): "or not classified" holds only
+  # when some completion of the undecided criteria leaves every order
+  # failing. The vaaggronden are the complement among the mineral soils
+  # (step 4b, 89 p. 102) and a peaty soil that is not veen is an eerdgrond
+  # unless consolidated chalk lies within 40 cm (step 4a), so when the soil
+  # is known not to be peaty (moerige_gronden FALSE), or to have no such
+  # rock (krijt40 FALSE), one of the candidates holds and the name lists
+  # them only.
+  if (is.character(res$name) && length(res$name) == 1L && isTRUE(grepl(", or not classified]$", res$name))) {
+    a <- .nl_analyse(pedon)
+    if (isFALSE(a$moerige_gronden$value) || isFALSE(a$krijt40$value)) {
+      pre <- sub(":.*$", "", res$name)
+      cand <- sub(", or not classified]$", "", sub("^\\[Undecided in the [^:]*: ", "", res$name))
+      cand <- sub(", ([^,]*)$", " or \\1", cand)
+      res$name <- sprintf("%s: %s]", pre, cand)
+    }
+  }
+
   # v0.9.504 (Hugo, 2026-12-09, nl_bodem item 24): the point code of the
   # subgroup (24 pp. 63-75)
   lv <- res$levels
@@ -213,7 +231,7 @@ nlsc1989_correspondence <- function() {
 #' (vaag, 5p). Ten more show other subgroups: \code{"meer"} (1t),
 #' \code{"moer"} (2n), \code{"veld"} (2r), \code{"beemd"} (3b),
 #' \code{"tuin"} (4w), \code{"akker"} (4t), \code{"slik"} (5f),
-#' \code{"duin"} (5t), \code{"vorst"} (5v, read from its Bw: grade C) and
+#' \code{"duin"} (5t), \code{"vorst"} (5v, keyed by its Bw) and
 #' \code{"ooi"} (5x). They are not real profiles.
 #'
 #' @param order One of the orders \code{"veen"}, \code{"podzol"},
