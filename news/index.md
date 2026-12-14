@@ -1,5 +1,31 @@
 # Changelog
 
+## soilKey 0.9.513
+
+Two USDA names on the Polish examples (item 12 of the national audits,
+decided on 2026-12-11).
+
+- `eutric_inceptisol_usda()` (Eutrudepts, KST 13th ed., item KFF): a
+  layer between 25 and 75 cm with free carbonates (`caco3_pct` above 0
+  or a recorded effervescence) and no `bs_pct` is read as
+  base-saturated, since the NH4OAc base saturation of a calcareous layer
+  is 100 %. The reading is an inference: it is listed in `$warnings` and
+  caps the evidence grade at C. A measured base saturation always wins.
+  Up to 0.9.512 the calcareous chernozem of
+  `make_sgp6_example("czarnoziemne")` (8 to 18 % CaCO3 from 45 cm) keyed
+  out as “Fluventic Humic Dystrudepts”; it is now “Fluventic
+  Eutrudepts”.
+- The Plinthic subgroups (`sg_incept_plinthite_usda()`, Plinthic
+  Quartzipsamments and Petraquepts) read the suffix v as plinthite only
+  in the FAO and USDA notations, or when nothing is declared. In a
+  notation that writes v for something else (Polish SGP6 rusty Bv,
+  German KA5 and KA6 and Austrian OeBS verbraunt Bv, Romanian SRTS
+  cambic Bv, Canadian vertic v) no plinthite is read from it, and in a
+  declared notation soilKey does not know the test is left undecided, as
+  `plinthite_fao88()` already does. The rusty sand of
+  `make_sgp6_example("rdzawe")` was a “Plinthic Quartzipsamment” with no
+  plinthite; it is now “Typic Quartzipsamments”.
+
 ## soilKey 0.9.512
 
 The decisions of 2026-12-11 on the audits of the Austrian, Polish,
