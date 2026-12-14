@@ -1042,25 +1042,63 @@ fera_gleysol_cssc <- function(pedon, btgf = FALSE, min_cm = 10) {
                "Ch 3, p. 42; Ch 2, pp. 13-14; Ch 7, pp. 85-87")
 }
 
-#' Rego Gleysols (CSSC subgroups EBD, ECD)
+#' Rego Gleysols and Rego Chernozems (CSSC subgroups EBD, ECD; GAI, GAJ,
+#' GBI, GBJ, GCI, GCJ, GDG, GDH)
 #'
-#' No B horizon 10 cm or more thick (adjacent B horizons added up; a
+#' No B horizon `min_cm` or more thick (adjacent B horizons added up; a
 #' transition such as BC is not a B). Undesignated mineral horizons below the
-#' surface A may be B horizons.
+#' surface A may be B horizons. `kind` names the B horizons counted:
+#' "gleysolic" (Rego Gleysols, 10 cm) the B of the Orthic Gleysols, a Bg or
+#' Btjg (a B with a strong g); "chernozemic" (Rego Chernozems, 5 cm) the B
+#' of the Orthic Chernozems, a Bm, Btj or Bt (a B with m or t, strong or
+#' weak); "any" every B master horizon (the reading up to 0.9.514).
 #' @noRd
-no_thick_b_cssc <- function(pedon, min_cm = 10) {
+no_thick_b_cssc <- function(pedon, min_cm = 10, kind = c("any", "gleysolic", "chernozemic")) {
+  kind <- match.arg(kind)
   x <- .cssc_horizons(pedon)
-  b <- .cssc_b_rows(x) & x$mineral & !.cssc_not_diagnostic(x)
+  # v0.9.515 (Hugo, 2026-12-14, MATH_FINDINGS item 12): count only the B
+  # horizons the edition names. Rego Gleysols: "they lack a B horizon at
+  # least 10 cm thick" (Ch 7, pp. 86-87), the B "as defined for Orthic
+  # Gleysol" (Ch 7, p. 84 note): a B horizon (Bg or Btjg) of the Orthic
+  # Gleysols and Humic Gleysols (Ch 7, pp. 86-87). Rego Chernozems: "lacking
+  # a B horizon or ... having a B horizon (Bm) less than 5 cm thick" (Ch 5,
+  # pp. 64, 66, 68, 70), the B against which they differ being that of the
+  # Orthic Chernozems, "a B horizon (Bm, Btj, or Bt)" (Ch 5, pp. 63-64). Until
+  # 0.9.514 any B master horizon counted. In another notation the letters
+  # that mean the same are read (t; w for the Canadian m, as elsewhere; g
+  # or r for gleying); a B there with other letters may be one (undecided)
+  # for the Chernozems, and is not a gleyed B for the Gleysols.
+  b <- switch(kind,
+    any = .cssc_b_rows(x),
+    gleysolic = {
+      cn <- .cssc_is(x$parsed, "B", "g", "no")
+      raw <- .cssc_raw_master(x); suf <- .cssc_other_suffix(x)
+      ifelse(!is.na(cn), cn,
+             ifelse(!is.na(raw), raw == "B" & !is.na(suf) & grepl("[gr]", suf), NA))
+    },
+    chernozemic = {
+      cn <- .or3_vec(.cssc_is(x$parsed, "B", "m", "any"), .cssc_is(x$parsed, "B", "t", "any"))
+      raw <- .cssc_raw_master(x); suf <- .cssc_other_suffix(x)
+      ifelse(!is.na(cn) | is.na(raw), cn,
+             ifelse(raw != "B", FALSE,
+                    ifelse(!is.na(suf) & grepl("[wt]", suf), TRUE, NA)))
+    })
+  b <- b & x$mineral & !.cssc_not_diagnostic(x)
   a <- .cssc_surface_a(x)
   b[a$rows] <- ifelse(is.na(b[a$rows]), FALSE, b[a$rows])
   r <- .cssc_run_lo_hi(x, b)
   has_b <- .cssc_thick_test(r$lo, r$hi, min_cm, strict = FALSE)
   passed <- if (is.na(has_b)) NA else !has_b
   .cssc_result("no_thick_b_cssc", passed, r$rows,
-               list(route = "designations", b_cm = r$lo, b_cm_max = r$hi),
+               list(route = "designations", kind = kind, b_cm = r$lo, b_cm_max = r$hi),
                if (is.na(passed)) "designation" else character(0),
-               "Ch 3, p. 42; Ch 7, pp. 86-87")
+               if (kind == "chernozemic") "Ch 3, p. 45; Ch 5, pp. 63-71"
+               else "Ch 3, p. 42; Ch 7, pp. 86-87")
 }
+
+# Element-wise three-valued OR of two logical vectors.
+.or3_vec <- function(a, b) ifelse(a %in% TRUE | b %in% TRUE, TRUE,
+                                  ifelse(a %in% FALSE & b %in% FALSE, FALSE, NA))
 
 
 # ---- I. Brunisolic subgroups (pp. 49-50; Ch 4) ------------------------------

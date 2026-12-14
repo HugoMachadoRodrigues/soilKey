@@ -19,6 +19,8 @@
 # original depth-distribution curve. Categorical attributes
 # (designation, Munsell hue) are propagated by depth-overlap mode
 # (most-frequent class within each target interval).
+# v0.9.515 (Hugo, 2026-12-14, MATH_FINDINGS item 4): a text column gives a
+# slice a class only when horizons with a value cover more than half of it.
 #
 # Input / output
 # --------------
@@ -62,12 +64,20 @@ GSM_DEPTHS <- c(0, 5, 15, 30, 60, 100, 200)
 #' character columns in the horizon schema) cannot be splined.
 #' Instead, for each target GSM interval, we pick the modal value
 #' weighted by the depth-overlap fraction with the input horizons.
-#' Ties broken by uppermost-input-horizon precedence. Since v0.9.499 the
-#' horizons that record no value count as one more value, "not recorded":
-#' the leading value is taken only when its overlap exceeds theirs, and the
-#' slice is \code{NA} otherwise (absent for a field observation such as
-#' clay films, undecided for a colour or a structure). The depth of a slice
-#' below the deepest horizon is not counted, as for the numeric attributes.
+#' Ties broken by uppermost-input-horizon precedence. Since v0.9.515 a
+#' slice gets a class only when the horizons that record a value cover more
+#' than half of it; otherwise the slice is \code{NA} (absent for a field
+#' observation such as clay films, undecided for a colour or a structure).
+#' Among the parts that record a value, the class is the thickness-weighted
+#' mode above. "The slice" here is the part of it the profile reaches: the
+#' depth of a slice below the deepest horizon (or above the uppermost one) is
+#' not counted, as for the numeric attributes, while a gap between horizons
+#' counts as depth without a value. So the 100-200 cm slice of a profile
+#' whose Bt2 enters it by 5 cm with common clay films and whose C, with no
+#' clay films recorded, fills the next 45 cm has no clay films (5 of 50 cm),
+#' and a 0-100 cm slice split between two recorded values over 30 cm each
+#' and 40 cm with nothing recorded takes the value of the upper one (60 of
+#' 100 cm recorded, a tie between the two).
 #'
 #' @param pedons A list of \code{\link{PedonRecord}} objects.
 #' @param attributes Character vector of numeric horizon column names
@@ -233,11 +243,12 @@ harmonize_to_gsm <- function(pedons,
 
 #' Modal categorical value by depth-overlap fraction
 #'
-#' v0.9.499 (Hugo, 2026-12-09, item 13): "not recorded" competes as a value.
-#' Over the part of the slice the horizons cover, the value with the largest
-#' overlap is taken only if that overlap exceeds the overlap of the horizons
-#' that record nothing; otherwise the slice is \code{NA}. The depth below the
-#' deepest horizon is ignored, as for the numeric columns. A tie between two
+#' v0.9.515 (Hugo, 2026-12-14, MATH_FINDINGS item 4): a slice gets a class
+#' only when the horizons that record a value cover more than half of the part
+#' of the slice the profile reaches; otherwise \code{NA}. Among the recorded
+#' parts the class is the thickness-weighted mode. The depth below the deepest
+#' horizon (and above the uppermost) is ignored, as for the numeric columns;
+#' a gap between horizons counts as depth without a value. A tie between two
 #' values goes to the one of the uppermost horizon (item 3).
 #' @noRd
 .modal_by_overlap <- function(values, top, bottom, depths) {
@@ -260,9 +271,18 @@ harmonize_to_gsm <- function(pedons,
     # 100-200 cm slice of a profile whose Bt2 enters it by 5 cm and whose C,
     # with no clay films recorded, by 45 cm has no clay films. Depth below the
     # deepest horizon is not counted, as for the numeric columns.
-    not_recorded <- sum(overlap) - sum(tab)
+    # v0.9.515 (Hugo, 2026-12-14, MATH_FINDINGS item 4): the v0.9.499 rule
+    # above (the leading value against "not recorded") is replaced by one on
+    # coverage: the horizons with a value must cover more than half of the
+    # slice, the slice being the part of it between the top of the uppermost
+    # horizon and the bottom of the deepest (depth outside the profile is not
+    # counted, as for the numeric columns; a gap between horizons counts as
+    # depth without a value). Otherwise NA. Among the recorded parts the
+    # class is still the thickness-weighted mode, ties to the uppermost.
+    ok_depth <- !is.na(top) & !is.na(bottom)
+    span <- min(ib, max(bottom[ok_depth])) - max(it, min(top[ok_depth]))
+    if (!(sum(tab) > span / 2 + 1e-9)) { out[j] <- NA_character_; next }
     lead <- max(tab)
-    if (!(lead > not_recorded + 1e-9)) { out[j] <- NA_character_; next }
     # v0.9.499 (Hugo, 2026-12-09, item 3): a tie goes to the value of the
     # uppermost horizon, as the documentation says; which.max() over the
     # table gave it to the alphabetically first value.

@@ -308,15 +308,16 @@ print.soilKey_pls_model <- function(x, ...) {
 #' function delegates to \code{\link{fill_from_spectra}} with
 #' \code{method = "pretrained"} and the predictions are written back
 #' to the pedon (with \code{source = "predicted_spectra"} provenance,
-#' and a note naming the library the models were trained on and the
-#' 95\% interval, e.g. \code{"OSSL v1.2 south_america/pretrained;
+#' and a note saying the models are the user's, naming the library they
+#' were trained on, and giving the 95\% interval, e.g.
+#' \code{"user model trained on OSSL v1.2 south_america/pretrained;
 #' PI95=[18.2, 41.7]"}).
 #'
-#' The interval of a \code{\link{train_pls_from_ossl}} model has a fixed
-#' width, the prediction plus or minus 1.96 times its cross-validated
-#' RMSE, the same for every horizon (see
-#' \code{\link{predict.soilKey_pls_model}}); it is not an interval
-#' specific to each sample.
+#' The interval of a \code{\link{train_pls_from_ossl}} model is a normal
+#' interval of fixed width, the prediction plus or minus 1.96 times its
+#' cross-validated RMSE (RMSE_CV), the same for every horizon and every
+#' spectrum (see \code{\link{predict.soilKey_pls_model}}); it is not an
+#' interval specific to each sample.
 #' When \code{pedon_or_spectra} is a numeric matrix or vector, this
 #' function returns the prediction data.table directly without
 #' touching any pedon.
@@ -351,6 +352,9 @@ predict_from_spectra <- function(pedon_or_spectra,
                                    overwrite  = FALSE,
                                    verbose    = TRUE,
                                    ...) {
+  # v0.9.515 (Hugo, 2026-12-14, MATH_FINDINGS item 18): the documentation
+  # gives the new note ("user model trained on <library>/pretrained") and
+  # says plainly that the interval is a fixed-width normal one from RMSE_CV.
   if (is.null(models) || length(models) == 0L) {
     stop("predict_from_spectra(): 'models' is required. ",
          "Use train_pls_from_ossl() first.")

@@ -87,16 +87,19 @@ number: the library passed as \code{ossl_library} (its
 \code{metadata$source}, e.g. \code{"OSSL v1.2"} from
 \code{\link{download_ossl_subset}} or the \code{source_label} of
 \code{\link{read_spectral_library}}, followed by the library's region
-when it records one), or, for \code{method = "pretrained"}, the library
-the model was trained on (recorded by \code{\link{train_pls_from_ossl}};
-\code{"user-supplied models"} when the model carries no record). Without
-a library or models the note reads \code{"SYNTHETIC/<method>/<region>"}.
+when it records one), or, for \code{method = "pretrained"}, the user's
+model: \code{"user model trained on <library>"} when the model records
+the library it was trained on (\code{\link{train_pls_from_ossl}} does),
+and \code{"user model"} otherwise. Every model of the pretrained path is
+the user's (passed as \code{ossl_models}); soilKey ships none. Without a
+library or models the note reads \code{"SYNTHETIC/<method>/<region>"}.
 
 The 95\% interval is the backend's. For the pretrained PLS models of
-\code{\link{train_pls_from_ossl}} it is a normal interval of fixed width,
-the prediction plus or minus 1.96 times the cross-validated RMSE of the
-model: the same width for every horizon, narrowed only where it is
-clipped to the physical limits of the property (see
+\code{\link{train_pls_from_ossl}} it is not specific to each sample: it
+is a normal interval of fixed width, the prediction plus or minus 1.96
+times the cross-validated RMSE (RMSE_CV) of the model, the same width for
+every horizon and every spectrum, narrowed only where it is clipped to
+the physical limits of the property (see
 \code{\link{predict.soilKey_pls_model}}). The memory-based backends
 (\code{"mbl"}, \code{"plsr_local"}) build theirs from the standard
 deviation \code{resemble::mbl()} gives for each sample.

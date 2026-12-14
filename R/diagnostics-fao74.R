@@ -720,6 +720,10 @@ spodic_b_fao74 <- function(pedon, max_top_cm = 125) {
     c2 <- .f88_or(.f88_cmpr(nh$value, "<=", 10), .f88_cmpr(ec$value, "<", 10))
     cc <- .fao_cec_clay(x$h, "nh4oac")
     cc$value[!is.na(m) & m == "nh4cl"] <- NA_real_
+    # v0.9.515 (Hugo, 2026-12-14, MATH_FINDINGS item 10): checked against
+    # the 1974 text (p. 27): "an apparent cation-exchange capacity of the
+    # fine earth fraction of 16 me or less per 100 g clay by NH4OAc", so 16
+    # itself passes (<=, not the WRB's < 16). No change.
     c3 <- .f88_cmpr(cc$value, "<=", 16)
     wm <- .f88_num(x, "weatherable_minerals_pct")
     c4 <- .f88_cmp(wm, "<=", 3)

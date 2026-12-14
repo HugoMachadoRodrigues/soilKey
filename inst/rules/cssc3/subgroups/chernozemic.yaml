@@ -69,16 +69,18 @@ subgroups:
       name: Gleyed Rego Brown Chernozem
       tests:
         all_of:
-          - no_thick_b_cssc: {min_cm: 5}
+          # v0.9.515 (Hugo, 2026-12-14, MATH_FINDINGS item 12): only the B the edition names (Bm, Btj, Bt)
+          - no_thick_b_cssc: {min_cm: 5, kind: chernozemic}
           - mottles_cssc: {contrast: [faint, distinct], from: 0, to: 50}
-      notes: "No B horizon, or a B thinner than 5 cm, and faint to distinct mottles within 50 cm (p. 45)."
+      notes: "No B horizon of the Orthic subgroup (Bm, Btj or Bt; Ch 5, pp. 63-64), or one thinner than 5 cm, and faint to distinct mottles within 50 cm (p. 45)."
 
     - code: "GAJ"
       name: Rego Brown Chernozem
       tests:
         all_of:
-          - no_thick_b_cssc: {min_cm: 5}
-      notes: "No B horizon, or a B thinner than 5 cm (p. 45)."
+          # v0.9.515 (Hugo, 2026-12-14, MATH_FINDINGS item 12): only the B the edition names (Bm, Btj, Bt)
+          - no_thick_b_cssc: {min_cm: 5, kind: chernozemic}
+      notes: "No B horizon of the Orthic subgroup (Bm, Btj or Bt; Ch 5, pp. 63-64), or one thinner than 5 cm (p. 45)."
 
     - code: "GAK"
       name: Gleyed Brown Chernozem
@@ -158,16 +160,18 @@ subgroups:
       name: Gleyed Rego Dark Brown Chernozem
       tests:
         all_of:
-          - no_thick_b_cssc: {min_cm: 5}
+          # v0.9.515 (Hugo, 2026-12-14, MATH_FINDINGS item 12): only the B the edition names (Bm, Btj, Bt)
+          - no_thick_b_cssc: {min_cm: 5, kind: chernozemic}
           - mottles_cssc: {contrast: [faint, distinct], from: 0, to: 50}
-      notes: "No B horizon, or a B thinner than 5 cm, and faint to distinct mottles within 50 cm (pp. 45-46)."
+      notes: "No B horizon of the Orthic subgroup (Bm, Btj or Bt; Ch 5, pp. 63-64), or one thinner than 5 cm, and faint to distinct mottles within 50 cm (pp. 45-46)."
 
     - code: "GBJ"
       name: Rego Dark Brown Chernozem
       tests:
         all_of:
-          - no_thick_b_cssc: {min_cm: 5}
-      notes: "No B horizon, or a B thinner than 5 cm (pp. 45-46)."
+          # v0.9.515 (Hugo, 2026-12-14, MATH_FINDINGS item 12): only the B the edition names (Bm, Btj, Bt)
+          - no_thick_b_cssc: {min_cm: 5, kind: chernozemic}
+      notes: "No B horizon of the Orthic subgroup (Bm, Btj or Bt; Ch 5, pp. 63-64), or one thinner than 5 cm (pp. 45-46)."
 
     - code: "GBK"
       name: Gleyed Dark Brown Chernozem
@@ -247,16 +251,18 @@ subgroups:
       name: Gleyed Rego Black Chernozem
       tests:
         all_of:
-          - no_thick_b_cssc: {min_cm: 5}
+          # v0.9.515 (Hugo, 2026-12-14, MATH_FINDINGS item 12): only the B the edition names (Bm, Btj, Bt)
+          - no_thick_b_cssc: {min_cm: 5, kind: chernozemic}
           - mottles_cssc: {contrast: [faint, distinct], from: 0, to: 50}
-      notes: "No B horizon, or a B thinner than 5 cm, and faint to distinct mottles within 50 cm (pp. 46-47)."
+      notes: "No B horizon of the Orthic subgroup (Bm, Btj or Bt; Ch 5, pp. 63-64), or one thinner than 5 cm, and faint to distinct mottles within 50 cm (pp. 46-47)."
 
     - code: "GCJ"
       name: Rego Black Chernozem
       tests:
         all_of:
-          - no_thick_b_cssc: {min_cm: 5}
-      notes: "No B horizon, or a B thinner than 5 cm (pp. 46-47)."
+          # v0.9.515 (Hugo, 2026-12-14, MATH_FINDINGS item 12): only the B the edition names (Bm, Btj, Bt)
+          - no_thick_b_cssc: {min_cm: 5, kind: chernozemic}
+      notes: "No B horizon of the Orthic subgroup (Bm, Btj or Bt; Ch 5, pp. 63-64), or one thinner than 5 cm (pp. 46-47)."
 
     - code: "GCK"
       name: Gleyed Black Chernozem
@@ -321,16 +327,18 @@ subgroups:
       name: Gleyed Rego Dark Gray Chernozem
       tests:
         all_of:
-          - no_thick_b_cssc: {min_cm: 5}
+          # v0.9.515 (Hugo, 2026-12-14, MATH_FINDINGS item 12): only the B the edition names (Bm, Btj, Bt)
+          - no_thick_b_cssc: {min_cm: 5, kind: chernozemic}
           - mottles_cssc: {contrast: [faint, distinct], from: 0, to: 50}
-      notes: "No B horizon, or a B thinner than 5 cm, and faint to distinct mottles within 50 cm (p. 47)."
+      notes: "No B horizon of the Orthic subgroup (Bm, Btj or Bt; Ch 5, pp. 63-64), or one thinner than 5 cm, and faint to distinct mottles within 50 cm (p. 47)."
 
     - code: "GDH"
       name: Rego Dark Gray Chernozem
       tests:
         all_of:
-          - no_thick_b_cssc: {min_cm: 5}
-      notes: "No B horizon, or a B thinner than 5 cm (p. 47)."
+          # v0.9.515 (Hugo, 2026-12-14, MATH_FINDINGS item 12): only the B the edition names (Bm, Btj, Bt)
+          - no_thick_b_cssc: {min_cm: 5, kind: chernozemic}
+      notes: "No B horizon of the Orthic subgroup (Bm, Btj or Bt; Ch 5, pp. 63-64), or one thinner than 5 cm (p. 47)."
 
     - code: "GDI"
       name: Gleyed Dark Gray Chernozem
