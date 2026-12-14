@@ -71,8 +71,9 @@ subgroups:
       name: Rego Humic Gleysol
       tests:
         all_of:
-          - no_thick_b_cssc: {}
-      notes: "No B horizon 10 cm or more thick (p. 42)."
+          # v0.9.515 (Hugo, 2026-12-14, MATH_FINDINGS item 12): only the B the edition names (Bg, Btjg)
+          - no_thick_b_cssc: {kind: gleysolic}
+      notes: "No B horizon of the Orthic subgroup (Bg or Btjg; Ch 7, pp. 81, 86-87) 10 cm or more thick (p. 42)."
 
     - code: "EBE"
       name: Orthic Humic Gleysol
@@ -106,8 +107,9 @@ subgroups:
       name: Rego Gleysol
       tests:
         all_of:
-          - no_thick_b_cssc: {}
-      notes: "No B horizon 10 cm or more thick (p. 42)."
+          # v0.9.515 (Hugo, 2026-12-14, MATH_FINDINGS item 12): only the B the edition names (Bg, Btjg)
+          - no_thick_b_cssc: {kind: gleysolic}
+      notes: "No B horizon of the Orthic subgroup (Bg or Btjg; Ch 7, pp. 81, 86-87) 10 cm or more thick (p. 42)."
 
     - code: "ECE"
       name: Orthic Gleysol

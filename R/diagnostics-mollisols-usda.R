@@ -480,6 +480,17 @@ mollic_epipedon_usda <- function(pedon, min_bs = 50, min_oc_pct = 0.6) {
 # but not sampled (for instance sampled to 48 cm and described to 152 cm),
 # not only a description that stops above the depth; the inference and the
 # grade C say so (decision sheet B, B1, option a).
+# v0.9.515 (Hugo, 2026-12-14, MATH_FINDINGS item 8): checked against KST
+# 13th ed., key to soil orders, item I.2 (p. 70): the zone ends at the
+# shallowest of 125 cm below the upper boundary of an argillic, kandic or
+# natric horizon, 180 cm below the mineral soil surface, or a densic,
+# lithic or paralithic contact (`lims` below); no depth of 150 cm is used.
+# The "150 cm" of the finding is a profile sampled to 150 cm whose zone
+# ends at 180 cm, read by the package's convention for this requirement
+# (L19: the deepest horizon sampled stands in, with an inference and grade
+# C; decided 2026-11-20 and kept 2026-12-09, decision sheet B1), which is
+# kept: a profile that ends above the zone without a contact is not made
+# undecided here. Tests: tests/testthat/test-v09515-national-findings.R.
 .mollisol_bs_usda <- function(pedon) {
   H <- pedon$horizons
   ok <- which(!is.na(H$top_cm) & !is.na(H$bottom_cm))

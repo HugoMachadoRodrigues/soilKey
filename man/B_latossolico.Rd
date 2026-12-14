@@ -54,7 +54,8 @@ The requirements of the book that the data of a profile can show
         is read as met, and the result's notes say so;
   \item (c) rock structure under 5 \% of the volume (v0.9.499):
         \code{rock_structure_pct}, else \code{saprolite_pct}, a field
-        observation, absent when not recorded;
+        observation, absent when not recorded (since v0.9.515 the
+        result's notes say so);
   \item (f) under 4 \% weatherable minerals and under 6 \% muscovite
         (v0.9.499): \code{weatherable_minerals_pct} and
         \code{muscovite_pct} where recorded; not recorded, read as met, as

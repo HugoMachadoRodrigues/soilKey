@@ -257,13 +257,23 @@ predict_ossl_plsr_local <- function(X,
 
 #' Pre-trained OSSL prediction
 #'
-#' Applies the OSSL-distributed pre-trained PLSR / Cubist models for a
-#' set of soil properties to pre-processed spectra. Pre-trained models
-#' are loaded from \code{ossl_models}, a named list of property models
-#' that each must implement a \code{predict(model, X)} interface
-#' returning a data.frame with columns \code{value}, \code{pi95_low},
-#' \code{pi95_high}. When \code{ossl_models} is \code{NULL}, the
-#' synthetic predictor is used.
+#' Applies pre-trained models for a set of soil properties to
+#' pre-processed spectra. The models are the user's: \code{ossl_models},
+#' a named list of property models (from \code{\link{train_pls_from_ossl}},
+#' or any model) that each must implement a \code{predict(model, X)}
+#' interface returning a data.frame with columns \code{value},
+#' \code{pi95_low}, \code{pi95_high}. soilKey ships no models. When
+#' \code{ossl_models} is \code{NULL}, the synthetic predictor is used.
+#' \code{\link{fill_from_spectra}} labels the predictions
+#' \code{"user model"} in the provenance note, with the library the model
+#' was trained on when it records one.
+#'
+#' The interval is the one the model gives, clipped with the value to the
+#' physical limits of the property. For a \code{\link{train_pls_from_ossl}}
+#' model it is a normal interval of fixed width, the prediction plus or
+#' minus 1.96 times the cross-validated RMSE (RMSE_CV) of the model, the
+#' same for every horizon and every spectrum, not an interval specific to
+#' each sample (see \code{\link{predict.soilKey_pls_model}}).
 #'
 #' @param X A pre-processed numeric matrix (rows = horizons,
 #'        columns = wavelengths).
@@ -284,6 +294,10 @@ predict_ossl_pretrained <- function(X,
                                       region      = "global",
                                       ossl_models = NULL,
                                       ...) {
+  # v0.9.515 (Hugo, 2026-12-14, MATH_FINDINGS item 18): the documentation says
+  # the models are the user's (soilKey ships none; fill_from_spectra() labels
+  # them "user model") and that the PLS interval is a fixed-width normal
+  # interval from RMSE_CV. No change to the computation.
   region <- .resolve_region(region)
   .check_predict_inputs(X, properties)
 
@@ -407,7 +421,10 @@ predict_ossl_pretrained <- function(X,
   for (i in seq_along(properties)) {
     prop <- properties[i]
     rng  <- ranges[[prop]]
-    set.seed(seed + i * 1009L)
+    # v0.9.515 (Hugo, 2026-12-14): seed + i * 1009L overflowed to NA when
+    # the hashed seed was near .Machine$integer.max ("supplied seed is not
+    # a valid integer"); add in double precision and wrap.
+    set.seed(as.integer((as.numeric(seed) + i * 1009) %% .Machine$integer.max))
     centre  <- runif(n_h, min = rng[1] + 0.1 * diff(rng),
                             max = rng[2] - 0.1 * diff(rng))
     spread  <- 0.05 * diff(rng) * (1 + abs(rnorm(n_h)))

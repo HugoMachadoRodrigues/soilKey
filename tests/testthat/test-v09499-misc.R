@@ -62,7 +62,7 @@ test_that("item 9: pretrained models carry their library into the note", {
   p <- predict_from_spectra(.v499_pedon(lib), models = m, verbose = FALSE)
   notes <- .v499_notes(p)
   expect_length(notes, 2L)
-  expect_true(all(grepl("^OSSL ICRAF-ISRIC/pretrained; PI95=\\[", notes)))
+  expect_true(all(grepl("^user model trained on OSSL ICRAF-ISRIC/pretrained; PI95=\\[", notes)))
   # neither "OSSL/" nor the region argument of fill_from_spectra()
   expect_false(any(grepl("^OSSL/|/global", notes)))
 
@@ -70,12 +70,14 @@ test_that("item 9: pretrained models carry their library into the note", {
   m2 <- train_pls_from_ossl(.v499_lib(), properties = "clay_pct",
                             ncomp_max = 4L, verbose = FALSE)
   p2 <- predict_from_spectra(.v499_pedon(lib), models = m2, verbose = FALSE)
-  expect_true(all(grepl("^user library/pretrained; PI95=", .v499_notes(p2))))
+  # v0.9.515 (Hugo, 2026-12-14, MATH_FINDINGS item 18): models passed in are
+  # labelled as the user's model.
+  expect_true(all(grepl("^user model/pretrained; PI95=", .v499_notes(p2))))
 
   # models with no record of their library (another source, or older)
   m3 <- m2; m3$clay_pct$library_source <- NULL; attr(m3, "library_source") <- NULL
   p3 <- predict_from_spectra(.v499_pedon(lib), models = m3, verbose = FALSE)
-  expect_true(all(grepl("^user-supplied models/pretrained; PI95=", .v499_notes(p3))))
+  expect_true(all(grepl("^user model/pretrained; PI95=", .v499_notes(p3))))
 })
 
 test_that("item 9: the PLS interval has the same width for every sample", {

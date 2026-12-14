@@ -957,7 +957,8 @@ B_textural <- function(pedon, ...) {
 #'         is read as met, and the result's notes say so;
 #'   \item (c) rock structure under 5 \% of the volume (v0.9.499):
 #'         \code{rock_structure_pct}, else \code{saprolite_pct}, a field
-#'         observation, absent when not recorded;
+#'         observation, absent when not recorded (since v0.9.515 the
+#'         result's notes say so);
 #'   \item (f) under 4 \% weatherable minerals and under 6 \% muscovite
 #'         (v0.9.499): \code{weatherable_minerals_pct} and
 #'         \code{muscovite_pct} where recorded; not recorded, read as met, as
@@ -1163,6 +1164,16 @@ B_latossolico <- function(pedon, min_thickness = 50,
       nt <- c(nt, sprintf(paste0("item (a): structure not recorded, massive or ",
                                  "'que se desfaz' in %s, read as met (SiBCS reading, 0.9.499)"),
                           paste(.b_lat_layer_names(h, fl), collapse = ", ")))
+    # v0.9.515 (Hugo, 2026-12-14, MATH_FINDINGS item 14; p. 59, item c):
+    # rock structure not recorded is read as absent and, as structure and
+    # weatherable minerals, said in the notes as an assumed criterion (the
+    # policy for criteria not recorded: tested where recorded, never a
+    # reason to fail or leave undecided). Until 0.9.514 nothing was said.
+    rs_nr <- layers[li$rock_structure_recorded[layers] %in% FALSE]
+    if (length(rs_nr))
+      nt <- c(nt, sprintf(paste0("item (c): rock structure not recorded in %s, ",
+                                 "read as under 5 %% (assumed; SiBCS reading, 0.9.515)"),
+                          paste(.b_lat_layer_names(h, rs_nr), collapse = ", ")))
     if (any(is.na(li$weatherable[layers])))
       nt <- c(nt, paste0("item (f): weatherable minerals not recorded, read as met ",
                          "(SiBCS reading, as USDA reading L21, 0.9.499)"))
@@ -1243,8 +1254,10 @@ B_latossolico <- function(pedon, min_thickness = 50,
   mu <- col("muscovite_pct", NA_real_)
   weatherable <- ifelse((!is.na(wm) & wm >= 4) | (!is.na(mu) & mu >= 6), FALSE,
                         ifelse(is.na(wm) & is.na(mu), NA, TRUE))
+  # v0.9.515 (Hugo, 2026-12-14, MATH_FINDINGS item 14): whether item (c)
+  # was recorded, for the notes of the assumed criteria
   list(structure = structure, rock_structure = rock_structure,
-       weatherable = weatherable)
+       rock_structure_recorded = !is.na(rs), weatherable = weatherable)
 }
 
 # The designations of layers `i` (their row numbers where not recorded).

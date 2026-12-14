@@ -33,11 +33,22 @@ A data.table with columns \code{horizon_idx, property,
         \code{"backend"} attribute records which path was taken.
 }
 \description{
-Applies the OSSL-distributed pre-trained PLSR / Cubist models for a
-set of soil properties to pre-processed spectra. Pre-trained models
-are loaded from \code{ossl_models}, a named list of property models
-that each must implement a \code{predict(model, X)} interface
-returning a data.frame with columns \code{value}, \code{pi95_low},
-\code{pi95_high}. When \code{ossl_models} is \code{NULL}, the
-synthetic predictor is used.
+Applies pre-trained models for a set of soil properties to
+pre-processed spectra. The models are the user's: \code{ossl_models},
+a named list of property models (from \code{\link{train_pls_from_ossl}},
+or any model) that each must implement a \code{predict(model, X)}
+interface returning a data.frame with columns \code{value},
+\code{pi95_low}, \code{pi95_high}. soilKey ships no models. When
+\code{ossl_models} is \code{NULL}, the synthetic predictor is used.
+\code{\link{fill_from_spectra}} labels the predictions
+\code{"user model"} in the provenance note, with the library the model
+was trained on when it records one.
+}
+\details{
+The interval is the one the model gives, clipped with the value to the
+physical limits of the property. For a \code{\link{train_pls_from_ossl}}
+model it is a normal interval of fixed width, the prediction plus or
+minus 1.96 times the cross-validated RMSE (RMSE_CV) of the model, the
+same for every horizon and every spectrum, not an interval specific to
+each sample (see \code{\link{predict.soilKey_pls_model}}).
 }

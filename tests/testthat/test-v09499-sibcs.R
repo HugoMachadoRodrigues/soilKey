@@ -189,7 +189,11 @@ test_that("item 11: B latossolico item (f), weatherable minerals tested where re
   skip_on_cran()
   p <- make_latossolo_canonical()
   r <- B_latossolico(p)
-  expect_true(is.na(r$notes))
+  # v0.9.515 (Hugo, 2026-12-14, MATH_FINDINGS item 14): the canonical
+  # records no rock structure, which the notes now list as assumed (item
+  # c); nothing about item (f), whose minerals it records
+  expect_false(grepl("item (f)", r$notes, fixed = TRUE))
+  expect_match(r$notes, "item (c)", fixed = TRUE)
   expect_false(isTRUE(B_latossolico(.set499(p, 4:5, weatherable_minerals_pct = 4))$passed))
   expect_true(isTRUE(B_latossolico(.set499(p, 4:5, weatherable_minerals_pct = 3.9))$passed))
   expect_false(isTRUE(B_latossolico(.set499(p, 4:5, muscovite_pct = 6))$passed))
