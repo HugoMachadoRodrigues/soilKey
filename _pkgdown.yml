@@ -333,6 +333,15 @@ reference:
     contents:
       - translate_sk_mksp_label
 
+  - title: "Soviet soil classification of 1977 (label reader)"
+    desc: >
+      Names of the classification of the USSR of 1977 (Egorov et al. 1977),
+      read to their type and genetic subtype, with the types of the Russian
+      classification of 2008 from chapter 6 of the Field Guide of 2008. No
+      key and no WRB: the 1977 system is not in force.
+    contents:
+      - translate_ussr1977_label
+
   - title: "Interoperability"
     desc: >
       Conversion to / from the canonical R soil-data ecosystem:
