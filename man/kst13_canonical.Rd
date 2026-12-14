@@ -20,6 +20,12 @@ Returns a nested list of 3,153 parsed Keys-to-Soil-Taxonomy clauses
 per chapter / page / key / taxon / code / clause / logic.
 }
 \details{
-Source: NCSS-tech \code{SoilTaxonomy} R package. Original:
+Source: the \code{SoilTaxonomy} R package by Andrew Brown and Dylan
+Beaudette (USDA-NRCS, NCSS-tech). Original:
 \href{https://www.nrcs.usda.gov/sites/default/files/2022-09/Keys-to-Soil-Taxonomy.pdf}{USDA-NRCS (2022). \emph{Keys to Soil Taxonomy}, 13th edition.}
+}
+\references{
+Brown, A. and Beaudette, D. (2025). \emph{SoilTaxonomy: A System of
+  Soil Classification for Making and Interpreting Soil Surveys}. R package
+  version 0.2.8. \url{https://CRAN.R-project.org/package=SoilTaxonomy}
 }

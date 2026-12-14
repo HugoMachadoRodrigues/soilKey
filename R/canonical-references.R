@@ -30,6 +30,7 @@
 .has_soiltaxonomy <- function() requireNamespace("SoilTaxonomy", quietly = TRUE)
 
 
+# v0.9.516 (Hugo, 2026-12-14): cite the SoilTaxonomy package by its authors.
 #' Load a canonical reference dataset from the SoilTaxonomy package
 #'
 #' Reads one of the parsed WRB 2022 / Keys to Soil Taxonomy datasets from the
@@ -44,6 +45,9 @@
 #' @return The dataset as the original R object (list or data.frame).
 #' @seealso \code{\link{wrb2022_canonical}}, \code{\link{kst13_canonical}},
 #'   \code{\link{st_features_canonical}}.
+#' @references Brown, A. and Beaudette, D. (2025). \emph{SoilTaxonomy: A System of
+#'   Soil Classification for Making and Interpreting Soil Surveys}. R package
+#'   version 0.2.8. \url{https://CRAN.R-project.org/package=SoilTaxonomy}
 #' @export
 canonical_reference <- function(name = c("WRB_4th_2022",
                                             "ST_criteria_13th",
@@ -82,7 +86,8 @@ canonical_reference <- function(name = c("WRB_4th_2022",
 #'   \item \code{$sq}  (1167 obs): supplementary qualifiers per RSG
 #' }
 #'
-#' Source: NCSS-tech \code{SoilTaxonomy} R package. Original: IUSS
+#' Source: the \code{SoilTaxonomy} R package by Andrew Brown and Dylan
+#' Beaudette (USDA-NRCS, NCSS-tech). Original: IUSS
 #' Working Group WRB (2022). \emph{World Reference Base for Soil
 #' Resources}, 4th edition.
 #'
@@ -100,9 +105,13 @@ wrb2022_canonical <- function(prefer_pkg = TRUE) {
 #' Returns a nested list of 3,153 parsed Keys-to-Soil-Taxonomy clauses
 #' per chapter / page / key / taxon / code / clause / logic.
 #'
-#' Source: NCSS-tech \code{SoilTaxonomy} R package. Original:
+#' Source: the \code{SoilTaxonomy} R package by Andrew Brown and Dylan
+#' Beaudette (USDA-NRCS, NCSS-tech). Original:
 #' \href{https://www.nrcs.usda.gov/sites/default/files/2022-09/Keys-to-Soil-Taxonomy.pdf}{USDA-NRCS (2022). \emph{Keys to Soil Taxonomy}, 13th edition.}
 #'
+#' @references Brown, A. and Beaudette, D. (2025). \emph{SoilTaxonomy: A System of
+#'   Soil Classification for Making and Interpreting Soil Surveys}. R package
+#'   version 0.2.8. \url{https://CRAN.R-project.org/package=SoilTaxonomy}
 #' @inheritParams canonical_reference
 #' @return The canonical \emph{Keys to Soil Taxonomy} (13th ed.) criteria reference (a list / data.frame).
 #' @export

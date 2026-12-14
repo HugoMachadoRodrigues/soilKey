@@ -24,7 +24,8 @@ Returns a 3-element list:
 }
 }
 \details{
-Source: NCSS-tech \code{SoilTaxonomy} R package. Original: IUSS
+Source: the \code{SoilTaxonomy} R package by Andrew Brown and Dylan
+Beaudette (USDA-NRCS, NCSS-tech). Original: IUSS
 Working Group WRB (2022). \emph{World Reference Base for Soil
 Resources}, 4th edition.
 }
