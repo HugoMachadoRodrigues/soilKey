@@ -284,6 +284,98 @@
   do.call(rbind, out)
 }
 
+# v0.9.520 (Hugo, 2026-12-15): the words of a name split at hyphens too, for
+# comparing the book's names of 1977 with the table's shorter ones.
+.u77_hwords <- function(x) {
+  x <- gsub("\u0451", "\u0435", tolower(as.character(x)))
+  w <- strsplit(trimws(gsub("[[:space:],;:.()-]+", " ", x)), " ", fixed = TRUE)[[1]]
+  w[nzchar(w)]
+}
+
+# v0.9.520 (Hugo, 2026-12-15): the forms of a subtype's words that the table
+# of 2008 may write inside its type: the words as printed, and the compound
+# whose second part is a word of the type written as one adjective
+# ("lugovato-chernozemnye" in the meadow-chernozemic type is "lugovatye").
+.u77_sub_forms <- function(s, type) {
+  sw <- .u77_hwords(s); tw <- .u77_hwords(type)
+  forms <- list(sw)
+  i <- which(grepl("\u043e$", sw[-length(sw)]) & sw[-1L] %in% tw)
+  if (length(i)) {
+    alt <- sw
+    alt[i] <- sub("\u043e$", "\u044b\u0435", alt[i])
+    forms[[2L]] <- alt[-(i + 1L)]
+  }
+  forms
+}
+
+# v0.9.520 (Hugo, 2026-12-15): does a name of the table (no parentheses)
+# write the subtype `s` short inside its type? Its words are the subtype's
+# words less some words of the type, and at least one of them is not a word
+# of the type ("sobstvenno dernovye kislye" for "sobstvenno allyuvial'nye
+# dernovye kislye").
+.u77_is_short <- function(name, s, type) {
+  rw <- .u77_hwords(name); tw <- .u77_hwords(type)
+  if (!length(rw) || !length(setdiff(rw, tw))) return(FALSE)
+  any(vapply(.u77_sub_forms(s, type), function(sw)
+    all(rw %in% sw) && all(setdiff(sw, rw) %in% tw), logical(1)))
+}
+
+# v0.9.520 (Hugo, 2026-12-15): the rows inside a type that write the subtype
+# short (no use form in parentheses).
+.u77_short_rows <- function(s, type) {
+  rin <- .u77_rows_in_type(type)
+  if (!nrow(rin)) return(rin)
+  ok <- vapply(seq_len(nrow(rin)), function(i) {
+    nm <- rin$name[i]
+    !grepl("(", nm, fixed = TRUE) && !identical(rin$level[i], "type") && .u77_is_short(nm, s, type)
+  }, logical(1))
+  rin[ok, , drop = FALSE]
+}
+
+# v0.9.520 (Hugo, 2026-12-15): the rows of the table that name the label's
+# unit in the use form the label gives: the subtype or the type followed by
+# the use word ("podzolistye osvoennye"), or the unit with the use word in
+# parentheses ("dernovye kislye (pakhotnye varianty)", the subtype short).
+.u77_use_rows <- function(r, t) {
+  empty <- .kidpr_c77_types_of("", level = "none")
+  if (is.na(r$use) || !r$status %in% c("read", "read_synonym") || is.na(r$type)) return(empty)
+  uses <- strsplit(r$use, "; ", fixed = TRUE)[[1]]
+  units <- unique(stats::na.omit(c(r$subtype, r$type)))
+  same <- function(a, b) length(a) == length(b) && setequal(a, b)
+  out <- list()
+  for (rw in .kidpr_c77_rules()) for (a in rw$analogues %||% list()) {
+    it <- as.character(a$in_type %||% NA_character_)
+    if (!is.na(it) && .kidpr_c77_norm(it) != .kidpr_c77_norm(r$type)) next
+    nm <- as.character(a$name)
+    par <- regmatches(nm, regexpr("\\([^)]*\\)", nm))
+    base <- .u77_hwords(gsub("\\([^)]*\\)", " ", nm))
+    pw <- if (length(par)) .u77_hwords(par) else character(0)
+    hit <- FALSE
+    for (u in uses) {
+      uw <- .u77_hwords(u)
+      for (un in units) {
+        unw <- .u77_hwords(un)
+        if (all(uw %in% base) && same(setdiff(base, uw), unw)) hit <- TRUE
+        if (length(pw) && all(uw %in% pw) &&
+            (same(base, unw) ||
+             (!identical(un, r$type) && .u77_is_short(paste(base, collapse = " "), un, r$type)) ||
+             # the type written short inside itself ("dernovye kislye" in the
+             # acid sod alluvial type)
+             (identical(un, r$type) && !is.na(it) && length(base) && all(base %in% unw))))
+          hit <- TRUE
+      }
+    }
+    if (!hit) next
+    out[[length(out) + 1L]] <- data.frame(
+      type = as.character(rw$type %||% NA_character_), row = as.integer(rw$row), page = as.integer(rw$page),
+      name = nm, level = as.character(a$level %||% NA_character_), in_type = it,
+      extent = as.character(a$extent %||% NA_character_), distinguished = !isFALSE(rw$distinguished),
+      stringsAsFactors = FALSE)
+  }
+  if (!length(out)) return(empty)
+  unique(do.call(rbind, out))
+}
+
 #' The types of 2008 for a class of 1977 (chapter 6 of the Field Guide of
 #' 2008, read the other way round): the rows that name the subtype, else the
 #' lower units of the subtype, else the type; for a type, the rows of the
@@ -307,6 +399,9 @@
     rows <- in_t(rbind(.kidpr_c77_types_of(r$subtype, level = "subtype"),
                        if (nzchar(short)) .kidpr_c77_types_of(short, in_type = r$type, level = "subtype")), r$type)
     if (nrow(rows)) return(list(rows = unique(rows), level = "subtype"))
+    # v0.9.520 (Hugo, 2026-12-15): the subtype written short in its type
+    rows <- .u77_short_rows(r$subtype, r$type)
+    if (nrow(rows)) return(list(rows = unique(rows), level = "subtype (written short in the table)"))
     rows <- .u77_rows_in_type(r$type, starts = if (nzchar(short)) short else r$subtype)
     rows <- rows[!rows$level %in% c("type", "subtype"), , drop = FALSE]
     if (nrow(rows)) return(list(rows = unique(rows), level = "lower units of the subtype"))
@@ -367,7 +462,10 @@
 #' type of 2004 the units of 1977 it stands for; it is read the other way
 #' round: the rows that name the subtype, or the type when the subtype is not
 #' named (\code{correspondence_level}), with the extent the table gives
-#' (full, mostly, partly, approximately). The table covers the soils of
+#' (full, mostly, partly, approximately). A subtype the table writes short
+#' inside its type (without some words of the type) is found, and a label with
+#' a use word also takes the rows that name its unit in that use form (since
+#' v0.9.520). The table covers the soils of
 #' Russia only: a type of 1977 of Central Asia, the Caucasus or the
 #' subtropics (sierozems, takyrs, zheltozems, krasnozems, the irrigated
 #' soils) is read with no type of 2008. No WRB name is given: there is no
@@ -429,8 +527,22 @@ translate_ussr1977_label <- function(label, pedon = NULL) {
   for (i in seq_len(n)) {
     r <- .u77_read_one(label[i], t)
     cr <- .u77_corr(r, t)
+    # v0.9.520 (Hugo, 2026-12-15): the rows that name the unit in the use
+    # form of the label are added to those of the unit
+    ur <- .u77_use_rows(r, t)
+    use_note <- character(0)
+    if (nrow(ur)) {
+      key <- function(d) paste(d$type, d$row, d$name)
+      ur <- ur[!key(ur) %in% key(cr$rows), , drop = FALSE]
+      if (nrow(ur)) {
+        cr$rows <- unique(rbind(cr$rows, ur))
+        cr$level <- if (is.na(cr$level)) "its use form" else paste(cr$level, "and its use form")
+        use_note <- sprintf("the table names the use form: %s",
+                            paste(unique(sprintf("%s (%s)", ur$name, ur$type)), collapse = "; "))
+      }
+    }
     codes <- if (r$status == "read_2008") strsplit(r$k08, "; ", fixed = TRUE)[[1]] else unique(cr$rows$type[!is.na(cr$rows$type)])
-    notes <- r$notes
+    notes <- c(r$notes, use_note)
     if (r$status %in% c("read", "read_synonym") && !length(codes)) {
       notes <- c(notes, if (nrow(cr$rows)) "the table of 2008 names it, with no type of 2008" else
         "no type of 2008: the table of chapter 6 of the Field Guide of 2008 does not name it")

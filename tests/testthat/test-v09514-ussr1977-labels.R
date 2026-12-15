@@ -105,3 +105,25 @@ test_that("the label can come from the site of a pedon", {
   expect_error(translate_ussr1977_label(), "Give `label`")
   expect_identical(nrow(translate_ussr1977_label(character(0))), 0L)
 })
+
+test_that("v0.9.520: a subtype the table writes short inside its type is found", {
+  x <- translate_ussr1977_label(c(
+    "луговато-черноземные",
+    "собственно аллювиальные дерновые кислые"))
+  expect_true(grepl("[CI01] mostly", x$kidpr2008_extent[1], fixed = TRUE))
+  expect_identical(x$correspondence_level, rep("subtype (written short in the table)", 2))
+  expect_identical(x$kidpr2008_types[2], "[BA01]")
+})
+
+test_that("v0.9.520: the rows of the label's use form are added", {
+  x <- translate_ussr1977_label(c(
+    "дерново-подзолистые освоенные",
+    "дерново-подзолистые"))
+  t1 <- strsplit(x$kidpr2008_types[1], "; ", fixed = TRUE)[[1]]
+  t2 <- strsplit(x$kidpr2008_types[2], "; ", fixed = TRUE)[[1]]
+  expect_true(all(c("[CA17]", "[CB15]", "[CD10]") %in% t1))
+  expect_false("[CA17]" %in% t2)
+  expect_true(all(t2 %in% t1))
+  expect_identical(x$correspondence_level[1], "subtype and its use form")
+  expect_true(grepl("the table names the use form", x$notes[1], fixed = TRUE))
+})

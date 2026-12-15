@@ -1,3 +1,20 @@
+# soilKey 0.9.520
+
+* `translate_ussr1977_label()`: a subtype of 1977 that the table of chapter 6
+  of the Field Guide of 2008 writes short inside its type is now found: the
+  table's name has the subtype's words less some words of the type
+  ("sobstvenno dernovye kislye" for the proper acid sod alluvial soils), or
+  a compound written as one adjective ("lugovatye" for the meadowish
+  chernozemic soils, which now read to [CI01] "mostly", as the table's note
+  says). Seven subtypes, alluvial and meadowish, had read to no type of
+  2008; labels of types and groups read as before.
+* `translate_ussr1977_label()`: a label with a use word ("osvoennye",
+  "okul'turennye", "pakhotnye") also takes the rows of the table that name
+  the unit in that use form ("podzolistye osvoennye", "dernovye kislye
+  (pakhotnye varianty)"); they are added to the rows of the unit, with
+  `correspondence_level` ending in "and its use form" and a note. The
+  reclaimed sod-podzolic soils now include [CA17], [CB15] and [CD10].
+
 # soilKey 0.9.519
 
 * `id_ktn2014`: a cambic B made of layers with no designation is now
