@@ -2,7 +2,8 @@
 
 ## Authors
 
-- **Hugo Rodrigues**. Author, maintainer, copyright holder.
+- **[Hugo Rodrigues](https://orcid.org/0000-0002-8070-8126)**. Author,
+  maintainer, copyright holder.
   [](https://orcid.org/0000-0002-8070-8126)
 
 ## Citation

@@ -22,7 +22,11 @@
 ">
 <meta property="og:description" content="Deterministic classification keys for WRB 2022 (4th ed.), SiBCS 5ª ed. (Embrapa, 2018), and USDA Soil Taxonomy (13th ed., 2022). Multimodal extraction, OSSL spectroscopy, SoilGrids spatial prior, and explicit per-attribute provenance -- without ever delegating the taxonomic key to a language model.
 ">
-<meta property="og:image" content="https://hugomachadorodrigues.github.io/soilKey/logo.png">
+<meta property="og:image" content="https://hugomachadorodrigues.github.io/soilKey/reference/figures/logo.png">
+<meta property="og:image:alt" content="soilKey package logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@Hugo_MRodrigues">
+<meta name="twitter:site" content="@Hugo_MRodrigues">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -311,7 +315,7 @@
 </h2>
 <p>A canonical Brazilian Latossolo Vermelho on tropical gneiss, classified end-to-end across the <strong>three canonical systems down to the deepest level</strong>:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/HugoMachadoRodrigues/soilKey" class="external-link">soilKey</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://hugomachadorodrigues.github.io/soilKey/">soilKey</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">pedon</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/make_ferralsol_canonical.html">make_ferralsol_canonical</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
@@ -706,7 +710,7 @@
 <h3 id="id_1-build-a-pedonrecord-from-horizon-data">1. Build a <code>PedonRecord</code> from horizon data<a class="anchor" aria-label="anchor" href="#id_1-build-a-pedonrecord-from-horizon-data"></a>
 </h3>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/HugoMachadoRodrigues/soilKey" class="external-link">soilKey</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://hugomachadorodrigues.github.io/soilKey/">soilKey</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">hz</span> <span class="op">&lt;-</span> <span class="fu">data.table</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></span><span class="op">(</span></span>
 <span>  top_cm    <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>,    <span class="fl">20</span>,   <span class="fl">55</span>,   <span class="fl">115</span><span class="op">)</span>,</span>
@@ -1088,7 +1092,8 @@
 <div class="developers">
 <h2 data-toc-skip>Developers</h2>
 <ul class="list-unstyled">
-<li>Hugo Rodrigues <br><small class="roles"> Author, maintainer, copyright holder </small> <a href="https://orcid.org/0000-0002-8070-8126" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a>  </li>
+<li>
+<a href="https://orcid.org/0000-0002-8070-8126" class="external-link">Hugo Rodrigues</a> <br><small class="roles"> Author, maintainer, copyright holder </small> <a href="https://orcid.org/0000-0002-8070-8126" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a>  </li>
 </ul>
 </div>
 

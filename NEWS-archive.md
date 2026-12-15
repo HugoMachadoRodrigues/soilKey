@@ -17987,7 +17987,7 @@ Actions workflow that builds and publishes a container image to
   GDAL/GEOS/PROJ stack required by `terra`, the dependency closure of
   soilKey + key Suggests (`terra`, `foreign`, `pls`, `munsellinterpol`,
   `shiny`, `DT`). Build-time smoke test
-  ([`library(soilKey)`](https://github.com/HugoMachadoRodrigues/soilKey))
+  ([`library(soilKey)`](https://hugomachadorodrigues.github.io/soilKey/))
   so a broken image fails to publish.
 
 - **`.dockerignore`** – excludes `soil_data/`, `.git/`, `*.tif`,
