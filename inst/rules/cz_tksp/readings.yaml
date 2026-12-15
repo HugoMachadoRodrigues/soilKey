@@ -3,8 +3,8 @@
 # or self-contradictory. Summarised in soilKey's own words. Items 1-26 are
 # those of the decision sheet (novos_sistemas/leituras/cz_tksp/sheet.md), all
 # decided by Hugo on 2026-12-09 as recommended and confirmed on 2026-12-14;
-# R1-R9 are readings the implementation needed beyond the sheet, to be
-# confirmed by Hugo. ZP I and ZP II: Zádorová and Penížek (2020); CV I:
+# R1-R9 are readings the implementation needed beyond the sheet, accepted
+# by Hugo on 2026-12-14 (R1 and R5 to be checked against the 2011 book). ZP I and ZP II: Zádorová and Penížek (2020); CV I:
 # Penížek and Zádorová (2021); WEB: the class pages of the 1st edition (2001).
 readings:
   - item: 1
@@ -114,7 +114,7 @@ readings:
   - item: R1
     topic: "Glej with a marbled Bm"
     page: "ZP I pp. 51-52"
-    reading: "The Glejsoly need no marbled Bm in the profile: a G above or below a Bm keys to the Stagnosoly (Stagnoglej when the G lies above the Bm, otherwise Pseudoglej). Without this the Stagnoglej could never be reached, since its G lies within 50 cm. To be confirmed by Hugo."
+    reading: "The Glejsoly need no marbled Bm in the profile: a G above or below a Bm keys to the Stagnosoly (Stagnoglej when the G lies above the Bm, otherwise Pseudoglej). Without this the Stagnoglej could never be reached, since its G lies within 50 cm. Accepted by Hugo on 2026-12-14; to be checked against the 2011 book."
   - item: R2
     topic: "Reduced colour of the G"
     page: "ZP I pp. 32-33"
@@ -130,7 +130,7 @@ readings:
   - item: R5
     topic: "Rock class from carbonate"
     page: "-"
-    reading: "Carbonate measured on the rock or its debris: 75 % or more carbonate, under 2 % silicate, in between carbonate-silicate. Numbers of soilKey, to be confirmed."
+    reading: "Carbonate measured on the rock or its debris: 75 % or more carbonate, under 2 % silicate, in between carbonate-silicate. Numbers of soilKey, not of the texts; accepted by Hugo on 2026-12-14 as provisional."
   - item: R6
     topic: "Measurements not recorded where nothing suggests them"
     page: "-"
@@ -147,3 +147,7 @@ readings:
     topic: "Bt from clay films"
     page: "ZP I p. 31"
     reading: "Clay films recorded decide (none recorded as none means no Bt); with films not recorded, the letter Bt. Base saturation of the Bt 30 % or more (WEB luvisoly)."
+  - item: R10
+    topic: "Luvizem clay ratio against CV I profile 4"
+    page: "ZP I p. 31; CV I profile 4"
+    reading: "The Luvizem keeps the clay ratio of 1.8 that ZP I gives, the text of criteria. CV I names profile 4 a Luvizem with a ratio of 1.53 and an El that is not albic; soilKey keys it as Hnědozem. Decided by Hugo on 2026-12-14."
