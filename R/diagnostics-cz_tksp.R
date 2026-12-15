@@ -124,20 +124,26 @@
 
   # organic rows (items 13, 18): OC of 12 % with no clay to 18 % with 60 %
   # clay or more (FAO 1988); where OC is not measured, the master O, T or
-  # the forest floor L, F, H decides (a letter, noted)
-  thr_lo <- 12 + 0.1 * pmin(ifelse(is.na(x$clay), 0, x$clay), 60)
-  thr_hi <- 12 + 0.1 * pmin(ifelse(is.na(x$clay), 60, x$clay), 60)
+  # the forest floor L, F, H decides (a letter, noted).
+  # v0.9.517 (Hugo, 2026-12-14, cz_tksp item 13; audits B2, C6): with clay
+  # not recorded (as on most organic layers), OC between 12 and 18 % is
+  # decided by the master O, T, L, F or H, else by a mineral master, else by
+  # the clay-free line of 12 %, noted
+  thr <- 12 + 0.1 * pmin(x$clay, 60)
   org_m <- d$known & d$master %in% c("O", "T", "L", "F", "H")
-  x$organic <- ifelse(!is.na(x$oc) & x$oc >= thr_hi, TRUE,
-               ifelse(!is.na(x$oc) & x$oc < thr_lo, FALSE,
-               ifelse(!is.na(x$oc), NA,
+  band <- !is.na(x$oc) & is.na(x$clay) & x$oc >= 12 & x$oc < 18
+  x$organic <- ifelse(band, ifelse(org_m | !d$known, TRUE, FALSE),
+               ifelse(!is.na(x$oc) & !is.na(x$clay), x$oc >= thr,
+               ifelse(!is.na(x$oc), x$oc >= 18,
                ifelse(org_m, TRUE, ifelse(d$known, FALSE, NA)))))
-  x$organic_letter <- is.na(x$oc) & org_m
+  x$organic_letter <- (is.na(x$oc) | band) & org_m
+  x$organic_band <- band & !d$known
   x$rock <- d$known & d$master == "R"
 
-  # item 8: depths from the mineral surface; organic rows above it negative
+  # item 8: depths from the mineral surface; organic rows above it negative;
+  # the zero is at the first row that is not organic (audit B2)
   top0 <- x$raw_top
-  first_min <- which(!(x$organic %in% TRUE))[1L]
+  first_min <- which(x$organic %in% FALSE)[1L]
   surf <- if (is.na(first_min)) suppressWarnings(min(top0, na.rm = TRUE)) else top0[first_min]
   if (!is.finite(surf)) surf <- 0
   x$surf <- surf
@@ -159,16 +165,19 @@
 
 # Combine a data reading with a letter reading, row by row: data decide
 # where they can (a measured value beats a letter); otherwise the letter; a
-# row designated with a master that cannot hold the horizon (`hosts`) is
-# FALSE; with no designation, `absent` says whether the lack of data means
+# row designated with a master that cannot hold the horizon (`hosts`), or
+# with another code in the TKSP notation, is FALSE; with no designation, `absent` says whether the lack of data means
 # absence (a field observation, TRUE) or an undecided row (FALSE).
 .cz_combine <- function(x, data, letter, absent = TRUE, hosts = "B") {
   out <- data
   und <- is.na(data)
   out[und & letter %in% TRUE] <- TRUE
-  other <- und & !(letter %in% TRUE) & x$d$known
-  out[other & (absent | !(x$d$master %in% hosts))] <- FALSE
-  if (absent) out[und & !(letter %in% TRUE) & !x$d$known] <- FALSE
+  # v0.9.517 (audit C3): a letter left undecided (mixed notation) leaves
+  # the row undecided
+  other <- und & (letter %in% FALSE) & x$d$known
+  # in the TKSP notation another code on the same master is another horizon
+  out[other & (absent | !(x$d$master %in% hosts) | isTRUE(x$tksp))] <- FALSE
+  if (absent) out[und & (letter %in% FALSE) & !x$d$known] <- FALSE
   out
 }
 
@@ -191,8 +200,8 @@
   if (any(x$d$known[m])) return(m[x$d$known[m] & x$d$masters[m] %in% c("A", "AC")])
   out <- m[1L]
   for (i in m[-1L]) {
-    if (!is.na(x$val[i]) && !is.na(x$chr[i]) && x$val[i] <= 3.5 && x$chr[i] <= 3.5 &&
-        abs(x$top[i] - x$bot[out[length(out)]]) < 0.5) out <- c(out, i) else break
+    if (isTRUE(x$val[i] <= 3.5 && x$chr[i] <= 3.5 &&
+               abs(x$top[i] - x$bot[out[length(out)]]) < 0.5)) out <- c(out, i) else break
   }
   out
 }
@@ -268,10 +277,21 @@
 # groundwater within 150 cm not perched, or the reduced share recorded), not
 # marbled and not an eluvial or surface horizon.
 .cz_g_rows <- function(x, marbled) {
+  # v0.9.517 (Hugo, 2026-12-14, cz_tksp item 18; audit B1): reduced colours
+  # over half of the horizon, or a reductimorphic matrix colour, are a G on
+  # their own; a grey matrix (chroma 1 or less, value 4 or more) needs
+  # hydromorphic evidence, three-valued: NA when nothing is recorded, so
+  # that the letter decides
+  red <- ifelse(!is.na(x$reduced_pct), x$reduced_pct >= 50,
+                .reductimorphic_colour(x$hue, x$chr))
   grey <- ifelse(!is.na(x$reduced_pct), x$reduced_pct >= 50, .cz_grey(x))
   gw <- .groundwater_within_150(x$site)
-  hydro <- (!is.na(x$redox) & x$redox > 0) | (x$mottles %in% TRUE) | !is.na(x$reduced_pct) | isTRUE(gw)
-  data <- ifelse(grey %in% TRUE & hydro, TRUE, ifelse(grey %in% FALSE | !hydro, FALSE, NA))
+  ev_yes <- (!is.na(x$redox) & x$redox > 0) | (x$mottles %in% TRUE) | isTRUE(gw)
+  ev_no <- ((!is.na(x$redox) & x$redox == 0) | (x$mottles %in% FALSE)) & isFALSE(gw)
+  hydro <- ifelse(ev_yes, TRUE, ifelse(ev_no, FALSE, NA))
+  data <- ifelse(red %in% TRUE, TRUE,
+          ifelse(grey %in% FALSE, FALSE,
+          ifelse(grey %in% TRUE, hydro, NA)))
   data[marbled %in% TRUE] <- FALSE
   tk <- x$d$known & x$d$master == "G"
   fao <- .cz_code(x, c("B", "C"), "r")
@@ -370,17 +390,22 @@
   # ---- Organosoly (item 14, ZP I p. 53): organic horizons of 50 cm or more
   # (30 cm or more on hard rock), measured from the top of the peat (item 8)
   org <- x$organic
-  k <- 0L; th <- 0; th_hi <- 0
+  k <- 0L; th <- 0; th_hi <- 0; open_th <- FALSE
   while (k < n && !(org[k + 1L] %in% FALSE) && !x$rock[k + 1L]) {
     k <- k + 1L
     t <- x$raw_bot[k] - x$raw_top[k]
-    if (!is.na(t)) { th_hi <- th_hi + t; if (isTRUE(org[k])) th <- th + t }
+    # v0.9.517 (audit C1): a depth not recorded leaves the thickness open
+    if (is.na(t)) { open_th <- TRUE; next }
+    th_hi <- th_hi + t; if (isTRUE(org[k])) th <- th + t
   }
   on_rock <- k < n && x$rock[k + 1L]
   lim <- if (on_rock) 30 else 50
-  ln <- if (any(x$organic_letter[seq_len(k)])) "item 13: an organic horizon with no OC recorded read as organic by its master" else character(0)
+  ln <- c(if (any(x$organic_letter[seq_len(k)])) "item 13: an organic horizon with no OC recorded (or OC of 12-18 % with no clay) read as organic by its master",
+          if (any(x$organic_band[seq_len(k)])) "item 13: OC of 12-18 % with no clay recorded and no designation read by the clay-free line of 12 %")
   f$organic <- if (th >= lim) .cz_tv(TRUE, notes = c(ln, if (on_rock) "item 14: 30 cm of organic horizons on hard rock"))
-    else if (th_hi >= lim) .cz_tv(NA, c("oc_pct", "clay_pct")) else .cz_tv(FALSE)
+    else if (th_hi >= lim) .cz_tv(NA, c("oc_pct", "clay_pct"))
+    else if (open_th && any(org[seq_len(k)] %in% TRUE)) .cz_tv(NA, c("top_cm", "bottom_cm"))
+    else .cz_tv(FALSE)
 
   # ---- Antroposoly (item 24, ZP I pp. 53-54)
   dck <- .cz_txt(site[["deep_cultivation_kind"]])
@@ -394,7 +419,8 @@
   am <- (!is.na(x$artefacts) & x$artefacts >= 20) |
     (!is.na(x$anthropic) & !grepl("^(none|no)", x$anthropic))
   up <- which(x$mineral & x$top < 50)
-  cover <- length(up) && all(am[up]) && max(x$bot[up], na.rm = TRUE) >= 50 && min(x$top[up]) <= 0
+  cover <- length(up) && all(am[up]) && isTRUE(suppressWarnings(max(x$bot[up], na.rm = TRUE)) >= 50) &&
+    isTRUE(min(x$top[up]) <= 0)
   tech <- tryCatch(technic_features(pedon)$passed, error = function(e) NA)
   f$antropozem <- if (cover) .cz_tv(TRUE, notes = "item 24: transported material or artefacts (20 % or more) from the surface to 50 cm (soilKey's reading)")
     else if (isTRUE(tech)) .cz_tv(TRUE, notes = "item 24: technic features of WRB 2022")
@@ -449,7 +475,9 @@
   # Stagnosoly (item 5, ZP I p. 51): a Bm starting within 50 cm
   f$stagno <- bm50
   # Stagnoglej (p. 52): a G above the Bm
-  f$stagnoglej <- if (!is.na(gi) && !is.na(bi) && x$top[gi] < x$top[bi]) .cz_tv(TRUE)
+  above_gb <- if (!is.na(gi) && !is.na(bi)) x$top[gi] < x$top[bi] else FALSE
+  f$stagnoglej <- if (isTRUE(above_gb)) .cz_tv(TRUE)
+    else if (is.na(above_gb)) .cz_tv(NA, c("top_cm"))
     else if (!is.na(bi) && any(is.na(g_c) & idx < bi)) .cz_tv(NA, g50$missing)
     else .cz_tv(FALSE)
   f$pseudoglej <- bm50
@@ -462,12 +490,28 @@
   vert <- (sl | cr | vl) & cnt
   f$vertic <- .cz_tv(any(vert), notes = if (any(vl & !(sl | cr) & cnt)) "item 18: vertic features read from the designation")
 
+  # ---- Leptosoly, shallow or skeletal (ZP I pp. 37-38; WEB leptosoly;
+  # items 5, 21; reading R7), read before the Cernosoly (audit A1)
+  rk <- which(x$rock)
+  rock_d <- if (length(rk)) x$top[rk[1L]] else Inf
+  if (is.na(rock_d)) rock_d <- NA_real_
+  cr_let <- .cz_letter(x, .cz_code(x, "C", "^r"), rep(FALSE, n))
+  skel_data <- ifelse(is.na(x$cf), NA, x$cf > 50)
+  skel <- .cz_combine(x, skel_data, cr_let, absent = TRUE)
+  win <- x$mineral & !is.na(x$top) & !is.na(x$bot) & x$top <= 50 & x$bot > 25
+  skel[!win] <- FALSE
+  # reading R7: skeletal = a horizon with over 50 % coarse fragments starting
+  # within 50 cm (counted, item 7)
+  skel_note <- if (any(skel %in% TRUE)) "reading R7: a horizon of over 50 % coarse fragments starting within 50 cm"
+    else if (any(win & is.na(x$cf) & !(cr_let %in% TRUE))) "reading R7: coarse fragments not recorded read as absent (a field observation)"
+  shallow <- .cz_or(.cz_tv(rock_d <= 30), .cz_rowsum(skel, "coarse_fragments_pct", notes = skel_note))
+
   # ---- dark A rows: Ac, As (items 7, 9, 10, 11, 12)
   a <- .cz_a_rows(x)
   run <- integer(0)
   if (length(a)) {
     for (i in a) {
-      if (length(run) && (is.na(x$top[i]) || abs(x$top[i] - x$bot[run[length(run)]]) > 0.5)) break
+      if (length(run) && !isTRUE(abs(x$top[i] - x$bot[run[length(run)]]) <= 0.5)) break
       run <- c(run, i)
     }
   }
@@ -481,24 +525,31 @@
       v
     }, NA)
     # the uppermost rows that are sure, then those undecided
-    sure <- 0; poss <- 0; bot_sure <- 0; bot_poss <- 0
+    sure <- 0; poss <- 0; bot_sure <- 0; bot_poss <- 0; open <- FALSE
     for (j in seq_along(run)) {
       i <- run[j]
       if (ok[j] %in% FALSE) break
       t <- x$bot[i] - max(x$top[i], 0)
+      # v0.9.517 (audit C1): a depth not recorded leaves the thickness open
+      if (is.na(t)) { open <- TRUE; break }
       poss <- poss + t; bot_poss <- x$bot[i]
       if (isTRUE(ok[j]) && sure == poss - t) { sure <- sure + t; bot_sure <- x$bot[i] }
     }
     stop_at <- which(ok %in% FALSE)[1L]
     rows <- if (is.na(stop_at)) run else run[seq_len(stop_at - 1L)]
-    list(sure = sure, poss = poss, bot_sure = bot_sure, rows = rows)
+    list(sure = sure, poss = if (open) Inf else poss, bot_sure = bot_sure, rows = rows)
   }
   ac <- dark_run(TRUE)
   # item 10 (a): 30 cm; item 7 (c): the whole horizon counts when it reaches
   # below 25 cm
   f$chernic <- if (ac$sure >= 30 && ac$bot_sure > 25) .cz_tv(TRUE, notes = "items 9-12: Ac of 30 cm or more, moist value and chroma 3.5 or less, BS 50 % or more, crumb or granular structure")
-    else if (ac$poss >= 30) .cz_tv(NA, c("munsell_value_moist", "munsell_chroma_moist", "bs_pct", "structure_type"))
+    else if (ac$poss >= 30) .cz_tv(NA, c("munsell_value_moist", "munsell_chroma_moist", "bs_pct", "structure_type", "bottom_cm"))
     else .cz_tv(FALSE)
+  # v0.9.517 (Hugo, 2026-12-14, cz_tksp item 5; audit A1): a dark A on hard
+  # rock or rock debris is the melanic Am of the Leptosoly (ZP I p. 37), not
+  # an Ac: the Cernosoly fail where the shallow or skeletal test passes
+  if (!isFALSE(f$chernic$value) && isTRUE(shallow$value))
+    f$chernic <- .cz_tv(FALSE, notes = "item 5: a dark A over hard rock or a skeletal horizon is the Am of the Leptosoly, not an Ac")
   if (isTRUE(f$chernic$value)) {
     cn <- suppressWarnings(as.numeric(pedon$horizons$oc_pct) / as.numeric(pedon$horizons$n_total_pct))
     cn <- cn[ac$rows]
@@ -519,6 +570,9 @@
 
   # ---- Podzosoly (ZP I pp. 30, 50-51; item 18)
   alb <- .cz_albic_rows(x)
+  # v0.9.517 (Hugo, 2026-12-14, cz_tksp item 7; audit B3): an E above 25 cm
+  # is a variety, not a class criterion
+  alb[!cnt] <- FALSE
   bhs_data <- rep(NA, n); bs_data <- rep(NA, n)
   for (i in which(x$mineral)) {
     above <- which(x$mineral & idx < i); bel <- which(x$mineral & idx > i)
@@ -593,7 +647,21 @@
   } else if (any(is.na(bt_r) & cnt)) luvic <- .cz_tv(NA, "clay_films_amount")
   f$luvic <- luvic
   bth <- (!is.na(x$humus_films) & x$humus_films > 0) | (!is.na(x$coat_val) & x$coat_val <= 3) | .cz_code(x, "B", "^th")
-  f$sedozem <- .cz_and(luvic, .cz_tv(!is.na(bt_first) && any(bth & bt)))
+  # v0.9.517 (Hugo, 2026-12-14, cz_tksp; audit B4): a dark A (moist value
+  # and chroma 3.5 or less, or an Ame) over the Bth (ZP I p. 48)
+  # that counts by item 7 (reaches below 25 cm); an eluvial E between them,
+  # as the El of a Luvizem, means the A is not that A
+  dark_a <- if (is.na(bt_first)) .cz_tv(FALSE) else {
+    ar <- a[a < bt_first & cnt[a]]
+    v <- vapply(ar, function(i) if (isTRUE(.cz_code(x, "A", "^me")[i])) TRUE else dark(i), NA)
+    last_a <- if (length(ar)) max(ar) else 0L
+    btw <- idx > last_a & idx < bt_first
+    e_btw <- any(btw & ((x$d$known & x$d$master == "E") | .cz_albic_rows(x) %in% TRUE))
+    if (e_btw) .cz_tv(FALSE) else
+      .cz_tv(if (any(v %in% TRUE)) TRUE else if (any(is.na(v))) NA else FALSE,
+             c("munsell_value_moist", "munsell_chroma_moist"))
+  }
+  f$sedozem <- .cz_and(luvic, .cz_tv(!is.na(bt_first) && any(bth & bt)), dark_a)
   el <- !is.na(bt_first) && any(alb[idx < bt_first] %in% TRUE)
   f$luvizem <- .cz_and(luvic, .cz_tv(if (is.na(ratio)) NA else ratio >= 1.8, "clay_pct"),
                        .cz_tv(el || tongues))
@@ -623,11 +691,16 @@
   irr <- NA
   if (length(m) >= 2L) {
     oc <- x$oc[m]
+    # v0.9.517 (audit C7): a rise counts only after a fall above it (the
+    # lowest OC above the step is under the OC of the uppermost row)
     steps <- vapply(seq_len(length(m) - 1L), function(j) {
       a1 <- oc[j]; b1 <- oc[j + 1L]
       if (illuv[m[j + 1L]]) return(FALSE)
       if (is.na(a1) || is.na(b1)) return(NA)
-      b1 - a1 >= 0.1 && b1 * 1.724 >= 0.3
+      if (j == 1L) return(FALSE)
+      lo <- min(oc[seq_len(j)])
+      if (is.na(lo)) return(NA)
+      lo < oc[1L] && b1 - a1 >= 0.1 && b1 * 1.724 >= 0.3
     }, NA)
     irr <- if (any(steps %in% TRUE)) TRUE else if (any(is.na(steps))) NA else FALSE
   } else irr <- FALSE
@@ -652,18 +725,6 @@
                          .cz_tv(if (is.na(acc)) NA else acc > 50, "layer_origin"))
 
   # ---- Leptosoly (ZP I pp. 37-38; WEB leptosoly; items 5, 21)
-  rk <- which(x$rock)
-  rock_d <- if (length(rk)) x$top[rk[1L]] else Inf
-  cr_let <- .cz_letter(x, .cz_code(x, "C", "^r"), rep(FALSE, n))
-  skel_data <- ifelse(is.na(x$cf), NA, x$cf > 50)
-  skel <- .cz_combine(x, skel_data, cr_let, absent = TRUE)
-  skel[!(x$mineral & !is.na(x$top) & x$top <= 50 & x$bot > 25)] <- FALSE
-  # reading R7: skeletal = a horizon with over 50 % coarse fragments starting
-  # within 50 cm (counted, item 7)
-  win <- x$mineral & !is.na(x$top) & x$top <= 50 & x$bot > 25
-  skel_note <- if (any(skel %in% TRUE)) "reading R7: a horizon of over 50 % coarse fragments starting within 50 cm"
-    else if (any(win & is.na(x$cf) & !(cr_let %in% TRUE))) "reading R7: coarse fragments not recorded read as absent (a field observation)"
-  shallow <- .cz_or(.cz_tv(rock_d <= 30), .cz_rowsum(skel, "coarse_fragments_pct", notes = skel_note))
   bv <- .cz_bv_rows(x); bv[!cnt] <- FALSE
   bv_any <- .cz_rowsum(bv, c("munsell_chroma_moist", "structure_type"))
   rc <- .cz_rock_class(x)
@@ -679,9 +740,13 @@
 
   # ---- Kambisoly (ZP I pp. 30, 49-50; items 5, 18)
   pf <- !is.na(x$pressure) & !grepl("^(none|no|absent)", x$pressure)
-  bp_data <- ifelse(is.na(x$clay), NA, x$clay > 35 & pf)
-  bp <- .cz_combine(x, .and3v(bv %in% TRUE | .cz_code(x, "B", "^[vjpw]"), bp_data),
-                    .cz_letter(x, .cz_code(x, "B", "^p"), rep(FALSE, n)), absent = TRUE)
+  # v0.9.517 (audit B5): a subsurface row (not A, C or R, not buried) with
+  # clay over 35 % and pressure faces; no colour condition
+  bp_cand <- x$mineral & !x$buried & !(idx %in% a) & !(x$d$known & x$d$master %in% c("C", "R"))
+  pf_rec <- !is.na(x$pressure)
+  bp_data <- ifelse(pf_rec & !pf, FALSE, ifelse(!pf_rec | is.na(x$clay), NA, x$clay > 35))
+  bp_data[!bp_cand] <- FALSE
+  bp <- .cz_combine(x, bp_data, .cz_letter(x, .cz_code(x, "B", "^p"), rep(FALSE, n)), absent = TRUE)
   bp[!cnt] <- FALSE
   f$pelozem <- .cz_rowsum(bp, "clay_pct", notes = "item 5: Pelozem by a Bp, clay over 35 % with pressure faces")
   f$kambizem <- bv_any

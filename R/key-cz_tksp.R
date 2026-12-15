@@ -189,8 +189,9 @@ make_cz_tksp_example <- function(type = c("organozem", "antropozem", "kultizem",
       list(parent_material = "loess loam", groundwater_kind = "perched", groundwater_depth_cm = 10)),
     # a pseudoglej with a marbled Bm (PG)
     pseudoglej = mk(c(list(
-      designation = c("Ap", "Eg", "Bm", "C"), top_cm = c(0, 25, 40, 90), bottom_cm = c(25, 40, 90, 120),
+      designation = c("Ap", "En", "Bm", "C"), top_cm = c(0, 25, 40, 90), bottom_cm = c(25, 40, 90, 120),
       clay_pct = c(20, 19, 30, 28), oc_pct = c(1.6, 0.5, 0.3, 0.2), bs_pct = c(60, 55, 70, 75),
+      fe_mn_nodules_pct = c(0, 4, 2, 0),
       redoximorphic_features_pct = c(2, 15, 40, 10), mottle_morphology = c(NA, NA, "marbled", NA),
       redox_segregations_location = c(NA, NA, "within peds", NA)),
       col("10YR", c(4, 6, 5, 5), c(2, 2, 4, 4))),
@@ -205,8 +206,8 @@ make_cz_tksp_example <- function(type = c("organozem", "antropozem", "kultizem",
       list(parent_material = "Tertiary clay")),
     # an iron-humus podzol in sandstone (PZ)
     podzol = mk(c(list(
-      designation = c("Ah", "Ep", "Bhs", "Bs", "C"), top_cm = c(0, 5, 18, 30, 60),
-      bottom_cm = c(5, 18, 30, 60, 100),
+      designation = c("Ah", "Ep", "Bhs", "Bs", "C"), top_cm = c(0, 5, 30, 42, 70),
+      bottom_cm = c(5, 30, 42, 70, 100),
       clay_pct = c(6, 5, 8, 7, 5), oc_pct = c(6, 0.8, 3.1, 1.2, 0.2), bs_pct = c(15, 10, 12, 15, 20)),
       col(c("10YR", "10YR", "5YR", "7.5YR", "10YR"), c(2, 7, 3, 5, 6), c(1, 1, 2, 6, 4))),
       list(parent_material = "quartz sandstone")),
@@ -231,13 +232,13 @@ make_cz_tksp_example <- function(type = c("organozem", "antropozem", "kultizem",
       structure_type = c("crumb", "granular", "massive"), caco3_pct = c(0, 2, 18)),
       col("10YR", c(3, 3, 6), c(2, 2, 3))),
       list(parent_material = "loess")),
-    # a greyzem with humus coatings in the Bth (SE)
+    # a greyzem: a grey melanic Ame over a Bth with humus coatings (SE)
     sedozem = mk(c(list(
-      designation = c("Ap", "Bth", "Ck"), top_cm = c(0, 30, 75), bottom_cm = c(30, 75, 110),
+      designation = c("Ame", "Bth", "Ck"), top_cm = c(0, 28, 75), bottom_cm = c(28, 75, 110),
       clay_pct = c(20, 28, 20), oc_pct = c(1.5, 0.6, 0.2), bs_pct = c(90, 95, 100),
       clay_films_amount = c("none", "common", "none"), humus_clay_films_pct = c(NA, 20, NA),
       structure_type = c("crumb", "blocky", "massive"), caco3_pct = c(0, 0, 15)),
-      col("10YR", c(4, 4, 6), c(2, 3, 3))),
+      col("10YR", c(3, 4, 6), c(2, 3, 3))),
       list(parent_material = "loess")),
     # a luvisol with a bleached El (LU)
     luvizem = mk(c(list(
@@ -295,11 +296,12 @@ make_cz_tksp_example <- function(type = c("organozem", "antropozem", "kultizem",
       coarse_fragments_pct = c(20, 65, NA), bs_pct = c(100, 100, NA)),
       col(c("10YR", "10YR", NA), c(3, 5, NA), c(2, 3, NA))),
       list(parent_material = "opuka (calcareous siltstone)")),
-    # a ranker on quartzite (RN)
+    # an acid ranker on quartzite, unsaturated, with an umbric Au (RN; ZP I
+    # p. 37)
     ranker = mk(c(list(
-      designation = c("Ah", "Cr", "R"), top_cm = c(0, 20, 40), bottom_cm = c(20, 40, 60),
+      designation = c("Au", "Cr", "R"), top_cm = c(0, 20, 40), bottom_cm = c(20, 40, 60),
       clay_pct = c(12, 10, NA), oc_pct = c(4, 1, NA), coarse_fragments_pct = c(55, 75, NA),
-      bs_pct = c(70, 75, NA)),
+      bs_pct = c(18, 22, NA)),
       col(c("10YR", "10YR", NA), c(3, 5, NA), c(2, 3, NA))),
       list(parent_material = "quartzite")),
     # a pelozem on Tertiary clay (PE)

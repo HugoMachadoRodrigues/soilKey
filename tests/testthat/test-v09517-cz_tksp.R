@@ -169,6 +169,7 @@ test_that("item 21: rock class from names, else undecided within the Leptosoly",
     clay_pct = c(NA, 21.4, 24.3, 37.1, 23.9), oc_pct = c(25.1, 1.54, 0.54, 0.20, 0.13),
     bs_pct = c(NA, 57, 74, 81, 75.9), coarse_fragments_pct = c(NA, 0, 0, 12, 14),
     clay_films_amount = c(NA, "none", "none", "common", "none"),
+    coatings_value_moist = c(NA, NA, NA, 3, NA),
     structure_type = c(NA, "crumb", "platy", "prismatic", "massive"),
     munsell_hue_moist = c("7.5YR", "7.5YR", "7.5YR", "7.5YR", NA), munsell_value_moist = c(2, 3, 6, 5, NA),
     munsell_chroma_moist = c(3, 3, 3, 4, NA)),
@@ -252,4 +253,175 @@ test_that("CV I, from the data alone (no designation but R)", {
   a <- .cv1_agreement("data")
   ok <- !a$profile %in% c("p4")
   expect_identical(a$got[ok], a$answer[ok])
+})
+
+# ---------------------------------------------------------------------------
+# v0.9.517 (Hugo, 2026-12-14): fixes of audits A, B and C.
+# ---------------------------------------------------------------------------
+
+.cz_cls <- function(p) .cz_code_of(classify_cz_tksp(p, on_missing = "silent"), "classes")
+.cz_typ <- function(p) .cz_code_of(classify_cz_tksp(p, on_missing = "silent"), "types")
+
+test_that("audit C1: a depth not recorded never stops the key", {
+  for (t in eval(formals(make_cz_tksp_example)$type)) {
+    p <- make_cz_tksp_example(t)
+    h <- data.table::copy(p$horizons)
+    h$bottom_cm[nrow(h)] <- NA
+    r <- classify_cz_tksp(PedonRecord$new(site = p$site, horizons = h), on_missing = "silent")
+    expect_s3_class(r, "ClassificationResult")
+    h$top_cm <- NA; h$bottom_cm <- NA
+    expect_no_error(classify_cz_tksp(PedonRecord$new(site = p$site, horizons = h), on_missing = "silent"))
+  }
+  # an Ac with an open bottom is undecided, not an error
+  p <- .cz_mk(list(designation = c("Ac", "C"), top_cm = c(0, 40), bottom_cm = c(NA, 100),
+                   clay_pct = 24, oc_pct = c(1.5, 0.2), bs_pct = 100, structure_type = c("crumb", "massive"),
+                   munsell_hue_moist = "10YR", munsell_value_moist = c(2, 6), munsell_chroma_moist = c(1, 3)),
+              list(parent_material = "loess"))
+  expect_true(is.na(soilKey:::.cz_analyse(p)$chernic$value))
+})
+
+test_that("audit C3: a TKSP-only letter in mixed notation stays undecided", {
+  p <- .cz_mk(list(designation = c("Ah", "El", "Bw", "Bm", "C"), top_cm = c(0, 10, 25, 50, 90),
+                   bottom_cm = c(10, 25, 50, 90, 120), clay_pct = 20, bs_pct = 60), ds = NULL)
+  x <- soilKey:::.cz_rows(p)
+  expect_true(is.na(x$tksp))
+  expect_true(is.na(soilKey:::.cz_bm_rows(x)[4]))
+  r <- classify_cz_tksp(p, on_missing = "silent")
+  expect_true("classes:STA" %in% r$provisional_because)
+})
+
+test_that("audits C4, C5: TKSP declarations, one list, unknown values decide nothing", {
+  h <- data.frame(designation = c("Ap", "Gr", "K", "S", "Bt"))
+  expect_true(all(is.na(soilKey:::.wrb_no_b_master_read(h, list(designation_system = "tksp")))))
+  expect_identical(soilKey:::.wrb_no_b_master_read(h, list(designation_system = "fao")),
+                   c(TRUE, TRUE, TRUE, TRUE, FALSE))
+  expect_identical(soilKey:::.desg_declared_notation(list(designation_system = "TKSP")), "present")
+  dc <- soilKey:::.cz_declared
+  expect_true(dc(list(designation_system = "czech")))
+  expect_false(dc(list(designation_system = "ka5")))
+  expect_true(is.na(dc(list(designation_system = "field notes"))))
+  expect_true(is.na(dc(list(designation_system = "Czechia"))))
+  allowed <- yaml::read_yaml(system.file("schemas", "site-attributes.yaml", package = "soilKey"))
+  ds <- Filter(function(e) identical(e$name, "designation_system"), allowed$attributes %||% allowed)
+  if (length(ds)) expect_true(all(soilKey:::.CZ_DECLARED %in% ds[[1L]]$allowed))
+})
+
+test_that("audits B2, C6: an organic layer without clay and the zero of depths", {
+  p <- .cz_mk(list(designation = c("L", "H", "Ah", "R"), top_cm = c(0, 3, 8, 16), bottom_cm = c(3, 8, 16, 40),
+                   oc_pct = c(45, 15, 5, NA), clay_pct = c(NA, NA, 15, NA),
+                   munsell_hue_moist = c(NA, NA, "10YR", NA), munsell_value_moist = c(NA, NA, 3, NA),
+                   munsell_chroma_moist = c(NA, NA, 2, NA)), list(parent_material = "granite"))
+  x <- soilKey:::.cz_rows(p)
+  expect_identical(x$surf, 8)
+  expect_identical(.cz_typ(p), "LI")                       # rock 8 cm below the mineral surface
+  # no designation: OC 15 with no clay is read by the clay-free 12 % line
+  q <- .cz_mk(list(top_cm = c(0, 10), bottom_cm = c(10, 60), oc_pct = c(15, 1), clay_pct = c(NA, 20)), ds = NULL)
+  expect_identical(soilKey:::.cz_rows(q)$organic, c(TRUE, FALSE))
+})
+
+test_that("audit C7: humus rising again needs a fall above it", {
+  fl <- function(oc) .cz_mk(list(designation = c("Ah", "C1", "C2"), top_cm = c(0, 20, 50),
+                                 bottom_cm = c(20, 50, 100), oc_pct = oc, clay_pct = 20, bs_pct = 80))
+  expect_false(soilKey:::.cz_analyse(fl(c(2.0, 2.3, 0.4)))$fluvic$value)
+  expect_true(soilKey:::.cz_analyse(fl(c(2.0, 0.6, 1.0)))$fluvic$value)
+})
+
+test_that("audit B1: a Gr is read from its letter or from its colour alone", {
+  g <- function(...) .cz_mk(c(list(designation = c("Ah", "Gr"), top_cm = c(0, 20), bottom_cm = c(20, 100),
+                                   clay_pct = 30), list(...)))
+  expect_identical(.cz_cls(g()), "GLE")
+  expect_identical(.cz_cls(g(munsell_hue_moist = c(NA, "5GY"), munsell_value_moist = c(NA, 5),
+                             munsell_chroma_moist = c(NA, 1), redoximorphic_features_pct = c(NA, 0))), "GLE")
+})
+
+test_that("audit B3: an E above 25 cm is not a class criterion", {
+  p <- .cz_mk(list(designation = c("O", "Ah", "Ep", "Bv", "C"), top_cm = c(-5, 0, 3, 8, 60),
+                   bottom_cm = c(0, 3, 8, 60, 100), oc_pct = c(40, 5, 1, 0.8, 0.2), clay_pct = c(NA, 10, 8, 12, 10),
+                   bs_pct = 20, structure_type = c(NA, "granular", "single grain", "blocky", "massive"),
+                   clay_films_amount = "none", munsell_hue_moist = c(NA, "10YR", "10YR", "7.5YR", "10YR"),
+                   munsell_value_moist = c(NA, 3, 6, 5, 5), munsell_chroma_moist = c(NA, 2, 2, 6, 4)),
+              list(parent_material = "granite"))
+  expect_identical(.cz_typ(p), "KA")
+})
+
+test_that("audit B4: Sedozem needs a dark A over the Bth; CV I profile 4 with its dark coatings", {
+  se <- make_cz_tksp_example("sedozem")
+  expect_identical(.cz_typ(se), "SE")
+  h <- data.table::copy(se$horizons); h$designation[1] <- "Ap"; h$munsell_value_moist[1] <- 5
+  expect_identical(.cz_typ(PedonRecord$new(site = se$site, horizons = h)), "HN")
+  P <- .cv1("key")
+  expect_identical(.cz_typ(P$p4$pedon), "HN")
+})
+
+test_that("audits B5, B6: Bp from clay and pressure faces; Bj is a TKSP code", {
+  p <- .cz_mk(list(top_cm = c(0, 20, 70), bottom_cm = c(20, 70, 120), clay_pct = c(40, 48, 45),
+                   pressure_faces = c(NA, "many", NA), structure_type = c("granular", "prismatic", "massive"),
+                   oc_pct = c(2, 0.6, 0.3), bs_pct = 90, munsell_hue_moist = "10YR",
+                   munsell_value_moist = c(4, 5, 5), munsell_chroma_moist = 3),
+              list(parent_material = "claystone"), ds = NULL)
+  expect_identical(.cz_typ(p), "PE")
+  q <- .cz_mk(list(designation = c("Ahn", "Bj", "C"), top_cm = c(0, 20, 60), bottom_cm = c(20, 60, 100)), ds = NULL)
+  expect_true(soilKey:::.cz_notation(q)$tksp)
+})
+
+test_that("audit A1: a melanic A on rock keys to the Leptosoly", {
+  lp <- function(pm, cf1, caco3) .cz_mk(list(
+    designation = c("Am", "Cr", "R"), top_cm = c(0, 35, 50), bottom_cm = c(35, 50, 70),
+    clay_pct = c(30, 20, NA), oc_pct = c(5, 1, NA), bs_pct = c(100, 100, NA), caco3_pct = caco3,
+    coarse_fragments_pct = c(cf1, 70, NA), structure_type = c("granular", "massive", NA),
+    munsell_hue_moist = c("10YR", "10YR", NA), munsell_value_moist = c(2, 5, NA),
+    munsell_chroma_moist = c(1, 3, NA)), list(parent_material = pm))
+  expect_identical(.cz_typ(lp("limestone", 20, c(5, 70, NA))), "RZ")
+  expect_identical(.cz_typ(lp("serpentinite", 55, c(0, 0, NA))), "RN")
+})
+
+test_that("audit C: the thresholds on both sides", {
+  rock <- function(d, cf = 20) .cz_mk(list(designation = c("Ah", "R"), top_cm = c(0, d), bottom_cm = c(d, d + 20),
+                                           clay_pct = c(20, NA), oc_pct = c(3, NA), bs_pct = c(80, NA),
+                                           coarse_fragments_pct = c(cf, NA)), list(parent_material = "granite"))
+  expect_identical(.cz_typ(rock(10)), "LI"); expect_identical(.cz_typ(rock(11)), "RN")
+  expect_identical(.cz_cls(rock(30)), "LEP"); expect_false(identical(.cz_cls(rock(31)), "LEP"))
+  sk <- function(cf) .cz_mk(list(designation = c("Ah", "C"), top_cm = c(0, 20), bottom_cm = c(20, 60),
+                                 clay_pct = 20, oc_pct = c(3, 0.5), bs_pct = 80, coarse_fragments_pct = c(10, cf)),
+                            list(parent_material = "granite"))
+  expect_identical(.cz_cls(sk(51)), "LEP"); expect_false(identical(.cz_cls(sk(50)), "LEP"))
+  peat <- function(th) .cz_mk(list(designation = c("Tm", "R"), top_cm = c(0, th), bottom_cm = c(th, th + 20),
+                                   oc_pct = c(40, NA)))
+  expect_identical(.cz_cls(peat(30)), "ORG"); expect_false(identical(.cz_cls(peat(29)), "ORG"))
+  ec <- function(v) .cz_mk(list(designation = c("Ah", "C1", "C2"), top_cm = c(0, 30, 60), bottom_cm = c(30, 60, 100),
+                                ec_dS_m = c(2, 2, v), clay_pct = 25, oc_pct = c(1.5, 0.4, 0.2)),
+                           list(parent_material = "alluvial clay"))
+  expect_identical(.cz_cls(ec(16.1)), "SAL"); expect_false(identical(.cz_cls(ec(16)), "SAL"))
+  na <- function(v) .cz_mk(list(designation = c("Ah", "Bn", "C"), top_cm = c(0, 15, 50), bottom_cm = c(15, 50, 100),
+                                esp_pct = c(5, v, 10), clay_pct = 30, oc_pct = c(1.5, 0.5, 0.2)),
+                           list(parent_material = "loess"))
+  expect_identical(.cz_cls(na(15.1)), "NAT"); expect_false(identical(.cz_cls(na(15)), "NAT"))
+  kp <- function(bd) .cz_mk(list(designation = c("Ah", "B", "C"), top_cm = c(0, 8, 40), bottom_cm = c(8, 40, 100),
+                                 clay_pct = 10, oc_pct = c(8, 3, 0.3), bs_pct = 15, bulk_density_g_cm3 = c(0.7, bd, 1.4),
+                                 munsell_hue_moist = c("10YR", "7.5YR", "10YR"), munsell_value_moist = c(2, 4, 6),
+                                 munsell_chroma_moist = c(1, 6, 3)), list(parent_material = "granite"))
+  expect_identical(.cz_typ(kp(0.99)), "KP"); expect_false(identical(.cz_typ(kp(1.0)), "KP"))
+  lu <- function(cb, bs = 80, bt_bot = 90) .cz_mk(list(
+    designation = c("Ap", "El", "Bt", "C"), top_cm = c(0, 25, 45, bt_bot), bottom_cm = c(25, 45, bt_bot, bt_bot + 30),
+    clay_pct = c(16, 15, cb, 20), oc_pct = c(1.5, 0.3, 0.3, 0.1), bs_pct = c(70, 60, bs, 85),
+    clay_films_amount = c("none", "none", "many", "none"), structure_type = c("crumb", "platy", "prismatic", "massive"),
+    munsell_hue_moist = "10YR", munsell_value_moist = c(4, 7, 5, 6), munsell_chroma_moist = c(2, 2, 4, 4)),
+    list(parent_material = "loess"))
+  expect_identical(.cz_typ(lu(27)), "LU"); expect_identical(.cz_typ(lu(26.9)), "HN")
+  expect_identical(.cz_cls(lu(30, bs = 30)), "LUV"); expect_false(identical(.cz_cls(lu(30, bs = 29)), "LUV"))
+  expect_identical(.cz_cls(lu(30, bt_bot = 60.1)), "LUV"); expect_false(identical(.cz_cls(lu(30, bt_bot = 60)), "LUV"))
+  gl <- function(top) .cz_mk(list(designation = c("Ah", "Bv", "Gr"), top_cm = c(0, 20, top), bottom_cm = c(20, top, 120),
+                                  clay_pct = 25, oc_pct = c(3, 0.5, 0.2)))
+  expect_identical(.cz_cls(gl(50)), "GLE"); expect_false(identical(.cz_cls(gl(51)), "GLE"))
+  bm <- function(top) .cz_mk(list(designation = c("Ah", "Bv", "Bm"), top_cm = c(0, 20, top), bottom_cm = c(20, top, 120),
+                                  clay_pct = 25, oc_pct = c(3, 0.5, 0.2), mottle_morphology = c(NA, NA, "marbled")))
+  expect_identical(.cz_cls(bm(50)), "STA"); expect_false(identical(.cz_cls(bm(51)), "STA"))
+  ko <- function(b) .cz_mk(list(designation = c("Ap", "Aza", "fAc"), top_cm = c(0, 25, b), bottom_cm = c(25, b, b + 30),
+                                clay_pct = 22, oc_pct = c(1.0, 0.8, 1.6), bs_pct = 100),
+                           list(parent_material = "loess", landform_element = "footslope"))
+  expect_identical(.cz_typ(ko(51)), "KO"); expect_false(identical(.cz_typ(ko(50)), "KO"))
+  # item 7: a horizon ending at 25 cm does not count, one ending at 26 does
+  b25 <- function(b) .cz_mk(list(designation = c("Ah", "Bm", "C"), top_cm = c(0, 10, b), bottom_cm = c(10, b, 100),
+                                 clay_pct = 25, oc_pct = c(3, 0.5, 0.2), mottle_morphology = c(NA, "marbled", NA)))
+  expect_identical(.cz_cls(b25(26)), "STA"); expect_false(identical(.cz_cls(b25(25)), "STA"))
 })
