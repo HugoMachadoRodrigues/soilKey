@@ -1,0 +1,2 @@
+/* Dark theme: plain code blocks keep the light theme's dark teal text; use the body colour instead */
+[data-bs-theme="dark"] pre code { color: var(--bs-body-color); }
