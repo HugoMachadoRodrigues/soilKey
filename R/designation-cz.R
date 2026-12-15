@@ -36,13 +36,22 @@
 .CZ_STRONG <- c("Ev", "El", "Ep", "En", "Ew", "Ee", "Btd", "Btb", "Bth", "Bmt", "Bmp",
                 "Bvs", "Bsd", "Acn", "Ahn", "Ame", "Aza", "Gro")
 
-# Whether the site declares the TKSP notation (TRUE), another one (FALSE) or
-# nothing (NA).
+# v0.9.517 (Hugo, 2026-12-14, cz_tksp item 26; audit C5): the values of
+# site$designation_system that declare the TKSP notation, one list for the
+# Czech key, the shared reader (.desg_declared_notation_read()) and the
+# schema (inst/schemas/site-attributes.yaml), as keys (.notation_key()).
+.CZ_DECLARED <- c("tksp", "tksp2011", "cz", "czech")
+.cz_key_is_tksp <- function(k) !is.na(k) && k %in% .CZ_DECLARED
+
+# Whether the site declares the TKSP notation (TRUE), another notation
+# soilKey knows (FALSE) or nothing (NA). A value soilKey does not know is
+# NA, so that the designations decide (Hugo's decision Q7, 2026-11-10).
 .cz_declared <- function(site) {
-  k <- tryCatch(.notation_key(if (is.list(site)) site[["designation_system"]] else NULL),
-                error = function(e) NA_character_)
-  if (is.na(k) || k %in% .DESG_UNDECLARED) return(NA)
-  k %in% c("tksp", "tksp2011", "tksp2001", "cz", "czech", "cztksp", "czechia")
+  k <- tryCatch(.desg_declared_key(site), error = function(e) NA_character_)
+  if (is.na(k)) return(NA)
+  if (.cz_key_is_tksp(k)) return(TRUE)
+  if (!is.na(tryCatch(.desg_declared_notation(site), error = function(e) NA_character_))) return(FALSE)
+  NA
 }
 
 # Parse designations: one row per designation with the first master
@@ -100,7 +109,7 @@
   strong <- any(bare %in% .CZ_STRONG | sub("[kgns]$", "", bare) %in% .CZ_STRONG)
   p <- .cz_parse(des)
   foreign <- any(grepl("^B[a-z]*w", bare) | grepl("ss", bare, fixed = TRUE) |
-                   grepl("^[A-Z][a-z]*j", bare) | grepl("^S[wd]", bare) | p$lower_prefix |
+                   grepl("^[AC-Z][a-z]*j", bare) | grepl("^S[wd]", bare) | p$lower_prefix |
                    !p$known)
   if (strong && foreign) return(list(tksp = NA, why = "signs of the TKSP notation and of another one (mixed)"))
   if (strong) return(list(tksp = TRUE, why = "a sign only the TKSP notation writes"))

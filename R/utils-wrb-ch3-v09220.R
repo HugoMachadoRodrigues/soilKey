@@ -150,13 +150,11 @@
 # readers' predicates (.desg_declared_notation()). A value that is none of
 # these is not known: the marks decide. Hugo's decisions Q3 and Q4,
 # 2026-11-10.
-# v0.9.517 (Hugo, 2026-12-14, cz_tksp item 26): the Czech TKSP notation
-# (tksp, tksp2011, czech, cz) declares designations too.
 .DESG_PRESENT_DECLARED_RE <- paste0(
   "^((fao|faowrb|wrbfao|faoguidelines|guidelines|wrb)([0-9]{4})?|",
   "(usda|kst|soiltaxonomy|keystosoiltaxonomy|nasis|ncss|ssm|soilsurveymanual)([0-9]{1,4})?|",
   "(sibcs|santos)([0-9]{1,4})?|cssc[0-9]*|canadian|canada|nzsc[0-9]*|nz|newzealand|",
-  "(scsj|cscj)[0-9]*|cst[0-9]*|hscs[0-9]*|(soviet|ussr)[0-9]*|iesis[0-9]*|irishsis|irish|tksp[0-9]*|czech|cz)$")
+  "(scsj|cscj)[0-9]*|cst[0-9]*|hscs[0-9]*|(soviet|ussr)[0-9]*|iesis[0-9]*|irishsis|irish)$")
 
 # Declared values that declare nothing, so that the marks decide: the
 # missing-value words, SA and RSA (the country, not a notation), and
@@ -205,13 +203,17 @@
   .desg_declared_notation_read(site)
 }
 
+# v0.9.517 (Hugo, 2026-12-14, cz_tksp item 26; audit C4, C5): the Czech TKSP
+# notation (.CZ_DECLARED) is a notation of today, read by its own predicate
+# like the KA5, so that .wrb_no_b_master_read() does not read its G, K, S, M
+# and T as masters of the FAO Guidelines.
 .desg_declared_notation_read <- function(site) {
   k <- .desg_declared_key(site)
   if (is.na(k)) return(NA_character_)
   if (k %in% .DESG_OLD_DECLARED || .asc_key_is_asc(k)) return("old")
   if (grepl(.DESG_PRESENT_DECLARED_RE, k) || .za_key_is_za(k) || .ka5_key_is_ka5(k) ||
       .ka5_key_is_ka6(k) || .kidpr_key_is_ru(k) || .rp_key_is_rp(k) ||
-      .srts_key_is_srts(k)) return("present")
+      .srts_key_is_srts(k) || .cz_key_is_tksp(k)) return("present")
   NA_character_
 }
 
