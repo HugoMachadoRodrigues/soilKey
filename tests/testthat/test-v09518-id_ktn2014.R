@@ -52,7 +52,7 @@ test_that("each example keys to its Jenis and Macam with grade A", {
                arenosol = c("Q", "Qa"), andosol = c("T", "Tu"), latosol = c("L", "Lr"),
                molisol = c("D", "Dc"), kambisol = c("B", "Bc"), gleisol = c("G", "Ge"),
                nitosol = c("N", "Nr"), podsolik = c("P", "Pi"), mediteran = c("M", "Mi"),
-               planosol = c("W", "We"), podsol = c("Z", "Zo"), oksisol = c("O", "Or"),
+               planosol = c("W", "We"), podsol = c("Z", "Zo"), oksisol = c("O", "Oh"),
                lateritik = c("C", "Ci"))
   for (j in names(want)) {
     r <- classify_id_ktn2014(make_id_ktn2014_example(j), on_missing = "silent")
@@ -197,11 +197,26 @@ test_that("Nitosol excludes the ortoksik CEC of the clay of 16 to 24 (item 19)",
   expect_identical(idk_codes(nit(8))[1L], "P")
 })
 
-test_that("Gleisol Hidrik needs the n value (item 36)", {
-  expect_identical(idk_codes(idk_with("gleisol", n_value = c(0.8, 0.9, 1))), c("G", "Gw"))
-  expect_identical(idk_codes(idk_with("gleisol", n_value = c(0.71, 0.71, 0.71))), c("G", "Gw"))
-  expect_identical(idk_codes(idk_with("gleisol", n_value = c(0.7, 0.7, 0.7))), c("G", "Ge"))
-  expect_identical(idk_codes(idk_with("gleisol", n_value = NA_real_)), "G")
+test_that("Gleisol Hidrik: always saturated and unripe (item 36, decided 2026-12-14)", {
+  wet <- list(drainage_class = "very poorly drained")
+  g <- function(..., site = wet) idk_codes(idk_with("gleisol", ..., site = site))
+  # saturated: the n value decides at 0.7
+  expect_identical(g(n_value = c(0.8, 0.9, 1)), c("G", "Gw"))
+  expect_identical(g(n_value = c(0.71, 0.71, 0.71)), c("G", "Gw"))
+  expect_identical(g(n_value = c(0.7, 0.7, 0.7)), c("G", "Ge"))
+  # permanent saturation not recorded: absent, whatever the n value
+  expect_identical(g(n_value = c(0.8, 0.9, 1), site = NULL), c("G", "Ge"))
+  # no n value: a measured bulk density decides (0.6 or less is unripe)
+  expect_identical(g(n_value = NA_real_, bulk_density_g_cm3 = c(0.6, 0.6, 1.4)), c("G", "Gw"))
+  expect_identical(idk_pass("hydric_idktn", idk_with("gleisol", n_value = NA_real_,
+                                                     bulk_density_g_cm3 = c(0.61, 0.61, 1.4), site = wet)), FALSE)
+  # nothing recorded: not Hidrik; unripe mud recorded: undecided
+  expect_identical(idk_pass("hydric_idktn", idk_with("gleisol", n_value = NA_real_,
+                                                     bulk_density_g_cm3 = NA_real_, site = wet)), FALSE)
+  mud <- idk_with("gleisol", n_value = NA_real_, bulk_density_g_cm3 = NA_real_,
+                  ripening_class_nl = "geheel ongerijpt", site = wet)
+  expect_true(is.na(idk_pass("hydric_idktn", mud)))
+  expect_identical(idk_codes(mud), "G")
 })
 
 test_that("Lateritik: 30 % plinthite and iron concretions; not classified otherwise (items 6, 10)", {
@@ -371,4 +386,95 @@ test_that("Gleisol Fluvik reads recorded stratification, not flooding (audit A4)
   st <- idk_with("gleisol", rows = 3L, stratification_pattern = "fine")
   expect_identical(idk_pass("fluvic_idktn", st), TRUE)
   expect_identical(idk_codes(st), c("G", "Gf"))
+})
+
+# --- the recommendations Hugo accepted on 2026-12-14 ---------------------------------------
+
+test_that("Nitosol: weatherable minerals not measured count as below 10 %, grade C (item 43)", {
+  r <- classify_id_ktn2014(make_id_ktn2014_example("nitosol"), on_missing = "silent")
+  expect_identical(r$levels$code[1L], "N")
+  w <- function(p) idk_pass("weatherable_idktn", p, min_pct = 10, max_top_cm = 50)
+  expect_identical(w(make_id_ktn2014_example("nitosol")), FALSE)
+  # measured: decides at 10 %
+  expect_identical(w(idk_with("nitosol", weatherable_minerals_pct = 10)), TRUE)
+  expect_identical(w(idk_with("nitosol", weatherable_minerals_pct = 9.9)), FALSE)
+  # not measured on volcanic material: undecided
+  expect_true(is.na(w(idk_with("nitosol", weatherable_minerals_pct = NA_real_,
+                               site = list(parent_material = "andesite")))))
+  # a CEC of the clay above 24 below the A within 50 cm: undecided
+  # (the example has them measured; removed, a CEC of the clay of 30 in the Bt
+  # within 50 cm leaves them undecided)
+  expect_true(is.na(w(idk_with("nitosol", weatherable_minerals_pct = NA_real_))))
+})
+
+test_that("Nitosol read with unmeasured weatherable minerals is capped at grade C (item 43)", {
+  # not measured, CEC of the clay below 16 in the Bt, no volcanic or young material
+  p <- idk_with("nitosol", rows = 3:5, cec_cmol = c(8, 8, 8))
+  p$horizons$weatherable_minerals_pct <- NA_real_
+  expect_identical(idk_pass("weatherable_idktn", p, min_pct = 10, max_top_cm = 50), FALSE)
+  r <- classify_id_ktn2014(p, on_missing = "silent")
+  expect_identical(r$levels$code[1L], "N")
+  expect_identical(r$evidence_grade, "C")
+})
+
+test_that("the sulfuric horizon is allowed in the Gleisol (item 44)", {
+  acid <- idk_with("gleisol", rows = 2:3, ph_h2o = c(3.4, 3.2), jarosite_present = c(TRUE, TRUE),
+                   bs_pct = c(20, 30))
+  expect_identical(soilKey:::sulfuric_fao74(acid)$passed, TRUE)
+  expect_identical(idk_codes(acid), c("G", "Gt"))
+  expect_identical(idk_pass("only_horizons_idktn", make_id_ktn2014_example("gleisol"),
+                            allowed = c("a_horizon", "histic_h", "cambic_b", "calcic", "gypsic", "sulfuric")), TRUE)
+})
+
+test_that("an albic E excludes the Podsolik only under the Planosol's conditions (item 39)", {
+  # the podsolik example with its AB turned into an albic E, well drained
+  e <- idk_with("podsolik", rows = 2L, designation = "E", munsell_value_moist = 6,
+                munsell_chroma_moist = 2, munsell_value_dry = 7)
+  expect_identical(idk_pass("albic_border_idktn", e), FALSE)
+  expect_identical(idk_codes(e)[1L], "P")
+  expect_identical(idk_codes(make_id_ktn2014_example("planosol"))[1L], "W")
+})
+
+test_that("the mollic and umbric A read the numbers of p. 9 (item 45)", {
+  # Kambisol example with a dark A of 22 cm over a deep B: Molik by p. 9
+  k <- function(a_bot, oc, bw_bot = 90) {
+    idk_with("kambisol", top_cm = c(0, a_bot, bw_bot), bottom_cm = c(a_bot, bw_bot, 150),
+             oc_pct = oc, munsell_value_moist = c(3, 4, 5), munsell_chroma_moist = c(2, 4, 4),
+             munsell_value_dry = c(4, 6, 6))
+  }
+  mo <- function(p) idk_pass("dark_a_idktn", p, kind = "mollic")
+  expect_identical(mo(k(22, c(2, 0.5, 0.2))), TRUE)
+  expect_identical(soilKey:::mollic_a_fao74(k(22, c(2, 0.5, 0.2)))$passed, FALSE)
+  expect_identical(idk_codes(k(22, c(2, 0.5, 0.2))), c("B", "Bm"))
+  # 18 cm passes, 17 cm fails
+  expect_identical(mo(k(18, c(2, 0.5, 0.2))), TRUE)
+  expect_identical(mo(k(17, c(2, 0.5, 0.2))), FALSE)
+  # OC 1.0 only 0.4 above the C: not mollic; 2.5 passes on its own
+  expect_identical(mo(k(30, c(1, 0.8, 0.6))), FALSE)
+  expect_identical(mo(k(30, c(2.5, 2.4, 2.3))), TRUE)
+  # the umbric A asks more than 2.5 %
+  u <- function(oc) idk_pass("dark_a_idktn", idk_with("kambisol", rows = 1L, bs_pct = 30, oc_pct = oc,
+                                                     munsell_value_moist = 3, munsell_chroma_moist = 2),
+                             kind = "umbric")
+  expect_identical(u(2.6), TRUE)
+  # colour value 4: not dark, ochric
+  expect_identical(idk_pass("dark_a_idktn", idk_with("kambisol", rows = 1L, munsell_value_moist = 4),
+                            kind = "ochric"), TRUE)
+  # colour not recorded: undecided
+  expect_true(is.na(mo(idk_with("kambisol", rows = 1L, munsell_value_moist = NA_real_,
+                                oc_pct = 3))))
+})
+
+test_that("plinthite is above 5 % of concretions and gravel (item 46)", {
+  pl <- function(p) idk_pass("plinthite_idktn", p, max_top_cm = 125)
+  expect_identical(pl(idk_with("podsolik", rows = 4L, plinthite_pct = 5)), FALSE)
+  expect_identical(pl(idk_with("podsolik", rows = 4L, plinthite_pct = 5.1)), TRUE)
+  expect_identical(pl(idk_with("podsolik", rows = 3:4, ferric_nodules_pct = c(3, 3))), FALSE)
+  expect_identical(pl(idk_with("podsolik", rows = 4L, ferric_nodules_pct = 20)), TRUE)
+  expect_identical(pl(make_id_ktn2014_example("podsolik")), FALSE)
+  expect_true(is.na(pl(idk_with("podsolik", rows = 4L, designation = "Btv"))))
+  expect_identical(idk_codes(idk_with("podsolik", rows = 4L, plinthite_pct = 2)), c("P", "Pi"))
+  expect_identical(idk_codes(idk_with("podsolik", rows = 3:4, ferric_nodules_pct = c(20, 20))), c("P", "Pp"))
+  # 2 % plinthite no longer excludes the Latosol
+  expect_identical(idk_codes(idk_with("latosol", rows = 3L, plinthite_pct = 2))[1L], "L")
 })

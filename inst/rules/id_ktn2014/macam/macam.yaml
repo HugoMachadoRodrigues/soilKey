@@ -183,14 +183,14 @@ macam:
       page: 28
       tests:
         all_of:
-          - fao74_idktn: {test: mollic_a}
+          - dark_a_idktn: {kind: mollic}
       notes: "A mollic A."
     - code: "Tu"
       name: "Andosol Umbrik"
       page: 28
       tests:
         all_of:
-          - fao74_idktn: {test: umbric_a}
+          - dark_a_idktn: {kind: umbric}
       notes: "An umbric A."
     - code: "Tn"
       name: "Andosol Melanik"
@@ -255,7 +255,7 @@ macam:
       page: 29
       tests:
         all_of:
-          - fao74_idktn: {test: umbric_a}
+          - dark_a_idktn: {kind: umbric}
       notes: "An umbric A."
     - code: "Lx"
       name: "Latosol Oksik"
@@ -349,7 +349,7 @@ macam:
       page: 30
       tests:
         any_of:
-          - fao74_idktn: {test: umbric_a}
+          - dark_a_idktn: {kind: umbric}
           - oc_stock_idktn: {min: 12}
       notes: "An umbric A, or 12 kg OC per m2 or more to 1 m (item 20)."
     - code: "Bm"
@@ -357,7 +357,7 @@ macam:
       page: 30
       tests:
         all_of:
-          - fao74_idktn: {test: mollic_a}
+          - dark_a_idktn: {kind: mollic}
       notes: "A mollic A."
     - code: "Bx"
       name: "Kambisol Oksik"
@@ -428,8 +428,8 @@ macam:
       page: 31
       tests:
         all_of:
-          - fao74_idktn: {test: plinthite, max_top_cm: 125}
-      notes: "Plinthite within 125 cm."
+          - plinthite_idktn: {max_top_cm: 125}
+      notes: "Plinthite: iron concretions and gravel above 5 % by volume (p. 10) in a layer starting within 125 cm (item 46)."
     - code: "Gm"
       name: "Gleisol Molik"
       page: 31
@@ -442,7 +442,7 @@ macam:
       page: 31
       tests:
         any_of:
-          - fao74_idktn: {test: umbric_a}
+          - dark_a_idktn: {kind: umbric}
           - fao74_idktn: {test: histic_h, base: dystric}
       notes: "An umbric A or a dystric histic H."
     - code: "Gk"
@@ -483,7 +483,7 @@ macam:
         all_of:
           - b_bs_idktn: {kind: argillic_b, lt: 50, to_cm: 125}
           - any_of:
-              - fao74_idktn: {test: umbric_a}
+              - dark_a_idktn: {kind: umbric}
               - oc_stock_idktn: {min: 12}
       notes: "Base saturation below 50 % in some part of the B within 125 cm, and an umbric A or 12 kg OC per m2 or more to 1 m."
     - code: "Nm"
@@ -491,7 +491,7 @@ macam:
       page: 32
       tests:
         all_of:
-          - fao74_idktn: {test: mollic_a}
+          - dark_a_idktn: {kind: mollic}
       notes: "A mollic A."
     - code: "Nr"
       name: "Nitosol Rodik"
@@ -527,8 +527,8 @@ macam:
       page: 32
       tests:
         all_of:
-          - fao74_idktn: {test: plinthite, max_top_cm: 125}
-      notes: "Plinthite within 125 cm."
+          - plinthite_idktn: {max_top_cm: 125}
+      notes: "Plinthite: iron concretions and gravel above 5 % by volume (p. 10) in a layer starting within 125 cm (item 46)."
     - code: "Pg"
       name: "Podsolik Gleik"
       page: 33
@@ -541,7 +541,7 @@ macam:
       page: 33
       tests:
         any_of:
-          - fao74_idktn: {test: umbric_a}
+          - dark_a_idktn: {kind: umbric}
           - oc_stock_idktn: {min: 12}
       notes: "An umbric A, or 12 kg OC per m2 or more to 1 m."
     - code: "Pk"
@@ -592,8 +592,8 @@ macam:
       page: 33
       tests:
         all_of:
-          - fao74_idktn: {test: plinthite, max_top_cm: 125}
-      notes: "Plinthite within 125 cm."
+          - plinthite_idktn: {max_top_cm: 125}
+      notes: "Plinthite: iron concretions and gravel above 5 % by volume (p. 10) in a layer starting within 125 cm (item 46)."
     - code: "Mg"
       name: "Mediteran Gleik"
       page: 33
@@ -620,7 +620,7 @@ macam:
       page: 34
       tests:
         any_of:
-          - fao74_idktn: {test: mollic_a}
+          - dark_a_idktn: {kind: mollic}
           - oc_stock_idktn: {min: 12}
       notes: "A mollic A, or 12 kg OC per m2 or more to 1 m."
     - code: "Mx"
@@ -671,7 +671,7 @@ macam:
       page: 34
       tests:
         any_of:
-          - fao74_idktn: {test: mollic_a}
+          - dark_a_idktn: {kind: mollic}
           - fao74_idktn: {test: histic_h, base: eutric}
       notes: "A mollic A or a eutric histic H."
     - code: "Wh"
@@ -679,7 +679,7 @@ macam:
       page: 34
       tests:
         any_of:
-          - fao74_idktn: {test: umbric_a}
+          - dark_a_idktn: {kind: umbric}
           - fao74_idktn: {test: histic_h, base: dystric}
       notes: "An umbric A or a dystric histic H."
     - code: "Wd"
@@ -745,8 +745,8 @@ macam:
       page: 35
       tests:
         all_of:
-          - fao74_idktn: {test: plinthite, max_top_cm: 125}
-      notes: "Plinthite within 125 cm."
+          - plinthite_idktn: {max_top_cm: 125}
+      notes: "Plinthite: iron concretions and gravel above 5 % by volume (p. 10) in a layer starting within 125 cm (item 46)."
     - code: "Og"
       name: "Oksisol Gleik"
       page: 35
@@ -761,7 +761,7 @@ macam:
         all_of:
           - b_bs_idktn: {kind: oxic_b, lt: 50, to_cm: 100}
           - any_of:
-              - fao74_idktn: {test: umbric_a}
+              - dark_a_idktn: {kind: umbric}
               - oc_stock_idktn: {min: 12}
       notes: "Base saturation below 50 % in some part of the B within 100 cm, and an umbric A or 12 kg OC per m2 or more to 1 m."
     - code: "Oa"
@@ -822,7 +822,7 @@ macam:
         all_of:
           - b_bs_idktn: {kind: any_b, lt: 50, to_cm: 100}
           - any_of:
-              - fao74_idktn: {test: umbric_a}
+              - dark_a_idktn: {kind: umbric}
               - oc_stock_idktn: {min: 12}
       notes: "Base saturation below 50 % in some part of the B within 100 cm, and an umbric A or 12 kg OC per m2 or more to 1 m."
     - code: "Ca"

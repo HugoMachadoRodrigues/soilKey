@@ -40,8 +40,7 @@ jenis:
     page: 26
     tests:
       all_of:
-        - fao74_idktn: {test: umbric_a}
-        - fao74_idktn: {test: umbric_thickness, max: 25}
+        - dark_a_idktn: {kind: umbric, max_cm: 25}
         - only_horizons_idktn: {allowed: [umbric_a]}
     notes: "An umbric A of 25 cm or less; no other diagnostic horizon."
 
@@ -101,10 +100,10 @@ jenis:
     tests:
       all_of:
         - any_of:
-            - fao74_idktn: {test: mollic_a}
-            - fao74_idktn: {test: umbric_a}
+            - dark_a_idktn: {kind: mollic}
+            - dark_a_idktn: {kind: umbric}
             - all_of:
-                - fao74_idktn: {test: ochric_a}
+                - dark_a_idktn: {kind: ochric}
                 - b_horizon_idktn: {kind: cambic_b, upper: false}
         - only_horizons_idktn: {allowed: [mollic_a, umbric_a, ochric_a, cambic_b]}
         - andosol_material_idktn: {depth: 35}
@@ -118,7 +117,7 @@ jenis:
         - latosol_idktn: {kind: latosol}
         - only_horizons_idktn: {allowed: [umbric_a, ochric_a, cambic_b]}
         - none_of:
-            - fao74_idktn: {test: plinthite, max_top_cm: 125}
+            - plinthite_idktn: {max_top_cm: 125}
             - vertic_idktn: {}
     notes: "Clay 40 % or more, crumb to blocky, friable, homogeneous colour, deep, diffuse boundaries (item 18); base saturation below 50 % in part of the B within 125 cm; no diagnostic horizon but an umbric (or ochric) A or a cambic B; no plinthite within 125 cm; no vertic properties."
 
@@ -130,7 +129,7 @@ jenis:
         - latosol_idktn: {kind: molisol}
         - only_horizons_idktn: {allowed: [mollic_a, cambic_b]}
         - none_of:
-            - fao74_idktn: {test: plinthite, max_top_cm: 125}
+            - plinthite_idktn: {max_top_cm: 125}
             - vertic_idktn: {}
     notes: "As the Latosol with clay 60 % or more and base saturation 50 % or more (item 5, Lampiran 2 as printed); no diagnostic horizon but a mollic A or a cambic B; no plinthite within 125 cm; no vertic properties."
 
@@ -150,8 +149,8 @@ jenis:
     tests:
       all_of:
         - fao74_idktn: {test: hydromorphic_properties, max_top_cm: 50}
-        - only_horizons_idktn: {allowed: [a_horizon, histic_h, cambic_b, calcic, gypsic]}
-    notes: "Hydromorphic properties within 50 cm (item 13); no diagnostic horizon but an A, an H, a cambic B, a calcic or a gypsic horizon."
+        - only_horizons_idktn: {allowed: [a_horizon, histic_h, cambic_b, calcic, gypsic, sulfuric]}
+    notes: "Hydromorphic properties within 50 cm (item 13); no diagnostic horizon but an A, an H, a cambic B, a calcic, a gypsic or a sulfuric horizon (item 44: the sulfuric horizon of Table 1, p. 11, and of Gleisol Tionik)."
 
   - code: "N"
     name: "Nitosol"
@@ -161,8 +160,8 @@ jenis:
         - b_horizon_idktn: {kind: argillic_b}
         - fao74_idktn: {test: nitosols_gate}
         - none_of:
-            - fao74_idktn: {test: weatherable_minerals, min_pct: 10, max_top_cm: 50}
-            - fao74_idktn: {test: plinthite, max_top_cm: 125}
+            - weatherable_idktn: {min_pct: 10, max_top_cm: 50}
+            - plinthite_idktn: {max_top_cm: 125}
             - vertic_idktn: {}
             - b_cec_clay_idktn: {kind: argillic_b, ge: 16, lt: 24}
     notes: "An argillic B whose clay does not fall by 20 % from its maximum within 150 cm; weatherable minerals below 10 % within 50 cm; no plinthite within 125 cm; no vertic properties; not ortoksik (no layer of the argillic B within 125 cm with a CEC of the clay of 16 to 24; item 19)."

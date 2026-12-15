@@ -257,6 +257,8 @@ only_horizons_idktn <- function(pedon, allowed = character(0)) {
   others <- setdiff(setdiff(.F74_HZ$id, "h_horizon"), allowed)
   res <- lapply(others, function(id) {
     if (id %in% .IDK_B_KINDS) .idk_hz_result(x, id)
+    # v0.9.518 (Hugo, 2026-12-14, id_ktn2014 item 45): the A horizons of p. 9
+    else if (id %in% c("mollic_a", "umbric_a", "ochric_a")) dark_a_idktn(pedon, sub("_a$", "", id))
     else get(paste0(id, "_fao74"), mode = "function")(pedon)
   })
   names(res) <- others
@@ -737,6 +739,192 @@ latosol_idktn <- function(pedon, kind = c("latosol", "molisol")) {
 
 # --- shared unit criteria -----------------------------------------------------------------
 
+# --- the A horizons of the national key (p. 9; item 45) ------------------------------------
+
+#' The mollic, umbric or ochric A of the Indonesian key
+#'
+#' v0.9.518 (Hugo, 2026-12-14, id_ktn2014 item 45): the numbers of p. 9 in
+#' place of those of 1974. The A is the run of layers designated A (or
+#' undesignated) from the first mineral layer (\code{.f88_a_run()}); its
+#' dark part is the run of those layers from the top with a moist value and
+#' chroma of 3 or less. Mollic: that dark part 18 cm or more thick (no solum
+#' rule), thickness-weighted OC 2.5 \% or more, or 0.6 points or more above
+#' the C horizon, and base saturation (NH4OAc) 50 \% or more; umbric: OC
+#' above 2.5 \% (or 0.6 points above the C) and base saturation below 50 \%.
+#' The structure and consistence test of 1974 is kept (not massive and hard;
+#' for the umbric A not where the soil never dries). The C horizon is the
+#' first layer designated C below the A, else the deepest mineral layer
+#' described below it, flagged; none described leaves that route undecided.
+#' Ochric: an A that is neither. \code{max_cm} asks the dark part to be no
+#' thicker (the Umbrisol, 25 cm).
+#'
+#' @param pedon A \code{\link{PedonRecord}}.
+#' @param kind \code{"mollic"}, \code{"umbric"} or \code{"ochric"}.
+#' @param max_cm The largest thickness (cm), or \code{NULL}.
+#' @return A \code{\link{DiagnosticResult}}.
+#' @keywords internal
+#' @noRd
+dark_a_idktn <- function(pedon, kind = c("mollic", "umbric", "ochric"), max_cm = NULL) {
+  kind <- match.arg(kind)
+  x <- .f74_ctx(pedon)
+  pg <- "9"
+  id <- paste0(kind, "_a")
+  if (!x$n) return(.idk_result(x, id, FALSE, pg))
+  a <- .f88_a_run(x)
+  if (is.null(a)) return(.idk_result(x, id, FALSE, pg, notes = "no A horizon at the surface"))
+  if (kind == "ochric") {
+    mo <- dark_a_idktn(pedon, "mollic"); um <- dark_a_idktn(pedon, "umbric")
+    value <- .f88_not(.f88_or(mo$passed, um$passed))
+    return(.idk_result(x, id, value, pg, layers = a$layers,
+                       missing = if (is.na(value)) unique(c(mo$missing, um$missing)),
+                       flags = if (a$undesignated) "a_horizon_partly_undesignated",
+                       evidence = list(mollic = mo$passed, umbric = um$passed)))
+  }
+  umbric <- kind == "umbric"
+  col <- .f88_colours(x)
+  dark <- .f88_and(.f88_cmp(col$vm, "<=", 3), .f88_cmp(col$cm, "<=", 3))
+  oc <- .f88_num(x, "oc_pct")
+  bs <- .f88_bs(x)$value
+  mh <- .f88_massive_hard(x)
+  flags <- c(if (a$undesignated) "a_horizon_partly_undesignated")
+  if (umbric && .f74_always_moist(x)) {
+    mh <- rep(FALSE, x$n); flags <- c(flags, "umbric_always_moist_no_consistence_restriction")
+  }
+  # the dark part: the sure run (dark), then the layers of unknown colour
+  # that may extend it
+  L <- a$layers
+  sure <- integer(0); maybe <- integer(0); stop_sure <- FALSE
+  for (i in L) {
+    if (isFALSE(dark[i]) || is.na(x$bot[i])) break
+    maybe <- c(maybe, i)
+    if (isTRUE(dark[i]) && !stop_sure) sure <- c(sure, i) else stop_sure <- TRUE
+  }
+  if (!length(maybe)) return(.idk_result(x, id, FALSE, pg, layers = integer(0), flags = flags,
+                                         notes = "the A is not dark (moist value or chroma above 3)"))
+  wmean <- function(v, lay) {
+    w <- x$bot[lay] - x$top[lay]
+    if (anyNA(v[lay]) || sum(w) <= 0) NA_real_ else sum(v[lay] * w) / sum(w)
+  }
+  # the C horizon below the A
+  below <- which(seq_len(x$n) > max(L) & !x$rock & !is.na(x$top) & !.f74_ho(x))
+  cdes <- below[!is.na(x$master[below]) & grepl("^C", x$master[below])]
+  cref <- if (length(cdes)) cdes[1L] else if (length(below)) below[length(below)] else NA_integer_
+  c_flag <- if (!length(cdes) && !is.na(cref)) "c_horizon_read_as_the_deepest_layer"
+  c_oc <- if (is.na(cref)) NA_real_ else oc[cref]
+  status <- function(lay) {
+    T <- x$bot[lay[length(lay)]] - x$top[lay[1L]]
+    th <- T >= 18 && (is.null(max_cm) || T <= max_cm)
+    o <- wmean(oc, lay)
+    oc_abs <- if (umbric) .f88_cmp(o, ">", 2.5) else .f88_cmp(o, ">=", 2.5)
+    oc_c <- .f88_cmp(o - c_oc, ">=", 0.6)
+    b <- wmean(bs, lay)
+    bs_ok <- if (umbric) .f88_cmp(b, "<", 50) else .f88_cmp(b, ">=", 50)
+    st <- !any(mh[lay] %in% TRUE)
+    .f88_and(th, .f88_or(oc_abs, oc_c), bs_ok, st)
+  }
+  # the dark part may end after the sure run or after any layer of unknown
+  # colour that follows it: each end is a case, and the answer is known
+  # when every case agrees
+  ks <- seq.int(max(length(sure), 1L), length(maybe))
+  sts <- vapply(ks, function(k) status(maybe[seq_len(k)]), NA)
+  if (!length(sure)) sts <- c(sts, FALSE)
+  value <- if (all(sts %in% TRUE)) TRUE else if (all(sts %in% FALSE)) FALSE else NA
+  lay <- if (isTRUE(value)) sure else maybe
+  ev_o <- wmean(oc, lay)
+  .idk_result(x, id, value, pg, layers = if (isFALSE(value)) integer(0) else lay,
+              missing = if (is.na(value)) c("munsell_value_moist", "munsell_chroma_moist", "oc_pct", "bs_pct"),
+              flags = c(flags, c_flag),
+              evidence = list(thickness_cm = x$bot[lay[length(lay)]] - x$top[lay[1L]], oc = ev_o,
+                              oc_c = c_oc, bs = wmean(bs, lay), max_cm = max_cm))
+}
+
+#' Plinthite of the Indonesian key
+#'
+#' v0.9.518 (Hugo, 2026-12-14, id_ktn2014 item 46): iron concretions and
+#' gravel above 5 \% by volume (p. 10, Plintik): \code{plinthite_pct} plus
+#' \code{ferric_nodules_pct} above \code{gt} in a layer (not rock) starting
+#' within \code{max_top_cm}. Field observations: neither recorded, absent;
+#' a v suffix with no amount recorded, undecided.
+#'
+#' @param pedon A \code{\link{PedonRecord}}.
+#' @param max_top_cm The depth (cm).
+#' @param gt The volume (\%).
+#' @return A \code{\link{DiagnosticResult}}.
+#' @keywords internal
+#' @noRd
+plinthite_idktn <- function(pedon, max_top_cm = 125, gt = 5) {
+  x <- .f74_ctx(pedon)
+  pg <- "10"
+  if (!x$n) return(.idk_result(x, "plinthite", FALSE, pg))
+  p <- .f88_num(x, "plinthite_pct"); f <- .f88_num(x, "ferric_nodules_pct")
+  tot <- ifelse(is.na(p) & is.na(f), NA_real_, ifelse(is.na(p), 0, p) + ifelse(is.na(f), 0, f))
+  suf <- ifelse(is.na(x$desg), NA_character_, sub("^[0-9]*[A-Z]+(/[A-Z]+)?", "", x$desg))
+  mark <- !is.na(suf) & grepl("v", suf)
+  v <- ifelse(!is.na(tot), tot > gt, ifelse(mark, NA, FALSE))
+  v[x$rock | is.na(x$top) | x$top > max_top_cm] <- FALSE
+  value <- .f88_any(v)
+  .idk_result(x, "plinthite", value, pg, layers = which(v %in% TRUE | is.na(v)),
+              missing = c("plinthite_pct", "ferric_nodules_pct"),
+              flags = c(if (all(is.na(tot))) "plinthite_not_recorded_absent",
+                        if (anyNA(v)) "plinthite_suffix_without_amount"),
+              evidence = list(gt = gt, max_top_cm = max_top_cm))
+}
+
+#' Weatherable minerals of the Nitosol
+#'
+#' v0.9.518 (Hugo, 2026-12-14, id_ktn2014 item 43): weatherable minerals of
+#' \code{min_pct} \% or more within \code{max_top_cm} cm
+#' (\code{weatherable_minerals_fao74()}). Not measured: read as below the
+#' limit (FALSE), noted and capped at grade C, unless the profile shows signs
+#' of little-weathered material, which leave it undecided: weatherable
+#' minerals recorded in some layer (measured or seen), volcanic material
+#' (parent material, layer origin, glass or pyroclastic fragments), a young
+#' parent material (recent alluvium, colluvium, tephra), or a CEC of the
+#' clay (NH4OAc) above 24 in a layer below the A within that depth.
+#'
+#' @param pedon A \code{\link{PedonRecord}}.
+#' @param min_pct The limit (\%).
+#' @param max_top_cm The depth (cm).
+#' @return A \code{\link{DiagnosticResult}}.
+#' @keywords internal
+#' @noRd
+weatherable_idktn <- function(pedon, min_pct = 10, max_top_cm = 50) {
+  x <- .f74_ctx(pedon)
+  pg <- "32"
+  if (!x$n) return(.idk_result(x, "weatherable", FALSE, pg))
+  r <- weatherable_minerals_fao74(pedon, min_pct = min_pct, max_top_cm = max_top_cm)
+  if (!is.na(r$passed))
+    return(.idk_result(x, "weatherable", r$passed, pg, layers = .f88_ctx_rows(x, r),
+                       evidence = list(min_pct = min_pct, max_top_cm = max_top_cm, measured = TRUE)))
+  wm <- .f88_num(x, "weatherable_minerals_pct"); wv <- .f88_num(x, "weatherable_minerals_visible_pct")
+  rec <- any(!is.na(wm)) || any(!is.na(wv) & wv > 0)
+  volc_re <- "volcan|tephr|\\bash|pumic|cinder|scoria|andesit|dacit|rhyolit|obsidian|tuff|ignimbrit|pyroclast|vulkan"
+  young_re <- "recent|young|holocen|alluvi|colluvi|tephr|baru|muda"
+  pm <- .f88_site(x, "parent_material")
+  pmt <- if (is.na(pm)) "" else .field_term(as.character(pm))
+  lo <- .f88_chr(x, "layer_origin")
+  gl <- .f88_num(x, "volcanic_glass_pct"); pf <- .f88_num(x, "pyroclastic_fragments_pct")
+  volc <- grepl(volc_re, pmt) || any(!is.na(lo) & grepl(volc_re, lo)) ||
+    any(!is.na(gl) & gl > 0) || any(!is.na(pf) & pf > 0)
+  young <- grepl(young_re, pmt) || any(!is.na(lo) & grepl(young_re, lo))
+  a <- .f88_a_run(x)
+  sub <- which(!x$rock & !is.na(x$top) & x$top < max_top_cm &
+                 !(seq_len(x$n) %in% (if (is.null(a)) integer(0) else a$layers)))
+  cc <- .fao_cec_clay(x$h, "nh4oac")$value
+  high <- any(!is.na(cc[sub]) & cc[sub] > 24)
+  signs <- c(recorded = rec, volcanic = volc, young_parent_material = young, cec_clay_above_24 = high)
+  if (any(signs)) {
+    return(.idk_result(x, "weatherable", NA, pg, missing = "weatherable_minerals_pct",
+                       notes = sprintf("weatherable minerals not measured, signs of little-weathered material: %s",
+                                       paste(names(signs)[signs], collapse = ", ")),
+                       evidence = list(min_pct = min_pct, max_top_cm = max_top_cm, signs = signs)))
+  }
+  .idk_result(x, "weatherable", FALSE, pg, stand_in = "weatherable_minerals_unmeasured_read_low",
+              flags = "weatherable_minerals_not_measured_read_below_limit",
+              notes = "weatherable minerals not measured and no sign of little-weathered material: read as below the limit (grade C)",
+              evidence = list(min_pct = min_pct, max_top_cm = max_top_cm, signs = signs))
+}
+
 #' Vertic properties of the Indonesian key
 #'
 #' v0.9.518 (Hugo, 2026-12-14, id_ktn2014 item 42): cracks wider than 1 cm
@@ -1056,7 +1244,9 @@ lamellae_idktn <- function(pedon) {
 #'
 #' The exclusion of the Podsolik and Mediteran (pp. 32-33): an albic E (the
 #' FAO 1974 reader) whose base is the top of the argillic B, or that lies
-#' directly on a fragipan (a layer designated with x).
+#' directly on a fragipan (a layer designated with x), and that meets the
+#' conditions of the Planosol (p. 34; \code{planosols_gate_fao74()}): item
+#' 39 as Hugo decided it on 2026-12-14.
 #'
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @return A \code{\link{DiagnosticResult}}.
@@ -1079,18 +1269,33 @@ albic_border_idktn <- function(pedon) {
     if (hit) { if (isTRUE(u$status)) TRUE else NA }
     else if (und_ar) NA else FALSE
   }, NA)
-  value <- .f88_any(out)
+  border <- .f88_any(out)
+  # v0.9.518 (Hugo, 2026-12-14, id_ktn2014 item 39): the albic E excludes
+  # only when it meets the Planosol's conditions (an abrupt textural change
+  # or a fragipan under it, hydromorphic properties in it): the Planosol gate
+  pl <- if (isFALSE(border)) NULL else planosols_gate_fao74(pedon)
+  value <- if (is.null(pl)) FALSE else .fao_and(border, pl$passed)
   .idk_result(x, "albic_border", value, pg,
               layers = unlist(lapply(ae[!(out %in% FALSE)], `[[`, "layers")) %||% integer(0),
-              missing = c("munsell_value_moist", "munsell_value_dry", "clay_pct"))
+              missing = c("munsell_value_moist", "munsell_value_dry", "clay_pct", if (!is.null(pl)) pl$missing),
+              stand_in = if (!is.null(pl) && !isFALSE(value)) .f74_si(pl),
+              evidence = list(albic_on_argillic_or_fragipan = border,
+                              planosol_conditions = if (!is.null(pl)) pl$passed))
 }
 
-#' Gleisol Hidrik: an unripe soil
+#' Gleisol Hidrik: always water-saturated and unripe
 #'
-#' The n value above 0.7 (\code{n_value}) in some layer within 50 cm (p.
-#' 31; its alternative, a field bulk density of about 0.6 with more than
-#' 100 \% water, has no column and is not read). A measurement: not
-#' recorded, undecided.
+#' v0.9.518 (Hugo, 2026-12-14, id_ktn2014 item 36): a Gleisol always
+#' saturated with water and unripe (p. 31). Permanent saturation is a field
+#' observation: a peraquic moisture regime, 360 days or more of saturation
+#' (\code{water_saturation_days}), a water table at or above the surface, or
+#' a very poorly drained site; not recorded, absent (noted). Unripe: the n
+#' value above 0.7 in some layer within 50 cm; with no n value, a measured
+#' bulk density of 0.6 or less within 50 cm (the field water content above
+#' 100 \% of p. 31 has no column; so low a density in a mineral Gleisol
+#' implies it); neither recorded, not unripe, unless a ripening class of the
+#' Dutch notation (\code{ripening_class_nl}) records unripe mud, which leaves
+#' it undecided.
 #'
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @return A \code{\link{DiagnosticResult}}.
@@ -1100,13 +1305,38 @@ hydric_idktn <- function(pedon) {
   x <- .f74_ctx(pedon)
   pg <- "31"
   if (!x$n) return(.idk_result(x, "hydric", FALSE, pg))
-  # the alternative of p. 31 (bulk density about 0.6 with more than 100 %
-  # water in the field) has no column of its own: the n value decides
+  # permanent saturation
+  smr <- .f88_site(x, "soil_moisture_regime")
+  dr <- .f88_site(x, "drainage_class")
+  wsd <- .f88_num(x, "water_saturation_days")
+  wt <- .f88_site(x, "water_table_cm_above_surface")
+  sat <- (!is.na(smr) && grepl("peraquic", tolower(as.character(smr)))) ||
+    any(!is.na(wsd) & wsd >= 360) ||
+    (!is.na(wt) && suppressWarnings(as.numeric(wt)) >= 0) ||
+    (!is.na(dr) && grepl("^very poorly|muito mal", tolower(as.character(dr))))
+  if (!isTRUE(sat))
+    return(.idk_result(x, "hydric", FALSE, pg, flags = "permanent_saturation_not_recorded_absent",
+                       notes = "permanent saturation is a field observation: not recorded, absent"))
+  w50 <- which(!x$rock & !is.na(x$top) & x$top < 50)
   nv <- .f88_num(x, "n_value")
-  v <- .f88_cmp(nv, ">", 0.7)
-  w <- .fao_within(x$h, v, 50)
-  .idk_result(x, "hydric", w$value, pg, layers = w$layers %||% integer(0),
-              missing = c("n_value", w$missing))
+  bd <- .f88_num(x, "bulk_density_g_cm3")
+  rc <- .f88_chr(x, "ripening_class_nl")
+  if (any(!is.na(nv[w50]))) {
+    value <- .f88_any(.f88_cmp(nv[w50], ">", 0.7))
+    how <- "n_value"
+  } else if (any(!is.na(bd[w50]))) {
+    value <- .f88_any(.f88_cmp(bd[w50], "<=", 0.6))
+    how <- "bulk_density"
+  } else if (any(!is.na(rc[w50]) & grepl("ongerijpt|unripe", rc[w50]))) {
+    value <- NA; how <- "ripening_class_unripe"
+  } else {
+    value <- FALSE; how <- "nothing_recorded"
+  }
+  .idk_result(x, "hydric", value, pg, layers = w50,
+              missing = c("n_value", "bulk_density_g_cm3"),
+              flags = c(if (how == "bulk_density") "unripe_read_from_bulk_density",
+                        if (how == "nothing_recorded") "unripeness_not_recorded_absent"),
+              evidence = list(saturated = sat, read_from = how))
 }
 
 #' Gleisol Molik: a mollic A with base saturation above 50 \%
@@ -1120,16 +1350,16 @@ mollic_bs_idktn <- function(pedon, gt = 50) {
   x <- .f74_ctx(pedon)
   pg <- "31"
   if (!x$n) return(.idk_result(x, "mollic_bs", FALSE, pg))
-  mo <- mollic_a_fao74(pedon)
-  if (isFALSE(mo$passed)) return(.idk_result(x, "mollic_bs", FALSE, pg, stand_in = .f74_si(mo),
-                                             notes = "no mollic A"))
+  # v0.9.518 (Hugo, 2026-12-14, id_ktn2014 item 45): the mollic A of p. 9
+  mo <- dark_a_idktn(pedon, "mollic")
+  if (isFALSE(mo$passed)) return(.idk_result(x, "mollic_bs", FALSE, pg, notes = "no mollic A"))
   L <- .f88_ctx_rows(x, mo)
   if (!length(L)) { a <- .f88_a_run(x); L <- if (is.null(a)) integer(0) else a$layers }
   bs <- .f88_bs(x)$value
   b <- if (length(L)) .f88_all(.f88_cmp(bs[L], ">", gt)) else NA
   value <- .fao_and(mo$passed, b)
   .idk_result(x, "mollic_bs", value, pg, layers = L,
-              missing = c(mo$missing, if (is.na(b)) "bs_pct"), stand_in = .f74_si(mo))
+              missing = c(mo$missing, if (is.na(b)) "bs_pct"))
 }
 
 #' Gleisol Fluvik: stratification or irregular organic matter

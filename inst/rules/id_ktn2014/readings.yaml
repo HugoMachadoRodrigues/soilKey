@@ -4,9 +4,11 @@
 # self-contradictory. Summarised in soilKey's own words. Items 0 to 32 are
 # those of the decision sheet (novos_sistemas/leituras/id_ktn2014/sheet.md),
 # all decided by Hugo on 2026-12-09 as recommended, except item 0, which Hugo
-# settled on 2026-12-14 for the 2014 edition. Items 33 to 42 are readings the
-# implementation needed beyond the sheet (soilKey's, to be confirmed); the
-# changes of 2026-12-14 follow the three audits of the first implementation. Pages
+# settled on 2026-12-14 for the 2014 edition. Items 33 to 46 are readings the
+# implementation needed beyond the sheet; the changes of 2026-12-14 follow
+# the three audits of the first implementation, and the readings marked
+# "decided by Hugo on 2026-12-14" are the audit recommendations he accepted
+# that day. Pages
 # are the printed pages of the 2014 text (L1, L2, L3: Lampiran 1, 2, 3; T1,
 # T2: Tables 1 and 2).
 readings:
@@ -17,7 +19,7 @@ readings:
   - item: 1
     topic: "Base of the diagnostic definitions"
     page: "pp. 9-10"
-    reading: "The short definitions of pp. 9-10 are read with soilKey's FAO-Unesco 1974 readers and the readings Hugo decided for that legend, with the national numbers: Litosol 20 cm, Organosol 50 cm, base saturation 35 %, Andosol bulk density 0.90, Humik 12 kg per m2, ortoksik 16 to 24."
+    reading: "The short definitions of pp. 9-10 are read with soilKey's FAO-Unesco 1974 readers and the readings Hugo decided for that legend, with the national numbers: Litosol 20 cm, Organosol 50 cm, base saturation 35 %, Andosol bulk density 0.90, Humik 12 kg per m2, ortoksik 16 to 24; and, decided by Hugo on 2026-12-14, the mollic and umbric A of p. 9 (item 45) and plinthite above 5 % of p. 10 (item 46)."
   - item: 2
     topic: "Which presentation of the key governs"
     page: "L1 pp. 23-25; L2 pp. 26-36"
@@ -105,7 +107,7 @@ readings:
   - item: 23
     topic: "Andosol Melanik and Taptik"
     page: "L2 pp. 28-29"
-    reading: "Black or dark: moist value and chroma 2 or less for the Melanik (a dark run starting within 30 cm, 30 cm cumulative within 40 cm, thickness-weighted OC 6 % or more; and OC 4 % or more in every layer at 25-100 cm, as printed), 3 or less for the buried layer of the Taptik (10 cm or more with OC above 3 %, starting at 25-100 cm)."
+    reading: "Black or dark: moist value and chroma 2 or less for the Melanik (a dark run starting within 30 cm, 30 cm cumulative within 40 cm, thickness-weighted OC 6 % or more; and OC 4 % or more in every layer at 25-100 cm, as printed), 3 or less for the buried layer of the Taptik (10 cm or more with OC above 3 %, starting at 25-100 cm). The Melanik condition 'OC 4 % or more in every layer at 25-100 cm' is applied exactly as printed (decided by Hugo on 2026-12-14, L2 p. 28)."
   - item: 24
     topic: "Depth of the Gleik units"
     page: "L2 pp. 26-36"
@@ -157,7 +159,7 @@ readings:
   - item: 36
     topic: "Gleisol Hidrik"
     page: "L2 p. 31"
-    reading: "soilKey's reading: the n value (n_value) above 0.7 in some layer within 50 cm; its alternative (a field bulk density near 0.6 with more than 100 % water) has no column and is not read. A measurement: not recorded, undecided, which stops a Gleisol at the Jenis unless n_value is recorded (item 31)."
+    reading: "Decided by Hugo on 2026-12-14 (L2 p. 31: always saturated with water and unripe): permanent saturation is a field observation (a peraquic regime, 360 days or more of saturation, a water table at or above the surface, or a very poorly drained site), read as absent when not recorded, with a note. Unripe: the n value above 0.7 within 50 cm; with no n value, a measured bulk density of 0.6 or less within 50 cm (the water content above 100 % has no column); otherwise not Hidrik, unless the profile records unripe mud (an unripe class of ripening_class_nl), which leaves it undecided."
   - item: 37
     topic: "Gleisol Fluvik"
     page: "L2 p. 31"
@@ -168,8 +170,8 @@ readings:
     reading: "soilKey's reading: the diagnostic B the Jenis accepted (argillic, cambic, oxic or spodic); for the Jenis with no diagnostic B of their own (Arenosol, Latosol, Molisol, Lateritik), the cambic B where there is one, else the layers designated B, else the mineral layers below the A, flagged. 'In the B' with no depth printed is read within 125 cm. With no designations the A and the B cannot be told apart: the B is then undecided (a Latosol or Molisol is FALSE only when no layer below the surface layer has the clay it needs), not absent. A B layer with an open bottom weighs to the top of the next layer, or to 125 cm when it is the last (audit, 2026-12-14)."
   - item: 39
     topic: "Albic E bordering the argillic B"
-    page: "L2 pp. 32-33"
-    reading: "soilKey's reading for the exclusion of the Podsolik and the Mediteran: an albic E of 1974 lying directly on the argillic B, or on a fragipan (a designation with x)."
+    page: "L2 pp. 32-34"
+    reading: "Decided by Hugo on 2026-12-14: an albic E of 1974 lying directly on the argillic B or on a fragipan excludes the soil from the Podsolik and the Mediteran only when that E meets the Planosol's conditions (an abrupt textural change or a fragipan under it, and hydromorphic properties in part of it: the Planosol gate, p. 34). Otherwise an A-E-Bt profile stays Podsolik or Mediteran."
   - item: 40
     topic: "Lateritik"
     page: "L2 p. 36"
@@ -177,8 +179,24 @@ readings:
   - item: 41
     topic: "Latosol and Molisol exclusions"
     page: "L2 pp. 29-30"
-    reading: "soilKey's reading: no diagnostic horizon other than an umbric or ochric A (Molisol: a mollic A) and a cambic B, no plinthite within 125 cm and no vertic properties (item 42)."
+    reading: "soilKey's reading: no diagnostic horizon other than an umbric or ochric A (Molisol: a mollic A) and a cambic B, no plinthite within 125 cm (item 46) and no vertic properties (item 42)."
   - item: 42
     topic: "Vertic properties"
     page: "p. 10; L2 pp. 29-33"
     reading: "soilKey's reading: cracks wider than 1 cm to a depth of 50 cm (p. 10), from the soil surface and with no B horizon asked: cracks_width_cm above 1 in a layer starting above 50 cm, reaching 50 cm (cracks_depth_cm, else the base of the cracked layers). Read wherever the key names vertic properties (the Latosol, Molisol and Nitosol exclusions; Kambisol, Gleisol and Mediteran Vertik). Not recorded: absent; cracks whose depth cannot be told: undecided (audit, 2026-12-14)."
+  - item: 43
+    topic: "Nitosol: weatherable minerals not measured"
+    page: "L2 p. 32"
+    reading: "Decided by Hugo on 2026-12-14: weatherable minerals below 10 % within 50 cm is counted as met when they are not measured, with a note and grade C, unless the profile shows signs of little-weathered material, which leave it undecided: weatherable minerals recorded in some layer, volcanic material (parent material, layer origin, glass or pyroclastic fragments), a young parent material (recent alluvium, colluvium, tephra), or a CEC of the clay (NH4OAc) above 24 in a layer below the A within 50 cm."
+  - item: 44
+    topic: "Sulfuric horizon in the Gleisol"
+    page: "T1 p. 11; L2 p. 31"
+    reading: "Decided by Hugo on 2026-12-14: the sulfuric horizon is among the horizons the Gleisol allows, as Table 1 (p. 11) lists it and as Gleisol Tionik asks for it, so the Tionik unit is reachable by its sulfuric route."
+  - item: 45
+    topic: "Mollic, umbric and ochric A"
+    page: "p. 9"
+    reading: "Decided by Hugo on 2026-12-14: the national numbers of p. 9 (dark_a_idktn()). The dark part of the A (moist value and chroma 3 or less) 18 cm or more thick, with no solum rule; thickness-weighted OC 2.5 % or more for the mollic A, above 2.5 % for the umbric A, or 0.6 points or more above the C horizon (the first layer designated C below the A, else the deepest mineral layer described, flagged); base saturation 50 % or more (mollic) or below 50 % (umbric). The structure and consistence test of 1974 is kept. The ochric A is any other A. Used wherever the key names these horizons (Umbrisol, Andosol, the exclusions, and the Molik, Umbrik and Humik units); the Renzina keeps its gate of 1974."
+  - item: 46
+    topic: "Plinthite"
+    page: "p. 10"
+    reading: "Decided by Hugo on 2026-12-14: Plintik is iron concretions and gravel above 5 % by volume (p. 10): plinthite_pct plus ferric_nodules_pct above 5 in a layer starting within the depth window (plinthite_idktn()). Neither recorded: absent; a v suffix with no amount: undecided. Used in the Latosol, Molisol and Nitosol exclusions and in the four Plintik units (Gp, Pp, Mp, Op)."
