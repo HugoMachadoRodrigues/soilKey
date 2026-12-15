@@ -320,7 +320,7 @@ test_that("Organosol: a peat that may go on is undecided, not absent (audit C1)"
 
 test_that("Latosol: a B with an open bottom weighs to 125 cm (audit C2)", {
   p <- make_id_ktn2014_example("latosol")
-  p$horizons <- p$horizons[1:2]
+  p$horizons <- p$horizons[1:2, ]
   p$horizons$bottom_cm[2] <- NA
   r <- soilKey:::latosol_idktn(p, kind = "latosol")
   expect_identical(r$passed, TRUE)
