@@ -416,8 +416,6 @@
     short <- short_of(s, r$type)
     sr[[length(sr) + 1L]] <- .kidpr_c77_types_of(s, level = "subtype")
     if (nzchar(short)) sr[[length(sr) + 1L]] <- .kidpr_c77_types_of(short, in_type = r$type, level = "subtype")
-    # v0.9.520 (Hugo, 2026-12-15): the subtype written short in its type
-    sr[[length(sr) + 1L]] <- .u77_short_rows(s, r$type)
   }
   sr <- if (length(sr)) in_t(do.call(rbind, sr), r$type) else empty
   if (nrow(sr)) { rows <- rbind(rows, sr); lv <- if (nrow(rows) > nrow(sr)) "type and its subtypes" else "its subtypes" }

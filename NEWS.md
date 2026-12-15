@@ -6,8 +6,8 @@
   ("sobstvenno dernovye kislye" for the proper acid sod alluvial soils), or
   a compound written as one adjective ("lugovatye" for the meadowish
   chernozemic soils, which now read to [CI01] "mostly", as the table's note
-  says). The alluvial, meadowish and peat subtypes concerned had read to no
-  type of 2008, or only through their type.
+  says). Seven subtypes, alluvial and meadowish, had read to no type of
+  2008; labels of types and groups read as before.
 * `translate_ussr1977_label()`: a label with a use word ("osvoennye",
   "okul'turennye", "pakhotnye") also takes the rows of the table that name
   the unit in that use form ("podzolistye osvoennye", "dernovye kislye
