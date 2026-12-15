@@ -244,7 +244,7 @@ make_cz_tksp_example <- function(type = c("organozem", "antropozem", "kultizem",
     luvizem = mk(c(list(
       designation = c("Ap", "El", "Bt", "C"), top_cm = c(0, 25, 45, 95), bottom_cm = c(25, 45, 95, 130),
       clay_pct = c(16, 14, 30, 22), oc_pct = c(1.5, 0.3, 0.3, 0.1), bs_pct = c(70, 60, 75, 85),
-      clay_films_amount = c("none", "none", "many", "few"),
+      clay_films_amount = c("none", "none", "many", "none"),
       structure_type = c("crumb", "platy", "prismatic", "massive")),
       col("10YR", c(4, 7, 5, 6), c(2, 2, 4, 4))),
       list(parent_material = "loess")),

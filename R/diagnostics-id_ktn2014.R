@@ -98,6 +98,19 @@ fao74_idktn <- function(pedon, test, ...) {
   })
 }
 
+# v0.9.519 (Hugo, 2026-12-15, id_ktn2014): sure units with a layer that has
+# no designation become undecided, and the designation is reported missing.
+.idk_undesignated_na <- function(x, r) {
+  nod <- is.na(x$master) | !nzchar(trimws(x$master))
+  hit <- FALSE
+  r$units <- lapply(r$units, function(u) {
+    if (isTRUE(u$status) && any(nod[u$layers])) { u$status <- NA; hit <<- TRUE }
+    u
+  })
+  if (hit) r$missing <- unique(c(r$missing, "designation"))
+  r
+}
+
 .idk_hz <- function(x, kind) {
   .f88_memo(x, paste0("idk_hz_", kind), function() {
     thick <- function(r, min) {
@@ -112,7 +125,10 @@ fao74_idktn <- function(pedon, test, ...) {
       # more thick (p. 9)
       argillic_b = thick(.f74_hz_argillic_natric(x, natric = FALSE), 25),
       natric_b = thick(.f74_hz_argillic_natric(x, natric = TRUE), 25),
-      cambic_b = thick(.f74_hz_cambic(x), 25),
+      # v0.9.519 (Hugo, 2026-12-15, id_ktn2014): a cambic B made of layers
+      # with no designation is undecided, not sure (an unrecorded letter
+      # does not say the layer is a B rather than a C)
+      cambic_b = .idk_undesignated_na(x, thick(.f74_hz_cambic(x), 25)),
       # v0.9.518 (Hugo, 2026-12-14, id_ktn2014 item 16): the spodic B of
       # 1974, the cementation of p. 10 not asked
       spodic_b = .f88_hz_spodic_b(x),
