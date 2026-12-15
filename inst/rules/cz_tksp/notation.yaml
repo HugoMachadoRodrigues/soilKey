@@ -1,0 +1,29 @@
+# v0.9.517 (Hugo, 2026-12-14, cz_tksp items 25, 26): the horizon notation of
+# the Czech TKSP 2011 (ZP I Table 1, pp. 21-34; CV I pp. 22-23) as soilKey
+# reads it (R/designation-cz.R).
+notation:
+  masters:
+    O: "forest floor (L, F, H) and the hydrogenic Ot"
+    L: "fresh litter"
+    F: "fermented litter"
+    H: "humified litter"
+    T: "peat: Tf fibric, Tm mesic, Ts sapric, Th humified"
+    A: "mineral surface horizon: Ap ploughed, Ad degraded, Az anthropic (Aza colluvial, Azp deep-cultivated), Ah, Am melanic, Ac chernic, Aa andic, As tirsic, Au umbric, Ao ochric, Ame, At"
+    E: "eluvial: Ev pale-brown, Ep albic of podzols, Eh, El luvic, Es, Ee, En, Ew"
+    B: "Bv cambic, Bj, Bp pelic, Ba, Bz, Bvs rusty, Bhs, Bs, Bh, Bsd, Bt luvic, Bth with humus coatings, Btb, Btd with tongues, Btg, Bn natric, Bm marbled (Bmp, Bmt)"
+    G: "gley: Gr reduced, Go oxidised, Gor, Gro"
+    K: "calcic"
+    S: "salic"
+    C: "substrate; Cr rock debris"
+    M: "soil sediment"
+    R: "hard rock"
+    D: "a different underlying rock"
+  suffixes:
+    n: "Fe-Mn nodules"
+    g: "hydromorphic features without nodules"
+    k: "carbonates"
+    s: "salts"
+  rules:
+    - "A prefix f marks a fossil or buried horizon (fAc); a Roman numeral (IIC) or a leading digit a second layer; trailing digits are sub-horizons (Aza1)."
+    - "A slash (Ac/Ck) is read by its first part."
+    - "The TKSP meanings (Cr debris, Bm marbled, T peat, M sediment, Aza colluvial) are read when the notation is declared or recognised by a sign only the TKSP writes (item 26); otherwise designations are read as the FAO Guidelines."

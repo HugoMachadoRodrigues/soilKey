@@ -1,0 +1,149 @@
+# How soilKey reads the Czech Taxonomic Soil Classification System (TKSP,
+# Němeček et al. 2011) where the texts it was built from are silent, informal
+# or self-contradictory. Summarised in soilKey's own words. Items 1-26 are
+# those of the decision sheet (novos_sistemas/leituras/cz_tksp/sheet.md), all
+# decided by Hugo on 2026-12-09 as recommended and confirmed on 2026-12-14;
+# R1-R9 are readings the implementation needed beyond the sheet, to be
+# confirmed by Hugo. ZP I and ZP II: Zádorová and Penížek (2020); CV I:
+# Penížek and Zádorová (2021); WEB: the class pages of the 1st edition (2001).
+readings:
+  - item: 1
+    topic: "Source"
+    page: "ZP I pp. 21, 37; CV I p. 1"
+    reading: "Built now, down to the soil type, from the CZU teaching texts of 2020-2021 and the 2001 web list; the 2011 book was not in hand. Every name is provisional, evidence grade C at most, and the key is to be revised when the book arrives."
+  - item: 2
+    topic: "Level"
+    page: "ZP I pp. 20-21, 37-54"
+    reading: "Keyed to the type (15 reference classes, 26 types). Subtypes, varieties and phases are not keyed."
+  - item: 3
+    topic: "Andozem and Slanec"
+    page: "ZP I p. 37; WEB andosoly, natrisoly"
+    reading: "Read by the class definitions of the 2001 web list, noted as such: Andosoly by the andic properties (WRB 2022 andic_properties()), Natrisoly by a natric horizon, Na over 15 % of the exchange complex within 50 cm."
+  - item: 4
+    topic: "Order"
+    page: "WEB list 1-15; CV I p. 1"
+    reading: "The texts give no key. The types are tested in an explicit precedence of soilKey, from the most specific to the most general: Organozem, Antropozem, Kultizem, Solončak, Slanec, Glej, Stagnoglej, Pseudoglej, Smonice, Podzol, Kryptopodzol, Černice, Černozem, Šedozem, Luvizem, Hnědozem, Andozem, Fluvizem, Koluvizem, Litozem, Rendzina, Pararendzina, Ranker, Pelozem, Kambizem, Regozem. The types of each class are contiguous in it, so the classes are keyed in the same order."
+  - item: 5
+    topic: "Pairs that occur both ways"
+    page: "ZP I pp. 37-52"
+    reading: "The class limits the text gives decide: Glejsoly when the G starts within 50 cm; Stagnosoly when the Bm starts within 50 cm; Ranker against Kambizem, Ranker when skeletal (over 50 % coarse fragments) or shallow and with no Bv; Podzol against Ranker, Podzol with an Ep over a Bhs or Bs (Podzosoly precede Leptosoly); Pelozem against the pelic Kambizem, Pelozem with a Bp."
+  - item: 6
+    topic: "No residual class"
+    page: "ZP I p. 49; ZP II p. 72"
+    reading: "A profile that fits no type has no type. The Kambizem needs a Bv and the Regozem positive criteria (an A over C on unconsolidated material); neither is a remainder."
+  - item: 7
+    topic: "The 25 cm rule"
+    page: "ZP I p. 20"
+    reading: "A horizon counts for classes and types when it reaches below 25 cm of the mineral surface, and then it counts whole; a horizon ending at or above 25 cm does not count (as CV I counts the Ap in the Ac of profile 1)."
+  - item: 8
+    topic: "Zero of depths"
+    page: "ZP I p. 20; CV I pp. 6, 8, 14"
+    reading: "Depths are counted from the mineral surface; organic horizons above it take negative depths (as CV I writes 10-0). The organic horizons of the Organosoly are measured from the top of the peat."
+  - item: 9
+    topic: "Colour of Am and Ac"
+    page: "ZP I p. 27"
+    reading: "Moist value and chroma of 3.5 or less (the text's 'above 3.5' read as a misprint), moist colour, else dry."
+  - item: 10
+    topic: "Thickness of the Ac"
+    page: "ZP I pp. 27, 40, 47; CV I p. 3"
+    reading: "30 cm for the Ac and for both Černozem and Černice, as the CV I key; 40-60 cm is the typical thickness. The Ap counts in the Ac when it meets the Ac criteria."
+  - item: 11
+    topic: "Humus quality"
+    page: "ZP I pp. 27, 47"
+    reading: "The ratio of humic to fulvic acids is a typical property, not a criterion: the Ac is decided by colour, thickness, base saturation and structure. A C:N under 10, where recorded, is reported as a support sign only."
+  - item: 12
+    topic: "Base saturation of Am, Ac and Au"
+    page: "ZP I pp. 27, 35"
+    reading: "Am and Ac: base saturation of 50 % or more; Au: under 50 %."
+  - item: 13
+    topic: "Carbon of organic horizons"
+    page: "ZP I p. 21"
+    reading: "OC of 12 % with no clay to 18 % with 60 % clay or more (the FAO 1988 histic line, 12 + 0.1 x clay). Where OC is not recorded, a horizon designated O, T, L, F or H is read as organic, with a note."
+  - item: 14
+    topic: "Organosoly 50 cm and Organozem 60 cm"
+    page: "ZP I p. 53; WEB organosoly"
+    reading: "50 cm of organic horizons (30 cm on hard rock) for both the class and its only type."
+  - item: 15
+    topic: "Salic horizon"
+    page: "ZP I p. 34; WEB salisoly"
+    reading: "The 2011 limits: EC of the saturated extract 8 dS/m or more in a horizon starting within 60 cm, over 16 dS/m below 60 cm (mS/cm read as dS/m)."
+  - item: 16
+    topic: "Humus and organic carbon"
+    page: "ZP I pp. 26, 40, 51; WEB fluvisoly"
+    reading: "Humus = OC x 1.724."
+  - item: 17
+    topic: "Clay increase of the Bt"
+    page: "ZP I p. 31"
+    reading: "A ratio of 1.3 or more between the Bt and the horizon above; in light soils (Novák's physical clay, particles under 0.01 mm, under 20 % in the horizon above; where it is not recorded, clay of that horizon under 15 %, noted), an increase of 3 percentage points."
+  - item: 18
+    topic: "Horizons with no numbers: Bv, Bm, G, Bs, Bhs, E"
+    page: "ZP I pp. 28-33; ZP II p. 28"
+    reading: "Designation or data, and data prevail over the letter. Bv: stronger chroma, or a redder hue at no lower chroma, than the parent material (the C, or the deepest mineral horizon), with a structure and no clay films. Bm: a marbled pattern recorded, or redox mottles of 5 % or more inside the peds or in the matrix of a horizon whose matrix is not reduced. G: a reduced matrix of typical colour (reduced colours over half the horizon, else a reductimorphic matrix colour or chroma 1 or less with value 4 or more) with hydromorphic evidence; mottles along channels alone are not a G. Bhs: hue 7.5YR or redder and more OC than the horizons above and below. Bs: hue 7.5YR or redder and chroma 6 or more. Albic E: chroma under 3 and value 6 or more."
+  - item: 19
+    topic: "Bvs"
+    page: "ZP I p. 30"
+    reading: "Hue 5YR to 7.5YR (the text's '5-7.5 Y' read as a misprint), value 4-6, chroma 6-8, bulk density under 1.0 g/cm3; density not measured leaves the Bvs undecided unless the horizon is written Bvs."
+  - item: 20
+    topic: "Calcic K and loess carbonate"
+    page: "ZP I pp. 33-34; CV I p. 22"
+    reading: "No class or type needs the K, so it is not read; carbonate in loess is substrate, not a K."
+  - item: 21
+    topic: "Rock of the Leptosoly"
+    page: "ZP I pp. 37-38"
+    reading: "Rock names in Czech, English and German in parent_material, layer_origin, rock_origin and parent_rock_ka5 decide: carbonate (vápenec, limestone, Kalkstein, dolomite, chalk), carbonate-silicate (opuka, slínovec, marl, calcareous sandstone, flysch) and silicate (granite, granodiorite, gneiss, quartzite, sandstone, basalt, serpentinite, shale and others). With no rock name, the carbonate measured on the R, the Cr or a horizon of 50 % coarse fragments or more (reading R5). With neither, the type stays undecided within the Leptosoly."
+  - item: 22
+    topic: "Fluvizem and Koluvizem"
+    page: "ZP I pp. 38-40"
+    reading: "Fluvial or colluvial origin recorded (layer_origin, rock_origin, site landform or landform_element, parent_material words, or an Aza horizon) decides; with none, class Fluvisoly and type undecided. The Koluvizem also needs an accumulation over 50 cm (the top of a buried horizon, else the thickness of the colluvial horizons)."
+  - item: 23
+    topic: "Černice and Černozem"
+    page: "ZP I pp. 35, 47"
+    reading: "Černice when Fe-Mn nodules or redox features (mottles, a suffix n or g) are recorded in the Ac or in the horizon directly below it; a field observation not recorded is absent, so Černozem."
+  - item: 24
+    topic: "Kultizem and Antropozem"
+    page: "ZP I pp. 53-54"
+    reading: "Kultizem: deep cultivation recorded (site$deep_cultivation_kind) with an Az, or a mechanical mixing depth, of 30 cm or more. Antropozem: transported material (anthropic_material) or artefacts of 20 % or more in every horizon from the surface to 50 cm, or the technic features of WRB 2022. Readings of soilKey; not recorded is absent."
+  - item: 25
+    topic: "Horizon notation"
+    page: "ZP I pp. 21-28; CV I pp. 22-23"
+    reading: "The text, not Table 1: forest floor L, F, H; colluvial Aza; Gr for the reduced gley horizon. See notation.yaml."
+  - item: 26
+    topic: "Recognising the TKSP notation"
+    page: "-"
+    reading: "Declared (site$designation_system tksp, tksp2011, cz, czech), or a sign only the TKSP writes (Ev, El, Ep, En, Ew, Ee, Btd, Btb, Bth, Bmt, Bmp, Bvs, Bsd, Acn, Ahn, Ame, Aza, Gro) with no sign only another notation writes; never from the country. Signs of both: the TKSP-only meanings stay undecided."
+  - item: R1
+    topic: "Glej with a marbled Bm"
+    page: "ZP I pp. 51-52"
+    reading: "The Glejsoly need no marbled Bm in the profile: a G above or below a Bm keys to the Stagnosoly (Stagnoglej when the G lies above the Bm, otherwise Pseudoglej). Without this the Stagnoglej could never be reached, since its G lies within 50 cm. To be confirmed by Hugo."
+  - item: R2
+    topic: "Reduced colour of the G"
+    page: "ZP I pp. 32-33"
+    reading: "A matrix colour of WRB 2022 3.2.6 criterion 1 (reductimorphic), or chroma 1 or less with value 4 or more, where the share of reduced colours is not recorded."
+  - item: R3
+    topic: "Marbled Bm from mottles with no location"
+    page: "ZP I p. 32"
+    reading: "Mottles of 5 % or more with no location recorded are marbled unless the matrix is reduced or groundwater that is not perched lies within 150 cm (Hugo's WRB stagnic reading of 2026-10-29); with either unknown, undecided."
+  - item: R4
+    topic: "Fluvic features"
+    page: "ZP I p. 38; WEB fluvisoly"
+    reading: "Humus rising again with depth within 1 m (an increase of 0.1 % OC or more to a horizon with humus of 0.3 % or more) outside illuvial horizons (Bt, Bhs, Bs, Bvs), or a stratification recorded, or a soil-sediment M horizon."
+  - item: R5
+    topic: "Rock class from carbonate"
+    page: "-"
+    reading: "Carbonate measured on the rock or its debris: 75 % or more carbonate, under 2 % silicate, in between carbonate-silicate. Numbers of soilKey, to be confirmed."
+  - item: R6
+    topic: "Measurements not recorded where nothing suggests them"
+    page: "-"
+    reading: "EC, exchangeable Na and the andic measurements not recorded are read as absent, with a note, when nothing in the profile suggests salts (an S or z horizon, a salt crust, halite), sodicity (a Bn, columnar structure) or volcanic material (parent material, Al and Fe oxalate, volcanic glass, an Aa or Ba, bulk density under 0.9). As the Austrian gypsum reading."
+  - item: R7
+    topic: "Skeletal Leptosoly"
+    page: "ZP I p. 37; WEB leptosoly"
+    reading: "A Leptosol is shallow (hard rock within 30 cm) or skeletal (a horizon of over 50 % coarse fragments, or a Cr, starting within 50 cm and counted by the 25 cm rule); hard rock within 10 cm is a Litozem."
+  - item: R8
+    topic: "Grade and undecided classes"
+    page: "-"
+    reading: "As the recent keys: an undecided class does not stop the key, the first class that passes is named, provisional, with the undecided ones listed. The evidence grade is always C at most (item 1)."
+  - item: R9
+    topic: "Bt from clay films"
+    page: "ZP I p. 31"
+    reading: "Clay films recorded decide (none recorded as none means no Bt); with films not recorded, the letter Bt. Base saturation of the Bt 30 % or more (WEB luvisoly)."

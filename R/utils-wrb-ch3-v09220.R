@@ -150,11 +150,13 @@
 # readers' predicates (.desg_declared_notation()). A value that is none of
 # these is not known: the marks decide. Hugo's decisions Q3 and Q4,
 # 2026-11-10.
+# v0.9.517 (Hugo, 2026-12-14, cz_tksp item 26): the Czech TKSP notation
+# (tksp, tksp2011, czech, cz) declares designations too.
 .DESG_PRESENT_DECLARED_RE <- paste0(
   "^((fao|faowrb|wrbfao|faoguidelines|guidelines|wrb)([0-9]{4})?|",
   "(usda|kst|soiltaxonomy|keystosoiltaxonomy|nasis|ncss|ssm|soilsurveymanual)([0-9]{1,4})?|",
   "(sibcs|santos)([0-9]{1,4})?|cssc[0-9]*|canadian|canada|nzsc[0-9]*|nz|newzealand|",
-  "(scsj|cscj)[0-9]*|cst[0-9]*|hscs[0-9]*|(soviet|ussr)[0-9]*|iesis[0-9]*|irishsis|irish)$")
+  "(scsj|cscj)[0-9]*|cst[0-9]*|hscs[0-9]*|(soviet|ussr)[0-9]*|iesis[0-9]*|irishsis|irish|tksp[0-9]*|czech|cz)$")
 
 # Declared values that declare nothing, so that the marks decide: the
 # missing-value words, SA and RSA (the country, not a notation), and

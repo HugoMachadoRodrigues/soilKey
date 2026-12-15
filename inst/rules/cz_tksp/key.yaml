@@ -1,0 +1,139 @@
+# The reference classes of the Czech TKSP 2011, as soilKey keys them. The
+# texts give no key (CV I p. 1 compares the profile with each type); the
+# order is the precedence of the decision sheet (item 4 (b), accepted by
+# Hugo on 2026-12-09): the types from the most specific to the most general,
+# Organozem, Antropozem, Kultizem, Solončak, Slanec, Glej, Stagnoglej,
+# Pseudoglej, Smonice, Podzol, Kryptopodzol, Černice, Černozem, Šedozem,
+# Luvizem, Hnědozem, Andozem, Fluvizem, Koluvizem, Litozem, Rendzina,
+# Pararendzina, Ranker, Pelozem, Kambizem, Regozem. The types of each class
+# are contiguous in it, so the classes are keyed in that order and the types
+# under them. A class or type left undecided does not stop the key: the name
+# is provisional and the undecided ones are listed (classify_hierarchical()).
+# There is no residual class (item 6). Names and codes as printed in the
+# texts; criteria paraphrased; criterion_tksp() in R/diagnostics-cz_tksp.R.
+
+version: "TKSP 2011 (Němeček et al. 2011), through ZP I (2020) and the 2001 web list"
+source: "Zádorová and Penížek (2020), ZP I pp. 37-54; WEB 2001 class pages; decision sheet item 4"
+
+classes:
+  - code: "ORG"
+    name: "Organosoly"
+    page: "ZP I p. 53"
+    tests:
+      all_of:
+        - criterion_tksp: {name: organic}
+    notes: "Holorganic, mainly peat, horizons of 50 cm or more, 30 cm or more on hard rock, measured from the top of the peat (items 8, 13, 14)."
+
+  - code: "ANT"
+    name: "Antroposoly"
+    page: "ZP I pp. 53-54"
+    tests:
+      any_of:
+        - criterion_tksp: {name: antropozem}
+        - criterion_tksp: {name: kultizem}
+    notes: "Soils made or deeply modified by people (item 24); buried, sealed and contaminated soils are not keyed."
+
+  - code: "SAL"
+    name: "Salisoly"
+    page: "ZP I pp. 34, 52-53"
+    tests:
+      all_of:
+        - criterion_tksp: {name: salic}
+    notes: "A salic horizon S: EC of the saturated extract 8 dS/m or more within 60 cm, over 16 dS/m below (item 15)."
+
+  - code: "NAT"
+    name: "Natrisoly"
+    page: "WEB 2001, natrisoly; ZP I pp. 31-32"
+    tests:
+      all_of:
+        - criterion_tksp: {name: natric}
+    notes: "A natric horizon, Na over 15 % of the exchange complex within 50 cm (definition of 2001, item 3)."
+
+  - code: "GLE"
+    name: "Glejsoly"
+    page: "ZP I p. 52"
+    tests:
+      all_of:
+        - criterion_tksp: {name: glej}
+    notes: "A gley horizon starting within 50 cm (item 5), with no marbled Bm in the profile (reading R1)."
+
+  - code: "STA"
+    name: "Stagnosoly"
+    page: "ZP I p. 51"
+    tests:
+      all_of:
+        - criterion_tksp: {name: stagno}
+    notes: "A marbled Bm starting within 50 cm (item 5)."
+
+  - code: "VER"
+    name: "Vertisoly"
+    page: "ZP I p. 40; WEB 2001, vertisoly"
+    tests:
+      all_of:
+        - criterion_tksp: {name: vertic}
+    notes: "Vertic features: slickensides, or cracks 1 cm wide or more reaching 50 cm."
+
+  - code: "POD"
+    name: "Podzosoly"
+    page: "ZP I pp. 30, 50-51"
+    tests:
+      any_of:
+        - criterion_tksp: {name: podzol}
+        - criterion_tksp: {name: kryptopodzol}
+    notes: "Spodic horizons: an Ep over a Bhs or Bs, or a rusty Bvs."
+
+  - code: "CER"
+    name: "Černosoly"
+    page: "ZP I pp. 27, 40, 47"
+    tests:
+      all_of:
+        - criterion_tksp: {name: chernic}
+    notes: "A chernic Ac of 30 cm or more: moist value and chroma 3.5 or less, base saturation 50 % or more, crumb or granular structure (items 7, 9-12)."
+
+  - code: "LUV"
+    name: "Luvisoly"
+    page: "ZP I pp. 31, 47-49"
+    tests:
+      all_of:
+        - criterion_tksp: {name: luvic}
+    notes: "A luvic Bt over 15 cm thick with clay films, a clay ratio to the horizon above of 1.3 or more (3 points in light soils, item 17) and base saturation of 30 % or more."
+
+  - code: "AND"
+    name: "Andosoly"
+    page: "WEB 2001, andosoly"
+    tests:
+      all_of:
+        - criterion_tksp: {name: andic}
+    notes: "Andic properties (definition of 2001, item 3; reading R6)."
+
+  - code: "FLU"
+    name: "Fluvisoly"
+    page: "ZP I pp. 38-40; WEB 2001, fluvisoly"
+    tests:
+      all_of:
+        - criterion_tksp: {name: fluvic}
+    notes: "Fluvic features: humus rising again with depth within 1 m, or a stratification (reading R4)."
+
+  - code: "LEP"
+    name: "Leptosoly"
+    page: "ZP I pp. 37-38; WEB 2001, leptosoly"
+    tests:
+      all_of:
+        - criterion_tksp: {name: lepto}
+    notes: "Hard rock within 10 cm; or hard rock within 30 cm or a skeletal horizon (over 50 % coarse fragments) starting within 50 cm, with no Bv unless the rock is carbonate or carbonate-silicate (items 5, 21; reading R7)."
+
+  - code: "KAM"
+    name: "Kambisoly"
+    page: "ZP I pp. 30, 49-50"
+    tests:
+      all_of:
+        - criterion_tksp: {name: kambi}
+    notes: "A cambic Bv or a pelic Bp (item 18)."
+
+  - code: "REG"
+    name: "Regosoly"
+    page: "ZP I p. 38"
+    tests:
+      all_of:
+        - criterion_tksp: {name: regozem}
+    notes: "An A over C on unconsolidated material, with no subsurface diagnostic horizon. Not a residual class (item 6)."
