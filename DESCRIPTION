@@ -25,7 +25,8 @@ Description: Implements deterministic classification keys for twenty-five soil
     trace, a provenance-aware evidence grade, and ambiguities that further
     measurement would resolve.
 License: MIT + file LICENSE
-URL: https://github.com/HugoMachadoRodrigues/soilKey,
+URL: https://hugomachadorodrigues.github.io/soilKey/,
+    https://github.com/HugoMachadoRodrigues/soilKey,
     https://hugomachadorodrigues.github.io/soilKey/
 BugReports: https://github.com/HugoMachadoRodrigues/soilKey/issues
 Encoding: UTF-8

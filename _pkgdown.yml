@@ -1,6 +1,13 @@
 url: https://hugomachadorodrigues.github.io/soilKey/
 
 template:
+  opengraph:
+    image:
+      src: man/figures/logo.png
+      alt: "soilKey package logo"
+    twitter:
+      creator: "@Hugo_MRodrigues"
+      card: summary_large_image
   bootstrap: 5
   bootswatch: flatly
   bslib:
@@ -22,6 +29,10 @@ home:
       href: "#references"
     - text: "WoSIS benchmark report"
       href: "articles/v06_wosis_benchmark.html"
+
+authors:
+  Hugo Rodrigues:
+    href: https://orcid.org/0000-0002-8070-8126
 
 navbar:
   structure:
