@@ -242,6 +242,21 @@ not keyed.
 - [`make_cz_tksp_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_cz_tksp_example.md)
   : Example pedons for the Czech soil types (TKSP)
 
+## Indonesian national soil classification, KTN 2014 (experimental)
+
+The 20 Jenis Tanah and their Macam Tanah of the Klasifikasi Tanah
+Nasional in its 2014 edition (Subardja et al. 2014, Petunjuk Teknis,
+Edisi-1), read on the FAO-Unesco 1974 readers with the national numbers
+(20 cm to rock, 50 cm of peat, a base saturation of 35 % between
+Podsolik and Mediteran, a bulk density of 0.90 for the Andosol, 12 kg of
+organic carbon per m2 for the Humik units).
+
+- [`classify_id_ktn2014()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_id_ktn2014.md)
+  : Classify a pedon in the Indonesian national soil classification (KTN
+  2014)
+- [`make_id_ktn2014_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_id_ktn2014_example.md)
+  : Example pedons for the Indonesian Jenis Tanah (KTN 2014)
+
 ## French Referentiel pedologique 2008 (experimental)
 
 The references of the Referentiel pedologique 2008 (AFES), named in

@@ -59,6 +59,7 @@ soilkey_systems()
 #> 22 ro_srts2012
 #> 23  ie_sis2014
 #> 24     cz_tksp
+#> 25  id_ktn2014
 #>                                                                       name
 #> 1                                                                 WRB 2022
 #> 2                                                       SiBCS, 5th edition
@@ -84,6 +85,7 @@ soilkey_systems()
 #> 22                                      Romanian soil taxonomy (SRTS 2012)
 #> 23                 Irish Soil Classification (Irish SIS, Simo et al. 2014)
 #> 24                  Czech Taxonomic Soil Classification System (TKSP 2011)
+#> 25             Indonesian National Soil Classification (KTN 2014, Edisi-1)
 #>                                                                                                                                                        edition
 #> 1                                                                                                                                           4th edition (2022)
 #> 2                                                                                                                                           5th edition (2018)
@@ -109,6 +111,7 @@ soilkey_systems()
 #> 22                                                               Sistemul Român de Taxonomie a Solurilor (SRTS), 2012, pre-editorial version (ICPA, Bucureşti)
 #> 23                                                                                 Irish Soil Information System, Final Technical Report 10 (EPA STRIVE, 2014)
 #> 24 Taxonomický klasifikační systém půd České republiky, 2nd ed. (Němeček et al. 2011), built from the ČZU teaching texts of 2020-2021 and the web list of 2001
+#> 25                                                                                   Petunjuk Teknis Klasifikasi Tanah Nasional, Edisi-1 (BBSDLP, Bogor, 2014)
 #>          status           classifier
 #> 1        stable     classify_wrb2022
 #> 2        stable       classify_sibcs
@@ -134,6 +137,7 @@ soilkey_systems()
 #> 22 experimental classify_ro_srts2012
 #> 23 experimental  classify_ie_sis2014
 #> 24 experimental     classify_cz_tksp
+#> 25 experimental  classify_id_ktn2014
 #>                                            levels
 #> 1                                            rsgs
 #> 2    ordens, subordens, grandes_grupos, subgrupos
@@ -159,29 +163,31 @@ soilkey_systems()
 #> 22                                 classes, types
 #> 23                        great_groups, subgroups
 #> 24                                 classes, types
-#>                                       aliases default
-#> 1                                         wrb    TRUE
-#> 2                                       sibcs    TRUE
-#> 3                                                TRUE
-#> 4                                        cssc   FALSE
-#> 5                                         asc   FALSE
-#> 6                                        nzsc   FALSE
-#> 7                               hscs, hungary   FALSE
-#> 8                                 scsj, japan   FALSE
-#> 9                                        cscj   FALSE
-#> 10                               cpcs, france   FALSE
-#> 11                      kidpr, russia, ru2008   FALSE
-#> 12                            rp, referentiel   FALSE
-#> 13 germany, kartieranleitung, bodensystematik   FALSE
-#> 14             za, sat, sat1991, south_africa   FALSE
-#> 15                        cst, china, chinese   FALSE
-#> 16                 fao, fao88, revised_legend   FALSE
-#> 17                     fao74, fao_unesco_1974   FALSE
-#> 18           nl_bodem, nl, netherlands, dutch   FALSE
-#> 19  pl_sgp6, sgp, poland, polish, systematyka   FALSE
-#> 20           oebs, at_oebs, oebs2000, austria   FALSE
-#> 21   cu_2015, cuba, cuban, clasificacion_cuba   FALSE
-#> 22          srts, srts2012, romania, romanian   FALSE
-#> 23          ie_sis, irish_sis, irish, ireland   FALSE
-#> 24         tksp, tksp2011, czech, czechia, cz   FALSE
+#> 25                                   jenis, macam
+#>                                        aliases default
+#> 1                                          wrb    TRUE
+#> 2                                        sibcs    TRUE
+#> 3                                                 TRUE
+#> 4                                         cssc   FALSE
+#> 5                                          asc   FALSE
+#> 6                                         nzsc   FALSE
+#> 7                                hscs, hungary   FALSE
+#> 8                                  scsj, japan   FALSE
+#> 9                                         cscj   FALSE
+#> 10                                cpcs, france   FALSE
+#> 11                       kidpr, russia, ru2008   FALSE
+#> 12                             rp, referentiel   FALSE
+#> 13  germany, kartieranleitung, bodensystematik   FALSE
+#> 14              za, sat, sat1991, south_africa   FALSE
+#> 15                         cst, china, chinese   FALSE
+#> 16                  fao, fao88, revised_legend   FALSE
+#> 17                      fao74, fao_unesco_1974   FALSE
+#> 18            nl_bodem, nl, netherlands, dutch   FALSE
+#> 19   pl_sgp6, sgp, poland, polish, systematyka   FALSE
+#> 20            oebs, at_oebs, oebs2000, austria   FALSE
+#> 21    cu_2015, cuba, cuban, clasificacion_cuba   FALSE
+#> 22           srts, srts2012, romania, romanian   FALSE
+#> 23           ie_sis, irish_sis, irish, ireland   FALSE
+#> 24          tksp, tksp2011, czech, czechia, cz   FALSE
+#> 25 id_ktn, ktn2014, ktn, indonesia, indonesian   FALSE
 ```
