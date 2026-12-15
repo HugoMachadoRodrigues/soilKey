@@ -92,6 +92,11 @@
   candidates in 2) and 1 is not classified; 10 key to a Macam, 3 of them
   the label's. The 3 Jenis-only labels and the 6 labels of 1961 (read as
   Podsolik) are mostly undecided. Median time 0.1 to 0.5 s per profile.
+* Czech TKSP (found while writing the book chapter): slickensides or cracks
+  recorded as none prevail over an As or ss letter, so a profile written As
+  with no vertic features recorded is no longer a Smonice (item 18 (c)); the
+  Luvizem clay ratio of 1.8 is compared with a small tolerance, so 25.2 / 14
+  passes.
 
 # soilKey 0.9.517
 
