@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.518</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.519</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,6 +52,13 @@
       <small>Source: <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.519" id="soilkey-09519">soilKey 0.9.519<a class="anchor" aria-label="anchor" href="#soilkey-09519"></a></h2>
+<ul><li>
+<code>id_ktn2014</code>: a cambic B made of layers with no designation is now undecided rather than sure. The key then falls back to the stand-in for the cambic B accepted for the FAO 1974 legend (no B letter, no cambic B), so the Umbrisol example with its designations removed keys to Umbrisol at grade C instead of Kambisol. The FAO 1974 and 1988 readers are unchanged.</li>
+<li>
+<code>make_cz_tksp_example("luvizem")</code>: the C horizon has no clay films (it had “few”, which made it read as a second Bt). The class is still Luvizem.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.518" id="soilkey-09518">soilKey 0.9.518<a class="anchor" aria-label="anchor" href="#soilkey-09518"></a></h2>
 <ul><li>New system <code>id_ktn2014</code> (aliases <code>id_ktn</code>, <code>ktn2014</code>, <code>ktn</code>, <code>indonesia</code>, <code>indonesian</code>; order 25 in the registry, experimental): <code><a href="../reference/classify_id_ktn2014.html">classify_id_ktn2014()</a></code> keys a pedon through the Indonesian national soil classification, Klasifikasi Tanah Nasional, as published in its 2014 edition (Subardja et al. 2014, Petunjuk Teknis Klasifikasi Tanah Nasional, Edisi-1, BBSDLP Bogor). Hugo decided on 2026-12-14 to implement the 2014 edition now rather than wait for the second edition of 2016 (sheet item 0); the key, its help page and its registry entry say so.</li>
