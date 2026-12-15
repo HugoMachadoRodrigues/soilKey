@@ -25,6 +25,13 @@ list / data.frame).
 
 ## Details
 
-Source: NCSS-tech `SoilTaxonomy` R package. Original: [USDA-NRCS (2022).
-*Keys to Soil Taxonomy*, 13th
+Source: the `SoilTaxonomy` R package by Andrew Brown and Dylan Beaudette
+(USDA-NRCS, NCSS-tech). Original: [USDA-NRCS (2022). *Keys to Soil
+Taxonomy*, 13th
 edition.](https://www.nrcs.usda.gov/sites/default/files/2022-09/Keys-to-Soil-Taxonomy.pdf)
+
+## References
+
+Brown, A. and Beaudette, D. (2025). *SoilTaxonomy: A System of Soil
+Classification for Making and Interpreting Soil Surveys*. R package
+version 0.2.8. <https://CRAN.R-project.org/package=SoilTaxonomy>

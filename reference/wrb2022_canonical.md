@@ -30,5 +30,6 @@ qualifier criteria), read from the SoilTaxonomy package.
 
 ## Details
 
-Source: NCSS-tech `SoilTaxonomy` R package. Original: IUSS Working Group
-WRB (2022). *World Reference Base for Soil Resources*, 4th edition.
+Source: the `SoilTaxonomy` R package by Andrew Brown and Dylan Beaudette
+(USDA-NRCS, NCSS-tech). Original: IUSS Working Group WRB (2022). *World
+Reference Base for Soil Resources*, 4th edition.

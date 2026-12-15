@@ -29,6 +29,12 @@ canonical_reference(
 
 The dataset as the original R object (list or data.frame).
 
+## References
+
+Brown, A. and Beaudette, D. (2025). *SoilTaxonomy: A System of Soil
+Classification for Making and Interpreting Soil Surveys*. R package
+version 0.2.8. <https://CRAN.R-project.org/package=SoilTaxonomy>
+
 ## See also
 
 [`wrb2022_canonical`](https://hugomachadorodrigues.github.io/soilKey/reference/wrb2022_canonical.md),

@@ -32,7 +32,7 @@
 
     <a class="navbar-brand me-2" href="index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.515</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.516</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -518,7 +518,7 @@
 <div class="section level2">
 <h2 id="id_-why-soilkey">✦ Why soilKey?<a class="anchor" aria-label="anchor" href="#id_-why-soilkey"></a>
 </h2>
-<p>There is no public, maintained, end-to-end implementation of any of the three major soil classification systems. WRB acknowledges (in the 4th-edition preface) that internal classification algorithms exist within the IUSS Working Group but have not been released. The U.S. <code>SoilTaxonomy</code> package on CRAN provides lookup tables but not the key. There is <strong>zero</strong> public software for SiBCS in any language — until soilKey.</p>
+<p>There is no public, maintained, end-to-end implementation of any of the three major soil classification systems. WRB acknowledges (in the 4th-edition preface) that internal classification algorithms exist within the IUSS Working Group but have not been released. For Soil Taxonomy, the <code>SoilTaxonomy</code> package on CRAN (Andrew Brown and Dylan Beaudette, USDA-NRCS) holds the taxonomic hierarchy and the parsed criteria of the <em>Keys to Soil Taxonomy</em>; soilKey reads the Keys’ criteria from it and adds the key itself, the code that runs those criteria on a profile. There is <strong>zero</strong> public software for SiBCS in any language — until soilKey.</p>
 <p><code>soilKey</code> closes that gap with three principles:</p>
 <ol style="list-style-type: decimal">
 <li>
@@ -1038,6 +1038,7 @@
 <h2 id="id_-acknowledgements">✦ Acknowledgements<a class="anchor" aria-label="anchor" href="#id_-acknowledgements"></a>
 </h2>
 <p>soilKey was developed at the <strong>Universidade Federal Rural do Rio de Janeiro (UFRRJ), Departamento de Solos.</strong> The benchmark datasets were generously made public by ISRIC (AfSP, WoSIS), USDA-NRCS (KSSL Lab Data Mart, NASIS Morphological), the European Soil Data Centre (LUCAS), Embrapa (BDsolos, Redape, SmartSolos Expert API), and the FEBR consortium (UFSM). The deterministic-key separation is inspired by the IUSS Working Group WRB’s stated commitment to <em>open</em> taxonomic logic.</p>
+<p>Special thanks to <strong>Andrew Brown</strong> and <strong>Dylan Beaudette</strong> (USDA-NRCS, NCSS-tech) for the <code>SoilTaxonomy</code> and <code>aqp</code> packages: soilKey reads the parsed criteria of the <em>Keys to Soil Taxonomy</em> and of WRB 2022 from <code>SoilTaxonomy</code>, and uses <code>aqp</code> for its optional diagnostic engine.</p>
 <p>Special thanks to <strong>Glauber José Vaz</strong> and colleagues at Embrapa for opening up the SmartSolos Expert REST API and curating the Redape gold-standard SiBCS dataset — both directly enable the soilKey cross-validation and benchmark axes for the Brazilian system.</p>
 <hr>
 </div>

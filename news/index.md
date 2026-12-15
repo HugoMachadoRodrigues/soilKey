@@ -1,5 +1,17 @@
 # Changelog
 
+## soilKey 0.9.516
+
+- Credit: the README and the documentation of
+  [`canonical_reference()`](https://hugomachadorodrigues.github.io/soilKey/reference/canonical_reference.md),
+  [`kst13_canonical()`](https://hugomachadorodrigues.github.io/soilKey/reference/kst13_canonical.md)
+  and
+  [`wrb2022_canonical()`](https://hugomachadorodrigues.github.io/soilKey/reference/wrb2022_canonical.md)
+  now name Andrew Brown and Dylan Beaudette (USDA-NRCS) as the authors
+  of the `SoilTaxonomy` package, whose parsed criteria of the *Keys to
+  Soil Taxonomy* and WRB 2022 soilKey reads, and cite it. The README no
+  longer describes that package as lookup tables only.
+
 ## soilKey 0.9.515
 
 Differences between the package and the editions found while writing the
