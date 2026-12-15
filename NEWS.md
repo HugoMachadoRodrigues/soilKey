@@ -1,3 +1,98 @@
+# soilKey 0.9.518
+
+* New system `id_ktn2014` (aliases `id_ktn`, `ktn2014`, `ktn`, `indonesia`,
+  `indonesian`; order 25 in the registry, experimental):
+  `classify_id_ktn2014()` keys a pedon through the Indonesian national soil
+  classification, Klasifikasi Tanah Nasional, as published in its 2014
+  edition (Subardja et al. 2014, Petunjuk Teknis Klasifikasi Tanah Nasional,
+  Edisi-1, BBSDLP Bogor). Hugo decided on 2026-12-14 to implement the 2014
+  edition now rather than wait for the second edition of 2016 (sheet item 0);
+  the key, its help page and its registry entry say so.
+* It decides the 20 Jenis Tanah of the key of Lampiran 2 (pp. 26-36) in
+  their printed order (Organosol, Litosol, Umbrisol, Renzina, Aluvial,
+  Regosol, Grumusol, Arenosol, Andosol, Latosol, Molisol, Kambisol,
+  Gleisol, Nitosol, Podsolik, Mediteran, Planosol, Podsol, Oksisol,
+  Lateritik), then the 113 Macam Tanah under 17 of them (116 names with the
+  Litosol, Umbrisol and Renzina, which have none), coded with the symbols of
+  Lampiran 3. `make_id_ktn2014_example()` gives one example per Jenis; each
+  keys to its Jenis and a Macam with evidence grade A.
+* The key of 2014 copies the FAO-Unesco Legend of 1974, so its criteria are
+  read with soilKey's FAO 1974 readers and Hugo's readings of that legend,
+  with the national numbers (`R/diagnostics-id_ktn2014.R`):
+  - 50 cm of H horizon for the Organosol (item 12), rock within 20 cm for
+    the Litosol (item 11);
+  - B horizons 25 cm or more thick; the oxic B 30 cm, read with the CEC of
+    the clay by NH4OAc and without the NH4Cl retention of 1974 (item 14);
+  - a bulk density below 0.90 for the Andosol material (item 17);
+  - a base saturation of 35 % between Podsolik and Mediteran (item 4);
+  - the Latosol and the Molisol of the national key: clay 40 % (Molisol 60
+    %, item 5) in every layer of the B within 125 cm, friable granular or
+    subangular blocky structure, homogeneous colour, diffuse internal
+    boundaries, deep (items 5, 18);
+  - an organic-carbon stock of 12 kg per m2 to 1 m for the Humik units, no
+    pedotransfer (item 20);
+  - the CEC of the clay by NH4OAc for the Oksik, Ortoksik and Kandik units
+    and the Nitosol exclusion (items 14, 19, 25).
+  The readings decided on 2026-12-09 and 2026-12-14 are in
+  `inst/rules/id_ktn2014/readings.yaml` (items 0-32, and 33-42 for the
+  implementation's own readings).
+* After three audits of the first implementation (2026-12-14):
+  - a peat whose bottom is open, or that reaches the end of the description
+    with no rock under it, leaves the Organosol undecided (grade C) instead
+    of keying the soil elsewhere at grade A;
+  - a profile with no designations leaves the B undecided, so the Latosol
+    and the Molisol are undecided rather than "not classified" at grade A;
+    a B layer with an open bottom weighs to 125 cm;
+  - the Andosol Melanik is undecided where a missing colour could pass;
+  - the vertic properties are read as printed on p. 10 by a national
+    predicate: cracks wider than 1 cm to a depth of 50 cm from the soil
+    surface, with no B horizon asked (an A-Cg Gleisol can be Gleisol
+    Vertik), wherever the key names them;
+  - the vitric route of the Andosol material asks more than 60 % (L2 p. 28);
+  - Gleisol Fluvik reads the recorded stratification or the irregular
+    organic carbon, no longer the flooding frequency of the site.
+* Recommendations of the audits that Hugo accepted on 2026-12-14 (items
+  23, 36, 39 and 43-46 of `readings.yaml`):
+  - the mollic, umbric and ochric A follow the national numbers of p. 9
+    (`dark_a_idktn()`): a dark A of 18 cm or more with no solum rule,
+    organic carbon 2.5 % (umbric: above 2.5 %) or 0.6 points above the C,
+    base saturation 50 % or more (umbric: below 50 %);
+  - plinthite is iron concretions and gravel above 5 % by volume (p. 10,
+    `plinthite_idktn()`) in the Latosol, Molisol and Nitosol exclusions and
+    the four Plintik units;
+  - Nitosol: weatherable minerals that were not measured count as below
+    10 %, at grade C, unless the profile shows signs of little-weathered
+    material;
+  - Gleisol Hidrik asks permanent saturation (a field observation, absent
+    when not recorded) and an unripe soil (the n value, else a bulk density
+    of 0.6 or less);
+  - the Gleisol allows the sulfuric horizon, so Gleisol Tionik is reachable
+    by its sulfuric route;
+  - an albic E on the argillic B excludes the Podsolik and the Mediteran
+    only under the Planosol's conditions;
+  - the Andosol Melanik keeps its carbon condition at 25-100 cm as printed.
+* Where the name stops (items 10, 31): the key has no residual Jenis, so a
+  soil no Jenis takes is "[Not classified in the KTN 2014 (Edisi-1)]"; an
+  undecided Macam keyed before the one that passed leaves the name at the
+  Jenis; an undecided Jenis keyed before the one that passed leaves the name
+  undecided between them, grade C at most. A decision resting on a reader
+  of another system standing in for an undecided FAO 1974 criterion (USDA
+  or WRB horizons, WRB andic properties) or on the rubbed fibre caps the
+  grade at C.
+* Registered in the app (examples per Jenis), the translations (English and
+  Portuguese) and the pkgdown reference.
+* Effect: the 20 examples key to their Jenis and a Macam with grade A (the
+  Oksisol example, whose dark A of 20 cm is umbric by p. 9, is Oksisol
+  Humik). On the 52 Indonesian ISIS reference profiles held locally
+  (labels of 1981 or older): 2 have no horizons; 28 key to a Jenis (12 to a
+  Macam), 19 stop undecided between Jenis (12 of them because an earlier
+  Jenis is undecided before one that passed), 3 are not classified. Of the
+  22 profiles whose label is a 2014 Macam name, 16 key to a Jenis and 11 of
+  those agree with the label; 5 stop undecided (the label among the
+  candidates in 2) and 1 is not classified; 10 key to a Macam, 3 of them
+  the label's. The 3 Jenis-only labels and the 6 labels of 1961 (read as
+  Podsolik) are mostly undecided. Median time 0.1 to 0.5 s per profile.
+
 # soilKey 0.9.517
 
 * New system `cz_tksp` (aliases `tksp`, `tksp2011`, `czech`, `czechia`, `cz`;
