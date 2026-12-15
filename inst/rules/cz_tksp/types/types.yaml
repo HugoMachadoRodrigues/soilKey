@@ -9,7 +9,7 @@ types:
       page: "ZP I p. 53"
       tests:
         default: true
-      notes: "The only type of the class; 50 cm of organic horizons, not the 60 cm of the type text (item 14)."
+      notes: "The only type of the class; organic horizons over 50 cm, not the 60 cm of the type text (item 14; strictly over, decided by Hugo on 2026-12-14)."
   "ANT":
     - code: "AN"
       name: "Antropozem"
@@ -64,11 +64,11 @@ types:
   "VER":
     - code: "SM"
       name: "Smonice"
-      page: "ZP I pp. 27, 40"
+      page: "ZP I pp. 27, 35, 40, 47"
       tests:
         all_of:
-          - criterion_tksp: {name: tirsic}
-      notes: "A dark, base-saturated tirs As of 30 cm or more (moist value and chroma 3.5 or less, BS 50 % or more) with the vertic features."
+          - criterion_tksp: {name: vertic}
+      notes: "A dark, base-saturated tirs As over 30 cm (moist value and chroma 3.5 or less, BS 50 % or more) with cracks and slickensides inside it (decided by Hugo on 2026-12-14)."
   "POD":
     - code: "PZ"
       name: "Podzol"
@@ -98,7 +98,7 @@ types:
       tests:
         all_of:
           - criterion_tksp: {name: cernozem}
-      notes: "The Ac with no hydromorphic features recorded (item 23 (a)); 30 cm of Ac as in the CV I key (item 10)."
+      notes: "The Ac with no hydromorphic features recorded (item 23 (a)); an Ac over 30 cm as in the CV I key (item 10; strictly over, decided by Hugo on 2026-12-14)."
   "LUV":
     - code: "SE"
       name: "Šedozem"
@@ -120,7 +120,7 @@ types:
       tests:
         all_of:
           - criterion_tksp: {name: hnedozem}
-      notes: "Clay ratio 1.3 or more (3 points in light soils), no tongues."
+      notes: "Clay ratio 1.3 or more (over 3 points in light soils), no tongues."
   "AND":
     - code: "AD"
       name: "Andozem"
@@ -142,7 +142,7 @@ types:
       tests:
         all_of:
           - criterion_tksp: {name: koluvizem}
-      notes: "Colluvial origin recorded and an accumulated layer over 50 cm (item 22)."
+      notes: "Colluvial origin recorded (or a colluvial Aza) and an accumulated layer over 50 cm (item 22; a colluvial Aza over 50 cm, decided by Hugo on 2026-12-14)."
   "LEP":
     - code: "LI"
       name: "Litozem"

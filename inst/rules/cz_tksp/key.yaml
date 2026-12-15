@@ -22,7 +22,7 @@ classes:
     tests:
       all_of:
         - criterion_tksp: {name: organic}
-    notes: "Holorganic, mainly peat, horizons of 50 cm or more, 30 cm or more on hard rock, measured from the top of the peat (items 8, 13, 14)."
+    notes: "Holorganic, mainly peat, horizons over 50 cm, 30 cm or more on hard rock, measured from the top of the peat (items 8, 13, 14)."
 
   - code: "ANT"
     name: "Antroposoly"
@@ -55,7 +55,7 @@ classes:
     tests:
       all_of:
         - criterion_tksp: {name: glej}
-    notes: "A gley horizon starting within 50 cm (item 5), with no marbled Bm in the profile (reading R1)."
+    notes: "A gley horizon starting within 50 cm (item 5), with no marbled Bm starting within 50 cm (reading R1, decided by Hugo on 2026-12-14)."
 
   - code: "STA"
     name: "Stagnosoly"
@@ -67,11 +67,11 @@ classes:
 
   - code: "VER"
     name: "Vertisoly"
-    page: "ZP I p. 40; WEB 2001, vertisoly"
+    page: "ZP I pp. 35, 40, 47; WEB 2001, vertisoly"
     tests:
       all_of:
         - criterion_tksp: {name: vertic}
-    notes: "Vertic features: slickensides, or cracks 1 cm wide or more reaching 50 cm."
+    notes: "Cracks 1 cm wide or more reaching 50 cm and slickensides together, inside a dark tirs As over 30 cm (decided by Hugo on 2026-12-14)."
 
   - code: "POD"
     name: "Podzosoly"
@@ -88,7 +88,7 @@ classes:
     tests:
       all_of:
         - criterion_tksp: {name: chernic}
-    notes: "A chernic Ac of 30 cm or more: moist value and chroma 3.5 or less, base saturation 50 % or more, crumb or granular structure (items 7, 9-12)."
+    notes: "A chernic Ac over 30 cm: moist value and chroma 3.5 or less, base saturation 50 % or more, crumb or granular structure (items 7, 9-12)."
 
   - code: "LUV"
     name: "Luvisoly"
@@ -96,7 +96,7 @@ classes:
     tests:
       all_of:
         - criterion_tksp: {name: luvic}
-    notes: "A luvic Bt over 15 cm thick with clay films, a clay ratio to the horizon above of 1.3 or more (3 points in light soils, item 17) and base saturation of 30 % or more."
+    notes: "A luvic Bt over 15 cm thick with clay films, a clay ratio to the horizon above of 1.3 or more (over 3 points in light soils, item 17) and base saturation of 30 % or more."
 
   - code: "AND"
     name: "Andosoly"

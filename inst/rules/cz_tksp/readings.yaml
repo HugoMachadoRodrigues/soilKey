@@ -46,7 +46,7 @@ readings:
   - item: 10
     topic: "Thickness of the Ac"
     page: "ZP I pp. 27, 40, 47; CV I p. 3"
-    reading: "30 cm for the Ac and for both Černozem and Černice, as the CV I key; 40-60 cm is the typical thickness. The Ap counts in the Ac when it meets the Ac criteria."
+    reading: "Over 30 cm (\"nad 30 cm\", strictly greater, decided by Hugo on 2026-12-14, audit A2/B7) for the Ac, the tirs As and both Černozem and Černice, as the CV I key; 40-60 cm is the typical thickness. The Ap counts in the Ac when it meets the Ac criteria."
   - item: 11
     topic: "Humus quality"
     page: "ZP I pp. 27, 47"
@@ -62,7 +62,7 @@ readings:
   - item: 14
     topic: "Organosoly 50 cm and Organozem 60 cm"
     page: "ZP I p. 53; WEB organosoly"
-    reading: "50 cm of organic horizons (30 cm on hard rock) for both the class and its only type."
+    reading: "Organic horizons over 50 cm (\"nad 50 cm\", strictly greater, decided by Hugo on 2026-12-14, audit A2/B7; 30 cm or more on hard rock) for both the class and its only type."
   - item: 15
     topic: "Salic horizon"
     page: "ZP I p. 34; WEB salisoly"
@@ -74,7 +74,7 @@ readings:
   - item: 17
     topic: "Clay increase of the Bt"
     page: "ZP I p. 31"
-    reading: "A ratio of 1.3 or more between the Bt and the horizon above; in light soils (Novák's physical clay, particles under 0.01 mm, under 20 % in the horizon above; where it is not recorded, clay of that horizon under 15 %, noted), an increase of 3 percentage points."
+    reading: "A ratio of 1.3 or more between the Bt and the horizon above; in light soils (Novák's physical clay, particles under 0.01 mm, under 20 % in the horizon above; where it is not recorded, clay of that horizon under 15 %, noted), an increase of over 3 percentage points (strictly greater, decided by Hugo on 2026-12-14, audit A2/B7)."
   - item: 18
     topic: "Horizons with no numbers: Bv, Bm, G, Bs, Bhs, E"
     page: "ZP I pp. 28-33; ZP II p. 28"
@@ -114,7 +114,7 @@ readings:
   - item: R1
     topic: "Glej with a marbled Bm"
     page: "ZP I pp. 51-52"
-    reading: "The Glejsoly need no marbled Bm in the profile: a G above or below a Bm keys to the Stagnosoly (Stagnoglej when the G lies above the Bm, otherwise Pseudoglej). Without this the Stagnoglej could never be reached, since its G lies within 50 cm. Accepted by Hugo on 2026-12-14; to be checked against the 2011 book."
+    reading: "Only a marbled Bm starting within 50 cm excludes the Glejsoly: a G within 50 cm over a Bm starting below 50 cm is a Glej, and a G with a Bm starting within 50 cm keys to the Stagnosoly (Stagnoglej when the G lies above the Bm, otherwise Pseudoglej). Reworded and decided by Hugo on 2026-12-14 (audit A4/C2); to be checked against the 2011 book."
   - item: R2
     topic: "Reduced colour of the G"
     page: "ZP I pp. 32-33"
@@ -126,7 +126,7 @@ readings:
   - item: R4
     topic: "Fluvic features"
     page: "ZP I p. 38; WEB fluvisoly"
-    reading: "Humus rising again with depth within 1 m (an increase of 0.1 % OC or more to a horizon with humus of 0.3 % or more) outside illuvial horizons (Bt, Bhs, Bs, Bvs), or a stratification recorded, or a soil-sediment M horizon."
+    reading: "Humus rising again with depth within 1 m, after a fall above it (an increase of 0.1 % OC or more to a horizon with humus of 0.3 % or more) outside illuvial horizons (Bt, Bhs, Bs, Bvs), or a stratification recorded, or a soil-sediment M horizon, or a colluvial Aza over 50 cm read like the M (decided by Hugo on 2026-12-14, audits C7 and A5)."
   - item: R5
     topic: "Rock class from carbonate"
     page: "-"
@@ -154,4 +154,12 @@ readings:
   - item: F1
     topic: "Audit fixes of 2026-12-14 (A1, B1-B6, C1, C3-C7)"
     page: "ZP I pp. 20, 27, 30, 32-33, 37, 48; ZP II p. 28"
-    reading: "Applying the decided items, not new readings. A dark A over hard rock within 30 cm or over a skeletal horizon is the Am of the Leptosoly, not an Ac (item 5). A reductimorphic matrix colour, or reduced colours over half the horizon, is a G on its own; a grey matrix needs hydromorphic evidence, undecided when none is recorded, so that the Gr letter decides (item 18, R2). An E counts only below 25 cm (item 7). Šedozem needs a dark A (moist value and chroma 3.5 or less, or an Ame) reaching below 25 cm over the Bth, with no E between (ZP I p. 48). The Bp from data needs no Bv colour. With clay not recorded, OC of 12-18 % is read by the master O, T, L, F, H (organic) or another master (mineral), and with no designation by the clay-free line of 12 %; the zero of depths is the first row that is not organic (item 13, item 8). A rise of humus counts only after a fall above it (R4). A TKSP-only letter left undecided by mixed notation leaves the horizon undecided (item 26). A depth not recorded leaves the criteria that need it undecided."
+    reading: "Decided by Hugo on 2026-12-14. Mostly applying the decided items; two are readings of soilKey, accepted by Hugo on 2026-12-14: in the TKSP notation another code on the same master is another horizon, and the Šedozem's dark A reaches below 25 cm with no E between it and the Bt. A dark A over hard rock within 30 cm or over a skeletal horizon is the Am of the Leptosoly, not an Ac (item 5). A reductimorphic matrix colour, or reduced colours over half the horizon, is a G on its own; a grey matrix needs hydromorphic evidence, undecided when none is recorded, so that the Gr letter decides (item 18, R2). An E counts only below 25 cm (item 7). Šedozem needs a dark A (moist value and chroma 3.5 or less, or an Ame) reaching below 25 cm over the Bth, with no E between (ZP I p. 48). The Bp from data needs no Bv colour. With clay not recorded, OC of 12-18 % is read by the master O, T, L, F, H (organic) or another master (mineral), and with no designation by the clay-free line of 12 %; the zero of depths is the first row that is not organic (item 13, item 8). A rise of humus counts only after a fall above it (R4). A TKSP-only letter left undecided by mixed notation leaves the horizon undecided (item 26). A depth not recorded leaves the criteria that need it undecided."
+  - item: A3
+    topic: "Vertisoly and Smonice"
+    page: "ZP I pp. 35, 40, 47"
+    reading: "The vertic features are cracks (1 cm wide or more, reaching 50 cm) and slickensides together; the Vertisoly and their only type, Smonice, need them inside the dark tirs As over 30 cm. A Černozem with weaker vertic features stays a Černozem (its vertic subtype is not keyed). Decided by Hugo on 2026-12-14."
+  - item: A5
+    topic: "Colluvial Aza and Koluvizem"
+    page: "ZP I p. 39"
+    reading: "A colluvial Aza over 50 cm counts as Koluvizem, read like the soil-sediment M of R4. A counted Az (below 25 cm) is a subsurface horizon that blocks the Regozem. Decided by Hugo on 2026-12-14."

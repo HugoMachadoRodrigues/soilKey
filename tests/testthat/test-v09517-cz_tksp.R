@@ -62,17 +62,18 @@ test_that("item 26: the TKSP notation is declared or recognised, never by countr
   expect_identical(pr$fossil, c(TRUE, FALSE, FALSE, FALSE, FALSE))
 })
 
-test_that("item 7: an Ac of 30 cm counts whole; 28 cm does not", {
+test_that("item 7, A2: an Ac over 30 cm counts whole; 30 cm does not", {
   ce <- function(bot) .cz_mk(list(
     designation = c("Ap", "Ac", "Ck"), top_cm = c(0, 20, bot), bottom_cm = c(20, bot, 100),
     clay_pct = 24, oc_pct = c(1.5, 1.2, 0.2), bs_pct = 100, caco3_pct = c(0, 0, 15),
     structure_type = c("crumb", "granular", "massive"),
     munsell_hue_moist = "10YR", munsell_value_moist = c(3, 3, 6), munsell_chroma_moist = c(2, 2, 3)),
     list(parent_material = "loess"))
+  # v0.9.517 (Hugo, 2026-12-14, cz_tksp A2, B7): "nad 30 cm" is strict
+  r31 <- classify_cz_tksp(ce(31), on_missing = "silent")
   r30 <- classify_cz_tksp(ce(30), on_missing = "silent")
-  r28 <- classify_cz_tksp(ce(28), on_missing = "silent")
-  expect_identical(.cz_code_of(r30, "types"), "CE")
-  expect_false(identical(.cz_code_of(r28, "types"), "CE"))
+  expect_identical(.cz_code_of(r31, "types"), "CE")
+  expect_false(identical(.cz_code_of(r30, "types"), "CE"))
   # item 9: value 3.5 is dark; 4 is not
   p <- ce(40); p$horizons$munsell_value_moist[1:2] <- 3.5
   expect_identical(.cz_code_of(classify_cz_tksp(p, on_missing = "silent"), "types"), "CE")
@@ -80,7 +81,7 @@ test_that("item 7: an Ac of 30 cm counts whole; 28 cm does not", {
   expect_false(identical(.cz_code_of(classify_cz_tksp(p, on_missing = "silent"), "types"), "CE"))
 })
 
-test_that("item 17: Bt ratio 1.3 (3 points in light soils); item 14: 50 cm of peat", {
+test_that("item 17: Bt ratio 1.3 (over 3 points in light soils); item 14: over 50 cm of peat", {
   lu <- function(ce, cb, phys = NA) .cz_mk(list(
     designation = c("Ap", "Bt", "C"), top_cm = c(0, 30, 80), bottom_cm = c(30, 80, 110),
     clay_pct = c(ce, cb, ce), phys_clay_pct = c(phys, NA, NA), oc_pct = c(1.4, 0.5, 0.2),
@@ -90,17 +91,17 @@ test_that("item 17: Bt ratio 1.3 (3 points in light soils); item 14: 50 cm of pe
     list(parent_material = "loess"))
   expect_identical(.cz_code_of(classify_cz_tksp(lu(20, 26), on_missing = "silent"), "classes"), "LUV")
   expect_false(identical(.cz_code_of(classify_cz_tksp(lu(20, 25.8), on_missing = "silent"), "classes"), "LUV"))
-  # light: 10 % to 13 % passes by 3 points although the ratio is 1.3 exactly
-  expect_identical(.cz_code_of(classify_cz_tksp(lu(10, 13, phys = 15), on_missing = "silent"), "classes"), "LUV")
-  expect_false(identical(.cz_code_of(classify_cz_tksp(lu(10, 12.5, phys = 15), on_missing = "silent"), "classes"), "LUV"))
+  # light: over 3 points (A2, B7: strict); 10 % to 13.1 % passes, to 13 % not
+  expect_identical(.cz_code_of(classify_cz_tksp(lu(10, 13.1, phys = 15), on_missing = "silent"), "classes"), "LUV")
+  expect_false(identical(.cz_code_of(classify_cz_tksp(lu(10, 13, phys = 15), on_missing = "silent"), "classes"), "LUV"))
   # data prevail: films recorded as none, no Bt although written Bt
   p <- lu(20, 30); p$horizons$clay_films_amount[2] <- "none"
   expect_false(identical(.cz_code_of(classify_cz_tksp(p, on_missing = "silent"), "classes"), "LUV"))
 
   peat <- function(th) .cz_mk(list(designation = c("Tm", "Gr"), top_cm = c(0, th), bottom_cm = c(th, th + 40),
                                    oc_pct = c(40, 1), clay_pct = c(NA, 30)))
-  expect_identical(.cz_code_of(classify_cz_tksp(peat(50), on_missing = "silent"), "classes"), "ORG")
-  expect_false(identical(.cz_code_of(classify_cz_tksp(peat(45), on_missing = "silent"), "classes"), "ORG"))
+  expect_identical(.cz_code_of(classify_cz_tksp(peat(51), on_missing = "silent"), "classes"), "ORG")
+  expect_false(identical(.cz_code_of(classify_cz_tksp(peat(50), on_missing = "silent"), "classes"), "ORG"))
 })
 
 test_that("item 15: salic 8 dS/m within 60 cm; reading R6 reads no EC as absent", {
@@ -424,4 +425,44 @@ test_that("audit C: the thresholds on both sides", {
   b25 <- function(b) .cz_mk(list(designation = c("Ah", "Bm", "C"), top_cm = c(0, 10, b), bottom_cm = c(10, b, 100),
                                  clay_pct = 25, oc_pct = c(3, 0.5, 0.2), mottle_morphology = c(NA, "marbled", NA)))
   expect_identical(.cz_cls(b25(26)), "STA"); expect_false(identical(.cz_cls(b25(25)), "STA"))
+})
+
+# ---------------------------------------------------------------------------
+# v0.9.517 (Hugo, 2026-12-14): decisions on A3, A4/C2 and A5.
+# ---------------------------------------------------------------------------
+
+test_that("A3: Vertisoly need cracks and slickensides together inside the As", {
+  vt <- function(sl, cw, desg = c("Ah1", "Ah2", "C")) .cz_mk(c(list(
+    designation = desg, top_cm = c(0, 30, 70), bottom_cm = c(30, 70, 110),
+    clay_pct = c(52, 55, 50), oc_pct = c(2.2, 1.5, 0.4), bs_pct = c(95, 98, 100),
+    slickensides = sl, cracks_width_cm = cw, caco3_pct = c(0, 0, 10),
+    structure_type = c("granular", "granular", "massive"),
+    munsell_hue_moist = "10YR", munsell_value_moist = c(2, 2.5, 4), munsell_chroma_moist = c(1, 1, 2))),
+    list(parent_material = "Tertiary clay"))
+  expect_identical(.cz_typ(vt(c("few", "many", "common"), c(2, 2, NA))), "SM")
+  # slickensides alone: a Cernozem with weaker vertic features stays a Cernozem
+  expect_identical(.cz_typ(vt(c("few", "many", "common"), c(NA, NA, NA))), "CE")
+  # cracks alone
+  expect_identical(.cz_typ(vt(c(NA, NA, NA), c(2, 2, NA))), "CE")
+  # vertic features only below the dark A
+  p <- vt(c(NA, NA, "many"), c(NA, NA, 2))
+  expect_false(identical(.cz_cls(p), "VER"))
+})
+
+test_that("A4, C2: a G within 50 cm over a Bm below 50 cm is a Glej", {
+  gb <- function(bm_top) .cz_mk(list(designation = c("Ah", "Gr", "Bm"), top_cm = c(0, 20, bm_top),
+                                     bottom_cm = c(20, bm_top, bm_top + 40), clay_pct = 25,
+                                     oc_pct = c(3, 0.5, 0.2), mottle_morphology = c(NA, NA, "marbled")))
+  expect_identical(.cz_typ(gb(60)), "GL")
+  expect_identical(.cz_typ(gb(45)), "SG")
+})
+
+test_that("A5: a colluvial Aza over 50 cm is a Koluvizem; a counted Az blocks the Regozem", {
+  ko <- function(b) .cz_mk(list(designation = c("Aza", "C"), top_cm = c(0, b), bottom_cm = c(b, b + 40),
+                                clay_pct = 22, oc_pct = c(1.0, 0.3), bs_pct = 100,
+                                munsell_hue_moist = "10YR", munsell_value_moist = c(4, 6), munsell_chroma_moist = c(2, 3)),
+                           list(parent_material = "loess"))
+  expect_identical(.cz_typ(ko(55)), "KO")
+  expect_false(identical(.cz_typ(ko(50)), "KO"))
+  expect_false(identical(.cz_typ(ko(50)), "RG"))
 })

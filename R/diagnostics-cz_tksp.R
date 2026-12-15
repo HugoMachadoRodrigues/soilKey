@@ -402,8 +402,9 @@
   lim <- if (on_rock) 30 else 50
   ln <- c(if (any(x$organic_letter[seq_len(k)])) "item 13: an organic horizon with no OC recorded (or OC of 12-18 % with no clay) read as organic by its master",
           if (any(x$organic_band[seq_len(k)])) "item 13: OC of 12-18 % with no clay recorded and no designation read by the clay-free line of 12 %")
-  f$organic <- if (th >= lim) .cz_tv(TRUE, notes = c(ln, if (on_rock) "item 14: 30 cm of organic horizons on hard rock"))
-    else if (th_hi >= lim) .cz_tv(NA, c("oc_pct", "clay_pct"))
+  # v0.9.517 (Hugo, 2026-12-14, cz_tksp A2, B7): "nad 50 cm" is strictly over 50 cm
+  f$organic <- if (if (on_rock) th >= lim else th > lim) .cz_tv(TRUE, notes = c(ln, if (on_rock) "item 14: 30 cm of organic horizons on hard rock"))
+    else if (if (on_rock) th_hi >= lim else th_hi > lim) .cz_tv(NA, c("oc_pct", "clay_pct"))
     else if (open_th && any(org[seq_len(k)] %in% TRUE)) .cz_tv(NA, c("top_cm", "bottom_cm"))
     else .cz_tv(FALSE)
 
@@ -466,12 +467,14 @@
   bm50 <- .cz_rowsum(bm_c & x$top <= 50, c("redoximorphic_features_pct", "redox_segregations_location", "mottle_morphology"))
   bm_any <- .cz_rowsum(bm_c, c("redoximorphic_features_pct", "redox_segregations_location"))
   # Glejsoly (item 5, ZP I p. 52): a G starting within 50 cm, with no
-  # marbled Bm in the profile (reading R1: a G under or over a Bm is the
-  # Stagnosoly's, Stagnoglej or Pseudoglej glejovy, pp. 51-52)
-  f$glej <- .cz_and(g50, .cz_not(bm_any))
+  # marbled Bm starting within 50 cm (v0.9.517 (Hugo, 2026-12-14, cz_tksp A4, C2; reading R1): a G
+  # within 50 cm over a Bm starting below 50 cm is a Glej
+  f$glej <- .cz_and(g50, .cz_not(bm50))
   if (isTRUE(f$glej$value)) f$glej$notes <- c(f$glej$notes, "item 5: G horizon starting within 50 cm")
-  if (isTRUE(g50$value) && isTRUE(bm_any$value))
-    f$glej$notes <- c(f$glej$notes, "reading R1: a G with a marbled Bm in the profile keys to the Stagnosoly")
+  if (isTRUE(f$glej$value) && isTRUE(bm_any$value))
+    f$glej$notes <- c(f$glej$notes, "reading R1: the marbled Bm starts below 50 cm and does not exclude the Glejsoly")
+  if (isTRUE(g50$value) && isTRUE(bm50$value))
+    f$glej$notes <- c(f$glej$notes, "reading R1: a G with a marbled Bm starting within 50 cm keys to the Stagnosoly")
   # Stagnosoly (item 5, ZP I p. 51): a Bm starting within 50 cm
   f$stagno <- bm50
   # Stagnoglej (p. 52): a G above the Bm
@@ -482,13 +485,6 @@
     else .cz_tv(FALSE)
   f$pseudoglej <- bm50
 
-  # ---- Vertisoly (WEB vertisoly; ZP I p. 40): slickensides, or cracks of
-  # 1 cm or wider reaching 50 cm, in a counted horizon; not recorded is absent
-  sl <- !is.na(x$slick) & !grepl("^(absent|none|no|0)", x$slick)
-  cr <- !is.na(x$crack_w) & x$crack_w >= 1 & ((!is.na(x$crack_d) & x$crack_d >= 50) | x$bot >= 50)
-  vl <- .cz_letter(x, .cz_code(x, "A", "^s"), .cz_code(x, c("A", "B", "C"), "ss")) %in% TRUE
-  vert <- (sl | cr | vl) & cnt
-  f$vertic <- .cz_tv(any(vert), notes = if (any(vl & !(sl | cr) & cnt)) "item 18: vertic features read from the designation")
 
   # ---- Leptosoly, shallow or skeletal (ZP I pp. 37-38; WEB leptosoly;
   # items 5, 21; reading R7), read before the Cernosoly (audit A1)
@@ -542,8 +538,9 @@
   ac <- dark_run(TRUE)
   # item 10 (a): 30 cm; item 7 (c): the whole horizon counts when it reaches
   # below 25 cm
-  f$chernic <- if (ac$sure >= 30 && ac$bot_sure > 25) .cz_tv(TRUE, notes = "items 9-12: Ac of 30 cm or more, moist value and chroma 3.5 or less, BS 50 % or more, crumb or granular structure")
-    else if (ac$poss >= 30) .cz_tv(NA, c("munsell_value_moist", "munsell_chroma_moist", "bs_pct", "structure_type", "bottom_cm"))
+  # v0.9.517 (Hugo, 2026-12-14, cz_tksp A2, B7): "nad 30 cm" is strictly over 30 cm, for the Ac and the As
+  f$chernic <- if (ac$sure > 30 && ac$bot_sure > 25) .cz_tv(TRUE, notes = "items 9-12: Ac over 30 cm, moist value and chroma 3.5 or less, BS 50 % or more, crumb or granular structure")
+    else if (ac$poss > 30) .cz_tv(NA, c("munsell_value_moist", "munsell_chroma_moist", "bs_pct", "structure_type", "bottom_cm"))
     else .cz_tv(FALSE)
   # v0.9.517 (Hugo, 2026-12-14, cz_tksp item 5; audit A1): a dark A on hard
   # rock or rock debris is the melanic Am of the Leptosoly (ZP I p. 37), not
@@ -557,8 +554,25 @@
                                                                    if (all(cn[!is.na(cn)] < 10)) "under" else "not under"))
   }
   as_run <- dark_run(FALSE)
-  f$tirsic <- if (as_run$sure >= 30 && as_run$bot_sure > 25) .cz_tv(TRUE)
-    else if (as_run$poss >= 30) .cz_tv(NA, c("munsell_value_moist", "munsell_chroma_moist", "bs_pct")) else .cz_tv(FALSE)
+  f$tirsic <- if (as_run$sure > 30 && as_run$bot_sure > 25) .cz_tv(TRUE)
+    else if (as_run$poss > 30) .cz_tv(NA, c("munsell_value_moist", "munsell_chroma_moist", "bs_pct")) else .cz_tv(FALSE)
+  # ---- Vertisoly and Smonice (ZP I pp. 35, 40, 47; v0.9.517 (Hugo, 2026-12-14, cz_tksp A3): the
+  # vertic features are cracks (1 cm or wider, reaching 50 cm) and
+  # slickensides together, and the Smonice has them inside the dark tirs As
+  # (over 30 cm); a Cernozem with weaker vertic features stays a Cernozem
+  # (its vertic subtype is not keyed). Cracks and slickensides not recorded
+  # are absent; the letter As or ss reads them from the designation.
+  sl <- !is.na(x$slick) & !grepl("^(absent|none|no|0)", x$slick)
+  crw <- !is.na(x$crack_w) & x$crack_w >= 1
+  cr <- crw & ((!is.na(x$crack_d) & x$crack_d >= 50) | (!is.na(x$bot) & x$bot >= 50))
+  vl <- .cz_letter(x, .cz_code(x, "A", "^s"), .cz_code(x, c("A", "B", "C"), "ss")) %in% TRUE
+  vert_prof <- (any(sl & cnt) && any(cr)) || any(vl & cnt)
+  asr <- as_run$rows
+  in_as <- length(asr) > 0 && ((any(sl[asr]) && any(crw[asr])) || any(vl[asr]))
+  f$vertic <- .cz_and(f$tirsic, .cz_tv(vert_prof && in_as,
+    notes = c(if (any(vl & cnt) && !(any(sl & cnt) && any(cr))) "item 18: vertic features read from the designation",
+              if (vert_prof && !in_as) "A3: vertic features outside the dark As do not make a Smonice")))
+
   # Cernice (item 23 (a)): Fe-Mn nodules or redox features recorded in the
   # Ac or the horizon directly below it
   below <- if (length(ac$rows)) which(x$mineral & !is.na(x$top) & abs(x$top - x$bot[ac$rows[length(ac$rows)]]) < 0.5) else integer(0)
@@ -636,7 +650,7 @@
     pc <- if (is.na(up)) NA else x$phys_clay[up]
     light <- if (!is.na(pc)) pc < 20 else if (!is.na(cu)) cu < 15 else NA
     ratio <- if (is.na(cu) || is.na(cb) || cu <= 0) NA else cb / cu
-    incr <- if (is.na(cu) || is.na(cb)) NA else if (isTRUE(light)) (cb - cu) >= 3 else cb / cu >= 1.3
+    incr <- if (is.na(cu) || is.na(cb)) NA else if (isTRUE(light)) (cb - cu) > 3 else cb / cu >= 1.3
     bs_ok <- if (any(is.na(x$bs[rr]))) NA else all(x$bs[rr] >= 30)
     ln <- c(if (any(is.na(x$films[rr]))) "item 18: Bt read from the designation, clay films not recorded",
             if (is.na(pc) && !is.na(light)) "item 17 (a): light texture read from the clay of the E (under 15 %), Novak's physical clay not recorded")
@@ -706,13 +720,18 @@
   } else irr <- FALSE
   strat <- any(!is.na(x$strat) & !grepl("^(none|no|absent)", x$strat))
   mlet <- any(.cz_letter(x, x$d$known & x$d$master == "M", rep(FALSE, n)) %in% TRUE)
+  # v0.9.517 (Hugo, 2026-12-14, cz_tksp A5): a colluvial Aza thicker than 50 cm is read like the
+  # soil-sediment M (reading R4)
+  aza <- .cz_letter(x, .cz_code(x, "A", "^z"), rep(FALSE, n)) %in% TRUE
+  aza_th <- if (any(aza)) sum(pmax(0, x$bot[aza] - pmax(x$top[aza], 0)), na.rm = TRUE) else 0
+  azlet <- aza_th > 50
   f$fluvic <- .cz_or(.cz_tv(irr, "oc_pct", notes = if (isTRUE(irr)) "reading R4: humus rising again with depth within 1 m"),
-                     .cz_tv(strat), .cz_tv(mlet, notes = if (mlet) "item 18: soil sediment M read from the designation"))
+                     .cz_tv(strat), .cz_tv(mlet, notes = if (mlet) "item 18: soil sediment M read from the designation"),
+                     .cz_tv(azlet, notes = if (azlet) "reading A5: a colluvial Aza over 50 cm read like the soil sediment M"))
   # item 22: the origin decides Fluvizem and Koluvizem
   ow <- .cz_txt(c(x$origin, site[["landform"]], site[["landform_element"]], site[["parent_material"]]))
   fluv <- grepl("fluv|alluv|aluv|flood|niva|nivn|river|stream|potok|reka", ow)
   coll <- grepl("colluv|koluv|deluv|footslope|toeslope|foot slope|toe slope|upati|uval|upad|dry valley|hollow", ow)
-  aza <- .cz_letter(x, .cz_code(x, "A", "^z"), rep(FALSE, n)) %in% TRUE
   if (!coll && any(aza)) coll <- TRUE
   f$fluvizem <- .cz_and(f$fluvic, .cz_tv(if (fluv && !coll) TRUE else if (coll) FALSE else NA,
                                          c("layer_origin", "site$landform", "site$landform_element")))
@@ -755,8 +774,10 @@
   # ---- Regosoly (ZP I p. 38; item 6): an A over C on unconsolidated
   # material, with no subsurface diagnostic horizon
   sub_let <- x$d$known & x$mineral & x$d$master %in% c("E", "B", "G", "K", "S")
+  # a counted Az (colluvial or anthropic accumulation) blocks the Regozem
+  # (v0.9.517 (Hugo, 2026-12-14, cz_tksp A5)
   subs <- .cz_or(bv_any, .cz_rowsum(bt %in% TRUE | spod %in% TRUE | bvs %in% TRUE | bm_c %in% TRUE | g_c %in% TRUE |
-                                      (sub_let & cnt), "designation"))
+                                      (sub_let & cnt) | (aza & cnt), "designation"))
   f$regozem <- .cz_and(.cz_not(subs), .cz_unconsolidated(x), .cz_tv(length(a) > 0))
   f
 }
