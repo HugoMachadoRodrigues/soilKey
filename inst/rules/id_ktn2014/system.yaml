@@ -1,0 +1,34 @@
+# Registry entry for this classification system (read by R/systems-registry.R).
+# v0.9.518 (Hugo, 2026-12-14, id_ktn2014 item 0): the Indonesian national
+# classification in the 2014 edition (Edisi-1); order 25, since order 24 is
+# taken by the Czech key of the same round (cz_tksp, 0.9.517).
+id: id_ktn2014
+order: 25
+aliases: [id_ktn, ktn2014, ktn, indonesia, indonesian]
+legacy: false
+default: false
+status: experimental
+namespace: idktn
+classifier: classify_id_ktn2014
+result_slot: id_ktn2014
+top_level: jenis
+levels: [jenis, macam]
+display:
+  en: "Indonesian National Soil Classification (KTN 2014, Edisi-1)"
+  pt: "Classificação nacional de solos da Indonésia (KTN 2014, Edisi-1)"
+  native: "Klasifikasi Tanah Nasional"
+  result: "KTN 2014"
+edition: "Petunjuk Teknis Klasifikasi Tanah Nasional, Edisi-1 (BBSDLP, Bogor, 2014)"
+citation: >
+  Subardja, D.S., Ritung, S., Anda, M., Sukarman, Suryani, E. and Subandiono,
+  R.E. (2014). Petunjuk Teknis Klasifikasi Tanah Nasional. Edisi-1. Balai
+  Besar Penelitian dan Pengembangan Sumberdaya Lahan Pertanian, Badan
+  Penelitian dan Pengembangan Pertanian, Bogor. ISBN 978-602-8977-85-2.
+citation_short: "Subardja et al. 2014, Petunjuk Teknis Klasifikasi Tanah Nasional, Edisi-1"
+version: "Subardja et al. (2014), Edisi-1: the key of Lampiran 2 (pp. 26-36); readings of 2026-12-09 and 2026-12-14 (readings.yaml)"
+implementation_status: "soilKey v0.9.518 -- the 20 Jenis Tanah and the 113 Macam Tanah of Lampiran 2 (116 names with the three Jenis that have none) of the 2014 edition, in the order of Lampiran 2, on the FAO-Unesco 1974 readers of soilKey with the national numbers; no residual Jenis (a soil no Jenis takes is not classified); the name stops at an undecided class"
+source: |
+  Subardja et al. (2014), Petunjuk Teknis Klasifikasi Tanah Nasional,
+  Edisi-1: categories (pp. 7-8, 11), diagnostic horizons and properties
+  (pp. 9-10), CEC of the clay (p. 13), Tables 1 and 2 (pp. 12-19),
+  Lampiran 1 and 2 (the keys, pp. 23-36), Lampiran 3 (symbols, pp. 37-39).

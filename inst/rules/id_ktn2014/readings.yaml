@@ -1,0 +1,179 @@
+# How soilKey reads the Indonesian national soil classification in its 2014
+# edition (Subardja et al. 2014, Petunjuk Teknis Klasifikasi Tanah Nasional,
+# Edisi-1, BBSDLP Bogor) where the text is silent, informal or
+# self-contradictory. Summarised in soilKey's own words. Items 0 to 32 are
+# those of the decision sheet (novos_sistemas/leituras/id_ktn2014/sheet.md),
+# all decided by Hugo on 2026-12-09 as recommended, except item 0, which Hugo
+# settled on 2026-12-14 for the 2014 edition. Items 33 to 41 are readings the
+# implementation needed beyond the sheet (soilKey's, to be confirmed). Pages
+# are the printed pages of the 2014 text (L1, L2, L3: Lampiran 1, 2, 3; T1,
+# T2: Tables 1 and 2).
+readings:
+  - item: 0
+    topic: "Edition"
+    page: "cover, pp. ii-iv"
+    reading: "The key follows the 2014 edition (Edisi-1). The sheet recommended waiting for the second edition of 2016; on 2026-12-14 Hugo decided to implement the 2014 edition now (option a). Where the 2016 edition differs, soilKey does not know it."
+  - item: 1
+    topic: "Base of the diagnostic definitions"
+    page: "pp. 9-10"
+    reading: "The short definitions of pp. 9-10 are read with soilKey's FAO-Unesco 1974 readers and the readings Hugo decided for that legend, with the national numbers: Litosol 20 cm, Organosol 50 cm, base saturation 35 %, Andosol bulk density 0.90, Humik 12 kg per m2, ortoksik 16 to 24."
+  - item: 2
+    topic: "Which presentation of the key governs"
+    page: "L1 pp. 23-25; L2 pp. 26-36"
+    reading: "Lampiran 2 governs; Lampiran 1 where Lampiran 2 is silent."
+  - item: 3
+    topic: "Order of the Jenis"
+    page: "L2 p. 26; T1 p. 12"
+    reading: "The order of Lampiran 2: Organosol, Litosol, Umbrisol, Renzina, Aluvial, Regosol, Grumusol, Arenosol, Andosol, Latosol, Molisol, Kambisol, Gleisol, Nitosol, Podsolik, Mediteran, Planosol, Podsol, Oksisol, Lateritik."
+  - item: 4
+    topic: "Base saturation between Podsolik and Mediteran"
+    page: "T1 p. 13; L1 p. 25; L2 pp. 32-33"
+    reading: "35 % (NH4OAc), below it Podsolik, 35 % or more Mediteran, in some part of the argillic B within 125 cm."
+  - item: 5
+    topic: "Molisol clay"
+    page: "T1 p. 12; L1 p. 24; L2 p. 30"
+    reading: "60 % clay or more in the B, as Lampiran 2 prints it (Latosol 40 %); the divergence from the other presentations is recorded here."
+  - item: 6
+    topic: "Lateritik and Nitosol against the order of the key"
+    page: "L2 pp. 31-36"
+    reading: "The Lateritik is keyed last, as printed: it takes only a soil no earlier Jenis took, which makes it rare. The measurement of how often it is reached is reported with the release."
+  - item: 7
+    topic: "Two B horizons in a profile"
+    page: "p. 9"
+    reading: "The upper diagnostic B starting within 125 cm decides, as in the FAO legends; an undecided B above leaves the Jenis of the lower one undecided."
+  - item: 8
+    topic: "Regosol against Arenosol"
+    page: "L2 pp. 27-28"
+    reading: "The Regosol excludes the albic material within 50 cm and the B-like features of the Arenosol of 1974 (colour, structure or clay of an altered layer) even when they fail the texture of a B: those soils go on to the Arenosol."
+  - item: 9
+    topic: "Aluvial: texture and recent alluvium"
+    page: "L1 p. 23; L2 p. 26; T1 p. 12"
+    reading: "Recent alluvium as the recent alluvial deposits of 1974 (stratification or irregular organic matter, and the origin). Texture by USDA class at 25-100 cm from the top of the mineral soil: sand or loamy sand throughout is the Regosol, anything finer the Aluvial, so the two are complements."
+  - item: 10
+    topic: "Soils no Jenis takes"
+    page: "L2 p. 36"
+    reading: "No residual Jenis is invented: the name is '[Not classified in the KTN 2014 (Edisi-1)]', and the cases are counted in the measurements."
+  - item: 11
+    topic: "Litosol depth"
+    page: "T1 p. 12; L1 p. 23; L2 p. 26"
+    reading: "Continuous hard rock within 20 cm (L2), not 25 cm."
+  - item: 12
+    topic: "Organosol"
+    page: "T1 p. 12; L2 p. 26"
+    reading: "The H horizon of 1974 50 cm or more thick from the surface or cumulative within 80 cm (60 cm when mainly sphagnum or moss, or with a bulk density below 0.1), thinner directly over rock or fragmental material."
+  - item: 13
+    topic: "Hydromorphic properties"
+    page: "pp. 9-10 (not defined)"
+    reading: "The hydromorphic properties of the FAO 1974 legend (soilKey's reader hydromorphic_properties_fao74)."
+  - item: 14
+    topic: "CEC of the clay; thickness of the B"
+    page: "pp. 9-10, 13"
+    reading: "CEC by NH4OAc (cec_cmol) x 100 / clay, no organic-carbon correction, for every criterion except Akrik, which reads the CEC by NH4Cl or the effective CEC (acric_cec_fao74). The B horizons are 25 cm or more thick (argillic, natric, cambic), the oxic B 30 cm; the oxic B is the one of 1974 without its NH4Cl retention item."
+  - item: 15
+    topic: "Argillic B"
+    page: "p. 9"
+    reading: "The argillic B of the FAO 1974 legend (clay increase and its other evidence), 25 cm thick."
+  - item: 16
+    topic: "Cemented spodic B"
+    page: "p. 10; T1 p. 13"
+    reading: "The spodic B of 1974 with no cementation asked; cementation is read only in the Podsol Plasik (a thin iron pan)."
+  - item: 17
+    topic: "Andosol thresholds and unreachable units"
+    page: "L2 pp. 28-29"
+    reading: "Bulk density below 0.90 (the number of the Keys to Soil Taxonomy) in place of 0.85; when undecided, the WRB andic properties stand in, flagged (grade C). The Eutrik and Distrik units split on base saturation and exhaust the cases, so the Okrik, Litik and Vitrik units printed after them are never reached; they are kept in the key, in their place."
+  - item: 18
+    topic: "Latosol: qualitative criteria"
+    page: "L2 p. 29; T1 p. 12"
+    reading: "In the B (the cambic B, else the layers designated B, else those below the A) within 125 cm: 40 % clay or more in every layer; granular, crumb or subangular blocky structure and a friable or very friable moist consistence over most of the thickness; homogeneous colour (moist hues on the same or adjacent Munsell pages, value and chroma within 1 unit); gradual or diffuse internal boundaries; base saturation below 50 % in some layer (Molisol: 50 % or more in every layer); deep: no lithic or paralithic contact within 150 cm. An ochric A is allowed. The volcanic origin of Table 1 is not tested. The same numbers for the Molisol, with 60 % clay (item 5)."
+  - item: 19
+    topic: "Nitosol"
+    page: "L2 p. 32"
+    reading: "No separate 'high clay' test (the gate of 1974 carries the clay); weatherable minerals below 10 % within 50 cm (weatherable_minerals_fao74); 'not ortoksik' read as no layer of the argillic B within 125 cm with a CEC of the clay of 16 to below 24 (NH4OAc)."
+  - item: 20
+    topic: "Humik: organic-carbon stock"
+    page: "L2 pp. 27, 30, 32, 33, 35"
+    reading: "The printed 12 kg per m3 read as 12 kg of organic carbon per m2 to 1 m or to a shallower hard layer: the sum of OC x bulk density x thickness x (1 - coarse fragments), litter excluded. A layer without bulk density or OC leaves the stock undecided unless the layers recorded already reach 12; no pedotransfer. Where the unit offers the umbric A as an alternative, it passes alone."
+  - item: 21
+    topic: "Grumusol"
+    page: "L2 pp. 27-28; T2 p. 14"
+    reading: "The Vertisols gate of 1974. An irrigated site without cracks recorded is undecided, not met. Pelik: moist chroma below 1.5 dominant in the matrix of the upper 30 cm."
+  - item: 22
+    topic: "Rodik and Kromik"
+    page: "L2 pp. 29-36"
+    reading: "The colour of the B the Jenis accepted, rubbed (the moist colour where no rubbed colour is recorded, flagged), in every layer within 125 cm, by the FAO 1974 readings of the Rhodic and Chromic units: rhodic, hue redder than 5YR, moist value below 4 and dry value no more than one unit higher (a dry value not recorded leaves Rodik undecided, and so the name stops at the Jenis, item 31); chromic, 7.5YR with chroma above 4, or redder than 7.5YR."
+  - item: 23
+    topic: "Andosol Melanik and Taptik"
+    page: "L2 pp. 28-29"
+    reading: "Black or dark: moist value and chroma 2 or less for the Melanik (a dark run starting within 30 cm, 30 cm cumulative within 40 cm, thickness-weighted OC 6 % or more; and OC 4 % or more in every layer at 25-100 cm, as printed), 3 or less for the buried layer of the Taptik (10 cm or more with OC above 3 %, starting at 25-100 cm)."
+  - item: 24
+    topic: "Depth of the Gleik units"
+    page: "L2 pp. 26-36"
+    reading: "As each unit prints it: Aluvial 25-100 cm; Regosol, Arenosol, Andosol, Latosol, Molisol and Kambisol 50-100 cm (a layer with hydromorphic properties overlapping the window); Podsolik, Mediteran, Podsol, Oksisol and Lateritik within 50 cm."
+  - item: 25
+    topic: "Footnotes of Podsolik Kandik and Ortoksik, Mediteran Ortoksik"
+    page: "pp. 33-34"
+    reading: "The NH4Cl numbers of the footnotes are recorded, not tested: the units read the CEC of the clay by NH4OAc (item 14)."
+  - item: 26
+    topic: "Oksisol Eutrik"
+    page: "L2 p. 36"
+    reading: "Base saturation 35 % or more in every layer within 125 cm."
+  - item: 27
+    topic: "Kambisol Kalsik"
+    page: "L2 p. 30; T2 p. 16"
+    reading: "'Or': a calcic or gypsic horizon or soft powdery lime within 125, 90 or 75 cm by texture, or calcareous at least between 20 and 50 cm."
+  - item: 28
+    topic: "Organosol Fibrik, Hemik, Saprik"
+    page: "T2 p. 14; L2 p. 26"
+    reading: "Unrubbed fibre (fiber_content_unrubbed_pct) above 75 % fibric, 15 to 75 % hemic, below 15 % sapric; with only the rubbed fibre recorded, the bands of the Keys to Soil Taxonomy (40 % or more fibric, below 17 % sapric), flagged and grade C. Dominant: more than half of the organic material within 80 cm. No fibre recorded: undecided."
+  - item: 29
+    topic: "Misprints and differences of order among the Macam"
+    page: "L2 pp. 27-36; L3 pp. 37-39; p. 44"
+    reading: "Aluvial Tionik coded At (L3) where L2 prints Af; Andosol Distrik coded Td where L2 prints To; Lateritik Litik keyed before Lateritik Gleik as in L2; Gipsik read as gypsum; the Podsol Haplik of the photographs is the Podsol Ortik."
+  - item: 30
+    topic: "Arenosol Luvik"
+    page: "L2 p. 28; T2 p. 16"
+    reading: "Lamellae: lamellae_cumulative_cm above 0, or a designation with lamellae (E&Bt, lam, a Bt under 5 cm) with more clay measured than the layer above, within 125 cm."
+  - item: 31
+    topic: "Level where the key stops"
+    page: "pp. 7-8"
+    reading: "Jenis and Macam, with 'stop at undecided': an undecided Macam keyed before the one that passed leaves the name at the Jenis; an undecided Jenis keyed before the one that passed leaves the name undecided between them."
+  - item: 32
+    topic: "Old labels as a test"
+    page: "labels.md"
+    reading: "The labels of the Indonesian ISIS profiles (names of 1981 or older) are used as a test of the Jenis with a table of old names, and of the Macam only where the name exists in 2014; scored separately ('name the same in 2014' and 'old name converted')."
+  - item: 33
+    topic: "Umbrisol"
+    page: "L2 p. 26"
+    reading: "soilKey's reading: the Ranker of 1974: an umbric A no more than 25 cm thick, and no other diagnostic horizon."
+  - item: 34
+    topic: "Renzina"
+    page: "L2 p. 26"
+    reading: "soilKey's reading: the Rendzinas gate of 1974 (a mollic A directly over calcareous material with more than 40 % CaCO3)."
+  - item: 35
+    topic: "Lithic or paralithic contact (Litik units, deep Latosol)"
+    page: "L2 pp. 29-36"
+    reading: "soilKey's reading: continuous hard rock (an R layer) or a layer designated Cr, starting within the depth. A contact is a field observation: not recorded, absent."
+  - item: 36
+    topic: "Gleisol Hidrik"
+    page: "L2 p. 31"
+    reading: "soilKey's reading: the n value (n_value) above 0.7 in some layer within 50 cm; its alternative (a field bulk density near 0.6 with more than 100 % water) has no column and is not read. A measurement: not recorded, undecided, which stops a Gleisol at the Jenis unless n_value is recorded (item 31)."
+  - item: 37
+    topic: "Gleisol Fluvik"
+    page: "L2 p. 31"
+    reading: "soilKey's reading: the organic-matter and stratification readings of the recent alluvial deposits of 1974, without their origin."
+  - item: 38
+    topic: "The B of a Macam"
+    page: "L2 pp. 28-36"
+    reading: "soilKey's reading: the diagnostic B the Jenis accepted (argillic, cambic, oxic or spodic); for the Jenis with no diagnostic B of their own (Arenosol, Latosol, Molisol, Lateritik), the cambic B where there is one, else the layers designated B, else the mineral layers below the A, flagged. 'In the B' with no depth printed is read within 125 cm."
+  - item: 39
+    topic: "Albic E bordering the argillic B"
+    page: "L2 pp. 32-33"
+    reading: "soilKey's reading for the exclusion of the Podsolik and the Mediteran: an albic E of 1974 lying directly on the argillic B, or on a fragipan (a designation with x)."
+  - item: 40
+    topic: "Lateritik"
+    page: "L2 p. 36"
+    reading: "soilKey's reading: plinthite and iron concretions together (plinthite_pct + ferric_nodules_pct) 30 % or more by volume in some layer below the A (not C, not rock) starting within 125 cm. Neither recorded: none; a v or c suffix with no amount: undecided."
+  - item: 41
+    topic: "Latosol and Molisol exclusions"
+    page: "L2 pp. 29-30"
+    reading: "soilKey's reading: no diagnostic horizon other than an umbric or ochric A (Molisol: a mollic A) and a cambic B, no plinthite within 125 cm and no vertic properties."
