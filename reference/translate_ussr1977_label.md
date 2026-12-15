@@ -68,12 +68,14 @@ chapter 6 of the Field Guide of 2008 (pp. 139-161), which gives for each
 type of 2004 the units of 1977 it stands for; it is read the other way
 round: the rows that name the subtype, or the type when the subtype is
 not named (`correspondence_level`), with the extent the table gives
-(full, mostly, partly, approximately). The table covers the soils of
-Russia only: a type of 1977 of Central Asia, the Caucasus or the
-subtropics (sierozems, takyrs, zheltozems, krasnozems, the irrigated
-soils) is read with no type of 2008. No WRB name is given: there is no
-published correlation of 1977 or 2008 with WRB in hand (Hugo,
-2026-12-14).
+(full, mostly, partly, approximately). A subtype the table writes short
+inside its type (without some words of the type) is found, and a label
+with a use word also takes the rows that name its unit in that use form
+(since v0.9.520). The table covers the soils of Russia only: a type of
+1977 of Central Asia, the Caucasus or the subtropics (sierozems, takyrs,
+zheltozems, krasnozems, the irrigated soils) is read with no type of
+2008. No WRB name is given: there is no published correlation of 1977 or
+2008 with WRB in hand (Hugo, 2026-12-14).
 
 Since v0.9.514 (decisions of 2026-12-14).
 
@@ -110,12 +112,12 @@ x[, c("status", "level", "kidpr2008_extent", "correspondence_level")]
 #> 1   read subtype
 #> 2   read subtype
 #> 3   read subtype
-#>                                                                       kidpr2008_extent
-#> 1                                                           [CI01] full; [CI11] partly
-#> 2 [CA04] full; [CB10] full; [CD07] partly; [CO03] partly; [CO07] partly; [CO09] partly
-#> 3                                                                                 <NA>
-#>   correspondence_level
-#> 1              subtype
-#> 2              subtype
-#> 3                 <NA>
+#>                                                                                                                kidpr2008_extent
+#> 1                                                                                                    [CI01] full; [CI11] partly
+#> 2 [CA04] full; [CB10] full; [CD07] partly; [CO03] partly; [CO07] partly; [CO09] partly; [CA17] full; [CB15] full; [CD10] partly
+#> 3                                                                                                                          <NA>
+#>       correspondence_level
+#> 1                  subtype
+#> 2 subtype and its use form
+#> 3                     <NA>
 ```
