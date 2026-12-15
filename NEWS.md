@@ -1,3 +1,60 @@
+# soilKey 0.9.517
+
+* New system `cz_tksp` (aliases `tksp`, `tksp2011`, `czech`, `czechia`, `cz`;
+  order 24 in the registry, experimental): `classify_cz_tksp()` keys a pedon
+  to the 15 reference classes and 26 soil types of the Czech Taxonomic Soil
+  Classification System (Němeček et al. 2011). Subtypes, varieties and
+  phases are not keyed (cz_tksp item 2).
+* Built from the 2020 ČZU teaching texts (Zádorová and Penížek, Základy
+  půdní klasifikace I and II; Penížek and Zádorová 2021, Klasifikace půd:
+  cvičebnice I) and the 2001 web list, since the 2011 book was not in hand
+  (item 1 (b), Hugo's decision of 2026-12-09, confirmed 2026-12-14). Every
+  result is graded C at most and carries a warning saying so; Andozem and
+  Slanec follow the 2001 definitions (item 3). The key is to be revised when
+  the book arrives.
+* The texts give no key: the types are tested in an explicit precedence,
+  from Organozem to Regozem (item 4 (b)), and there is no residual class
+  (item 6). Depths are counted from the mineral surface, organic layers above
+  it negative (item 8), and a horizon counts when it reaches below 25 cm
+  (item 7 (c)). Readings of the decision sheet (items 1-26) and of the
+  implementation (R1-R9) are in `inst/rules/cz_tksp/readings.yaml`.
+* Horizons are read from data first and from the designation where the data
+  are missing (item 18 (c)): Bv, Bt, Bm, G, Bhs, Bs, Bvs, Ep and the Ac have
+  data tests. The TKSP horizon notation (`R/designation-cz.R`,
+  `inst/rules/cz_tksp/notation.yaml`) is read when `site$designation_system`
+  declares it (`tksp`, `tksp2011`, `cz`, `czech`) or a designation carries a
+  sign only it writes (Ev, El, Ep, Bvs, Bth, Btd, Aza, Gro and others); a
+  profile with signs of another notation as well is mixed; never from the
+  country (item 26).
+* `make_cz_tksp_example()` gives one example per type (26); each keys to its
+  type. The 10 profiles of the CV I exercise book, with their answer key, are
+  in the tests: 9 of 10 agree with the designations of the key and 9 of 10
+  from the data alone; profile 4 (Luvizem in the key) keys to Hnědozem,
+  since its clay ratio of 1.53 is below the 1.8 that ZP I gives for the
+  Luvizem.
+* The Shiny app lists the Czech examples; `designation_system` accepts
+  `tksp`, `tksp2011`, `cz` and `czech`.
+* Audit fixes (2026-12-14): a depth not recorded no longer stops the key
+  (the criteria that need it are undecided); a dark A on hard rock or rock
+  debris keys to the Leptosoly (melanic Rendzina and Ranker), not to the
+  Černosoly; a Gr is read from its letter or from a reductimorphic colour
+  alone; an organic layer with no clay recorded is read by its master (O, T,
+  L, F, H) or the 12 % line, and the zero of depths is the first row that is
+  not organic; an E above 25 cm is not a class criterion; Šedozem needs a
+  dark A over the Bth; humus rising with depth counts only after a fall; a
+  TKSP-only letter in mixed notation leaves the horizon undecided; Bj is a
+  TKSP code. The TKSP declarations (`tksp`, `tksp2011`, `cz`, `czech`) are
+  one list, read by the shared notation reader as a notation of its own, so
+  the WRB Technosol test reads them as it did in 0.9.516; an unknown value
+  lets the designations decide.
+* Decisions by Hugo (2026-12-14): "nad 30 cm", "nad 50 cm" and "over 3 %"
+  are strictly greater (Ac and As over 30 cm, peat over 50 cm, a clay
+  increase of over 3 points in light soils); the Vertisoly need cracks and
+  slickensides together inside the dark As (Smonice), so a Černozem with
+  weaker vertic features stays a Černozem; only a marbled Bm starting
+  within 50 cm excludes the Glejsoly; a colluvial Aza over 50 cm is a
+  Koluvizem, and a counted Az blocks the Regozem.
+
 # soilKey 0.9.516
 
 * Credit: the README and the documentation of `canonical_reference()`,

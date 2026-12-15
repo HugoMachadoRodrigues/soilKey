@@ -1,0 +1,40 @@
+# Registry entry for this classification system (read by R/systems-registry.R).
+# v0.9.517 (Hugo, 2026-12-14, cz_tksp item 1 (b)): order 24, the next free
+# order after Ireland (23); the Indonesian key of the same round (0.9.518) is
+# in flight on its own branch and may claim the same order: to be set when
+# the two are merged.
+id: cz_tksp
+order: 24
+aliases: [tksp, tksp2011, czech, czechia, cz]
+legacy: false
+default: false
+status: experimental
+namespace: tksp
+classifier: classify_cz_tksp
+result_slot: cz_tksp
+top_level: classes
+levels: [classes, types]
+display:
+  en: "Czech Taxonomic Soil Classification System (TKSP 2011)"
+  pt: "Sistema taxonômico de classificação de solos da República Tcheca (TKSP 2011)"
+  native: "Taxonomický klasifikační systém půd České republiky (TKSP)"
+  result: "TKSP 2011"
+edition: "Taxonomický klasifikační systém půd České republiky, 2nd ed. (Němeček et al. 2011), built from the ČZU teaching texts of 2020-2021 and the web list of 2001"
+citation: >
+  Němeček J., Muhlhanselová M., Macků J., Vokoun J., Vavříček D., Novák P.
+  (2011). Taxonomický klasifikační systém půd České republiky. 2nd ed. ČZU,
+  Praha. Read through Zádorová T., Penížek V. (2020). Základy půdní
+  klasifikace I and II. ČZU, Praha; Penížek V., Zádorová T. (2021).
+  Klasifikace půd: cvičebnice I. ČZU, Praha; and the web version of the 1st
+  edition (2001), klasifikace.pedologie.czu.cz.
+citation_short: "Němeček et al. 2011 (TKSP), read through Zádorová and Penížek 2020"
+version: "TKSP 2011 as summarised by the CZU teaching texts (ZP I, ZP II 2020; CV I 2021) and the 2001 web list; readings of 2026-12-09 (readings.yaml)"
+implementation_status: "soilKey v0.9.517 -- the 15 reference classes and the 26 soil types, built from the 2020 CZU texts and the 2001 web list (the 2011 book was not in hand): evidence grade C at most, to be revised when the book arrives (item 1 (b)); subtypes, varieties and phases are not keyed (item 2)"
+source: |
+  Zadorova and Penizek (2020), Zaklady pudni klasifikace I: levels and the
+  25 cm rule (pp. 20-21), Table 1 and the diagnostic horizons (pp. 21-34),
+  diagnostic features (p. 35), classes and types (pp. 37-54). Zaklady pudni
+  klasifikace II (2020): remarks against WRB (pp. 18-53). Penizek and
+  Zadorova (2021), Klasifikace pud: cvicebnice I: 10 profiles with their key
+  (pp. 2-23). The class pages of klasifikace.pedologie.czu.cz (1st edition,
+  2001) for Andosoly, Natrisoly and some class limits.

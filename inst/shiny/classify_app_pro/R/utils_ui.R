@@ -318,7 +318,18 @@ pro_fixture_catalog <- function() {
                  "Rendzina" = "rendzina", "Lithosol" = "lithosol", "Alluvial" = "alluvial",
                  "Groundwater Gley" = "groundwater_gley", "Surface-water Gley" = "surface_water_gley",
                  "Podzol" = "podzol", "Brown Podzolic" = "brown_podzolic", "Luvisol" = "luvisol",
-                 "Brown Earth" = "brown_earth")
+                 "Brown Earth" = "brown_earth"),
+  # v0.9.517 (Hugo, 2026-12-14, cz_tksp item 1): the Czech examples (TKSP
+  # 2011), one per soil type, labelled by the type
+  cz_tksp = c("Organozem" = "organozem", "Antropozem" = "antropozem", "Kultizem" = "kultizem",
+              "Solon\u010dak" = "soloncak", "Slanec" = "slanec", "Glej" = "glej",
+              "Stagnoglej" = "stagnoglej", "Pseudoglej" = "pseudoglej", "Smonice" = "smonice",
+              "Podzol" = "podzol", "Kryptopodzol" = "kryptopodzol", "\u010cernice" = "cernice",
+              "\u010cernozem" = "cernozem", "\u0160edozem" = "sedozem", "Luvizem" = "luvizem",
+              "Hn\u011bdozem" = "hnedozem", "Andozem" = "andozem", "Fluvizem" = "fluvizem",
+              "Koluvizem" = "koluvizem", "Litozem" = "litozem", "Rendzina" = "rendzina",
+              "Pararendzina" = "pararendzina", "Ranker" = "ranker", "Pelozem" = "pelozem",
+              "Kambizem" = "kambizem", "Regozem" = "regozem")
 )
 
 # Resolve a make_*_canonical() name, or a national example written
