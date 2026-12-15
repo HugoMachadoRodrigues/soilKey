@@ -566,6 +566,10 @@
   crw <- !is.na(x$crack_w) & x$crack_w >= 1
   cr <- crw & ((!is.na(x$crack_d) & x$crack_d >= 50) | (!is.na(x$bot) & x$bot >= 50))
   vl <- .cz_letter(x, .cz_code(x, "A", "^s"), .cz_code(x, c("A", "B", "C"), "ss")) %in% TRUE
+  # v0.9.518 (Hugo, 2026-12-14, cz_tksp item 18 (c)): the letter reads the
+  # vertic features only where neither slickensides nor cracks are recorded;
+  # data recorded as none prevail over an As or ss
+  vl <- vl & is.na(x$slick) & is.na(x$crack_w)
   vert_prof <- (any(sl & cnt) && any(cr)) || any(vl & cnt)
   asr <- as_run$rows
   in_as <- length(asr) > 0 && ((any(sl[asr]) && any(crw[asr])) || any(vl[asr]))
@@ -677,7 +681,9 @@
   }
   f$sedozem <- .cz_and(luvic, .cz_tv(!is.na(bt_first) && any(bth & bt)), dark_a)
   el <- !is.na(bt_first) && any(alb[idx < bt_first] %in% TRUE)
-  f$luvizem <- .cz_and(luvic, .cz_tv(if (is.na(ratio)) NA else ratio >= 1.8, "clay_pct"),
+  # v0.9.518 (Hugo, 2026-12-14, cz_tksp R10): the 1.8 compared with a
+  # tolerance, so 25.2 / 14 is not lost to floating point
+  f$luvizem <- .cz_and(luvic, .cz_tv(if (is.na(ratio)) NA else ratio >= 1.8 - 1e-9, "clay_pct"),
                        .cz_tv(el || tongues))
   f$hnedozem <- .cz_and(luvic, .cz_tv(!tongues))
   f$ratio <- ratio

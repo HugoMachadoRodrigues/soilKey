@@ -1,0 +1,847 @@
+# The Macam Tanah of the Indonesian national soil classification, 2014
+# edition (Subardja et al. 2014, Petunjuk Teknis Klasifikasi Tanah Nasional,
+# Edisi-1), Lampiran 2 (pp. 26-36), keyed in the printed order under each
+# Jenis (item 2); the last Macam of each Jenis is the key's "other ..."
+# residual (default: true). Codes are the symbols of Lampiran 3 (At and Td
+# where Lampiran 2 misprints Af and To; item 29). Litosol, Umbrisol and
+# Renzina have no Macam. Each class of a list asks its own criteria; an
+# undecided class stops the name at the Jenis (item 31, applied by
+# classify_id_ktn2014()). The criteria are summarised in soilKey's words;
+# no text of the book is shipped.
+#
+# "B" of a Macam is the diagnostic B the Jenis accepted (argillic_b,
+# cambic_b, oxic_b, spodic_b), or, for the Jenis without one (Arenosol,
+# Latosol, Molisol, Lateritik), any_b: the cambic B where there is one,
+# else the layers designated B, else the mineral layers below the A (read
+# within 125 cm).
+
+macam:
+  "H":
+    - code: "Hf"
+      name: "Organosol Fibrik"
+      page: 26
+      tests:
+        all_of:
+          - organic_material_idktn: {kind: fibric}
+      notes: "Dominated by fibric material (unrubbed fibre above 75 %), 50 cm thick or layered to 80 cm (item 28)."
+    - code: "Hh"
+      name: "Organosol Hemik"
+      page: 26
+      tests:
+        all_of:
+          - organic_material_idktn: {kind: hemic}
+      notes: "Dominated by hemic material (unrubbed fibre 15 to 75 %), 50 cm thick or layered to 80 cm (item 28)."
+    - code: "Hs"
+      name: "Organosol Saprik"
+      page: 26
+      tests:
+        default: true
+      notes: "Other Organosols."
+
+  "A":
+    - code: "Ag"
+      name: "Aluvial Gleik"
+      page: 26
+      tests:
+        all_of:
+          - hydromorphic_idktn: {top: 25, bottom: 100}
+      notes: "Hydromorphic properties at 25-100 cm (item 24)."
+    - code: "At"
+      name: "Aluvial Tionik"
+      page: 27
+      tests:
+        all_of:
+          - fao74_idktn: {test: sulfidic_materials, max_top_cm: 124.999999}
+      notes: "Sulfidic material at less than 125 cm (symbol At, item 29)."
+    - code: "Ah"
+      name: "Aluvial Humik"
+      page: 27
+      tests:
+        all_of:
+          - fao74_idktn: {test: bs_window, lt: 50, top: 25, bottom: 100, mode: some}
+          - oc_stock_idktn: {min: 12}
+      notes: "Base saturation below 50 % in some part of 25-100 cm and 12 kg OC per m2 or more to 1 m (item 20)."
+    - code: "Ak"
+      name: "Aluvial Kalkarik"
+      page: 27
+      tests:
+        all_of:
+          - fao74_idktn: {test: calcareous, window_cm: [20, 50]}
+      notes: "Calcareous at least between 20 and 50 cm."
+    - code: "Ad"
+      name: "Aluvial Distrik"
+      page: 27
+      tests:
+        all_of:
+          - fao74_idktn: {test: bs_window, lt: 50, top: 20, bottom: 50, mode: some}
+      notes: "Base saturation below 50 % in some part of 20-50 cm."
+    - code: "Ae"
+      name: "Aluvial Eutrik"
+      page: 27
+      tests:
+        default: true
+      notes: "Other Aluvial soils."
+
+  "R":
+    - code: "Rg"
+      name: "Regosol Gleik"
+      page: 27
+      tests:
+        all_of:
+          - hydromorphic_idktn: {top: 50, bottom: 100}
+      notes: "Hydromorphic properties at 50-100 cm."
+    - code: "Rh"
+      name: "Regosol Humik"
+      page: 27
+      tests:
+        all_of:
+          - fao74_idktn: {test: bs_window, lt: 50, top: 25, bottom: 100, mode: some}
+          - oc_stock_idktn: {min: 12}
+      notes: "Base saturation below 50 % in some part of 25-100 cm and 12 kg OC per m2 or more to 1 m (item 20)."
+    - code: "Rk"
+      name: "Regosol Kalkarik"
+      page: 27
+      tests:
+        all_of:
+          - fao74_idktn: {test: calcareous, window_cm: [20, 50]}
+      notes: "Calcareous at least between 20 and 50 cm."
+    - code: "Rd"
+      name: "Regosol Distrik"
+      page: 27
+      tests:
+        all_of:
+          - fao74_idktn: {test: bs_window, lt: 50, top: 20, bottom: 50, mode: some}
+      notes: "Base saturation below 50 % in some part of 20-50 cm."
+    - code: "Re"
+      name: "Regosol Eutrik"
+      page: 27
+      tests:
+        default: true
+      notes: "Other Regosols."
+
+  "V":
+    - code: "Vp"
+      name: "Grumusol Pelik"
+      page: 28
+      tests:
+        all_of:
+          - fao74_idktn: {test: chroma_window, lt: 1.5, top: 0, bottom: 30}
+      notes: "Moist chroma below 1.5 dominant in the matrix of the upper 30 cm (item 21)."
+    - code: "Vc"
+      name: "Grumusol Kromik"
+      page: 28
+      tests:
+        default: true
+      notes: "Other Grumusols."
+
+  "Q":
+    - code: "Qg"
+      name: "Arenosol Gleik"
+      page: 28
+      tests:
+        all_of:
+          - hydromorphic_idktn: {top: 50, bottom: 100}
+      notes: "Hydromorphic properties at 50-100 cm."
+    - code: "Qa"
+      name: "Arenosol Albik"
+      page: 28
+      tests:
+        all_of:
+          - fao74_idktn: {test: albic_material, window_cm: [0, 50]}
+      notes: "Albic material (to 50 cm at least)."
+    - code: "Ql"
+      name: "Arenosol Luvik"
+      page: 28
+      tests:
+        all_of:
+          - lamellae_idktn: {}
+      notes: "Clay accumulation in thin layers (lamellae under 5 cm; item 30)."
+    - code: "Qx"
+      name: "Arenosol Oksik"
+      page: 28
+      tests:
+        all_of:
+          - b_cec_clay_idktn: {kind: any_b, lt: 24, to_cm: 125}
+      notes: "CEC of the clay below 24 (NH4OAc) in some part of the B within 125 cm."
+    - code: "Qc"
+      name: "Arenosol Kambik"
+      page: 28
+      tests:
+        default: true
+      notes: "Other Arenosols."
+
+  "T":
+    - code: "Tg"
+      name: "Andosol Gleik"
+      page: 28
+      tests:
+        all_of:
+          - hydromorphic_idktn: {top: 50, bottom: 100}
+      notes: "Hydromorphic properties at 50-100 cm."
+    - code: "Tm"
+      name: "Andosol Molik"
+      page: 28
+      tests:
+        all_of:
+          - dark_a_idktn: {kind: mollic}
+      notes: "A mollic A."
+    - code: "Tu"
+      name: "Andosol Umbrik"
+      page: 28
+      tests:
+        all_of:
+          - dark_a_idktn: {kind: umbric}
+      notes: "An umbric A."
+    - code: "Tn"
+      name: "Andosol Melanik"
+      page: 28
+      tests:
+        all_of:
+          - melanic_idktn: {}
+      notes: "A black or dark layer (moist value and chroma 2 or less, item 23) starting within 30 cm, 30 cm cumulative within 40 cm, weighted OC 6 % or more; OC 4 % or more in every layer at 25-100 cm (as printed)."
+    - code: "Tq"
+      name: "Andosol Taptik"
+      page: 29
+      tests:
+        all_of:
+          - thaptic_idktn: {}
+      notes: "A buried dark layer (moist value and chroma 3 or less, item 23) 10 cm or more thick with OC above 3 % at 25-100 cm."
+    - code: "Te"
+      name: "Andosol Eutrik"
+      page: 29
+      tests:
+        all_of:
+          - none_of:
+              - fao74_idktn: {test: bs_window, lt: 50, top: 25, bottom: 100, mode: some}
+      notes: "Base saturation 50 % or more at 25-100 cm."
+    - code: "Td"
+      name: "Andosol Distrik"
+      page: 29
+      tests:
+        all_of:
+          - fao74_idktn: {test: bs_window, lt: 50, top: 25, bottom: 100, mode: some}
+      notes: "Base saturation below 50 % at 25-100 cm (symbol Td, item 29). With the Eutrik it exhausts the cases: the three Macam below are not reached in the printed order (item 17)."
+    - code: "To"
+      name: "Andosol Okrik"
+      page: 29
+      tests:
+        all_of:
+          - fao74_idktn: {test: smeary_or_fine, depth: 100}
+      notes: "Smeary consistence or a weighted texture of silt loam or finer within 100 cm (unreachable, item 17)."
+    - code: "Tl"
+      name: "Andosol Litik"
+      page: 29
+      tests:
+        all_of:
+          - contact_idktn: {max_top_cm: 50}
+      notes: "A lithic or paralithic contact within 50 cm (unreachable, item 17)."
+    - code: "Tv"
+      name: "Andosol Vitrik"
+      page: 29
+      tests:
+        default: true
+      notes: "Other Andosols (unreachable, item 17)."
+
+  "L":
+    - code: "Lg"
+      name: "Latosol Gleik"
+      page: 29
+      tests:
+        all_of:
+          - hydromorphic_idktn: {top: 50, bottom: 100}
+      notes: "Hydromorphic properties at 50-100 cm."
+    - code: "Lu"
+      name: "Latosol Umbrik"
+      page: 29
+      tests:
+        all_of:
+          - dark_a_idktn: {kind: umbric}
+      notes: "An umbric A."
+    - code: "Lx"
+      name: "Latosol Oksik"
+      page: 29
+      tests:
+        all_of:
+          - b_cec_clay_idktn: {kind: any_b, lt: 24, to_cm: 125}
+      notes: "CEC of the clay below 24 (NH4OAc) in some part of the B within 125 cm."
+    - code: "Lr"
+      name: "Latosol Rodik"
+      page: 29
+      tests:
+        all_of:
+          - b_colour_idktn: {kind: any_b, colour: rhodic}
+      notes: "B red to dark red (rubbed: hue redder than 5YR, moist value below 4, dry value at most 1 above the moist value; item 22)."
+    - code: "Lc"
+      name: "Latosol Kromik"
+      page: 29
+      tests:
+        all_of:
+          - b_colour_idktn: {kind: any_b, colour: chromic}
+      notes: "B dark brown to red (rubbed: hue 7.5YR with chroma above 4, or redder than 7.5YR)."
+    - code: "Li"
+      name: "Latosol Haplik"
+      page: 29
+      tests:
+        default: true
+      notes: "Other Latosols."
+
+  "D":
+    - code: "Dg"
+      name: "Molisol Gleik"
+      page: 30
+      tests:
+        all_of:
+          - hydromorphic_idktn: {top: 50, bottom: 100}
+      notes: "Hydromorphic properties at 50-100 cm."
+    - code: "Dx"
+      name: "Molisol Oksik"
+      page: 30
+      tests:
+        all_of:
+          - b_cec_clay_idktn: {kind: any_b, lt: 24, to_cm: 125}
+      notes: "CEC of the clay below 24 (NH4OAc) in some part of the B within 125 cm."
+    - code: "Dr"
+      name: "Molisol Rodik"
+      page: 30
+      tests:
+        all_of:
+          - b_colour_idktn: {kind: any_b, colour: rhodic}
+      notes: "B red to dark red (rhodic colour, item 22)."
+    - code: "Dc"
+      name: "Molisol Kromik"
+      page: 30
+      tests:
+        all_of:
+          - b_colour_idktn: {kind: any_b, colour: chromic}
+      notes: "B dark brown to red (chromic colour)."
+    - code: "Di"
+      name: "Molisol Haplik"
+      page: 30
+      tests:
+        default: true
+      notes: "Other Molisols."
+
+  "B":
+    - code: "Bg"
+      name: "Kambisol Gleik"
+      page: 30
+      tests:
+        all_of:
+          - hydromorphic_idktn: {top: 50, bottom: 100}
+      notes: "Hydromorphic properties at 50-100 cm."
+    - code: "Bv"
+      name: "Kambisol Vertik"
+      page: 30
+      tests:
+        all_of:
+          - vertic_idktn: {}
+      notes: "Vertic properties: cracks wider than 1 cm to a depth of 50 cm (p. 10; item 42)."
+    - code: "Bk"
+      name: "Kambisol Kalsik"
+      page: 30
+      tests:
+        any_of:
+          - fao74_idktn: {test: lime_by_texture, kinds: [calcic, gypsic, soft_powdery_lime]}
+          - fao74_idktn: {test: calcareous, window_cm: [20, 50]}
+      notes: "A calcic or gypsic horizon or soft powdery lime within 125, 90 or 75 cm by texture, or calcareous at least between 20 and 50 cm (item 27: or)."
+    - code: "Bh"
+      name: "Kambisol Humik"
+      page: 30
+      tests:
+        any_of:
+          - dark_a_idktn: {kind: umbric}
+          - oc_stock_idktn: {min: 12}
+      notes: "An umbric A, or 12 kg OC per m2 or more to 1 m (item 20)."
+    - code: "Bm"
+      name: "Kambisol Molik"
+      page: 30
+      tests:
+        all_of:
+          - dark_a_idktn: {kind: mollic}
+      notes: "A mollic A."
+    - code: "Bx"
+      name: "Kambisol Oksik"
+      page: 30
+      tests:
+        all_of:
+          - b_cec_clay_idktn: {kind: cambic_b, lt: 24, to_cm: 125}
+      notes: "CEC of the clay below 24 (NH4OAc) in some part of the B within 125 cm."
+    - code: "Br"
+      name: "Kambisol Rodik"
+      page: 31
+      tests:
+        all_of:
+          - b_colour_idktn: {kind: cambic_b, colour: rhodic}
+      notes: "B red to dark red (rhodic colour, item 22)."
+    - code: "Bc"
+      name: "Kambisol Kromik"
+      page: 31
+      tests:
+        all_of:
+          - b_colour_idktn: {kind: cambic_b, colour: chromic}
+      notes: "B dark brown to red (chromic colour)."
+    - code: "Bl"
+      name: "Kambisol Litik"
+      page: 31
+      tests:
+        all_of:
+          - contact_idktn: {max_top_cm: 50}
+      notes: "A lithic or paralithic contact within 50 cm."
+    - code: "Bd"
+      name: "Kambisol Distrik"
+      page: 31
+      tests:
+        all_of:
+          - b_bs_idktn: {kind: cambic_b, lt: 50, to_cm: 125}
+      notes: "Base saturation below 50 % in some part of the B (no depth printed: within 125 cm)."
+    - code: "Be"
+      name: "Kambisol Eutrik"
+      page: 31
+      tests:
+        default: true
+      notes: "Other Kambisols."
+
+  "G":
+    - code: "Gw"
+      name: "Gleisol Hidrik"
+      page: 31
+      tests:
+        all_of:
+          - hydric_idktn: {}
+      notes: "Unripe soil: n value above 0.7 (or bulk density about 0.6 with more than 100 % water)."
+    - code: "Gt"
+      name: "Gleisol Tionik"
+      page: 31
+      tests:
+        all_of:
+          - fao74_idktn: {test: thionic, lt_cm: 125}
+      notes: "A sulfuric horizon or sulfidic material, or both, at less than 125 cm."
+    - code: "Gf"
+      name: "Gleisol Fluvik"
+      page: 31
+      tests:
+        all_of:
+          - fluvic_idktn: {}
+      notes: "Stratified by different deposition, or an irregular organic matter content in the profile."
+    - code: "Gp"
+      name: "Gleisol Plintik"
+      page: 31
+      tests:
+        all_of:
+          - plinthite_idktn: {max_top_cm: 125}
+      notes: "Plinthite: iron concretions and gravel above 5 % by volume (p. 10) in a layer starting within 125 cm (item 46)."
+    - code: "Gm"
+      name: "Gleisol Molik"
+      page: 31
+      tests:
+        all_of:
+          - mollic_bs_idktn: {gt: 50}
+      notes: "A mollic A with a base saturation above 50 %."
+    - code: "Gh"
+      name: "Gleisol Humik"
+      page: 31
+      tests:
+        any_of:
+          - dark_a_idktn: {kind: umbric}
+          - fao74_idktn: {test: histic_h, base: dystric}
+      notes: "An umbric A or a dystric histic H."
+    - code: "Gk"
+      name: "Gleisol Kalkarik"
+      page: 31
+      tests:
+        any_of:
+          - fao74_idktn: {test: calcic, max_top_cm: 125}
+          - fao74_idktn: {test: gypsic, max_top_cm: 125}
+          - fao74_idktn: {test: calcareous, window_cm: [20, 50]}
+      notes: "A calcic or gypsic horizon within 125 cm, or calcareous at least between 20 and 50 cm."
+    - code: "Gv"
+      name: "Gleisol Vertik"
+      page: 31
+      tests:
+        all_of:
+          - vertic_idktn: {}
+      notes: "Vertic properties: cracks wider than 1 cm to a depth of 50 cm (p. 10; item 42)."
+    - code: "Gd"
+      name: "Gleisol Distrik"
+      page: 32
+      tests:
+        all_of:
+          - fao74_idktn: {test: bs_window, lt: 50, top: 20, bottom: 50, mode: some}
+      notes: "Base saturation below 50 % in some part of 20-50 cm."
+    - code: "Ge"
+      name: "Gleisol Eutrik"
+      page: 32
+      tests:
+        default: true
+      notes: "Other Gleisols."
+
+  "N":
+    - code: "Nh"
+      name: "Nitosol Humik"
+      page: 32
+      tests:
+        all_of:
+          - b_bs_idktn: {kind: argillic_b, lt: 50, to_cm: 125}
+          - any_of:
+              - dark_a_idktn: {kind: umbric}
+              - oc_stock_idktn: {min: 12}
+      notes: "Base saturation below 50 % in some part of the B within 125 cm, and an umbric A or 12 kg OC per m2 or more to 1 m."
+    - code: "Nm"
+      name: "Nitosol Molik"
+      page: 32
+      tests:
+        all_of:
+          - dark_a_idktn: {kind: mollic}
+      notes: "A mollic A."
+    - code: "Nr"
+      name: "Nitosol Rodik"
+      page: 32
+      tests:
+        all_of:
+          - b_colour_idktn: {kind: argillic_b, colour: rhodic}
+      notes: "B red to dark red (rhodic colour, item 22)."
+    - code: "Nc"
+      name: "Nitosol Kromik"
+      page: 32
+      tests:
+        all_of:
+          - b_colour_idktn: {kind: argillic_b, colour: chromic}
+      notes: "B dark brown to red (chromic colour)."
+    - code: "Nd"
+      name: "Nitosol Distrik"
+      page: 32
+      tests:
+        all_of:
+          - b_bs_idktn: {kind: argillic_b, lt: 50, to_cm: 125}
+      notes: "Base saturation below 50 % in some part of the B within 125 cm."
+    - code: "Ne"
+      name: "Nitosol Eutrik"
+      page: 32
+      tests:
+        default: true
+      notes: "Other Nitosols."
+
+  "P":
+    - code: "Pp"
+      name: "Podsolik Plintik"
+      page: 32
+      tests:
+        all_of:
+          - plinthite_idktn: {max_top_cm: 125}
+      notes: "Plinthite: iron concretions and gravel above 5 % by volume (p. 10) in a layer starting within 125 cm (item 46)."
+    - code: "Pg"
+      name: "Podsolik Gleik"
+      page: 33
+      tests:
+        all_of:
+          - fao74_idktn: {test: hydromorphic_properties, max_top_cm: 50}
+      notes: "Hydromorphic properties within 50 cm."
+    - code: "Ph"
+      name: "Podsolik Humik"
+      page: 33
+      tests:
+        any_of:
+          - dark_a_idktn: {kind: umbric}
+          - oc_stock_idktn: {min: 12}
+      notes: "An umbric A, or 12 kg OC per m2 or more to 1 m."
+    - code: "Pk"
+      name: "Podsolik Kandik"
+      page: 33
+      tests:
+        all_of:
+          - b_cec_clay_idktn: {kind: argillic_b, lt: 16, to_cm: 125}
+      notes: "CEC of the clay below 16 (NH4OAc) in some part of the B within 125 cm (the NH4Cl footnote is not tested, item 25)."
+    - code: "Px"
+      name: "Podsolik Ortoksik"
+      page: 33
+      tests:
+        all_of:
+          - b_cec_clay_idktn: {kind: argillic_b, lt: 24, to_cm: 125}
+      notes: "CEC of the clay below 24 (NH4OAc) in some part of the B within 125 cm (footnote not tested, item 25)."
+    - code: "Pr"
+      name: "Podsolik Rodik"
+      page: 33
+      tests:
+        all_of:
+          - b_colour_idktn: {kind: argillic_b, colour: rhodic}
+      notes: "B red to dark red (rhodic colour, item 22)."
+    - code: "Pc"
+      name: "Podsolik Kromik"
+      page: 33
+      tests:
+        all_of:
+          - b_colour_idktn: {kind: argillic_b, colour: chromic}
+      notes: "B dark brown (chromic colour)."
+    - code: "Pl"
+      name: "Podsolik Litik"
+      page: 33
+      tests:
+        all_of:
+          - contact_idktn: {max_top_cm: 50}
+      notes: "A lithic or paralithic contact within 50 cm."
+    - code: "Pi"
+      name: "Podsolik Haplik"
+      page: 33
+      tests:
+        default: true
+      notes: "Other Podsolik soils."
+
+  "M":
+    - code: "Mp"
+      name: "Mediteran Plintik"
+      page: 33
+      tests:
+        all_of:
+          - plinthite_idktn: {max_top_cm: 125}
+      notes: "Plinthite: iron concretions and gravel above 5 % by volume (p. 10) in a layer starting within 125 cm (item 46)."
+    - code: "Mg"
+      name: "Mediteran Gleik"
+      page: 33
+      tests:
+        all_of:
+          - fao74_idktn: {test: hydromorphic_properties, max_top_cm: 50}
+      notes: "Hydromorphic properties within 50 cm."
+    - code: "Mv"
+      name: "Mediteran Vertik"
+      page: 33
+      tests:
+        all_of:
+          - vertic_idktn: {}
+      notes: "Vertic properties: cracks wider than 1 cm to a depth of 50 cm (p. 10; item 42)."
+    - code: "Mk"
+      name: "Mediteran Kalsik"
+      page: 34
+      tests:
+        all_of:
+          - fao74_idktn: {test: lime_by_texture, kinds: [calcic, soft_powdery_lime]}
+      notes: "A calcic horizon or soft powdery lime within 125, 90 or 75 cm by texture."
+    - code: "Mm"
+      name: "Mediteran Molik"
+      page: 34
+      tests:
+        any_of:
+          - dark_a_idktn: {kind: mollic}
+          - oc_stock_idktn: {min: 12}
+      notes: "A mollic A, or 12 kg OC per m2 or more to 1 m."
+    - code: "Mx"
+      name: "Mediteran Ortoksik"
+      page: 34
+      tests:
+        all_of:
+          - b_cec_clay_idktn: {kind: argillic_b, lt: 24, to_cm: 125}
+      notes: "CEC of the clay below 24 (NH4OAc) in some part of the B within 125 cm (footnote not tested, item 25)."
+    - code: "Mr"
+      name: "Mediteran Rodik"
+      page: 34
+      tests:
+        all_of:
+          - b_colour_idktn: {kind: argillic_b, colour: rhodic}
+      notes: "B red to dark red (rhodic colour, item 22)."
+    - code: "Mc"
+      name: "Mediteran Kromik"
+      page: 34
+      tests:
+        all_of:
+          - b_colour_idktn: {kind: argillic_b, colour: chromic}
+      notes: "B dark brown to red (chromic colour)."
+    - code: "Ml"
+      name: "Mediteran Litik"
+      page: 34
+      tests:
+        all_of:
+          - contact_idktn: {max_top_cm: 50}
+      notes: "A lithic or paralithic contact within 50 cm."
+    - code: "Mi"
+      name: "Mediteran Haplik"
+      page: 34
+      tests:
+        default: true
+      notes: "Other Mediteran soils."
+
+  "W":
+    - code: "Ws"
+      name: "Planosol Solodik"
+      page: 34
+      tests:
+        all_of:
+          - fao74_idktn: {test: slow_horizon, test_kind: sodium, gt: 6}
+      notes: "More than 6 % exchangeable sodium in the slowly permeable horizon."
+    - code: "Wm"
+      name: "Planosol Molik"
+      page: 34
+      tests:
+        any_of:
+          - dark_a_idktn: {kind: mollic}
+          - fao74_idktn: {test: histic_h, base: eutric}
+      notes: "A mollic A or a eutric histic H."
+    - code: "Wh"
+      name: "Planosol Humik"
+      page: 34
+      tests:
+        any_of:
+          - dark_a_idktn: {kind: umbric}
+          - fao74_idktn: {test: histic_h, base: dystric}
+      notes: "An umbric A or a dystric histic H."
+    - code: "Wd"
+      name: "Planosol Distrik"
+      page: 35
+      tests:
+        all_of:
+          - fao74_idktn: {test: slow_horizon, test_kind: bs, lt: 50, to_cm: 125}
+      notes: "Base saturation below 50 % in part of the slowly permeable horizon within 125 cm."
+    - code: "We"
+      name: "Planosol Eutrik"
+      page: 35
+      tests:
+        default: true
+      notes: "Other Planosols."
+
+  "Z":
+    - code: "Zp"
+      name: "Podsol Plasik"
+      page: 35
+      tests:
+        all_of:
+          - fao74_idktn: {test: thin_pan_spodic}
+      notes: "A thin iron pan in or over the spodic B (item 16: the cementation of p. 10 read here only)."
+    - code: "Zg"
+      name: "Podsol Gleik"
+      page: 35
+      tests:
+        all_of:
+          - fao74_idktn: {test: hydromorphic_properties, max_top_cm: 50}
+      notes: "Hydromorphic properties within 50 cm."
+    - code: "Zh"
+      name: "Podsol Humik"
+      page: 35
+      tests:
+        all_of:
+          - fao74_idktn: {test: humic_podzol}
+      notes: "A B with dispersed organic matter and little free iron."
+    - code: "Zf"
+      name: "Podsol Ferik"
+      page: 35
+      tests:
+        all_of:
+          - fao74_idktn: {test: spodic_fe_oc, min: 6}
+      notes: "Free iron to carbon ratio of 6 or more in every layer of the B."
+    - code: "Zl"
+      name: "Podsol Leptik"
+      page: 35
+      tests:
+        all_of:
+          - fao74_idktn: {test: leptic_podzol, albic_max_cm: 2}
+      notes: "No albic E, or a thin (2 cm or less) and broken one; no carbon enrichment visible in the B."
+    - code: "Zo"
+      name: "Podsol Ortik"
+      page: 35
+      tests:
+        default: true
+      notes: "Other Podsols (the Podsol Haplik of the photographs of p. 44, item 29)."
+
+  "O":
+    - code: "Op"
+      name: "Oksisol Plintik"
+      page: 35
+      tests:
+        all_of:
+          - plinthite_idktn: {max_top_cm: 125}
+      notes: "Plinthite: iron concretions and gravel above 5 % by volume (p. 10) in a layer starting within 125 cm (item 46)."
+    - code: "Og"
+      name: "Oksisol Gleik"
+      page: 35
+      tests:
+        all_of:
+          - fao74_idktn: {test: hydromorphic_properties, max_top_cm: 50}
+      notes: "Hydromorphic properties within 50 cm."
+    - code: "Oh"
+      name: "Oksisol Humik"
+      page: 35
+      tests:
+        all_of:
+          - b_bs_idktn: {kind: oxic_b, lt: 50, to_cm: 100}
+          - any_of:
+              - dark_a_idktn: {kind: umbric}
+              - oc_stock_idktn: {min: 12}
+      notes: "Base saturation below 50 % in some part of the B within 100 cm, and an umbric A or 12 kg OC per m2 or more to 1 m."
+    - code: "Oa"
+      name: "Oksisol Akrik"
+      page: 35
+      tests:
+        all_of:
+          - b_acric_idktn: {kind: oxic_b, to_cm: 125}
+      notes: "CEC (NH4Cl) of 1.5 me per 100 g clay or less in some part of the B within 125 cm."
+    - code: "Oe"
+      name: "Oksisol Eutrik"
+      page: 36
+      tests:
+        all_of:
+          - none_of:
+              - fao74_idktn: {test: bs_window, lt: 35, top: 0, bottom: 125, mode: some}
+      notes: "Base saturation 35 % or more in every layer within 125 cm (item 26)."
+    - code: "Or"
+      name: "Oksisol Rodik"
+      page: 36
+      tests:
+        all_of:
+          - b_colour_idktn: {kind: oxic_b, colour: rhodic}
+      notes: "B red to dark red (rhodic colour, item 22)."
+    - code: "Oc"
+      name: "Oksisol Kromik"
+      page: 36
+      tests:
+        all_of:
+          - b_colour_idktn: {kind: oxic_b, colour: chromic}
+      notes: "B dark brown to red (chromic colour)."
+    - code: "Oi"
+      name: "Oksisol Haplik"
+      page: 36
+      tests:
+        default: true
+      notes: "Other Oksisols."
+
+  "C":
+    - code: "Cl"
+      name: "Lateritik Litik"
+      page: 36
+      tests:
+        all_of:
+          - contact_idktn: {max_top_cm: 50}
+      notes: "A lithic or paralithic contact within 50 cm (Litik before Gleik as in Lampiran 2, item 29)."
+    - code: "Cg"
+      name: "Lateritik Gleik"
+      page: 36
+      tests:
+        all_of:
+          - fao74_idktn: {test: hydromorphic_properties, max_top_cm: 50}
+      notes: "Hydromorphic properties within 50 cm."
+    - code: "Ch"
+      name: "Lateritik Humik"
+      page: 36
+      tests:
+        all_of:
+          - b_bs_idktn: {kind: any_b, lt: 50, to_cm: 100}
+          - any_of:
+              - dark_a_idktn: {kind: umbric}
+              - oc_stock_idktn: {min: 12}
+      notes: "Base saturation below 50 % in some part of the B within 100 cm, and an umbric A or 12 kg OC per m2 or more to 1 m."
+    - code: "Ca"
+      name: "Lateritik Akrik"
+      page: 36
+      tests:
+        all_of:
+          - b_acric_idktn: {kind: any_b, to_cm: 125}
+      notes: "CEC (NH4Cl) of 1.5 me per 100 g clay or less in the B within 125 cm."
+    - code: "Cr"
+      name: "Lateritik Rodik"
+      page: 36
+      tests:
+        all_of:
+          - b_colour_idktn: {kind: any_b, colour: red_hue}
+      notes: "B red to dark red (hue redder than 5YR)."
+    - code: "Ci"
+      name: "Lateritik Haplik"
+      page: 36
+      tests:
+        default: true
+      notes: "Other Lateritik soils."

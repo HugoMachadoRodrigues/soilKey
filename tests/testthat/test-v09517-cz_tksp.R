@@ -466,3 +466,17 @@ test_that("A5: a colluvial Aza over 50 cm is a Koluvizem; a counted Az blocks th
   expect_false(identical(.cz_typ(ko(50)), "KO"))
   expect_false(identical(.cz_typ(ko(50)), "RG"))
 })
+
+test_that("v0.9.518: recorded data prevail over the As letter for vertic features", {
+  vs <- function(sl, cw) .cz_mk(c(list(
+    designation = c("As1", "As2", "C"), top_cm = c(0, 30, 70), bottom_cm = c(30, 70, 110),
+    clay_pct = c(52, 55, 50), oc_pct = c(2.2, 1.5, 0.4), bs_pct = c(95, 98, 100),
+    slickensides = sl, cracks_width_cm = cw, caco3_pct = c(0, 0, 10),
+    structure_type = c("granular", "granular", "massive"),
+    munsell_hue_moist = "10YR", munsell_value_moist = c(2, 2.5, 4), munsell_chroma_moist = c(1, 1, 2))),
+    list(parent_material = "Tertiary clay", designation_system = "tksp"))
+  # not recorded: the letter As reads them
+  expect_identical(.cz_typ(vs(c(NA, NA, NA), c(NA, NA, NA))), "SM")
+  # recorded as none: no Smonice
+  expect_false(identical(.cz_typ(vs(c("none", "none", "none"), c(0, 0, 0))), "SM"))
+})

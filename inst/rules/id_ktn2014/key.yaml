@@ -1,0 +1,221 @@
+# The Indonesian national soil classification, Klasifikasi Tanah Nasional,
+# in its 2014 edition (Subardja et al. 2014, Petunjuk Teknis Klasifikasi
+# Tanah Nasional, Edisi-1, BBSDLP Bogor): the key to the 20 Jenis Tanah of
+# Lampiran 2 (pp. 26-36), in the order of Lampiran 2 (= Table 1; item 3).
+# Hugo decided on 2026-12-14 to implement the 2014 edition (sheet item 0,
+# option a); a second edition (2016) is cited elsewhere but was not in hand.
+#
+# Every Jenis after the Organosol is "other soils that ...", so a gate tests
+# only its own requirements and the key's order supplies the exclusions. The
+# gates read the FAO-Unesco 1974 readers of soilKey with the readings Hugo
+# decided for that legend (item 1), through fao74_idktn(), and the national
+# numbers through the predicates of R/diagnostics-id_ktn2014.R (all ending
+# in _idktn). There is no residual Jenis: a soil no gate takes is not
+# classified (item 10). The criteria are summarised in soilKey's words; no
+# text of the book is shipped. Codes are the symbols of Lampiran 3; names as
+# printed, with the corrections of item 29.
+
+version: "Subardja et al. (2014), Petunjuk Teknis Klasifikasi Tanah Nasional, Edisi-1, Lampiran 2"
+source: "Subardja, D.S. et al. (2014). Petunjuk Teknis Klasifikasi Tanah Nasional. Edisi-1. BBSDLP, Bogor. Lampiran 2 (pp. 26-36), Lampiran 3 (pp. 37-39)."
+
+jenis:
+  - code: "H"
+    name: "Organosol"
+    page: 26
+    tests:
+      all_of:
+        - organosol_idktn: {}
+    notes: "An H horizon 50 cm or more thick from the surface (60 cm when mainly sphagnum or moss, or a bulk density below 0.1), or 50 cm cumulative within the upper 80 cm; thinner over rock (item 12: the H horizon of the FAO 1974 reader with 50 cm in place of 40)."
+
+  - code: "I"
+    name: "Litosol"
+    page: 26
+    tests:
+      all_of:
+        - fao74_idktn: {test: continuous_rock, max_top_cm: 20}
+    notes: "Hard rock within 20 cm of the surface (item 11)."
+
+  - code: "U"
+    name: "Umbrisol"
+    page: 26
+    tests:
+      all_of:
+        - dark_a_idktn: {kind: umbric, max_cm: 25}
+        - only_horizons_idktn: {allowed: [umbric_a]}
+    notes: "An umbric A of 25 cm or less; no other diagnostic horizon."
+
+  - code: "E"
+    name: "Renzina"
+    page: 26
+    tests:
+      all_of:
+        - fao74_idktn: {test: rendzinas_gate, cce_gt: 40}
+    notes: "A mollic A directly over limestone with more than 40 % CaCO3 (the colour of the A may be waived when it holds much fine CaCO3)."
+
+  - code: "A"
+    name: "Aluvial"
+    page: 26
+    tests:
+      all_of:
+        - fao74_idktn: {test: recent_alluvial_deposits}
+        - only_horizons_idktn: {allowed: [ochric_a, histic_h]}
+        - texture_idktn: {coarse: false}
+    notes: "Recent alluvium, stratified or with irregular organic carbon; no diagnostic horizon but an ochric A or a histic H; finer than loamy sand at 25-100 cm from the mineral surface (item 9: the complement of the Regosol texture)."
+
+  - code: "R"
+    name: "Regosol"
+    page: 27
+    tests:
+      all_of:
+        - only_horizons_idktn: {allowed: [ochric_a, histic_h]}
+        - texture_idktn: {coarse: true}
+        - none_of:
+            - fao74_idktn: {test: albic_material, window_cm: [0, 50]}
+            - fao74_idktn: {test: arenosol_b_features}
+    notes: "No diagnostic horizon but an ochric A or a histic H; sand or loamy sand at 25-100 cm from the mineral surface; not coarse albic material, and (item 8) no B-like features that fail only on texture."
+
+  - code: "V"
+    name: "Grumusol"
+    page: 27
+    tests:
+      all_of:
+        - grumusol_idktn: {}
+    notes: "30 % clay or more to 50 cm after mixing the upper 20 cm; cracks 1 cm wide at 50 cm unless irrigated (item 21: an irrigated soil without recorded cracks is undecided); gilgai, slickensides or wedge structure at 25-100 cm."
+
+  - code: "Q"
+    name: "Arenosol"
+    page: 28
+    tests:
+      all_of:
+        - fao74_idktn: {test: coarse_texture, to_cm: 100}
+        - any_of:
+            - fao74_idktn: {test: albic_material, window_cm: [0, 50]}
+            - fao74_idktn: {test: arenosol_b_features}
+        - only_horizons_idktn: {allowed: [ochric_a]}
+    notes: "Coarse albic material to 50 cm at least, or features of an argillic, cambic or oxic B that fail on texture; no diagnostic horizon but an ochric A."
+
+  - code: "T"
+    name: "Andosol"
+    page: 28
+    tests:
+      all_of:
+        - any_of:
+            - dark_a_idktn: {kind: mollic}
+            - dark_a_idktn: {kind: umbric}
+            - all_of:
+                - dark_a_idktn: {kind: ochric}
+                - b_horizon_idktn: {kind: cambic_b, upper: false}
+        - only_horizons_idktn: {allowed: [mollic_a, umbric_a, ochric_a, cambic_b]}
+        - andosol_material_idktn: {depth: 35}
+    notes: "A mollic or umbric A (a cambic B possible), or an ochric A and a cambic B; no other diagnostic horizon; to 35 cm or more a bulk density below 0.90 with an amorphous exchange complex, or more than 60 % vitric pyroclastic material (item 17)."
+
+  - code: "L"
+    name: "Latosol"
+    page: 29
+    tests:
+      all_of:
+        - latosol_idktn: {kind: latosol}
+        - only_horizons_idktn: {allowed: [umbric_a, ochric_a, cambic_b]}
+        - none_of:
+            - plinthite_idktn: {max_top_cm: 125}
+            - vertic_idktn: {}
+    notes: "Clay 40 % or more, crumb to blocky, friable, homogeneous colour, deep, diffuse boundaries (item 18); base saturation below 50 % in part of the B within 125 cm; no diagnostic horizon but an umbric (or ochric) A or a cambic B; no plinthite within 125 cm; no vertic properties."
+
+  - code: "D"
+    name: "Molisol"
+    page: 30
+    tests:
+      all_of:
+        - latosol_idktn: {kind: molisol}
+        - only_horizons_idktn: {allowed: [mollic_a, cambic_b]}
+        - none_of:
+            - plinthite_idktn: {max_top_cm: 125}
+            - vertic_idktn: {}
+    notes: "As the Latosol with clay 60 % or more and base saturation 50 % or more (item 5, Lampiran 2 as printed); no diagnostic horizon but a mollic A or a cambic B; no plinthite within 125 cm; no vertic properties."
+
+  - code: "B"
+    name: "Kambisol"
+    page: 30
+    tests:
+      all_of:
+        - b_horizon_idktn: {kind: cambic_b}
+        - none_of:
+            - fao74_idktn: {test: hydromorphic_properties, max_top_cm: 50}
+    notes: "A cambic B (the uppermost diagnostic B, item 7) under any A; no hydromorphic properties within 50 cm."
+
+  - code: "G"
+    name: "Gleisol"
+    page: 31
+    tests:
+      all_of:
+        - fao74_idktn: {test: hydromorphic_properties, max_top_cm: 50}
+        - only_horizons_idktn: {allowed: [a_horizon, histic_h, cambic_b, calcic, gypsic, sulfuric]}
+    notes: "Hydromorphic properties within 50 cm (item 13); no diagnostic horizon but an A, an H, a cambic B, a calcic, a gypsic or a sulfuric horizon (item 44: the sulfuric horizon of Table 1, p. 11, and of Gleisol Tionik)."
+
+  - code: "N"
+    name: "Nitosol"
+    page: 32
+    tests:
+      all_of:
+        - b_horizon_idktn: {kind: argillic_b}
+        - fao74_idktn: {test: nitosols_gate}
+        - none_of:
+            - weatherable_idktn: {min_pct: 10, max_top_cm: 50}
+            - plinthite_idktn: {max_top_cm: 125}
+            - vertic_idktn: {}
+            - b_cec_clay_idktn: {kind: argillic_b, ge: 16, lt: 24}
+    notes: "An argillic B whose clay does not fall by 20 % from its maximum within 150 cm; weatherable minerals below 10 % within 50 cm; no plinthite within 125 cm; no vertic properties; not ortoksik (no layer of the argillic B within 125 cm with a CEC of the clay of 16 to 24; item 19)."
+
+  - code: "P"
+    name: "Podsolik"
+    page: 32
+    tests:
+      all_of:
+        - b_horizon_idktn: {kind: argillic_b}
+        - b_bs_idktn: {kind: argillic_b, lt: 35, to_cm: 125}
+        - none_of:
+            - albic_border_idktn: {}
+    notes: "An argillic B with a base saturation (NH4OAc) below 35 % in some part of the B within 125 cm (item 4); no albic horizon directly over the argillic B or a fragipan."
+
+  - code: "M"
+    name: "Mediteran"
+    page: 33
+    tests:
+      all_of:
+        - b_horizon_idktn: {kind: argillic_b}
+        - none_of:
+            - b_bs_idktn: {kind: argillic_b, lt: 35, to_cm: 125}
+            - albic_border_idktn: {}
+    notes: "An argillic B with a base saturation of 35 % or more (item 4); no albic horizon directly over the argillic B or a fragipan."
+
+  - code: "W"
+    name: "Planosol"
+    page: 34
+    tests:
+      all_of:
+        - fao74_idktn: {test: planosols_gate}
+    notes: "An albic E over a slowly permeable horizon within 125 cm (an argillic or natric B under an abrupt textural change, heavy clay, a fragipan); hydromorphic properties in part of the E."
+
+  - code: "Z"
+    name: "Podsol"
+    page: 35
+    tests:
+      all_of:
+        - b_horizon_idktn: {kind: spodic_b}
+    notes: "A spodic B (item 16: no cementation asked)."
+
+  - code: "O"
+    name: "Oksisol"
+    page: 35
+    tests:
+      all_of:
+        - b_horizon_idktn: {kind: oxic_b}
+    notes: "An oxic B (30 cm or more, CEC of the clay of 16 or less by NH4OAc; item 14)."
+
+  - code: "C"
+    name: "Lateritik"
+    page: 36
+    tests:
+      all_of:
+        - lateritik_idktn: {min_pct: 30}
+    notes: "A B horizon with 30 % or more (by volume) of plinthite and iron concretions within 125 cm (item 6: last in the key, as printed)."

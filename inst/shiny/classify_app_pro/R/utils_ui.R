@@ -329,7 +329,15 @@ pro_fixture_catalog <- function() {
               "Hn\u011bdozem" = "hnedozem", "Andozem" = "andozem", "Fluvizem" = "fluvizem",
               "Koluvizem" = "koluvizem", "Litozem" = "litozem", "Rendzina" = "rendzina",
               "Pararendzina" = "pararendzina", "Ranker" = "ranker", "Pelozem" = "pelozem",
-              "Kambizem" = "kambizem", "Regozem" = "regozem")
+              "Kambizem" = "kambizem", "Regozem" = "regozem"),
+  # the Indonesian examples (KTN 2014, Edisi-1), one per Jenis Tanah
+  id_ktn2014 = c("Organosol" = "organosol", "Litosol" = "litosol", "Umbrisol" = "umbrisol",
+                 "Renzina" = "renzina", "Aluvial" = "aluvial", "Regosol" = "regosol",
+                 "Grumusol" = "grumusol", "Arenosol" = "arenosol", "Andosol" = "andosol",
+                 "Latosol" = "latosol", "Molisol" = "molisol", "Kambisol" = "kambisol",
+                 "Gleisol" = "gleisol", "Nitosol" = "nitosol", "Podsolik" = "podsolik",
+                 "Mediteran" = "mediteran", "Planosol" = "planosol", "Podsol" = "podsol",
+                 "Oksisol" = "oksisol", "Lateritik" = "lateritik")
 )
 
 # Resolve a make_*_canonical() name, or a national example written
