@@ -480,3 +480,9 @@ test_that("v0.9.518: recorded data prevail over the As letter for vertic feature
   # recorded as none: no Smonice
   expect_false(identical(.cz_typ(vs(c("none", "none", "none"), c(0, 0, 0))), "SM"))
 })
+
+test_that("v0.9.519: the Luvizem example's C has no clay films", {
+  p <- make_cz_tksp_example("luvizem")
+  expect_identical(p$horizons$clay_films_amount[4], "none")
+  expect_identical(classify_cz_tksp(p, on_missing = "silent")$name, "Luvizem")
+})

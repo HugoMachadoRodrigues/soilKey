@@ -1,3 +1,15 @@
+# soilKey 0.9.519
+
+* `id_ktn2014`: a cambic B made of layers with no designation is now
+  undecided rather than sure, and `designation` is reported missing. The
+  key then falls back to the stand-in for the cambic B accepted for the FAO
+  1974 legend, so the Umbrisol example with its designations removed keys
+  to Umbrisol at grade C instead of Kambisol. The FAO 1974 and 1988 readers
+  are unchanged.
+* `make_cz_tksp_example("luvizem")`: the C horizon has no clay films
+  (it had "few", which made it read as a second Bt). The class is still
+  Luvizem.
+
 # soilKey 0.9.518
 
 * New system `id_ktn2014` (aliases `id_ktn`, `ktn2014`, `ktn`, `indonesia`,

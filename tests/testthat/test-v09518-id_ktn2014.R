@@ -478,3 +478,16 @@ test_that("plinthite is above 5 % of concretions and gravel (item 46)", {
   # 2 % plinthite no longer excludes the Latosol
   expect_identical(idk_codes(idk_with("latosol", rows = 3L, plinthite_pct = 2))[1L], "L")
 })
+
+test_that("v0.9.519: a cambic B of undesignated layers is undecided, not sure", {
+  p <- make_id_ktn2014_example("umbrisol")
+  p$horizons$designation <- NA_character_
+  x <- soilKey:::.f74_ctx(p)
+  st <- vapply(soilKey:::.idk_hz(x, "cambic_b")$units, function(u) u$status, NA)
+  expect_true(length(st) > 0)
+  expect_true(all(is.na(st)))
+  # the designed profile keeps its sure answer
+  q <- make_id_ktn2014_example("kambisol")
+  y <- soilKey:::.f74_ctx(q)
+  expect_true(any(vapply(soilKey:::.idk_hz(y, "cambic_b")$units, function(u) isTRUE(u$status), NA)))
+})
