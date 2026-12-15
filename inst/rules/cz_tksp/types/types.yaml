@@ -1,0 +1,196 @@
+# The soil types of the Czech TKSP 2011 under the code of their class, in the
+# precedence of the decision sheet (item 4 (b)). Names and codes (LI, RN ...)
+# as printed in the texts; criteria paraphrased; criterion_tksp() in
+# R/diagnostics-cz_tksp.R. Subtypes are not keyed (item 2).
+types:
+  "ORG":
+    - code: "OR"
+      name: "Organozem"
+      page: "ZP I p. 53"
+      tests:
+        default: true
+      notes: "The only type of the class; organic horizons over 50 cm, not the 60 cm of the type text (item 14; strictly over, decided by Hugo on 2026-12-14)."
+  "ANT":
+    - code: "AN"
+      name: "Antropozem"
+      page: "ZP I p. 54"
+      tests:
+        all_of:
+          - criterion_tksp: {name: antropozem}
+      notes: "Transported material or artefacts (20 % or more) from the surface to 50 cm, or the technic features of WRB 2022 (item 24)."
+    - code: "KU"
+      name: "Kultizem"
+      page: "ZP I p. 54"
+      tests:
+        all_of:
+          - criterion_tksp: {name: kultizem}
+      notes: "Deep cultivation recorded (site$deep_cultivation_kind) with an Az, or a mixing depth, of 30 cm or more (item 24)."
+  "SAL":
+    - code: "SK"
+      name: "Solončak"
+      page: "ZP I pp. 52-53"
+      tests:
+        default: true
+      notes: "The only type of the class."
+  "NAT":
+    - code: "SC"
+      name: "Slanec"
+      page: "WEB 2001, natrisoly"
+      tests:
+        default: true
+      notes: "The only type of the class (definition of 2001, item 3)."
+  "GLE":
+    - code: "GL"
+      name: "Glej"
+      page: "ZP I p. 52"
+      tests:
+        default: true
+      notes: "The only type of the class."
+  "STA":
+    - code: "SG"
+      name: "Stagnoglej"
+      page: "ZP I p. 52"
+      tests:
+        all_of:
+          - criterion_tksp: {name: stagnoglej}
+      notes: "A G horizon above the marbled Bm (hydromorphism decreasing with depth)."
+    - code: "PG"
+      name: "Pseudoglej"
+      page: "ZP I p. 51"
+      tests:
+        all_of:
+          - criterion_tksp: {name: pseudoglej}
+      notes: "A marbled Bm (Bm, Bmp, Bmt) starting within 50 cm."
+  "VER":
+    - code: "SM"
+      name: "Smonice"
+      page: "ZP I pp. 27, 35, 40, 47"
+      tests:
+        all_of:
+          - criterion_tksp: {name: vertic}
+      notes: "A dark, base-saturated tirs As over 30 cm (moist value and chroma 3.5 or less, BS 50 % or more) with cracks and slickensides inside it (decided by Hugo on 2026-12-14)."
+  "POD":
+    - code: "PZ"
+      name: "Podzol"
+      page: "ZP I pp. 30, 50-51"
+      tests:
+        all_of:
+          - criterion_tksp: {name: podzol}
+      notes: "An albic Ep over a Bhs (7.5YR or redder, more humus than above and below) or a Bs (7.5YR or redder, chroma 6 or more) (item 5, item 18)."
+    - code: "KP"
+      name: "Kryptopodzol"
+      page: "ZP I pp. 30, 50"
+      tests:
+        all_of:
+          - criterion_tksp: {name: kryptopodzol}
+      notes: "A rusty Bvs: 5YR to 7.5YR, value 4-6, chroma 6-8, bulk density under 1.0 g/cm3 (item 19)."
+  "CER":
+    - code: "CC"
+      name: "Černice"
+      page: "ZP I p. 47"
+      tests:
+        all_of:
+          - criterion_tksp: {name: cernice}
+      notes: "The Ac with Fe-Mn nodules or redox features recorded in it or in the horizon below (item 23 (a))."
+    - code: "CE"
+      name: "Černozem"
+      page: "ZP I pp. 40, 47"
+      tests:
+        all_of:
+          - criterion_tksp: {name: cernozem}
+      notes: "The Ac with no hydromorphic features recorded (item 23 (a)); an Ac over 30 cm as in the CV I key (item 10; strictly over, decided by Hugo on 2026-12-14)."
+  "LUV":
+    - code: "SE"
+      name: "Šedozem"
+      page: "ZP I p. 48"
+      tests:
+        all_of:
+          - criterion_tksp: {name: sedozem}
+      notes: "A grey Bth with dark humus-clay coatings recorded (humus_clay_films_pct, a dark coating colour) or written Bth."
+    - code: "LU"
+      name: "Luvizem"
+      page: "ZP I pp. 31, 48-49"
+      tests:
+        all_of:
+          - criterion_tksp: {name: luvizem}
+      notes: "Clay ratio 1.8 or more, with a bleached El above the Bt or tongues (Btd)."
+    - code: "HN"
+      name: "Hnědozem"
+      page: "ZP I p. 48"
+      tests:
+        all_of:
+          - criterion_tksp: {name: hnedozem}
+      notes: "Clay ratio 1.3 or more (over 3 points in light soils), no tongues."
+  "AND":
+    - code: "AD"
+      name: "Andozem"
+      page: "WEB 2001, andosoly"
+      tests:
+        default: true
+      notes: "The only type of the class (definition of 2001, item 3)."
+  "FLU":
+    - code: "FL"
+      name: "Fluvizem"
+      page: "ZP I pp. 38-39"
+      tests:
+        all_of:
+          - criterion_tksp: {name: fluvizem}
+      notes: "Fluvial origin recorded (layer_origin, landform or landform_element; item 22)."
+    - code: "KO"
+      name: "Koluvizem"
+      page: "ZP I p. 39"
+      tests:
+        all_of:
+          - criterion_tksp: {name: koluvizem}
+      notes: "Colluvial origin recorded (or a colluvial Aza) and an accumulated layer over 50 cm (item 22; a colluvial Aza over 50 cm, decided by Hugo on 2026-12-14)."
+  "LEP":
+    - code: "LI"
+      name: "Litozem"
+      page: "ZP I p. 37"
+      tests:
+        all_of:
+          - criterion_tksp: {name: litozem}
+      notes: "Hard rock within 10 cm of the surface."
+    - code: "RZ"
+      name: "Rendzina"
+      page: "ZP I p. 37"
+      tests:
+        all_of:
+          - criterion_tksp: {name: rendzina}
+      notes: "On carbonate rock (limestone, dolomite) (item 21)."
+    - code: "PR"
+      name: "Pararendzina"
+      page: "ZP I p. 38"
+      tests:
+        all_of:
+          - criterion_tksp: {name: pararendzina}
+      notes: "On carbonate-silicate rock (opuka, marlstone, calcareous sandstone, flysch) (item 21)."
+    - code: "RN"
+      name: "Ranker"
+      page: "ZP I p. 37"
+      tests:
+        all_of:
+          - criterion_tksp: {name: ranker}
+      notes: "On silicate rock, skeletal or shallow, with no Bv (items 5, 21)."
+  "KAM":
+    - code: "PE"
+      name: "Pelozem"
+      page: "ZP I p. 50"
+      tests:
+        all_of:
+          - criterion_tksp: {name: pelozem}
+      notes: "A pelic Bp: clay over 35 % with pressure faces (item 5)."
+    - code: "KA"
+      name: "Kambizem"
+      page: "ZP I pp. 30, 49"
+      tests:
+        all_of:
+          - criterion_tksp: {name: kambizem}
+      notes: "A brown cambic Bv (item 18)."
+  "REG":
+    - code: "RG"
+      name: "Regozem"
+      page: "ZP I p. 38"
+      tests:
+        default: true
+      notes: "The only type of the class."
