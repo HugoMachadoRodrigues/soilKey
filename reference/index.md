@@ -227,6 +227,21 @@ Irish horizon notation when declared. Soil series are not keyed.
 - [`make_ie_sis2014_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_ie_sis2014_example.md)
   : Example pedons for the Irish Great Soil Groups
 
+## Czech Taxonomic Soil Classification System, TKSP 2011 (experimental)
+
+The 15 reference classes and 26 soil types of the Czech TKSP (Nemecek et
+al. 2011), built from the CZU teaching texts of 2020-2021 and the web
+list of 2001 (the 2011 book was not in hand): provisional, evidence
+grade C at most. Depths from the mineral surface, the 25 cm rule, and
+the TKSP horizon notation read when declared or recognised. Subtypes are
+not keyed.
+
+- [`classify_cz_tksp()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_cz_tksp.md)
+  : Classify a pedon in the Czech Taxonomic Soil Classification System
+  (TKSP)
+- [`make_cz_tksp_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_cz_tksp_example.md)
+  : Example pedons for the Czech soil types (TKSP)
+
 ## French Referentiel pedologique 2008 (experimental)
 
 The references of the Referentiel pedologique 2008 (AFES), named in
