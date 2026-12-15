@@ -334,8 +334,8 @@ macam:
       page: 30
       tests:
         all_of:
-          - fao74_idktn: {test: vertic_properties}
-      notes: "Vertic properties."
+          - vertic_idktn: {}
+      notes: "Vertic properties: cracks wider than 1 cm to a depth of 50 cm (p. 10; item 42)."
     - code: "Bk"
       name: "Kambisol Kalsik"
       page: 30
@@ -459,8 +459,8 @@ macam:
       page: 31
       tests:
         all_of:
-          - fao74_idktn: {test: vertic_properties}
-      notes: "Vertic properties."
+          - vertic_idktn: {}
+      notes: "Vertic properties: cracks wider than 1 cm to a depth of 50 cm (p. 10; item 42)."
     - code: "Gd"
       name: "Gleisol Distrik"
       page: 32
@@ -606,8 +606,8 @@ macam:
       page: 33
       tests:
         all_of:
-          - fao74_idktn: {test: vertic_properties}
-      notes: "Vertic properties."
+          - vertic_idktn: {}
+      notes: "Vertic properties: cracks wider than 1 cm to a depth of 50 cm (p. 10; item 42)."
     - code: "Mk"
       name: "Mediteran Kalsik"
       page: 34

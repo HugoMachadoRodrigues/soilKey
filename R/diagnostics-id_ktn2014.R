@@ -299,30 +299,55 @@ organosol_idktn <- function(pedon) {
   sph <- .f88_num(x, "sphagnum_fibres_pct"); bd <- .f88_num(x, "bulk_density_g_cm3")
   light <- (!is.na(sph) & sph >= 75) | (!is.na(bd) & bd < 0.1)
   cf <- .f88_num(x, "coarse_fragments_pct")
-  th <- pmax(x$bot - x$top, 0); th[is.na(th)] <- 0
-  test <- function(o) {
+  # v0.9.518 (Hugo, 2026-12-14, id_ktn2014 item 12): the thickness of a
+  # peat (a layer known to be organic) is unknown when its bottom is open,
+  # or when it is the deepest layer described and no rock lies under it
+  # (the peat may go on). In the maybe pass such a layer reaches 80 cm and
+  # beyond, so the soil is FALSE only when the peat is known to stop.
+  last <- which(!is.na(x$top))
+  last <- if (length(last)) last[which.max(x$top[last])] else NA_integer_
+  open_bot <- function(o) {
+    b <- x$bot
+    op <- o & !x$rock & !is.na(x$top) & is.na(b)
+    if (!is.na(last) && o[last] && !x$rock[last]) op[last] <- TRUE
+    b[op] <- Inf
+    b
+  }
+  # the run of layers from the first layer down, each starting where the
+  # one above ends
+  run_from_top <- function(o, b) {
+    first <- which(!is.na(x$top))[1L]
+    if (is.na(first) || !o[first] || is.na(b[first])) return(0)
+    j <- first
+    while (j < x$n && o[j + 1L] && !is.na(x$top[j + 1L]) && !is.na(b[j + 1L]) &&
+           abs(x$top[j + 1L] - b[j]) <= 0.5) j <- j + 1L
+    b[j] - x$top[first]
+  }
+  test <- function(o, b = x$bot) {
+    th <- pmax(b - x$top, 0); th[is.na(th)] <- 0
     # v0.9.518 (Hugo, 2026-12-14, id_ktn2014 item 12): 50 cm (p. 26), not
     # the 40 cm of 1974
     need <- if (any(light & o)) 60 else 50
-    first <- which(!is.na(x$top))[1L]
-    run <- Filter(function(r) r$layers[1L] == first, .f88_run_list(x, o))
-    a <- length(run) > 0L && run[[1L]]$thickness >= need
-    cum <- sum(pmax(pmin(x$bot, 80) - pmax(x$top, 0), 0)[o & !is.na(x$top) & !is.na(x$bot)])
-    b <- cum >= need
+    a <- run_from_top(o, b) >= need
+    cum <- sum(pmax(pmin(b, 80) - pmax(x$top, 0), 0)[o & !is.na(x$top) & !is.na(b)])
+    b2 <- cum >= need
     base <- which(x$rock | (!is.na(cf) & cf >= 90 & o))[1L]
     c <- !is.na(base) && base > 1L && isTRUE(x$top[base] > 0) && all(o[seq_len(base - 1L)]) &&
       sum(th[seq_len(base - 1L)]) > 20
-    list(any = a || b || c, a = a, b = b, c = c, cum = cum, need = need)
+    list(any = a || b2 || c, a = a, b = b2, c = c, cum = cum, need = need)
   }
   sure <- test(org %in% TRUE)
-  maybe <- test(!(org %in% FALSE))
+  mo <- !(org %in% FALSE)
+  maybe <- test(mo, open_bot(org %in% TRUE))
   value <- if (sure$any) TRUE else if (maybe$any) NA else FALSE
+  open_flag <- is.na(value) && !test(mo)$any
   lay <- which(org %in% TRUE)
   .idk_result(x, "organosol", value, pg,
               layers = if (isTRUE(value)) lay else which(!(org %in% FALSE)),
-              missing = c("oc_pct", "clay_pct", "drainage_class"),
+              missing = c("oc_pct", "clay_pct", "drainage_class", if (open_flag) "bottom_cm"),
               flags = c(if (any(use[lay])) "h_horizon_from_designation", "om_from_oc_x1.724",
-                        if (isTRUE(sure$c) && !sure$a && !sure$b) "h_horizon_on_rock_thinner"),
+                        if (isTRUE(sure$c) && !sure$a && !sure$b) "h_horizon_on_rock_thinner",
+                        if (open_flag) "organic_layer_open_at_the_base"),
               evidence = list(h_cm_within_80 = sure$cum, thickness_needed_cm = sure$need,
                               from_surface = sure$a, cumulative = sure$b, on_rock = sure$c))
 }
@@ -471,7 +496,9 @@ andosol_material_idktn <- function(pedon, depth = 35) {
   pm_volc <- !is.na(pm) && grepl(volc_re, .field_term(as.character(pm)))
   lo <- .f88_chr(x, "layer_origin")
   volc <- pm_volc | (!is.na(lo) & grepl(volc_re, lo)) | (!is.na(pf) & pf > 0)
-  vit <- ifelse(!is.na(gl), gl >= 60, ifelse(!is.na(pf), pf >= 60, NA))
+  # v0.9.518 (Hugo, 2026-12-14, id_ktn2014 item 17): more than 60 % (L2
+  # p. 28), where 1974 has 60 % or more
+  vit <- ifelse(!is.na(gl), gl > 60, ifelse(!is.na(pf), pf > 60, NA))
   vit[is.na(vit) & !volc] <- FALSE
   v <- .f88_or(a, vit)
   ab <- is.na(v) & !volc
@@ -538,7 +565,11 @@ melanic_idktn <- function(pedon) {
   }
   sure <- layer_test(dk %in% TRUE)
   maybe <- layer_test(!(dk %in% FALSE))
-  c1 <- if (isTRUE(sure)) TRUE else if (isFALSE(maybe) && !isTRUE(sure)) FALSE else NA
+  # v0.9.518 (Hugo, 2026-12-14, id_ktn2014 item 23): FALSE only when no
+  # layer of unknown colour lies within 70 cm (a start at 30 cm or less plus
+  # the 40 cm window), since a completion of the colours may move the start
+  c1 <- if (isTRUE(sure)) TRUE
+        else if (isFALSE(maybe) && !any(is.na(dk) & ok & x$top < 70)) FALSE else NA
   w <- .fao_in_window(x$h, .f88_cmp(oc, ">=", 4), 25, 100, "throughout")
   value <- .fao_and(c1, w$value)
   .idk_result(x, "melanic", value, pg, layers = which(dk %in% TRUE & ok & x$top <= 70),
@@ -588,10 +619,32 @@ thaptic_idktn <- function(pedon) {
   bd <- which(!is.na(x$master) & grepl("^B", x$master) & !x$rock & !is.na(x$top) & x$top <= to_cm)
   if (length(bd)) return(list(layers = bd, flags = "b_from_designation", stand_in = character(0)))
   a <- .f88_a_run(x)
+  if (!is.null(a) && isTRUE(a$undesignated)) {
+    # v0.9.518 (Hugo, 2026-12-14, id_ktn2014 item 38): the A runs through
+    # undesignated layers, so where it ends is not known; the candidates are
+    # the mineral layers below the surface layer, and the B among them is
+    # undecided
+    L <- which(seq_len(x$n) > a$first & !x$rock & !.f74_ho(x) & !is.na(x$top) & x$top <= to_cm &
+                 !(!is.na(x$master) & grepl("^(A|E|C)", x$master)))
+    return(list(layers = L, flags = if (length(L)) "b_unknown_no_designations",
+                stand_in = character(0), undecided = length(L) > 0L))
+  }
   first <- if (is.null(a)) 1L else max(a$layers) + 1L
   L <- which(seq_len(x$n) >= first & !x$rock & !.f74_ho(x) & !is.na(x$top) & x$top <= to_cm &
                !(!is.na(x$master) & grepl("^(A|E|C)", x$master)))
   list(layers = L, flags = if (length(L)) "b_read_as_the_layers_below_the_a", stand_in = character(0))
+}
+
+# A Macam test over a B that is not known (.idk_any_b() with no
+# designations) is read over the candidate layers: a test that some layer
+# passes keeps FALSE and leaves TRUE undecided; a test that every layer
+# passes keeps TRUE and leaves FALSE undecided.
+.idk_b_unknown <- function(value, b, mode = c("some", "every")) {
+  mode <- match.arg(mode)
+  if (!isTRUE(b$undecided) || is.na(value)) return(value)
+  if (mode == "some" && isFALSE(value)) FALSE
+  else if (mode == "every" && isTRUE(value)) TRUE
+  else NA
 }
 
 #' The Latosol or Molisol criteria of the Indonesian key
@@ -621,13 +674,35 @@ latosol_idktn <- function(pedon, kind = c("latosol", "molisol")) {
   b <- .idk_any_b(x, 125)
   L <- b$layers
   if (!length(L)) return(.idk_result(x, kind, FALSE, pg, notes = "no B horizon"))
-  th <- pmax(pmin(x$bot[L], 125) - x$top[L], 0); th[is.na(th)] <- 0
+  clay <- .f88_num(x, "clay_pct")
+  lim <- if (kind == "latosol") 40 else 60
+  ct <- contact_idktn(pedon, max_top_cm = 150)
+  c_deep <- .f88_not(ct$passed)
+  if (isTRUE(b$undecided)) {
+    # v0.9.518 (Hugo, 2026-12-14, id_ktn2014 item 38): no designations, so
+    # the boundary of the A and the B is unknown; FALSE only when no layer
+    # below the surface layer has the clay the B needs
+    c_any <- .f88_any(.f88_cmp(clay[L], ">=", lim))
+    value <- .fao_and(if (isFALSE(c_any)) FALSE else NA, c_deep)
+    return(.idk_result(x, kind, value, pg, layers = L,
+                       missing = if (is.na(value)) c("designation", "clay_pct"),
+                       flags = b$flags, notes = "no designations: the B is not known"))
+  }
+  # v0.9.518 (Hugo, 2026-12-14, id_ktn2014 item 38): a layer with an open
+  # bottom weighs to the top of the next layer, or to 125 cm when it is the
+  # last one
+  bb <- x$bot[L]
+  for (k in which(is.na(bb))) {
+    nx <- which(!is.na(x$top) & x$top > x$top[L[k]])
+    bb[k] <- if (length(nx)) min(x$top[nx]) else 125
+  }
+  th <- pmax(pmin(bb, 125) - x$top[L], 0); th[is.na(th)] <- 0
   most <- function(v) {
     lo <- sum(th[v %in% TRUE]); hi <- lo + sum(th[is.na(v)])
+    if (sum(th) <= 0) return(if (all(v %in% FALSE)) FALSE else NA)
     if (lo > sum(th) / 2) TRUE else if (hi <= sum(th) / 2) FALSE else NA
   }
-  clay <- .f88_num(x, "clay_pct")
-  c_clay <- .f88_all(.f88_cmp(clay[L], ">=", if (kind == "latosol") 40 else 60))
+  c_clay <- .f88_all(.f88_cmp(clay[L], ">=", lim))
   st <- .f88_chr(x, "structure_type")
   st_ok <- ifelse(is.na(st), NA, grepl("granul|crumb|subangular|sub-angular|remah|gumpal", st) &
                     !grepl("^angular", st))
@@ -648,8 +723,6 @@ latosol_idktn <- function(pedon, kind = c("latosol", "molisol")) {
   }
   bs <- .f88_bs(x)$value
   c_bs <- if (kind == "latosol") .f88_any(.f88_cmp(bs[L], "<", 50)) else .f88_all(.f88_cmp(bs[L], ">=", 50))
-  ct <- contact_idktn(pedon, max_top_cm = 150)
-  c_deep <- .f88_not(ct$passed)
   value <- .fao_and(c_clay, c_struct, c_cons, c_col, c_bound, c_bs, c_deep)
   miss <- c(if (is.na(c_clay)) "clay_pct", if (is.na(c_struct)) "structure_type",
             if (is.na(c_cons)) "consistence_moist",
@@ -663,6 +736,40 @@ latosol_idktn <- function(pedon, kind = c("latosol", "molisol")) {
 
 
 # --- shared unit criteria -----------------------------------------------------------------
+
+#' Vertic properties of the Indonesian key
+#'
+#' v0.9.518 (Hugo, 2026-12-14, id_ktn2014 item 42): cracks wider than 1 cm
+#' to a depth of 50 cm (p. 10), measured from the soil surface and with no
+#' B horizon asked: \code{cracks_width_cm} above 1 in a layer that starts
+#' above 50 cm, with the cracks reaching 50 cm (\code{cracks_depth_cm} 50 or
+#' more where recorded, else the base of the cracked layers below that
+#' layer). Cracks not recorded: absent, flagged; cracks wider than 1 cm
+#' whose depth cannot be told: undecided.
+#'
+#' @param pedon A \code{\link{PedonRecord}}.
+#' @return A \code{\link{DiagnosticResult}}.
+#' @keywords internal
+#' @noRd
+vertic_idktn <- function(pedon) {
+  x <- .f74_ctx(pedon)
+  pg <- "10"
+  if (!x$n) return(.idk_result(x, "vertic", FALSE, pg))
+  cw <- .f88_num(x, "cracks_width_cm"); cd <- .f88_num(x, "cracks_depth_cm")
+  cr <- !is.na(cw) & cw > 1 & !x$rock & !is.na(x$top)
+  start <- which(cr & x$top < 50)
+  reach <- vapply(start, function(i) {
+    if (!is.na(cd[i])) return(cd[i] >= 50)
+    j <- i
+    while (j < x$n && cr[j + 1L] && !is.na(x$bot[j]) && abs(x$top[j + 1L] - x$bot[j]) <= 0.5) j <- j + 1L
+    if (!is.na(x$bot[j]) && x$bot[j] >= 50) TRUE else if (is.na(x$bot[j])) NA else FALSE
+  }, NA)
+  value <- if (any(reach %in% TRUE)) TRUE else if (anyNA(reach)) NA else FALSE
+  .idk_result(x, "vertic", value, pg, layers = start[!(reach %in% FALSE)],
+              missing = if (is.na(value)) c("cracks_depth_cm", "bottom_cm"),
+              flags = if (all(is.na(cw))) "cracks_not_recorded_absent",
+              evidence = list(width_gt_cm = 1, depth_cm = 50))
+}
 
 #' Hydromorphic properties in a depth window
 #'
@@ -796,6 +903,7 @@ b_bs_idktn <- function(pedon, kind = c("argillic_b", "cambic_b", "oxic_b", "spod
   bs <- .f88_bs(x)
   value <- if (!is.null(lt)) .f88_any(.f88_cmp(bs$value[L], "<", lt))
            else .f88_all(.f88_cmp(bs$value[L], ">=", ge))
+  value <- .idk_b_unknown(value, b, if (!is.null(lt)) "some" else "every")
   .idk_result(x, "b_bs", value, pg, layers = L, missing = "bs_pct",
               flags = c(b$flags, .f88_flags(bs$flags, L)), stand_in = b$stand_in,
               evidence = list(kind = kind, lt = lt, ge = ge, to_cm = to_cm, bs = bs$value[L]))
@@ -831,7 +939,7 @@ b_cec_clay_idktn <- function(pedon, kind = c("argillic_b", "cambic_b", "oxic_b",
   val[!is.na(m) & m == "nh4cl"] <- NA_real_
   v <- .f88_cmpr(val, "<", lt)
   if (!is.null(ge)) v <- .f88_and(v, .f88_cmpr(val, ">=", ge))
-  value <- .f88_any(v[L])
+  value <- .idk_b_unknown(.f88_any(v[L]), b, "some")
   .idk_result(x, "b_cec_clay", value, pg, layers = L[v[L] %in% TRUE],
               missing = c("cec_cmol", "clay_pct"),
               flags = c(b$flags, .f88_flags(cc$flags, L)), stand_in = b$stand_in,
@@ -860,7 +968,7 @@ b_acric_idktn <- function(pedon, kind = c("oxic_b", "any_b"), to_cm = 125) {
   if (!length(L)) return(.idk_result(x, "b_acric", FALSE, pg, notes = sprintf("no %s", kind)))
   r <- acric_cec_fao74(pedon)
   v <- .f88_values(r, x$n)
-  value <- .f88_any(v[L])
+  value <- .idk_b_unknown(.f88_any(v[L]), b, "some")
   .idk_result(x, "b_acric", value, pg, layers = L[v[L] %in% TRUE], missing = r$missing,
               flags = c(b$flags, r$evidence$flags), stand_in = b$stand_in,
               evidence = list(kind = kind, to_cm = to_cm))
@@ -903,7 +1011,7 @@ b_colour_idktn <- function(pedon, kind = c("argillic_b", "cambic_b", "oxic_b", "
       .f88_or(.f88_and(eq, .f88_cmp(chr, ">", 4)), .fao_hue_cmp(hue, "7.5YR", "redder"))
     },
     red_hue = .fao_hue_cmp(hue, "5YR", "redder"))
-  value <- .f88_all(v[L])
+  value <- .idk_b_unknown(.f88_all(v[L]), b, "every")
   .idk_result(x, "b_colour", value, pg, layers = L,
               missing = c("munsell_hue_moist", "munsell_value_moist", "munsell_chroma_moist",
                           if (colour == "rhodic") "munsell_value_dry"),
@@ -1029,8 +1137,9 @@ mollic_bs_idktn <- function(pedon, gt = 50) {
 #' Stratified by different deposition, or an irregular organic-matter
 #' content in the profile (p. 31): the readings of the recent alluvial
 #' deposits of 1974 (\code{recent_alluvial_deposits_fao74()}), its
-#' irregular organic carbon or its recorded stratification, with no origin
-#' asked.
+#' irregular organic carbon, or a \code{stratification_pattern} recorded
+#' within 125 cm; no origin asked, and the flooding of the site is not read
+#' (it is not stratification).
 #'
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @return A \code{\link{DiagnosticResult}}.
@@ -1042,10 +1151,15 @@ fluvic_idktn <- function(pedon) {
   if (!x$n) return(.idk_result(x, "fluvic", FALSE, pg))
   r <- recent_alluvial_deposits_fao74(pedon)
   ev <- r$evidence
-  value <- .fao_or(ev$om_irregular, ev$stratified_or_fresh)
+  # v0.9.518 (Hugo, 2026-12-14, id_ktn2014 item 37): the stratification
+  # recorded in the profile (within 125 cm), not the flooding of the site
+  w <- .fao_window(x$h, 0, 125)
+  sp <- .f88_chr(x, "stratification_pattern")[w$layers]
+  strat <- any(!is.na(sp) & !(sp %in% c("none", "no", "absent")))
+  value <- .fao_or(ev$om_irregular, strat)
   .idk_result(x, "fluvic", value, pg, missing = "oc_pct",
-              evidence = list(om_irregular = ev$om_irregular,
-                              stratified_or_fresh = ev$stratified_or_fresh))
+              flags = if (!any(!is.na(sp))) "stratification_not_recorded_absent",
+              evidence = list(om_irregular = ev$om_irregular, stratified = strat))
 }
 
 

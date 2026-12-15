@@ -3,7 +3,9 @@
 # classification, 2014 edition (Subardja et al. 2014, Petunjuk Teknis
 # Klasifikasi Tanah Nasional, Edisi-1). Synthetic profiles only: the
 # examples key to their Jenis and Macam, and the numbers of the text are
-# tested just inside and just outside.
+# tested at the exact value and just outside (FALSE asserted as FALSE, not
+# as "not TRUE"). The second part holds the regressions of the three audits
+# of 2026-12-14: open bottoms, no designations, vertic, vitric, Fluvik.
 # =============================================================================
 
 idk_with <- function(jenis, rows = NULL, ..., site = NULL) {
@@ -63,16 +65,27 @@ test_that("each example keys to its Jenis and Macam with grade A", {
 test_that("Litosol: continuous rock within 20 cm (item 11)", {
   at <- function(d) idk_with("litosol", bottom_cm = c(d, 60), top_cm = c(0, d))
   expect_identical(idk_codes(at(19))[1L], "I")
-  expect_false(identical(idk_codes(at(21))[1L], "I"))
+  expect_identical(idk_codes(at(20))[1L], "I")
+  rock <- function(p) idk_pass("fao74_idktn", p, test = "continuous_rock", max_top_cm = 20)
+  expect_identical(rock(at(20)), TRUE)
+  expect_identical(rock(at(21)), FALSE)
 })
 
 test_that("Organosol: 50 cm of H horizon (item 12)", {
   at <- function(d) idk_with("organosol", bottom_cm = c(30, d, 130), top_cm = c(0, 30, d))
-  expect_true(isTRUE(idk_pass("organosol_idktn", at(51))))
-  expect_false(isTRUE(idk_pass("organosol_idktn", at(49))))
+  expect_identical(idk_pass("organosol_idktn", at(51)), TRUE)
+  expect_identical(idk_pass("organosol_idktn", at(50)), TRUE)
+  expect_identical(idk_pass("organosol_idktn", at(49)), FALSE)
 })
 
 test_that("Organosol Fibrik, Hemik, Saprik read the unrubbed fibre (item 28)", {
+  f <- function(v, k) idk_pass("organic_material_idktn",
+                                idk_with("organosol", fiber_content_unrubbed_pct = c(v, v, NA)), kind = k)
+  expect_identical(f(76, "fibric"), TRUE)
+  expect_identical(f(75, "fibric"), FALSE)
+  expect_identical(f(75, "hemic"), TRUE)
+  expect_identical(f(15, "hemic"), TRUE)
+  expect_identical(f(14.9, "hemic"), FALSE)
   fib <- idk_with("organosol", fiber_content_unrubbed_pct = c(80, 80, NA))
   expect_identical(idk_codes(fib), c("H", "Hf"))
   sap <- idk_with("organosol", fiber_content_unrubbed_pct = c(10, 10, NA))
@@ -90,39 +103,47 @@ test_that("Organosol Fibrik, Hemik, Saprik read the unrubbed fibre (item 28)", {
 
 test_that("Andosol: a bulk density below 0.90 (item 17)", {
   bd <- function(v) idk_with("andosol", bulk_density_g_cm3 = v)
-  expect_true(isTRUE(idk_pass("andosol_material_idktn", bd(0.89))))
-  expect_false(isTRUE(idk_pass("andosol_material_idktn", bd(0.91))))
+  expect_identical(idk_pass("andosol_material_idktn", bd(0.89)), TRUE)
+  expect_identical(idk_pass("andosol_material_idktn", bd(0.90)), FALSE)
+  expect_identical(idk_pass("andosol_material_idktn", bd(0.91)), FALSE)
   # 0.87 passes here and fails the 0.85 of 1974
-  expect_true(isTRUE(idk_pass("andosol_material_idktn", bd(0.87))))
-  expect_false(isTRUE(soilKey:::andosol_material_fao74(bd(0.87))$passed))
+  expect_identical(idk_pass("andosol_material_idktn", bd(0.87)), TRUE)
+  expect_identical(soilKey:::andosol_material_fao74(bd(0.87))$passed, FALSE)
 })
 
 test_that("Andosol Eutrik and Distrik split at 50 % at 25-100 cm", {
   bs <- function(v) idk_with("andosol", bs_pct = c(30, v, v))
-  expect_true(isTRUE(idk_pass("fao74_idktn", bs(49), test = "bs_window", lt = 50, top = 25,
-                              bottom = 100, mode = "some")))
-  expect_false(isTRUE(idk_pass("fao74_idktn", bs(50), test = "bs_window", lt = 50, top = 25,
-                               bottom = 100, mode = "some")))
+  expect_identical(idk_pass("fao74_idktn", bs(49), test = "bs_window", lt = 50, top = 25,
+                            bottom = 100, mode = "some"), TRUE)
+  expect_identical(idk_pass("fao74_idktn", bs(50), test = "bs_window", lt = 50, top = 25,
+                            bottom = 100, mode = "some"), FALSE)
 })
 
 test_that("Podsolik and Mediteran split at a base saturation of 35 % (item 4)", {
   expect_identical(idk_codes(idk_with("podsolik", bs_pct = 34))[1L], "P")
+  expect_identical(idk_codes(idk_with("podsolik", bs_pct = 34.9))[1L], "P")
   expect_identical(idk_codes(idk_with("podsolik", bs_pct = 35))[1L], "M")
   expect_identical(idk_codes(idk_with("mediteran", bs_pct = 36))[1L], "M")
 })
 
 test_that("Latosol and Molisol: clay 40 and 60 %, base saturation 50 % (items 5, 18)", {
   lat <- function(cl) idk_with("latosol", rows = 2:4, clay_pct = rep(cl, 3), sand_pct = rep(82 - cl, 3))
-  expect_true(isTRUE(idk_pass("latosol_idktn", lat(41), kind = "latosol")))
-  expect_false(isTRUE(idk_pass("latosol_idktn", lat(39), kind = "latosol")))
+  expect_identical(idk_pass("latosol_idktn", lat(41), kind = "latosol"), TRUE)
+  expect_identical(idk_pass("latosol_idktn", lat(40), kind = "latosol"), TRUE)
+  expect_identical(idk_pass("latosol_idktn", lat(39), kind = "latosol"), FALSE)
   mol <- function(cl) idk_with("molisol", rows = 2:4, clay_pct = rep(cl, 3), sand_pct = rep(82 - cl, 3))
-  expect_true(isTRUE(idk_pass("latosol_idktn", mol(61), kind = "molisol")))
-  expect_false(isTRUE(idk_pass("latosol_idktn", mol(59), kind = "molisol")))
-  expect_false(isTRUE(idk_pass("latosol_idktn", idk_with("molisol", rows = 3L, bs_pct = 49),
-                               kind = "molisol")))
-  # a clear boundary inside the B, or a contact within 150 cm, fails
-  expect_false(isTRUE(idk_pass("latosol_idktn", idk_with("latosol", rows = 2L, boundary_distinctness = "clear"),
-                               kind = "latosol")))
+  expect_identical(idk_pass("latosol_idktn", mol(61), kind = "molisol"), TRUE)
+  expect_identical(idk_pass("latosol_idktn", mol(60), kind = "molisol"), TRUE)
+  expect_identical(idk_pass("latosol_idktn", mol(59), kind = "molisol"), FALSE)
+  # base saturation 50: the Molisol passes, the Latosol (below 50 in some layer) fails
+  expect_identical(idk_pass("latosol_idktn", idk_with("molisol", rows = 3L, bs_pct = 50),
+                            kind = "molisol"), TRUE)
+  expect_identical(idk_pass("latosol_idktn", idk_with("molisol", rows = 3L, bs_pct = 49),
+                            kind = "molisol"), FALSE)
+  expect_identical(idk_pass("latosol_idktn", idk_with("latosol", bs_pct = 50), kind = "latosol"), FALSE)
+  # a clear boundary inside the B fails
+  expect_identical(idk_pass("latosol_idktn", idk_with("latosol", rows = 2L, boundary_distinctness = "clear"),
+                            kind = "latosol"), FALSE)
   # moist consistence not recorded: undecided
   expect_true(is.na(idk_pass("latosol_idktn", idk_with("latosol", consistence_moist = NA_character_),
                              kind = "latosol")))
@@ -140,11 +161,11 @@ test_that("Rodik needs the dry value: not recorded, the name stops at the Jenis 
 test_that("Humik: 12 kg of organic carbon per m2 to 1 m; bulk density missing is undecided (item 20)", {
   hum <- idk_with("kambisol", oc_pct = c(4, 2.5, 0.5))
   st <- soilKey:::oc_stock_idktn(hum)
-  expect_true(isTRUE(st$passed))
+  expect_identical(st$passed, TRUE)
   expect_gt(st$evidence$stock_kg_m2, 12)
   expect_identical(idk_codes(hum), c("B", "Bh"))
   low <- idk_with("kambisol", oc_pct = c(1.5, 0.8, 0.3))
-  expect_false(isTRUE(soilKey:::oc_stock_idktn(low)$passed))
+  expect_identical(soilKey:::oc_stock_idktn(low)$passed, FALSE)
   nobd <- idk_with("kambisol", oc_pct = c(2, 1, 0.5), bulk_density_g_cm3 = NA_real_)
   expect_true(is.na(soilKey:::oc_stock_idktn(nobd)$passed))
   expect_identical(idk_codes(nobd), "B")
@@ -154,25 +175,39 @@ test_that("Grumusol: an irrigated site without recorded cracks is undecided (ite
   irr <- idk_with("grumusol", cracks_width_cm = NA_real_, cracks_depth_cm = NA_real_,
                   site = list(irrigated = TRUE))
   expect_true(is.na(idk_pass("grumusol_idktn", irr)))
-  expect_true(isTRUE(idk_pass("grumusol_idktn", make_id_ktn2014_example("grumusol"))))
+  expect_identical(idk_pass("grumusol_idktn", make_id_ktn2014_example("grumusol")), TRUE)
   pel <- idk_with("grumusol", rows = 1:2, munsell_chroma_moist = c(1, 1))
   expect_identical(idk_codes(pel), c("V", "Vp"))
 })
 
 test_that("Nitosol excludes the ortoksik CEC of the clay of 16 to 24 (item 19)", {
   ort <- idk_with("nitosol", rows = 3:5, cec_cmol = c(12, 12, 11))
-  expect_false(identical(idk_codes(ort)[1L], "N"))
+  expect_identical(idk_codes(ort)[1L], "P")
   expect_identical(idk_codes(make_id_ktn2014_example("nitosol"))[1L], "N")
+  # clay 50 in the Bt: CEC 12 is 24 per kg clay, 7.95 is 15.9 (outside the
+  # band, Nitosol); 11.95 is 23.9 and 8 is 16 (ortoksik, not Nitosol)
+  nit <- function(v) idk_with("nitosol", rows = 3:5, clay_pct = rep(50, 3), cec_cmol = rep(v, 3))
+  band <- function(v) idk_pass("b_cec_clay_idktn", nit(v), kind = "argillic_b", lt = 24, ge = 16)
+  expect_identical(band(12), FALSE)
+  expect_identical(band(7.95), FALSE)
+  expect_identical(band(11.95), TRUE)
+  expect_identical(band(8), TRUE)
+  expect_identical(idk_codes(nit(12))[1L], "N")
+  expect_identical(idk_codes(nit(7.95))[1L], "N")
+  expect_identical(idk_codes(nit(8))[1L], "P")
 })
 
 test_that("Gleisol Hidrik needs the n value (item 36)", {
   expect_identical(idk_codes(idk_with("gleisol", n_value = c(0.8, 0.9, 1))), c("G", "Gw"))
+  expect_identical(idk_codes(idk_with("gleisol", n_value = c(0.71, 0.71, 0.71))), c("G", "Gw"))
   expect_identical(idk_codes(idk_with("gleisol", n_value = c(0.7, 0.7, 0.7))), c("G", "Ge"))
   expect_identical(idk_codes(idk_with("gleisol", n_value = NA_real_)), "G")
 })
 
 test_that("Lateritik: 30 % plinthite and iron concretions; not classified otherwise (items 6, 10)", {
   expect_identical(idk_codes(idk_with("lateritik", ferric_nodules_pct = c(5, 31, 20, 5)))[1L], "C")
+  expect_identical(idk_codes(idk_with("lateritik", ferric_nodules_pct = c(5, 30, 20, 5)))[1L], "C")
+  expect_identical(idk_pass("lateritik_idktn", idk_with("lateritik", ferric_nodules_pct = c(5, 29, 20, 5))), FALSE)
   r <- classify_id_ktn2014(idk_with("lateritik", ferric_nodules_pct = c(5, 29, 20, 5)),
                            on_missing = "silent")
   expect_identical(r$name, "[Not classified in the KTN 2014 (Edisi-1)]")
@@ -196,9 +231,9 @@ test_that("an undecided Jenis before the one that passed stops the name (item 31
 })
 
 test_that("Regosol and Arenosol: the coarse texture at 25-100 cm (items 8, 9)", {
-  expect_true(isTRUE(idk_pass("texture_idktn", make_id_ktn2014_example("regosol"), coarse = TRUE)))
-  expect_false(isTRUE(idk_pass("texture_idktn", make_id_ktn2014_example("aluvial"), coarse = TRUE)))
-  expect_true(isTRUE(idk_pass("texture_idktn", make_id_ktn2014_example("aluvial"), coarse = FALSE)))
+  expect_identical(idk_pass("texture_idktn", make_id_ktn2014_example("regosol"), coarse = TRUE), TRUE)
+  expect_identical(idk_pass("texture_idktn", make_id_ktn2014_example("aluvial"), coarse = TRUE), FALSE)
+  expect_identical(idk_pass("texture_idktn", make_id_ktn2014_example("aluvial"), coarse = FALSE), TRUE)
   # the Regosol without its ECEC: Regosol or Arenosol, undecided
   r <- classify_id_ktn2014(idk_with("regosol", ecec_cmol = NA_real_), on_missing = "silent")
   expect_match(r$name, "Regosol \\(R\\), Arenosol \\(Q\\), or not classified")
@@ -206,25 +241,134 @@ test_that("Regosol and Arenosol: the coarse texture at 25-100 cm (items 8, 9)", 
 
 test_that("Arenosol Luvik reads lamellae (item 30)", {
   p <- idk_with("arenosol", lamellae_cumulative_cm = c(NA, NA, 8))
-  expect_true(isTRUE(idk_pass("lamellae_idktn", p)))
-  expect_false(isTRUE(idk_pass("lamellae_idktn", make_id_ktn2014_example("arenosol"))))
+  expect_identical(idk_pass("lamellae_idktn", p), TRUE)
+  expect_identical(idk_pass("lamellae_idktn", make_id_ktn2014_example("arenosol")), FALSE)
 })
 
 test_that("the oxic B reads the CEC of the clay by NH4OAc only, 30 cm thick (item 14)", {
   p <- make_id_ktn2014_example("oksisol")
-  expect_true(isTRUE(idk_pass("b_horizon_idktn", p, kind = "oxic_b")))
+  expect_identical(idk_pass("b_horizon_idktn", p, kind = "oxic_b"), TRUE)
   hi <- idk_with("oksisol", rows = 2:4, cec_cmol = c(10, 10, 10))
-  expect_false(isTRUE(idk_pass("b_horizon_idktn", hi, kind = "oxic_b")))
+  expect_identical(idk_pass("b_horizon_idktn", hi, kind = "oxic_b"), FALSE)
+  # clay 50: CEC 8 is 16 per kg clay (passes), 8.05 is 16.1 (fails)
+  oc <- function(v) idk_with("oksisol", rows = 2:4, clay_pct = rep(50, 3), cec_cmol = rep(v, 3))
+  expect_identical(idk_pass("b_horizon_idktn", oc(8), kind = "oxic_b"), TRUE)
+  expect_identical(idk_pass("b_horizon_idktn", oc(8.05), kind = "oxic_b"), FALSE)
+  # a Bo of 30 cm over a C passes; 29 cm fails
+  ox <- function(b) idk_with("oksisol", top_cm = c(0, 20, b, 110), bottom_cm = c(20, b, 110, 180),
+                             designation = c("A", "Bo1", "C1", "C2"), cec_cmol = c(8, 6, 25, 25))
+  expect_identical(idk_pass("b_horizon_idktn", ox(50), kind = "oxic_b"), TRUE)
+  expect_identical(idk_pass("b_horizon_idktn", ox(49), kind = "oxic_b"), FALSE)
 })
 
 test_that("the B horizons are 25 cm thick (item 14)", {
   thin <- idk_with("kambisol", top_cm = c(0, 20, 44), bottom_cm = c(20, 44, 130))
-  expect_false(isTRUE(idk_pass("b_horizon_idktn", thin, kind = "cambic_b")))
-  expect_true(isTRUE(idk_pass("b_horizon_idktn", make_id_ktn2014_example("kambisol"), kind = "cambic_b")))
+  expect_identical(idk_pass("b_horizon_idktn", thin, kind = "cambic_b"), FALSE)
+  at25 <- idk_with("kambisol", top_cm = c(0, 20, 45), bottom_cm = c(20, 45, 130))
+  expect_identical(idk_pass("b_horizon_idktn", at25, kind = "cambic_b"), TRUE)
+  expect_identical(idk_pass("b_horizon_idktn", make_id_ktn2014_example("kambisol"), kind = "cambic_b"), TRUE)
 })
 
 test_that("the result names the Jenis in rsg_or_order", {
   r <- classify_id_ktn2014(make_id_ktn2014_example("podsol"), on_missing = "silent")
   expect_s3_class(r, "ClassificationResult")
   expect_identical(r$rsg_or_order, "Podsol")
+})
+
+# --- regressions of the audits of 2026-12-14 -------------------------------------------------
+
+idk_peat <- function(top, bottom, des = paste0("H", seq_along(top)), oc = rep(40, length(top))) {
+  PedonRecord$new(site = list(id = "peat", drainage_class = "very poorly drained", country = "ID"),
+    horizons = ensure_horizon_schema(data.table::data.table(
+      designation = des, top_cm = top, bottom_cm = bottom, oc_pct = oc,
+      bulk_density_g_cm3 = 0.2, munsell_hue_moist = "10YR",
+      munsell_value_moist = 2, munsell_chroma_moist = 1)))
+}
+
+test_that("Organosol: a peat that may go on is undecided, not absent (audit C1)", {
+  # open bottom
+  p <- idk_peat(c(0, 30), c(30, NA))
+  expect_true(is.na(idk_pass("organosol_idktn", p)))
+  r <- classify_id_ktn2014(p, on_missing = "silent")
+  expect_match(r$name, "^\\[Undecided in the Indonesian")
+  expect_match(r$name, "Organosol \\(H\\)")
+  expect_identical(r$evidence_grade, "C")
+  # the description stops in the peat at 45 cm
+  expect_true(is.na(idk_pass("organosol_idktn", idk_peat(c(0, 30), c(30, 45)))))
+  # the peat stops at 45 cm over mineral soil: not an Organosol
+  q <- idk_peat(c(0, 30, 45), c(30, 45, 100), des = c("H1", "H2", "Cg"), oc = c(40, 35, 0.5))
+  expect_identical(idk_pass("organosol_idktn", q), FALSE)
+  # the peat stops on rock at 45 cm: thinner over rock, an Organosol
+  rk <- idk_peat(c(0, 30, 45), c(30, 45, 60), des = c("H1", "H2", "R"), oc = c(40, 35, NA))
+  expect_identical(idk_pass("organosol_idktn", rk), TRUE)
+})
+
+test_that("Latosol: a B with an open bottom weighs to 125 cm (audit C2)", {
+  p <- make_id_ktn2014_example("latosol")
+  p$horizons <- p$horizons[1:2]
+  p$horizons$bottom_cm[2] <- NA
+  r <- soilKey:::latosol_idktn(p, kind = "latosol")
+  expect_identical(r$passed, TRUE)
+  expect_identical(r$evidence$structure, TRUE)
+  expect_identical(r$evidence$consistence, TRUE)
+})
+
+test_that("no designations: the B is undecided, not absent (audit C3)", {
+  p <- make_id_ktn2014_example("latosol")
+  p$horizons$designation <- NA_character_
+  expect_true(is.na(idk_pass("latosol_idktn", p, kind = "latosol")))
+  r <- classify_id_ktn2014(p, on_missing = "silent")
+  expect_match(r$name, "Latosol \\(L\\)")
+  expect_false(identical(r$name, "[Not classified in the KTN 2014 (Edisi-1)]"))
+  expect_identical(r$evidence_grade, "C")
+  # no layer with the clay of a Latosol: FALSE even without designations
+  q <- make_id_ktn2014_example("regosol")
+  q$horizons$designation <- NA_character_
+  expect_identical(idk_pass("latosol_idktn", q, kind = "latosol"), FALSE)
+})
+
+test_that("Andosol Melanik: a missing colour that could pass leaves it undecided (audit C4)", {
+  p <- PedonRecord$new(site = list(id = "mel", parent_material = "volcanic ash", country = "ID"),
+    horizons = ensure_horizon_schema(data.table::data.table(
+      designation = c("A1", "A2", "A3", "Bw"), top_cm = c(0, 10, 35, 50), bottom_cm = c(10, 35, 50, 120),
+      oc_pct = c(0, 8, 5, 4.5), munsell_hue_moist = c(NA, "10YR", NA, "10YR"),
+      munsell_value_moist = c(NA, 2, NA, 4), munsell_chroma_moist = c(NA, 1, NA, 4))))
+  expect_true(is.na(idk_pass("melanic_idktn", p)))
+  data.table::set(p$horizons, c(1L, 3L), "munsell_hue_moist", c("10YR", "10YR"))
+  data.table::set(p$horizons, c(1L, 3L), "munsell_value_moist", c(5, 2))
+  data.table::set(p$horizons, c(1L, 3L), "munsell_chroma_moist", c(3, 1))
+  expect_identical(idk_pass("melanic_idktn", p), TRUE)
+})
+
+test_that("vertic properties: cracks wider than 1 cm to 50 cm from the surface (p. 10; audit B3)", {
+  vg <- function(w, d, des = c("A", "Bw", "Cg"))
+    idk_with("gleisol", cracks_width_cm = c(w, w, NA), cracks_depth_cm = c(d, d, NA), designation = des,
+             oc_pct = c(1.5, 0.4, 0.1), site = list(parent_material = "andesite"))
+  expect_identical(idk_pass("vertic_idktn", vg(1.1, 50)), TRUE)
+  expect_identical(idk_pass("vertic_idktn", vg(1, 60)), FALSE)
+  expect_identical(idk_pass("vertic_idktn", vg(2, 49)), FALSE)
+  expect_identical(idk_pass("vertic_idktn", make_id_ktn2014_example("gleisol")), FALSE)
+  # no B horizon asked: an A-Cg Gleisol with cracks is Vertik
+  expect_identical(idk_codes(vg(2, 60, c("A", "Cg1", "Cg2"))), c("G", "Gv"))
+  expect_identical(idk_codes(vg(2, 60)), c("G", "Gv"))
+  # cracks wider than 1 cm whose depth cannot be told: undecided
+  op <- idk_with("gleisol", cracks_width_cm = c(2, NA, NA), cracks_depth_cm = NA_real_,
+                 top_cm = c(0, 60, 100), bottom_cm = c(NA, 100, 130))
+  expect_true(is.na(idk_pass("vertic_idktn", op)))
+})
+
+test_that("vitric Andosol material: more than 60 % (L2 p. 28; audit B4)", {
+  gl <- function(v) idk_with("andosol", bulk_density_g_cm3 = NA_real_, volcanic_glass_pct = v)
+  expect_identical(idk_pass("andosol_material_idktn", gl(61)), TRUE)
+  # 60 % does not pass route (b), and route (a) is undecided with no bulk density
+  expect_true(is.na(idk_pass("andosol_material_idktn", gl(60))))
+})
+
+test_that("Gleisol Fluvik reads recorded stratification, not flooding (audit A4)", {
+  fl <- idk_with("gleisol", site = list(flood_frequency = "occasional"))
+  expect_identical(idk_pass("fluvic_idktn", fl), FALSE)
+  expect_identical(idk_codes(fl), c("G", "Ge"))
+  st <- idk_with("gleisol", rows = 3L, stratification_pattern = "fine")
+  expect_identical(idk_pass("fluvic_idktn", st), TRUE)
+  expect_identical(idk_codes(st), c("G", "Gf"))
 })

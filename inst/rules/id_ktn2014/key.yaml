@@ -119,7 +119,7 @@ jenis:
         - only_horizons_idktn: {allowed: [umbric_a, ochric_a, cambic_b]}
         - none_of:
             - fao74_idktn: {test: plinthite, max_top_cm: 125}
-            - fao74_idktn: {test: vertic_properties}
+            - vertic_idktn: {}
     notes: "Clay 40 % or more, crumb to blocky, friable, homogeneous colour, deep, diffuse boundaries (item 18); base saturation below 50 % in part of the B within 125 cm; no diagnostic horizon but an umbric (or ochric) A or a cambic B; no plinthite within 125 cm; no vertic properties."
 
   - code: "D"
@@ -131,7 +131,7 @@ jenis:
         - only_horizons_idktn: {allowed: [mollic_a, cambic_b]}
         - none_of:
             - fao74_idktn: {test: plinthite, max_top_cm: 125}
-            - fao74_idktn: {test: vertic_properties}
+            - vertic_idktn: {}
     notes: "As the Latosol with clay 60 % or more and base saturation 50 % or more (item 5, Lampiran 2 as printed); no diagnostic horizon but a mollic A or a cambic B; no plinthite within 125 cm; no vertic properties."
 
   - code: "B"
@@ -163,7 +163,7 @@ jenis:
         - none_of:
             - fao74_idktn: {test: weatherable_minerals, min_pct: 10, max_top_cm: 50}
             - fao74_idktn: {test: plinthite, max_top_cm: 125}
-            - fao74_idktn: {test: vertic_properties}
+            - vertic_idktn: {}
             - b_cec_clay_idktn: {kind: argillic_b, ge: 16, lt: 24}
     notes: "An argillic B whose clay does not fall by 20 % from its maximum within 150 cm; weatherable minerals below 10 % within 50 cm; no plinthite within 125 cm; no vertic properties; not ortoksik (no layer of the argillic B within 125 cm with a CEC of the clay of 16 to 24; item 19)."
 
