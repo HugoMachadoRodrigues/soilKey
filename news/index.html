@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.521</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.522</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -58,6 +58,16 @@
       <small>Source: <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.522" id="soilkey-09522">soilKey 0.9.522<a class="anchor" aria-label="anchor" href="#soilkey-09522"></a></h2>
+<p>Six fixes decided by Hugo on 2026-12-16, five to the provisional Slovak MKSP key (<code><a href="../reference/classify_sk_mksp.html">classify_sk_mksp()</a></code>, 0.9.521) and one to the WRB 2022 result. The readings are in <code>inst/rules/sk_mksp/readings.yaml</code>; the tests in <code>tests/testthat/test-v09522-sk_mksp.R</code>.</p>
+<ul><li>Hortizem: a measured value beats the Ako letter. An Ako whose recorded data fail the full hortic test (worm holes measured at 5 %, for example) is no longer a Hortizem by its letter. Where the hortic measurements are not recorded, the Ako still decides, with a note.</li>
+<li>The note “a Bv over 15 cm on carbonate rock is a Kambizem” (audit D4) is given only where the substrate is carbonate or carbonate-silicate rock.</li>
+<li>Alluvial layering is not evidence of a Bv: where the fluvial origin of the site is recorded, or the row or the row below has a fluvial <code>layer_origin</code> or <code>rock_origin</code>, the sign “more clay than the row below” does not count. A Fluvizem with its designations stripped now reaches the Fluvizem (provisional) instead of the Kambizem.</li>
+<li>The Regozem takes only an ochric A (Ao), as in MKSP 2000, or an Au up to 30 cm: an A that is an Am by the key’s colour, humus and saturation criteria is not an Ao at any thickness, so a dark, base-saturated A of 10 cm or less no longer passes. With the colour or saturation of the A not recorded, the Regozem is undecided.</li>
+<li>A mollic A (Am) of 11 to 29 cm on loose sediments or over a luvic B, which got no type, is now left undecided between the neighbouring types, named in <code>$ambiguities</code> and in a note: Cernozem and Regozem on loose sediments; Cernozem and Hnedozem (or Luvizem, with an E above the Bt) over a luvic B. Generalised: any Am thinner than 30 cm that no type takes (a dark, base-saturated A of 10 cm or less on sand included, or one over a Bv, with the Kambizem as a candidate) is undecided between the neighbours.</li>
+<li>WRB 2022: <code><a href="../reference/classify_wrb2022.html">classify_wrb2022()</a></code> now lists the reference soil groups left undecided before the assigned one in <code>$provisional_because</code> (“rsgs:TC”, …), as the hierarchical, USDA and FAO keys do. Since 0.9.474 such a result was graded C at most and warned, but <code>$provisional_because</code> stayed empty, so the WRB name of the Technozem example, Haplic Phaeozem (Hypertechnic) past undecided Technosols, was not flagged provisional. The WRB card of the HTML and PDF reports now shows these groups under “Provisional”, as a USDA card does since 0.9.495.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.521" id="soilkey-09521">soilKey 0.9.521<a class="anchor" aria-label="anchor" href="#soilkey-09521"></a></h2>
 <ul><li>New system <code>sk_mksp</code> (aliases <code>mksp</code>, <code>mksp2014</code>, <code>slovak</code>, <code>slovakia</code>, <code>sk</code>; order 26 in the registry, experimental): <code><a href="../reference/classify_sk_mksp.html">classify_sk_mksp()</a></code> keys a pedon to the 24 soil types of the Morphogenetic Soil Classification System of Slovakia in its edition in force (MKSP 2014, Societas pedologica slovaca), and gives the group (one of 14) that holds the type. The 2014 book is not in hand: as Hugo decided on 2026-12-15 (all 30 items of the reading sheet), the key uses the class names of 2014, as Saksa and Fulajtar (2017) list them, with the criteria of the first edition (Saly et al. 2000). Every result is provisional, with evidence grade C at most, and its warnings carry the readings it rests on. Subtypes and varieties are not keyed. This supersedes, for the key, item 1 of the readings of 0.9.508; the label reader <code><a href="../reference/translate_sk_mksp_label.html">translate_sk_mksp_label()</a></code> is unchanged, and the key now reports through it the WRB 2022 groups proposed for the type it assigns.</li>

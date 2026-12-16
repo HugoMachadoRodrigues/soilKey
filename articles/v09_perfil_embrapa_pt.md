@@ -68,7 +68,7 @@ str(horizontes[, .(designation, top_cm, bottom_cm, ph_h2o, clay_pct, bs_pct)])
 #>  $ ph_h2o     : num  5.5 5.3 5 5 5.1
 #>  $ clay_pct   : num  18 28 45 42 38
 #>  $ bs_pct     : num  35 25 20 18 20
-#>  - attr(*, ".internal.selfref")=<pointer: 0x5c0efae031b0>
+#>  - attr(*, ".internal.selfref")=<pointer: 0x628e269681b0>
 ```
 
 Construindo o `PedonRecord` (R6 com `site` + `horizons`):
@@ -241,6 +241,8 @@ print(res$wrb)
 #> Name: Ferralic Lixisol (Clayic, Cutanic, Differentic, Epic, Geric, Ochric,
 #> Profondic)
 #> RSG/Order: Lixisols
+#> Provisional: undecided before it, rsgs:AT, rsgs:CR, rsgs:LP, rsgs:SC, rsgs:PZ,
+#> rsgs:PT, rsgs:NT, rsgs:FR, rsgs:UM, rsgs:DU, rsgs:GY, rsgs:CL
 #> Qualifiers: Ferralic, Clayic, Cutanic, Differentic, Epic, Geric, Ochric,
 #> Profondic
 #> Undecided principal qualifiers: Pretic, Rhodic, Chromic, Gypsic

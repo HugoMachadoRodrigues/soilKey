@@ -81,6 +81,7 @@ res
 #> 
 #> Name: Geric Rhodic Ferralsol (Clayic, Epic, Oligoeutric, Humic)
 #> RSG/Order: Ferralsols
+#> Provisional: undecided before it, rsgs:VR, rsgs:SC, rsgs:PZ, rsgs:PT, rsgs:NT
 #> Qualifiers: Geric, Rhodic, Clayic, Epic, Oligoeutric, Humic
 #> Undecided principal qualifiers: Gibbsic, Nitic, Pretic
 #> Evidence grade: C
