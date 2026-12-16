@@ -254,7 +254,8 @@ report_pdf <- function(x,
       paste0(sprintf("* %s: ", .report_msg("report.supplementary_qualifiers")),
                paste(qual_suppl, collapse = ", "), "\n"),
     # the national systems' levels, provisional classes and Hungarian
-    # properties; "" for WRB, SiBCS and USDA (R/report-national.R)
+    # properties; for WRB and USDA only the provisional classes, if any;
+    # "" for SiBCS (R/report-national.R)
     {
       nat <- .rmd_national_sections(res)
       if (nzchar(nat)) paste0("\n", nat) else ""

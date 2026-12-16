@@ -83,7 +83,7 @@ types:
     tests:
       all_of:
         - criterion_mksp: {name: hortizem}
-    notes: "New in 2014, no criterion in hand (item 8): the hortic horizon of WRB 2022, the Ako, or a Kultizem with a garden use recorded. Code of soilKey: none printed for 2014."
+    notes: "New in 2014, no criterion in hand (item 8): the hortic horizon of WRB 2022, the Ako where its hortic data leave that test undecided (a measured value beats the letter, 0.9.522), or a Kultizem with a garden use recorded. Code of soilKey: none printed for 2014."
   - code: "KT"
     name: "Kultizem"
     group: "G13"
@@ -251,4 +251,4 @@ types:
     tests:
       all_of:
         - criterion_mksp: {name: regozem}
-    notes: "An ochric A (or an Au up to 30 cm) on unconsolidated sediments that are not fluvial (items 6, 7, 27)."
+    notes: "An ochric A (Ao: not an Am by colour, humus and saturation, whatever its thickness; 0.9.522) or an Au up to 30 cm, on unconsolidated sediments that are not fluvial (items 6, 7, 27)."

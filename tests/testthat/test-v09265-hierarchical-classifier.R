@@ -114,7 +114,12 @@ test_that("the three classifiers report their system_id", {
   expect_identical(res$sibcs$system_id, "sibcs5")
   expect_identical(res$usda$system_id, "usda")
   expect_null(res$wrb$levels)
-  expect_identical(res$wrb$provisional_because, character(0))
+  # v0.9.522 (Hugo, 2026-12-16, WRB provisional flag): the reference soil
+  # groups left undecided before the assigned one, as "rsgs:<code>"; up to
+  # 0.9.521 the WRB result left $provisional_because empty
+  expect_true(all(grepl("^rsgs:[A-Z]{2}$", res$wrb$provisional_because)))
+  expect_identical(length(res$wrb$provisional_because) > 0L,
+                   any(grepl("^The name was reached past", res$wrb$warnings)))
   out <- utils::capture.output(print(res$wrb), type = "message")
   expect_true(any(grepl("RSGs tested", out)))
 })

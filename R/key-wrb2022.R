@@ -259,7 +259,14 @@ classify_wrb2022 <- function(pedon,
     evidence_grade = grade,
     prior_check    = prior_check,
     warnings       = warnings,
-    system_id      = "wrb2022"
+    system_id      = "wrb2022",
+    # v0.9.522 (Hugo, 2026-12-16, WRB provisional flag): the reference soil
+    # groups left undecided before the assigned one ("rsgs:<code>"), as the
+    # hierarchical, USDA and FAO keys list them. Up to 0.9.521 the WRB result
+    # lowered the grade to C and warned (0.9.474) but left
+    # $provisional_because empty, so a name reached past undecided Technosols
+    # was not flagged provisional.
+    provisional_because = if (length(past)) paste0("rsgs:", past) else character(0)
   )
 }
 

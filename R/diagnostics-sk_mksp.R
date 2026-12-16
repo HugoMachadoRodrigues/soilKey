@@ -623,13 +623,19 @@
     ext <- if (any(ext %in% FALSE)) FALSE else if (any(is.na(ext))) NA else TRUE
     ho <- .and3v(hp, ext)
   }
-  f$hortizem <- if (ako) .cz_tv(TRUE, notes = "item 8: the hortic Ako read from the designation")
-    else if (isTRUE(ho)) .cz_tv(TRUE, notes = "item 8 (a), D2 (a): the hortic horizon of WRB 2022, all its criteria")
+  # v0.9.522 (Hugo, 2026-12-16, Hortizem letter): a measured value beats the
+  # Ako letter, as everywhere in the key (item 30): an Ako whose recorded
+  # data fail the full hortic test (worm holes measured at 5 %, say) is not
+  # a Hortizem by its letter; only where the hortic measurements leave the
+  # test undecided does the Ako decide, with a note
+  f$hortizem <- if (isTRUE(ho)) .cz_tv(TRUE, notes = "item 8 (a), D2 (a): the hortic horizon of WRB 2022, all its criteria")
+    else if (ako && is.na(ho)) .cz_tv(TRUE, notes = c("item 8: the hortic Ako read from the designation",
+      "v0.9.522: the hortic measurements not all recorded, so the Ako decides by its letter"))
     else if (garden && isTRUE(f$kultizem$value)) .cz_tv(TRUE, notes = "item 8 (b): a Kultizem with a garden use recorded")
     else if (!hort_sign) .cz_tv(FALSE, notes = "item 8: no sign of hortic use recorded (garden use, Ako), read as absent (soilKey's reading; D2 (b))")
     else if (is.na(ho)) .cz_tv(NA, c("p_mehlich3_mg_kg", "oc_pct", "worm_holes_pct", "munsell_value_moist",
                                     "munsell_chroma_moist", "bs_pct"))
-    else .cz_tv(FALSE)
+    else .cz_tv(FALSE, notes = if (ako) "v0.9.522: a measured value fails the hortic horizon of WRB 2022, and it beats the Ako letter")
   # item 9 (a): Technozem by the Technosols of WRB 2022, or by a transported
   # material of the technogenic class (at); Antrozem by transported material
   # of 35 cm or more that is not technogenic. Not recorded: absent.
@@ -946,10 +952,33 @@
                                      notes = "item 29: Bg over 15 cm starting within 100 cm (soilKey's depth)"),
                           .cz_not(luvic), f$not_am)
 
+  # ---- the fluvial origin (item 27; 2000 p. 41), read before the Bv
+  ow <- .mksp_txt(c(x$origin, site[["landform"]], site[["landform_element"]], site[["parent_material"]]))
+  # v0.9.521 (Hugo, 2026-12-16, audit C1): codes in parentheses or alone
+  ow_tok <- .mksp_codes(c(x$origin, site[["landform"]], site[["landform_element"]], site[["parent_material"]]))
+  # v0.9.521 (Hugo, 2026-12-16, audit C11): glaciofluvial (and fluvioglacial)
+  # deposits are Pleistocene, not the Holocene fluvial sediments of p. 41
+  ow_f <- gsub("glacio[a-z]*fluv[a-z]*|fluvio[a-z]*glac[a-z]*", "glacial", ow)
+  # v0.9.521 (Hugo, 2026-12-16, audit A10): a river terrace (the codes nt, np,
+  # nd, or the word) is a separate substrate (p. 28), not Holocene alluvium
+  terrace <- grepl("terrace|terasa|terras", ow) || any(ow_tok %in% c("nt", "np", "nd"))
+  fluv_re <- "fluv|alluv|aluv|naplav|flood|niva|nivn|river|stream|potok|rieka|riecn"
+  fluv <- !terrace && (grepl(fluv_re, ow_f) || any(ow_tok == "nf") ||
+    any(x$recent %in% TRUE & grepl("fluv|alluv", x$origin)))
+  other_origin <- nzchar(ow) && !fluv
+  fl <- .cz_tv(if (fluv) TRUE else if (other_origin) FALSE else NA,
+               c("layer_origin", "site$landform", "site$parent_material"),
+               notes = if (!fluv && !other_origin) "item 27 (a): no origin recorded, Fluvizem and Regozem left undecided")
+  # v0.9.522 (Hugo, 2026-12-16, Fluvizem layering): the rows whose alluvial
+  # layering is recorded: the fluvial origin of the site, or a fluvial
+  # layer_origin or rock_origin of the row (glaciofluvial excluded)
+  row_fluv <- fluv | (!terrace & grepl(fluv_re, gsub("glacio[a-z]*fluv[a-z]*|fluvio[a-z]*glac[a-z]*", "glacial", x$origin)))
+
   # ---- Bv (item 29 (a); 2000 pp. 19, 51)
   # v0.9.521 (Hugo, 2026-12-16, D4 (a)): computed before the rock types,
   # which now need no Bv over 15 cm
   bv_data <- rep(NA, n)
+  strat_note <- FALSE
   strong_st <- function(s) grepl("block|prism|granul|crumb|angular|subang|polyed|column", s)
   weak_st <- function(s) grepl("massive|single|none|structureless", s)
   # v0.9.521 (Hugo, 2026-12-16, audit B11): the structure grade, where
@@ -972,6 +1001,14 @@
     s3 <- if (isTRUE(s3t) || isTRUE(s3g)) TRUE else if (is.na(s3t) && is.na(s3g)) NA else if (is.na(s3t) || is.na(s3g)) NA else FALSE
     dn <- which(mn & idx > i)
     s4 <- if (!length(dn) || anyNA(c(x$clay[i], x$clay[dn[1L]]))) NA else x$clay[i] > x$clay[dn[1L]]
+    # v0.9.522 (Hugo, 2026-12-16, Fluvizem layering): recorded alluvial
+    # layering is not evidence of a Bv: where the row or the row below is
+    # fluvial, a clay contrast comes from the layers, so the "more clay than
+    # below" sign does not count (the other signs still do)
+    if (row_fluv[i] || (length(dn) && row_fluv[dn[1L]])) {
+      if (isTRUE(s4)) strat_note <- TRUE
+      s4 <- NULL
+    }
     v <- c(s1, s2, s3, s4)
     bv_data[i] <- if (any(v %in% TRUE)) TRUE else if (any(is.na(v))) NA else FALSE
   }
@@ -988,6 +1025,8 @@
   e_above <- !is.na(bvf) && any(e_any[idx < bvf])
   bv15 <- .mksp_over(x, bv, 15, c("munsell_chroma_moist", "structure_type", "fe_dcb_pct"),
                      notes = "item 29 (a): Bv over 15 cm, one alteration sign against the C")
+  if (strat_note) bv15$notes <- c(bv15$notes,
+    "v0.9.522: a clay contrast between fluvial layers is alluvial layering, not a sign of a Bv")
 
   # ---- rock: Litozem, Ranker, Rendzina, Pararendzina (items 25, 26)
   rk <- which(x$rock)
@@ -1017,7 +1056,13 @@
   # pararendzinova (Au-Bv-Cc, p. 52), so the Rendzina and the Pararendzina
   # need no Bv over 15 cm
   no_bv <- .cz_not(bv15)
-  if (isFALSE(no_bv$value)) no_bv$notes <- "D4 (a): a Bv over 15 cm on carbonate rock is a Kambizem (2000 p. 43, note 2)"
+  # v0.9.522 (Hugo, 2026-12-16, D4 note): the note only where the substrate
+  # is carbonate or carbonate-silicate rock; on other rocks the Bv has
+  # nothing to do with the Rendzina and the note misled
+  carb <- .cz_or(cls_tv("carbonate"), cls_tv("carbonate_silicate"))
+  if (isFALSE(no_bv$value))
+    no_bv$notes <- if (isTRUE(carb$value)) "D4 (a): a Bv over 15 cm on carbonate or carbonate-silicate rock is a Kambizem (2000 p. 43, note 2)"
+                   else character(0)
   # Rendzina (2000 p. 43): Am (or an Au up to 30 cm, item 7) on hard
   # carbonate rock
   f$rendzina <- .cz_and(.cz_or(f$am, .cz_and(f$au, f$a_any_upto30)), cls_tv("carbonate"), no_bv)
@@ -1034,30 +1079,47 @@
 
   # ---- Kambizem (item 29 (a); 2000 pp. 19, 51)
   # v0.9.521 (Hugo, 2026-12-16, D4 (a)): any A (an Am included) on carbonate
-  # or carbonate-silicate rock (the KMv and KMi of note 2, p. 43)
-  carb <- .cz_or(cls_tv("carbonate"), cls_tv("carbonate_silicate"))
+  # or carbonate-silicate rock (the KMv and KMi of note 2, p. 43); `carb`
+  # is computed with the rock types above
   f$kambizem <- .cz_and(bv15,
                         .cz_tv(!e_above, notes = if (e_above) "item 5 (b): an E above the Bv excludes the Kambizem"),
                         .cz_or(f$not_am, carb))
 
-  # ---- Fluvizem and Regozem (items 5, 27; 2000 pp. 40-41)
-  ow <- .mksp_txt(c(x$origin, site[["landform"]], site[["landform_element"]], site[["parent_material"]]))
-  # v0.9.521 (Hugo, 2026-12-16, audit C1): codes in parentheses or alone
-  ow_tok <- .mksp_codes(c(x$origin, site[["landform"]], site[["landform_element"]], site[["parent_material"]]))
-  # v0.9.521 (Hugo, 2026-12-16, audit C11): glaciofluvial (and fluvioglacial)
-  # deposits are Pleistocene, not the Holocene fluvial sediments of p. 41
-  ow_f <- gsub("glacio[a-z]*fluv[a-z]*|fluvio[a-z]*glac[a-z]*", "glacial", ow)
-  # v0.9.521 (Hugo, 2026-12-16, audit A10): a river terrace (the codes nt, np,
-  # nd, or the word) is a separate substrate (p. 28), not Holocene alluvium
-  terrace <- grepl("terrace|terasa|terras", ow) || any(ow_tok %in% c("nt", "np", "nd"))
-  fluv <- !terrace && (grepl("fluv|alluv|aluv|naplav|flood|niva|nivn|river|stream|potok|rieka|riecn", ow_f) || any(ow_tok == "nf") ||
-    any(x$recent %in% TRUE & grepl("fluv|alluv", x$origin)))
-  other_origin <- nzchar(ow) && !fluv
-  fl <- .cz_tv(if (fluv) TRUE else if (other_origin) FALSE else NA,
-               c("layer_origin", "site$landform", "site$parent_material"),
-               notes = if (!fluv && !other_origin) "item 27 (a): no origin recorded, Fluvizem and Regozem left undecided")
+  # ---- Fluvizem and Regozem (items 5, 27; 2000 pp. 40-41); the fluvial
+  # origin (`fl`) is read with the Bv above
   f$fluvizem <- .cz_and(fl, f$ochric, .cz_not(gr50))
-  f$regozem <- .cz_and(unc, .cz_not(fl), f$a_upto30, .cz_tv(length(a) > 0))
+  # v0.9.522 (Hugo, 2026-12-16, Regozem A): the Regozem takes only an ochric
+  # A (Ao), as in MKSP 2000 p. 40, or an Au up to 30 cm (item 7): an A that
+  # is an Am by the key's own colour, humus and saturation criteria (items
+  # 16-18) is not an Ao at any thickness, so a dark, base-saturated A of
+  # 10 cm or less no longer passes as ochric; its colour or saturation not
+  # recorded leaves the Ao undecided (item 30)
+  am_like <- .and3v(.and3v(dark, hum), sat_m)[a]
+  ao <- if (!length(a)) .cz_tv(FALSE)
+    else if (any(am_like %in% TRUE)) .cz_tv(FALSE, notes = "v0.9.522: the A is an Am by its colour, humus and saturation (whatever its thickness), not the Ao of the Regozem")
+    else if (anyNA(am_like)) .cz_tv(NA, miss_a, "v0.9.522: the colour or saturation of the A not recorded, so whether it is the Ao of the Regozem stays undecided")
+    else .cz_tv(TRUE)
+  f$regozem <- .cz_and(unc, .cz_not(fl), f$a_upto30, ao)
+  # v0.9.522 (Hugo, 2026-12-16, thin mollic A): a mollic-like A (an Am) of
+  # 11 to 29 cm on unconsolidated sediments (loess) or over a luvic B fits
+  # no type: the Cernozem needs 30 cm (2014, SF p. 59; MKSP 2000 asked only
+  # the Am, item 19), the Regozem an Ao, the Hnedozem and the Luvizem an
+  # ochric or umbric A. It is left undecided between the neighbouring types
+  # (Cernozem and Hnedozem, or Luvizem with an E above the Bt, over a luvic
+  # B; Cernozem and Regozem on loose sediments), never given an invented
+  # class and never left with no type silently
+  if (isTRUE(f$am$value) && isFALSE(f$am30$value)) {
+    thin <- "v0.9.522: an Am of 11 to 29 cm, under the 30 cm of the Cernozem (2014) but over the 10 cm of MKSP 2000; the type is left undecided between the neighbouring types (Hugo, 2026-12-16)"
+    f$thin_am_note <- thin
+    if (isTRUE(luvic$value)) {
+      if (!isFALSE(unc$value)) f$cernozem <- .cz_tv(NA, notes = c(thin, "v0.9.522: the Cernozem (hnedozemna) is a candidate"))
+      if (isTRUE(el_above$value)) f$luvizem <- .cz_tv(NA, notes = c(thin, "v0.9.522: the Luvizem is a candidate (an E above the Bt)"))
+      else f$hnedozem <- .cz_tv(NA, notes = c(thin, "v0.9.522: the Hnedozem is a candidate"))
+    } else if (isTRUE(unc$value) && isFALSE(f$cernozem$value)) {
+      f$cernozem <- .cz_tv(NA, notes = c(thin, "v0.9.522: the Cernozem is a candidate"))
+      if (!isTRUE(fl$value)) f$regozem <- .cz_tv(NA, notes = c(thin, "v0.9.522: the Regozem is a candidate"))
+    }
+  }
   f
 }
 
