@@ -11,6 +11,9 @@
 # =============================================================================
 
 
+# v0.9.521 (Hugo, 2026-12-16, audit A12): the codes UZ, HZ and TZ are
+# documented as result codes only (the label reader does not read them).
+
 #' Classify a pedon in the Slovak MKSP (provisional key)
 #'
 #' Keys a pedon to the 24 soil types of the Morphogenetic Soil
@@ -63,7 +66,9 @@
 #'   \code{rsg_or_order}, the group and the type in \code{levels} (levels
 #'   \code{"groups"} and \code{"types"}; the codes of MKSP 2000, G01-G14 for
 #'   the groups, UZ, HZ and TZ for the three new types, which have no
-#'   printed code), the key trace and \code{provisional_because}.
+#'   printed code; these soilKey codes are result codes only, which
+#'   \code{\link{translate_sk_mksp_label}} does not read back), the key
+#'   trace and \code{provisional_because}.
 #' @references Saly, R. et al. (2000). Morfogeneticky klasifikacny system
 #'   pod Slovenska. Bazalna referencna taxonomia. VUPOP, Bratislava.
 #'
@@ -198,12 +203,14 @@ make_sk_mksp_example <- function(type = c("technozem", "antrozem", "hortizem", "
       col("10YR", c(4, 6), c(3, 3))),
       list(parent_material = "loess", deep_cultivation_kind = "repeated_trenching",
            mechanical_mixing_depth_cm = 60)),
-    # a fen peat over a reduced gley (OM)
+    # a raised-bog peat (fibric Otf, 2000 p. 12) over a reduced gley (OM)
+    # v0.9.521 (Hugo, 2026-12-16, audit A11): the Otf is a raised-bog peat,
+    # not a fen peat (the folic Otl)
     organozem = mk(c(list(
       designation = c("Otf", "Otm", "Gr"), top_cm = c(0, 40, 90), bottom_cm = c(40, 90, 120),
       loi_pct = c(88, 80, NA), oc_pct = c(45, 40, 1.2), clay_pct = c(NA, NA, 30)),
       col(c("7.5YR", "10YR", "5GY"), c(2.5, 2, 5), c(2, 1, 1))),
-      list(parent_material = "fen peat (no)")),
+      list(parent_material = "raised-bog peat (no)")),
     # a solonchak with a salic S (SK)
     slanisko = mk(c(list(
       designation = c("SAoc", "Sc", "CGo"), top_cm = c(0, 20, 50), bottom_cm = c(20, 50, 100),

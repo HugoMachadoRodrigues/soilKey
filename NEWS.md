@@ -44,6 +44,28 @@
 * Registration: NAMESPACE, `_pkgdown.yml`, translations, the examples of
   the app, the `designation_system` values of the site schema and the
   shared notation reader.
+* Audit fixes and decisions D1-D7 (Hugo, 2026-12-16), after three audits
+  of the key. A calcareous C gives the rock class only when its
+  consolidation is known (an R row, or a C with 50 % or more coarse
+  fragments); otherwise rock or sediment stays undecided, so a Cernozem
+  with no parent material is no longer a Pararendzina (D1). The Hortizem is
+  tested only on a garden use or an Ako, and then with all the hortic
+  criteria of WRB 2022 (colour, base saturation, animal pores); P recorded
+  alone no longer makes a Hortizem (D2). Free Fe makes a Bs only with free
+  Al measured and a sign of acidity or accumulation (D3). An A over a
+  decarbonated Bv on carbonate rock is a Kambizem (D4). Coarse fragments
+  not recorded leave the Ranker undecided (D5). The Gro needs a grey matrix
+  and recorded oxidation features, with no gley hue (D6).
+* Rows with no top depth keep their recorded order in the Slovak key and in
+  the Czech key (`classify_cz_tksp()`), instead of being moved to the
+  bottom of the profile (D7); every Czech example keys as before.
+* Other fixes: substrate codes in `parent_material` are read only in
+  parentheses or as the whole value ("limestone at 40 cm" is no Technozem);
+  depths not recorded leave types undecided; litter and sod are not peat;
+  the Organozem under an Akp is reachable; Slovak "slien", "sedimentary" and
+  "sandy" are read right; declared notations of the FAO family have their
+  letters read; separate Bv rows are not added up; glaciofluvial and
+  terrace deposits are not fluvial.
 
 # soilKey 0.9.520
 

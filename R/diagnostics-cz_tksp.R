@@ -82,7 +82,11 @@
 # the key needs.
 .cz_rows <- function(pedon) {
   h <- as.data.frame(pedon$horizons)
-  if (nrow(h)) h <- h[order(h$top_cm), , drop = FALSE]
+  # v0.9.521 (Hugo, 2026-12-16, sk_mksp D7 (a); audit C3 of sk_mksp): sorted
+  # by top depth only when every top is recorded (as PedonRecord$validate()
+  # does); otherwise the recorded order is kept, so a row with no top is not
+  # sent to the bottom of the profile
+  if (nrow(h) && !anyNA(suppressWarnings(as.numeric(h$top_cm)))) h <- h[order(h$top_cm), , drop = FALSE]
   n <- nrow(h)
   g <- function(nm) if (nm %in% names(h)) h[[nm]] else rep(NA, n)
   num <- function(nm) suppressWarnings(as.numeric(g(nm)))

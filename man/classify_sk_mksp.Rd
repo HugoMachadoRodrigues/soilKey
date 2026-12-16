@@ -28,7 +28,9 @@ A \code{\link{ClassificationResult}} with \code{system_id}
   \code{rsg_or_order}, the group and the type in \code{levels} (levels
   \code{"groups"} and \code{"types"}; the codes of MKSP 2000, G01-G14 for
   the groups, UZ, HZ and TZ for the three new types, which have no
-  printed code), the key trace and \code{provisional_because}.
+  printed code; these soilKey codes are result codes only, which
+  \code{\link{translate_sk_mksp_label}} does not read back), the key
+  trace and \code{provisional_because}.
 }
 \description{
 Keys a pedon to the 24 soil types of the Morphogenetic Soil
