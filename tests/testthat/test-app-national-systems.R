@@ -55,8 +55,17 @@ test_that("WRB, SiBCS and USDA cards get no national section", {
   skip_on_cran()
   p <- make_ferralsol_canonical()
   for (r in list(classify_wrb2022(p, on_missing = "silent"), classify_sibcs(p))) {
-    expect_identical(soilKey:::.html_national_sections(r), "")
-    expect_identical(soilKey:::.rmd_national_sections(r), "")
+    # v0.9.522 (Hugo, 2026-12-16, WRB provisional flag): a WRB name reached
+    # past undecided reference soil groups lists them in
+    # $provisional_because, so its card shows them, as a USDA card does
+    # since 0.9.495; nothing else of the national sections
+    if (length(r$provisional_because)) {
+      expect_match(soilKey:::.html_national_sections(r), "rsgs: <code>")
+      expect_false(grepl("<table>", soilKey:::.html_national_sections(r), fixed = TRUE))
+    } else {
+      expect_identical(soilKey:::.html_national_sections(r), "")
+      expect_identical(soilKey:::.rmd_national_sections(r), "")
+    }
     expect_false(soilKey:::.result_is_experimental(r))
   }
   # v0.9.495 (Hugo, 2026-12-08): a USDA name reached past undecided orders

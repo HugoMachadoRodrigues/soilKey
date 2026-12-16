@@ -8,8 +8,9 @@
 # every subtype and variety property of the type's table with its verdict
 # ($qualifiers$status). The helpers below read those fields for the HTML and
 # PDF reports; the Pro app calls the same ones, so the two say the same thing.
-# A WRB, SiBCS or USDA result has none of the fields, and its report is
-# byte-identical to before.
+# A WRB, SiBCS or USDA result has no $levels; since 0.9.495 (USDA) and
+# 0.9.522 (WRB, Hugo, 2026-12-16) a name reached past undecided classes
+# lists them in $provisional_because, and its card shows them.
 # =============================================================================
 
 # The systems a report runs on a PedonRecord: registry ids in registry order.

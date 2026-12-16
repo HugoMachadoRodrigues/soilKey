@@ -391,7 +391,8 @@ report <- function(x,
       sprintf('<div class="qualifiers">%s</div>\n', paste(qual_html, collapse = "")),
     prior_html,
     # the national systems' levels, provisional classes and Hungarian
-    # properties; "" for WRB, SiBCS and USDA (R/report-national.R)
+    # properties; for WRB and USDA only the provisional classes, if any;
+    # "" for SiBCS (R/report-national.R)
     .html_national_sections(res),
     sprintf('<h3>%s</h3>\n', .report_msg("report.key_trace")),
     sprintf(.report_msg("report.trace_table"),

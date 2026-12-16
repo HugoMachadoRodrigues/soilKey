@@ -128,6 +128,18 @@ classify_sk_mksp <- function(pedon, rules = NULL,
     x <- .mksp_analyse(pedon)$x
     if (!is.null(x$notation_why))
       res$warnings <- c(res$warnings, sprintf("Horizon notation: %s.", x$notation_why))
+    # v0.9.522 (Hugo, 2026-12-16, thin mollic A): the reason the neighbouring
+    # types are left undecided, in the warnings and in $ambiguities (the
+    # notes of an undecided test do not reach the warnings otherwise)
+    thin <- .mksp_analyse(pedon)$thin_am_note
+    if (!is.null(thin)) {
+      res$warnings <- c(res$warnings, paste0("Note: ", thin, "."))
+      res$ambiguities <- lapply(res$ambiguities, function(a) {
+        if (is.list(a) && identical(a$level, "types") && a$rsg_code %in% c("\u010cM", "RM", "HM", "LM", "KM") &&
+            grepl("could not be evaluated", a$reason %||% "")) a$reason <- paste0("Indeterminate -- ", thin)
+        a
+      })
+    }
   }
   notes <- .ie_trace_field(res$trace, "mksp_notes")
   if (length(notes)) res$warnings <- c(res$warnings, paste0("Note: ", unique(notes), "."))

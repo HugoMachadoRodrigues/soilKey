@@ -1,3 +1,42 @@
+# soilKey 0.9.522
+
+Six fixes decided by Hugo on 2026-12-16, five to the provisional Slovak
+MKSP key (`classify_sk_mksp()`, 0.9.521) and one to the WRB 2022 result.
+The readings are in `inst/rules/sk_mksp/readings.yaml`; the tests in
+`tests/testthat/test-v09522-sk_mksp.R`.
+
+* Hortizem: a measured value beats the Ako letter. An Ako whose recorded
+  data fail the full hortic test (worm holes measured at 5 %, for example)
+  is no longer a Hortizem by its letter. Where the hortic measurements are
+  not recorded, the Ako still decides, with a note.
+* The note "a Bv over 15 cm on carbonate rock is a Kambizem" (audit D4) is
+  given only where the substrate is carbonate or carbonate-silicate rock.
+* Alluvial layering is not evidence of a Bv: where the fluvial origin of the
+  site is recorded, or the row or the row below has a fluvial
+  `layer_origin` or `rock_origin`, the sign "more clay than the row below"
+  does not count. A Fluvizem with its designations stripped now reaches the
+  Fluvizem (provisional) instead of the Kambizem.
+* The Regozem takes only an ochric A (Ao), as in MKSP 2000, or an Au up to
+  30 cm: an A that is an Am by the key's colour, humus and saturation
+  criteria is not an Ao at any thickness, so a dark, base-saturated A of
+  10 cm or less no longer passes. With the colour or saturation of the A
+  not recorded, the Regozem is undecided.
+* A mollic A (Am) of 11 to 29 cm on loose sediments or over a luvic B,
+  which got no type, is now left undecided between the neighbouring types,
+  named in `$ambiguities` and in a note: Cernozem and Regozem on loose
+  sediments; Cernozem and Hnedozem (or Luvizem, with an E above the Bt)
+  over a luvic B. Generalised: any Am thinner than 30 cm that no type takes
+  (a dark, base-saturated A of 10 cm or less on sand included, or one over a
+  Bv, with the Kambizem as a candidate) is undecided between the neighbours.
+* WRB 2022: `classify_wrb2022()` now lists the reference soil groups left
+  undecided before the assigned one in `$provisional_because` ("rsgs:TC",
+  ...), as the hierarchical, USDA and FAO keys do. Since 0.9.474 such a
+  result was graded C at most and warned, but `$provisional_because` stayed
+  empty, so the WRB name of the Technozem example, Haplic Phaeozem
+  (Hypertechnic) past undecided Technosols, was not flagged provisional.
+  The WRB card of the HTML and PDF reports now shows these groups under
+  "Provisional", as a USDA card does since 0.9.495.
+
 # soilKey 0.9.521
 
 * New system `sk_mksp` (aliases `mksp`, `mksp2014`, `slovak`, `slovakia`,
