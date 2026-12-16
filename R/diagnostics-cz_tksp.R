@@ -429,6 +429,10 @@
   tech <- tryCatch(technic_features(pedon)$passed, error = function(e) NA)
   f$antropozem <- if (cover) .cz_tv(TRUE, notes = "item 24: transported material or artefacts (20 % or more) from the surface to 50 cm (soilKey's reading)")
     else if (isTRUE(tech)) .cz_tv(TRUE, notes = "item 24: technic features of WRB 2022")
+    # v0.9.521 (Hugo, 2026-12-16, D7 follow-up): the material is there but a
+    # top or bottom depth of the upper rows is not recorded: undecided
+    else if (length(up_na <- which(x$mineral & (is.na(x$top) | x$top < 50))) && all(am[up_na]) &&
+             (anyNA(x$top[up_na]) || anyNA(x$bot[up_na]))) .cz_tv(NA, c("top_cm", "bottom_cm"))
     else .cz_tv(FALSE, notes = "item 24: artefacts and transported material not recorded are absent")
 
   # ---- Salisoly (item 15, ZP I p. 34): EC of the saturated extract 8 dS/m

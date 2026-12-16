@@ -676,6 +676,19 @@
   # suffix i, e or a, are neither peat nor humolit (Litozem organogenna,
   # thick mor); only an Ot, Oh, H or an unlettered organic row is peat
   litter <- .mksp_letter(x, .mksp_code(x, "O", "^[om]"), .mksp_code(x, "O", "^[iea]")) %in% TRUE
+  # v0.9.521 (Hugo, 2026-12-16, audit A5): only the FAO Guidelines (and the
+  # WRB) keep peat in H; Soil Taxonomy, NASIS and the SSM write peat as Oi,
+  # Oe, Oa. Declared as one of those, the O with i, e or a is read by its
+  # combustible matter; with nothing declared, the letter cannot tell
+  # litter from peat and the row is undecided
+  dk <- tryCatch(.desg_declared_key(pedon$site %||% list()), error = function(e) NA_character_)
+  if (isFALSE(x$mksp) && !isTRUE(grepl("^(fao|faowrb|wrbfao|faoguidelines|guidelines|wrb)", dk))) {
+    fao_o <- .mksp_code(x, "O", "^[iea]") & litter
+    litter[fao_o] <- FALSE
+    if (!isTRUE(grepl("^(usda|kst|soiltaxonomy|keystosoiltaxonomy|nasis|ncss|ssm|soilsurveymanual)", dk))) {
+      peat[fao_o & peat %in% TRUE] <- NA; humo[fao_o & humo %in% TRUE] <- NA
+    }
+  }
   peat[litter] <- FALSE; humo[litter] <- FALSE
   # v0.9.521 (Hugo, 2026-12-16, audit A6): the Organozem kultizemna (an Akp
   # over the peat, 2000 p. 57): the peat run may start below mineral A rows

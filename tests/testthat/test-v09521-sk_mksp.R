@@ -584,3 +584,22 @@ test_that("thresholds: Bn ESP 15 and pH 8.4; Bt ratio 1.2 and 15 cm; Bv 15 cm; C
   expect_identical(.sk_type(am(11)), "RA")
   expect_false(identical(.sk_type(am(10)), "RA"))
 })
+
+test_that("A5 follow-up: Oe/Oa are peat in Soil Taxonomy notation, litter in FAO, undecided when undeclared", {
+  p <- make_sk_mksp_example("organozem")
+  p$horizons$designation <- c("Oe", "Oa", "Cg")
+  q <- p; q$site$designation_system <- "usda"
+  expect_identical(classify_sk_mksp(q)$name, "Organozem")
+  q <- p; q$site$designation_system <- "fao"
+  expect_false(identical(classify_sk_mksp(q)$name, "Organozem"))
+  q <- p; q$site$designation_system <- NULL
+  r <- classify_sk_mksp(q)
+  expect_true(length(r$ambiguities) > 0)
+})
+
+test_that("D7 follow-up: Czech Antropozem with no top depth is undecided, not absent", {
+  p <- make_cz_tksp_example("antropozem")
+  p$horizons$top_cm[1] <- NA
+  r <- classify_cz_tksp(p)
+  expect_true(any(vapply(r$ambiguities, function(a) identical(a$rsg_code, "ANT"), NA)))
+})
