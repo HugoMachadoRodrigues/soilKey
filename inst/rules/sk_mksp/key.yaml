@@ -1,0 +1,254 @@
+# The 24 types of the Slovak MKSP 2014 (Saksa and Fulajtar 2017, Table 1),
+# keyed with the criteria of MKSP 2000 (Saly et al. 2000) as Hugo decided on
+# 2026-12-15 (reading sheet items 1-30, readings.yaml). The text gives no
+# first-match rule: the types are tested in the precedence of item 4 (b),
+# from the most specific to the most general (Technozem ... Regozem). The
+# group is not keyed (item 2): each type names its 2014 group (named as
+# Table 1 prints it, in the genitive of 'skupina ... pod'), and
+# classify_sk_mksp() adds it to the result. A type left undecided does not
+# stop the key: the name is provisional and the undecided ones are listed
+# (classify_hierarchical()). No residual type (item 6). Names and the 2000
+# codes as printed; Umbrizem, Hortizem and Technozem have no printed code
+# (UZ, HZ, TZ are soilKey's). Criteria paraphrased; criterion_mksp() in
+# R/diagnostics-sk_mksp.R.
+
+version: "MKSP 2000 criteria under the MKSP 2014 names (provisional)"
+source: "Saly et al. (2000) pp. 11-61; Saksa and Fulajtar (2017) pp. 57-71; decision sheet item 4"
+
+groups:
+  - code: "G01"
+    name: "iniciálnych"
+    name_en: "initial soils"
+  - code: "G02"
+    name: "rendzinových"
+    name_en: "rendzina soils"
+  - code: "G03"
+    name: "molických"
+    name_en: "mollic soils"
+  - code: "G04"
+    name: "vertických"
+    name_en: "vertic soils"
+  - code: "G05"
+    name: "umbrických"
+    name_en: "umbric soils"
+  - code: "G06"
+    name: "ilimerických"
+    name_en: "illimerised (luvic) soils"
+  - code: "G07"
+    name: "kambických"
+    name_en: "cambic soils"
+  - code: "G08"
+    name: "andických"
+    name_en: "andic soils"
+  - code: "G09"
+    name: "podzolových"
+    name_en: "podzolic soils"
+  - code: "G10"
+    name: "hygromorfných"
+    name_en: "hydromorphic soils"
+  - code: "G11"
+    name: "organických"
+    name_en: "organic soils"
+  - code: "G12"
+    name: "salinických"
+    name_en: "saline and sodic soils"
+  - code: "G13"
+    name: "kultivačných"
+    name_en: "cultivated soils"
+  - code: "G14"
+    name: "technogénnych"
+    name_en: "technogenic soils"
+
+types:
+  - code: "TZ"
+    name: "Technozem"
+    group: "G14"
+    page: "SF p. 63; 2000 pp. 15-16, 29-30"
+    tests:
+      all_of:
+        - criterion_mksp: {name: technozem}
+    notes: "New in 2014, no criterion in hand (item 9 (a)): the Technosols of WRB 2022, or a transported material of the technogenic class (at) of 35 cm or more. Code of soilKey: none printed for 2014."
+  - code: "AN"
+    name: "Antrozem"
+    group: "G14"
+    page: "2000 p. 61; SF p. 63"
+    tests:
+      all_of:
+        - criterion_mksp: {name: antrozem}
+    notes: "Transported material of 35 cm or more from the surface that is not technogenic (item 9 (a)); not recorded, absent."
+  - code: "HZ"
+    name: "Hortizem"
+    group: "G13"
+    page: "SF p. 63; Sobocká 2011 pp. 122-123"
+    tests:
+      all_of:
+        - criterion_mksp: {name: hortizem}
+    notes: "New in 2014, no criterion in hand (item 8): the hortic horizon of WRB 2022, the Ako, or a Kultizem with a garden use recorded. Code of soilKey: none printed for 2014."
+  - code: "KT"
+    name: "Kultizem"
+    group: "G13"
+    page: "2000 pp. 15, 60; SF p. 63"
+    tests:
+      all_of:
+        - criterion_mksp: {name: kultizem}
+    notes: "Cultivation recorded deeper than 35 cm, or an Akm/Akj reaching below 35 cm (item 10 (a))."
+  - code: "OM"
+    name: "Organozem"
+    group: "G11"
+    page: "2000 pp. 12, 57; SF p. 62"
+    tests:
+      all_of:
+        - criterion_mksp: {name: organozem}
+    notes: "Ot over 30 cm or Ot and Oh over 50 cm from the top of the peat; Ot of 10 cm on hard rock (item 12 (a))."
+  - code: "SK"
+    name: "Slanisko"
+    group: "G12"
+    page: "2000 pp. 14-15, 58; SF p. 63"
+    tests:
+      all_of:
+        - criterion_mksp: {name: slanisko}
+    notes: "An S horizon over 15 cm; absent when nothing suggests salts (item 22 (b))."
+  - code: "SC"
+    name: "Slanec"
+    group: "G12"
+    page: "2000 pp. 21, 59; SF p. 63"
+    tests:
+      all_of:
+        - criterion_mksp: {name: slanec}
+    notes: "A Bn horizon over 15 cm; absent when nothing suggests sodium (item 22 (b))."
+  - code: "SA"
+    name: "Smonica"
+    group: "G04"
+    page: "2000 pp. 14, 46; SF p. 60"
+    tests:
+      all_of:
+        - criterion_mksp: {name: smonica}
+    notes: "An Am with clay over 30 % to 60 cm, cracks over 1 cm and slickensides; wedge peds a sign only (item 11 (b))."
+  - code: "ČA"
+    name: "Čiernica"
+    group: "G03"
+    page: "2000 pp. 13-14, 48; SF p. 59"
+    tests:
+      all_of:
+        - criterion_mksp: {name: ciernica}
+    notes: "An Am with oxidation features (Amč) and a Gr or Gro within 100 cm (item 15 (a))."
+  - code: "AM"
+    name: "Andozem"
+    group: "G08"
+    page: "2000 pp. 14, 22, 53; SF p. 61"
+    tests:
+      all_of:
+        - criterion_mksp: {name: andozem}
+    notes: "Andic properties of WRB 2022 under a dark A; absent where nothing suggests volcanic material (item 13 (a))."
+  - code: "PZ"
+    name: "Podzol"
+    group: "G09"
+    page: "2000 pp. 18, 54; SF p. 61"
+    tests:
+      all_of:
+        - criterion_mksp: {name: podzol}
+    notes: "A Bs over 15 cm under an ochric or umbric A; the Ep is not required (item 14 (a))."
+  - code: "PG"
+    name: "Pseudoglej"
+    group: "G10"
+    page: "2000 pp. 18-19, 55; SF p. 62"
+    tests:
+      all_of:
+        - criterion_mksp: {name: pseudoglej}
+    notes: "A marbled Bg over 15 cm within 100 cm, no developed Bt, no Am (items 5 (b), 7)."
+  - code: "LI"
+    name: "Litozem"
+    group: "G01"
+    page: "2000 p. 39; SF p. 57"
+    tests:
+      all_of:
+        - criterion_mksp: {name: litozem}
+    notes: "Hard rock within 10 cm of the mineral surface."
+  - code: "RN"
+    name: "Ranker"
+    group: "G01"
+    page: "2000 p. 42; SF p. 57"
+    tests:
+      all_of:
+        - criterion_mksp: {name: ranker}
+    notes: "Over 50 % coarse fragments under the A, on silicate rock (item 26)."
+  - code: "UZ"
+    name: "Umbrizem"
+    group: "G05"
+    page: "SF p. 60; Juráni 2011 pp. 96-97"
+    tests:
+      all_of:
+        - criterion_mksp: {name: umbrizem}
+    notes: "New in 2014, no criterion in hand (item 7 (a)): an Au over 30 cm. Code of soilKey: none printed for 2014."
+  - code: "GL"
+    name: "Glej"
+    group: "G10"
+    page: "2000 pp. 19-20, 56; SF p. 62"
+    tests:
+      all_of:
+        - criterion_mksp: {name: glej}
+    notes: "A reduced Gr starting within 50 cm; in a light soil, a water table within 50 cm (items 15 (a), 28)."
+  - code: "ČM"
+    name: "Černozem"
+    group: "G03"
+    page: "2000 p. 47; SF p. 59"
+    tests:
+      all_of:
+        - criterion_mksp: {name: cernozem}
+    notes: "An Am of 30 cm or more on unconsolidated sediments (item 19 (a))."
+  - code: "LM"
+    name: "Luvizem"
+    group: "G06"
+    page: "2000 pp. 16-18, 50; SF p. 60"
+    tests:
+      all_of:
+        - criterion_mksp: {name: luvizem}
+    notes: "An El and a Bt under an ochric A (item 21)."
+  - code: "HM"
+    name: "Hnedozem"
+    group: "G06"
+    page: "2000 pp. 17-18, 49; SF p. 60"
+    tests:
+      all_of:
+        - criterion_mksp: {name: hnedozem}
+    notes: "A Bt under an ochric or umbric A (item 21)."
+  - code: "RA"
+    name: "Rendzina"
+    group: "G02"
+    page: "2000 pp. 43-44; SF p. 58"
+    tests:
+      all_of:
+        - criterion_mksp: {name: rendzina}
+    notes: "An Am (or an Au up to 30 cm) on hard carbonate rock (items 7, 25)."
+  - code: "PR"
+    name: "Pararendzina"
+    group: "G02"
+    page: "2000 p. 45; SF p. 58"
+    tests:
+      all_of:
+        - criterion_mksp: {name: pararendzina}
+    notes: "Any A (an Au up to 30 cm) on carbonate-silicate rock (items 7, 25)."
+  - code: "KM"
+    name: "Kambizem"
+    group: "G07"
+    page: "2000 pp. 19, 51-52; SF pp. 58-59, 61"
+    tests:
+      all_of:
+        - criterion_mksp: {name: kambizem}
+    notes: "A Bv over 15 cm with no E above it, under an ochric or umbric A (items 5 (b), 29)."
+  - code: "FM"
+    name: "Fluvizem"
+    group: "G01"
+    page: "2000 p. 41; SF p. 58"
+    tests:
+      all_of:
+        - criterion_mksp: {name: fluvizem}
+    notes: "An ochric A on fluvial sediments recorded, no Gr within 50 cm (items 5 (b), 27)."
+  - code: "RM"
+    name: "Regozem"
+    group: "G01"
+    page: "2000 p. 40; SF p. 57"
+    tests:
+      all_of:
+        - criterion_mksp: {name: regozem}
+    notes: "An ochric A (or an Au up to 30 cm) on unconsolidated sediments that are not fluvial (items 6, 7, 27)."

@@ -207,13 +207,15 @@
 # notation (.CZ_DECLARED) is a notation of today, read by its own predicate
 # like the KA5, so that .wrb_no_b_master_read() does not read its G, K, S, M
 # and T as masters of the FAO Guidelines.
+# v0.9.521 (Hugo, 2026-12-15, sk_mksp item 30): the Slovak MKSP notation
+# (.MKSP_DECLARED, R/diagnostics-sk_mksp.R) likewise.
 .desg_declared_notation_read <- function(site) {
   k <- .desg_declared_key(site)
   if (is.na(k)) return(NA_character_)
   if (k %in% .DESG_OLD_DECLARED || .asc_key_is_asc(k)) return("old")
   if (grepl(.DESG_PRESENT_DECLARED_RE, k) || .za_key_is_za(k) || .ka5_key_is_ka5(k) ||
       .ka5_key_is_ka6(k) || .kidpr_key_is_ru(k) || .rp_key_is_rp(k) ||
-      .srts_key_is_srts(k) || .cz_key_is_tksp(k)) return("present")
+      .srts_key_is_srts(k) || .cz_key_is_tksp(k) || .mksp_key_is_mksp(k)) return("present")
   NA_character_
 }
 
