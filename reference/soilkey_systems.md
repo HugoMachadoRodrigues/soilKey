@@ -60,58 +60,61 @@ soilkey_systems()
 #> 23  ie_sis2014
 #> 24     cz_tksp
 #> 25  id_ktn2014
-#>                                                                       name
-#> 1                                                                 WRB 2022
-#> 2                                                       SiBCS, 5th edition
-#> 3                                                       USDA Soil Taxonomy
-#> 4                      Canadian System of Soil Classification, 3rd edition
-#> 5                              Australian Soil Classification, 3rd edition
-#> 6                             New Zealand Soil Classification, 4th edition
-#> 7    Hungarian diagnostic soil classification (2024, second approximation)
-#> 8                               Soil Classification System of Japan (2017)
-#> 9                 Comprehensive Soil Classification System of Japan (2011)
-#> 10                                  French soil classification CPCS (1967)
-#> 11                         Russian soil classification (Field Guide, 2008)
-#> 12                                   French Référentiel pédologique (2008)
-#> 13 German soil classification (Bodenkundliche Kartieranleitung, KA5, 2005)
-#> 14                                South African soil classification (1991)
-#> 15                           Chinese Soil Taxonomy (2001, English edition)
-#> 16                                        FAO-Unesco Revised Legend (1988)
-#> 17                                                FAO-Unesco Legend (1974)
-#> 18                Dutch soil classification (De Bakker and Schelling 1989)
-#> 19     Polish soil classification (Systematyka gleb Polski, 6th ed., 2019)
-#> 20                  Austrian soil classification (OeBS 2000, revised 2011)
-#> 21   Cuban soil classification (Clasificación de los Suelos de Cuba, 2015)
-#> 22                                      Romanian soil taxonomy (SRTS 2012)
-#> 23                 Irish Soil Classification (Irish SIS, Simo et al. 2014)
-#> 24                  Czech Taxonomic Soil Classification System (TKSP 2011)
-#> 25             Indonesian National Soil Classification (KTN 2014, Edisi-1)
-#>                                                                                                                                                        edition
-#> 1                                                                                                                                           4th edition (2022)
-#> 2                                                                                                                                           5th edition (2018)
-#> 3                                                                                                                                          13th edition (2022)
-#> 4                                                                                                                                           3rd edition (1998)
-#> 5                                                                                                3rd edition (2021), online version with errata (25 June 2026)
-#> 6                                                                                                          4th edition (2026), Quarto source of 7 October 2026
-#> 7                                                                                                                        Second approximation (Útmutató, 2024)
-#> 8                                                                                     Soil Classification System of Japan (2017), Japanese Society of Pedology
-#> 9                                                                         Comprehensive Soil Classification System of Japan, First Approximation (2011), NIAES
-#> 10                                                                  Classification des sols, édition 1967, Commission de Pédologie et de Cartographie des Sols
-#> 11                                                                               Полевой определитель почв России, Почвенный институт им. В.В. Докучаева, 2008
-#> 12                                                                                                     Référentiel pédologique 2008, AFES, Éditions Quæ (2009)
-#> 13                                                                                 Bodenkundliche Kartieranleitung, 5. Auflage, Ad-hoc-AG Boden, Hannover 2005
-#> 14                                                                                             Soil classification: a taxonomic system for South Africa (1991)
-#> 15                                                                                                  Chinese Soil Taxonomy, English edition, Science Press 2001
-#> 16                                                           World Soil Resources Report 60, FAO 1988; corrected reprint 1990; ISRIC Technical Paper 20 (1997)
-#> 17                                                                                         Soil Map of the World 1:5 000 000, Vol. I Legend, Unesco Paris 1974
-#> 18                                                                                 2nd edition (1989), with the key as used in WOt-technical report 273 (2024)
-#> 19                                                                               Systematyka gleb Polski, 6th edition (Polskie Towarzystwo Gleboznawcze, 2019)
-#> 20                                            Österreichische Bodensystematik 2000, revidierte Fassung von 2011 (Mitt. Österr. Bodenkundl. Ges. 79, Wien 2011)
-#> 21                                                                                             Clasificación de los Suelos de Cuba 2015, Ediciones INCA (2015)
-#> 22                                                               Sistemul Român de Taxonomie a Solurilor (SRTS), 2012, pre-editorial version (ICPA, Bucureşti)
-#> 23                                                                                 Irish Soil Information System, Final Technical Report 10 (EPA STRIVE, 2014)
-#> 24 Taxonomický klasifikační systém půd České republiky, 2nd ed. (Němeček et al. 2011), built from the ČZU teaching texts of 2020-2021 and the web list of 2001
-#> 25                                                                                   Petunjuk Teknis Klasifikasi Tanah Nasional, Edisi-1 (BBSDLP, Bogor, 2014)
+#> 26     sk_mksp
+#>                                                                             name
+#> 1                                                                       WRB 2022
+#> 2                                                             SiBCS, 5th edition
+#> 3                                                             USDA Soil Taxonomy
+#> 4                            Canadian System of Soil Classification, 3rd edition
+#> 5                                    Australian Soil Classification, 3rd edition
+#> 6                                   New Zealand Soil Classification, 4th edition
+#> 7          Hungarian diagnostic soil classification (2024, second approximation)
+#> 8                                     Soil Classification System of Japan (2017)
+#> 9                       Comprehensive Soil Classification System of Japan (2011)
+#> 10                                        French soil classification CPCS (1967)
+#> 11                               Russian soil classification (Field Guide, 2008)
+#> 12                                         French Référentiel pédologique (2008)
+#> 13       German soil classification (Bodenkundliche Kartieranleitung, KA5, 2005)
+#> 14                                      South African soil classification (1991)
+#> 15                                 Chinese Soil Taxonomy (2001, English edition)
+#> 16                                              FAO-Unesco Revised Legend (1988)
+#> 17                                                      FAO-Unesco Legend (1974)
+#> 18                      Dutch soil classification (De Bakker and Schelling 1989)
+#> 19           Polish soil classification (Systematyka gleb Polski, 6th ed., 2019)
+#> 20                        Austrian soil classification (OeBS 2000, revised 2011)
+#> 21         Cuban soil classification (Clasificación de los Suelos de Cuba, 2015)
+#> 22                                            Romanian soil taxonomy (SRTS 2012)
+#> 23                       Irish Soil Classification (Irish SIS, Simo et al. 2014)
+#> 24                        Czech Taxonomic Soil Classification System (TKSP 2011)
+#> 25                   Indonesian National Soil Classification (KTN 2014, Edisi-1)
+#> 26 Morphogenetic Soil Classification System of Slovakia (MKSP 2014, provisional)
+#>                                                                                                                                                                                            edition
+#> 1                                                                                                                                                                               4th edition (2022)
+#> 2                                                                                                                                                                               5th edition (2018)
+#> 3                                                                                                                                                                              13th edition (2022)
+#> 4                                                                                                                                                                               3rd edition (1998)
+#> 5                                                                                                                                    3rd edition (2021), online version with errata (25 June 2026)
+#> 6                                                                                                                                              4th edition (2026), Quarto source of 7 October 2026
+#> 7                                                                                                                                                            Second approximation (Útmutató, 2024)
+#> 8                                                                                                                         Soil Classification System of Japan (2017), Japanese Society of Pedology
+#> 9                                                                                                             Comprehensive Soil Classification System of Japan, First Approximation (2011), NIAES
+#> 10                                                                                                      Classification des sols, édition 1967, Commission de Pédologie et de Cartographie des Sols
+#> 11                                                                                                                   Полевой определитель почв России, Почвенный институт им. В.В. Докучаева, 2008
+#> 12                                                                                                                                         Référentiel pédologique 2008, AFES, Éditions Quæ (2009)
+#> 13                                                                                                                     Bodenkundliche Kartieranleitung, 5. Auflage, Ad-hoc-AG Boden, Hannover 2005
+#> 14                                                                                                                                 Soil classification: a taxonomic system for South Africa (1991)
+#> 15                                                                                                                                      Chinese Soil Taxonomy, English edition, Science Press 2001
+#> 16                                                                                               World Soil Resources Report 60, FAO 1988; corrected reprint 1990; ISRIC Technical Paper 20 (1997)
+#> 17                                                                                                                             Soil Map of the World 1:5 000 000, Vol. I Legend, Unesco Paris 1974
+#> 18                                                                                                                     2nd edition (1989), with the key as used in WOt-technical report 273 (2024)
+#> 19                                                                                                                   Systematyka gleb Polski, 6th edition (Polskie Towarzystwo Gleboznawcze, 2019)
+#> 20                                                                                Österreichische Bodensystematik 2000, revidierte Fassung von 2011 (Mitt. Österr. Bodenkundl. Ges. 79, Wien 2011)
+#> 21                                                                                                                                 Clasificación de los Suelos de Cuba 2015, Ediciones INCA (2015)
+#> 22                                                                                                   Sistemul Român de Taxonomie a Solurilor (SRTS), 2012, pre-editorial version (ICPA, Bucureşti)
+#> 23                                                                                                                     Irish Soil Information System, Final Technical Report 10 (EPA STRIVE, 2014)
+#> 24                                     Taxonomický klasifikační systém půd České republiky, 2nd ed. (Němeček et al. 2011), built from the ČZU teaching texts of 2020-2021 and the web list of 2001
+#> 25                                                                                                                       Petunjuk Teknis Klasifikasi Tanah Nasional, Edisi-1 (BBSDLP, Bogor, 2014)
+#> 26 Morfogenetický klasifikačný systém pôd Slovenska, 2nd revised ed. (SPS 2014), class names as Saksa and Fulajtár (2017) list them, keyed with the criteria of the 1st edition (Šály et al. 2000)
 #>          status           classifier
 #> 1        stable     classify_wrb2022
 #> 2        stable       classify_sibcs
@@ -138,6 +141,7 @@ soilkey_systems()
 #> 23 experimental  classify_ie_sis2014
 #> 24 experimental     classify_cz_tksp
 #> 25 experimental  classify_id_ktn2014
+#> 26 experimental     classify_sk_mksp
 #>                                            levels
 #> 1                                            rsgs
 #> 2    ordens, subordens, grandes_grupos, subgrupos
@@ -164,6 +168,7 @@ soilkey_systems()
 #> 23                        great_groups, subgroups
 #> 24                                 classes, types
 #> 25                                   jenis, macam
+#> 26                                          types
 #>                                        aliases default
 #> 1                                          wrb    TRUE
 #> 2                                        sibcs    TRUE
@@ -190,4 +195,5 @@ soilkey_systems()
 #> 23           ie_sis, irish_sis, irish, ireland   FALSE
 #> 24          tksp, tksp2011, czech, czechia, cz   FALSE
 #> 25 id_ktn, ktn2014, ktn, indonesia, indonesian   FALSE
+#> 26        mksp, mksp2014, slovak, slovakia, sk   FALSE
 ```

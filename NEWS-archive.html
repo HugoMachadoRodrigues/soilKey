@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.520</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.521</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -8788,7 +8788,7 @@ ES.csv (5.2 MB):  124 perfis,   410 horizontes, 100% Munsell
 <div class="section level2">
 <h2 id="smoke-test-on-real-febr-data">Smoke test on real FEBR data<a class="anchor" aria-label="anchor" href="#smoke-test-on-real-febr-data"></a></h2>
 <div class="sourceCode" id="cb73"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://hugomachadorodrigues.github.io/soilKey/">soilKey</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/HugoMachadoRodrigues/soilKey" class="external-link">soilKey</a></span><span class="op">)</span></span>
 <span><span class="va">pedons</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/read_febr_pedons.html">read_febr_pedons</a></span><span class="op">(</span><span class="st">"ctb0039"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; ctb0039: 8 perfis (Munsell em 8), 35 horizons total.</span></span>
 <span></span>
@@ -8836,7 +8836,7 @@ ES.csv (5.2 MB):  124 perfis,   410 horizontes, 100% Munsell
 <span>                          ref <span class="op">=</span> <span class="st">"v0.9.56"</span>, force <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu">.rs.restartR</span><span class="op">(</span><span class="op">)</span>  <span class="co"># restart R / fresh session</span></span>
 <span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://hugomachadorodrigues.github.io/soilKey/">soilKey</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/HugoMachadoRodrigues/soilKey" class="external-link">soilKey</a></span><span class="op">)</span></span>
 <span><span class="va">ufs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"RJ"</span>, <span class="st">"SP"</span>, <span class="st">"MG"</span>, <span class="st">"ES"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/files2.html" class="external-link">dir.create</a></span><span class="op">(</span><span class="st">"./soil_data/embrapa_bdsolos"</span>, showWarnings <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>           recursive <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
@@ -8998,7 +8998,7 @@ ES.csv (5.2 MB):  124 perfis,   410 horizontes, 100% Munsell
 <p>The “container reproducibility” release. Adds a Dockerfile + a GitHub Actions workflow that builds and publishes a container image to <strong>ghcr.io/HugoMachadoRodrigues/soilKey</strong> on every git tag.</p>
 <div class="section level2">
 <h2 id="whats-shipped-5">What’s shipped<a class="anchor" aria-label="anchor" href="#whats-shipped-5"></a></h2>
-<ul><li><p><strong><code>Dockerfile</code></strong> – FROM <code>rocker/r-ver:4.4.0</code>, installs the GDAL/GEOS/PROJ stack required by <code>terra</code>, the dependency closure of soilKey + key Suggests (<code>terra</code>, <code>foreign</code>, <code>pls</code>, <code>munsellinterpol</code>, <code>shiny</code>, <code>DT</code>). Build-time smoke test (<code><a href="https://hugomachadorodrigues.github.io/soilKey/">library(soilKey)</a></code>) so a broken image fails to publish.</p></li>
+<ul><li><p><strong><code>Dockerfile</code></strong> – FROM <code>rocker/r-ver:4.4.0</code>, installs the GDAL/GEOS/PROJ stack required by <code>terra</code>, the dependency closure of soilKey + key Suggests (<code>terra</code>, <code>foreign</code>, <code>pls</code>, <code>munsellinterpol</code>, <code>shiny</code>, <code>DT</code>). Build-time smoke test (<code><a href="https://github.com/HugoMachadoRodrigues/soilKey" class="external-link">library(soilKey)</a></code>) so a broken image fails to publish.</p></li>
 <li><p><strong><code>.dockerignore</code></strong> – excludes <code>soil_data/</code>, <code>.git/</code>, <code>*.tif</code>, <code>*.shp</code>, R build artefacts. Keeps the build context lean.</p></li>
 <li><p><strong><code>.github/workflows/docker.yaml</code></strong> – triggers on <code>v*</code> git tags, runs <code>docker buildx</code>, pushes both <code>:&lt;version&gt;</code> and <code>:latest</code> tags to GHCR with cache-from/cache-to gha caching. Final step smoke-tests the published image.</p></li>
 </ul></div>

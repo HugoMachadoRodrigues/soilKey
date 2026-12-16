@@ -257,6 +257,19 @@ organic carbon per m2 for the Humik units).
 - [`make_id_ktn2014_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_id_ktn2014_example.md)
   : Example pedons for the Indonesian Jenis Tanah (KTN 2014)
 
+## Slovak MKSP (provisional, experimental)
+
+The 24 soil types of the Morphogenetic Soil Classification System of
+Slovakia in its 2014 edition, with the group derived from the type,
+keyed with the criteria of the 2000 edition (Saly et al. 2000) because
+the 2014 book is not in hand. Umbrizem, Hortizem and Technozem by
+stand-ins; every result provisional, evidence grade C at most.
+
+- [`classify_sk_mksp()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_sk_mksp.md)
+  : Classify a pedon in the Slovak MKSP (provisional key)
+- [`make_sk_mksp_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_sk_mksp_example.md)
+  : Example pedons for the Slovak soil types (MKSP)
+
 ## French Referentiel pedologique 2008 (experimental)
 
 The references of the Referentiel pedologique 2008 (AFES), named in

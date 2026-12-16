@@ -1,5 +1,84 @@
 # Changelog
 
+## soilKey 0.9.521
+
+- New system `sk_mksp` (aliases `mksp`, `mksp2014`, `slovak`,
+  `slovakia`, `sk`; order 26 in the registry, experimental):
+  [`classify_sk_mksp()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_sk_mksp.md)
+  keys a pedon to the 24 soil types of the Morphogenetic Soil
+  Classification System of Slovakia in its edition in force (MKSP 2014,
+  Societas pedologica slovaca), and gives the group (one of 14) that
+  holds the type. The 2014 book is not in hand: as Hugo decided on
+  2026-12-15 (all 30 items of the reading sheet), the key uses the class
+  names of 2014, as Saksa and Fulajtar (2017) list them, with the
+  criteria of the first edition (Saly et al. 2000). Every result is
+  provisional, with evidence grade C at most, and its warnings carry the
+  readings it rests on. Subtypes and varieties are not keyed. This
+  supersedes, for the key, item 1 of the readings of 0.9.508; the label
+  reader
+  [`translate_sk_mksp_label()`](https://hugomachadorodrigues.github.io/soilKey/reference/translate_sk_mksp_label.md)
+  is unchanged, and the key now reports through it the WRB 2022 groups
+  proposed for the type it assigns.
+- The types are tested in soilKey’s precedence (item 4): Technozem,
+  Antrozem, Hortizem, Kultizem, Organozem, Slanisko, Slanec, Smonica,
+  Ciernica, Andozem, Podzol, Pseudoglej, Litozem, Ranker, Umbrizem,
+  Glej, Cernozem, Luvizem, Hnedozem, Rendzina, Pararendzina, Kambizem,
+  Fluvizem, Regozem. The group is derived from the type (item 2) and
+  added to the result as a level of its own. A profile that fits no type
+  gets none (item 6).
+- The three types new in 2014 have no criterion in hand and are read by
+  stand-ins (items 7-9): Umbrizem by an umbric Au over 30 cm, Hortizem
+  by the hortic horizon of WRB 2022 (or a Kultizem with a garden use
+  recorded), Technozem by the Technosols of WRB 2022 or a technogenic
+  transported material. They have no printed code; soilKey codes them
+  UZ, HZ and TZ.
+- The horizons of MKSP 2000 are read from data first and from the
+  designation where data are missing (`R/diagnostics-sk_mksp.R`): Am, Au
+  and Ao by thickness, humus, colour and base saturation; Gr and Gro by
+  chroma, hue and reduced share; Bt by clay films or the clay increase;
+  Bs, Bv, Bg, El by their comparisons; peat and humolit by combustible
+  matter; the substrate class from the MKSP substrate codes. The
+  chemical limits of the Bt and Bg fail only when measured, and the S
+  and Bn horizons count as absent when nothing suggests salts or sodium
+  (item 22, an exception to the general rule). The MKSP notation is read
+  when declared (`site$designation_system` “mksp”, “mksp2000”,
+  “mksp2014”, “sk_mksp”, “sk” or “slovak”) or recognised by an MKSP-only
+  sign (item 30).
+- Readings: `inst/rules/sk_mksp/readings.yaml` (the label reader’s ten,
+  the 30 items of the key and soilKey’s own readings); rules in
+  `inst/rules/sk_mksp/key.yaml` and `notation.yaml`.
+- [`make_sk_mksp_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_sk_mksp_example.md)
+  gives one example per type (all 14 groups); each keys to its type with
+  evidence grade C.
+- Registration: NAMESPACE, `_pkgdown.yml`, translations, the examples of
+  the app, the `designation_system` values of the site schema and the
+  shared notation reader.
+- Audit fixes and decisions D1-D7 (Hugo, 2026-12-16), after three audits
+  of the key. A calcareous C gives the rock class only when its
+  consolidation is known (an R row, or a C with 50 % or more coarse
+  fragments); otherwise rock or sediment stays undecided, so a Cernozem
+  with no parent material is no longer a Pararendzina (D1). The Hortizem
+  is tested only on a garden use or an Ako, and then with all the hortic
+  criteria of WRB 2022 (colour, base saturation, animal pores); P
+  recorded alone no longer makes a Hortizem (D2). Free Fe makes a Bs
+  only with free Al measured and a sign of acidity or accumulation (D3).
+  An A over a decarbonated Bv on carbonate rock is a Kambizem (D4).
+  Coarse fragments not recorded leave the Ranker undecided (D5). The Gro
+  needs a grey matrix and recorded oxidation features, with no gley hue
+  (D6).
+- Rows with no top depth keep their recorded order in the Slovak key and
+  in the Czech key
+  ([`classify_cz_tksp()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_cz_tksp.md)),
+  instead of being moved to the bottom of the profile (D7); every Czech
+  example keys as before.
+- Other fixes: substrate codes in `parent_material` are read only in
+  parentheses or as the whole value (“limestone at 40 cm” is no
+  Technozem); depths not recorded leave types undecided; litter and sod
+  are not peat; the Organozem under an Akp is reachable; Slovak “slien”,
+  “sedimentary” and “sandy” are read right; declared notations of the
+  FAO family have their letters read; separate Bv rows are not added up;
+  glaciofluvial and terrace deposits are not fluvial.
+
 ## soilKey 0.9.520
 
 - [`translate_ussr1977_label()`](https://hugomachadorodrigues.github.io/soilKey/reference/translate_ussr1977_label.md):

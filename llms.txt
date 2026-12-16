@@ -23,15 +23,15 @@ Twitter](https://img.shields.io/badge/X-%40Hugo__MRodrigues-000000.svg?style=fla
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--8070--8126-A6CE39.svg?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0000-0002-8070-8126)
 [![ResearchGate](https://img.shields.io/badge/ResearchGate-Hugo--Rodrigues--12-00CCBB.svg?style=flat-square&logo=researchgate&logoColor=white)](https://www.researchgate.net/profile/Hugo-Rodrigues-12)
 
-> **Automated soil profile classification under twenty-five systems: the
+> **Automated soil profile classification under twenty-six systems: the
 > World Reference Base (WRB 2022) and the FAO-Unesco legends of 1974 and
 > 1988, and the national systems of the United States, Brazil, Canada,
 > Australia, New Zealand, France (two), Germany, Russia, Hungary, Japan
 > (two), South Africa, China, Poland, Austria, the Netherlands, Cuba,
-> Romania, Ireland, the Czech Republic and Indonesia.** Each key is read
-> from its published text and runs in pure R from versioned YAML rules.
-> A language model may help extract data from field reports and photos,
-> but it never applies the key.
+> Romania, Ireland, the Czech Republic, Indonesia and Slovakia.** Each
+> key is read from its published text and runs in pure R from versioned
+> YAML rules. A language model may help extract data from field reports
+> and photos, but it never applies the key.
 
 **▶ Try it live — no install: [soilkeypro.com](https://soilkeypro.com)**
  ·  on CRAN (`install.packages("soilKey")`)  ·  development on GitHub.
@@ -1231,6 +1231,19 @@ organic carbon per m2 for the Humik units).
   2014)
 - [`make_id_ktn2014_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_id_ktn2014_example.md)
   : Example pedons for the Indonesian Jenis Tanah (KTN 2014)
+
+## Slovak MKSP (provisional, experimental)
+
+The 24 soil types of the Morphogenetic Soil Classification System of
+Slovakia in its 2014 edition, with the group derived from the type,
+keyed with the criteria of the 2000 edition (Saly et al. 2000) because
+the 2014 book is not in hand. Umbrizem, Hortizem and Technozem by
+stand-ins; every result provisional, evidence grade C at most.
+
+- [`classify_sk_mksp()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_sk_mksp.md)
+  : Classify a pedon in the Slovak MKSP (provisional key)
+- [`make_sk_mksp_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_sk_mksp_example.md)
+  : Example pedons for the Slovak soil types (MKSP)
 
 ## French Referentiel pedologique 2008 (experimental)
 
