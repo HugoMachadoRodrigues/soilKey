@@ -179,12 +179,17 @@ test_that("with a pedon: compatible, not compatible, not tested (item 3)", {
   expect_equal(y$edition, "2000")
 })
 
-test_that("no key and no registry entry (item 1)", {
+test_that("the reader's readings stay; the key of 0.9.521 is registered (item 1 superseded)", {
+  # v0.9.521 (Hugo, 2026-12-15, sk_mksp key item 1): a provisional key of
+  # the 2014 types with the 2000 criteria supersedes the "no key" reading of
+  # 0.9.508 for the key; the label reader and its ten readings are unchanged
   reg <- .system_registry()
   ids <- if (is.data.frame(reg)) reg[[1]] else names(reg)
-  expect_false("sk_mksp" %in% ids)
-  expect_false(exists("classify_sk_mksp", envir = asNamespace("soilKey")))
+  expect_true("sk_mksp" %in% ids)
+  expect_true(exists("classify_sk_mksp", envir = asNamespace("soilKey")))
   f <- system.file("rules", "sk_mksp", "readings.yaml", package = "soilKey")
-  expect_length(yaml::read_yaml(f)$readings, 10L)
-  expect_false(file.exists(system.file("rules", "sk_mksp", "system.yaml", package = "soilKey")))
+  rd <- yaml::read_yaml(f)$readings
+  expect_identical(sum(vapply(rd, function(r) identical(r$version, "0.9.508"), TRUE)), 10L)
+  expect_match(rd[[1]]$reading, "Superseded for the key on 2026-12-15")
+  expect_true(file.exists(system.file("rules", "sk_mksp", "system.yaml", package = "soilKey")))
 })

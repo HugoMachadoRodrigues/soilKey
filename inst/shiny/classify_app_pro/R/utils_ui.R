@@ -337,7 +337,16 @@ pro_fixture_catalog <- function() {
                  "Latosol" = "latosol", "Molisol" = "molisol", "Kambisol" = "kambisol",
                  "Gleisol" = "gleisol", "Nitosol" = "nitosol", "Podsolik" = "podsolik",
                  "Mediteran" = "mediteran", "Planosol" = "planosol", "Podsol" = "podsol",
-                 "Oksisol" = "oksisol", "Lateritik" = "lateritik")
+                 "Oksisol" = "oksisol", "Lateritik" = "lateritik"),
+  # the Slovak examples (MKSP 2014 types, provisional key), one per type
+  sk_mksp = c("Technozem" = "technozem", "Antrozem" = "antrozem", "Hortizem" = "hortizem",
+              "Kultizem" = "kultizem", "Organozem" = "organozem", "Slanisko" = "slanisko",
+              "Slanec" = "slanec", "Smonica" = "smonica", "\u010ciernica" = "ciernica",
+              "Andozem" = "andozem", "Podzol" = "podzol", "Pseudoglej" = "pseudoglej",
+              "Litozem" = "litozem", "Ranker" = "ranker", "Umbrizem" = "umbrizem",
+              "Glej" = "glej", "\u010cernozem" = "cernozem", "Luvizem" = "luvizem",
+              "Hnedozem" = "hnedozem", "Rendzina" = "rendzina", "Pararendzina" = "pararendzina",
+              "Kambizem" = "kambizem", "Fluvizem" = "fluvizem", "Regozem" = "regozem")
 )
 
 # Resolve a make_*_canonical() name, or a national example written

@@ -1,0 +1,41 @@
+# Registry entry for this classification system (read by R/systems-registry.R).
+# v0.9.521 (Hugo, 2026-12-15, sk_mksp items 1, 2, 4): a provisional key of
+# the Slovak MKSP, the criteria of MKSP 2000 under the class names of MKSP
+# 2014; order 26, after Indonesia (25). Keyed to the type (24 types); the
+# group is derived from the type (item 2) and added to the result by
+# classify_sk_mksp(). The label reader of 0.9.508 (translate_sk_mksp_label())
+# keeps its own tables in inst/extdata/sk_mksp/.
+id: sk_mksp
+order: 26
+aliases: [mksp, mksp2014, slovak, slovakia, sk]
+legacy: false
+default: false
+status: experimental
+namespace: mksp
+classifier: classify_sk_mksp
+result_slot: sk_mksp
+top_level: types
+levels: [types]
+display:
+  en: "Morphogenetic Soil Classification System of Slovakia (MKSP 2014, provisional)"
+  pt: "Sistema morfogenético de classificação de solos da Eslováquia (MKSP 2014, provisório)"
+  native: "Morfogenetický klasifikačný systém pôd Slovenska (MKSP)"
+  result: "MKSP 2014 (provisional)"
+edition: "Morfogenetický klasifikačný systém pôd Slovenska, 2nd revised ed. (SPS 2014), class names as Saksa and Fulajtár (2017) list them, keyed with the criteria of the 1st edition (Šály et al. 2000)"
+citation: >
+  Societas pedologica slovaca (2014). Morfogenetický klasifikačný systém pôd
+  Slovenska. Bazálna referenčná taxonómia. 2nd revised ed. NPPC-VÚPOP,
+  Bratislava. Not in hand; read through Šály R. et al. (2000).
+  Morfogenetický klasifikačný systém pôd Slovenska. Bazálna referenčná
+  taxonómia. VÚPOP, Bratislava; Saksa M., Fulajtár E. (2017). Vedecké práce
+  VÚPOP 39: 53-73; and Sobocká J. (ed.) (2011). Diagnostika, klasifikácia a
+  mapovanie pôd. VÚPOP, Bratislava (Juráni pp. 95-97; Sobocká pp. 118-125).
+citation_short: "MKSP 2014 names (Saksa and Fulajtár 2017) with the MKSP 2000 criteria (Šály et al. 2000)"
+version: "MKSP 2000 criteria (pp. 11-61) under the MKSP 2014 names of Saksa and Fulajtár (2017), Table 1; readings of 2026-12-15 (readings.yaml)"
+implementation_status: "soilKey v0.9.521 -- the 24 types of MKSP 2014 and their 14 groups (the group derived from the type), keyed with the criteria of MKSP 2000 in an explicit precedence (item 4 (b)); Umbrizem, Hortizem and Technozem by the stand-ins of the reading sheet (items 7-9); provisional, evidence grade C at most; subtypes and varieties are not keyed (items 1, 3)"
+source: |
+  Saly et al. (2000), MKSP 2000: diagnostic horizons and features (pp.
+  11-23), substrates (pp. 27-30), group key (pp. 31-32), type key (pp.
+  39-61). Saksa and Fulajtar (2017): 2014 type definitions (pp. 57-64) and
+  Table 1 (pp. 65-71). Jurani (2011, pp. 95-97) and Sobocka (2011, pp.
+  118-125): the proposals behind the 2014 changes.

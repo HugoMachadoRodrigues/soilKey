@@ -1,0 +1,19 @@
+# v0.9.521 (Hugo, 2026-12-15, sk_mksp item 30): the horizon notation of the
+# Slovak MKSP (2000 pp. 11-23; SF 2017 pp. 59-63 for the 2014 symbols) as
+# soilKey reads it (.mksp_parse(), .mksp_notation() in
+# R/diagnostics-sk_mksp.R). Paraphrased.
+notation:
+  masters:
+    O: "organic: Oo forest litter (Ool, Oof, Ooh), Om sod, Ot peat (Otl, Otf, Otm, Ots), Oh humolit"
+    A: "surface: Ao ochric, Au umbric, Am mollic (Amq, Amc, Amč čiernica, Ams, Amn smonica; Amm in 2014), Aa melanic, Ak kultizem (Akp plough, Akm melioration; Akj and Ako hortic in 2014), Ad antrozem (Adi, Adr; Adiy, Adry, Adiw, Adrw, Adix, Adrx in 2014), Ax contaminated"
+    E: "eluvial: El luvic, En hydromorphic, Ep podzolic"
+    B: "Bt luvic (Btg), Bs podzolic (Bsv, Bsh), Bg marbled (Bgt, Bgv), Bv cambic (Bvt, Bvg, Bvs, Bvn, Bvu; Bva in 2014), Bn solonetz (Bnz, Bnt, Bnd)"
+    G: "gley: Gr reduced (Grq, Grc, Grt), Gro reduced-oxidised, Go oxidised"
+    S: "solonchak horizon (Sc, Sn, Ss); SA a solonchak A"
+    C: "substrate: C silicate, Cc carbonate, Cg marbled, Ca calcic"
+    R: "hard rock under the solum"
+    D: "a different underlying rock"
+  rules:
+    - "A slash (Ao/C) is read by its first part; a leading digit or Roman numeral marks another layer."
+    - "The MKSP meanings (Bg marbled, Bv cambic, Gr/Gro/Go, Ot peat, Oh humolit, Ak, Ad) are read when site$designation_system declares the notation ('mksp', 'mksp2000', 'mksp2014', 'sk_mksp', 'sk', 'slovak') or a designation carries a sign only the MKSP writes (Amč, Amn, Amm, Akp, Akm, Akj, Ako, Adi, Adr, Bsv, Bsh, Bvu, Bvn, Bva, Ot, Oh, Oo, Om) and none only another notation writes (Bw, Ah, Ap, Bk, Ck, Bh, Cr, H, ss, a lower-case prefix); signs of both leave the MKSP-only readings undecided. Never inferred from the country."
+    - "Otherwise designations are read as the FAO Guidelines: Bw as Bv, Bs, Bhs and Bh as Bs, Bg as Bg, Br and Cr as Gr, H as peat."

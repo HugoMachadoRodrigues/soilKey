@@ -268,6 +268,17 @@ reference:
       - classify_id_ktn2014
       - make_id_ktn2014_example
 
+  - title: "Slovak MKSP (provisional, experimental)"
+    desc: >
+      The 24 soil types of the Morphogenetic Soil Classification System of
+      Slovakia in its 2014 edition, with the group derived from the type,
+      keyed with the criteria of the 2000 edition (Saly et al. 2000) because
+      the 2014 book is not in hand. Umbrizem, Hortizem and Technozem by
+      stand-ins; every result provisional, evidence grade C at most.
+    contents:
+      - classify_sk_mksp
+      - make_sk_mksp_example
+
   - title: "French Referentiel pedologique 2008 (experimental)"
     desc: >
       The references of the Referentiel pedologique 2008 (AFES), named in French
