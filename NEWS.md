@@ -1,5 +1,10 @@
 # soilKey 0.9.523
 
+* The Provisional list of the WRB card in `report()` names each
+  undecided reference soil group and the attributes it lacked. A WRB trace
+  has no level, so the lookup by level found nothing and the card showed
+  only the raw code (0.9.522).
+
 * The site column `reference_ussr1977`, which `translate_ussr1977_label()`
   reads when it is given a pedon (0.9.514), is now listed in
   `site_attribute_spec()` and `inst/ATTRIBUTES.md`. Until now a pedon that
