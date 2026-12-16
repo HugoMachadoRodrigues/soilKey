@@ -1,3 +1,11 @@
+# soilKey 0.9.523
+
+* The site column `reference_ussr1977`, which `translate_ussr1977_label()`
+  reads when it is given a pedon (0.9.514), is now listed in
+  `site_attribute_spec()` and `inst/ATTRIBUTES.md`. Until now a pedon that
+  carried it was told the column is not recognised, and the test that every
+  site property the code reads is documented failed.
+
 # soilKey 0.9.522
 
 Six fixes decided by Hugo on 2026-12-16, five to the provisional Slovak
