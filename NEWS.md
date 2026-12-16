@@ -25,7 +25,9 @@ The readings are in `inst/rules/sk_mksp/readings.yaml`; the tests in
   which got no type, is now left undecided between the neighbouring types,
   named in `$ambiguities` and in a note: Cernozem and Regozem on loose
   sediments; Cernozem and Hnedozem (or Luvizem, with an E above the Bt)
-  over a luvic B.
+  over a luvic B. Generalised: any Am thinner than 30 cm that no type takes
+  (a dark, base-saturated A of 10 cm or less on sand included, or one over a
+  Bv, with the Kambizem as a candidate) is undecided between the neighbours.
 * WRB 2022: `classify_wrb2022()` now lists the reference soil groups left
   undecided before the assigned one in `$provisional_because` ("rsgs:TC",
   ...), as the hierarchical, USDA and FAO keys do. Since 0.9.474 such a

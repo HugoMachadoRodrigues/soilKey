@@ -135,7 +135,7 @@ classify_sk_mksp <- function(pedon, rules = NULL,
     if (!is.null(thin)) {
       res$warnings <- c(res$warnings, paste0("Note: ", thin, "."))
       res$ambiguities <- lapply(res$ambiguities, function(a) {
-        if (is.list(a) && identical(a$level, "types") && a$rsg_code %in% c("\u010cM", "RM", "HM", "LM") &&
+        if (is.list(a) && identical(a$level, "types") && a$rsg_code %in% c("\u010cM", "RM", "HM", "LM", "KM") &&
             grepl("could not be evaluated", a$reason %||% "")) a$reason <- paste0("Indeterminate -- ", thin)
         a
       })

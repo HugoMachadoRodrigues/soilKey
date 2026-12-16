@@ -88,8 +88,10 @@ test_that("fix 5: the Regozem takes only an ochric A (Ao)", {
                   oc_pct = c(2, 0.1), bs_pct = c(80, 70))
   r <- .sk22_res(p)
   expect_false(identical(.sk22_code(r), "RM"))
-  expect_false(.sk22_passed(r, "RM"))
-  expect_true(any(grepl("not the Ao of the Regozem", r$warnings)))
+  # not a Regozem by its A, and not left with no type: undecided between
+  # the neighbouring types (the generalised thin mollic A rule)
+  expect_true(is.na(.sk22_passed(r, "RM")))
+  expect_match(r$name, "^\\[Undecided in the ")
   # colour of the A not recorded: whether it is an Ao stays undecided
   r <- .sk22_res(.sk22_edit("regozem", munsell_value_moist = c(NA, 6), munsell_chroma_moist = c(NA, 4)))
   expect_true(is.na(.sk22_passed(r, "RM")))
@@ -111,8 +113,8 @@ test_that("fix 6: a mollic A of 11 to 29 cm is undecided between the neighbourin
   expect_true(is.null(.sk22_code(r)) || is.na(.sk22_code(r)))
   expect_match(r$name, "^\\[Undecided in the ")
   expect_setequal(.sk22_amb(r), c("ČM", "RM"))
-  expect_true(any(grepl("an Am of 11 to 29 cm", r$warnings)))
-  expect_true(all(grepl("an Am of 11 to 29 cm", vapply(r$ambiguities, `[[`, "", "reason"))))
+  expect_true(any(grepl("thinner than the 30 cm of the Cernozem", r$warnings)))
+  expect_true(all(grepl("thinner than the 30 cm of the Cernozem", vapply(r$ambiguities, `[[`, "", "reason"))))
   # over a luvic B: Cernozem or Hnedozem
   p <- .sk22_edit("hnedozem", top_cm = c(0, 20, 80), bottom_cm = c(20, 80, 120),
                   munsell_value_moist = c(2, 5, 6), munsell_chroma_moist = c(2, 4, 3),
@@ -120,8 +122,28 @@ test_that("fix 6: a mollic A of 11 to 29 cm is undecided between the neighbourin
   r <- .sk22_res(p)
   expect_match(r$name, "^\\[Undecided in the ")
   expect_setequal(.sk22_amb(r), c("ČM", "HM"))
+  # over a Bv on loose sediments: Kambizem or Cernozem
+  p <- .sk22_edit("kambizem", designation = c("Ao", "Bv", "C"), top_cm = c(0, 15, 60),
+                  bottom_cm = c(15, 60, 100), munsell_value_moist = c(2, 5, 6),
+                  munsell_chroma_moist = c(2, 6, 3), bs_pct = c(80, 70, 70),
+                  site = list(parent_material = "loess (ne2)"))
+  r <- .sk22_res(p)
+  expect_match(r$name, "^\\[Undecided in the ")
+  expect_true(all(c("KM", "\u010cM") %in% .sk22_amb(r)))
   # an Am of 30 cm or more stays a Cernozem
   expect_identical(.sk22_code(.sk22_res(make_sk_mksp_example("cernozem"))), "ČM")
+})
+
+test_that("a dark, base-saturated A of 10 cm or less on sand is undecided, never no type", {
+  p <- .sk22_edit("regozem", top_cm = c(0, 8), bottom_cm = c(8, 100),
+                  munsell_value_moist = c(2, 6), munsell_chroma_moist = c(2, 4),
+                  oc_pct = c(2, 0.1), bs_pct = c(80, 70))
+  r <- .sk22_res(p)
+  expect_match(r$name, "^\\[Undecided in the ")
+  expect_setequal(.sk22_amb(r), c("\u010cM", "RM"))
+  expect_true(any(grepl("thinner than the 30 cm of the Cernozem", r$warnings)))
+  expect_true(all(grepl("thinner than the 30 cm", vapply(r$ambiguities, `[[`, "", "reason"))))
+  expect_identical(r$evidence_grade, "C")
 })
 
 test_that("the 24 examples still key to their own type, grade C", {

@@ -1100,24 +1100,33 @@
     else if (anyNA(am_like)) .cz_tv(NA, miss_a, "v0.9.522: the colour or saturation of the A not recorded, so whether it is the Ao of the Regozem stays undecided")
     else .cz_tv(TRUE)
   f$regozem <- .cz_and(unc, .cz_not(fl), f$a_upto30, ao)
-  # v0.9.522 (Hugo, 2026-12-16, thin mollic A): a mollic-like A (an Am) of
-  # 11 to 29 cm on unconsolidated sediments (loess) or over a luvic B fits
-  # no type: the Cernozem needs 30 cm (2014, SF p. 59; MKSP 2000 asked only
-  # the Am, item 19), the Regozem an Ao, the Hnedozem and the Luvizem an
-  # ochric or umbric A. It is left undecided between the neighbouring types
-  # (Cernozem and Hnedozem, or Luvizem with an E above the Bt, over a luvic
-  # B; Cernozem and Regozem on loose sediments), never given an invented
-  # class and never left with no type silently
-  if (isTRUE(f$am$value) && isFALSE(f$am30$value)) {
-    thin <- "v0.9.522: an Am of 11 to 29 cm, under the 30 cm of the Cernozem (2014) but over the 10 cm of MKSP 2000; the type is left undecided between the neighbouring types (Hugo, 2026-12-16)"
-    f$thin_am_note <- thin
+  # v0.9.522 (Hugo, 2026-12-16, thin mollic A): an A that is an Am by its
+  # colour, humus and saturation (items 16-18) but thinner than the 30 cm of
+  # the Cernozem (2014, SF p. 59; MKSP 2000 asked only the Am, item 19),
+  # including one of 10 cm or less, fits no type on loose sediments or over
+  # a luvic B or a Bv (the Regozem asks an Ao, the Hnedozem, the Luvizem and,
+  # off carbonate rock, the Kambizem an ochric or umbric A). Hugo's rule (no
+  # type silently, no invented class): the type is left undecided between
+  # the neighbouring types the key's order gives (Cernozem and Hnedozem, or
+  # Luvizem with an E above the Bt, over a luvic B; Kambizem, and Cernozem on
+  # loose sediments, over a Bv; Cernozem and Regozem on loose sediments).
+  # Generalised the same day from the Am of 11 to 29 cm.
+  if (any(am_like %in% TRUE) && !isTRUE(f$am30$value)) {
+    thin <- "v0.9.522: an Am (by colour, humus and saturation) thinner than the 30 cm of the Cernozem (2014); the type is left undecided between the neighbouring types (Hugo, 2026-12-16)"
+    cand <- function(k) .cz_tv(NA, notes = c(thin, sprintf("v0.9.522: the %s is a candidate", k)))
     if (isTRUE(luvic$value)) {
-      if (!isFALSE(unc$value)) f$cernozem <- .cz_tv(NA, notes = c(thin, "v0.9.522: the Cernozem (hnedozemna) is a candidate"))
-      if (isTRUE(el_above$value)) f$luvizem <- .cz_tv(NA, notes = c(thin, "v0.9.522: the Luvizem is a candidate (an E above the Bt)"))
-      else f$hnedozem <- .cz_tv(NA, notes = c(thin, "v0.9.522: the Hnedozem is a candidate"))
+      if (!isFALSE(unc$value) && isFALSE(f$cernozem$value)) f$cernozem <- cand("Cernozem (hnedozemna)")
+      if (isTRUE(el_above$value)) { if (isFALSE(f$luvizem$value)) f$luvizem <- cand("Luvizem (an E above the Bt)") }
+      else if (isFALSE(f$hnedozem$value)) f$hnedozem <- cand("Hnedozem")
+      f$thin_am_note <- thin
+    } else if (isTRUE(bv15$value) && isFALSE(f$kambizem$value) && !e_above) {
+      f$kambizem <- cand("Kambizem")
+      if (isTRUE(unc$value) && isFALSE(f$cernozem$value)) f$cernozem <- cand("Cernozem")
+      f$thin_am_note <- thin
     } else if (isTRUE(unc$value) && isFALSE(f$cernozem$value)) {
-      f$cernozem <- .cz_tv(NA, notes = c(thin, "v0.9.522: the Cernozem is a candidate"))
-      if (!isTRUE(fl$value)) f$regozem <- .cz_tv(NA, notes = c(thin, "v0.9.522: the Regozem is a candidate"))
+      f$cernozem <- cand("Cernozem")
+      if (!isTRUE(fl$value) && isFALSE(f$regozem$value)) f$regozem <- cand("Regozem")
+      f$thin_am_note <- thin
     }
   }
   f
