@@ -1,10 +1,23 @@
 url: https://hugomachadorodrigues.github.io/soilKey/
 
 template:
+  light-switch: true
+  includes:
+    # The site has its own light and dark themes; ask Dark Reader not to re-colour it
+    in_header: <meta name="darkreader-lock">
+  opengraph:
+    image:
+      src: man/figures/logo.png
+      alt: "soilKey package logo"
+    twitter:
+      creator: "@Hugo_MRodrigues"
+      card: summary_large_image
   bootstrap: 5
   bootswatch: flatly
   bslib:
     primary: "#FF6B35"
+    navbar-bg: "#B5441A"   # darker shade so white navbar text keeps 4.5:1 contrast
+    navbar-light-bg: "#B5441A"
     base_font:    {google: "Source Sans Pro"}
     heading_font: {google: "Source Serif Pro"}
     code_font:    {google: "JetBrains Mono"}
@@ -23,10 +36,14 @@ home:
     - text: "WoSIS benchmark report"
       href: "articles/v06_wosis_benchmark.html"
 
+authors:
+  Hugo Rodrigues:
+    href: https://orcid.org/0000-0002-8070-8126
+
 navbar:
   structure:
     left:  [intro, articles, reference, news]
-    right: [search, github]
+    right: [search, github, lightswitch]
   components:
     articles:
       text: "Articles"
