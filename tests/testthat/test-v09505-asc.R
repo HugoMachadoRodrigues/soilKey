@@ -178,11 +178,24 @@ test_that("Kurosols: Eutrophic needs no non-calcareous B and BC (p. 75)", {
 
 test_that("the canonical Ferralsol: FAO 1974 oxic B is the BA alone, no boundaries invented", {
   skip_on_cran()
+  # v0.9.524 (Hugo, 2026-12-17, diffuse boundaries): the profile now records
+  # its boundaries; with them taken away, the oxic B is the BA alone
   p <- make_ferralsol_canonical()
-  expect_true(all(is.na(p$horizons$boundary_distinctness)))
+  p$horizons$boundary_distinctness <- NA_character_
   r <- oxic_b_fao74(p)
   expect_true(isTRUE(r$passed))
   expect_identical(p$horizons$designation[r$layers], "BA")
+  f <- classify_fao(p, edition = "1974", on_missing = "silent")
+  expect_identical(f$evidence_grade, "A")
+})
+
+test_that("the canonical Ferralsol: with diffuse boundaries the FAO 1974 oxic B runs from the BA down", {
+  skip_on_cran()
+  p <- make_ferralsol_canonical()
+  expect_identical(p$horizons$boundary_distinctness[1:4], rep("diffuse", 4))
+  r <- oxic_b_fao74(p)
+  expect_true(isTRUE(r$passed))
+  expect_identical(p$horizons$designation[r$layers], c("BA", "Bw1", "Bw2"))
   f <- classify_fao(p, edition = "1974", on_missing = "silent")
   expect_identical(f$evidence_grade, "A")
 })
