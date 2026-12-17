@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.522</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.523</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -58,6 +58,11 @@
       <small>Source: <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.523" id="soilkey-09523">soilKey 0.9.523<a class="anchor" aria-label="anchor" href="#soilkey-09523"></a></h2>
+<ul><li><p>The Provisional list of the WRB card in <code><a href="../reference/report.html">report()</a></code> names each undecided reference soil group and the attributes it lacked. A WRB trace has no level, so the lookup by level found nothing and the card showed only the raw code (0.9.522).</p></li>
+<li><p>The site column <code>reference_ussr1977</code>, which <code><a href="../reference/translate_ussr1977_label.html">translate_ussr1977_label()</a></code> reads when it is given a pedon (0.9.514), is now listed in <code><a href="../reference/site_attribute_spec.html">site_attribute_spec()</a></code> and <code>inst/ATTRIBUTES.md</code>. Until now a pedon that carried it was told the column is not recognised, and the test that every site property the code reads is documented failed.</p></li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.522" id="soilkey-09522">soilKey 0.9.522<a class="anchor" aria-label="anchor" href="#soilkey-09522"></a></h2>
 <p>Six fixes decided by Hugo on 2026-12-16, five to the provisional Slovak MKSP key (<code><a href="../reference/classify_sk_mksp.html">classify_sk_mksp()</a></code>, 0.9.521) and one to the WRB 2022 result. The readings are in <code>inst/rules/sk_mksp/readings.yaml</code>; the tests in <code>tests/testthat/test-v09522-sk_mksp.R</code>.</p>
