@@ -1,4 +1,4 @@
-# soilKey -- recognised horizon attribute names (v0.9.498)
+# soilKey -- recognised horizon attribute names (v0.9.522)
 
 This is the authoritative list of the analytical and morphological attribute
 names that soilKey reads from a horizon table (CSV upload in soilKey Pro, or a
@@ -766,6 +766,7 @@ the last section are stored by the loaders and reports and read by no key.
 | `reference_cn_genetic_edition` | - | character | Edition of the Chinese genetic soil labels of the profile, read by translate_cn_genetic_label() when no edition is given: '2009' (GB/T 17296-2009, the default when not set), '2000' (the 2000 codes) or 'unknown' (read as 2009 and flagged edition_not_given). | `2009`, `2000`, `unknown` | - |
 | `reference_sk_mksp` | - | character | Slovak soil name (MKSP) the source gives the profile, read by translate_sk_mksp_label() when given a pedon. For label reading and benchmarks only; never used to classify. | - | - |
 | `reference_sk_mksp_edition` | - | character | Edition of the Slovak name in reference_sk_mksp, read by translate_sk_mksp_label() when no edition is given: '2014' (the default when not set), '2000' or 'unknown' (read as 2014, then as 2000, and flagged edition_not_given). | `2014`, `2000`, `unknown` | - |
+| `reference_ussr1977` | - | character | Soviet soil name (USSR classification of 1977, in Russian) the source gives the profile, read by translate_ussr1977_label() when given a pedon. For label reading and benchmarks only; never used to classify. | - | - |
 | `nsdr_identifier` | - | character | Identifier of the site in the National Soil Data Repository of New Zealand (nsdridentifier). Written by read_nsd_pedons(). | - | - |
 | `survey` | - | character | Name of the NSD soil survey the profile belongs to. Written by read_nsd_pedons(). | - | - |
 | `survey_code` | - | character | Code of the NSD soil survey the profile belongs to. Written by read_nsd_pedons(). | - | - |
@@ -853,5 +854,5 @@ the last section are stored by the loaders and reports and read by no key.
 
 ---
 
-_Generated from `inst/schemas/horizon-attributes.yaml`, `inst/schemas/site-attributes.yaml`, `horizon_column_spec()` and `.horizon_name_aliases()` in soilKey v0.9.498._
+_Generated from `inst/schemas/horizon-attributes.yaml`, `inst/schemas/site-attributes.yaml`, `horizon_column_spec()` and `.horizon_name_aliases()` in soilKey v0.9.522._
 

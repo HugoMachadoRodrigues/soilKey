@@ -107,6 +107,11 @@
       which(src$code == code &
               (src$phase == lvl | startsWith(src$phase, paste0(lvl, ", as a "))))
     else integer(0)
+    # v0.9.523 (Hugo, 2026-12-16, WRB provisional flag): a one-level key
+    # (WRB 2022, "rsgs:<code>") has a trace with no phase, so the class is
+    # looked up by its code among the rows without one
+    if (!length(hit) && !is.null(src) && nrow(src))
+      hit <- which(src$code == code & (is.na(src$phase) | !nzchar(src$phase)))
     # v0.9.499 (Hugo, 2026-12-09, item 8): "<level>:none", a level that
     # stops with no class and nothing undecided
     if (identical(code, "none") && !length(hit))
