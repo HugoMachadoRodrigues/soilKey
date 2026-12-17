@@ -12,6 +12,9 @@ test_that("B latossolico: an undecided B textural leaves it undecided", {
   # A and AB at 34 % clay over a B at 55-60 %: the textural ratio holds, the
   # abrupt change needs the distinctness of the transition
   p <- lat$clone(deep = TRUE)
+  # v0.9.524: the canonical profile records diffuse boundaries; here they are
+  # taken away, so the transition is unknown
+  p$horizons$boundary_distinctness <- NA_character_
   p$horizons$clay_pct[1:2] <- 34
   p$horizons$sand_pct[1:2] <- 100 - 34 - p$horizons$silt_pct[1:2]
   expect_true(is.na(B_textural(p)$passed))

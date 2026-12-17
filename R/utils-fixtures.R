@@ -30,6 +30,11 @@ make_ferralsol_canonical <- function() {
     top_cm                = c(0,    15,   35,   65,   130),
     bottom_cm             = c(15,   35,   65,   130,  200),
     designation           = c("A",  "AB", "BA", "Bw1","Bw2"),
+    # v0.9.524 (Hugo, 2026-12-17, diffuse boundaries): the lower boundary
+    # of each horizon, diffuse and smooth as in a Latossolo; the base of
+    # the Bw2 was not seen
+    boundary_distinctness = c("diffuse","diffuse","diffuse","diffuse", NA),
+    boundary_topography   = c("smooth","smooth","smooth","smooth", NA),
     munsell_hue_moist     = c("2.5YR","2.5YR","2.5YR","2.5YR","2.5YR"),
     munsell_value_moist   = c(3,    3,    3,    4,    4),
     munsell_chroma_moist  = c(4,    4,    6,    6,    6),

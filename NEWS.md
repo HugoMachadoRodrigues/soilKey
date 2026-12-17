@@ -1,3 +1,12 @@
+# soilKey 0.9.524
+
+* `make_ferralsol_canonical()` records the lower boundary of its horizons:
+  diffuse and smooth, as in a Latossolo, the base of the Bw2 not seen. The
+  names in WRB, USDA, the FAO legends and the SiBCS do not change. In the
+  South African key of 1991 the Lusiki form leaves the list of candidates,
+  which it entered only because the transition was not recorded; the name
+  stays undecided between Inanda and Sweetwater.
+
 # soilKey 0.9.523
 
 * The Provisional list of the WRB card in `report()` names each
