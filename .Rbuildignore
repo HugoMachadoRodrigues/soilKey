@@ -52,3 +52,4 @@
 ^[^/]*\.txt$
 ^[^/]*\.png$
 ^NEWS-archive\.md$
+^inst/extdata/[a-z]+_canonical\.rds$

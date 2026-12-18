@@ -1,4 +1,4 @@
-#' soilKey: Soil Profile Classification under WRB 2022, USDA, SiBCS and 20 Other Systems
+#' soilKey: Soil Profile Classification under WRB 2022, USDA, SiBCS and 23 Other Systems
 #'
 #' soilKey implements deterministic classification keys for twenty-six soil
 #' classification systems: the World Reference Base for Soil Resources 2022
