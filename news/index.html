@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.524</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.525</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -58,6 +58,12 @@
       <small>Source: <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.525" id="soilkey-09525">soilKey 0.9.525<a class="anchor" aria-label="anchor" href="#soilkey-09525"></a></h2>
+<ul><li><p>The Title in DESCRIPTION and in <code><a href="../reference/soilKey-package.html">?soilKey</a></code> names WRB 2022, USDA, ‘SiBCS’ and 23 other systems, as the Description counts twenty-six; it still said 20 others, the count before the Czech, Indonesian and Slovak keys. The Description is wrapped again.</p></li>
+<li><p>The 31 <code>inst/extdata/*_canonical.rds</code> files are left out of the source tarball (<code>.Rbuildignore</code>). Each holds a whole <code>PedonRecord</code> with its methods, 70 kB compressed for 4 kB of data, and together they took the tarball past 10 MB. They are old snapshots of the profiles that the exported <code>make_*_canonical()</code> functions build, and stay in the repository for <code>run_canonical_benchmark()</code>. The one test that read a file builds the profile instead.</p></li>
+<li><p>The example of <code><a href="../reference/translate_ussr1977_label.html">translate_ussr1977_label()</a></code> writes its Russian labels word by word, so no line of the Rd file is wider than 100 characters.</p></li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.524" id="soilkey-09524">soilKey 0.9.524<a class="anchor" aria-label="anchor" href="#soilkey-09524"></a></h2>
 <ul><li>

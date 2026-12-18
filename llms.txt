@@ -2935,7 +2935,7 @@ pública curada.
 - [`soilKey`](https://hugomachadorodrigues.github.io/soilKey/reference/soilKey-package.md)
   [`soilKey-package`](https://hugomachadorodrigues.github.io/soilKey/reference/soilKey-package.md)
   : soilKey: Soil Profile Classification under WRB 2022, USDA, SiBCS and
-  20 Other Systems
+  23 Other Systems
 
 # Articles
 

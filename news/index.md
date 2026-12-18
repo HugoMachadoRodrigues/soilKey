@@ -1,5 +1,26 @@
 # Changelog
 
+## soilKey 0.9.525
+
+- The Title in DESCRIPTION and in
+  [`?soilKey`](https://hugomachadorodrigues.github.io/soilKey/reference/soilKey-package.md)
+  names WRB 2022, USDA, ‘SiBCS’ and 23 other systems, as the Description
+  counts twenty-six; it still said 20 others, the count before the
+  Czech, Indonesian and Slovak keys. The Description is wrapped again.
+
+- The 31 `inst/extdata/*_canonical.rds` files are left out of the source
+  tarball (`.Rbuildignore`). Each holds a whole `PedonRecord` with its
+  methods, 70 kB compressed for 4 kB of data, and together they took the
+  tarball past 10 MB. They are old snapshots of the profiles that the
+  exported `make_*_canonical()` functions build, and stay in the
+  repository for `run_canonical_benchmark()`. The one test that read a
+  file builds the profile instead.
+
+- The example of
+  [`translate_ussr1977_label()`](https://hugomachadorodrigues.github.io/soilKey/reference/translate_ussr1977_label.md)
+  writes its Russian labels word by word, so no line of the Rd file is
+  wider than 100 characters.
+
 ## soilKey 0.9.524
 
 - [`make_ferralsol_canonical()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_ferralsol_canonical.md)
