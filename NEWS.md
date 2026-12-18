@@ -16,10 +16,6 @@
 * The example of `translate_ussr1977_label()` writes its Russian labels word
   by word, so no line of the Rd file is wider than 100 characters.
 
-* `cran-comments.md` describes this version: the changes since 0.9.403, the
-  new keys, the arguments and defaults that changed, and the checks run on
-  0.9.524.
-
 # soilKey 0.9.524
 
 * `make_ferralsol_canonical()` records the lower boundary of its horizons:
