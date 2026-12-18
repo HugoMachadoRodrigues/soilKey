@@ -1,9 +1,9 @@
 Package: soilKey
 Type: Package
-Title: Soil Profile Classification under WRB 2022, USDA, 'SiBCS' and 20 Other
+Title: Soil Profile Classification under WRB 2022, USDA, 'SiBCS' and 23 Other
     Systems
-Version: 0.9.524
-Date: 2026-12-16
+Version: 0.9.525
+Date: 2026-12-17
 Authors@R:
     person("Hugo", "Rodrigues",
            email = "rodrigues.machado.hugo@gmail.com",
@@ -15,10 +15,11 @@ Description: Implements deterministic classification keys for twenty-six soil
     (13th edition), the Brazilian System of Soil Classification ('SiBCS', 5th
     edition) and the national systems of Canada, Australia, New Zealand,
     France (two), Germany, Russia, Hungary, Japan (two), South Africa,
-    China, Poland, Austria, the Netherlands, Cuba, Romania, Ireland, the Czech Republic, Indonesia and Slovakia. Provides a unified profile representation with explicit
-    per-attribute provenance, multimodal extraction from field reports and
-    photos via vision-language models, spatial priors from 'SoilGrids' and
-    national soil maps, and gap-filling of soil attributes from Vis-NIR or MIR
+    China, Poland, Austria, the Netherlands, Cuba, Romania, Ireland, the
+    Czech Republic, Indonesia and Slovakia. Provides a unified profile
+    representation with explicit per-attribute provenance, multimodal
+    extraction from field reports and photos via vision-language models,
+    spatial priors from 'SoilGrids' and national soil maps, and gap-filling of soil attributes from Vis-NIR or MIR
     spectra via the Open Soil Spectral Library ('OSSL'). The taxonomic key
     itself is never delegated to a language model; LLMs are restricted to
     schema-validated extraction. Each classification result reports a key

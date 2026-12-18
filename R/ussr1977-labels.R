@@ -500,14 +500,20 @@
 #'   \code{translate_cn_genetic_label()}.
 #' @examples
 #' # typical chernozems; podzolic soils of the sod-podzolic subtype, with a
-#' # facies and a use word; a sierozem (no type of 2008)
+#' # facies and a use word; a sierozem (no type of 2008). Each label is
+#' # written word by word to keep the lines short.
+#' u <- function(...) paste0(...)
 #' x <- translate_ussr1977_label(c(
-#'   "\u0447\u0435\u0440\u043d\u043e\u0437\u0435\u043c\u044b \u0442\u0438\u043f\u0438\u0447\u043d\u044b\u0435",
-#'   paste("\u0434\u0435\u0440\u043d\u043e\u0432\u043e-\u043f\u043e\u0434\u0437\u043e\u043b\u0438\u0441\u0442\u044b\u0435",
-#'         "\u0443\u043c\u0435\u0440\u0435\u043d\u043d\u043e \u0445\u043e\u043b\u043e\u0434\u043d\u044b\u0435",
-#'         "\u043f\u0440\u043e\u043c\u0435\u0440\u0437\u0430\u044e\u0449\u0438\u0435",
-#'         "\u043e\u0441\u0432\u043e\u0435\u043d\u043d\u044b\u0435"),
-#'   "\u0441\u0435\u0440\u043e\u0437\u0435\u043c\u044b \u0442\u0435\u043c\u043d\u044b\u0435"))
+#'   u("\u0447\u0435\u0440\u043d\u043e\u0437\u0435\u043c\u044b ",
+#'     "\u0442\u0438\u043f\u0438\u0447\u043d\u044b\u0435"),
+#'   u("\u0434\u0435\u0440\u043d\u043e\u0432\u043e-",
+#'     "\u043f\u043e\u0434\u0437\u043e\u043b\u0438\u0441\u0442\u044b\u0435 ",
+#'     "\u0443\u043c\u0435\u0440\u0435\u043d\u043d\u043e ",
+#'     "\u0445\u043e\u043b\u043e\u0434\u043d\u044b\u0435 ",
+#'     "\u043f\u0440\u043e\u043c\u0435\u0440\u0437\u0430\u044e\u0449\u0438\u0435 ",
+#'     "\u043e\u0441\u0432\u043e\u0435\u043d\u043d\u044b\u0435"),
+#'   u("\u0441\u0435\u0440\u043e\u0437\u0435\u043c\u044b ",
+#'     "\u0442\u0435\u043c\u043d\u044b\u0435")))
 #' x[, c("status", "level", "kidpr2008_extent", "correspondence_level")]
 #' @export
 translate_ussr1977_label <- function(label, pedon = NULL) {

@@ -653,7 +653,9 @@ test_that("review defects D1-D7", {
   skip_on_cran()
   # D1: a rock layer without colour no longer leaves the colour characters
   # undecided
-  L <- readRDS(system.file("extdata", "leptosol_canonical.rds", package = "soilKey"))
+  # v0.9.525 (Hugo, 2026-12-17): the fixture is built, as the .rds files of
+  # inst/extdata are no longer in the tarball
+  L <- make_leptosol_canonical()
   r <- .cf("lithologic_characters_cst", L)
   expect_false(r$passed)
   expect_false(any(is.na(r$evidence$kinds[c("loess", "purplish", "red_beds")])))
