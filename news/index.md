@@ -1,5 +1,20 @@
 # Changelog
 
+## soilKey 0.9.526
+
+- NEWS no longer reports results measured on New Zealand’s National
+  Soils Database (NSD): the agreement figures and profile counts of
+  [`benchmark_nsd()`](https://hugomachadorodrigues.github.io/soilKey/reference/benchmark_nsd.md)
+  in the entries of 0.9.317, 0.9.318, 0.9.319, 0.9.395, 0.9.495 and
+  0.9.499 are removed (Hugo, 2026-12-20). Manaaki Whenua - Landcare
+  Research does not permit results derived from the NSD, licensed CC
+  BY-ND 4.0, to be shared.
+  [`read_nsd_pedons()`](https://hugomachadorodrigues.github.io/soilKey/reference/read_nsd_pedons.md),
+  [`benchmark_nsd()`](https://hugomachadorodrigues.github.io/soilKey/reference/benchmark_nsd.md)
+  and
+  [`nsd_citation()`](https://hugomachadorodrigues.github.io/soilKey/reference/nsd_citation.md)
+  are unchanged; the package ships no NSD data.
+
 ## soilKey 0.9.525
 
 - The Title in DESCRIPTION and in
@@ -1987,19 +2002,19 @@ predictions.
   as decided, every decided count and decided agreement of NatSoil and
   SALI is that of 0.9.498 (great groups NatSoil 419 decided, 77.3 %;
   SALI 355, 73.0 %); the one change is SALI subgroups compared 481 -\>
-  482 (agreement 41.2 -\> 41.1 %). NSD (1,139 profiles) and NPDB (7,294)
-  benchmarks: every compared, decided and agreement figure at every
-  level is that of 0.9.498 (no NSD result records a stop; no NPDB
-  prediction or provisional flag changes). Ambiguity entries naming an
-  attribute recorded on every horizon or the site: NatSoil 28,729 in
-  7,552 pedons -\> 0; SALI 13,226 in 4,422 -\> 0; entries shortened
-  NatSoil 29,394 in 7,775 pedons (Vertic-type 970, base status 1,006),
-  SALI 13,710 in 4,599 (1,040 and 486); entries now “the recorded values
-  do not decide it” NatSoil 496 (233 pedons), SALI 222 (124).
-  `$missing_data` entries NatSoil 148,322 -\> 125,032, SALI 88,460 -\>
-  74,932 (277 and 252 pedons gain an entry, mostly the carbonate record
-  and pH that leave Eutrophic open). The Vertic list is “slickensides”
-  alone in 509 of the NatSoil and 544 of the SALI Vertic entries.
+  482 (agreement 41.2 -\> 41.1 %). NPDB (7,294 profiles) benchmark:
+  every compared, decided and agreement figure at every level is that of
+  0.9.498 (no NPDB prediction or provisional flag changes). Ambiguity
+  entries naming an attribute recorded on every horizon or the site:
+  NatSoil 28,729 in 7,552 pedons -\> 0; SALI 13,226 in 4,422 -\> 0;
+  entries shortened NatSoil 29,394 in 7,775 pedons (Vertic-type 970,
+  base status 1,006), SALI 13,710 in 4,599 (1,040 and 486); entries now
+  “the recorded values do not decide it” NatSoil 496 (233 pedons), SALI
+  222 (124). `$missing_data` entries NatSoil 148,322 -\> 125,032, SALI
+  88,460 -\> 74,932 (277 and 252 pedons gain an entry, mostly the
+  carbonate record and pH that leave Eutrophic open). The Vertic list is
+  “slickensides” alone in 509 of the NatSoil and 544 of the SALI Vertic
+  entries.
 
 ### Spectra: provenance label and prediction interval (item 9)
 
@@ -3081,16 +3096,7 @@ implemented with the recommended option of its decision table.
 - `readings.yaml` records that the older B1, B3 and A3 stay B and A
   horizons, as the NSD’s own conversions read them (audit C4), and that
   open bottoms (“\>”) keep the recorded depth (audit C5).
-- Effect on the 1,139 NSD profiles with an NZSC label
-  ([`benchmark_nsd()`](https://hugomachadorodrigues.github.io/soilKey/reference/benchmark_nsd.md)):
-  order agreement 43.6 % to 45.5 % (497 to 518), decided orders 266 to
-  332 (decided agreement 73.3 % to 69.3 %, 195 to 230 profiles); group
-  27.0 % to 27.8 % of 1,134 (306 to 315), decided 187 to 245; subgroup
-  14.7 % to 15.4 % of 1,114 (164 to 171), decided 118 to 158. 36 orders
-  change (26 Raw Soils now Brown 14, Recent 9, Gley 2, Pallic 1; 4
-  Recent now Gley); profiles with the Podzol Soils undecided 26 to 62;
-  with the Pumice Soils undecided 749 to 632. The 15 package examples
-  key as before.
+- The 15 package examples key as before.
 
 ### Russian soil classification (KIDPR 2008): audit of 2026-12-06
 

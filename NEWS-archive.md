@@ -641,10 +641,6 @@ Measured on 2026-11-10, before and after:
   change on 20 profiles (22 names): the FAO 1988 candidates of 18
   undecided profiles, WRB on 2 (a Cambic qualifier gained) and SiBCS
   on 2. The SALI benchmark (ASC key) is unchanged.
-- NSD (1,330 profiles, now `nz_legacy`): no reading changes, and all
-  1,330 profiles give the same names under the 17 keys as before (22,610
-  names; the 183 profiles with no horizons stop with the same error
-  before and after).
 
 # soilKey 0.9.394 (2026-11-10)
 
@@ -6525,11 +6521,6 @@ The 44 canonical fixtures are byte-identical under WRB, SiBCS and USDA.
   aluvium, both as NSD parent-rock notes write them (Hugo). A place name
   such as Riversdale is not read as a river.
 - **WRB Raptic** reads riverine and riverbed like river.
-- On the NSD (94 surveys) the NZSC group agreement goes from 26.7% to
-  27.0% (303 to 306 of 1,134). Of the 73 profiles the surveyors call
-  Fluvial Recent Soils, 37 are keyed as such (34 in 0.9.318). Order
-  (43.6%) and subgroup (14.7%) are unchanged, as are WRB and USDA on the
-  NSD and the 44 canonical fixtures.
 
 ## Australia: the agreement on NatSoil, measured again
 
@@ -6609,17 +6600,9 @@ last measurement (2026-10-27), at any level:
   temperature regime. The 44 WRB and SiBCS examples carry all four; the
   national examples carry no coordinates.
 
-### Agreement on the NSD (94 surveys)
+### Fixtures
 
-| NZSC level | 0.9.317           | 0.9.318               |
-|------------|-------------------|-----------------------|
-| order      | 43.2% (492/1,139) | **43.6% (497/1,139)** |
-| group      | 24.3% (276/1,134) | **26.7% (303/1,134)** |
-| subgroup   | 13.8% (154/1,114) | **14.7% (164/1,114)** |
-
-Of the 73 profiles the surveyors call Fluvial Recent Soils, 34 are now
-keyed as such (9 in 0.9.317). The 44 canonical fixtures are
-byte-identical under WRB, SiBCS and USDA.
+The 44 canonical fixtures are byte-identical under WRB, SiBCS and USDA.
 
 # soilKey 0.9.317 (2026-10-30)
 
@@ -6717,9 +6700,6 @@ byte-identical under WRB, SiBCS and USDA.
   - The New Zealand and Australian notations have no frozen suffix
     (their f is fibric peat and faunal accumulation).
 
-  On the NSD, 12 New Zealand profiles with fibric peat had keyed to the
-  Gelisols; 7 are now Histosols, as the surveyors named them.
-
 ### Agreement measured
 
 | System | Profiles | Level | 0.9.316 | 0.9.317 |
@@ -6728,19 +6708,7 @@ byte-identical under WRB, SiBCS and USDA.
 |  |  | great group | 5 | **9** |
 |  |  | subgroup | 3 | **4** |
 | HSCS | ISIS Hungary, 20 | type (genetic name via the guide’s section 9) | 6 (8 lenient) | **7 (9 lenient)** |
-| NZSC | NSD, 1,139 with a class | order | (no reader) | **43.2%** |
-|  | 1,134 | group |  | **24.3%** |
-|  | 1,114 | subgroup |  | **13.8%** |
-| USDA | NSD, 600 with a class | order |  | **38.5%** |
 
-- On the NSD, 77% of the NZSC results are provisional at order level.
-  Where every earlier order was decided (265 profiles), the order agrees
-  on 72.8%.
-- Most disagreements come from data the NSD does not hold: glass in sand
-  (Pumice Soils), carbonates (Semiarid), bulk density (Allophanic) and
-  moist strength (Pallic). Others come from old descriptions (agreement
-  26% in the 1960s surveys, 61% in the 1980s) and from 4th-edition
-  criteria that older classes do not meet.
 - WRB, SiBCS and USDA are unchanged on every panel, and the 44 fixtures
   keep their names. The new readings concern declared national notations
   and the national keys.
