@@ -170,8 +170,9 @@ make_oebs2011_example <- function(type = "braunerde") {
       H(c(NA, NA), c(0, 30), c(30, 60), oc_pct = c(20, 5), layer_origin = c("dy (humic gel mud)", NA)) },
     gyttja = { site_add$subaqueous <- TRUE
       H(c(NA, NA), c(0, 30), c(30, 60), oc_pct = c(8, 3), layer_origin = c("gyttja", NA)) },
-    sapropel = { site_add$subaqueous <- TRUE; site_add$sulfide_odour <- TRUE
-      H(c(NA, NA), c(0, 30), c(30, 60), oc_pct = c(10, 4), layer_origin = c("sapropel", NA)) }
+    sapropel = { site_add$subaqueous <- TRUE
+      H(c(NA, NA), c(0, 30), c(30, 60), oc_pct = c(10, 4), layer_origin = c("sapropel", NA),
+        sulfide_odour = c(TRUE, NA)) }
   )
   PedonRecord$new(site = c(site, site_add),
                   horizons = ensure_horizon_schema(data.table::as.data.table(h)))

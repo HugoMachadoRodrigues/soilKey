@@ -237,13 +237,7 @@ load_kssl_pedons_with_nasis <- function(gpkg,
           # Map pvsfpct (% of ped surface) to soilKey's qualitative
           # tiers: < 5 -> few, 5-25 -> common, 25-50 -> many,
           # >= 50 -> continuous. Fall back to "common" when no pct.
-          pct <- max(cf$pvsfpct, na.rm = TRUE)
-          h$clay_films_amount[j] <-
-            if (!is.finite(pct))    "common"
-            else if (pct < 5)        "few"
-            else if (pct < 25)       "common"
-            else if (pct < 50)       "many"
-            else                     "continuous"
+          h$clay_films_amount[j] <- .pvsf_amount(cf$pvsfpct)
         }
         # v0.9.189: NASIS pvsfdistinct (Faint/Distinct/Prominent) was SELECTed
         # but discarded -- map it to clay_films_strength (the SiBCS/WRB
@@ -259,13 +253,7 @@ load_kssl_pedons_with_nasis <- function(gpkg,
         ss <- jp[!is.na(jp$pvsfkind) &
                    grepl("slickensides", jp$pvsfkind, ignore.case = TRUE), ]
         if (nrow(ss) > 0L && is.na(h$slickensides[j])) {
-          pct <- max(ss$pvsfpct, na.rm = TRUE)
-          h$slickensides[j] <-
-            if (!is.finite(pct))    "common"
-            else if (pct < 5)        "few"
-            else if (pct < 25)       "common"
-            else if (pct < 50)       "many"
-            else                     "continuous"
+          h$slickensides[j] <- .pvsf_amount(ss$pvsfpct)
         }
       }
 
@@ -292,4 +280,15 @@ load_kssl_pedons_with_nasis <- function(gpkg,
   if (verbose)
     cli::cli_alert_success("KSSL + NASIS: enriched {.val {length(lab_peds)}} pedons with morphology")
   lab_peds
+}
+
+
+# The amount class of a ped surface feature from the NASIS percentages of its
+# rows (the largest counts). "common" when none is recorded.
+# v0.9.527 (Hugo, 2026-12-29): max() of no value gave the same class, with a
+# warning for every horizon.
+.pvsf_amount <- function(pct) {
+  pct <- pct[is.finite(pct)]
+  if (length(pct) == 0L) return("common")
+  c("few", "common", "many", "continuous")[findInterval(max(pct), c(5, 25, 50)) + 1L]
 }

@@ -54,6 +54,11 @@ load_febr_pedons <- function(path,
                             encoding = "UTF-8",
                             na.strings = c("", "NA"))
 
+  # v0.9.527 (Hugo, 2026-12-29): the export writes missing text as the quoted
+  # word "NULL", which fread() keeps as text, so a horizon was named "NULL".
+  for (col in names(d)[vapply(d, is.character, logical(1))])
+    data.table::set(d, which(trimws(d[[col]]) == "NULL"), col, NA_character_)
+
   # Filter by classification availability up-front.
   has_taxon <- function(col) !is.na(d[[col]])
   keep_mask <- switch(require_classification,

@@ -1,3 +1,22 @@
+# soilKey 0.9.527
+
+* `load_febr_pedons()` reads the quoted word `"NULL"`, which the FEBR export
+  writes where a text is missing, as a missing value. It was kept as text, so a
+  horizon without letters was named `"NULL"`.
+
+* `load_kssl_pedons_with_nasis()` no longer warns once for every horizon whose
+  clay films or slickensides have no percentage in NASIS. The amount it gives
+  ("common") is unchanged.
+
+* `classify_usda()`, Ultisols: a fragipan known only from the surveyor's record
+  in NASIS, with no rupture resistance, had no layer of its own, and the base
+  saturation was read as if the pan were infinitely deep, with a warning. The
+  pan is now the B, E and C layers with the suffix x, and the base saturation
+  is read 75 cm below its top. With no such layer the test is undecided.
+
+* `make_oebs2011_example("sapropel")` records the smell of sulfide in its first
+  layer, where the key reads it, and not at the site. Its name is unchanged.
+
 # soilKey 0.9.526
 
 * NEWS no longer reports results measured on New Zealand's National Soils

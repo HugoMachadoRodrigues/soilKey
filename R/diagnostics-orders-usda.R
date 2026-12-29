@@ -532,11 +532,16 @@ ultisol_usda <- function(pedon) {
           else unique(c(ar$evidence$candidate_tops_cm, ka$evidence$candidate_tops_cm))
   fr <- fragipan_usda(pedon, max_top_cm = Inf)
   item1 <- .ultisol_bs_item(pedon, tops, fragipan = FALSE)
-  item2 <- if (isTRUE(fr$passed)) .ultisol_bs_item(pedon, min(h$top_cm[fr$layers], na.rm = TRUE), fragipan = TRUE)
+  # v0.9.527 (Hugo, 2026-12-29): a fragipan known only from the field record has
+  # no layers of its own; its upper boundary was read as infinitely deep.
+  fr_tops <- h$top_cm[.fragipan_layers_usda(pedon, fr)]
+  fr_tops <- fr_tops[!is.na(fr_tops)]
+  item2 <- if (isTRUE(fr$passed)) .ultisol_bs_item(pedon, if (length(fr_tops)) min(fr_tops) else numeric(0),
+                                                   fragipan = TRUE)
            else list(low = FALSE)
   films_frag <- if (isTRUE(fr$passed)) {
     th <- h$clay_films_thickness_mm %||% rep(NA_real_, nrow(h))
-    any(!is.na(th[fr$layers]) & th[fr$layers] >= 1)
+    any(th[.fragipan_layers_usda(pedon, fr)] >= 1, na.rm = TRUE)
   } else FALSE
   r1 <- .and3(hor, item1$low)                                  # no fragipan
   r2 <- .and3(.usda_or3(hor, films_frag), item2$low)           # a fragipan
@@ -651,7 +656,7 @@ alfisol_usda <- function(pedon) {
   fr <- fragipan_usda(pedon, max_top_cm = Inf)
   films_frag <- if (isTRUE(fr$passed)) {
     th <- h$clay_films_thickness_mm %||% rep(NA_real_, nrow(h))
-    any(!is.na(th[fr$layers]) & th[fr$layers] >= 1)
+    any(th[.fragipan_layers_usda(pedon, fr)] >= 1, na.rm = TRUE)
   } else FALSE
   hor <- .usda_or3(ar$passed, ka$passed, na$passed, films_frag)
   ex <- any(c(

@@ -514,6 +514,18 @@ fragipan_usda <- function(pedon, max_top_cm = 100) {
 }
 
 
+# The layers of a fragipan that passed: those the test names or, when only the
+# field record of a fragipan decided it, the B, E and C layers with suffix x.
+# None when no layer is known (v0.9.527).
+.fragipan_layers_usda <- function(pedon, fr) {
+  if (!isTRUE(fr$passed)) return(integer(0))
+  if (length(fr$layers)) return(fr$layers)
+  h <- pedon$horizons
+  d <- .usda_desig(h$designation %||% rep(NA_character_, nrow(h)))
+  which(!is.na(d$suffix) & grepl("x", d$suffix) & !is.na(d$master) & grepl("B|C|E", d$master))
+}
+
+
 # ---- Duripan helper --------------------------------------------------
 
 #' Duripan (USDA Soil Taxonomy, KST 13th ed., pp. 23-24)
