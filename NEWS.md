@@ -1,3 +1,13 @@
+# soilKey 0.9.527
+
+* `load_febr_pedons()` reads the quoted word `"NULL"`, which the FEBR export
+  writes where a text is missing, as a missing value. It was kept as text, so a
+  horizon without letters was named `"NULL"`.
+
+* `load_kssl_pedons_with_nasis()` no longer warns once for every horizon whose
+  clay films or slickensides have no percentage in NASIS. The amount it gives
+  ("common") is unchanged.
+
 # soilKey 0.9.526
 
 * NEWS no longer reports results measured on New Zealand's National Soils
