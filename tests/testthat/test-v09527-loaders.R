@@ -33,3 +33,29 @@ test_that(".pvsf_amount() gives the class of the largest percentage, silently", 
                      "continuous", "continuous"))
   expect_identical(amount(c(2, NA, 30)), "many")
 })
+
+test_that("a fragipan known only from the field record is read from its x layers", {
+  pan <- function(designation, bs) {
+    p <- PedonRecord$new(
+      site = list(id = "pan", nasis_diagnostic_features = "Fragipan"),
+      horizons = data.frame(
+        designation = designation, top_cm = c(0, 20, 60, 100, 150),
+        bottom_cm = c(20, 60, 100, 150, 200), bs_pct = bs))
+    p
+  }
+  bs <- c(20, 20, 20, 60, 60)
+  p <- pan(c("Ap", "Bt", "Btx", "BC", "C"), bs)
+  fr <- soilKey:::fragipan_usda(p, max_top_cm = Inf)
+  expect_true(fr$passed)
+  expect_length(fr$layers, 0L)
+  expect_identical(soilKey:::.fragipan_layers_usda(p, fr), 3L)
+  expect_no_warning(ultisol_usda(p))
+  # no x in any designation: the pan has no known top, and nothing is assumed
+  q <- pan(c("Ap", "Bt1", "Bt2", "BC", "C"), bs)
+  frq <- soilKey:::fragipan_usda(q, max_top_cm = Inf)
+  expect_identical(soilKey:::.fragipan_layers_usda(q, frq), integer(0))
+  expect_no_warning(ultisol_usda(q))
+  expect_true(is.na(soilKey:::.ultisol_bs_item(q, numeric(0), fragipan = TRUE)$low))
+  # no fragipan at all
+  expect_identical(soilKey:::.fragipan_layers_usda(p, list(passed = FALSE, layers = 3L)), integer(0))
+})
