@@ -14,6 +14,9 @@
   pan is now the B, E and C layers with the suffix x, and the base saturation
   is read 75 cm below its top. With no such layer the test is undecided.
 
+* `make_oebs2011_example("sapropel")` records the smell of sulfide in its first
+  layer, where the key reads it, and not at the site. Its name is unchanged.
+
 # soilKey 0.9.526
 
 * NEWS no longer reports results measured on New Zealand's National Soils

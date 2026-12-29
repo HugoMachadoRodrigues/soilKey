@@ -59,3 +59,10 @@ test_that("a fragipan known only from the field record is read from its x layers
   # no fragipan at all
   expect_identical(soilKey:::.fragipan_layers_usda(p, list(passed = FALSE, layers = 3L)), integer(0))
 })
+
+test_that("the Sapropel example records the smell of sulfide in its layer", {
+  p <- make_oebs2011_example("sapropel")
+  expect_null(p$site$sulfide_odour)
+  expect_identical(p$horizons$sulfide_odour, c(TRUE, NA))
+  expect_match(classify_oebs2011(p, on_missing = "silent")$name, "Sapropel")
+})
