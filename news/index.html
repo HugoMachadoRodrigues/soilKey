@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">soilKey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.526</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.527</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -58,6 +58,13 @@
       <small>Source: <a href="https://github.com/HugoMachadoRodrigues/soilKey/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.527" id="soilkey-09527">soilKey 0.9.527<a class="anchor" aria-label="anchor" href="#soilkey-09527"></a></h2>
+<ul><li><p><code><a href="../reference/load_febr_pedons.html">load_febr_pedons()</a></code> reads the quoted word <code>"NULL"</code>, which the FEBR export writes where a text is missing, as a missing value. It was kept as text, so a horizon without letters was named <code>"NULL"</code>.</p></li>
+<li><p><code><a href="../reference/load_kssl_pedons_with_nasis.html">load_kssl_pedons_with_nasis()</a></code> no longer warns once for every horizon whose clay films or slickensides have no percentage in NASIS. The amount it gives (“common”) is unchanged.</p></li>
+<li><p><code><a href="../reference/classify_usda.html">classify_usda()</a></code>, Ultisols: a fragipan known only from the surveyor’s record in NASIS, with no rupture resistance, had no layer of its own, and the base saturation was read as if the pan were infinitely deep, with a warning. The pan is now the B, E and C layers with the suffix x, and the base saturation is read 75 cm below its top. With no such layer the test is undecided.</p></li>
+<li><p><code>make_oebs2011_example("sapropel")</code> records the smell of sulfide in its first layer, where the key reads it, and not at the site. Its name is unchanged.</p></li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.526" id="soilkey-09526">soilKey 0.9.526<a class="anchor" aria-label="anchor" href="#soilkey-09526"></a></h2>
 <ul><li>NEWS no longer reports results measured on New Zealand’s National Soils Database (NSD): the agreement figures and profile counts of <code><a href="../reference/benchmark_nsd.html">benchmark_nsd()</a></code> in the entries of 0.9.317, 0.9.318, 0.9.319, 0.9.395, 0.9.495 and 0.9.499 are removed (Hugo, 2026-12-20). Manaaki Whenua - Landcare Research does not permit results derived from the NSD, licensed CC BY-ND 4.0, to be shared. <code><a href="../reference/read_nsd_pedons.html">read_nsd_pedons()</a></code>, <code><a href="../reference/benchmark_nsd.html">benchmark_nsd()</a></code> and <code><a href="../reference/nsd_citation.html">nsd_citation()</a></code> are unchanged; the package ships no NSD data.</li>
