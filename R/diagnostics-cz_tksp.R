@@ -662,7 +662,9 @@
     pc <- if (is.na(up)) NA else x$phys_clay[up]
     light <- if (!is.na(pc)) pc < 20 else if (!is.na(cu)) cu < 15 else NA
     ratio <- if (is.na(cu) || is.na(cb) || cu <= 0) NA else cb / cu
-    incr <- if (is.na(cu) || is.na(cb)) NA else if (isTRUE(light)) (cb - cu) > 3 else cb / cu >= 1.3
+    # v0.9.528 (Hugo, 2026-12-30, item 1): both limits by .limit_gt() and
+    # .limit_ge(), as the 1.8 of the Luvizem below (25.2 / 14; 0.9.518)
+    incr <- if (is.na(cu) || is.na(cb)) NA else if (isTRUE(light)) .limit_gt(cb - cu, 3) else .limit_ge(cb / cu, 1.3)
     bs_ok <- if (any(is.na(x$bs[rr]))) NA else all(x$bs[rr] >= 30)
     ln <- c(if (any(is.na(x$films[rr]))) "item 18: Bt read from the designation, clay films not recorded",
             if (is.na(pc) && !is.na(light)) "item 17 (a): light texture read from the clay of the E (under 15 %), Novak's physical clay not recorded")

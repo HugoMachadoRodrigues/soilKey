@@ -569,8 +569,10 @@ clay_index_cpcs <- function(pedon, above = NA, at_most = NA, below = NA, not_ero
   x <- .cpcs_profile(pedon)
   ci <- .cpcs_clay_index(x); r <- ci$r
   # no B, no clay index
-  p <- if (!length(ci$b)) FALSE else if (is.na(r)) NA else (is.na(above) || r > above) && (is.na(at_most) || r <= at_most) &&
-    (is.na(below) || r < below)
+  # v0.9.528 (Hugo, 2026-12-30, item 1): an index exactly on the limit is
+  # not moved by rounding (.limit_gt(), .limit_ge())
+  p <- if (!length(ci$b)) FALSE else if (is.na(r)) NA else (is.na(above) || .limit_gt(r, above)) &&
+    (is.na(at_most) || !.limit_gt(r, at_most)) && (is.na(below) || !.limit_ge(r, below))
   # "en l'absence d'erosion" (VII/114): recorded erosion rules it out
   if (isTRUE(not_eroded) && .cpcs_recent_erosion(x)) p <- FALSE
   .cpcs_sub_result("clay_index_cpcs", p, x, list(clay_index = r), "subgroups, pp. 46-70")

@@ -52,8 +52,9 @@
 #' Guidelines.
 #'
 #' Where a type is assigned, the warnings also give the WRB 2022 groups that
-#' Saksa and Fulajtar (2017) propose for it, through
-#' \code{\link{translate_sk_mksp_label}} (an unofficial correspondence).
+#' correspond to it. The correspondence is unofficial and has two steps:
+#' Saksa and Fulajtar (2017) propose WRB 2015 names, and soilKey carries
+#' these to WRB 2022 (\code{\link{translate_sk_mksp_label}}).
 #'
 #' @param pedon A \code{\link{PedonRecord}}.
 #' @param rules Optional pre-loaded rule set (\code{load_rules("sk_mksp")}).
@@ -116,13 +117,16 @@ classify_sk_mksp <- function(pedon, rules = NULL,
       res$levels <- rbind(row, lv)
       res$rsg_or_order <- as.character(gg$name)
     }
-    # the WRB 2022 groups proposed for the type (Saksa and Fulajtar 2017,
-    # unofficial), through the label reader of 0.9.508
+    # the WRB 2022 groups of the type, through the label reader of 0.9.508
+    # v0.9.528 (Hugo, 2026-12-30, item 4): Saksa and Fulajtar (2017) propose
+    # WRB 2015 names and the step to WRB 2022 is soilKey's; the warning
+    # credited them with the WRB 2022 groups
     corr <- tryCatch(translate_sk_mksp_label(as.character(tt$name)), error = function(e) NULL)
     if (is.data.frame(corr) && nrow(corr) && !is.na(corr$wrb2022_rsg[1L]) && nzchar(corr$wrb2022_rsg[1L]))
       res$warnings <- c(res$warnings, sprintf(paste(
-        "Correspondence: Saksa and Fulajtar (2017, unofficial) propose for the %s the WRB 2022",
-        "group(s) %s (see translate_sk_mksp_label())."), tt$name, corr$wrb2022_rsg[1L]))
+        "Correspondence: the WRB 2015 names Saksa and Fulajtar (2017, unofficial) propose for the %s lead to",
+        "the WRB 2022 group(s) %s (step to 2022 by soilKey; see translate_sk_mksp_label())."),
+        tt$name, corr$wrb2022_rsg[1L]))
   }
   if (inherits(pedon, "PedonRecord")) {
     x <- .mksp_analyse(pedon)$x

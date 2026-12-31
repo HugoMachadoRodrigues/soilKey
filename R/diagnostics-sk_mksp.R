@@ -109,7 +109,8 @@
     # the shared reader knows (NASIS, Soil Taxonomy, SSM, guidelines, Santos,
     # CSSC, NZSC, SCSJ, CST, HSCS, Soviet, Irish SIS) and the old notations
     # are read with the FAO letters; only the notations with their own
-    # letters (KA5, KA6, TKSP, ZA, RP, SRTS, Russian 2004) are not read
+    # letters (KA5, KA6, TKSP, ZA, RP, SRTS, Russian 2004 and, since
+    # v0.9.528, the Austrian OeBS and the Polish SGP6) are not read
     fao <- !is.na(k) && (grepl("^(fao|wrb|usda|kst|sibcs)", k) || grepl(.DESG_PRESENT_DECLARED_RE, k) ||
                            k %in% .DESG_OLD_DECLARED || isTRUE(.asc_key_is_asc(k)))
     return(list(mksp = FALSE, fao = fao, why = if (fao) "site$designation_system declares the FAO Guidelines (or a notation of their family)"
