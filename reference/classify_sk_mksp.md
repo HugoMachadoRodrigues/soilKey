@@ -79,9 +79,10 @@ is `"mksp"` (or `"mksp2000"`, `"mksp2014"`, `"sk_mksp"`, `"sk"`,
 otherwise designations are read as the FAO Guidelines.
 
 Where a type is assigned, the warnings also give the WRB 2022 groups
-that Saksa and Fulajtar (2017) propose for it, through
-[`translate_sk_mksp_label`](https://hugomachadorodrigues.github.io/soilKey/reference/translate_sk_mksp_label.md)
-(an unofficial correspondence).
+that correspond to it. The correspondence is unofficial and has two
+steps: Saksa and Fulajtar (2017) propose WRB 2015 names, and soilKey
+carries these to WRB 2022
+([`translate_sk_mksp_label`](https://hugomachadorodrigues.github.io/soilKey/reference/translate_sk_mksp_label.md)).
 
 ## References
 

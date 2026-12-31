@@ -1,5 +1,39 @@
 # Changelog
 
+## soilKey 0.9.528
+
+- [`classify_rp2008()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_rp2008.md),
+  [`classify_cpcs1967()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_cpcs1967.md)
+  and
+  [`classify_cz_tksp()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_cz_tksp.md):
+  a clay ratio or increase exactly on a printed limit no longer falls on
+  the wrong side of it because of the binary form of decimals. 16.9 %
+  clay over 13 % is an index of 1.3, a néoluvisol (it was
+  `[non rattaché]`); 23.1 % over 16.5 % is 1.4, not above it, so the
+  CPCS no longer calls the soil leached; 23.4 % over 18 % is the 1.3 of
+  the Czech Bt. The limits themselves are unchanged: 1.29 does not reach
+  1.3.
+
+- [`make_za1991_example()`](https://hugomachadorodrigues.github.io/soilKey/reference/make_za1991_example.md):
+  the clay, silt and sand of every layer add up to 100 %. In 41 of the
+  74 soil forms (and in `"undecided"` and `"truncated"`) a layer set its
+  clay and kept 60 % sand. The sand now closes the sum; the clay, which
+  the key reads, is unchanged, and so are the names.
+
+- `site$designation_system`: the Austrian (`"OeBS 2011"` and its
+  aliases) and Polish (`"pl_sgp6"` and its aliases) notations are read
+  as notations of today, as the documentation says, and `validate()` no
+  longer calls them unknown. The A2 of a declared Polish profile with a
+  Bpl is no longer read as an E. The Slovak and Hungarian keys now treat
+  a profile that declares one of the two as they treat the other
+  national notations (KA5, TKSP): its letters are not read as those of
+  the FAO Guidelines, so their names can change for such profiles.
+
+- [`classify_sk_mksp()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_sk_mksp.md):
+  the warning with the WRB 2022 groups names both steps of the
+  correspondence. Saksa and Fulajtar (2017) propose WRB 2015 names; the
+  step to WRB 2022 is soilKey’s.
+
 ## soilKey 0.9.527
 
 - [`load_febr_pedons()`](https://hugomachadorodrigues.github.io/soilKey/reference/load_febr_pedons.md)
