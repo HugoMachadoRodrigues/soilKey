@@ -233,14 +233,17 @@
   # v0.9.495 (Hugo, 2026-12-08, audit decision 10, B-D2): "superieur a 4
   # ou 5 % en valeur absolue" (p. 46): more than 4 % (5 % or more up to
   # 0.9.494)
-  ci$r > 1.4 && ci$d > 4 && !isFALSE(fl)
+  # v0.9.528 (Hugo, 2026-12-30, item 1): the limits of the clay index and of
+  # the increase by .limit_gt() and .limit_ge() here and below, so that a
+  # value exactly on the limit is not moved by rounding
+  .limit_gt(ci$r, 1.4) && .limit_gt(ci$d, 4) && !isFALSE(fl)
 }
 
 # The WRB argic step of clay from an upper to a lower layer: 6 % more under
 # 15 % clay, a ratio of 1.4 from 15 to under 50 %, 20 % more from 50 %.
 .cpcs_argic_step <- function(up, lo) {
   if (is.na(up) || is.na(lo)) return(NA)
-  if (up < 15) lo - up >= 6 else if (up < 50) lo / up >= 1.4 else lo - up >= 20
+  if (up < 15) .limit_ge(lo - up, 6) else if (up < 50) .limit_ge(lo / up, 1.4) else .limit_ge(lo - up, 20)
 }
 
 # A compact consistence: very or extremely firm, or very or extremely hard;
@@ -579,7 +582,7 @@ textural_b_leached_cpcs <- function(pedon, ferrallitic = FALSE) {
     f <- .scsj_txt(x$h, "clay_films_amount")[ci$b]
     some <- !is.na(f) & !grepl("^(none|no|absent|aucun)", f)
     fl <- if (!length(ci$b)) FALSE else if (any(some)) TRUE else if (all(!is.na(f))) FALSE else NA
-    idx <- if (!length(ci$b)) FALSE else if (is.na(ci$r)) NA else ci$r >= 1.4
+    idx <- if (!length(ci$b)) FALSE else if (is.na(ci$r)) NA else .limit_ge(ci$r, 1.4)
     p <- if (is.na(fl)) .cpcs_and(idx, .cpcs_leached(x)) else .cpcs_and(idx, fl)
     return(.cpcs_sub_result("textural_b_leached_cpcs", p, x,
                             list(clay_index = ci$r, clay_increase = ci$d, films_any = fl), "X/36, p. 70"))
@@ -797,9 +800,9 @@ tropical_groundwater_podzol_cpcs <- function(pedon) {
   rows <- .cpcs_mineral_rows(x)
   bbot <- if (length(ci$b)) max(x$dtop[ci$b], na.rm = TRUE) else Inf
   cr <- rows[x$role[rows] %in% c("C", "G") & !is.na(x$dtop[rows]) & x$dtop[rows] > bbot & !is.na(x$clay[rows])]
-  cint <- if (!length(cr) || is.na(ci$bmax)) NA else x$clay[cr[1L]] < 0.9 * ci$bmax
+  cint <- if (!length(cr) || is.na(ci$bmax)) NA else !.limit_ge(x$clay[cr[1L]], 0.9 * ci$bmax)
   # v0.9.495 (audit decision 10, B-D2): more than 4 % clay, as VII/12
-  idx <- if (is.na(ci$r)) NA else ci$r > 1.4 && ci$d > 4
+  idx <- if (is.na(ci$r)) NA else .limit_gt(ci$r, 1.4) && .limit_gt(ci$d, 4)
   list(idx = idx, thick = thick, c_intermediate = cint, films = isTRUE(.cpcs_films(x, ci$b)), ci = ci)
 }
 
@@ -873,7 +876,7 @@ ferrallitic_impoverished_cpcs <- function(pedon) {
   x <- .cpcs_profile(pedon)
   # the clay index 1.4 or more, no common or many clay films
   ci <- .cpcs_clay_index(x)
-  p <- if (is.na(ci$r)) NA else ci$r >= 1.4 && !isTRUE(.cpcs_films(x, ci$b))
+  p <- if (is.na(ci$r)) NA else .limit_ge(ci$r, 1.4) && !isTRUE(.cpcs_films(x, ci$b))
   .cpcs_sub_result("ferrallitic_impoverished_cpcs", p, x, list(clay_index = ci$r), "X, pp. 67-70")
 }
 

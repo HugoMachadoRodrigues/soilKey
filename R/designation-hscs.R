@@ -48,7 +48,8 @@
 # NASIS); "cssc" (Canadian); "old" (a declared older notation: FAO 1974 or
 # 1977, CPCS 1967, the Soil Survey Manual of 1951 or 1962, the Australian
 # handbook); "other" (another notation of today: SiBCS, NZSC, Japanese,
-# Chinese, Soviet, South African, German, French).
+# Chinese, Soviet, South African, German, French and, since v0.9.528,
+# Austrian and Polish).
 .hscs_notation <- function(site) {
   k <- .desg_declared_key(site)
   if (is.na(k)) return("fao")

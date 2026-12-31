@@ -983,8 +983,10 @@ idt_rp <- function(pedon, upper, lower, min = NULL, max = NULL, open = FALSE, ad
   up <- sum(cu * th) / sum(th)
   r <- if (up > 0) max(cl, na.rm = TRUE) / up else NA_real_
   if (is.na(r)) return(.rp_answer(NA, missing = "clay_pct"))
-  ok <- c(if (!is.null(min)) (if (isTRUE(open)) r > min else r >= min),
-          if (!is.null(max)) (if (isTRUE(open)) r < max else r <= max))
+  # v0.9.528 (Hugo, 2026-12-30, item 1): the limits by .limit_ge() and
+  # .limit_gt(), so that a ratio of exactly 1.3 is not lost to rounding
+  ok <- c(if (!is.null(min)) (if (isTRUE(open)) .limit_gt(r, min) else .limit_ge(r, min)),
+          if (!is.null(max)) (if (isTRUE(open)) !.limit_ge(r, max) else !.limit_gt(r, max)))
   .rp_answer(all(ok), evidence = list(idt = r),
              notes = sprintf("texture differentiation index %s", format(signif(r, 3))))
 }
@@ -1881,9 +1883,12 @@ luvic_contrast_rp <- function(pedon, level = c("neo", "typique", "luvic", "flat"
   if (!is.finite(cmin) || cmin <= 0) return(.rp_answer(NA, missing = "clay_pct", notes = "no clay in the E: no index"))
   verdict <- function(b, cm = cmin) {
     d <- b - e; idt <- b / cm
-    neo_min <- if (e < 10) d >= 3 else if (e <= 30) idt >= 1.3 else d >= 9
-    typ <- if (e < 10) d >= 8 else if (e <= 30) idt > 1.8 else d >= 24
-    switch(level, neo = neo_min && !typ, typique = typ, luvic = neo_min, flat = !neo_min, dernique = idt > 1.8)
+    # v0.9.528 (Hugo, 2026-12-30, item 1): 16.9 % over 13 % is 1.3, and
+    # its quotient is stored just below 1.3
+    neo_min <- if (e < 10) .limit_ge(d, 3) else if (e <= 30) .limit_ge(idt, 1.3) else .limit_ge(d, 9)
+    typ <- if (e < 10) .limit_ge(d, 8) else if (e <= 30) .limit_gt(idt, 1.8) else .limit_ge(d, 24)
+    switch(level, neo = neo_min && !typ, typique = typ, luvic = neo_min, flat = !neo_min,
+           dernique = .limit_gt(idt, 1.8))
   }
   d <- b - e; idt <- b / cmin
   p <- verdict(b)
@@ -1906,7 +1911,7 @@ luvic_contrast_rp <- function(pedon, level = c("neo", "typique", "luvic", "flat"
   # clays that put the index just past 1.3 and 1.8, and one near 0), as for
   # a BT with no clay above.
   if (anyNA(ca)) {
-    alt_c <- c(b / 1.3, b / 1.8) * (1 - 1e-9)
+    alt_c <- c(b / 1.3, b / 1.8) * (1 - 1e-6)
     alt_c <- c(alt_c[alt_c < cmin], cmin * 1e-6)
     if (any(vapply(alt_c, function(v) !identical(p, verdict(b, v)), NA)))
       return(.rp_answer(NA, missing = "clay_pct",

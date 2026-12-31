@@ -146,8 +146,9 @@
 # (Santos et al., 2015, the notation of Larach et al., 1988), the CSSC, the
 # NZSC, the SCSJ and CSCJ, the Chinese and Hungarian fields and the Soviet
 # notation (a name, optionally followed by an edition or a year); the South
-# African, German, Russian, French and (v0.9.509) Romanian notations are read by their own
-# readers' predicates (.desg_declared_notation()). A value that is none of
+# African, German, Russian, French, Romanian, Czech, Slovak, Austrian and
+# Polish notations are read by their own readers' predicates
+# (.desg_declared_notation_read()). A value that is none of
 # these is not known: the marks decide. Hugo's decisions Q3 and Q4,
 # 2026-11-10.
 .DESG_PRESENT_DECLARED_RE <- paste0(
@@ -209,13 +210,17 @@
 # and T as masters of the FAO Guidelines.
 # v0.9.521 (Hugo, 2026-12-15, sk_mksp item 30): the Slovak MKSP notation
 # (.MKSP_DECLARED, R/diagnostics-sk_mksp.R) likewise.
+# v0.9.528 (Hugo, 2026-12-30, item 3): the Austrian OeBS (.oebs_declared())
+# and the Polish SGP6 (.SGP6_DECLARED_RE) likewise; left out until then, so
+# that validate() called "OeBS 2011" and "pl_sgp6" unknown.
 .desg_declared_notation_read <- function(site) {
   k <- .desg_declared_key(site)
   if (is.na(k)) return(NA_character_)
   if (k %in% .DESG_OLD_DECLARED || .asc_key_is_asc(k)) return("old")
   if (grepl(.DESG_PRESENT_DECLARED_RE, k) || .za_key_is_za(k) || .ka5_key_is_ka5(k) ||
       .ka5_key_is_ka6(k) || .kidpr_key_is_ru(k) || .rp_key_is_rp(k) ||
-      .srts_key_is_srts(k) || .cz_key_is_tksp(k) || .mksp_key_is_mksp(k)) return("present")
+      .srts_key_is_srts(k) || .cz_key_is_tksp(k) || .mksp_key_is_mksp(k) ||
+      .oebs_declared(site) || grepl(.SGP6_DECLARED_RE, k)) return("present")
   NA_character_
 }
 

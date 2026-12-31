@@ -132,6 +132,11 @@ make_za1991_example <- function(form = "hutton", notation = FALSE, family = NULL
     d
   }
   build <- function(ls, id) {
+    # v0.9.528 (Hugo, 2026-12-30, item 2): the sand closes the texture. The
+    # clay is what the key and the family criteria read, so a layer that
+    # sets it keeps it; the sand of the base (60 %) stayed as it was, and
+    # the texture of 41 of the 74 forms did not add up to 100
+    ls <- lapply(ls, function(l) { l$sand_pct <- 100 - l$clay_pct - l$silt_pct; l })
     nm <- unique(unlist(lapply(ls, names)))
     h <- as.data.frame(lapply(stats::setNames(nm, nm), function(k)
       unlist(lapply(ls, function(l) if (is.null(l[[k]])) NA else l[[k]]))), stringsAsFactors = FALSE)

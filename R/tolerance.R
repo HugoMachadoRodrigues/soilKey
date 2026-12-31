@@ -296,3 +296,20 @@ within_tolerance <- function(value, threshold, direction = c("min", "max"), tol 
                        printed_threshold = threshold, direction = direction),
        distance = .rule_distance(v, threshold, kind, direction, layers, system))
 }
+
+
+# --- a printed limit met exactly (v0.9.528) -----------------------------------
+
+# v0.9.528 (Hugo, 2026-12-30, item 1): most decimals have no exact binary
+# form, so a value that meets a printed limit on paper can be stored just
+# beside it: 16.9 / 13 is 1.3, but the quotient is stored below 1.3. A
+# computed ratio or difference is compared with its limit within a relative
+# margin of 1e-9, as within_tolerance() reads the edge of its band. This is
+# no tolerance of the classification: 1.29 does not reach 1.3.
+.LIMIT_EPS <- 1e-9
+
+# x at or over the limit ("1.3 or more"); its negation is "under the limit".
+.limit_ge <- function(x, limit) x >= limit - .LIMIT_EPS * pmax(1, abs(limit))
+
+# x over the limit ("more than 1.8"); its negation is "the limit at most".
+.limit_gt <- function(x, limit) x > limit + .LIMIT_EPS * pmax(1, abs(limit))
