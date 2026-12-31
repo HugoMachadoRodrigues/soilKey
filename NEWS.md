@@ -1,3 +1,14 @@
+# soilKey 0.9.530
+
+* `classify_sibcs()`: a clay activity exactly on a printed limit (8, 17, 20, 27
+  or 40 cmolc/kg of clay) is read as on it, as 0.9.529 did for the textural
+  ratio. A CEC of 18.9 cmolc/kg with 70 % clay is an activity of 27, high; it
+  was read as low, because the quotient is stored just below 27. This holds
+  for the argila de atividade alta and baixa, the caráter luvissólico, the
+  latossólico of the Cambissolos and the activity classes of the family. The
+  B latossólico already read its 17 this way. No name of the 2381 profiles of
+  the FEBR changes.
+
 # soilKey 0.9.529
 
 * `classify_sibcs()`: the B/A textural ratio exactly on a printed limit (1.4,

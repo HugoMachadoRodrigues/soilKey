@@ -91,7 +91,10 @@
   cec <- h$cec_cmol[L]; clay <- h$clay_pct[L]
   ta <- ifelse(!is.na(cec) & !is.na(clay) & clay > 0, cec * 100 / clay, NA_real_)
   applies <- .francoarenosa_or_finer(h$silt_pct[L], clay)
-  ifelse(!is.na(ta) & applies %in% TRUE, if (high) ta >= ta_min else ta < ta_min, NA)
+  # v0.9.530 (Hugo, 2026-12-31): an activity exactly on the limit is read as on
+  # it (18.9 cmolc over 70 % is 27), whatever the stored decimals say
+  over <- .limit_ge(ta, ta_min)
+  ifelse(!is.na(ta) & applies %in% TRUE, if (high) over else !over, NA)
 }
 
 #' Atividade da fracao argila (SiBCS Cap 1, p 30)
@@ -155,7 +158,7 @@ atividade_argila_alta <- function(pedon, min_ta = 27, section = NULL) {
     # "Este criterio nao se aplica a materiais de solo das classes texturais
     # areia e areia franca"
     applies <- .francoarenosa_or_finer(h$silt_pct[L], clay)
-    holds <- ifelse(!is.na(ta) & applies %in% TRUE, ta >= min_ta, NA)
+    holds <- ifelse(!is.na(ta) & applies %in% TRUE, .limit_ge(ta, min_ta), NA)  # v0.9.530
     mp <- .sibcs_maior_parte(sec, holds)
     # one entry for each layer of the section that says, as the readers of
     # the evidence expect them (the report, the assistant of the app)
@@ -203,9 +206,9 @@ atividade_argila_alta <- function(pedon, min_ta = 27, section = NULL) {
     details[[as.character(i)]] <- list(
       idx = i, cec_cmol = cec, clay_pct = clay,
       ta_cmolc_per_kg_clay = ta, threshold = min_ta,
-      passed = ta >= min_ta
+      passed = .limit_ge(ta, min_ta)  # v0.9.530
     )
-    if (ta >= min_ta) passing <- c(passing, i)
+    if (.limit_ge(ta, min_ta)) passing <- c(passing, i)
   }
   evaluated <- length(details) - length(missing)
   passed <- if (length(passing) > 0L) TRUE
@@ -261,7 +264,7 @@ atividade_argila_baixa <- function(pedon, max_ta = 27, section = NULL) {
   cec <- h$cec_cmol[L]; clay <- h$clay_pct[L]
   ta <- ifelse(!is.na(cec) & !is.na(clay) & clay > 0, cec * 100 / clay, NA_real_)
   applies <- .francoarenosa_or_finer(h$silt_pct[L], clay)
-  holds <- ifelse(!is.na(ta) & applies %in% TRUE, ta < max_ta, NA)
+  holds <- ifelse(!is.na(ta) & applies %in% TRUE, !.limit_ge(ta, max_ta), NA)  # v0.9.530
   mp <- .sibcs_maior_parte(sec, holds)
   DiagnosticResult$new(
     name = "atividade_argila_baixa",
@@ -3304,7 +3307,7 @@ carater_luvissolico <- function(pedon,
     cec <- h$cec_cmol[i]; clay <- h$clay_pct[i]
     ta <- if (!is.na(cec) && !is.na(clay) && clay > 0) cec * 100 / clay else NA_real_
     s_total <- .sibcs_sum_bases(h, i)$value
-    out <- .and3(if (is.na(ta)) NA else ta >= min_ta,
+    out <- .and3(if (is.na(ta)) NA else .limit_ge(ta, min_ta),  # v0.9.530
                  if (is.na(s_total)) NA else s_total >= min_s)
     details[[as.character(i)]] <<- list(idx = i, ta_cmolc_per_kg_clay = ta,
                                         s_cmol = s_total, passed = out)
@@ -3685,7 +3688,7 @@ carater_latossolico_camb <- function(pedon, max_depth_cm = 150) {
   cec_clay <- ifelse(!is.na(h$clay_pct) & h$clay_pct > 0,
                      h$cec_cmol * 100 / h$clay_pct, NA_real_)
   L <- bl$layers[!is.na(h$top_cm[bl$layers]) & h$top_cm[bl$layers] < max_depth_cm &
-                   !is.na(cec_clay[bl$layers]) & cec_clay[bl$layers] >= 17]
+                   !is.na(cec_clay[bl$layers]) & .limit_ge(cec_clay[bl$layers], 17)]  # v0.9.530
   passed <- if (length(L)) TRUE else if (is.na(bl$passed)) NA else FALSE
   DiagnosticResult$new(
     name = "carater_latossolico_camb", passed = passed, layers = L,
