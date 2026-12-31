@@ -474,7 +474,8 @@ make_ka5_example <- function(type = c("KV", "KM", "KH", "HH", "HN", "JP", "JG", 
   # the profiles: designations, depths and data
   marsh <- function(des, top, bot, oc, caco3, rust, red, rh, origin = "tidal-marine", ec = 0.3, clay = 30, ...,
                     site = list()) {
-    do.call(mk, c(list(des, top, bot, oc_pct = oc, clay_pct = clay, silt_pct = 50, sand_pct = 20, caco3_pct = caco3,
+    # v0.9.529: the sand closes the sum; it was 20 % whatever the clay (120 % in the MO)
+    do.call(mk, c(list(des, top, bot, oc_pct = oc, clay_pct = clay, silt_pct = 50, sand_pct = 50 - clay, caco3_pct = caco3,
                        ec_dS_m = ec, redoximorphic_features_pct = rust, reduction_colours_pct = red, rh_value = rh,
                        bleached_pct = 0, layer_origin = origin), col(c("10YR", rep("2.5Y", length(des) - 2L), "5GY"),
                                                                      c(3, rep(5, length(des) - 2L), 5), c(2, rep(3, length(des) - 2L), 1)),
