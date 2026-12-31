@@ -1315,10 +1315,11 @@ familia_atividade_argila <- function(pedon, max_depth_cm = 200) {
     ))
   }
   T_argila <- cec * 100 / clay
-  classe <- if (T_argila < 8) "Tmb"
-            else if (T_argila < 17) "Tmob"
-            else if (T_argila < 27) "Tm"
-            else if (T_argila < 40) "Tmoa"
+  # v0.9.530 (Hugo, 2026-12-31): a T exactly on a limit opens the class above
+  classe <- if (!.limit_ge(T_argila, 8)) "Tmb"
+            else if (!.limit_ge(T_argila, 17)) "Tmob"
+            else if (!.limit_ge(T_argila, 27)) "Tm"
+            else if (!.limit_ge(T_argila, 40)) "Tmoa"
             else "Tma"
   FamilyAttribute$new(
     name = "atividade_argila", value = classe,
