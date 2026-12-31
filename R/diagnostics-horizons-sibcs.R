@@ -833,7 +833,7 @@ B_textural <- function(pedon, ...) {
                            is.na(.field_grade_class(h$structure_grade[j])))])
       }
     }
-    if (is.na(item_i) && is.finite(ratio) && ratio >= 1.4 &&
+    if (is.na(item_i) && is.finite(ratio) && .limit_ge(ratio, 1.4) &&  # v0.9.529
           isTRUE(fragipa(pedon)$passed) && !isTRUE(B_espodico(pedon)$passed))
       item_i <- "i4"
   }
@@ -1515,7 +1515,8 @@ B_nitico <- function(pedon, min_thickness = 30, min_clay_pct = 35,
   # want of clay is undecided.
   rt <- test_ratio_textural_sibcs(h, site = pedon$site)
   ratio <- rt$details$ratio %||% NA_real_
-  ratio_ok <- if (is.finite(ratio)) ratio <= max_b_a_ratio
+  # v0.9.529: a ratio of 1.5 on paper is "igual", not over it
+  ratio_ok <- if (is.finite(ratio)) !.limit_gt(ratio, max_b_a_ratio)
               else if ("clay_pct" %in% (rt$missing %||% character(0))) NA
               else FALSE
   # Step 3: estrutura em blocos / prismatica / polyhedral.
@@ -1931,7 +1932,7 @@ B_planico <- function(pedon) {
     # the first B sub-horizon, below an A or an E: an abrupt textural change,
     # or an abrupt transition with the textural ratio of item (h)
     by_ratio <- isTRUE(ab$abrupt_transition) && is.finite(ab$ratio) &&
-      ab$ratio > ab$ratio_limit
+      .limit_gt(ab$ratio, ab$ratio_limit)  # v0.9.529
     # "um tipo especial de horizonte B textural", which has a texture
     # francoarenosa or finer: the sandy Bh below the E of an Espodossolo,
     # 4% of clay over 1%, has twice the clay and is none

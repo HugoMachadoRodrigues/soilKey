@@ -296,7 +296,7 @@ make_id_ktn2014_example <- function(jenis = c("organosol", "litosol", "umbrisol"
     # a dark, light and acid volcanic ash soil (Andosol Umbrik)
     andosol = mk(list(
       designation = c("A", "Bw", "C"), top_cm = c(0, 25, 60), bottom_cm = c(25, 60, 130),
-      clay_pct = c(15, 14, 10), silt_pct = 45, sand_pct = c(40, 41, 50), oc_pct = c(6, 2, 0.5),
+      clay_pct = c(15, 14, 10), silt_pct = 45, sand_pct = c(40, 41, 45), oc_pct = c(6, 2, 0.5),
       cec_cmol = c(30, 25, 15), ecec_cmol = c(30, 25, 15), bs_pct = c(30, 25, 25), ph_h2o = 5.5,
       bulk_density_g_cm3 = c(0.70, 0.75, 0.80), volcanic_glass_pct = 10, phosphate_retention_pct = c(92, 90, 88),
       fe_ox_pct = c(1.5, 1.5, 1.2), al_ox_pct = c(3, 3, 2.5), cec_ph82_cmol = c(35, 30, 20),

@@ -1037,7 +1037,8 @@ mudanca_textural_abrupta <- function(pedon) {
     return(out)
   }
   # an increase: with no clay in the A or E, twice as much is any amount
-  out$jump <- cb > ca && (if (ca < 20) cb >= 2 * ca else cb - ca >= 20)
+  # v0.9.529: 40.3 - 20.3 is 20 points, whatever the stored decimals say
+  out$jump <- cb > ca && (if (ca < 20) cb >= 2 * ca else .limit_ge(cb - ca, 20))
   out$within_7_5_cm <- .boundary_within_7_5_cm(h$boundary_distinctness[up])
   # v0.9.445 (audit G2/B13): the jump "em uma distancia vertical <= 7,5 cm";
   # where the distinctness of the transition is not recorded the distance is
@@ -2158,7 +2159,7 @@ carater_argiluvico <- function(pedon, max_depth_cm = 150, min_ratio = 1.4) {
   # B layers with no depths give min() a warning there; the ratio is NA then
   rt <- suppressWarnings(test_ratio_textural_sibcs(h, site = pedon$site))
   ratio <- rt$details$ratio %||% NA_real_
-  ratio_ok <- if (!is.na(ratio)) ratio >= min_ratio
+  ratio_ok <- if (!is.na(ratio)) .limit_ge(ratio, min_ratio)  # v0.9.529
               else if ("clay_pct" %in% (rt$missing %||% character(0))) NA
               else FALSE
   dm <- .desg_master(h$designation, site = pedon$site)
@@ -3087,7 +3088,7 @@ carater_nitossolico <- function(pedon,
              mean(h$clay_pct[b_layers], na.rm = TRUE) /
                mean(h$clay_pct[a_layers], na.rm = TRUE)
            else NA_real_
-  ratio_ok <- !is.na(ratio) && ratio > max_b_a_ratio
+  ratio_ok <- !is.na(ratio) && .limit_gt(ratio, max_b_a_ratio)  # v0.9.529
   hues <- unique(h$munsell_hue_moist[b_layers])
   hues <- hues[!is.na(hues)]
   policromia_ok <- length(hues) >= 2L
@@ -3629,7 +3630,7 @@ carater_argissolico_lat <- function(pedon, min_ratio = 1.4, max_depth_cm = 200) 
   ref <- "Embrapa (2018), SiBCS 5a ed., Cap 10, pp 201-212"
   rt <- suppressWarnings(test_ratio_textural_sibcs(h, site = pedon$site))
   ratio <- rt$details$ratio %||% NA_real_
-  r_ok <- if (length(ratio) == 1L && !is.na(ratio)) ratio >= min_ratio
+  r_ok <- if (length(ratio) == 1L && !is.na(ratio)) .limit_ge(ratio, min_ratio)  # v0.9.529
           else if ("clay_pct" %in% (rt$missing %||% character(0))) NA
           else FALSE
   parts <- .sibcs_desg_parts(h, site = pedon$site)

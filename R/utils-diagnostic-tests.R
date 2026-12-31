@@ -530,7 +530,9 @@ test_ratio_textural_sibcs <- function(h, site = NULL) {
   }
   ratio <- b_mean / a_mean
   thr <- if (a_mean > 40) 1.50 else if (a_mean >= 15) 1.70 else 1.80
-  passed <- ratio > thr
+  # v0.9.529 (Hugo, 2026-12-31): a ratio exactly on its limit is read as on
+  # it (30.6 / 18 is 1.7, not over 1.7); see .LIMIT_EPS
+  passed <- .limit_gt(ratio, thr)
   .subtest_result(
     passed = passed,
     layers = if (passed) b_ctrl else integer(0),
