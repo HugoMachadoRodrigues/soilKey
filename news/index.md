@@ -1,5 +1,19 @@
 # Changelog
 
+## soilKey 0.9.529
+
+- [`classify_sibcs()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_sibcs.md):
+  the B/A textural ratio exactly on a printed limit (1.4, 1.5, 1.7, 1.8)
+  is read as on it, as 0.9.528 did for the French and Czech keys. 30.6 %
+  clay over 18 % is a ratio of 1.7, not over 1.7, so it does not
+  identify a B textural by itself, and a B nítico may have a ratio of
+  1.5. The same holds for the 20 percentage points of the mudança
+  textural abrupta. No name of the 2381 profiles of the FEBR changes.
+
+- `make_ka5_example("MO")` and `make_id_ktn2014_example("andosol")`: the
+  clay, silt and sand of every layer add up to 100 % (they gave 120 %
+  and 105 %). The sand closes the sum; the names are unchanged.
+
 ## soilKey 0.9.528
 
 - [`classify_rp2008()`](https://hugomachadorodrigues.github.io/soilKey/reference/classify_rp2008.md),
